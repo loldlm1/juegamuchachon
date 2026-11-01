@@ -2,6 +2,40 @@ defmodule JuegamuchachonWeb.WalletController do
   use JuegamuchachonWeb, :controller
   alias Juegamuchachon.{Wallets, RateLimit}
 
+  def withdraw(conn, %{"withdrawal" => attrs}) when is_map(attrs) do
+    scope = conn.assigns.current_scope
+
+    if RateLimit.allow?({:simulated_withdrawal, scope.user.id}, 20) do
+      case Juegamuchachon.Payments.request_withdrawal(scope, attrs) do
+        {:ok, _} ->
+          conn
+          |> put_flash(
+            :info,
+            "Retiro simulado recibido. Consulta su estado. No se transfiere dinero real."
+          )
+          |> redirect(to: ~p"/saldo")
+
+        {:error, :insufficient_funds} ->
+          conn |> put_flash(:error, "Saldo disponible insuficiente.") |> redirect(to: ~p"/saldo")
+
+        {:error, :invalid_amount} ->
+          conn
+          |> put_flash(:error, "Importe inválido. Usa hasta dos decimales.")
+          |> redirect(to: ~p"/saldo")
+
+        {:error, _} ->
+          conn
+          |> put_flash(:error, "Operación inválida. Revisa la solicitud.")
+          |> redirect(to: ~p"/saldo")
+      end
+    else
+      conn |> put_status(:too_many_requests) |> text("Demasiados intentos. Intenta más tarde.")
+    end
+  end
+
+  def withdraw(conn, _),
+    do: conn |> put_status(:unprocessable_entity) |> text("Solicitud inválida.")
+
   def recharge(conn, %{"recharge" => attrs}) when is_map(attrs) do
     scope = conn.assigns.current_scope
 

@@ -13,6 +13,7 @@ defmodule Juegamuchachon.Application do
       Juegamuchachon.RateLimit,
       {DNSCluster, query: Application.get_env(:juegamuchachon, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: Juegamuchachon.PubSub},
+      Juegamuchachon.Payments.Worker,
       # Start a worker by calling: Juegamuchachon.Worker.start_link(arg)
       # {Juegamuchachon.Worker, arg},
       # Start to serve requests, typically the last entry

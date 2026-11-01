@@ -10,7 +10,10 @@ defmodule JuegamuchachonWeb.WalletLive do
           "wallet:#{socket.assigns.current_scope.user.id}"
         )
 
-    {:ok, load(socket) |> assign(:operation_id, Ecto.UUID.generate())}
+    {:ok,
+     load(socket)
+     |> assign(:operation_id, Ecto.UUID.generate())
+     |> assign(:withdrawal_id, Ecto.UUID.generate())}
   end
 
   def handle_info(:wallet_updated, socket), do: {:noreply, load(socket)}
@@ -61,14 +64,30 @@ defmodule JuegamuchachonWeb.WalletLive do
           />
           <button class="btn btn-primary mt-3">Recarga simulada gratuita</button>
         </.form>
+        <.form for={%{}} as={:withdrawal} action={~p"/saldo/retiros"} id="withdrawal-form">
+          <h2 class="text-xl font-semibold">Retiro simulado</h2>
+          <p>No se transfiere dinero real. El importe queda reservado mientras se procesa.</p>
+          <input type="hidden" name="withdrawal[operation_id]" value={@withdrawal_id} />
+          <label for="withdrawal-amount">Importe en Bs</label>
+          <input
+            id="withdrawal-amount"
+            name="withdrawal[amount]"
+            class="input block"
+            inputmode="decimal"
+            maxlength="16"
+            placeholder="0,00"
+            required
+          />
+          <button class="btn mt-3">Solicitar retiro simulado</button>
+        </.form>
         <section aria-label="Movimientos de saldo">
           <h2 class="text-xl font-semibold">Movimientos</h2>
           <p>Últimos 100 movimientos. Nueva cuenta: Bs 0,00 disponibles y reservados.</p>
           <p :if={@operations == []}>Todavía no hay movimientos.</p>
           <ul class="space-y-3">
             <li :for={operation <- @operations}>
-              <span>Recarga simulada</span>
-              · {Money.format(operation.amount_minor)} · Completada
+              <span>{kind_label(operation.kind)}</span>
+              · {Money.format(operation.amount_minor)} · {status_label(operation.status)}
               <small class="block">{operation.id}</small>
             </li>
           </ul>
@@ -77,4 +96,17 @@ defmodule JuegamuchachonWeb.WalletLive do
     </Layouts.app>
     """
   end
+
+  defp kind_label("recharge"), do: "Recarga simulada"
+  defp kind_label("withdrawal"), do: "Retiro simulado"
+  defp kind_label("withdrawal_completion"), do: "Retiro simulado completado"
+  defp kind_label("withdrawal_release"), do: "Liberación de retiro simulado"
+  defp kind_label("room_reservation"), do: "Reserva de entrada"
+  defp kind_label("room_release"), do: "Liberación de reserva de entrada"
+  defp kind_label("room_cancellation"), do: "Cancelación de sala"
+  defp kind_label(_), do: "Movimiento de saldo de prueba"
+  defp status_label("pending"), do: "Pendiente"
+  defp status_label("completed"), do: "Completada"
+  defp status_label("failed"), do: "Fallida: reserva liberada"
+  defp status_label(_), do: "Pendiente de confirmación"
 end

@@ -82,6 +82,7 @@ defmodule JuegamuchachonWeb.Router do
     end
 
     post "/saldo/recargas", WalletController, :recharge
+    post "/saldo/retiros", WalletController, :withdraw
   end
 
   scope "/", JuegamuchachonWeb do
