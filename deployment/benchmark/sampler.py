@@ -98,7 +98,7 @@ def remote(seconds, run_id):
         # Numeric activity only. No query text, parameters, usernames or errors.
         try:
             sql = "SELECT count(*),count(*) FILTER (WHERE wait_event_type='Lock'),count(*) FILTER (WHERE state='active') FROM pg_stat_activity WHERE datname='juegamuchachon_staging';"
-            values = run(["docker", "exec", services["db"]["id"], "psql", "-U", "postgres", "-d", "juegamuchachon_staging", "-At", "-c", sql]).strip().split("|")
+            values = run(["docker", "exec", services["db"]["id"], "psql", "-U", "juegamuchachon_staging", "-d", "juegamuchachon_staging", "-At", "-c", sql]).strip().split("|")
             sample["pg_activity"] = dict(zip(["connections", "lock_waits", "active"], map(int, values)))
         except (subprocess.SubprocessError, ValueError):
             sample["pg_activity"] = {"unavailable": True}
