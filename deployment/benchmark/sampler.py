@@ -40,7 +40,7 @@ def container(service):
                "--filter", "label=com.docker.compose.service=" + service]).split()
     if len(ids) != 1 or not re.fullmatch(r"[a-f0-9]{12}", ids[0]):
         raise ValueError("one_staging_service_required")
-    template = ('{"id":"{{.Id}}","image_config_digest":"{{.Image}}","pid":{{.State.Pid}},'
+    template = ('{"id":"{{.Id}}","loaded_image_id":"{{.Image}}","pid":{{.State.Pid}},'
                 '"memory_limit_bytes":{{.HostConfig.Memory}},"nano_cpus":{{.HostConfig.NanoCpus}},'
                 '"pids_limit":{{.HostConfig.PidsLimit}}}')
     return json.loads(run(["docker", "inspect", "--format", template, ids[0]]))
@@ -50,7 +50,7 @@ def sample_container(info):
     pid = info["pid"]
     cgroup = Path("/proc", str(pid), "cgroup").read_text().split("0::", 1)[1].splitlines()[0]
     root = Path("/sys/fs/cgroup") / cgroup.lstrip("/")
-    result = {"id": info["id"], "image_config_digest": info["image_config_digest"],
+    result = {"id": info["id"], "loaded_image_id": info["loaded_image_id"],
               "cpu": numeric_pairs((root / "cpu.stat").read_text()),
               "memory_current_bytes": int((root / "memory.current").read_text()),
               "memory_events": numeric_pairs((root / "memory.events").read_text())}

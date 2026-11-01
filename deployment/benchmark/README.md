@@ -48,7 +48,7 @@ node deployment/benchmark/driver.mjs
 wait
 ```
 
-These are operator instructions, not evidence that staging execution has occurred. The sampler is a strict-host, read-only SSH process on the generator; its remote reader samples host counters and only containers labeled for the staging app/database/gateway. It refuses changed resource caps. It does not inspect container environment variables, query text, production databases, backups, other services or enable PostgreSQL extensions/I/O timing.
+These are operator instructions, not evidence that staging execution has occurred. The sampler records Docker container `.Image` as `loaded_image_id` (the OCI manifest image ID on the pinned Docker29 target); the distinct OCI config digest remains in the immutable artifact manifest. The sampler is a strict-host, read-only SSH process on the generator; its remote reader samples host counters and only containers labeled for the staging app/database/gateway. It refuses changed resource caps. It does not inspect container environment variables, query text, production databases, backups, other services or enable PostgreSQL extensions/I/O timing.
 
 ## Workload and interpretation
 
