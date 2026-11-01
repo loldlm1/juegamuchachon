@@ -215,6 +215,19 @@ defmodule Juegamuchachon.GameRuntimeTest do
     assert Repo.get!(Rooms.Match, match.id).status == "pending_settlement"
   end
 
+  test "runtime contracts whitelist actual rule and fee versions", %{room: room} do
+    assert {:ok, contract} = Games.Contracts.freeze(room)
+    assert contract["payout_version"] == "fixture-equal-v1"
+
+    for field <- [:rules_version, :fee_version, :game_key] do
+      assert {:error, :unsupported_contract} =
+               Games.Contracts.freeze(Map.put(room, field, "operator-metadata-only"))
+    end
+
+    assert {:error, :unsupported_contract} =
+             Games.Contracts.freeze(%{room | fee_basis_points: 10_001})
+  end
+
   defp await(fun) do
     assert Enum.reduce_while(1..100, false, fn _, _ ->
              if fun.(),

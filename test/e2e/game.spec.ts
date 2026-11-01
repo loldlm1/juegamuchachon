@@ -9,7 +9,7 @@ let ownedRoom: string | undefined;
 const emails: string[] = [];
 test.afterEach(async ({}, info) => {
   for (const error of info.errors) for (const key of ['message','stack'] as const) {
-    if(error[key]) error[key] = error[key]!.replace(/(\/users\/log-in\/)[A-Za-z0-9_-]{20,}/g,'$1[redacted]').replace(/(_csrf_token=)[^&\s]+/g,'$1[redacted]');
+    if(error[key]) error[key] = error[key]!.replace(/(\/users\/log-in\/)[A-Za-z0-9_-]{20,}/g,'$1[redacted]').replace(/(_csrf_token=)[^&\s]+/g,'$1[redacted]').replace(/(data-(?:csrf|phx-session|phx-static)=\")[^\"]+/g,'$1[redacted]');
   }
   if(ownedRoom) execFileSync('bin/e2e-mix',['run','-e', `
     import Ecto.Query
@@ -71,6 +71,28 @@ async function nativeProbe(page:Page,id:string) {
   },id);
 }
 
+async function deniedOrOversized(page:Page,id:string,oversized=false) {
+  return page.evaluate(async ({match,oversized})=>{
+    const csrf=document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')!.content;
+    const url=new URL('/game/websocket',location.href);url.protocol='ws:';
+    url.searchParams.set('vsn','2.0.0');url.searchParams.set('_csrf_token',csrf);
+    return await new Promise<string>((resolve,reject)=>{
+      const ws=new WebSocket(url);const timeout=setTimeout(()=>{ws.close();reject(new Error('Transport guard timed out'));},5000);
+      const done=(result:string)=>{clearTimeout(timeout);ws.close();resolve(result);};
+      ws.onerror=()=>done('handshake_denied');
+      ws.onopen=()=>ws.send(JSON.stringify(['1','1',`game:${match}`,'phx_join',{}]));
+      ws.onmessage=event=>{
+        const frame=JSON.parse(event.data);
+        if(frame[3]!=='phx_reply' || frame[1]!=='1') return;
+        if(frame[4].status==='error') done(frame[4].response.reason);
+        else if(oversized) ws.send('x'.repeat(5000));
+        else done('unexpected_allowed');
+      };
+      ws.onclose=event=>{if(oversized)done(`closed_${event.code}`);};
+    });
+  },{match:id,oversized});
+}
+
 test('authoritative WS rejects replay and reconnects without seat or charge',async({page,browser,baseURL})=>{
   const room=fixture(false);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.name));
   const context=await browser.newContext({baseURL,locale:'es-VE'});
@@ -85,12 +107,17 @@ test('authoritative WS rejects replay and reconnects without seat or charge',asy
     await expect(page.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
     const id=await page.locator('#authoritative-game').getAttribute('data-match-id');
     expect(await nativeProbe(page,id!)).toEqual(['ok','sequence','invalid_input']);
+    expect(await deniedOrOversized(page,crypto.randomUUID())).toBe('unauthorized');
+    expect(await deniedOrOversized(page,id!,true)).toBe('closed_1009');
     await expect(page.locator('#game-state')).toContainText('Puntos:');
-    const previous=Number(await page.locator('#authoritative-game').getAttribute('data-elapsed'));
-    await page.reload();
-    await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','running');
-    await expect(page.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
-    await expect.poll(async()=>Number(await page.locator('#authoritative-game').getAttribute('data-elapsed'))).toBeGreaterThanOrEqual(previous);
+    let previous=Number(await page.locator('#authoritative-game').getAttribute('data-elapsed'));
+    for(let attempt=0;attempt<3;attempt++) {
+      await page.reload();
+      await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','running');
+      await expect(page.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
+      await expect.poll(async()=>Number(await page.locator('#authoritative-game').getAttribute('data-elapsed'))).toBeGreaterThanOrEqual(previous);
+      previous=Number(await page.locator('#authoritative-game').getAttribute('data-elapsed'));
+    }
     const balance=await page.context().newPage();await balance.goto('/saldo');
     await expect(balance.locator('#available-balance')).toContainText('Bs 90,00');
     await expect(balance.locator('#reserved-balance')).toContainText('Bs 0,00');await balance.close();
@@ -101,6 +128,8 @@ test('authoritative WS rejects replay and reconnects without seat or charge',asy
       const url=new URL('/game/websocket?vsn=2.0.0&_csrf_token=invalid',location.href);url.protocol='ws:';
       const ws=new WebSocket(url);ws.onerror=()=>resolve(true);ws.onopen=()=>{ws.close();resolve(false);};
     }));expect(badCsrf).toBe(true);
+    const anonymous=await browser.newContext({baseURL});
+    try {const visitor=await anonymous.newPage();await visitor.goto('/');expect(await deniedOrOversized(visitor,id!)).toBe('handshake_denied');} finally {await anonymous.close();}
     expect(errors).toEqual([]);
   } finally {await context.close();}
 });

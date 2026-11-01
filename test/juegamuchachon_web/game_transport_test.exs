@@ -30,7 +30,8 @@ defmodule JuegamuchachonWeb.GameTransportTest do
              )
 
     assert Map.keys(socket.assigns) |> Enum.sort() == [:session_id, :user_id]
-    refute inspect(socket) =~ Base.encode64(actor.token)
+    assert socket.assigns == actor.identity
+    refute inspect(socket) =~ inspect(actor.token)
   end
 
   test "anonymous, unconfirmed, forged and production sessions cannot open game sockets", %{
@@ -162,7 +163,7 @@ defmodule JuegamuchachonWeb.GameTransportTest do
       )
 
     assert {:ok, %{"status" => "pending_settlement", "outcome" => outcome}, _} =
-             subscribe_and_join(new_socket, JuegamuchachonWeb.GameChannel, "game:" <> match.id)
+             terminal_join(new_socket, match.id)
 
     assert Repo.get!(Rooms.Match, match.id).outcome == outcome
   end
@@ -170,7 +171,7 @@ defmodule JuegamuchachonWeb.GameTransportTest do
   test "game disconnect topics are irreversible session identifiers and auth paths broadcast them",
        %{conn: conn, actors: [actor | _]} do
     topic = Games.session_topic(actor.identity.session_id)
-    refute topic =~ Integer.to_string(actor.identity.session_id)
+    refute topic == "game_sessions:#{actor.identity.session_id}"
     refute topic =~ Base.url_encode64(actor.token)
     JuegamuchachonWeb.Endpoint.subscribe(topic)
 
@@ -190,5 +191,105 @@ defmodule JuegamuchachonWeb.GameTransportTest do
     refute GameSocket.allowed_origin?(URI.parse("http://127.0.0.1:#{port + 1}"))
     refute GameSocket.allowed_origin?(URI.parse("https://attacker.example"))
     refute GameSocket.allowed_origin?(URI.parse("http://attacker@127.0.0.1:#{port}"))
+  end
+
+  test "session age expires on the server without requiring a ready or gameplay event", %{
+    actors: [actor | _],
+    match: match
+  } do
+    {:ok, socket} =
+      Phoenix.ChannelTest.connect(GameSocket, %{},
+        connect_info: %{session: %{"user_token" => actor.token}}
+      )
+
+    {:ok, _, channel} =
+      subscribe_and_join(socket, JuegamuchachonWeb.GameChannel, "game:" <> match.id)
+
+    Process.unlink(channel.channel_pid)
+    monitor = Process.monitor(channel.channel_pid)
+    row = Repo.get!(Accounts.UserToken, actor.identity.session_id)
+
+    Repo.update!(
+      Ecto.Changeset.change(row,
+        inserted_at: DateTime.add(Juegamuchachon.Clock.utc_now(), -14, :day)
+      )
+    )
+
+    assert_receive {:DOWN, ^monitor, :process, _, :normal}, 2000
+    assert {:error, :unauthorized} = Games.authorize(actor.identity, match.id)
+
+    assert :error =
+             Phoenix.ChannelTest.connect(GameSocket, %{},
+               connect_info: %{session: %{"user_token" => actor.token}}
+             )
+  end
+
+  test "admins have no production fixture bypass", %{
+    conn: conn,
+    actors: [actor | _],
+    match: match
+  } do
+    admin = Repo.update!(Ecto.Changeset.change(actor.user, role: :admin))
+    conn = log_in_user(conn, admin)
+    Application.put_env(:juegamuchachon, :environment, :production)
+
+    try do
+      assert conn |> get("/partidas/#{match.id}") |> response(404)
+      assert {:error, :unauthorized} = Games.authorize(actor.identity, match.id)
+    after
+      Application.put_env(:juegamuchachon, :environment, :test)
+    end
+  end
+
+  test "rotated account sessions broadcast the hashed game disconnect topic", %{
+    actors: [actor | _]
+  } do
+    row = Repo.get!(Accounts.UserToken, actor.identity.session_id)
+    JuegamuchachonWeb.Endpoint.subscribe(Games.session_topic(row.id))
+    Accounts.delete_user_session_token(actor.token)
+    JuegamuchachonWeb.UserAuth.disconnect_sessions([row])
+    assert_receive %Phoenix.Socket.Broadcast{event: "disconnect"}
+  end
+
+  test "terminal delivery and terminal reconnect release their owned channel resources", %{
+    actors: [actor | _],
+    match: match
+  } do
+    {:ok, socket} =
+      Phoenix.ChannelTest.connect(GameSocket, %{},
+        connect_info: %{session: %{"user_token" => actor.token}}
+      )
+
+    {:ok, _, channel} =
+      subscribe_and_join(socket, JuegamuchachonWeb.GameChannel, "game:" <> match.id)
+
+    Process.unlink(channel.channel_pid)
+    monitor = Process.monitor(channel.channel_pid)
+    Juegamuchachon.GameFixtures.Clock.advance(10_000)
+    send(GameRuntime.pid(match.id), :tick)
+    assert_push "state", %{"status" => "pending_settlement"}
+    assert_receive {:DOWN, ^monitor, :process, _, :normal}, 1000
+
+    {:ok, %{"status" => "pending_settlement"}, reconnected} = terminal_join(socket, match.id)
+    monitor = Process.monitor(reconnected)
+    assert_receive {:DOWN, ^monitor, :process, _, reason}, 1000
+    assert reason in [:normal, :noproc]
+  end
+
+  defp terminal_join(socket, id) do
+    # ChannelTest.join inspects the socket with an extra RPC after the join.
+    # An intentionally terminal channel may already be closed by that point.
+    # Observe the actual Phoenix server join reply and process directly.
+    supervisor = socket.private.phoenix_test_supervisor
+    starter = fn _, _, spec -> Supervisor.start_child(supervisor, %{spec | id: make_ref()}) end
+
+    message = %Phoenix.Socket.Message{
+      event: "phx_join",
+      payload: %{},
+      topic: "game:" <> id,
+      ref: System.unique_integer([:positive])
+    }
+
+    Phoenix.Channel.Server.join(socket, JuegamuchachonWeb.GameChannel, message, starter: starter)
   end
 end

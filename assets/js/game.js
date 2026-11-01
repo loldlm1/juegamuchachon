@@ -18,7 +18,7 @@ function mountGame() {
   let disposed = false, sequence = 0, inFlight = false, queued = null, running = false
   const disable = value => buttons.forEach(button => {button.disabled = value})
   function disconnected() {
-    if(disposed || root.dataset.status === 'pending_settlement') return
+    if(disposed || ['pending_settlement', 'interrupted'].includes(root.dataset.status)) return
     running = false; inFlight = false; queued = null; disable(true)
     root.dataset.status = 'connecting'
     status.textContent = 'Conexión interrumpida. Recuperando el estado del servidor…'
@@ -50,9 +50,11 @@ function mountGame() {
       running = false; queued = null; disable(true); root.dataset.status = 'pending_settlement'
       status.textContent = 'Resultado guardado. Liquidación pendiente.'
       stateText.textContent = state.outcome.players.map(p => `Participante ${p.user_id}: puesto ${p.rank}, puntos ${p.score}`).join(' · ')
+      channel.leave(); socket.disconnect()
     } else if(state.status === 'interrupted') {
       running = false; disable(true); root.dataset.status = 'interrupted'
       status.textContent = 'Partida interrumpida. Revisión pendiente; no se reanuda el estado parcial.'
+      channel.leave(); socket.disconnect()
     }
   }
   function resync() {

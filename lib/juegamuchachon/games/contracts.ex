@@ -5,6 +5,7 @@ defmodule Juegamuchachon.Games.Contracts do
   def freeze(room) do
     if room.game_key == "internal-integration" and
          room.rules_version in InternalFixture.supported_rules() and
+         room.fee_version == "fixture-fee-v1" and
          room.fee_basis_points in 0..10_000 do
       {:ok,
        %{

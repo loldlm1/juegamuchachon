@@ -8,7 +8,7 @@ defmodule JuegamuchachonWeb.GameChannel do
 
     with true <- GameRuntime.enabled?(),
          {:ok, state} <- GameRuntime.subscribe(identity, id, self()) do
-      Process.send_after(self(), :authorize, 1000)
+      schedule(state)
       {:ok, state, assign(socket, match_id: id, identity: identity, window: now(), requests: 0)}
     else
       _ -> {:error, %{reason: "unauthorized"}}
@@ -46,9 +46,17 @@ defmodule JuegamuchachonWeb.GameChannel do
       end
 
     case result do
-      {:ok, response} -> {:reply, {:ok, response}, socket}
-      {:error, :unauthorized} -> {:stop, :normal, {:error, %{reason: "unauthorized"}}, socket}
-      {:error, reason} -> {:reply, {:error, %{reason: Atom.to_string(reason)}}, socket}
+      {:ok, response} ->
+        if response["status"] in ["pending_settlement", "interrupted"],
+          do: Process.send_after(self(), :terminal_close, 0)
+
+        {:reply, {:ok, response}, socket}
+
+      {:error, :unauthorized} ->
+        {:stop, :normal, {:error, %{reason: "unauthorized"}}, socket}
+
+      {:error, reason} ->
+        {:reply, {:error, %{reason: Atom.to_string(reason)}}, socket}
     end
   end
 
@@ -57,21 +65,38 @@ defmodule JuegamuchachonWeb.GameChannel do
     if GameRuntime.enabled?() and
          match?({:ok, _}, Games.authorize(socket.assigns.identity, socket.assigns.match_id)) do
       push(socket, "state", state)
-      {:noreply, socket}
+      if state["status"] == "running", do: {:noreply, socket}, else: {:stop, :normal, socket}
     else
       {:stop, :normal, socket}
     end
   end
 
+  def handle_info(:terminal_close, socket), do: {:stop, :normal, socket}
+
   def handle_info(:authorize, socket) do
-    if GameRuntime.enabled?() and
-         match?({:ok, _}, Games.authorize(socket.assigns.identity, socket.assigns.match_id)) do
-      Process.send_after(self(), :authorize, 1000)
-      {:noreply, socket}
-    else
-      {:stop, :normal, socket}
+    result =
+      if GameRuntime.enabled?(),
+        do: GameRuntime.view(socket.assigns.identity, socket.assigns.match_id),
+        else: {:error, :unauthorized}
+
+    case result do
+      {:ok, %{"status" => "running"} = state} ->
+        schedule(state)
+        {:noreply, socket}
+
+      {:ok, state} ->
+        # A terminal snapshot may have been skipped for a slow mailbox. Durable
+        # read-back also closes that channel instead of polling forever.
+        push(socket, "state", state)
+        {:stop, :normal, socket}
+
+      _ ->
+        {:stop, :normal, socket}
     end
   end
+
+  defp schedule(%{"status" => "running"}), do: Process.send_after(self(), :authorize, 1000)
+  defp schedule(_), do: Process.send_after(self(), :terminal_close, 0)
 
   defp now, do: System.monotonic_time(:millisecond)
 end

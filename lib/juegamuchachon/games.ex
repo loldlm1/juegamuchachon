@@ -117,7 +117,9 @@ defmodule Juegamuchachon.Games do
     Repo.update_all(
       from(m in Match,
         where: m.id == ^match_id and m.runtime_instance_id == ^instance and m.status == "running"
-      ), set: [status: "interrupted"])
+      ),
+      set: [status: "interrupted"]
+    )
 
     :ok
   end
