@@ -33,6 +33,8 @@ defmodule JuegamuchachonWeb.Router do
     post "/mfa/enroll", AdminController, :confirm_enrollment
     get "/mfa/challenge", AdminController, :challenge
     post "/mfa/challenge", AdminController, :verify
+    get "/mfa/recovery", AdminController, :recovery
+    post "/mfa/recovery", AdminController, :recover
   end
 
   scope "/admin", JuegamuchachonWeb do

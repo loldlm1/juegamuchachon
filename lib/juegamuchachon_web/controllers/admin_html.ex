@@ -56,6 +56,7 @@ defmodule JuegamuchachonWeb.AdminHTML do
         />
         <.button>Verificar código</.button>
       </.form>
+      <.link href={~p"/admin/mfa/recovery"}>Usar un código de recuperación</.link>
     </Layouts.app>
     """
   end
@@ -65,11 +66,39 @@ defmodule JuegamuchachonWeb.AdminHTML do
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <h1 class="text-2xl font-bold">Guarda tus códigos de recuperación</h1>
       <p>Se muestran una sola vez. Guárdalos en un lugar privado, fuera de este dispositivo.</p>
-      <p>La recuperación con estos códigos se habilitará cuando su flujo haya sido verificado.</p>
+      <p>Cada código se usa una sola vez. Estos códigos reemplazan todos los anteriores.</p>
       <ul id="mfa-recovery-codes" class="font-mono my-4">
         <li :for={code <- @codes}>{code}</li>
       </ul>
       <.link href={~p"/admin"}>Continuar a administración</.link>
+    </Layouts.app>
+    """
+  end
+
+  def recovery(assigns) do
+    ~H"""
+    <Layouts.app flash={@flash} current_scope={@current_scope}>
+      <h1 class="text-2xl font-bold">Recuperar acceso de administración</h1>
+      <p>
+        Usa uno de tus códigos guardados. Se cerrarán las sesiones anteriores y deberás configurar un nuevo Authenticator.
+      </p>
+      <.form for={%{}} as={:recovery} id="mfa-recovery-form" action={~p"/admin/mfa/recovery"}>
+        <.input
+          id="recovery-code"
+          name="recovery[code]"
+          value=""
+          type="text"
+          label="Código de recuperación"
+          maxlength="64"
+          autocomplete="off"
+          spellcheck="false"
+          required
+        />
+        <.button>Verificar recuperación</.button>
+      </.form>
+      <p>
+        Tendrás cinco minutos para completar la configuración. Si caduca, puedes volver a intentarlo con otro código guardado que no hayas usado.
+      </p>
     </Layouts.app>
     """
   end

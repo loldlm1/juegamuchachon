@@ -13,12 +13,14 @@ defmodule Juegamuchachon.Accounts.UserToken do
   @session_validity_in_days 14
 
   schema "users_tokens" do
-    field :token, :binary
+    field :token, :binary, redact: true
     field :context, :string
     field :sent_to, :string
     field :authenticated_at, :utc_datetime
     field :mfa_verified_at, :utc_datetime
     field :mfa_version, :integer
+    field :mfa_recovery_version, :integer
+    field :mfa_recovery_expires_at, :utc_datetime
     belongs_to :user, Juegamuchachon.Accounts.User
 
     timestamps(type: :utc_datetime, updated_at: false)
