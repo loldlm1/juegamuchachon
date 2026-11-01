@@ -1,21 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
 cd "$(dirname "$0")/.."
-
-if [[ -f .env.dev ]]; then
-  set -a
-  source .env.dev
-  set +a
-fi
-
-export MIX_ENV=dev
-export PGDATABASE="${E2E_DATABASE:-juegamuchachon_e2e}"
-export PORT="${E2E_PORT:-4003}"
-
-mix ecto.create
-mix ecto.migrate
-mix run priv/repo/seeds.exs
-mix esbuild.install --if-missing
-mix assets.build
-exec mix phx.server
+bin/e2e-mix ecto.create
+bin/e2e-mix ecto.migrate
+bin/e2e-mix run priv/repo/seeds.exs
+bin/e2e-mix esbuild.install --if-missing
+bin/e2e-mix assets.build
+exec bin/e2e-mix phx.server
