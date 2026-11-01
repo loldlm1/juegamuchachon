@@ -1,27 +1,32 @@
 defmodule Juegamuchachon.Payments do
-  @moduledoc "Durable owner-scoped simulated withdrawals. Only definitive failure releases a hold."
+  @moduledoc "Durable simulated payments. Uncertain debit holds and credit capacity remain pending."
   import Ecto.Query
   alias Juegamuchachon.{Repo, Money, Wallets}
   alias Juegamuchachon.Accounts.Scope
   alias Juegamuchachon.Wallets.{Wallet, Operation, Entry}
 
-  def request_withdrawal(%Scope{user: %{id: user_id}} = scope, attrs) when is_map(attrs) do
+  def request_withdrawal(scope, attrs), do: request(scope, attrs, "withdrawal")
+
+  def request_recharge(scope, attrs) do
+    with {:ok, operation} <- request(scope, attrs, "recharge"),
+         {:ok, operation} <- process(operation.id),
+         {:ok, %{wallet: wallet}} <- Wallets.overview(scope) do
+      {:ok, %{wallet: wallet, operation: operation}}
+    end
+  end
+
+  defp request(%Scope{user: %{id: user_id}} = scope, attrs, kind) when is_map(attrs) do
     with {:ok, amount} <- Money.parse(attrs["amount"]),
          {:ok, id} <- Ecto.UUID.cast(attrs["operation_id"]),
          {:ok, _} <- Wallets.overview(scope) do
       result =
         Repo.transact(fn ->
-          wallet = Repo.one!(from w in Wallet, where: w.user_id == ^user_id, lock: "FOR UPDATE")
+          wallet = lock_wallet!(user_id)
 
           case Repo.get(Operation, id) do
-            nil ->
-              reserve(wallet, id, amount)
-
-            %Operation{user_id: ^user_id, kind: "withdrawal", amount_minor: ^amount} = op ->
-              {:ok, op}
-
-            _ ->
-              {:error, :operation_conflict}
+            nil -> reserve(wallet, id, amount, kind)
+            %Operation{user_id: ^user_id, kind: ^kind, amount_minor: ^amount} = op -> {:ok, op}
+            _ -> {:error, :operation_conflict}
           end
         end)
 
@@ -34,55 +39,69 @@ defmodule Juegamuchachon.Payments do
     end
   end
 
-  def request_withdrawal(_, _), do: {:error, :ineligible}
+  defp request(_, _, _), do: {:error, :ineligible}
 
-  defp reserve(wallet, id, amount) do
-    if wallet.available_minor >= amount do
-      op = %Operation{
-        id: id,
-        user_id: wallet.user_id,
-        amount_minor: amount,
-        kind: "withdrawal",
-        status: "pending"
-      }
+  defp reserve(wallet, id, amount, kind) do
+    cond do
+      kind == "withdrawal" and wallet.available_minor < amount ->
+        {:error, :insufficient_funds}
 
-      changeset =
-        Ecto.Changeset.change(op)
-        |> Ecto.Changeset.unique_constraint(:id, name: :wallet_operations_pkey)
+      kind == "recharge" and
+          wallet.available_minor + wallet.reserved_minor + wallet.incoming_capacity_minor >
+            Money.max_minor() - amount ->
+        {:error, :invalid_amount}
 
-      with {:ok, operation} <- Repo.insert(changeset) do
-        wallet
-        |> Ecto.Changeset.change(
-          available_minor: wallet.available_minor - amount,
-          reserved_minor: wallet.reserved_minor + amount
-        )
-        |> Repo.update!()
+      true ->
+        changeset =
+          Ecto.Changeset.change(%Operation{
+            id: id,
+            user_id: wallet.user_id,
+            amount_minor: amount,
+            kind: kind,
+            status: "pending"
+          })
+          |> Ecto.Changeset.unique_constraint(:id, name: :wallet_operations_pkey)
 
-        record(id, [
-          {"user:#{wallet.user_id}:available", -amount},
-          {"user:#{wallet.user_id}:reserved", amount}
-        ])
+        with {:ok, op} <- Repo.insert(changeset) do
+          if kind == "withdrawal" do
+            wallet
+            |> Ecto.Changeset.change(
+              available_minor: wallet.available_minor - amount,
+              reserved_minor: wallet.reserved_minor + amount
+            )
+            |> Repo.update!()
 
-        {:ok, operation}
-      else
-        {:error, _} -> {:error, :operation_conflict}
-      end
-    else
-      {:error, :insufficient_funds}
+            record(id, [
+              {"user:#{wallet.user_id}:available", -amount},
+              {"user:#{wallet.user_id}:reserved", amount}
+            ])
+          else
+            wallet
+            |> Ecto.Changeset.change(
+              incoming_capacity_minor: wallet.incoming_capacity_minor + amount
+            )
+            |> Repo.update!()
+          end
+
+          {:ok, op}
+        else
+          {:error, _} -> {:error, :operation_conflict}
+        end
     end
   end
 
-  @doc "Backend-only delivery using the durable operation identity, never a browser-supplied outcome."
+  @doc "Backend delivery/reconciliation using the original identity, never a browser-supplied outcome."
   def process(operation_id) do
     with {:ok, id} <- Ecto.UUID.cast(operation_id) do
       result =
         Repo.transact(fn ->
           case Repo.one(
                  from op in Operation,
-                   where: op.id == ^id and op.kind == "withdrawal",
+                   where: op.id == ^id and op.kind in ["withdrawal", "recharge"],
                    lock: "FOR UPDATE"
                ) do
             %Operation{status: "pending"} = op ->
+              action = if is_nil(op.last_attempt_at), do: :submit, else: :reconcile
               op = Repo.update!(Ecto.Changeset.change(op, last_attempt_at: DateTime.utc_now()))
 
               adapter =
@@ -92,7 +111,7 @@ defmodule Juegamuchachon.Payments do
                   Juegamuchachon.Payments.Mock
                 )
 
-              case submit(adapter, op) do
+              case provider_call(adapter, action, op) do
                 {:ok, reference} when reference == op.id -> finish(op, "completed")
                 {:error, :definitive_failure} -> finish(op, "failed")
                 _ -> {:ok, op}
@@ -117,17 +136,39 @@ defmodule Juegamuchachon.Payments do
     end
   end
 
-  # An adapter exception/timeout is uncertainty, not proof that no payment happened.
-  defp submit(adapter, op) do
-    adapter.submit(op)
+  # Transport failure is uncertainty. An indeterminate attempt is looked up,
+  # never submitted again with a fresh identity or labelled a definitive failure.
+  defp provider_call(adapter, action, op) do
+    apply(adapter, action, [op])
   rescue
     _ -> {:pending, op.id}
   catch
-    :exit, _ -> {:pending, op.id}
+    _, _ -> {:pending, op.id}
+  end
+
+  defp finish(%Operation{kind: "recharge"} = op, status) do
+    wallet = lock_wallet!(op.user_id)
+    success? = status == "completed"
+
+    wallet
+    |> Ecto.Changeset.change(
+      incoming_capacity_minor: wallet.incoming_capacity_minor - op.amount_minor,
+      available_minor: wallet.available_minor + if(success?, do: op.amount_minor, else: 0)
+    )
+    |> Repo.update!()
+
+    if success?,
+      do:
+        record(op.id, [
+          {"user:#{op.user_id}:available", op.amount_minor},
+          {"system:test_issuance", -op.amount_minor}
+        ])
+
+    {:ok, Repo.update!(Ecto.Changeset.change(op, status: status))}
   end
 
   defp finish(op, status) do
-    wallet = Repo.one!(from w in Wallet, where: w.user_id == ^op.user_id, lock: "FOR UPDATE")
+    wallet = lock_wallet!(op.user_id)
     success? = status == "completed"
 
     child = %Operation{
@@ -162,7 +203,7 @@ defmodule Juegamuchachon.Payments do
     ids =
       Repo.all(
         from op in Operation,
-          where: op.kind == "withdrawal" and op.status == "pending",
+          where: op.kind in ["withdrawal", "recharge"] and op.status == "pending",
           order_by: [asc_nulls_first: op.last_attempt_at, asc: op.inserted_at, asc: op.id],
           limit: 10,
           select: op.id
@@ -171,6 +212,9 @@ defmodule Juegamuchachon.Payments do
     Enum.each(ids, &process/1)
     :ok
   end
+
+  defp lock_wallet!(id),
+    do: Repo.one!(from w in Wallet, where: w.user_id == ^id, lock: "FOR UPDATE")
 
   defp record(id, legs) do
     now = DateTime.utc_now(:second)
