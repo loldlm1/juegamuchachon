@@ -6,6 +6,22 @@ defmodule Juegamuchachon.Benchmarks.Operator do
   alias Rooms.{Match, Participation, Room, Settings}
   alias Wallets.{Entry, Operation, Wallet}
 
+  @commands [
+    :prepare,
+    :open,
+    :complete_mixed,
+    :invariants,
+    :cleanup,
+    :metrics,
+    :verify_links,
+    :verify_owner,
+    :verify_open,
+    :verify_receipts,
+    :verify_complete,
+    :verify_snapshot,
+    :verify_cleanup
+  ]
+
   def prepare(run_id, profile_name) do
     with :ok <- guard(),
          {:ok, run_id} <- uuid(run_id),
@@ -82,7 +98,7 @@ defmodule Juegamuchachon.Benchmarks.Operator do
   # Called only by a private release eval / mix --no-start operator process.
   # All live policy changes must use the existing owner+MFA HTTP path beforehand.
   def run(command, run_id)
-      when command in [:prepare, :open, :complete_mixed, :invariants, :cleanup, :metrics] do
+      when command in @commands do
     {:ok, result} = execute(command, run_id)
     IO.puts("BENCHMARK_JSON:" <> Jason.encode!(result))
   rescue
@@ -93,11 +109,25 @@ defmodule Juegamuchachon.Benchmarks.Operator do
   end
 
   def execute(command, run_id)
-      when command in [:prepare, :open, :complete_mixed, :invariants, :cleanup, :metrics] do
+      when command in @commands do
     # Deny production/disabled use BEFORE starting dependencies or any Repo.
     with :ok <- guard(), {:ok, run_id} <- uuid(run_id) do
       {:ok, with_services(fn -> command(command, run_id) end)}
     end
+  end
+
+  defp command(action, id)
+       when action in [
+              :verify_links,
+              :verify_owner,
+              :verify_open,
+              :verify_receipts,
+              :verify_complete,
+              :verify_snapshot,
+              :verify_cleanup
+            ] do
+    {:ok, result} = Juegamuchachon.Benchmarks.Verification.run(action, id)
+    Map.put(result, :ok, true)
   end
 
   defp command(:prepare, run_id) do
