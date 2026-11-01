@@ -1,5 +1,14 @@
 {
 	admin off
+	# Runtime proxy failures must not retain login paths, CSRF queries or headers.
+	log default {
+		format filter {
+			wrap json
+			fields {
+				request delete
+			}
+		}
+	}
 	servers {
 		protocols h1 h2
 	}

@@ -105,6 +105,11 @@ class GatewayWireTest(unittest.TestCase):
 
         class Echo(BaseHTTPRequestHandler):
             def do_GET(self):
+                if self.headers.get("X-JM-Test-Fault") == "close":
+                    self.close_connection = True
+                    self.connection.shutdown(socket.SHUT_RDWR)
+                    self.connection.close()
+                    return
                 headers = {key.lower(): self.headers.get_all(key) for key in self.headers.keys()}
                 if self.headers.get('Upgrade', '').lower() == 'websocket':
                     cls.seen.put(headers)
@@ -147,6 +152,34 @@ class GatewayWireTest(unittest.TestCase):
         connection.close()
         self.assertEqual(headers['x-real-ip'], ['127.0.0.1'])
         self.assertNotIn('authorization', headers)
+
+    def test_gateway_failure_logs_omit_authentication_url_and_headers(self):
+        marker = 'dummy-token-' + uuid.uuid4().hex
+        path = '/users/log-in/' + marker + '?_csrf_token=' + marker
+        connection = http.client.HTTPConnection('127.0.0.1', self.port, timeout=10)
+        connection.request('GET', path, headers={
+            'Authorization': 'Basic ' + base64.b64encode(('probe:' + self.password).encode()).decode(),
+            'Cookie': 'dummy-session=' + marker,
+            'Referer': 'http://127.0.0.1:' + str(self.port) + path,
+            'X-CSRF-Token': marker,
+            'X-JM-Test-Fault': 'close',
+        })
+        response = connection.getresponse()
+        self.assertEqual(response.status, 502)
+        response.read(); connection.close()
+        deadline = time.monotonic() + 3
+        while True:
+            logs = subprocess.check_output(['docker', 'logs', self.name], stderr=subprocess.STDOUT, timeout=10).decode()
+            rows = []
+            for line in logs.splitlines():
+                try: row = json.loads(line)
+                except ValueError: continue
+                if row.get('logger') == 'http.log.error' and row.get('status') == 502: rows.append(row)
+            if rows: break
+            if time.monotonic() >= deadline: self.fail('Expected actual gateway error logging')
+            time.sleep(.05)
+        self.assertNotIn(marker, logs)
+        self.assertTrue(all('request' not in row and row.get('msg') for row in rows))
 
     def test_actual_gateway_overwrites_forged_duplicate_http_identity(self): self.request('/')
     def test_actual_gateway_overwrites_on_longpoll_requests(self): self.request('/live/longpoll')
