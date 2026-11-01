@@ -4,6 +4,57 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
   import Juegamuchachon.AccountsFixtures
   alias Juegamuchachon.{Accounts, Repo}
 
+  test "otherwise valid registration rejects stale terms and role injection", %{conn: conn} do
+    for {extra, message} <- [
+          {%{"terms_version" => "2025-01-01"}, "Acepta la versión actual"},
+          {%{"role" => "admin"}, "No puedes elegir un rol"}
+        ] do
+      email = unique_user_email()
+
+      attrs =
+        Map.merge(
+          %{
+            "email" => email,
+            "accept_terms" => "true",
+            "adult_declaration" => "true",
+            "terms_version" => "2026-11-01"
+          },
+          extra
+        )
+
+      {:ok, view, _} = live(conn, "/users/register")
+      assert render_submit(view, "save", %{"user" => attrs}) =~ message
+      refute Accounts.get_user_by_email(email)
+    end
+  end
+
+  test "password recovery invalidates an older browser session", %{conn: conn} do
+    user = user_fixture() |> set_password()
+    assert_receive {:email, _setup_email}
+
+    old_session =
+      post(conn, "/users/log-in", %{
+        "user" => %{"email" => user.email, "password" => valid_user_password()}
+      })
+
+    assert get_session(old_session, :user_token)
+
+    {:ok, recovery, _} = live(build_conn(), "/users/log-in")
+    render_submit(recovery, "submit_magic", %{"user" => %{"email" => user.email}})
+    assert_receive {:email, mail}
+    [_, token] = Regex.run(~r{/users/log-in/([^\s]+)}, mail.text_body)
+    recovered = post(build_conn(), "/users/log-in", %{"user" => %{"token" => token}})
+
+    updated =
+      post(recycle(recovered), "/users/update-password", %{
+        "user" => %{"password" => "a replacement password"}
+      })
+
+    assert redirected_to(updated) == "/users/settings"
+    rejected = get(recycle(old_session), "/users/settings")
+    assert redirected_to(rejected) == "/users/log-in"
+  end
+
   defmodule ControlledClock do
     @behaviour Juegamuchachon.Clock
     def utc_now, do: Application.fetch_env!(:juegamuchachon, :account_test_now)
