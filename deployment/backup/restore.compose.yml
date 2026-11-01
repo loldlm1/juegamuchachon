@@ -1,0 +1,51 @@
+name: juegamuchachon-staging-restore
+services:
+  db:
+    image: postgres:18.6-alpine@sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5
+    user: postgres
+    env_file:
+      - path: /etc/juegamuchachon/staging/database.env
+        format: raw
+    volumes:
+      - /var/lib/juegamuchachon/staging-restore/postgres:/var/lib/postgresql
+      - /opt/juegamuchachon/staging/init-db.sh:/docker-entrypoint-initdb.d/10-staging.sh:ro
+    networks: [database]
+    read_only: true
+    tmpfs: ['/tmp:uid=70,gid=70,mode=1777', '/var/run/postgresql:uid=70,gid=70,mode=0775']
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    command: [postgres, -c, shared_buffers=64MB, -c, max_connections=30, -c, work_mem=2MB, -c, maintenance_work_mem=32MB]
+    shm_size: 128m
+    mem_limit: 384m
+    cpus: 0.5
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U postgres -d postgres']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging:
+      driver: local
+      options: {max-size: 5m, max-file: '2'}
+  app:
+    image: ${APP_IMAGE:?Use the tested staging artifact}
+    pull_policy: never
+    env_file:
+      - path: /etc/juegamuchachon/staging/app.env
+        format: raw
+    networks: [database]
+    depends_on:
+      db: {condition: service_healthy}
+    read_only: true
+    tmpfs: ['/tmp:uid=10002,gid=10002,mode=1777']
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    init: true
+    mem_limit: 512m
+    cpus: 1
+    pids_limit: 256
+    stop_grace_period: 30s
+    logging:
+      driver: local
+      options: {max-size: 5m, max-file: '2'}
+networks:
+  database: {internal: true}
