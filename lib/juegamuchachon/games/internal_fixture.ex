@@ -1,0 +1,22 @@
+defmodule Juegamuchachon.Games.InternalFixture do
+  @moduledoc "Private deterministic admission contract; never a published Juego or outcome/award selector."
+  def enabled? do
+    Application.get_env(:juegamuchachon, :environment) in [:test, :staging] and
+      (Application.get_env(:juegamuchachon, :rooms_fixture_enabled, false) or
+         System.get_env("ROOMS_FIXTURE_ENABLED") == "true")
+  end
+
+  def quote(settings) do
+    settings
+    |> Map.from_struct()
+    |> Map.take([
+      :min_players,
+      :max_players,
+      :entry_minor,
+      :fee_basis_points,
+      :fee_version,
+      :rules_version
+    ])
+    |> Map.merge(%{game_key: "internal-integration", start_after_seconds: 180})
+  end
+end
