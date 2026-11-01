@@ -22,6 +22,7 @@ defmodule JuegamuchachonWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    get "/health", HealthController, :show
     get "/terminos", PageController, :terms
     post "/juegos/:slug/:mode", PageController, :launch
   end
