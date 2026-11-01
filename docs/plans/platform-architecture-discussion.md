@@ -14,9 +14,9 @@ The architecture, specification and 20-ticket breakdown were approved and publis
 - Integration branch: `spec/1-platform-foundation`.
 - Approved scope and acceptance: [specification](../specs/platform-foundation.md), [ticket index and execution graph](../tickets/platform-foundation/README.md), and [published manifest](../tickets/platform-foundation/manifest.json).
 - Acceptance evidence: [platform foundation evidence](../evidence/platform-foundation.md). Ticket readiness uses integrated, passing prerequisite evidence, even while GitHub issues remain open.
-- Current phase: T01 and T02 accepted on the integration branch. At `6ce6e99`, all 141 ExUnit tests and 4 integrated browser tests pass; measured cumulative coverage is 86.19%. Independent T02 review findings are resolved and checked. No staging acceptance has run.
+- Current phase: T01–T04 accepted locally on the integration branch through `e038fed`. All 169 ExUnit tests pass with 86.82% measured coverage; 5 integrated browser journeys and the separate real backend-restart wallet probe pass. Independent account/MFA/wallet review has no unresolved blocker. T16 is provisioning/verifying staging; target TLS acceptance is still pending, so its dependent operational tickets remain blocked.
 - Execution scope amendment: the user deferred external staging email delivery/provider/inbox acceptance on 2026-11-01. Preserve confirmation/recovery and isolated automated mail tests; do not require SMTP credentials or claim external delivery acceptance. This overrides T16's external-email criterion for this run without rewriting the published specification.
-- Next action: execute the ready frontier T03 (exact simulated balances), T04 (owner/admin MFA), and T16 (protected staging release, with external email explicitly deferred). Use isolated workers based on the current integration branch; merge and rerun prerequisite checks before dependents.
+- Next action: execute T05 MFA recovery and T06 room reservations; T11 simulated withdrawals is also ready. Finish T16 target acceptance. Use isolated workers based on the current integration branch; integrate and rerun checks before dependent tickets.
 
 ## Requirements stated by the user
 
