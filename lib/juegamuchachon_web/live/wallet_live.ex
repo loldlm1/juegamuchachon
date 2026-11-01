@@ -102,6 +102,7 @@ defmodule JuegamuchachonWeb.WalletLive do
   defp kind_label("withdrawal_completion"), do: "Retiro simulado completado"
   defp kind_label("withdrawal_release"), do: "Liberación de retiro simulado"
   defp kind_label("room_reservation"), do: "Reserva de entrada"
+  defp kind_label("room_commit"), do: "Entrada comprometida"
   defp kind_label("room_release"), do: "Liberación de reserva de entrada"
   defp kind_label("room_cancellation"), do: "Cancelación de sala"
   defp kind_label(_), do: "Movimiento de saldo de prueba"
