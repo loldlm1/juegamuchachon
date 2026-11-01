@@ -1,4 +1,6 @@
 import { execFileSync } from 'node:child_process';
+import { createConnection } from 'node:net';
+import { randomBytes } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 import { registerAndConfirm } from './support/player';
 
@@ -93,6 +95,46 @@ async function deniedOrOversized(page:Page,id:string,oversized=false) {
   },{match:id,oversized});
 }
 
+async function fragmentedProbe(page:Page) {
+  const address=new URL(page.url());
+  if(address.protocol!=='http:' || !['127.0.0.1','localhost'].includes(address.hostname)) throw new Error('Raw fragment probe requires the isolated loopback harness.');
+  const csrf=await page.locator('meta[name="csrf-token"]').getAttribute('content');
+  const cookies=(await page.context().cookies()).map(cookie=>`${cookie.name}=${cookie.value}`).join('; ');
+  const payload=Buffer.from(JSON.stringify(['1','1',`game:${crypto.randomUUID()}`,'phx_join',{padding:'x'.repeat(6000)}]));
+  const frames:Buffer[]=[];
+  for(let offset=0;offset<payload.length;offset+=3000) {
+    const part=payload.subarray(offset,offset+3000),mask=randomBytes(4),frame=Buffer.alloc(part.length+8);
+    frame[0]=(offset+3000>=payload.length?0x80:0)|(offset===0?1:0);
+    frame[1]=0x80|126;frame.writeUInt16BE(part.length,2);mask.copy(frame,4);
+    for(let n=0;n<part.length;n++) frame[n+8]=part[n]^mask[n%4];
+    frames.push(frame);
+  }
+  return new Promise<string>((resolve,reject)=>{
+    let received=Buffer.alloc(0),upgraded=false;
+    const client=createConnection({host:address.hostname,port:Number(address.port)||80});
+    const timer=setTimeout(()=>{client.destroy();reject(new Error('Fragment transport probe timed out'));},5000);
+    const done=(value:string)=>{clearTimeout(timer);client.destroy();resolve(value);};
+    client.on('error',()=>{clearTimeout(timer);reject(new Error('Fragment transport probe failed'));});
+    client.on('connect',()=>client.write(`GET /game/websocket?vsn=2.0.0&_csrf_token=${encodeURIComponent(csrf!)} HTTP/1.1\r\nHost: ${address.host}\r\nOrigin: ${address.origin}\r\nCookie: ${cookies}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: ${randomBytes(16).toString('base64')}\r\n\r\n`));
+    client.on('data',chunk=>{
+      received=Buffer.concat([received,chunk]);
+      if(!upgraded) {
+        const end=received.indexOf('\r\n\r\n');if(end<0)return;
+        if(!received.subarray(0,end).toString().startsWith('HTTP/1.1 101')) {done('handshake_denied');return;}
+        received=received.subarray(end+4);upgraded=true;client.write(Buffer.concat(frames));
+      }
+      if(received.length<2)return;
+      const opcode=received[0]&15,size=received[1]&127;
+      const header=size===126?4:size===127?10:2;
+      if(received.length<header)return;
+      const length=size===126?received.readUInt16BE(2):size;
+      if(received.length<header+length)return;
+      if(opcode===8)done(`closed_${length>=2?received.readUInt16BE(header):0}`);
+      else if(opcode===1)done('message_reached_channel');
+    });
+  });
+}
+
 test('authoritative WS rejects replay and reconnects without seat or charge',async({page,browser,baseURL})=>{
   const room=fixture(false);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.name));
   const context=await browser.newContext({baseURL,locale:'es-VE'});
@@ -122,7 +164,8 @@ test('authoritative WS rejects replay and reconnects without seat or charge',asy
     await expect(balance.locator('#available-balance')).toContainText('Bs 90,00');
     await expect(balance.locator('#reserved-balance')).toContainText('Bs 0,00');await balance.close();
     const denied=await page.request.get(`/partidas/${crypto.randomUUID()}`);expect(denied.status()).toBe(404);
-    const wrongOrigin=await page.request.get('/game/websocket?vsn=2.0.0',{headers:{origin:'https://attacker.example',connection:'upgrade',upgrade:'websocket','sec-websocket-version':'13','sec-websocket-key':'dGhlIHNhbXBsZSBub25jZQ=='}});
+    const validCsrf=await page.locator('meta[name="csrf-token"]').getAttribute('content');
+    const wrongOrigin=await page.request.get(`/game/websocket?vsn=2.0.0&_csrf_token=${encodeURIComponent(validCsrf!)}`,{headers:{origin:'https://attacker.example',connection:'upgrade',upgrade:'websocket','sec-websocket-version':'13','sec-websocket-key':'dGhlIHNhbXBsZSBub25jZQ=='}});
     expect(wrongOrigin.status()).toBe(403);
     const badCsrf=await page.evaluate(()=>new Promise<boolean>(resolve=>{
       const url=new URL('/game/websocket?vsn=2.0.0&_csrf_token=invalid',location.href);url.protocol='ws:';
@@ -147,4 +190,10 @@ test('finite fixture freezes a durable pending-settlement result and reads it af
     await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','pending_settlement');
     await expect(page.locator('#game-state')).toHaveText(outcome!);
   } finally {await context.close();}
+});
+
+test('fragmented gameplay messages are bounded before channel dispatch',async({page})=>{
+  fixture(false);
+  emails.push(await registerAndConfirm(page,'game-one'));
+  expect(await fragmentedProbe(page)).toBe('closed_1009');
 });

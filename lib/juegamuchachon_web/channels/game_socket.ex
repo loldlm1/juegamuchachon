@@ -2,6 +2,16 @@ defmodule JuegamuchachonWeb.GameSocket do
   @moduledoc false
   use Phoenix.Socket, log: false, max_channels_per_transport: 1
   channel "game:*", JuegamuchachonWeb.GameChannel
+
+  # Phoenix's endpoint accepts a frame cap but not Bandit's fragment-size key.
+  # WebSock calls this after reassembly; enforce the gameplay payload cap before
+  # JSON decoding/channel dispatch as well. Bandit bounds assembly separately.
+  defoverridable handle_in: 2
+  @impl true
+  def handle_in({payload, _}, state) when is_binary(payload) and byte_size(payload) > 4096,
+    do: {:stop, :normal, 1009, state}
+
+  def handle_in(message, state), do: super(message, state)
   @impl true
   def connect(params, socket, %{session: session}) when is_map(session) and is_map(params) do
     with true <- Map.keys(params) -- ["_csrf_token", "vsn"] == [],
