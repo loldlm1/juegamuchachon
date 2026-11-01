@@ -36,6 +36,8 @@ config :juegamuchachon, Juegamuchachon.Repo, log: false
 config :juegamuchachon, JuegamuchachonWeb.Endpoint,
   url: [host: "localhost"],
   adapter: Bandit.PhoenixAdapter,
+  # Aggregate fragment memory stays within the existing LiveView frame budget.
+  http: [websocket_options: [max_fragmented_message_size: 65_536]],
   render_errors: [
     formats: [html: JuegamuchachonWeb.ErrorHTML, json: JuegamuchachonWeb.ErrorJSON],
     layout: false

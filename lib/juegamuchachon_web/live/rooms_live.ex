@@ -226,7 +226,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
             Inicio autorizado: 180 segundos desde al menos dos conectados; antes si todos están listos o se llena la sala. Nuevas entradas no extienden el plazo; bajar de dos lo reinicia. Estar listo no es necesario al vencer el plazo.
           </p>
           <p>
-            Reservar autoriza el compromiso posterior de la entrada bajo estas condiciones. Esta prueba permite reservar, marcar Listo e iniciar la Partida; todavía no ejecuta el Juego.
+            Reservar autoriza el compromiso posterior de la entrada bajo estas condiciones. Esta prueba permite reservar, marcar Listo e iniciar la Partida; el juego público sigue no disponible.
           </p>
           <p>Participantes conectados: {@connected_count}. Listos: {@ready_count}.</p>
           <p
@@ -257,6 +257,11 @@ defmodule JuegamuchachonWeb.RoomsLive do
               Entradas comprometidas una vez. El plantel está cerrado, sin nuevas entradas ni reemplazos.
             </p>
             <p id="match-roster-size">Participantes fijados: {@roster_size}</p>
+            <.link
+              :if={@participation && @participation.match_id}
+              id="open-game"
+              href={~p"/partidas/#{@participation.match_id}"}
+            >Abrir Partida de integración</.link>
           </div>
           <.form
             :if={!@participation}

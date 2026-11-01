@@ -1,0 +1,15 @@
+defmodule JuegamuchachonWeb.GameController do
+  use JuegamuchachonWeb, :controller
+
+  def show(conn, %{"id" => id}) do
+    conn = put_resp_header(conn, "cache-control", "private, no-store")
+
+    with {:ok, identity} <- Juegamuchachon.Games.authenticate(get_session(conn, :user_token)),
+         {:ok, _} <- Juegamuchachon.Games.authorize(identity, id),
+         true <- Juegamuchachon.GameRuntime.enabled?() do
+      render(conn, :show, match_id: id, user_id: identity.user_id)
+    else
+      _ -> conn |> put_status(:not_found) |> html("No disponible.")
+    end
+  end
+end

@@ -1,0 +1,147 @@
+defmodule Juegamuchachon.Games do
+  @moduledoc "Authenticated frozen-roster access and durable validated outcomes; never financial settlement."
+  import Ecto.Query
+  alias Juegamuchachon.{Accounts, Clock, Repo, Rooms}
+  alias Juegamuchachon.Games.{Contracts, InternalFixture}
+  alias Rooms.{Match, Participation, Room}
+
+  def authenticate(token) when is_binary(token) and byte_size(token) == 32 do
+    with true <- InternalFixture.enabled?(),
+         {user, _} <- Accounts.get_user_by_session_token(token),
+         true <- not is_nil(user.confirmed_at),
+         %Accounts.UserToken{id: id} <-
+           Repo.get_by(Accounts.UserToken, token: token, context: "session") do
+      {:ok, %{user_id: user.id, session_id: id}}
+    else
+      _ -> {:error, :unauthorized}
+    end
+  end
+
+  def authenticate(_), do: {:error, :unauthorized}
+
+  def authorize(%{user_id: user_id, session_id: session_id}, match_id) do
+    with true <- InternalFixture.enabled?(),
+         {:ok, _} <- Ecto.UUID.cast(match_id),
+         true <- valid_session?(user_id, session_id),
+         %Match{} = match <- Repo.get(Match, match_id),
+         true <-
+           Repo.exists?(
+             from p in Participation, where: p.match_id == ^match.id and p.user_id == ^user_id
+           ),
+         %Room{} = room <- Repo.get(Room, match.room_id),
+         true <- Contracts.valid?(match.contract, room) do
+      {:ok, match}
+    else
+      _ -> {:error, :unauthorized}
+    end
+  end
+
+  def authorize(_, _), do: {:error, :unauthorized}
+
+  def valid_session?(user, session) do
+    cutoff = DateTime.add(Clock.utc_now(), -14, :day)
+
+    Repo.exists?(
+      from t in Accounts.UserToken,
+        join: u in Accounts.User,
+        on: u.id == t.user_id,
+        where:
+          t.id == ^session and t.user_id == ^user and t.context == "session" and
+            t.inserted_at > ^cutoff and not is_nil(u.confirmed_at)
+    )
+  end
+
+  def roster(match_id),
+    do:
+      Repo.all(
+        from p in Participation,
+          where: p.match_id == ^match_id,
+          order_by: p.user_id,
+          select: p.user_id
+      )
+
+  @doc false
+  def claim(match_id, boot) do
+    Repo.transact(fn ->
+      match = Repo.one(from m in Match, where: m.id == ^match_id, lock: "FOR UPDATE")
+
+      with %Match{status: "running", runtime_boot_id: ^boot, runtime_instance_id: nil} <- match,
+           true <- not is_nil(boot),
+           room <- Repo.get!(Room, match.room_id),
+           true <- Contracts.valid?(match.contract, room),
+           roster = roster(match.id),
+           true <- length(roster) in 2..12 do
+        {:ok,
+         Repo.update!(Ecto.Changeset.change(match, runtime_instance_id: Ecto.UUID.generate()))}
+      else
+        _ -> {:error, :not_launchable}
+      end
+    end)
+  end
+
+  @doc "Only the claimed server instance may freeze a terminal result. Replays return the saved result."
+  def save_outcome(match_id, instance, outcome) do
+    Repo.transact(fn ->
+      match = Repo.one(from m in Match, where: m.id == ^match_id, lock: "FOR UPDATE")
+
+      with %Match{runtime_instance_id: ^instance} <- match,
+           true <- not is_nil(instance),
+           room <- Repo.get!(Room, match.room_id),
+           true <- Contracts.valid?(match.contract, room),
+           :ok <- Contracts.validate_outcome(outcome, match.contract, roster(match.id)) do
+        case match.status do
+          "running" ->
+            {:ok,
+             Repo.update!(
+               Ecto.Changeset.change(match,
+                 status: "pending_settlement",
+                 outcome: outcome,
+                 outcome_saved_at: Clock.utc_now()
+               )
+             )}
+
+          "pending_settlement" ->
+            if match.outcome == outcome, do: {:ok, match}, else: {:error, :outcome_conflict}
+
+          _ ->
+            {:error, :not_running}
+        end
+      else
+        _ -> {:error, :invalid_outcome}
+      end
+    end)
+  end
+
+  @doc false
+  def interrupted(match_id, instance) do
+    Repo.update_all(
+      from(m in Match,
+        where: m.id == ^match_id and m.runtime_instance_id == ^instance and m.status == "running"
+      ),
+      set: [status: "interrupted"]
+    )
+
+    :ok
+  end
+
+  def session_topic(id) when is_integer(id) do
+    secret = JuegamuchachonWeb.Endpoint.config(:secret_key_base)
+
+    "game_sessions:" <>
+      Base.url_encode64(:crypto.mac(:hmac, :sha256, secret, "game-session-v1:#{id}"),
+        padding: false
+      )
+  end
+
+  def disconnect_token(token) when is_binary(token) do
+    case Repo.get_by(Accounts.UserToken, token: token, context: "session") do
+      nil -> :ok
+      row -> disconnect_session(row.id)
+    end
+  end
+
+  def disconnect_token(_), do: :ok
+
+  def disconnect_session(id),
+    do: JuegamuchachonWeb.Endpoint.broadcast(session_topic(id), "disconnect", %{})
+end
