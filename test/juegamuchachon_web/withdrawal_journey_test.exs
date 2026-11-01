@@ -9,19 +9,23 @@ defmodule JuegamuchachonWeb.WithdrawalJourneyTest do
 
   defmodule FailureAdapter do
     def submit(_operation), do: {:error, :definitive_failure}
+    def reconcile(operation), do: submit(operation)
   end
 
   defmodule UncertainAdapter do
     def submit(operation), do: {:pending, operation.id}
+    def reconcile(operation), do: submit(operation)
   end
 
   defmodule BrokenAdapter do
     def submit(_operation), do: exit(:timeout)
+    def reconcile(operation), do: submit(operation)
   end
 
   defmodule MixedAdapter do
     def submit(%{amount_minor: 1} = op), do: {:pending, op.id}
     def submit(op), do: {:ok, op.id}
+    def reconcile(operation), do: submit(operation)
   end
 
   setup %{conn: conn} do

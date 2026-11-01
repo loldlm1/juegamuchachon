@@ -87,7 +87,7 @@ defmodule JuegamuchachonWeb.WalletLive do
           <ul class="space-y-3">
             <li :for={operation <- @operations}>
               <span>{kind_label(operation.kind)}</span>
-              · {Money.format(operation.amount_minor)} · {status_label(operation.status)}
+              · {Money.format(operation.amount_minor)} · {status_label(operation)}
               <small class="block">{operation.id}</small>
             </li>
           </ul>
@@ -106,8 +106,9 @@ defmodule JuegamuchachonWeb.WalletLive do
   defp kind_label("room_release"), do: "Liberación de reserva de entrada"
   defp kind_label("room_cancellation"), do: "Cancelación de sala"
   defp kind_label(_), do: "Movimiento de saldo de prueba"
-  defp status_label("pending"), do: "Pendiente"
-  defp status_label("completed"), do: "Completada"
-  defp status_label("failed"), do: "Fallida: reserva liberada"
+  defp status_label(%{status: "pending"}), do: "Pendiente"
+  defp status_label(%{status: "completed"}), do: "Completada"
+  defp status_label(%{status: "failed", kind: "recharge"}), do: "Fallida: sin acreditar saldo"
+  defp status_label(%{status: "failed"}), do: "Fallida: reserva liberada"
   defp status_label(_), do: "Pendiente de confirmación"
 end

@@ -41,9 +41,22 @@ defmodule JuegamuchachonWeb.WalletController do
 
     if RateLimit.allow?({:simulated_recharge, scope.user.id}, 20) do
       case Wallets.recharge(scope, attrs) do
-        {:ok, _} ->
+        {:ok, %{operation: %{status: "completed"}}} ->
           conn
           |> put_flash(:info, "Recarga simulada completada. No se transfirió dinero real.")
+          |> redirect(to: ~p"/saldo")
+
+        {:ok, %{operation: %{status: "pending"}}} ->
+          conn
+          |> put_flash(
+            :info,
+            "Recarga simulada pendiente. El saldo se acredita solo al confirmarse."
+          )
+          |> redirect(to: ~p"/saldo")
+
+        {:ok, %{operation: %{status: "failed"}}} ->
+          conn
+          |> put_flash(:error, "Recarga simulada fallida. No se acreditó saldo.")
           |> redirect(to: ~p"/saldo")
 
         {:error, :invalid_amount} ->
