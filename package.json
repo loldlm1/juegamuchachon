@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "test:e2e": "playwright test",
+    "test:wallet-restart": "node test/probes/wallet-restart.mjs",
     "test:e2e:install": "playwright install --only-shell chromium"
   },
   "devDependencies": {

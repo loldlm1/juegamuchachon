@@ -1,6 +1,5 @@
 defmodule JuegamuchachonWeb.WalletIntegrityTest do
   use ExUnit.Case, async: false
-  import Plug.Conn
   import Phoenix.ConnTest
   import Ecto.Query
   import JuegamuchachonWeb.ConnCase, only: [log_in_user: 2]
@@ -13,20 +12,23 @@ defmodule JuegamuchachonWeb.WalletIntegrityTest do
   setup do
     :ok = Sandbox.checkout(Repo, sandbox: false)
     user = user_fixture()
+    other = user_fixture()
+    user_ids = [user.id, other.id]
     conn = log_in_user(build_conn(), user)
+    other_conn = log_in_user(build_conn(), other)
 
     on_exit(fn ->
       Sandbox.unboxed_run(Repo, fn ->
         Repo.transact(fn ->
-          Repo.delete_all(from operation in Operation, where: operation.user_id == ^user.id)
-          Repo.delete_all(from wallet in Wallet, where: wallet.user_id == ^user.id)
-          Repo.delete!(Repo.get!(Accounts.User, user.id))
+          Repo.delete_all(from operation in Operation, where: operation.user_id in ^user_ids)
+          Repo.delete_all(from wallet in Wallet, where: wallet.user_id in ^user_ids)
+          Repo.delete_all(from account in Accounts.User, where: account.id in ^user_ids)
           {:ok, :cleaned}
         end)
       end)
     end)
 
-    {:ok, conn: conn}
+    {:ok, conn: conn, other_conn: other_conn, user_ids: user_ids}
   end
 
   test "duplicate HTTP requests on separate concurrent database connections credit once", %{
@@ -79,11 +81,32 @@ defmodule JuegamuchachonWeb.WalletIntegrityTest do
              ).rows
   end
 
+  test "different owners racing the same identity cannot both receive its credit", %{
+    conn: conn,
+    other_conn: other,
+    user_ids: ids
+  } do
+    id = Ecto.UUID.generate()
+    assert concurrent_requests([conn, other, conn, other], fn -> id end) == [302, 302, 302, 302]
+
+    total =
+      Repo.aggregate(
+        from(wallet in Wallet, where: wallet.user_id in ^ids),
+        :sum,
+        :available_minor
+      )
+
+    assert Decimal.equal?(total, Decimal.new(999))
+
+    assert Repo.aggregate(from(operation in Operation, where: operation.id == ^id), :count) == 1
+  end
+
   defp concurrent_requests(conn, id_fun) do
     parent = self()
+    requests = if is_list(conn), do: conn, else: List.duplicate(conn, 4)
 
     tasks =
-      for _ <- 1..4 do
+      for request_conn <- requests do
         id = id_fun.()
 
         Task.async(fn ->
@@ -97,7 +120,7 @@ defmodule JuegamuchachonWeb.WalletIntegrityTest do
               5_000 -> raise "concurrency barrier timed out"
             end
 
-            post(conn, "/saldo/recargas", %{
+            post(request_conn, "/saldo/recargas", %{
               "recharge" => %{"operation_id" => id, "amount" => "9,99"}
             }).status
           end)

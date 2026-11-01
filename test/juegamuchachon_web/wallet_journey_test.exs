@@ -1,8 +1,31 @@
 defmodule JuegamuchachonWeb.WalletJourneyTest do
   use JuegamuchachonWeb.ConnCase, async: false
   import Phoenix.LiveViewTest
+  import Ecto.Query
   import Juegamuchachon.AccountsFixtures
   alias Juegamuchachon.Repo
+
+  test "a valid recharge cannot overflow an existing wallet", %{conn: conn} do
+    user = user_fixture()
+    authed = log_in_user(conn, user)
+
+    post(authed, "/saldo/recargas", %{
+      "recharge" => %{"amount" => "90000000000,00", "operation_id" => Ecto.UUID.generate()}
+    })
+
+    rejected =
+      post(authed, "/saldo/recargas", %{
+        "recharge" => %{"amount" => "0,01", "operation_id" => Ecto.UUID.generate()}
+      })
+
+    assert Phoenix.Flash.get(rejected.assigns.flash, :error) =~ "Importe inválido"
+    assert get(authed, "/saldo") |> html_response(200) =~ "Bs 90.000.000.000,00"
+
+    assert Repo.aggregate(
+             from(op in Juegamuchachon.Wallets.Operation, where: op.user_id == ^user.id),
+             :count
+           ) == 1
+  end
 
   test "operation identity cannot be reused with another amount or owner", %{conn: conn} do
     authed = log_in_user(conn, user_fixture())
