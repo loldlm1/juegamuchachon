@@ -14,7 +14,7 @@ case "${E2E_INTERNAL_FIXTURE:-0}" in
   0) exec mix "$@" ;;
   1)
     # This explicit local test harness never changes a release's production gate.
-    fixture_setup='Application.put_env(:juegamuchachon, :environment, :test); Application.put_env(:juegamuchachon, :rooms_fixture_enabled, true);'
+    fixture_setup='Application.put_env(:juegamuchachon, :environment, :test); Application.put_env(:juegamuchachon, :rooms_fixture_enabled, true)'
     case "${1:-}" in
       phx.server)
         shift
