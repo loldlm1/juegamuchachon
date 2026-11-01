@@ -16,7 +16,7 @@ User amendment during execution: external staging email delivery and an operator
 | Tickets | State | Evidence / prerequisite gate |
 | --- | --- | --- |
 | T01 / #2 | Integrated; focused acceptance passed | `3abf549`: 7 ExUnit tests, browser smoke, local CSS/JS build; final cumulative coverage gate remains open |
-| T02 / #3 | Ready | T01 integrated and its focused acceptance rerun passed |
+| T02 / #3 | In progress | Backend at `f46618b`: 136 tests pass, coverage 86.09%; browser/review acceptance pending |
 | T03–T20 / #4–#21 | Waiting | Follow the manifest; unlock only after integrated prerequisite acceptance |
 
 ## TDD and verification
@@ -34,3 +34,13 @@ Record each behavior, test target, actual RED and GREEN results, coverage and ga
 - Independent review: restored the generated hidden-attribute handling for disconnect notices after finding a CSS visibility regression, translated the close label, and reran all 7 tests successfully at `efb911b` before integration. The future connected account browser journey must also exercise disconnect rendering.
 - Initial coverage: `bin/mix-local test --cover` ran 7 passing tests but exited 3 because measured overall coverage was **33.17%**, below the unchanged 80% target. Much of the unused generated form/component and framework scaffolding is not exercised by the first journey. This is an outstanding final verification requirement, not a passing coverage claim or a waived threshold. Do not add artificial tests merely to inflate it.
 - Initial PostgreSQL port configuration and dependency compilation failures were infrastructure setup failures, excluded from RED evidence. Upstream dependencies emit some Elixir 1.20 type/deprecation warnings during fresh compilation; application warnings-as-errors passed.
+
+### T02 — accounts (backend at `f46618b`; browser/review pending)
+
+- Journeys: register with current terms and explicit 18+ declaration; confirm email, log in/out, recover through a single-use email link, manage only the current account, and deny unconfirmed play. Test mail is isolated; external staging email remains explicitly deferred.
+- RED: `bin/mix-local test test/juegamuchachon_web/account_journey_test.exs` first executed 0/2 passing against missing routes, then 0/5 against generated auth missing consent, Spanish UI and eligibility. Subsequent executed public-workflow reproducers exposed HTTP 302 instead of quota 429; unlimited connected email-link requests; missing terms page; malformed-token and direct-password-change exceptions; token URLs and raw test session credentials in debug logs. Infrastructure/undefined-module failures while integrating the separate limiter are excluded from behavioral RED evidence.
+- GREEN: after merging limiter `d3a339c` via `524153e` and wiring connected guards at `f46618b`, `bin/mix-local test` passed **136/136**. These include 11 focused limiter cases, registration/consent validation, confirmation and token reuse, malformed requests, unconfirmed play, recent-auth password gates, logout/session invalidation and token-log rejection. Generated auth regression tests were preserved and their presentation assertions translated with the Spanish UI.
+- `MIX_ENV=test bin/mix-local compile --warnings-as-errors`, formatting and diff whitespace checks passed. `bin/mix-local test --cover` passed at **86.09% overall** (Accounts 98.00%, UserAuth 98.15%, AccountGuards 82.76%, RateLimit 92.86%, AccountLimits 100%). The earlier cumulative coverage gap is resolved; later changes must retain the 80% gate. Unused generated component/macro branches remain the largest coverage gap.
+- Browser RED on `385b01e`: 3/3 failed on missing Spanish registration and English expired-link feedback. Worker is verifying normal registration/confirmation, logout/recovery/token replay and independent account settings through the dev-only isolated mailbox, without real delivery or fixture-account shortcuts. Final GREEN and integrated rerun are pending.
+- Rate limits are bounded to one application instance and reset on process restart. No shared/distributed limiter is claimed. PostgreSQL remains the authority for account/session data; ordinary request logging remains enabled while token-bearing paths and SQL parameter logging are suppressed. Query timing telemetry is retained.
+- Independent security/correctness review is in progress. No T03/T04/T16 prerequisite is treated as satisfied before that review and browser acceptance finish.

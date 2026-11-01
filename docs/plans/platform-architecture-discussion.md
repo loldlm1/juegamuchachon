@@ -14,9 +14,9 @@ The architecture, specification and 20-ticket breakdown were approved and publis
 - Integration branch: `spec/1-platform-foundation`.
 - Approved scope and acceptance: [specification](../specs/platform-foundation.md), [ticket index and execution graph](../tickets/platform-foundation/README.md), and [published manifest](../tickets/platform-foundation/manifest.json).
 - Acceptance evidence: [platform foundation evidence](../evidence/platform-foundation.md). Ticket readiness uses integrated, passing prerequisite evidence, even while GitHub issues remain open.
-- Current phase: T01 catalog integrated and accepted at the request/database/browser boundaries. Seven ExUnit tests and one browser smoke pass on integration commit `3abf549`; overall interim coverage is 33.17%, with the 80% final verification requirement still open. No staging acceptance has run.
+- Current phase: T02 backend integrated at `f46618b`: all 136 ExUnit tests pass and cumulative measured coverage is 86.09%, satisfying the 80% target. Account browser acceptance and independent security review remain in progress, so T02 dependents are still blocked. T01's catalog request/database/browser acceptance is recorded at `3abf549`. No staging acceptance has run.
 - Execution scope amendment: the user deferred external staging email delivery/provider/inbox acceptance on 2026-11-01. Preserve confirmation/recovery and isolated automated mail tests; do not require SMTP credentials or claim external delivery acceptance. This overrides T16's external-email criterion for this run without rewriting the published specification.
-- Next action: execute T02 account/consent/confirmation/recovery TDD. T03, T04 and T16 remain blocked until its integrated acceptance passes.
+- Next action: finish T02 browser registration/confirmation/recovery/isolation acceptance and review fixes, rerun affected checks, then unlock T03, T04 and T16.
 
 ## Requirements stated by the user
 
