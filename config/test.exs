@@ -1,4 +1,6 @@
 import Config
+
+config :juegamuchachon, :game_recovery_enabled, false
 config :juegamuchachon, :payment_worker_enabled, false
 config :juegamuchachon, :settlement_worker_enabled, false
 

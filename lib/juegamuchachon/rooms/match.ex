@@ -8,6 +8,9 @@ defmodule Juegamuchachon.Rooms.Match do
     field :capacity_minor, :integer
     field :financial_receipt, :map
     field :settled_at, :utc_datetime
+    field :refunded_at, :utc_datetime
+    field :recovery_last_attempt_at, :utc_datetime_usec
+    field :recovery_error, :string
     field :settlement_last_attempt_at, :utc_datetime_usec
     field :settlement_error, :string
     field :started_at, :utc_datetime

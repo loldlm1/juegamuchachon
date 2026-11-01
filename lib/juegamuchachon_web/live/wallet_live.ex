@@ -87,7 +87,7 @@ defmodule JuegamuchachonWeb.WalletLive do
           <ul class="space-y-3">
             <li :for={operation <- @operations}>
               <span>{kind_label(operation.kind)}</span>
-              <span :if={operation.kind != "match_settlement"}> · {Money.format(
+              <span :if={operation.kind not in ["match_settlement", "match_refund"]}> · {Money.format(
                 operation.amount_minor
               )} · {status_label(operation)}</span>
               <span :if={operation.kind == "match_settlement" && @settlements[operation.id]}>
@@ -99,6 +99,14 @@ defmodule JuegamuchachonWeb.WalletLive do
                 <.link href={~p"/partidas/#{@settlements[operation.id]["match_id"]}/resultado"}>Ver resultado y comisión</.link>
               </span>
               <small class="block">{operation.id}</small>
+              <span :if={operation.kind == "match_refund" && @settlements[operation.id]}>
+                · Entrada ya comprometida {Money.format(operation.amount_minor)} · Reembolso {Money.format(
+                  @settlements[operation.id]["refund_minor"]
+                )} · Beneficio neto de una partida {Money.format(
+                  @settlements[operation.id]["net_minor"]
+                )} ·
+                <.link href={~p"/partidas/#{@settlements[operation.id]["match_id"]}/resultado"}>Ver resultado</.link>
+              </span>
             </li>
           </ul>
         </section>
@@ -108,6 +116,7 @@ defmodule JuegamuchachonWeb.WalletLive do
   end
 
   defp kind_label("match_settlement"), do: "Liquidación de entrada"
+  defp kind_label("match_refund"), do: "Reembolso de entrada"
   defp kind_label("recharge"), do: "Recarga simulada"
   defp kind_label("withdrawal"), do: "Retiro simulado"
   defp kind_label("withdrawal_completion"), do: "Retiro simulado completado"

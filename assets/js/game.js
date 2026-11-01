@@ -18,7 +18,7 @@ function mountGame() {
   let disposed = false, sequence = 0, inFlight = false, queued = null, running = false
   const disable = value => buttons.forEach(button => {button.disabled = value})
   function disconnected() {
-    if(disposed || ['pending_settlement', 'settled', 'interrupted'].includes(root.dataset.status)) return
+    if(disposed || ['pending_settlement', 'settled', 'interrupted', 'refunded'].includes(root.dataset.status)) return
     running = false; inFlight = false; queued = null; disable(true)
     root.dataset.status = 'connecting'
     status.textContent = 'Conexión interrumpida. Recuperando el estado del servidor…'
@@ -50,6 +50,11 @@ function mountGame() {
       running = false; queued = null; disable(true); root.dataset.status = state.status
       status.textContent = state.status === 'settled' ? 'Partida liquidada una vez. Consulta tu Premio y beneficio neto.' : 'Resultado guardado. Liquidación pendiente.'
       stateText.textContent = state.outcome.players.map(p => `Participante ${p.user_id}: puesto ${p.rank}, puntos ${p.score}`).join(' · ')
+      channel.leave(); socket.disconnect()
+    } else if(state.status === 'refunded') {
+      running = false; queued = null; disable(true); root.dataset.status = 'refunded'
+      status.textContent = 'Partida anulada. Reembolso completado. Consulta tu resultado.'
+      stateText.textContent = 'La Entrada se reintegró completa. No se reanuda la partida parcial.'
       channel.leave(); socket.disconnect()
     } else if(state.status === 'interrupted') {
       running = false; disable(true); root.dataset.status = 'interrupted'

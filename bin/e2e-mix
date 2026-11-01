@@ -19,13 +19,23 @@ case "${E2E_INTERNAL_FIXTURE:-0}" in
       phx.server)
         shift
         [[ $# == 0 ]] || { echo "Unexpected E2E server arguments." >&2; exit 1; }
+        case "${E2E_SETTLEMENT_WORKER:-1}" in
+          1) fixture_settlement=true ;;
+          0) fixture_settlement=false ;;
+          *) echo "E2E_SETTLEMENT_WORKER must be0 or1." >&2; exit 1 ;;
+        esac
+        case "${E2E_RECOVERY:-1}" in
+          1) fixture_recovery=true ;;
+          0) fixture_recovery=false ;;
+          *) echo "E2E_RECOVERY must be0 or1." >&2; exit 1 ;;
+        esac
         export PHX_SERVER=true
-        exec mix run --no-start --no-halt -e "$fixture_setup; Application.put_env(:juegamuchachon, :rooms_runtime_enabled, true); Application.put_env(:juegamuchachon, :game_runtime_enabled, true); Application.put_env(:juegamuchachon, :settlement_worker_enabled, true); {:ok, _} = Application.ensure_all_started(:juegamuchachon)"
+        exec mix run --no-start --no-halt -e "$fixture_setup; Application.put_env(:juegamuchachon, :rooms_runtime_enabled, true); Application.put_env(:juegamuchachon, :game_runtime_enabled, true); Application.put_env(:juegamuchachon, :settlement_worker_enabled, $fixture_settlement); Application.put_env(:juegamuchachon, :game_recovery_enabled, $fixture_recovery); {:ok, _} = Application.ensure_all_started(:juegamuchachon)"
         ;;
       run)
         shift
         export PHX_SERVER=false
-        exec mix run --no-start -e "$fixture_setup; Application.put_env(:juegamuchachon, :rooms_runtime_enabled, false); Application.put_env(:juegamuchachon, :game_runtime_enabled, false); Application.put_env(:juegamuchachon, :settlement_worker_enabled, false); Application.put_env(:juegamuchachon, :payment_worker_enabled, false); {:ok, _} = Application.ensure_all_started(:juegamuchachon)" "$@"
+        exec mix run --no-start -e "$fixture_setup; Application.put_env(:juegamuchachon, :rooms_runtime_enabled, false); Application.put_env(:juegamuchachon, :game_runtime_enabled, false); Application.put_env(:juegamuchachon, :game_recovery_enabled, false); Application.put_env(:juegamuchachon, :settlement_worker_enabled, false); Application.put_env(:juegamuchachon, :payment_worker_enabled, false); {:ok, _} = Application.ensure_all_started(:juegamuchachon)" "$@"
         ;;
       *) exec mix "$@" ;;
     esac

@@ -19,9 +19,31 @@ defmodule Juegamuchachon.GameRuntime do
   end
 
   def launch(id) do
-    if enabled?(), do: GenServer.call(GameRuntime.Manager, {:launch, id}), else: :ok
+    if enabled?() do
+      case GenServer.call(GameRuntime.Manager, {:launch, id}) do
+        :ok ->
+          :ok
+
+        error ->
+          failed_launch(id)
+          error
+      end
+    else
+      :ok
+    end
   catch
-    :exit, _ -> {:error, :unavailable}
+    :exit, _ ->
+      failed_launch(id)
+      {:error, :unavailable}
+  end
+
+  defp failed_launch(id) do
+    Games.unclaimed_interrupted(id)
+    Juegamuchachon.Recovery.Worker.wake()
+  rescue
+    _ ->
+      if pid = Process.whereis(GameRuntime.Manager), do: send(pid, {:retry_unclaimed, id})
+      :pending
   end
 
   def pid(id) do
@@ -47,6 +69,13 @@ defmodule Juegamuchachon.GameRuntime do
            %{
              "status" => "settled",
              "outcome" => match.outcome,
+             "receipt" => Juegamuchachon.Settlements.owner_receipt(match, identity.user_id)
+           }}
+
+        {"refunded", _} ->
+          {:ok,
+           %{
+             "status" => "refunded",
              "receipt" => Juegamuchachon.Settlements.owner_receipt(match, identity.user_id)
            }}
 

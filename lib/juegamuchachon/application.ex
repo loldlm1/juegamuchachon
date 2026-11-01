@@ -16,6 +16,7 @@ defmodule Juegamuchachon.Application do
       {Phoenix.PubSub, name: Juegamuchachon.PubSub},
       Juegamuchachon.Rooms.Runtime,
       Juegamuchachon.GameRuntime.Supervisor,
+      Juegamuchachon.Recovery.Worker,
       Juegamuchachon.Settlements.Worker,
       Juegamuchachon.Payments.Worker,
       # Start a worker by calling: Juegamuchachon.Worker.start_link(arg)
