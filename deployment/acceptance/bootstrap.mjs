@@ -45,14 +45,14 @@ export async function enroll(page){
 // The caller supplies only a fixed-command private operator and private-file
 // reader. Local A/B uses a Chromium-only loopback mapping; target uses trusted
 // public HTTPS. Neither path changes host DNS, forwarding headers or app gates.
-export async function bootstrap({browser,access,runId,operator,readManifest,statePath,localFixture=false,promote=true}){
+export async function bootstrap({browser,access,runId,operator,readManifest,statePath,localFixture=false,promote=true,onPage=()=>{}}){
   validate({access,runId,localFixture});
   const contexts=[],pages=[],names=['owner','one','two'];let phase='registration';
   const state={schema:'jm-acceptance-owner-v1',origin:access.url,runId,actors:names.map(name=>({name,email:`acceptance-${name}-${runId}@example.test`,password:randomBytes(24).toString('base64url')})),ownership:{schema:'jm-verification-v1',run_id:runId,rooms:[],payments:[]}};
   try{
     for(const actor of state.actors){
       const context=await actorContext(browser,access,{localFixture});contexts.push(context);
-      const page=await context.newPage();pages.push(page);
+      const page=await context.newPage();pages.push(page);onPage(page);
       await page.goto('/users/register');await waitConnected(page);
       await expect(page.locator('input[name="user[terms_version]"]')).toHaveValue('2026-11-01');
       await expect(page.getByLabel('Acepto los términos',{exact:true})).not.toBeChecked();
