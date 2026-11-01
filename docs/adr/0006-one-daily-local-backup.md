@@ -1,0 +1,3 @@
+# Keep one daily local backup for the simulation release
+
+The user explicitly chose one retained production database backup on the same VPS, refreshed daily without a history of copies or any cloud/external-storage prerequisite, to keep the initial simulation-only release simple and within the existing budget. Create and check a temporary candidate in the backup directory before replacing the previous successful file on the same filesystem; a failed job must preserve that previous copy. The backup shares the VPS's storage failure risk, provides no older restore point after replacement, and does not establish recovery from losing the host or disk.
