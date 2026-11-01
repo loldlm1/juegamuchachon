@@ -1,15 +1,9 @@
 defmodule JuegamuchachonWeb.Endpoint do
   use Phoenix.Endpoint, otp_app: :juegamuchachon
 
-  # The session will be stored in the cookie and signed,
-  # this means its contents can be read but not tampered with.
-  # Set :encryption_salt if you would also like to encrypt it.
-  @session_options [
-    store: :cookie,
-    key: "_juegamuchachon_key",
-    signing_salt: "IseIdWNK",
-    same_site: "Lax"
-  ]
+  # Resolve the same host-only session configuration for HTTP and sockets at
+  # runtime, so staging and production use one immutable release artifact.
+  @session_options {JuegamuchachonWeb.CookieConfig, :session_options, []}
 
   socket "/live", Phoenix.LiveView.Socket,
     websocket: [connect_info: [:peer_data, session: @session_options], max_frame_size: 65_536],
@@ -54,8 +48,13 @@ defmodule JuegamuchachonWeb.Endpoint do
 
   plug Plug.MethodOverride
   plug Plug.Head
-  plug Plug.Session, @session_options
+  plug :runtime_session
   plug JuegamuchachonWeb.Router
+
+  defp runtime_session(conn, _opts) do
+    options = JuegamuchachonWeb.CookieConfig.session_options()
+    Plug.Session.call(conn, Plug.Session.init(options))
+  end
 
   # Avoid recording authentication links in the HTTP request line. Parameter
   # filtering alone cannot redact path segments. Normal requests still log.

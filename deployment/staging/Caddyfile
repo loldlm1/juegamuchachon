@@ -1,0 +1,20 @@
+{
+	admin off
+	servers {
+		protocols h1 h2
+	}
+}
+
+juegamuchachon-staging.duckdns.org {
+	basic_auth {
+		{$STAGING_BASIC_USER} {$STAGING_BASIC_HASH}
+	}
+	header {
+		X-Robots-Tag "noindex, nofollow, noarchive"
+		Strict-Transport-Security "max-age=15552000"
+		-Server
+	}
+	reverse_proxy app:4000 {
+		header_up -Authorization
+	}
+}

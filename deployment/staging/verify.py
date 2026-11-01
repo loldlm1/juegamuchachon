@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Verify the real staging TLS/access boundary without printing credentials."""
+import base64
+from http.cookies import SimpleCookie
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import socket
+import ssl
+import subprocess
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+class Assets(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.paths = []
+
+    def handle_starttag(self, tag, attributes):
+        attributes = dict(attributes)
+        path = attributes.get("src") if tag == "script" else attributes.get("href") if tag == "link" and attributes.get("rel") == "stylesheet" else None
+        if path:
+            self.paths.append(path)
+
+
+def main():
+    if not __debug__:
+        raise SystemExit("Run staging verification without Python optimization.")
+    if len(sys.argv) != 3:
+        raise SystemExit("Usage: verify.py PRIVATE_ACCESS_JSON EXPECTED_SOURCE_REVISION")
+    access_path = Path(sys.argv[1])
+    if access_path.stat().st_mode & 0o077:
+        raise SystemExit("Access credentials must be private (mode0600).")
+    access = json.loads(access_path.read_text())
+    base = access["url"]
+    if base != "https://juegamuchachon-staging.duckdns.org":
+        raise SystemExit("This verifier supports only the approved staging hostname.")
+
+    authorization = "Basic " + base64.b64encode(
+        (access["username"] + ":" + access["password"]).encode()
+    ).decode()
+    context = ssl.create_default_context()
+    opener = urllib.request.build_opener(NoRedirect(), urllib.request.HTTPSHandler(context=context))
+
+    def fetch(path, authenticated=True):
+        headers = {"Authorization": authorization} if authenticated else {}
+        request = urllib.request.Request(base + path, headers=headers)
+        try:
+            response = opener.open(request, timeout=20)
+        except urllib.error.HTTPError as error:
+            response = error
+        return response.code, response.headers, response.read().decode(errors="replace")
+
+    unauthenticated, _, _ = fetch("/", False)
+    assert unauthenticated == 401, "Staging must require independent access authentication."
+    health_code, _, health_body = fetch("/health")
+    health = json.loads(health_body)
+    assert health_code == 200 and health["status"] == "ok"
+    assert health["environment"] == "staging"
+    assert health["revision"] == sys.argv[2], "The target is not running the tested source revision."
+    code, _, catalog = fetch("/")
+    assert code == 200
+    for text in ["Catálogo de juegos", "Juego personalizado", "Saldo de prueba", "No disponible"]:
+        assert text in catalog, "Expected Spanish simulation-only catalog."
+    assets = Assets()
+    assets.feed(catalog)
+    assert assets.paths, "Expected local CSS and JavaScript."
+    for path in assets.paths:
+        assert path.startswith("/") and not path.startswith("//"), "External asset source is unexpected."
+        assert fetch(path)[0] == 200, "A release asset is unavailable."
+
+    code, headers, registration = fetch("/users/register")
+    assert code == 200
+    for text in ["Crear cuenta", "Acepto los términos", "Declaro que tengo 18 años o más"]:
+        assert text in registration
+    cookies = SimpleCookie()
+    for header in headers.get_all("Set-Cookie", []):
+        cookies.load(header)
+    session = cookies.get("__Host-jm_staging_session")
+    assert session and session["secure"] and session["httponly"]
+    assert session["path"] == "/" and not session["domain"] and session["samesite"] == "Lax"
+    settings_code, settings_headers, _ = fetch("/users/settings")
+    assert settings_code == 302 and settings_headers["Location"] == "/users/log-in"
+    assert fetch("/users/log-in/enlace-invalido")[0] == 302
+    assert fetch("/dev/mailbox")[0] == 404, "Development mailbox must be absent from releases."
+
+    host = urllib.parse.urlparse(base).hostname
+    with socket.create_connection((host, 443), timeout=10) as connection:
+        with context.wrap_socket(connection, server_hostname=host) as tls:
+            certificate = tls.getpeercert()
+            tls_version = tls.version()
+    tcp_observations = {}
+    for port in [4000, 5432, 65534]:
+        try:
+            connection = socket.create_connection((host, port), timeout=2)
+        except OSError:
+            tcp_observations[str(port)] = "not connected"
+            continue
+        connection.close()
+        tcp_observations[str(port)] = "handshake completed"
+
+    # Some network paths acknowledge SYNs even for an unused negative-control
+    # port. Always verify the actual host listeners and Docker publications;
+    # a successful handshake alone cannot identify an exposed service.
+    host_probe = """
+import json, subprocess
+containers = json.loads(subprocess.check_output([
+    'docker', 'inspect', 'juegamuchachon-staging-app-1', 'juegamuchachon-staging-db-1'
+], text=True))
+listeners = subprocess.check_output([
+    'ss', '-H', '-lnt', '( sport = :4000 or sport = :5432 )'
+], text=True).strip()
+print(json.dumps({
+    'published_ports': {item['Name']: item['HostConfig']['PortBindings'] for item in containers},
+    'private_port_host_listeners': bool(listeners)
+}))
+"""
+    host_isolation = json.loads(subprocess.check_output([
+        "ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes",
+        "-o", "ForwardAgent=no", "root@82.39.186.45", "python3 -"
+    ], input=host_probe, text=True, timeout=30))
+    assert not host_isolation["private_port_host_listeners"], "A private port has a host listener."
+    assert all(not ports for ports in host_isolation["published_ports"].values()), "An app/database port is published."
+    if tcp_observations["65534"] == "not connected":
+        assert all(tcp_observations[str(port)] == "not connected" for port in [4000, 5432]), "A private port accepts external connections."
+
+    print(json.dumps({
+        "host": host, "tls_version": tls_version,
+        "certificate_not_before": certificate["notBefore"],
+        "certificate_not_after": certificate["notAfter"],
+        "independent_access_status": unauthenticated,
+        "health": health, "catalog": "Spanish and simulation-only",
+        "local_assets_checked": len(assets.paths),
+        "account_screen": "Spanish consent and secure host-only staging session",
+        "private_settings": "anonymous request rejected",
+        "development_mailbox": "not exposed",
+        "private_ports": host_isolation,
+        "external_tcp_handshake_observations": tcp_observations,
+        "tcp_probe_limit": "A connected unused control port makes handshake-only exposure inference inconclusive.",
+        "external_mail_delivery": "deferred; not tested",
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()

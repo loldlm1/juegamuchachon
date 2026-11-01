@@ -7,22 +7,12 @@ defmodule JuegamuchachonWeb.UserAuth do
   alias Juegamuchachon.Accounts
   alias Juegamuchachon.Accounts.Scope
 
-  # Make the remember me cookie valid for 14 days. This should match
-  # the session validity setting in UserToken.
-  @max_cookie_age_in_days 14
-  @remember_me_cookie "_juegamuchachon_web_user_remember_me"
-  @remember_me_options [
-    sign: true,
-    max_age: @max_cookie_age_in_days * 24 * 60 * 60,
-    same_site: "Lax"
-  ]
-
   # How old the session token should be before a new one is issued. When a request is made
   # with a session token older than this value, then a new session token will be created
   # and the session and remember-me cookies (if set) will be updated with the new token.
   # Lowering this value will result in more tokens being created by active users. Increasing
   # it will result in less time before a session token expires for a user to get issued a new
-  # token. This can be set to a value greater than `@max_cookie_age_in_days` to disable
+  # token. This can be set to a value greater than the 14-day cookie validity to disable
   # the reissuing of tokens completely.
   @session_reissue_age_in_days 7
 
@@ -56,7 +46,10 @@ defmodule JuegamuchachonWeb.UserAuth do
 
     conn
     |> renew_session(nil)
-    |> delete_resp_cookie(@remember_me_cookie, @remember_me_options)
+    |> delete_resp_cookie(
+      JuegamuchachonWeb.CookieConfig.remember_me_cookie(),
+      JuegamuchachonWeb.CookieConfig.remember_me_options()
+    )
     |> redirect(to: ~p"/")
   end
 
@@ -80,9 +73,9 @@ defmodule JuegamuchachonWeb.UserAuth do
     if token = get_session(conn, :user_token) do
       {token, conn}
     else
-      conn = fetch_cookies(conn, signed: [@remember_me_cookie])
+      conn = fetch_cookies(conn, signed: [JuegamuchachonWeb.CookieConfig.remember_me_cookie()])
 
-      if token = conn.cookies[@remember_me_cookie] do
+      if token = conn.cookies[JuegamuchachonWeb.CookieConfig.remember_me_cookie()] do
         {token, conn |> put_token_in_session(token) |> put_session(:user_remember_me, true)}
       else
         nil
@@ -160,7 +153,11 @@ defmodule JuegamuchachonWeb.UserAuth do
   defp write_remember_me_cookie(conn, token) do
     conn
     |> put_session(:user_remember_me, true)
-    |> put_resp_cookie(@remember_me_cookie, token, @remember_me_options)
+    |> put_resp_cookie(
+      JuegamuchachonWeb.CookieConfig.remember_me_cookie(),
+      token,
+      JuegamuchachonWeb.CookieConfig.remember_me_options()
+    )
   end
 
   defp put_token_in_session(conn, token) do
