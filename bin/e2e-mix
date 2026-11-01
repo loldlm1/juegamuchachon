@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ -f .env.dev ]]; then
+  set -a
+  source .env.dev
+  set +a
+fi
+export MIX_ENV=dev
+export PGDATABASE="${E2E_DATABASE:-juegamuchachon_e2e}"
+case "$PGDATABASE" in
+  juegamuchachon_e2e*) ;;
+  *) echo "Browser setup requires an isolated juegamuchachon_e2e database." >&2; exit 1 ;;
+esac
+exec mix "$@"

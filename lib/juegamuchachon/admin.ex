@@ -1,0 +1,246 @@
+defmodule Juegamuchachon.Admin do
+  @moduledoc "Owner provisioning and database-backed administrator second-factor sessions."
+  import Ecto.Query
+  alias Juegamuchachon.{Accounts, Clock, Repo}
+  alias Juegamuchachon.Accounts.{User, UserToken}
+  alias Juegamuchachon.Admin.{Credential, Secret}
+
+  @enrollment_seconds 300
+  @proof_seconds 1_200
+
+  @doc "Operator-only setup operation. It is never routed through the web application."
+  def promote_owner(email) when is_binary(email) and byte_size(email) in 1..160 do
+    Repo.transact(fn ->
+      case Repo.one(from u in User, where: u.email == ^email, lock: "FOR UPDATE") do
+        nil ->
+          {:error, :not_found}
+
+        %User{confirmed_at: nil} ->
+          {:error, :unconfirmed}
+
+        %User{role: :admin} = user ->
+          {:ok, user}
+
+        user ->
+          changeset =
+            user
+            |> Ecto.Changeset.change(role: :admin)
+            |> Ecto.Changeset.unique_constraint(:role, name: :users_single_admin)
+
+          case Repo.update(changeset) do
+            {:ok, owner} -> {:ok, owner}
+            {:error, _} -> {:error, :owner_already_assigned}
+          end
+      end
+    end)
+  end
+
+  def promote_owner(_email), do: {:error, :invalid_email}
+
+  @doc "Resolves only an existing normal login token, never a client-selected account ID."
+  def session_id(token) when is_binary(token) and byte_size(token) == 32 do
+    Repo.one(
+      from t in UserToken, where: t.token == ^token and t.context == "session", select: t.id
+    )
+  end
+
+  def session_id(_token), do: nil
+
+  @doc "Fresh role, normal-session and MFA checks for each protected boundary."
+  def session_status(id) when is_integer(id) do
+    query =
+      from t in UserToken,
+        join: u in assoc(t, :user),
+        left_join: c in Credential,
+        on: c.user_id == u.id,
+        where: t.id == ^id and t.context == "session",
+        where: t.inserted_at > ago(14, "day"),
+        select: {u, t, c}
+
+    case Repo.one(query) do
+      nil ->
+        {:error, :unauthenticated}
+
+      {%User{role: role}, _token, _credential} when role != :admin ->
+        {:error, :forbidden}
+
+      {%User{confirmed_at: nil}, _token, _credential} ->
+        {:error, :unconfirmed}
+
+      {user, token, credential} ->
+        user = %{user | authenticated_at: token.authenticated_at}
+        session = %{id: token.id, user: user, credential: credential}
+
+        if Accounts.sudo_mode?(user) do
+          state =
+            cond do
+              is_nil(credential) or is_nil(credential.activated_at) -> :enroll
+              valid_proof?(token, credential) -> :verified
+              true -> :challenge
+            end
+
+          {:ok, session, state}
+        else
+          {:error, :reauthenticate}
+        end
+    end
+  end
+
+  def session_status(_id), do: {:error, :unauthenticated}
+
+  defp valid_proof?(token, credential) do
+    now = Clock.utc_now()
+
+    token.mfa_version == credential.version and not is_nil(token.mfa_verified_at) and
+      DateTime.compare(token.mfa_verified_at, now) != :gt and
+      DateTime.after?(token.mfa_verified_at, DateTime.add(now, -@proof_seconds, :second))
+  end
+
+  @doc "Reads an unexpired enrollment belonging to this login session only."
+  def enrollment(session_id) do
+    with {:ok, %{credential: credential} = session, :enroll} <- session_status(session_id),
+         true <- pending_for?(credential, session_id),
+         {:ok, secret} <- Secret.decrypt(session.user.id, credential.secret_ciphertext) do
+      {:ok, secret}
+    else
+      {:error, reason} -> {:error, reason}
+      _ -> {:error, :no_pending_enrollment}
+    end
+  end
+
+  @doc "Starts one five-minute enrollment tied to the current fresh normal login."
+  def begin_enrollment(session_id) do
+    locked_session(session_id, fn session, state ->
+      cond do
+        state != :enroll ->
+          {:error, :already_enrolled}
+
+        pending_for?(session.credential, session_id) ->
+          Secret.decrypt(session.user.id, session.credential.secret_ciphertext)
+
+        pending?(session.credential) ->
+          {:error, :enrollment_in_progress}
+
+        true ->
+          secret = NimbleTOTP.secret()
+
+          with {:ok, ciphertext} <- Secret.encrypt(session.user.id, secret),
+               {:ok, _credential} <-
+                 (session.credential || %Credential{user_id: session.user.id})
+                 |> Ecto.Changeset.change(
+                   secret_ciphertext: ciphertext,
+                   enrollment_session_id: session_id,
+                   enrollment_expires_at:
+                     DateTime.add(Clock.utc_now(), @enrollment_seconds, :second)
+                 )
+                 |> Repo.insert_or_update() do
+            {:ok, secret}
+          end
+      end
+    end)
+  end
+
+  @doc "Activates the authenticator once and reveals newly generated recovery codes once."
+  def confirm_enrollment(session_id, code) do
+    locked_session(session_id, fn session, state ->
+      credential = session.credential
+
+      with true <- state == :enroll and pending_for?(credential, session_id),
+           {:ok, secret} <- Secret.decrypt(session.user.id, credential.secret_ciphertext),
+           {:ok, step} <- valid_step(secret, code, credential.last_totp_step) do
+        codes =
+          Enum.map(1..8, fn _ -> Base.encode32(:crypto.strong_rand_bytes(16), padding: false) end)
+
+        hashes = Enum.map(codes, &:crypto.hash(:sha256, &1))
+        now = Clock.utc_now()
+        version = credential.version + 1
+
+        with {:ok, _credential} <-
+               credential
+               |> Ecto.Changeset.change(
+                 activated_at: now,
+                 last_totp_step: step,
+                 version: version,
+                 recovery_code_hashes: hashes,
+                 enrollment_session_id: nil,
+                 enrollment_expires_at: nil
+               )
+               |> Repo.update(),
+             :ok <- record_proof(session_id, version, now) do
+          {:ok, codes}
+        end
+      else
+        {:error, reason} -> {:error, reason}
+        _ -> {:error, :invalid_enrollment}
+      end
+    end)
+  end
+
+  @doc "Consumes an unused TOTP period and grants this existing login session MFA access."
+  def verify_code(session_id, code) do
+    locked_session(session_id, fn session, state ->
+      credential = session.credential
+
+      with true <- state in [:challenge, :verified],
+           {:ok, secret} <- Secret.decrypt(session.user.id, credential.secret_ciphertext),
+           {:ok, step} <- valid_step(secret, code, credential.last_totp_step),
+           {:ok, _credential} <-
+             credential |> Ecto.Changeset.change(last_totp_step: step) |> Repo.update(),
+           :ok <- record_proof(session_id, credential.version, Clock.utc_now()) do
+        {:ok, :verified}
+      else
+        {:error, reason} -> {:error, reason}
+        _ -> {:error, :not_enrolled}
+      end
+    end)
+  end
+
+  defp record_proof(session_id, version, now) do
+    case Repo.update_all(from(t in UserToken, where: t.id == ^session_id),
+           set: [mfa_verified_at: now, mfa_version: version]
+         ) do
+      {1, _} -> :ok
+      _ -> {:error, :unauthenticated}
+    end
+  end
+
+  defp pending_for?(%Credential{enrollment_session_id: id} = credential, id),
+    do: pending?(credential)
+
+  defp pending_for?(_credential, _session_id), do: false
+
+  defp pending?(%Credential{activated_at: nil, enrollment_expires_at: %DateTime{} = expires}),
+    do: DateTime.after?(expires, Clock.utc_now())
+
+  defp pending?(_credential), do: false
+
+  # Accept the current and immediately previous 30-second period. Track the
+  # matched period, including enrollment, so grace cannot permit replay.
+  defp valid_step(secret, code, last_step) when is_binary(code) and byte_size(code) == 6 do
+    now = DateTime.to_unix(Clock.utc_now())
+    since = if last_step < 0, do: nil, else: last_step * 30
+
+    case Enum.find([now, now - 30], &NimbleTOTP.valid?(secret, code, time: &1, since: since)) do
+      nil -> {:error, :invalid_code}
+      matched_time -> {:ok, Integer.floor_div(matched_time, 30)}
+    end
+  end
+
+  defp valid_step(_secret, _code, _last_step), do: {:error, :invalid_code}
+
+  defp locked_session(id, fun) when is_integer(id) do
+    Repo.transact(fn ->
+      with %UserToken{user_id: user_id} <- Repo.get(UserToken, id),
+           %User{} <- Repo.one(from u in User, where: u.id == ^user_id, lock: "FOR UPDATE"),
+           %UserToken{} <- Repo.one(from t in UserToken, where: t.id == ^id, lock: "FOR UPDATE"),
+           {:ok, session, state} <- session_status(id) do
+        fun.(session, state)
+      else
+        {:error, reason} -> {:error, reason}
+        _ -> {:error, :unauthenticated}
+      end
+    end)
+  end
+
+  defp locked_session(_id, _fun), do: {:error, :unauthenticated}
+end

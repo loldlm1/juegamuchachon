@@ -4,6 +4,7 @@ defmodule Juegamuchachon.Accounts.User do
 
   schema "users" do
     field :email, :string
+    field :role, Ecto.Enum, values: [:player, :admin], default: :player
     field :password, :string, virtual: true, redact: true
     field :hashed_password, :string, redact: true
     field :confirmed_at, :utc_datetime
