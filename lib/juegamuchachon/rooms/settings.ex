@@ -4,6 +4,7 @@ defmodule Juegamuchachon.Rooms.Settings do
   @primary_key {:id, :integer, autogenerate: false}
   schema "room_settings" do
     field :max_active_rooms, :integer, default: 2
+    field :practice_enabled, :boolean, default: true
     field :min_players, :integer, default: 2
     field :max_players, :integer, default: 12
     field :entry_minor, :integer, default: 1000
