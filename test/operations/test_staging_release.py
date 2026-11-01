@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 import os
+import signal
 from pathlib import Path
 import subprocess
 import sys
@@ -327,6 +328,35 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(state['current']['manifest'], self.artifacts[1][0])
         self.assertFalse(state['current']['known_good'])
         self.assertEqual(state['previous'][0]['manifest'], self.artifacts[0][0])
+
+
+class DrainCleanupTests(unittest.TestCase):
+    def test_closed_child_stdin_preserves_guard_loss_and_closes_all_streams(self):
+        process = subprocess.Popen(
+            [sys.executable, '-c', 'import os,time; os.close(0); print("READY",flush=True); time.sleep(30)'],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+        guard = DrainGuard([], [])
+        guard.process = process
+        try:
+            self.assertEqual(process.stdout.readline(), b'READY\n')
+            with self.assertRaisesRegex(ReleaseError, 'drain_guard_lost'):
+                try: raise ReleaseError('drain_guard_lost')
+                finally: guard.close()
+            self.assertIsNotNone(process.poll())
+            self.assertTrue(process.stdin.closed)
+            self.assertTrue(process.stdout.closed)
+            self.assertIsNone(guard.process)
+            guard.close()
+        finally:
+            if process.poll() is None:
+                os.killpg(process.pid, signal.SIGKILL)
+            process.wait(timeout=5)
+            for stream in [process.stdin, process.stdout]:
+                if stream:
+                    try: stream.close()
+                    except OSError: pass
 
 
 class PostgreSQLDrainTests(unittest.TestCase):

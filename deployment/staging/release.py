@@ -279,8 +279,10 @@ class DrainGuard:
             except (OSError, subprocess.SubprocessError):
                 kill_group(process); process.wait(timeout=5)
             finally:
-                if process.stdin: process.stdin.close()
-                if process.stdout: process.stdout.close()
+                for stream in [process.stdin, process.stdout]:
+                    if stream:
+                        try: stream.close()
+                        except OSError: pass
 
     def __exit__(self, *_): self.close()
 
