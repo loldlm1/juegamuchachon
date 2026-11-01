@@ -135,3 +135,19 @@ if config_env() == :prod do
   #
   # See https://swoosh.hexdocs.pm/Swoosh.html#module-installation for details.
 end
+
+# MFA secret encryption is independent of session signing and requires a separate
+# environment-specific 32-byte key. Never print the configured value on failure.
+case System.get_env("MFA_ENCRYPTION_KEY") do
+  nil ->
+    if config_env() == :prod, do: raise("MFA_ENCRYPTION_KEY is required")
+
+  encoded ->
+    case Base.decode64(encoded) do
+      {:ok, key} when byte_size(key) == 32 ->
+        config :juegamuchachon, :mfa_encryption_key, key
+
+      _ ->
+        raise "MFA_ENCRYPTION_KEY must be a Base64-encoded 32-byte key"
+    end
+end

@@ -7,6 +7,8 @@
 # General application configuration
 import Config
 
+config :juegamuchachon, :environment, config_env()
+
 config :juegamuchachon, :scopes,
   user: [
     default: true,

@@ -18,6 +18,28 @@ defmodule JuegamuchachonWeb.Router do
     plug :accepts, ["json"]
   end
 
+  pipeline :admin_owner do
+    plug JuegamuchachonWeb.AdminAuth, :owner
+  end
+
+  pipeline :admin_mfa do
+    plug JuegamuchachonWeb.AdminAuth, :mfa
+  end
+
+  scope "/admin", JuegamuchachonWeb do
+    pipe_through [:browser, :admin_owner]
+    get "/mfa/enroll", AdminController, :enroll
+    post "/mfa/start", AdminController, :start_enrollment
+    post "/mfa/enroll", AdminController, :confirm_enrollment
+    get "/mfa/challenge", AdminController, :challenge
+    post "/mfa/challenge", AdminController, :verify
+  end
+
+  scope "/admin", JuegamuchachonWeb do
+    pipe_through [:browser, :admin_owner, :admin_mfa]
+    live "/", AdminLive.Index, :index
+  end
+
   scope "/", JuegamuchachonWeb do
     pipe_through :browser
 

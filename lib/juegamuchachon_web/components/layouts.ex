@@ -15,6 +15,7 @@ defmodule JuegamuchachonWeb.Layouts do
         <%= if @current_scope do %>
           <span class="text-sm">{@current_scope.user.email}</span>
           <.link href={~p"/users/settings"}>Mi cuenta</.link>
+          <.link :if={@current_scope.user.role == :admin} href={~p"/admin"}>Administración</.link>
           <.link href={~p"/users/log-out"} method="delete">Cerrar sesión</.link>
         <% else %>
           <.link href={~p"/users/register"}>Crear cuenta</.link>

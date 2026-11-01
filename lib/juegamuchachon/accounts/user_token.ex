@@ -17,6 +17,8 @@ defmodule Juegamuchachon.Accounts.UserToken do
     field :context, :string
     field :sent_to, :string
     field :authenticated_at, :utc_datetime
+    field :mfa_verified_at, :utc_datetime
+    field :mfa_version, :integer
     belongs_to :user, Juegamuchachon.Accounts.User
 
     timestamps(type: :utc_datetime, updated_at: false)
