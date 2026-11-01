@@ -1,11 +1,16 @@
 defmodule JuegamuchachonWeb.AdminController do
   use JuegamuchachonWeb, :controller
   alias Juegamuchachon.Admin
+  alias JuegamuchachonWeb.UserAuth
 
-  plug :limit_attempts when action in [:start_enrollment, :confirm_enrollment, :verify]
+  plug :limit_attempts when action in [:start_enrollment, :confirm_enrollment, :verify, :recover]
 
-  def enroll(%{assigns: %{admin_mfa_state: state}} = conn, _params) when state != :enroll,
-    do: redirect(conn, to: "/admin/mfa/challenge")
+  def enroll(%{assigns: %{admin_mfa_state: :recover}} = conn, _params),
+    do: redirect(conn, to: "/admin/mfa/recovery")
+
+  def enroll(%{assigns: %{admin_mfa_state: state}} = conn, _params)
+      when state not in [:enroll, :reenroll],
+      do: redirect(conn, to: "/admin/mfa/challenge")
 
   def enroll(conn, _params), do: render_enrollment(conn)
 
@@ -28,7 +33,42 @@ defmodule JuegamuchachonWeb.AdminController do
   def challenge(%{assigns: %{admin_mfa_state: :enroll}} = conn, _params),
     do: redirect(conn, to: "/admin/mfa/enroll")
 
+  def challenge(%{assigns: %{admin_mfa_state: :reenroll}} = conn, _params),
+    do: redirect(conn, to: "/admin/mfa/enroll")
+
+  def challenge(%{assigns: %{admin_mfa_state: :recover}} = conn, _params),
+    do: redirect(conn, to: "/admin/mfa/recovery")
+
   def challenge(conn, _params), do: render(conn, :challenge)
+
+  def recovery(%{assigns: %{admin_mfa_state: :enroll}} = conn, _params),
+    do: redirect(conn, to: "/admin/mfa/enroll")
+
+  def recovery(conn, _params), do: render(conn, :recovery)
+
+  def recover(conn, params) do
+    value =
+      case params do
+        %{"recovery" => %{"code" => code}} -> code
+        _ -> nil
+      end
+
+    case Admin.recover_session(conn.assigns.admin_session_id, value) do
+      {:ok, recovery} ->
+        UserAuth.disconnect_sessions(recovery.expired_tokens)
+
+        conn
+        |> UserAuth.install_recovery_session(recovery.user, recovery.token)
+        |> put_flash(:info, "Configura un nuevo Authenticator para recuperar la administración.")
+        |> redirect(to: "/admin/mfa/enroll")
+
+      {:error, _reason} ->
+        conn
+        |> put_status(:unprocessable_entity)
+        |> put_flash(:error, "Código de recuperación inválido o ya utilizado.")
+        |> render(:recovery)
+    end
+  end
 
   def verify(conn, params) do
     with {:ok, value} <- code(params),

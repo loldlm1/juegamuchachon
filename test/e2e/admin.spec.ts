@@ -126,3 +126,91 @@ test('the explicitly promoted owner enrolls Authenticator and challenges a new n
     }
   }
 });
+
+const redactMfaFailure = (value?: string) => value
+  ?.replace(/\/users\/log-in\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
+  .replace(/\b[A-Z2-7]{26,32}\b/g, '[REDACTED MFA MATERIAL]')
+  .replace(/\b[0-9]{6}\b/g, '[REDACTED CODE]');
+
+test.afterEach(async ({}, testInfo) => {
+  for (const error of testInfo.errors) {
+    error.message = redactMfaFailure(error.message);
+    error.stack = redactMfaFailure(error.stack);
+    error.value = redactMfaFailure(error.value);
+  }
+});
+
+async function normalEmailLogin(page: Page, email: string) {
+  await page.goto('/users/log-in');
+  await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
+  await page.locator('#login_form_magic').getByLabel('Correo electrónico', { exact: true }).fill(email);
+  await page.locator('#login_form_magic').getByRole('button').click();
+  await expect(page.locator('#flash-info')).toContainText('recuperar');
+  await page.goto(await emailedLink(page, email));
+  await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
+  await page.locator('#login_form').getByRole('button').last().click();
+}
+
+async function enrollAuthenticator(page: Page) {
+  await expect(page.getByRole('heading', { name: 'Configurar Authenticator' })).toBeVisible();
+  await page.getByRole('button', { name: 'Preparar Authenticator' }).click();
+  const key = (await page.locator('#mfa-setup-key').innerText()).trim();
+  const step = Math.floor(Date.now() / 30_000);
+  await page.getByLabel('Código de Authenticator', { exact: true }).fill(authenticatorCode(key));
+  const [response] = await Promise.all([
+    page.waitForResponse(response => response.url().endsWith('/admin/mfa/enroll') && response.request().method() === 'POST'),
+    page.getByRole('button', { name: 'Confirmar Authenticator' }).click(),
+  ]);
+  expect(response.headers()['cache-control']).toContain('no-store');
+  await expect(page.getByRole('heading', { name: 'Guarda tus códigos de recuperación' })).toBeVisible();
+  await expect(page.locator('#mfa-recovery-codes li')).toHaveCount(8);
+  const codes = await page.locator('#mfa-recovery-codes li').allTextContents();
+  return { key, step, codes };
+}
+
+test('the owner recovers once, reenrolls and must challenge a subsequent normal login', async ({ page }) => {
+  const email = `browser-mfa-recovery-${randomUUID()}@example.test`;
+  try {
+    await register(page, email);
+    operator(['admin.promote', email]);
+    await page.goto('/admin');
+    const old = await enrollAuthenticator(page);
+    await page.locator('a[href="/users/log-out"]').click();
+    await normalEmailLogin(page, email);
+    await page.goto('/admin');
+    await expect(page.getByRole('heading', { name: 'Verificación de administración' })).toBeVisible();
+    await page.getByRole('link', { name: 'Usar un código de recuperación' }).click();
+    await page.getByLabel('Código de recuperación', { exact: true }).fill(old.codes[0]);
+    await page.getByRole('button', { name: 'Verificar recuperación' }).click();
+    await expect(page).toHaveURL(/\/admin\/mfa\/enroll$/);
+    await page.goto('/admin');
+    await expect(page).toHaveURL(/\/admin\/mfa\/enroll$/);
+    const replacement = await enrollAuthenticator(page);
+    await page.getByRole('link', { name: 'Continuar a administración' }).click();
+    await expect(page.getByRole('heading', { name: 'Administración', exact: true })).toBeVisible();
+    await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
+    await page.locator('a[href="/users/log-out"]').click();
+    await normalEmailLogin(page, email);
+    await page.goto('/admin');
+    await expect(page.getByRole('heading', { name: 'Verificación de administración' })).toBeVisible();
+    await page.getByRole('link', { name: 'Usar un código de recuperación' }).click();
+    await page.getByLabel('Código de recuperación', { exact: true }).fill(old.codes[1]);
+    await page.getByRole('button', { name: 'Verificar recuperación' }).click();
+    await expect(page.locator('#flash-error')).toContainText('inválido');
+    await page.goto('/admin');
+    await expect.poll(() => Math.floor(Date.now() / 30_000), { timeout: 35_000 }).toBeGreaterThan(replacement.step);
+    // Avoid even a coincidental six-digit equality between independent secrets.
+    if (authenticatorCode(old.key) === authenticatorCode(replacement.key)) {
+      const step = Math.floor(Date.now() / 30_000);
+      await expect.poll(() => Math.floor(Date.now() / 30_000), { timeout: 35_000 }).toBeGreaterThan(step);
+    }
+    await page.getByLabel('Código de Authenticator', { exact: true }).fill(authenticatorCode(old.key));
+    await page.getByRole('button', { name: 'Verificar código' }).click();
+    await expect(page.locator('#flash-error')).toContainText(/inválido|utilizado|caducado/);
+    await page.getByLabel('Código de Authenticator', { exact: true }).fill(authenticatorCode(replacement.key));
+    await page.getByRole('button', { name: 'Verificar código' }).click();
+    await expect(page.getByRole('heading', { name: 'Administración', exact: true })).toBeVisible();
+  } finally {
+    operator(['run', '-e', 'import Ecto.Query; email = System.fetch_env!("MFA_SMOKE_EMAIL"); Juegamuchachon.Repo.delete_all(from u in Juegamuchachon.Accounts.User, where: u.email == ^email)'], email);
+  }
+});

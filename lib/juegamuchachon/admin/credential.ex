@@ -8,6 +8,7 @@ defmodule Juegamuchachon.Admin.Credential do
     field :enrollment_session_id, :id
     field :enrollment_expires_at, :utc_datetime
     field :activated_at, :utc_datetime
+    field :recovery_required, :boolean, default: false
     field :last_totp_step, :integer, default: -1
     field :version, :integer, default: 0
     field :recovery_code_hashes, {:array, :binary}, default: [], redact: true

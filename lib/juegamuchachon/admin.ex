@@ -7,6 +7,7 @@ defmodule Juegamuchachon.Admin do
 
   @enrollment_seconds 300
   @proof_seconds 1_200
+  @recovery_seconds 300
 
   @doc "Operator-only setup operation. It is never routed through the web application."
   def promote_owner(email) when is_binary(email) and byte_size(email) in 1..160 do
@@ -74,9 +75,17 @@ defmodule Juegamuchachon.Admin do
         if Accounts.sudo_mode?(user) do
           state =
             cond do
-              is_nil(credential) or is_nil(credential.activated_at) -> :enroll
-              valid_proof?(token, credential) -> :verified
-              true -> :challenge
+              credential && credential.recovery_required ->
+                if valid_recovery_grant?(token, credential), do: :reenroll, else: :recover
+
+              is_nil(credential) or is_nil(credential.activated_at) ->
+                :enroll
+
+              valid_proof?(token, credential) ->
+                :verified
+
+              true ->
+                :challenge
             end
 
           {:ok, session, state}
@@ -88,6 +97,12 @@ defmodule Juegamuchachon.Admin do
 
   def session_status(_id), do: {:error, :unauthenticated}
 
+  defp valid_recovery_grant?(token, credential) do
+    token.mfa_recovery_version == credential.version and
+      match?(%DateTime{}, token.mfa_recovery_expires_at) and
+      DateTime.after?(token.mfa_recovery_expires_at, Clock.utc_now())
+  end
+
   defp valid_proof?(token, credential) do
     now = Clock.utc_now()
 
@@ -98,7 +113,8 @@ defmodule Juegamuchachon.Admin do
 
   @doc "Reads an unexpired enrollment belonging to this login session only."
   def enrollment(session_id) do
-    with {:ok, %{credential: credential} = session, :enroll} <- session_status(session_id),
+    with {:ok, %{credential: credential} = session, state} <- session_status(session_id),
+         true <- state in [:enroll, :reenroll],
          true <- pending_for?(credential, session_id),
          {:ok, secret} <- Secret.decrypt(session.user.id, credential.secret_ciphertext) do
       {:ok, secret}
@@ -112,7 +128,7 @@ defmodule Juegamuchachon.Admin do
   def begin_enrollment(session_id) do
     locked_session(session_id, fn session, state ->
       cond do
-        state != :enroll ->
+        state not in [:enroll, :reenroll] ->
           {:error, :already_enrolled}
 
         pending_for?(session.credential, session_id) ->
@@ -145,7 +161,7 @@ defmodule Juegamuchachon.Admin do
     locked_session(session_id, fn session, state ->
       credential = session.credential
 
-      with true <- state == :enroll and pending_for?(credential, session_id),
+      with true <- state in [:enroll, :reenroll] and pending_for?(credential, session_id),
            {:ok, secret} <- Secret.decrypt(session.user.id, credential.secret_ciphertext),
            {:ok, step} <- valid_step(secret, code, credential.last_totp_step) do
         codes =
@@ -159,6 +175,7 @@ defmodule Juegamuchachon.Admin do
                credential
                |> Ecto.Changeset.change(
                  activated_at: now,
+                 recovery_required: false,
                  last_totp_step: step,
                  version: version,
                  recovery_code_hashes: hashes,
@@ -175,6 +192,71 @@ defmodule Juegamuchachon.Admin do
       end
     end)
   end
+
+  @doc "Consumes one saved code and rotates all login sessions into a restricted five-minute grant."
+  def recover_session(session_id, code) do
+    locked_session(session_id, fn session, state ->
+      credential = session.credential
+
+      with true <- state in [:challenge, :verified, :recover, :reenroll],
+           %Credential{} <- credential,
+           {:ok, remaining} <- unused_recovery_code(credential, code),
+           version = credential.version + 1,
+           {:ok, _credential} <-
+             credential
+             |> Ecto.Changeset.change(
+               version: version,
+               recovery_required: true,
+               activated_at: nil,
+               last_totp_step: -1,
+               enrollment_session_id: nil,
+               enrollment_expires_at: nil,
+               recovery_code_hashes: remaining
+             )
+             |> Repo.update() do
+        tokens = Repo.all(from t in UserToken, where: t.user_id == ^session.user.id)
+        Repo.delete_all(from t in UserToken, where: t.user_id == ^session.user.id)
+        {token, token_record} = UserToken.build_session_token(session.user)
+
+        {:ok, new_session} =
+          token_record
+          |> Ecto.Changeset.change(
+            mfa_recovery_version: version,
+            mfa_recovery_expires_at: DateTime.add(Clock.utc_now(), @recovery_seconds, :second)
+          )
+          |> Repo.insert()
+
+        {:ok,
+         %{user: session.user, token: token, session_id: new_session.id, expired_tokens: tokens}}
+      else
+        _ -> {:error, :invalid_recovery_code}
+      end
+    end)
+  end
+
+  defp unused_recovery_code(credential, code)
+       when is_binary(code) and byte_size(code) in 1..64 do
+    if String.valid?(code) do
+      normalized = code |> String.trim() |> String.upcase()
+
+      if normalized =~ ~r/\A[A-Z2-7]{26}\z/ do
+        hash = :crypto.hash(:sha256, normalized)
+
+        {used, remaining} =
+          Enum.split_with(credential.recovery_code_hashes, fn stored ->
+            byte_size(stored) == 32 and Plug.Crypto.secure_compare(stored, hash)
+          end)
+
+        if used == [], do: {:error, :invalid_recovery_code}, else: {:ok, remaining}
+      else
+        {:error, :invalid_recovery_code}
+      end
+    else
+      {:error, :invalid_recovery_code}
+    end
+  end
+
+  defp unused_recovery_code(_credential, _code), do: {:error, :invalid_recovery_code}
 
   @doc "Consumes an unused TOTP period and grants this existing login session MFA access."
   def verify_code(session_id, code) do
@@ -197,7 +279,12 @@ defmodule Juegamuchachon.Admin do
 
   defp record_proof(session_id, version, now) do
     case Repo.update_all(from(t in UserToken, where: t.id == ^session_id),
-           set: [mfa_verified_at: now, mfa_version: version]
+           set: [
+             mfa_verified_at: now,
+             mfa_version: version,
+             mfa_recovery_version: nil,
+             mfa_recovery_expires_at: nil
+           ]
          ) do
       {1, _} -> :ok
       _ -> {:error, :unauthenticated}

@@ -38,6 +38,12 @@ defmodule JuegamuchachonWeb.AdminAuth do
       {:ok, _session, :enroll} ->
         conn |> redirect(to: "/admin/mfa/enroll") |> halt()
 
+      {:ok, _session, :reenroll} ->
+        conn |> redirect(to: "/admin/mfa/enroll") |> halt()
+
+      {:ok, _session, :recover} ->
+        conn |> redirect(to: "/admin/mfa/recovery") |> halt()
+
       {:ok, _session, :challenge} ->
         conn |> redirect(to: "/admin/mfa/challenge") |> halt()
 
@@ -91,6 +97,8 @@ defmodule JuegamuchachonWeb.AdminAuth do
     destination =
       case result do
         {:ok, _, :enroll} -> "/admin/mfa/enroll"
+        {:ok, _, :reenroll} -> "/admin/mfa/enroll"
+        {:ok, _, :recover} -> "/admin/mfa/recovery"
         {:ok, _, :challenge} -> "/admin/mfa/challenge"
         {:error, reason} when reason in [:unauthenticated, :reauthenticate] -> "/users/log-in"
         _ -> "/"

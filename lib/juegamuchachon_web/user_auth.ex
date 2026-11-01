@@ -41,6 +41,17 @@ defmodule JuegamuchachonWeb.UserAuth do
     |> redirect(to: user_return_to || signed_in_path(conn))
   end
 
+  @doc "Installs an already rotated database token without creating an unbound login session."
+  def install_recovery_session(conn, user, token) do
+    remember_me = get_session(conn, :user_remember_me)
+
+    conn
+    |> renew_session(nil)
+    |> assign(:current_scope, Scope.for_user(user))
+    |> put_token_in_session(token)
+    |> maybe_write_remember_me_cookie(token, %{}, remember_me)
+  end
+
   @doc """
   Logs the user out.
 
