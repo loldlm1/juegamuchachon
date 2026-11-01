@@ -1,0 +1,19 @@
+[Unit]
+Description=One private daily Juegamuchachon database backup (production dormant)
+ConditionPathExists=/etc/juegamuchachon/production/backup-approved
+
+[Service]
+Type=oneshot
+User=root
+UMask=0077
+ExecStart=/usr/bin/python3 /opt/juegamuchachon/backup/backup.py --environment production
+TimeoutStartSec=900
+MemoryMax=384M
+CPUQuota=50%
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/juegamuchachon/production/backups

@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily Juegamuchachon local backup (do not install/enable before production approval)
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 UTC
+Persistent=true
+Unit=juegamuchachon-backup.service
+
+[Install]
+WantedBy=timers.target
