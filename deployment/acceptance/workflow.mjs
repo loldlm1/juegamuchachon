@@ -4,7 +4,7 @@ import {chromium,expect} from '@playwright/test';
 import {randomUUID,randomBytes} from 'node:crypto';
 import {readFileSync,mkdirSync,rmSync} from 'node:fs';
 import {setTimeout as delay} from 'node:timers/promises';
-import {bootstrap,configure,closeActors,enroll,waitConnected,totp,savePrivate} from './bootstrap.mjs';
+import {bootstrap,configure,closeActors,enroll,waitConnected,totp,savePrivate,openAdminAfterPassword} from './bootstrap.mjs';
 import {StagingClient,privateJSON} from './client.mjs';
 import {verifyRestore,fingerprint,financialSummary} from './restore.mjs';
 
@@ -44,7 +44,7 @@ async function sourceRecovery(){
   await page.locator('a[href="/users/log-out"]').click();
   await page.goto('/users/log-in');await waitConnected(page);
   const form=page.locator('#login_form_password');await form.getByLabel('Correo electrónico',{exact:true}).fill(old.email);await form.getByLabel('Contraseña',{exact:true}).fill(old.password);
-  await form.getByRole('button',{name:'Iniciar sesión solo esta vez',exact:true}).click();await page.goto('/admin');
+  await openAdminAfterPassword(page);
   await expect(page.getByRole('heading',{name:'Verificación de administración',exact:true})).toBeVisible();
   await page.getByRole('link',{name:'Usar un código de recuperación',exact:true}).click();await page.getByLabel('Código de recuperación',{exact:true}).fill(old.recoveryCodes[0]);
   await page.getByRole('button',{name:'Verificar recuperación',exact:true}).click();await expect(page).toHaveURL(/\/admin\/mfa\/enroll$/);
@@ -53,7 +53,7 @@ async function sourceRecovery(){
   await page.locator('a[href="/users/log-out"]').click();await page.goto('/users/log-in');await waitConnected(page);
   await page.locator('#login_form_password').getByLabel('Correo electrónico',{exact:true}).fill(old.email);
   await page.locator('#login_form_password').getByLabel('Contraseña',{exact:true}).fill(old.password);
-  await page.locator('#login_form_password').getByRole('button',{name:'Iniciar sesión solo esta vez',exact:true}).click();await page.goto('/admin');
+  await openAdminAfterPassword(page);
   await page.getByRole('link',{name:'Usar un código de recuperación',exact:true}).click();await page.getByLabel('Código de recuperación',{exact:true}).fill(old.recoveryCodes[1]);
   expectedRejection=true;
   await page.getByRole('button',{name:'Verificar recuperación',exact:true}).click();await expect(page.locator('#flash-error')).toContainText('inválido');

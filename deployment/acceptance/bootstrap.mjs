@@ -95,6 +95,16 @@ export async function bootstrap({browser,access,runId,operator,readManifest,stat
     throw new Error(`acceptance_${phase}_failed`);
   }
 }
+// Normal password form submission is asynchronous LiveView trigger-action.
+export async function openAdminAfterPassword(page){
+  const [response]=await Promise.all([
+    page.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname==='/users/log-in'),
+    page.locator('#login_form_password').getByRole('button',{name:'Iniciar sesión solo esta vez',exact:true}).click(),
+  ]);
+  if(response.status()!==302)throw new Error('normal_password_login_rejected');
+  await page.locator('a[href="/users/settings"]').waitFor({state:'visible'});
+  await page.goto('/admin');
+}
 export async function loginOwner({browser,access,state,localFixture=false}){
   let phase='password';const context=await actorContext(browser,access,{localFixture});
   try{

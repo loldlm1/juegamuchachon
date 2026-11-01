@@ -45,14 +45,24 @@ export function financialReplayProof(before,after,expected){
   return summary;
 }
 
+export async function verifyPriorSessions(client,actors,cookies){
+  for(let index=0;index<actors.length;index++){
+    const cookie=sessionCookie(cookies[index]);must(Boolean(cookie),'restore_cookie_missing');
+    // Ordinary session validity is independent of the settings sudo timer.
+    const response=await http(client,'/saldo',cookie);
+    must(response.status===200&&response.body.includes(actors[index].email),'restore_prior_session_invalid');
+  }
+  return actors.length;
+}
+
 // The source app/DB are stopped before this function. The clone has no public
 // port/network and uses the selected known-good image pinned by T17's resolver.
 // All cookies/password/TOTP material stays private; return only measurements.
 export async function verifyRestore({client,state,auxiliary,snapshot,auxSnapshot,cookies,ownership,auxOwnership,backup}){
   const evidence={kind:'isolated-full-staging-restore',public_tls_browser:false,image_id:client.expected.docker_image_id,image_config_digest:client.expected.image_config_digest};
-  let prepared=false,started=false;
+  let prepared=false,started=false,prepareAttempted=false;
   try{
-    await client.restore('prepare');prepared=true;
+    prepareAttempted=true;await client.restore('prepare');prepared=true;
     await client.restore('restore');
     const before=(await client.operator('verify_snapshot',state.runId,'clone-offline')).snapshot;
     const auxBefore=(await client.operator('verify_snapshot',auxiliary.runId,'clone-offline')).snapshot;
@@ -69,12 +79,7 @@ export async function verifyRestore({client,state,auxiliary,snapshot,auxSnapshot
 
     // Use exact pre-backup signed cookies against container-loopback HTTP. This
     // proves persisted raw sessions/signing configuration, not public clone TLS.
-    for(let index=0;index<state.actors.length;index++){
-      const cookie=sessionCookie(cookies[index]);must(Boolean(cookie),'restore_cookie_missing');
-      const response=await http(client,'/users/settings',cookie);
-      must(response.status===200&&response.body.includes(state.actors[index].email),'restore_prior_session_invalid');
-    }
-    evidence.prior_sessions_valid=3;
+    evidence.prior_sessions_valid=await verifyPriorSessions(client,state.actors,cookies);
     // A fresh normal password login must still challenge the restored MFA.
     let response=await http(client,'/users/log-in');
     response=await http(client,'/users/log-in',response.cookie,{'_csrf_token':csrf(response.body),'user[email]':state.owner.email,'user[password]':state.owner.password});
@@ -135,12 +140,14 @@ export async function verifyRestore({client,state,auxiliary,snapshot,auxSnapshot
     await client.operator('verify_cleanup',auxiliary.runId,'clone');await client.operator('verify_cleanup',state.runId,'clone');
     evidence.scoped_clone_cleanup=true;
     await client.restore('stop');started=false;
-    await client.restore('remove');await client.removeCloneStorage();prepared=false;
+    await client.restore('remove');await client.removeCloneStorage();prepared=false;prepareAttempted=false;
     return evidence;
   }finally{
     // On failure stop only this isolated clone. Preserve data/selection for
     // review instead of deleting evidence or starting the source implicitly.
-    if(started)try{await client.restore('stop');}catch{}
-    if(prepared)evidence.cleanup_deferred=true;
+    // prepare can start DB before returning or fail during its health wait.
+    // The private bridge still verifies the pinned clone before stopping it.
+    if(started||prepareAttempted)try{await client.restore('stop');}catch{}
+    if(prepared||prepareAttempted)evidence.cleanup_deferred=true;
   }
 }
