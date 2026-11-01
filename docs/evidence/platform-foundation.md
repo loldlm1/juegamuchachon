@@ -29,8 +29,9 @@ User amendment during execution: external staging email delivery and an operator
 | T14 / #15 | Integrated; acceptance passed | 479c15c; shared274/274 at87.91%, three real-PG authorization races and integrated MFA browser1/1 |
 | T12 / #13 | Integrated; acceptance passed | d892149/merge346eeff;272/272 at87.20%,39 integrated affected tests, three PG races and actual pending/late browser1/1 |
 | T08 / #9 | Integrated; acceptance passed | 6fe2d41/merge38ffc69; shared309/309 at88.72%, integrated game/payment/settings browser5/5 |
-| T09 / #10 | Integrated; acceptance in progress | df80fa9/mergefc08ed6;19 focused+6 realPG races pass; shared345/345 at89.06%; normal-worker browser pending |
-| T10 / #11, T15 / #16, T17 / #18, T19–T20 / #20–#21 | Waiting | Follow the manifest; operational prerequisites require actual target acceptance |
+| T09 / #10 | Integrated; acceptance passed | df80fa9/mergefc08ed6;19 focused+6 realPG races, shared345/345 at89.06%, normal-worker/legacygame browser4/4 |
+| T10 / #11, T15 / #16, T19 / #20 | Ready | T09 integrated and accepted; T19 target work waits for the complete artifact and serialized release operations |
+| T17 / #18, T20 / #21 | Waiting | Follow the manifest; operational prerequisites require actual target acceptance |
 
 ## TDD and verification
 
@@ -199,10 +200,10 @@ Final local correction evidence:
 - Transient evidence/primary references: `/tmp/juegamuchachon-proxy-review.md`, `-red.log`, `-integrated.log`, `-integrated-operator.log`. This corrects existing T02/T16 acceptance; it does not mark T20 ready or replace its pending target gates.
 
 
-### T09 — settlement integration checkpoint; browser acceptance pending
+### T09 — once-only settlement (accepted atfc08ed6)
 
 - Reviewed workerdf80fa9 is integrated atfc08ed6. Original public owner result404/missing settlement behavior executed RED0/2, then GREEN. Frozen valid authoritative outcome/roster/entry/fee/payout contract, exact original commitment legs, pot total and positive frozen match capacity are checked under gate/Match/sorted wallet locks. One gross-entry settlement child per original commitment uses the existing unique parent guard; global fee is computed once, floor(G*bps/10000), equal private fixture shares use ascending frozen user IDs for remainder cents. Pot reaches0; total prizes+house fee=G. Aggregate incoming headroom loses only this match's frozen capacity, preserving pending credits/new holds.
 - Owner read-only result and history show actual Premio, already committed Entrada, fee conditions and negative net separately; no public/admin award selector or actual-game prize table. The normal bounded backend worker settles durable pending results. Settled is exclusive terminal financial state for T10's later refund seam.
 - Financial review found no blocker in conservation, original commit/pot proof or lock order. Independent UI/privacy review found finished participation excluded by Rooms.quote, preventing the result link after settlement. Actual already-live/fresh-room RED0/1 reproduced that defect; finished ownership now reads without a new lease, and the regression passes.
 - Focused **19/19** and **six actual independent-PostgreSQL races** pass. Held gate/Match/wallet locks and distinct backend PIDs are observed via pg_blocking_pids before release. Cases cover concurrent retries/result replay, late credit, near-maximum capacity, new withdrawal and new admission/late leave without duplicate or unrelated hold effects. Single root combined full suite on T09+proxy integration **345/345 at89.06%**, compile warnings-as-errors; no redundant worker full run.
-- Normal-autoworker Chromium and retained T08 transport/readback assertions are still being verified on frozen workerdf80fa9. **T09 is not accepted and T10/T15/T19 remain gated until that evidence passes.** Source/api/schema are ready for read-only review; no target deployment occurred. Logs: `/tmp/juegamuchachon-t09-public-red.log`, `-focused4.log`, `-races1.log`, `-finished-view-red.log`, `-integrated.log`.
+- Final normal-autoworker Chromium plus all three retained game transport/readback cases on frozen workerdf80fa9 pass **4/4 in3.3min** (38.5/45.9/16.1/45.1s). Ordinary confirmed players finish the short fixture, see10.00 entry/8.50 prize/−1.50 net with3.00 total fee, unique owned operation/history, live finished-room result navigation,98.50/0.00 balance and repeated readback without another effect. Normal server background work performs settlement; no test award trigger. Root full warnings-as-errors, formatting including migration, JS/Bash syntax and diff checks pass. **T09 acceptance passes; T10/T15/T19 are ready.** No target deployment occurred. Logs: `/tmp/juegamuchachon-t09-public-red.log`, `-focused4.log`, `-races1.log`, `-finished-view-red.log`, `-integrated.log`.
