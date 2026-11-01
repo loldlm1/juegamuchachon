@@ -4,6 +4,32 @@ defmodule JuegamuchachonWeb.WalletJourneyTest do
   import Juegamuchachon.AccountsFixtures
   alias Juegamuchachon.Repo
 
+  test "operation identity cannot be reused with another amount or owner", %{conn: conn} do
+    authed = log_in_user(conn, user_fixture())
+    other = log_in_user(build_conn(), user_fixture())
+    id = Ecto.UUID.generate()
+
+    params = %{
+      "recharge" => %{
+        "operation_id" => id,
+        "amount" => "12,34",
+        "currency" => "VES",
+        "status" => "pending"
+      }
+    }
+
+    assert post(authed, "/saldo/recargas", params) |> redirected_to() == "/saldo"
+    changed = post(authed, "/saldo/recargas", put_in(params, ["recharge", "amount"], "99,99"))
+    assert Phoenix.Flash.get(changed.assigns.flash, :error) =~ "Operación inválida"
+    rejected = post(other, "/saldo/recargas", params)
+    assert Phoenix.Flash.get(rejected.assigns.flash, :error) =~ "Operación inválida"
+    assert get(authed, "/saldo") |> html_response(200) =~ "Bs 12,34"
+    assert get(other, "/saldo") |> html_response(200) =~ "Bs 0,00"
+    op = Repo.get!(Juegamuchachon.Wallets.Operation, id)
+    assert op.currency == "VES_TEST"
+    assert op.status == "completed"
+  end
+
   test "a confirmed player starts at zero with separately labelled available and reserved balances",
        %{conn: conn} do
     authed = log_in_user(conn, user_fixture())

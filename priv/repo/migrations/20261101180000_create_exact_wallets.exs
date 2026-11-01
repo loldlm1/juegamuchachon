@@ -54,6 +54,11 @@ defmodule Juegamuchachon.Repo.Migrations.CreateExactWallets do
       IF (SELECT COALESCE(SUM(delta_minor), 0) FROM ledger_entries WHERE operation_id = target) <> 0 THEN
         RAISE EXCEPTION 'unbalanced ledger operation' USING ERRCODE = '23514';
       END IF;
+      IF TG_OP = 'UPDATE' AND OLD.operation_id IS DISTINCT FROM NEW.operation_id THEN
+        IF (SELECT COALESCE(SUM(delta_minor), 0) FROM ledger_entries WHERE operation_id = OLD.operation_id) <> 0 THEN
+          RAISE EXCEPTION 'unbalanced original ledger operation' USING ERRCODE = '23514';
+        END IF;
+      END IF;
       RETURN NULL;
     END;
     $$;
