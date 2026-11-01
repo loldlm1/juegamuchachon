@@ -1,5 +1,7 @@
 # Identified staging releases
 
+The complete-core rehearsal baseline A2 was built off-host from `c7b6fba30688a69eee1466e30ef5d04381f319c3`, a descendant of accepted core `1849c2d5c05f9e1fa82e2974ec02a5aea7127bd3` with only migration-manifest tooling corrections. Its immutable OCI manifest/image ID is `sha256:28aa44c40ffed07c5471d8ac20bdf14dddc5ef8b234e36914c6b853651178c42`, config digest `sha256:6add004e15c46eaa962a3dc94e3fd3748e8b733bef3354a6fb5324dfdce86bc0`, and sixteen-migration schema fingerprint `d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd`. This documentation checkpoint changes no executable application/configuration or migration; it records build identity, not a claim of completed image compatibility or staging acceptance.
+
 These tools are staging-only preparation. T17 acceptance still requires actual A → B → A, trusted HTTPS, owner MFA, latest financial data, interruption timing and cleanup on the target. No production operation, VPS build, registry publication, distribution port or daily job is enabled.
 
 ## Build and admit off-host
