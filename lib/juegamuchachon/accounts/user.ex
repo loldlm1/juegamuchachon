@@ -8,8 +8,42 @@ defmodule Juegamuchachon.Accounts.User do
     field :hashed_password, :string, redact: true
     field :confirmed_at, :utc_datetime
     field :authenticated_at, :utc_datetime, virtual: true
+    field :terms_version, :string
+    field :terms_accepted_at, :utc_datetime
+    field :adult_declared_at, :utc_datetime
+    field :accept_terms, :boolean, virtual: true, default: false
+    field :adult_declaration, :boolean, virtual: true, default: false
 
     timestamps(type: :utc_datetime)
+  end
+
+  def terms_version, do: "2026-11-01"
+
+  def registration_changeset(user, attrs, opts \\ []) do
+    changeset =
+      user
+      |> email_changeset(attrs, opts)
+      |> cast(attrs, [:accept_terms, :adult_declaration, :terms_version])
+      |> validate_acceptance(:accept_terms, message: "Debes aceptar los términos")
+      |> validate_acceptance(:adult_declaration,
+        message: "Debes declarar que tienes 18 años o más"
+      )
+      |> validate_inclusion(:terms_version, [terms_version()],
+        message: "Acepta la versión actual de los términos"
+      )
+      |> validate_required([:terms_version])
+
+    changeset =
+      if Map.has_key?(attrs, "role") or Map.has_key?(attrs, :role),
+        do: add_error(changeset, :base, "No puedes elegir un rol"),
+        else: changeset
+
+    if changeset.valid? do
+      now = DateTime.utc_now(:second)
+      changeset |> put_change(:terms_accepted_at, now) |> put_change(:adult_declared_at, now)
+    else
+      changeset
+    end
   end
 
   @doc """

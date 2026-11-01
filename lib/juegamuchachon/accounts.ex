@@ -76,7 +76,7 @@ defmodule Juegamuchachon.Accounts do
   """
   def register_user(attrs) do
     %User{}
-    |> User.email_changeset(attrs)
+    |> User.registration_changeset(attrs)
     |> Repo.insert()
   end
 
@@ -219,8 +219,20 @@ defmodule Juegamuchachon.Accounts do
      `mix help phx.gen.auth`.
   """
   def login_user_by_magic_link(token) do
-    {:ok, query} = UserToken.verify_magic_link_token_query(token)
+    with {:ok, query} <- UserToken.verify_magic_link_token_query(token),
+         {%User{id: id}, _} <- Repo.one(query) do
+      Repo.transact(fn ->
+        # Lock the account before consuming its token, consistently with password
+        # changes. Re-read after locking so concurrent deliveries cannot reuse it.
+        Repo.one!(from user in User, where: user.id == ^id, lock: "FOR UPDATE")
+        consume_magic_link(query)
+      end)
+    else
+      _ -> {:error, :not_found}
+    end
+  end
 
+  defp consume_magic_link(query) do
     case Repo.one(query) do
       # Prevent session fixation attacks by disallowing magic links for unconfirmed users with password
       {%User{confirmed_at: nil, hashed_password: hash}, _token} when not is_nil(hash) ->

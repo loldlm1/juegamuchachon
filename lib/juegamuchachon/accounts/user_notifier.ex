@@ -9,7 +9,7 @@ defmodule Juegamuchachon.Accounts.UserNotifier do
     email =
       new()
       |> to(recipient)
-      |> from({"Juegamuchachon", "contact@example.com"})
+      |> from({"Juegamuchachon", "no-reply@juegamuchachon.invalid"})
       |> subject(subject)
       |> text_body(body)
 
@@ -22,17 +22,17 @@ defmodule Juegamuchachon.Accounts.UserNotifier do
   Deliver instructions to update a user email.
   """
   def deliver_update_email_instructions(user, url) do
-    deliver(user.email, "Update email instructions", """
+    deliver(user.email, "Confirma tu nuevo correo", """
 
     ==============================
 
-    Hi #{user.email},
+    Hola #{user.email},
 
-    You can change your email by visiting the URL below:
+    Para confirmar tu nuevo correo, abre este enlace:
 
     #{url}
 
-    If you didn't request this change, please ignore this.
+    Si no solicitaste este cambio, ignora este mensaje.
 
     ==============================
     """)
@@ -49,34 +49,34 @@ defmodule Juegamuchachon.Accounts.UserNotifier do
   end
 
   defp deliver_magic_link_instructions(user, url) do
-    deliver(user.email, "Log in instructions", """
+    deliver(user.email, "Accede o recupera tu cuenta", """
 
     ==============================
 
-    Hi #{user.email},
+    Hola #{user.email},
 
-    You can log into your account by visiting the URL below:
+    Para acceder o recuperar tu cuenta, abre este enlace (caduca en 15 minutos):
 
     #{url}
 
-    If you didn't request this email, please ignore this.
+    Si no solicitaste este acceso, ignora este mensaje.
 
     ==============================
     """)
   end
 
   defp deliver_confirmation_instructions(user, url) do
-    deliver(user.email, "Confirmation instructions", """
+    deliver(user.email, "Confirma tu cuenta", """
 
     ==============================
 
-    Hi #{user.email},
+    Hola #{user.email},
 
-    You can confirm your account by visiting the URL below:
+    Para confirmar tu cuenta, abre este enlace (caduca en 15 minutos):
 
     #{url}
 
-    If you didn't create an account with us, please ignore this.
+    Si no creaste esta cuenta, ignora este mensaje.
 
     ==============================
     """)

@@ -11,30 +11,44 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
       <div class="mx-auto max-w-sm">
         <div class="text-center">
           <.header>
-            Register for an account
+            Crear cuenta
             <:subtitle>
-              Already registered?
+              ¿Ya tienes cuenta?
               <.link navigate={~p"/users/log-in"} class="font-semibold text-brand hover:underline">
-                Log in
+                Iniciar sesión
               </.link>
-              to your account now.
+              para entrar a tu cuenta.
             </:subtitle>
           </.header>
         </div>
 
         <.form for={@form} id="registration_form" phx-submit="save" phx-change="validate">
+          <p>Solo Saldo de prueba gratuito, sin valor monetario ni canje.</p>
+          <input type="hidden" name="user[terms_version]" value={User.terms_version()} />
+          <ul :if={@form.source.action} role="alert">
+            <li :for={{_field, error} <- @form.source.errors}>{translate_error(error)}</li>
+          </ul>
           <.input
             field={@form[:email]}
             type="email"
-            label="Email"
+            label="Correo electrónico"
             autocomplete="username"
             spellcheck="false"
             required
             phx-mounted={JS.focus()}
           />
 
-          <.button phx-disable-with="Creating account..." class="btn btn-primary w-full">
-            Create an account
+          <.input field={@form[:accept_terms]} type="checkbox" label="Acepto los términos" />
+          <.link href="/terminos" target="_blank">Leer términos de uso</.link>
+          <.input
+            field={@form[:adult_declaration]}
+            type="checkbox"
+            label="Declaro que tengo 18 años o más"
+          />
+          <p>Estas declaraciones no verifican tu edad ni tu identidad.</p>
+
+          <.button phx-disable-with="Creando cuenta…" class="btn btn-primary w-full">
+            Crear cuenta
           </.button>
         </.form>
       </div>
@@ -49,7 +63,7 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
   end
 
   def mount(_params, _session, socket) do
-    changeset = Accounts.change_user_email(%User{}, %{}, validate_unique: false)
+    changeset = User.registration_changeset(%User{}, %{}, validate_unique: false)
 
     {:ok, assign_form(socket, changeset), temporary_assigns: [form: nil]}
   end
@@ -68,7 +82,7 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
          socket
          |> put_flash(
            :info,
-           "An email was sent to #{user.email}, please access it to confirm your account."
+           "Enviamos un enlace a #{user.email} para confirmar tu cuenta."
          )
          |> push_navigate(to: ~p"/users/log-in")}
 
@@ -78,7 +92,7 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
   end
 
   def handle_event("validate", %{"user" => user_params}, socket) do
-    changeset = Accounts.change_user_email(%User{}, user_params, validate_unique: false)
+    changeset = User.registration_changeset(%User{}, user_params, validate_unique: false)
     {:noreply, assign_form(socket, Map.put(changeset, :action, :validate))}
   end
 

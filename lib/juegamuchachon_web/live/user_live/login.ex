@@ -10,29 +10,19 @@ defmodule JuegamuchachonWeb.UserLive.Login do
       <div class="mx-auto max-w-sm space-y-4">
         <div class="text-center">
           <.header>
-            <p>Log in</p>
+            <p>Iniciar sesión</p>
             <:subtitle>
               <%= if @current_scope do %>
-                You need to reauthenticate to perform sensitive actions on your account.
+                Confirma tu acceso para realizar acciones sensibles.
               <% else %>
-                Don't have an account? <.link
+                ¿No tienes cuenta? <.link
                   navigate={~p"/users/register"}
                   class="font-semibold text-brand hover:underline"
                   phx-no-format
-                >Sign up</.link> for an account now.
+                >Crear cuenta</.link> para comenzar.
               <% end %>
             </:subtitle>
           </.header>
-        </div>
-
-        <div :if={local_mail_adapter?()} class="alert alert-info">
-          <.icon name="hero-information-circle" class="size-6 shrink-0" />
-          <div>
-            <p>You are running the local mail adapter.</p>
-            <p>
-              To see sent emails, visit <.link href="/dev/mailbox" class="underline">the mailbox page</.link>.
-            </p>
-          </div>
         </div>
 
         <.form
@@ -46,18 +36,18 @@ defmodule JuegamuchachonWeb.UserLive.Login do
             readonly={!!@current_scope}
             field={f[:email]}
             type="email"
-            label="Email"
+            label="Correo electrónico"
             autocomplete="username"
             spellcheck="false"
             required
             phx-mounted={JS.focus()}
           />
           <.button class="btn btn-primary w-full">
-            Log in with email <span aria-hidden="true">→</span>
+            Recibir enlace de acceso <span aria-hidden="true">→</span>
           </.button>
         </.form>
 
-        <div class="divider">or</div>
+        <div class="divider">o</div>
 
         <.form
           :let={f}
@@ -71,7 +61,7 @@ defmodule JuegamuchachonWeb.UserLive.Login do
             readonly={!!@current_scope}
             field={f[:email]}
             type="email"
-            label="Email"
+            label="Correo electrónico"
             autocomplete="username"
             spellcheck="false"
             required
@@ -79,15 +69,15 @@ defmodule JuegamuchachonWeb.UserLive.Login do
           <.input
             field={@form[:password]}
             type="password"
-            label="Password"
+            label="Contraseña"
             autocomplete="current-password"
             spellcheck="false"
           />
           <.button class="btn btn-primary w-full" name={@form[:remember_me].name} value="true">
-            Log in and stay logged in <span aria-hidden="true">→</span>
+            Iniciar sesión y recordar este dispositivo <span aria-hidden="true">→</span>
           </.button>
           <.button class="btn btn-primary btn-soft w-full mt-2">
-            Log in only this time
+            Iniciar sesión solo esta vez
           </.button>
         </.form>
       </div>
@@ -120,15 +110,11 @@ defmodule JuegamuchachonWeb.UserLive.Login do
     end
 
     info =
-      "If your email is in our system, you will receive instructions for logging in shortly."
+      "Si tu correo está registrado, recibirás un enlace para acceder o recuperar tu cuenta."
 
     {:noreply,
      socket
      |> put_flash(:info, info)
      |> push_navigate(to: ~p"/users/log-in")}
-  end
-
-  defp local_mail_adapter? do
-    Application.get_env(:juegamuchachon, Juegamuchachon.Mailer)[:adapter] == Swoosh.Adapters.Local
   end
 end

@@ -21,6 +21,7 @@ defmodule JuegamuchachonWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    get "/terminos", PageController, :terms
     post "/juegos/:slug/:mode", PageController, :launch
   end
 

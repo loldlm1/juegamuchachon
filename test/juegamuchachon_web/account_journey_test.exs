@@ -4,7 +4,78 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
   import Juegamuchachon.AccountsFixtures
   alias Juegamuchachon.{Accounts, Repo}
 
-  test "registration asks for current terms and an explicit adult declaration in Spanish", %{conn: conn} do
+  test "email-link requests are limited through connected LiveView events", %{conn: conn} do
+    email = unique_user_email()
+
+    results =
+      for _ <- 1..11 do
+        {:ok, view, _} = live(conn, "/users/log-in")
+        render_submit(view, "submit_magic", %{"user" => %{"email" => email}})
+      end
+
+    assert is_binary(List.last(results))
+    assert List.last(results) =~ "Demasiados intentos"
+  end
+
+  test "direct password change validates data and recent authentication", %{conn: conn} do
+    user = user_fixture()
+    authed = log_in_user(conn, user)
+    response = post(authed, "/users/update-password", %{"user" => %{"password" => "short"}})
+    assert redirected_to(response) == "/users/settings"
+    assert Phoenix.Flash.get(response.assigns.flash, :error) =~ "Revisa"
+
+    token = get_session(authed, :user_token)
+
+    override_token_authenticated_at(
+      token,
+      DateTime.add(DateTime.utc_now(:second), -3600, :second)
+    )
+
+    stale =
+      post(authed, "/users/update-password", %{"user" => %{"password" => valid_user_password()}})
+
+    assert html_response(stale, 403) =~ "Confirma tu acceso"
+  end
+
+  test "current terms are readable without an account", %{conn: conn} do
+    body = get(conn, "/terminos") |> html_response(200)
+    assert body =~ "2026-11-01"
+    assert body =~ "sin valor monetario"
+  end
+
+  test "password login is rate limited", %{conn: conn} do
+    email = unique_user_email()
+
+    responses =
+      for _ <- 1..11 do
+        post(%{conn | remote_ip: {10, 10, 10, 21}}, "/users/log-in", %{
+          "user" => %{"email" => email, "password" => "wrong"}
+        })
+      end
+
+    assert html_response(List.last(responses), 429) =~ "Demasiados intentos"
+  end
+
+  test "token-bearing requests do not disclose tokens in logs", %{conn: conn} do
+    import ExUnit.CaptureLog
+    marker = "test-token-that-must-not-appear-in-logs"
+    previous = Logger.level()
+    Logger.configure(level: :debug)
+    on_exit(fn -> Logger.configure(level: previous) end)
+
+    log =
+      capture_log(fn ->
+        get(conn, "/")
+        get(conn, "/users/log-in/" <> marker)
+      end)
+
+    assert log =~ "GET /"
+    refute log =~ marker
+  end
+
+  test "registration asks for current terms and an explicit adult declaration in Spanish", %{
+    conn: conn
+  } do
     {:ok, _view, body} = live(conn, "/users/register")
     assert body =~ "Crear cuenta"
     assert body =~ "Acepto los términos"
@@ -14,16 +85,23 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
 
   test "registration rejects missing declarations and client-selected roles", %{conn: conn} do
     {:ok, view, _} = live(conn, "/users/register")
-    body = render_submit(view, "save", %{"user" => %{"email" => "sin-consentimiento@example.test", "role" => "admin"}})
+
+    body =
+      render_submit(view, "save", %{
+        "user" => %{"email" => "sin-consentimiento@example.test", "role" => "admin"}
+      })
+
     assert body =~ "Debes aceptar los términos"
     assert body =~ "Debes declarar que tienes 18 años o más"
     assert body =~ "No puedes elegir un rol"
   end
 
   test "invalid and malformed login requests fail safely", %{conn: conn} do
-    bad_link = post(conn, "/users/log-in", %{"user" => %{"token" => "invalid"}})
-    assert redirected_to(bad_link) == "/users/log-in"
-    assert Phoenix.Flash.get(bad_link.assigns.flash, :error) =~ "inválido"
+    for token <- ["invalid", "***"] do
+      bad_link = post(conn, "/users/log-in", %{"user" => %{"token" => token}})
+      assert redirected_to(bad_link) == "/users/log-in"
+      assert Phoenix.Flash.get(bad_link.assigns.flash, :error) =~ "inválido"
+    end
 
     malformed = post(build_conn(), "/users/log-in", %{"user" => %{}})
     assert html_response(malformed, 422) =~ "Solicitud inválida"
@@ -32,6 +110,7 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
   test "unconfirmed accounts cannot launch either mode", %{conn: conn} do
     user = unconfirmed_user_fixture()
     conn = log_in_user(conn, user)
+
     for mode <- ["competicion", "practica"] do
       response = post(conn, "/juegos/personalizado/#{mode}")
       assert html_response(response, 403) =~ "Confirma tu correo"
@@ -41,7 +120,17 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
   test "normal confirmation records declarations and token cannot be reused", %{conn: conn} do
     email = unique_user_email()
     {:ok, view, _} = live(conn, "/users/register")
-    result = render_submit(view, "save", %{"user" => %{"email" => email, "accept_terms" => "true", "adult_declaration" => "true", "terms_version" => "2026-11-01"}})
+
+    result =
+      render_submit(view, "save", %{
+        "user" => %{
+          "email" => email,
+          "accept_terms" => "true",
+          "adult_declaration" => "true",
+          "terms_version" => "2026-11-01"
+        }
+      })
+
     assert {:error, {:live_redirect, %{to: "/users/log-in"}}} = result
     user = Accounts.get_user_by_email(email)
     assert user.terms_version == "2026-11-01"

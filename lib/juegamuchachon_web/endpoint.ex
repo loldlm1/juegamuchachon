@@ -41,15 +41,25 @@ defmodule JuegamuchachonWeb.Endpoint do
     cookie_key: "request_logger"
 
   plug Plug.RequestId
-  plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint]
+
+  plug Plug.Telemetry,
+    event_prefix: [:phoenix, :endpoint],
+    log: {__MODULE__, :request_log_level, []}
 
   plug Plug.Parsers,
     parsers: [:urlencoded, :multipart, :json],
     pass: ["*/*"],
-    json_decoder: Phoenix.json_library()
+    json_decoder: Phoenix.json_library(),
+    length: 65_536
 
   plug Plug.MethodOverride
   plug Plug.Head
   plug Plug.Session, @session_options
   plug JuegamuchachonWeb.Router
+
+  # Avoid recording authentication links in the HTTP request line. Parameter
+  # filtering alone cannot redact path segments. Normal requests still log.
+  def request_log_level(%{path_info: ["users", "log-in", _token]}), do: false
+  def request_log_level(%{path_info: ["users", "settings", "confirm-email", _token]}), do: false
+  def request_log_level(_conn), do: :info
 end

@@ -24,6 +24,8 @@ config :juegamuchachon,
   ecto_repos: [Juegamuchachon.Repo],
   generators: [timestamp_type: :utc_datetime]
 
+config :juegamuchachon, JuegamuchachonWeb.Gettext, default_locale: "es"
+
 # Configure the endpoint
 config :juegamuchachon, JuegamuchachonWeb.Endpoint,
   url: [host: "localhost"],
@@ -79,6 +81,16 @@ config :logger, :default_formatter,
 
 # Use Jason for JSON parsing in Phoenix
 config :phoenix, :json_library, Jason
+
+config :phoenix, :filter_parameters, [
+  "password",
+  "token",
+  "secret",
+  "code",
+  "recovery",
+  "session",
+  "_csrf"
+]
 
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.

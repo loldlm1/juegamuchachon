@@ -14,7 +14,10 @@ defmodule Juegamuchachon.AccountsFixtures do
 
   def valid_user_attributes(attrs \\ %{}) do
     Enum.into(attrs, %{
-      email: unique_user_email()
+      email: unique_user_email(),
+      accept_terms: true,
+      adult_declaration: true,
+      terms_version: Accounts.User.terms_version()
     })
   end
 

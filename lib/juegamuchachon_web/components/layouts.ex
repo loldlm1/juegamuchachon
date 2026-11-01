@@ -10,7 +10,17 @@ defmodule JuegamuchachonWeb.Layouts do
     ~H"""
     <header class="navbar bg-base-200 px-6">
       <a href="/" class="font-bold">Juegamuchachon</a>
-      <nav aria-label="Navegación principal" class="ml-auto"><a href="/">Catálogo</a></nav>
+      <nav aria-label="Navegación principal" class="ml-auto">
+        <a href="/">Catálogo</a>
+        <%= if @current_scope do %>
+          <span class="text-sm">{@current_scope.user.email}</span>
+          <.link href={~p"/users/settings"}>Mi cuenta</.link>
+          <.link href={~p"/users/log-out"} method="delete">Cerrar sesión</.link>
+        <% else %>
+          <.link href={~p"/users/register"}>Crear cuenta</.link>
+          <.link href={~p"/users/log-in"}>Iniciar sesión</.link>
+        <% end %>
+      </nav>
     </header>
     <main class="mx-auto max-w-3xl px-6 py-10">{render_slot(@inner_block)}</main>
     <.flash_group flash={@flash} />
