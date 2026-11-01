@@ -2,18 +2,94 @@ defmodule JuegamuchachonWeb.RoomsLive do
   use JuegamuchachonWeb, :live_view
   alias Juegamuchachon.{Rooms, Money}
 
-  def mount(params, _session, socket) do
-    if connected?(socket),
-      do: Phoenix.PubSub.subscribe(Juegamuchachon.PubSub, "rooms:integration")
+  def mount(params, session, socket) do
+    socket = %{
+      socket
+      | private:
+          Map.merge(socket.private, %{
+            room_session_token: session["user_token"],
+            room_connection_id: nil,
+            room_participation_id: nil
+          })
+    }
+
+    if connected?(socket) do
+      Phoenix.PubSub.subscribe(Juegamuchachon.PubSub, "rooms:integration")
+      Process.send_after(self(), :room_clock, 1000)
+    end
 
     {:ok,
      socket
      |> assign(:room_id, params["id"])
      |> assign(:operation_id, Ecto.UUID.generate())
+     |> assign(:clock_ticks, 0)
+     |> assign(:room_connected, false)
      |> load()}
   end
 
   def handle_info(:rooms_updated, socket), do: {:noreply, load(socket)}
+
+  def handle_info(:room_clock, socket) do
+    ticks = socket.assigns.clock_ticks + 1
+
+    socket =
+      if rem(ticks, 10) == 0 and socket.private.room_connection_id do
+        case Rooms.heartbeat(socket.private.room_session_token, socket.private.room_connection_id) do
+          {:ok, _} ->
+            socket
+
+          {:error, :ineligible} ->
+            socket
+            |> put_flash(:error, "Confirma tu acceso para continuar.")
+            |> redirect(to: ~p"/users/log-in")
+
+          _ ->
+            clear_connection(socket) |> load()
+        end
+      else
+        socket
+      end
+
+    Process.send_after(self(), :room_clock, 1000)
+    {:noreply, socket |> assign(:clock_ticks, ticks) |> update_clock()}
+  end
+
+  def handle_event("ready", params, socket) do
+    # Phoenix includes an empty native button value in ordinary click metadata.
+    params =
+      case params do
+        %{"ready" => _, "value" => ""} when map_size(params) == 2 -> Map.delete(params, "value")
+        other -> other
+      end
+
+    result =
+      if socket.private.room_connection_id,
+        do:
+          Rooms.ready(
+            socket.private.room_session_token,
+            socket.private.room_connection_id,
+            params
+          ),
+        else: {:error, :not_connected}
+
+    case result do
+      {:ok, _} ->
+        {:noreply, load(socket)}
+
+      {:error, :ineligible} ->
+        {:noreply,
+         socket
+         |> put_flash(:error, "Confirma tu acceso para continuar.")
+         |> redirect(to: ~p"/users/log-in")}
+
+      {:error, :rate_limited} ->
+        {:noreply, put_flash(socket, :error, "Demasiados intentos. Intenta más tarde.")}
+
+      {:error, _} ->
+        {:noreply,
+         socket |> put_flash(:error, "Solicitud inválida o participación ya iniciada.") |> load()}
+    end
+  end
 
   def handle_event(_, _, socket),
     do:
@@ -24,6 +100,14 @@ defmodule JuegamuchachonWeb.RoomsLive do
          "Solicitud inválida. El cliente no decide resultados ni premios."
        )}
 
+  defp clear_connection(socket) do
+    %{
+      socket
+      | private: Map.merge(socket.private, %{room_connection_id: nil, room_participation_id: nil})
+    }
+    |> assign(:room_connected, false)
+  end
+
   defp load(socket) do
     result =
       if socket.assigns.room_id,
@@ -31,9 +115,58 @@ defmodule JuegamuchachonWeb.RoomsLive do
         else: Rooms.lobby(socket.assigns.current_scope)
 
     case result do
-      {:ok, data} -> assign(socket, data)
+      {:ok, data} -> socket |> assign(data) |> attach_connection() |> update_clock()
       {:error, _} -> socket |> put_flash(:error, "Sala no disponible.") |> redirect(to: ~p"/")
     end
+  end
+
+  defp attach_connection(socket) do
+    p = socket.assigns.participation
+
+    cond do
+      is_nil(socket.assigns.room_id) or not connected?(socket) ->
+        socket
+
+      is_nil(p) ->
+        clear_connection(socket)
+
+      socket.private.room_participation_id == p.id and socket.private.room_connection_id != nil ->
+        socket
+
+      true ->
+        case Rooms.connect(socket.private.room_session_token, socket.assigns.room_id) do
+          {:ok, %{connection: connection, participation: current}} ->
+            socket = %{
+              socket
+              | private:
+                  Map.merge(socket.private, %{
+                    room_connection_id: connection.id,
+                    room_participation_id: current.id
+                  })
+            }
+
+            {:ok, data} = Rooms.quote(socket.assigns.current_scope, socket.assigns.room_id)
+            socket |> assign(data) |> assign(:room_connected, true)
+
+          {:error, :ineligible} ->
+            socket
+            |> put_flash(:error, "Confirma tu acceso para continuar.")
+            |> redirect(to: ~p"/users/log-in")
+
+          _ ->
+            clear_connection(socket)
+        end
+    end
+  end
+
+  defp update_clock(socket) do
+    deadline = socket.assigns.room_id && socket.assigns.room.countdown_deadline
+
+    assign(
+      socket,
+      :seconds_remaining,
+      if(deadline, do: max(DateTime.diff(deadline, Juegamuchachon.Clock.utc_now()), 0), else: 0)
+    )
   end
 
   def render(assigns) do
@@ -42,7 +175,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
       <section class="space-y-5">
         <h1 class="text-3xl font-bold">Salas de integración</h1>
         <p>
-          Prueba interna de admisión. El Juego público continúa no disponible; aquí todavía no se inician partidas.
+          Prueba interna de admisión e inicio. El Juego público continúa no disponible.
         </p>
         <p>
           Solo Saldo de prueba gratuito y sin valor monetario. Sin espectadores, cola automática ni bots de plataforma.
@@ -87,8 +220,38 @@ defmodule JuegamuchachonWeb.RoomsLive do
             Inicio autorizado: 180 segundos desde al menos dos conectados; antes si todos están listos o se llena la sala. Nuevas entradas no extienden el plazo; bajar de dos lo reinicia. Estar listo no es necesario al vencer el plazo.
           </p>
           <p>
-            Reservar autoriza el compromiso posterior de la entrada bajo estas condiciones. Esta prueba solo permite reservar y salir.
+            Reservar autoriza el compromiso posterior de la entrada bajo estas condiciones. Esta prueba permite reservar, marcar Listo e iniciar la Partida; todavía no ejecuta el Juego.
           </p>
+          <p>Participantes conectados: {@connected_count}. Listos: {@ready_count}.</p>
+          <p
+            :if={@room.status == "waiting" and @room.countdown_deadline}
+            id="room-countdown"
+            role="status"
+          >
+            Comienzo en {@seconds_remaining} segundos. Listo adelanta el inicio; no es un nuevo consentimiento de pago.
+          </p>
+          <p :if={@room.status == "waiting" and !@room.countdown_deadline}>
+            Esperando al menos dos participantes conectados.
+          </p>
+          <div :if={@participation && @participation.status == "waiting"}>
+            <p id="room-ready-status">
+              {if @participation.ready, do: "Listo", else: "Sin marcar Listo"}
+            </p>
+            <button
+              id="room-ready"
+              class="btn"
+              phx-click="ready"
+              phx-value-ready={if @participation.ready, do: "false", else: "true"}
+              disabled={!@room_connected}
+            >{if @participation.ready, do: "Quitar Listo", else: "Marcar Listo"}</button>
+          </div>
+          <div :if={@room.status == "running"} id="match-started" role="status">
+            <h3 class="font-bold">Partida iniciada</h3>
+            <p>
+              Entradas comprometidas una vez. El plantel está cerrado, sin nuevas entradas ni reemplazos.
+            </p>
+            <p id="match-roster-size">Participantes fijados: {@roster_size}</p>
+          </div>
           <.form
             :if={!@participation}
             for={%{}}

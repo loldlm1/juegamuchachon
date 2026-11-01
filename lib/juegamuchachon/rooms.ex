@@ -73,9 +73,19 @@ defmodule Juegamuchachon.Rooms do
          participation: own,
          current_participation: active(scope.user.id),
          connected_count: connected_count(room.id),
-         ready_count: Repo.aggregate(from(p in Participation,where: p.room_id == ^room.id and p.status in ["waiting","running"] and p.ready),:count),
-         match: Repo.get_by(Match,room_id: room.id),
-         roster_size: Repo.aggregate(from(p in Participation,where: p.room_id == ^room.id and p.status == "running"),:count)
+         ready_count:
+           Repo.aggregate(
+             from(p in Participation,
+               where: p.room_id == ^room.id and p.status in ["waiting", "running"] and p.ready
+             ),
+             :count
+           ),
+         match: Repo.get_by(Match, room_id: room.id),
+         roster_size:
+           Repo.aggregate(
+             from(p in Participation, where: p.room_id == ^room.id and p.status == "running"),
+             :count
+           )
        }}
     else
       nil -> {:error, :not_found}
@@ -148,121 +158,199 @@ defmodule Juegamuchachon.Rooms do
   def cancel_fixture_room(room_id) do
     with_room(room_id, [], fn room ->
       case room.status do
-        "cancelled" -> {:ok,room}
+        "cancelled" ->
+          {:ok, room}
+
         "waiting" ->
-          Repo.all(from(p in Participation,where: p.room_id == ^room.id and p.status == "waiting",order_by: p.user_id))
-          |> Enum.each(fn p -> {:ok,_} = release(lock_wallet!(p.user_id),room,p,Ecto.UUID.generate(),"cancelled","room_cancellation") end)
-          Repo.update(Ecto.Changeset.change(room,status: "cancelled",countdown_deadline: nil))
-        _ -> {:error,:already_started}
+          Repo.all(
+            from(p in Participation,
+              where: p.room_id == ^room.id and p.status == "waiting",
+              order_by: p.user_id
+            )
+          )
+          |> Enum.each(fn p ->
+            {:ok, _} =
+              release(
+                lock_wallet!(p.user_id),
+                room,
+                p,
+                Ecto.UUID.generate(),
+                "cancelled",
+                "room_cancellation"
+              )
+          end)
+
+          Repo.update(Ecto.Changeset.change(room, status: "cancelled", countdown_deadline: nil))
+
+        _ ->
+          {:error, :already_started}
       end
     end)
   end
 
   @doc "Register one real owned connection, never a spectator or client-selected account."
-  def connect(token,room_id) do
-    with :ok <- enabled(), {:ok,session} <- session(token) do
-      result = with_room(room_id,[session.user.id],fn room ->
-        with {:ok,fresh} <- session(token),
-             %Participation{} = p <- active_in_room(fresh.user.id,room.id) do
-          if Repo.aggregate(from(c in Connection,where: c.participation_id == ^p.id),:count) < 8 do
-            conn = Repo.insert!(%Connection{participation_id: p.id,session_token_id: fresh.id,expires_at: DateTime.add(Clock.utc_now(),30,:second)})
-            p = Repo.update!(Ecto.Changeset.change(p,connected_once: true))
-            {:ok,%{connection: conn,participation: p}}
-          else
-            {:error,:connection_limit}
-          end
-        else
-          nil -> {:error,:not_participant}
-          error -> error
-        end
-      end)
+  def connect(token, room_id) do
+    with :ok <- enabled(), {:ok, session} <- session(token) do
+      result =
+        with_room(
+          room_id,
+          [session.user.id],
+          fn room ->
+            with {:ok, fresh} <- session(token),
+                 %Participation{} = p <- active_in_room(fresh.user.id, room.id) do
+              if Repo.aggregate(from(c in Connection, where: c.participation_id == ^p.id), :count) <
+                   8 do
+                conn =
+                  Repo.insert!(%Connection{
+                    participation_id: p.id,
+                    session_token_id: fresh.id,
+                    expires_at: DateTime.add(Clock.utc_now(), 30, :second)
+                  })
+
+                p = Repo.update!(Ecto.Changeset.change(p, connected_once: true))
+                {:ok, %{connection: conn, participation: p}}
+              else
+                {:error, :connection_limit}
+              end
+            else
+              nil -> {:error, :not_participant}
+              error -> error
+            end
+          end,
+          true,
+          session.id
+        )
+
       case result do
-        {:ok,%{connection: conn}} ->
-          case Juegamuchachon.Rooms.Runtime.track(conn.id,self()) do
-            :ok -> result
-            _ -> disconnect(conn.id); {:error,:temporarily_unavailable}
+        {:ok, %{connection: conn}} ->
+          case Juegamuchachon.Rooms.Runtime.track(conn.id, self()) do
+            :ok ->
+              result
+
+            _ ->
+              disconnect(conn.id)
+              {:error, :temporarily_unavailable}
           end
-        _ -> result
+
+        _ ->
+          result
       end
     end
   end
 
-  def ready(token,connection_id,attrs) do
-    with :ok <- enabled(), :ok <- shape(attrs,~w(ready)),
-         true <- attrs["ready"] in ["true","false"],
-         {:ok,session} <- session(token), {:ok,_} <- uuid(connection_id),
-         %Connection{} = conn <- Repo.get(Connection,connection_id),
-         %Participation{user_id: owner} = p <- Repo.get(Participation,conn.participation_id),
-         :ok <- owns_connection(owner,session.user.id),
+  def ready(token, connection_id, attrs) do
+    with :ok <- enabled(),
+         :ok <- shape(attrs, ~w(ready)),
+         true <- attrs["ready"] in ["true", "false"],
+         {:ok, session} <- session(token),
+         {:ok, _} <- uuid(connection_id),
+         %Connection{} = conn <- Repo.get(Connection, connection_id),
+         %Participation{user_id: owner} = p <- Repo.get(Participation, conn.participation_id),
+         :ok <- owns_connection(owner, session.user.id),
          :ok <- ready_limit(owner) do
-      with_room(p.room_id,[owner],fn room ->
-        with {:ok,fresh} <- session(token),
-             %Connection{session_token_id: id} <- Repo.get(Connection,connection_id),
-             true <- id == fresh.id do
-          if room.status == "waiting" do
-            p = Repo.get!(Participation,p.id)
-            {:ok,%{participation: Repo.update!(Ecto.Changeset.change(p,ready: attrs["ready"] == "true"))}}
+      with_room(
+        p.room_id,
+        [owner],
+        fn room ->
+          with {:ok, fresh} <- session(token),
+               %Connection{session_token_id: id} <- Repo.get(Connection, connection_id),
+               true <- id == fresh.id do
+            if room.status == "waiting" do
+              p = Repo.get!(Participation, p.id)
+
+              {:ok,
+               %{
+                 participation:
+                   Repo.update!(Ecto.Changeset.change(p, ready: attrs["ready"] == "true"))
+               }}
+            else
+              {:error, :already_started}
+            end
           else
-            {:error,:already_started}
+            false -> {:error, :not_connected}
+            nil -> {:error, :not_connected}
+            error -> error
           end
-        else
-          false -> {:error,:not_connected}
-          nil -> {:error,:not_connected}
-          error -> error
-        end
-      end)
+        end,
+        true,
+        session.id
+      )
     else
-      false -> {:error,:invalid_request}
-      nil -> {:error,:not_connected}
+      false -> {:error, :invalid_request}
+      nil -> {:error, :not_connected}
       error -> error
     end
   end
 
-  def heartbeat(token,connection_id) do
-    with :ok <- enabled(), {:ok,session} <- session(token), {:ok,_} <- uuid(connection_id),
-         %Connection{} = conn <- Repo.get(Connection,connection_id),
-         %Participation{user_id: owner} = p <- Repo.get(Participation,conn.participation_id),
+  def heartbeat(token, connection_id) do
+    with :ok <- enabled(),
+         {:ok, session} <- session(token),
+         {:ok, _} <- uuid(connection_id),
+         %Connection{} = conn <- Repo.get(Connection, connection_id),
+         %Participation{user_id: owner} = p <- Repo.get(Participation, conn.participation_id),
          true <- owner == session.user.id do
-      with_room(p.room_id,[owner],fn _room ->
-        with {:ok,fresh} <- session(token),
-             %Connection{session_token_id: id} = current <- Repo.get(Connection,connection_id),
-             true <- id == fresh.id do
-          {:ok,Repo.update!(Ecto.Changeset.change(current,expires_at: DateTime.add(Clock.utc_now(),30,:second)))}
-        else
-          nil -> {:error,:not_connected}
-          false -> {:error,:not_connected}
-          error -> error
-        end
-      end)
+      with_room(
+        p.room_id,
+        [owner],
+        fn _room ->
+          with {:ok, fresh} <- session(token),
+               %Connection{session_token_id: id} = current <- Repo.get(Connection, connection_id),
+               true <- id == fresh.id do
+            {:ok,
+             Repo.update!(
+               Ecto.Changeset.change(current,
+                 expires_at: DateTime.add(Clock.utc_now(), 30, :second)
+               )
+             )}
+          else
+            nil -> {:error, :not_connected}
+            false -> {:error, :not_connected}
+            error -> error
+          end
+        end,
+        true,
+        session.id
+      )
     else
-      nil -> {:error,:not_connected}
-      false -> {:error,:not_connected}
+      nil -> {:error, :not_connected}
+      false -> {:error, :not_connected}
       error -> error
     end
   end
 
   @doc "Backend transport callback; no browser endpoint accepts a connection identity."
   def disconnect(connection_id) do
-    with :ok <- enabled(), {:ok,_} <- uuid(connection_id) do
-      case Repo.get(Connection,connection_id) do
-        nil -> {:ok,:gone}
+    with :ok <- enabled(), {:ok, _} <- uuid(connection_id) do
+      case Repo.get(Connection, connection_id) do
+        nil ->
+          {:ok, :gone}
+
         conn ->
-          p = Repo.get!(Participation,conn.participation_id)
-          with_room(p.room_id,[],fn room ->
-            Repo.delete_all(from c in Connection,where: c.id == ^connection_id)
-            {:ok,room}
-          end,false)
+          p = Repo.get!(Participation, conn.participation_id)
+
+          with_room(
+            p.room_id,
+            [],
+            fn room ->
+              Repo.delete_all(from c in Connection, where: c.id == ^connection_id)
+              {:ok, room}
+            end,
+            false
+          )
       end
     end
   end
 
   @doc "Server clock boundary; accepts no client deadline or outcome."
-  def tick(room_id), do: with_room(room_id,[],&{:ok,&1})
+  def tick(room_id), do: with_room(room_id, [], &{:ok, &1})
 
   def tick_all do
     with :ok <- enabled() do
-      Repo.all(from r in Room,where: r.status in ["waiting","running"],limit: 100,select: r.id)
+      Repo.all(
+        from r in Room, where: r.status in ["waiting", "running"], limit: 100, select: r.id
+      )
       |> Enum.each(&tick/1)
+
       :ok
     end
   end
@@ -270,128 +358,304 @@ defmodule Juegamuchachon.Rooms do
   @doc false
   def reset_connections do
     with :ok <- enabled() do
-      Repo.transact(fn -> lock_settings!(); Repo.delete_all(Connection); {:ok,:cleared} end)
+      Repo.transact(fn ->
+        lock_settings!()
+        Repo.delete_all(Connection)
+        {:ok, :cleared}
+      end)
+
       tick_all()
     end
   end
 
-  defp command(scope,room_id,attrs,keys,action) do
-    with :ok <- enabled(), :ok <- shape(attrs,keys), {:ok,_} <- uuid(room_id),
-         {:ok,id} <- uuid(attrs["operation_id"]), {:ok,_} <- eligible(scope) do
-      with_room(room_id,[scope.user.id],fn room ->
-        with {:ok,_} <- eligible(scope),do: action.(lock_wallet!(scope.user.id),room,id)
+  defp command(scope, room_id, attrs, keys, action) do
+    with :ok <- enabled(),
+         :ok <- shape(attrs, keys),
+         {:ok, _} <- uuid(room_id),
+         {:ok, id} <- uuid(attrs["operation_id"]),
+         {:ok, _} <- eligible(scope) do
+      with_room(room_id, [scope.user.id], fn room ->
+        with {:ok, _} <- eligible(scope), do: action.(lock_wallet!(scope.user.id), room, id)
       end)
     end
   end
 
-  defp with_room(room_id,extra_users,fun,before_action \\ true) do
-    with :ok <- enabled(), {:ok,_} <- uuid(room_id) do
-      result = Repo.transact(fn ->
-        lock_settings!()
-        case Repo.get(Room,room_id) do
-          nil -> {:error,:not_found}
-          room ->
-            before = signature(room)
-            room = if before_action,do: reconcile_locked(room,extra_users),else: room
-            reply = fun.(room)
-            room = reconcile_locked(Repo.get!(Room,room.id),extra_users)
-            after_state = signature(room)
-            users = Enum.uniq(before.users ++ after_state.users ++ extra_users)
-            {:ok,%{reply: refresh_reply(reply,room),changed: before != after_state,users: users}}
-        end
-      end)
-      case result do
-        {:ok,%{reply: reply,changed: changed,users: users}} ->
-          if changed do
-            Phoenix.PubSub.broadcast(Juegamuchachon.PubSub,"rooms:integration",:rooms_updated)
-            Enum.each(users,&Phoenix.PubSub.broadcast(Juegamuchachon.PubSub,"wallet:#{&1}",:wallet_updated))
+  defp with_room(room_id, extra_users, fun, before_action \\ true, session_id \\ nil) do
+    with :ok <- enabled(), {:ok, _} <- uuid(room_id) do
+      result =
+        Repo.transact(fn ->
+          lock_settings!()
+
+          case Repo.get(Room, room_id) do
+            nil ->
+              {:error, :not_found}
+
+            room ->
+              # Match account recovery's User-before-Token order. No lease is
+              # touched until all affected users and wallets are locked in order.
+              users =
+                Repo.all(
+                  from p in Participation,
+                    where: p.room_id == ^room.id and p.status in ["waiting", "running"],
+                    select: p.user_id
+                )
+
+              users = Enum.sort(Enum.uniq(users ++ extra_users))
+
+              Repo.all(
+                from u in Accounts.User,
+                  where: u.id in ^users,
+                  order_by: u.id,
+                  lock: "FOR KEY SHARE"
+              )
+
+              Enum.each(users, &lock_wallet!/1)
+
+              if session_id,
+                do:
+                  Repo.one(
+                    from t in Accounts.UserToken,
+                      where: t.id == ^session_id,
+                      lock: "FOR KEY SHARE"
+                  )
+
+              before = signature(room)
+              room = if before_action, do: reconcile_locked(room, extra_users), else: room
+              reply = fun.(room)
+              room = reconcile_locked(Repo.get!(Room, room.id), extra_users)
+              after_state = signature(room)
+              users = Enum.uniq(before.users ++ after_state.users ++ extra_users)
+
+              {:ok,
+               %{reply: refresh_reply(reply, room), changed: before != after_state, users: users}}
           end
+        end)
+
+      case result do
+        {:ok, %{reply: reply, changed: changed, users: users}} ->
+          if changed do
+            Phoenix.PubSub.broadcast(Juegamuchachon.PubSub, "rooms:integration", :rooms_updated)
+
+            Enum.each(
+              users,
+              &Phoenix.PubSub.broadcast(Juegamuchachon.PubSub, "wallet:#{&1}", :wallet_updated)
+            )
+          end
+
           reply
-        error -> error
+
+        error ->
+          error
       end
     end
   end
 
-  defp refresh_reply({:ok,%{participation: %Participation{} = p} = outcome},room) do
-    {:ok,Map.merge(outcome,%{participation: Repo.get!(Participation,p.id),wallet: Repo.get!(Wallet,p.user_id),room: room})}
+  defp refresh_reply({:ok, %{participation: %Participation{} = p} = outcome}, room) do
+    {:ok,
+     Map.merge(outcome, %{
+       participation: Repo.get!(Participation, p.id),
+       wallet: Repo.get!(Wallet, p.user_id),
+       room: room
+     })}
   end
-  defp refresh_reply({:ok,%Room{}},room),do: {:ok,room}
-  defp refresh_reply(reply,_room),do: reply
+
+  defp refresh_reply({:ok, %Room{}}, room), do: {:ok, room}
+  defp refresh_reply(reply, _room), do: reply
 
   defp signature(room) do
-    ps = Repo.all(from p in Participation,where: p.room_id == ^room.id and p.status in ["waiting","running"],order_by: p.user_id,select: {p.id,p.user_id,p.status,p.ready})
-    ids = Repo.all(from c in Connection,join: p in Participation,on: p.id == c.participation_id,where: p.room_id == ^room.id,order_by: c.id,select: c.id)
-    %{status: room.status,deadline: room.countdown_deadline,participants: ps,connections: ids,users: Enum.map(ps,&elem(&1,1))}
+    ps =
+      Repo.all(
+        from p in Participation,
+          where: p.room_id == ^room.id and p.status in ["waiting", "running"],
+          order_by: p.user_id,
+          select: {p.id, p.user_id, p.status, p.ready}
+      )
+
+    ids =
+      Repo.all(
+        from c in Connection,
+          join: p in Participation,
+          on: p.id == c.participation_id,
+          where: p.room_id == ^room.id,
+          order_by: c.id,
+          select: c.id
+      )
+
+    %{
+      status: room.status,
+      deadline: room.countdown_deadline,
+      participants: ps,
+      connections: ids,
+      users: Enum.map(ps, &elem(&1, 1))
+    }
   end
 
-  defp reconcile_locked(room,extra_users) do
+  defp reconcile_locked(room, extra_users) do
     now = Clock.utc_now()
-    stale = from c in Connection,join: p in Participation,on: p.id == c.participation_id,
-      join: t in Accounts.UserToken,on: t.id == c.session_token_id,
-      join: u in Accounts.User,on: u.id == t.user_id,
-      where: p.room_id == ^room.id and (c.expires_at <= ^now or t.context != "session" or t.inserted_at <= ^DateTime.add(now,-14*86400,:second) or is_nil(u.confirmed_at) or u.id != p.user_id),select: c.id
-    Repo.delete_all(from c in Connection,where: c.id in subquery(stale))
-    participants = Repo.all(from p in Participation,where: p.room_id == ^room.id and p.status in ["waiting","running"],order_by: p.user_id)
-    (Enum.map(participants,& &1.user_id) ++ extra_users) |> Enum.uniq() |> Enum.sort() |> Enum.each(&lock_wallet!/1)
+
+    stale =
+      from c in Connection,
+        join: p in Participation,
+        on: p.id == c.participation_id,
+        left_join: t in Accounts.UserToken,
+        on: t.id == c.session_token_id,
+        left_join: u in Accounts.User,
+        on: u.id == t.user_id,
+        where:
+          p.room_id == ^room.id and
+            (c.expires_at <= ^now or is_nil(t.id) or t.context != "session" or
+               t.inserted_at <= ^DateTime.add(now, -14 * 86400, :second) or is_nil(u.confirmed_at) or
+               u.id != p.user_id),
+        select: c.id
+
+    Repo.delete_all(from c in Connection, where: c.id in subquery(stale))
+
+    participants =
+      Repo.all(
+        from p in Participation,
+          where: p.room_id == ^room.id and p.status in ["waiting", "running"],
+          order_by: p.user_id
+      )
+
+    (Enum.map(participants, & &1.user_id) ++ extra_users)
+    |> Enum.uniq()
+    |> Enum.sort()
+    |> Enum.each(&lock_wallet!/1)
+
     if room.status == "waiting" do
-      Enum.each(participants,fn p ->
-        has_connection = Repo.exists?(from c in Connection,where: c.participation_id == ^p.id)
-        if (p.connected_once and not has_connection) or (not p.connected_once and DateTime.compare(p.connect_by,now) != :gt) do
-          {:ok,_} = release(lock_wallet!(p.user_id),room,p,Ecto.UUID.generate(),"left","room_release")
+      Enum.each(participants, fn p ->
+        has_connection = Repo.exists?(from c in Connection, where: c.participation_id == ^p.id)
+
+        if (p.connected_once and not has_connection) or
+             (not p.connected_once and DateTime.compare(p.connect_by, now) != :gt) do
+          {:ok, _} =
+            release(
+              lock_wallet!(p.user_id),
+              room,
+              p,
+              Ecto.UUID.generate(),
+              "left",
+              "room_release"
+            )
         end
       end)
-      remaining = Repo.all(from p in Participation,where: p.room_id == ^room.id and p.status == "waiting",order_by: p.user_id)
+
+      remaining =
+        Repo.all(
+          from p in Participation,
+            where: p.room_id == ^room.id and p.status == "waiting",
+            order_by: p.user_id
+        )
+
       count = connected_count(room.id)
+
       cond do
         count < 2 ->
-          if room.countdown_deadline,do: Repo.update!(Ecto.Changeset.change(room,countdown_deadline: nil)),else: room
+          if room.countdown_deadline,
+            do: Repo.update!(Ecto.Changeset.change(room, countdown_deadline: nil)),
+            else: room
+
         true ->
-          room = if room.countdown_deadline,do: room,else: Repo.update!(Ecto.Changeset.change(room,countdown_deadline: DateTime.add(now,room.start_after_seconds,:second)))
-          if length(remaining) == room.max_players or Enum.all?(remaining,& &1.ready) or DateTime.compare(room.countdown_deadline,now) != :gt,
-            do: start_locked(room,remaining,now),else: room
+          room =
+            if room.countdown_deadline,
+              do: room,
+              else:
+                Repo.update!(
+                  Ecto.Changeset.change(room,
+                    countdown_deadline: DateTime.add(now, room.start_after_seconds, :second)
+                  )
+                )
+
+          if length(remaining) == room.max_players or Enum.all?(remaining, & &1.ready) or
+               DateTime.compare(room.countdown_deadline, now) != :gt,
+             do: start_locked(room, remaining, now),
+             else: room
       end
     else
       room
     end
   end
 
-  defp start_locked(room,participants,now) do
-    match = Repo.insert!(%Match{room_id: room.id,started_at: now})
-    Enum.each(participants,fn p ->
-      wallet = lock_wallet!(p.user_id); id = Ecto.UUID.generate()
-      {:ok,_} = operation(p.user_id,id,"room_commit",room.entry_minor)
-      Repo.update!(Ecto.Changeset.change(wallet,reserved_minor: wallet.reserved_minor-room.entry_minor,incoming_capacity_minor: wallet.incoming_capacity_minor+room.entry_minor))
-      Repo.update!(Ecto.Changeset.change(p,status: "running",match_id: match.id,commit_operation_id: id))
-      Repo.insert_all(Entry,[
-        %{operation_id: id,account: "user:#{p.user_id}:reserved",delta_minor: -room.entry_minor,inserted_at: now},
-        %{operation_id: id,account: "match:#{match.id}:pot",delta_minor: room.entry_minor,inserted_at: now}
+  defp start_locked(room, participants, now) do
+    match = Repo.insert!(%Match{room_id: room.id, started_at: now})
+
+    Enum.each(participants, fn p ->
+      wallet = lock_wallet!(p.user_id)
+      id = Ecto.UUID.generate()
+      {:ok, _} = operation(p.user_id, id, "room_commit", room.entry_minor)
+
+      Repo.update!(
+        Ecto.Changeset.change(wallet,
+          reserved_minor: wallet.reserved_minor - room.entry_minor,
+          incoming_capacity_minor: wallet.incoming_capacity_minor + room.entry_minor
+        )
+      )
+
+      Repo.update!(
+        Ecto.Changeset.change(p, status: "running", match_id: match.id, commit_operation_id: id)
+      )
+
+      Repo.insert_all(Entry, [
+        %{
+          operation_id: id,
+          account: "user:#{p.user_id}:reserved",
+          delta_minor: -room.entry_minor,
+          inserted_at: now
+        },
+        %{
+          operation_id: id,
+          account: "match:#{match.id}:pot",
+          delta_minor: room.entry_minor,
+          inserted_at: now
+        }
       ])
     end)
-    Repo.update!(Ecto.Changeset.change(room,status: "running",started_at: now,countdown_deadline: nil))
+
+    Repo.update!(
+      Ecto.Changeset.change(room, status: "running", started_at: now, countdown_deadline: nil)
+    )
   end
 
   defp connected_count(room_id) do
-    Repo.one(from p in Participation,join: c in Connection,on: c.participation_id == p.id,
-      where: p.room_id == ^room_id and p.status in ["waiting","running"],select: count(p.id,:distinct))
+    Repo.one(
+      from p in Participation,
+        join: c in Connection,
+        on: c.participation_id == p.id,
+        where: p.room_id == ^room_id and p.status in ["waiting", "running"],
+        select: count(p.id, :distinct)
+    )
   end
-  defp active_in_room(user,room),do: Repo.one(from p in Participation,where: p.user_id == ^user and p.room_id == ^room and p.status in ["waiting","running"])
-  defp owns_connection(owner,owner),do: :ok
-  defp owns_connection(_,_),do: {:error,:not_connected}
-  defp ready_limit(owner),do: if(RateLimit.allow?({:room_ready,owner},60),do: :ok,else: {:error,:rate_limited})
+
+  defp active_in_room(user, room),
+    do:
+      Repo.one(
+        from p in Participation,
+          where: p.user_id == ^user and p.room_id == ^room and p.status in ["waiting", "running"]
+      )
+
+  defp owns_connection(owner, owner), do: :ok
+  defp owns_connection(_, _), do: {:error, :not_connected}
+
+  defp ready_limit(owner),
+    do: if(RateLimit.allow?({:room_ready, owner}, 60), do: :ok, else: {:error, :rate_limited})
 
   @doc false
   def connection_ids do
-    with :ok <- enabled(),do: {:ok,Repo.all(from c in Connection,limit: 9600,select: c.id)}
+    with :ok <- enabled(), do: {:ok, Repo.all(from c in Connection, limit: 9600, select: c.id)}
   end
 
   defp session(token) when is_binary(token) and byte_size(token) == 32 do
-    with {user,_} <- Accounts.get_user_by_session_token(token),
+    with {user, _} <- Accounts.get_user_by_session_token(token),
          true <- not is_nil(user.confirmed_at),
-         %Accounts.UserToken{} = row <- Repo.get_by(Accounts.UserToken,token: token,context: "session") do
-      {:ok,%{id: row.id,user: user}}
-    else _ -> {:error,:ineligible} end
+         %Accounts.UserToken{} = row <-
+           Repo.get_by(Accounts.UserToken, token: token, context: "session") do
+      {:ok, %{id: row.id, user: user}}
+    else
+      _ -> {:error, :ineligible}
+    end
   end
-  defp session(_),do: {:error,:ineligible}
+
+  defp session(_), do: {:error, :ineligible}
 
   defp reserve(wallet, room, id) do
     with {:ok, _} <- operation(wallet.user_id, id, "room_reservation", room.entry_minor) do
@@ -410,7 +674,7 @@ defmodule Juegamuchachon.Rooms do
           room_id: room.id,
           user_id: wallet.user_id,
           join_operation_id: id,
-          connect_by: DateTime.add(Clock.utc_now(),30,:second)
+          connect_by: DateTime.add(Clock.utc_now(), 30, :second)
         })
 
       ledger(id, wallet.user_id, -room.entry_minor)
@@ -430,7 +694,8 @@ defmodule Juegamuchachon.Rooms do
           )
         )
 
-      Repo.delete_all(from c in Connection,where: c.participation_id == ^participation.id)
+      Repo.delete_all(from c in Connection, where: c.participation_id == ^participation.id)
+
       participation =
         Repo.update!(Ecto.Changeset.change(participation, status: status, leave_operation_id: id))
 
@@ -439,11 +704,25 @@ defmodule Juegamuchachon.Rooms do
     end
   end
 
-  defp operation(user_id,id,kind,amount) do
+  defp operation(user_id, id, kind, amount) do
     now = DateTime.utc_now(:second)
-    case Repo.insert_all(Operation,[%{id: id,user_id: user_id,kind: kind,status: "completed",amount_minor: amount,currency: "VES_TEST",inserted_at: now,updated_at: now}],on_conflict: :nothing,conflict_target: :id) do
-      {1,_} -> {:ok,id}
-      {0,_} -> {:error,:operation_conflict}
+
+    case Repo.insert_all(
+           Operation,
+           [
+             %{
+               id: id,
+               user_id: user_id,
+               kind: kind,
+               status: "completed",
+               amount_minor: amount,
+               currency: "VES_TEST",
+               inserted_at: now,
+               updated_at: now
+             }
+           ], on_conflict: :nothing, conflict_target: :id) do
+      {1, _} -> {:ok, id}
+      {0, _} -> {:error, :operation_conflict}
     end
   end
 
@@ -527,5 +806,4 @@ defmodule Juegamuchachon.Rooms do
   end
 
   defp shape(_, _), do: {:error, :invalid_request}
-
 end

@@ -5,8 +5,8 @@ defmodule Juegamuchachon.Rooms.Participation do
     field :ready, :boolean, default: false
     field :connected_once, :boolean, default: false
     field :connect_by, :utc_datetime
-    belongs_to :match,Juegamuchachon.Rooms.Match,type: :binary_id
-    belongs_to :commit_operation,Juegamuchachon.Wallets.Operation,type: :binary_id
+    belongs_to :match, Juegamuchachon.Rooms.Match, type: :binary_id
+    belongs_to :commit_operation, Juegamuchachon.Wallets.Operation, type: :binary_id
     field :sequence, :integer, read_after_writes: true
     belongs_to :room, Juegamuchachon.Rooms.Room, type: :binary_id
     belongs_to :user, Juegamuchachon.Accounts.User
