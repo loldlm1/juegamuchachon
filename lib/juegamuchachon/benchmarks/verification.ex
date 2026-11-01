@@ -26,8 +26,15 @@ defmodule Juegamuchachon.Benchmarks.Verification do
           with {:ok, users} <- scoped_users(id), do: perform(command, id, users)
         end)
 
-      if command == :verify_cleanup and match?({:ok, _}, result), do: File.rm(path(id))
-      result
+      if command == :verify_cleanup and match?({:ok, _}, result) do
+        case File.rm(path(id)) do
+          :ok -> result
+          {:error, :enoent} -> result
+          _ -> {:error, :ownership_cleanup_failed}
+        end
+      else
+        result
+      end
     else
       false -> {:error, :fixture_disabled}
       _ -> {:error, :invalid_run}
@@ -93,12 +100,16 @@ defmodule Juegamuchachon.Benchmarks.Verification do
 
     if {settings.max_active_rooms, settings.max_players, settings.min_players,
         settings.entry_minor, settings.fee_basis_points, settings.fee_version,
-        settings.rules_version, settings.competition_enabled} ==
-         {2, 2, 2, 1000, 1500, "fixture-fee-v1", "fixture-rules-short-v1", true} do
+        settings.rules_version, settings.competition_enabled} in [
+         {2, 2, 2, 1000, 1500, "fixture-fee-v1", "fixture-rules-short-v1", true},
+         {2, 2, 2, 1000, 1500, "fixture-fee-v1", "fixture-rules-v1", true}
+       ] do
       m = read(id)
       owned = m["rooms"] || []
 
-      if length(owned) < 4 do
+      # Bounded total across compatibility and final journeys, while normal
+      # policy continues to permit only two concurrently active rooms.
+      if length(owned) < 8 do
         with {:ok, room} <- Rooms.open_fixture_room() do
           :ok = write(id, Map.put(m, "rooms", owned ++ [room.id]))
           {:ok, %{room_id: room.id}}
@@ -116,7 +127,7 @@ defmodule Juegamuchachon.Benchmarks.Verification do
     pairs = m["payments"] || []
 
     if Repo.aggregate(from(r in Payments.MockTransfer, where: r.user_id == ^player.id), :count) <
-         4 do
+         8 do
       pair = %{"credit" => Ecto.UUID.generate(), "debit" => Ecto.UUID.generate()}
 
       for {key, kind, amount} <- [{"credit", "recharge", 1234}, {"debit", "withdrawal", 234}] do

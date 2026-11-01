@@ -76,6 +76,7 @@ defmodule Juegamuchachon.Benchmarks.VerificationSnapshotTest do
                  }
 
           assert Enum.count(snapshot.operations, &(&1.status == "pending")) == 2
+          assert {:ok, %{snapshot: ^snapshot}} = Verification.run(:verify_snapshot, id)
           encoded = Jason.encode!(snapshot)
           refute encoded =~ Base.encode64(raw_token)
           refute encoded =~ Base.encode32(secret, padding: false)
