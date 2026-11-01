@@ -50,7 +50,9 @@ defmodule JuegamuchachonWeb do
 
   def live_view do
     quote do
-      use Phoenix.LiveView
+      # LiveView's debug mount logger includes the raw session map. Keep
+      # telemetry, but never emit authentication credentials to logs.
+      use Phoenix.LiveView, log: false
 
       unquote(html_helpers())
     end
