@@ -61,7 +61,8 @@ defmodule Juegamuchachon.Wallets do
   def recharge(_, _), do: {:error, :ineligible}
 
   defp credit(wallet, amount, operation_id) do
-    if wallet.available_minor <= Money.max_minor() - amount do
+    if wallet.available_minor + wallet.reserved_minor + wallet.incoming_capacity_minor <=
+         Money.max_minor() - amount do
       changeset =
         Ecto.Changeset.change(%Operation{
           id: operation_id,
