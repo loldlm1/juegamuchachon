@@ -6,7 +6,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <h1 class="text-2xl font-bold">Configuración de futuras salas</h1>
       <p>
-        Solo Saldo de prueba gratuito, sin valor monetario. Los cambios se aplican a nuevas ofertas; las salas en espera y partidas iniciadas conservan su entrada, comisión y reglas.
+        Solo Saldo de prueba gratuito, sin valor monetario. La entrada, comisión y reglas cambian solo para nuevas ofertas. Reducir el número de salas cancela las salas en espera excedentes y libera sus reservas; las partidas iniciadas conservan sus condiciones.
       </p>
       <p>
         El Juego público sigue no disponible. Guardar esta configuración no publica un juego ni elige premios o ganadores.
@@ -14,6 +14,53 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
       <p id="validated-room-capacity">
         Límite operativo autorizado: {@capacity_limit} salas. Un aumento requiere validación operativa previa; este límite no representa capacidad medida del Juego público.
       </p>
+      <section class="space-y-3" aria-labelledby="mode-heading">
+        <h2 id="mode-heading" class="text-xl font-bold">Disponibilidad y mantenimiento</h2>
+        <div id="admin-mode-status" role="status">
+          <p>
+            {if @availability.competition_enabled,
+              do: "Competición habilitada para nuevas entradas.",
+              else: "Competición deshabilitada para nuevas entradas."}
+          </p>
+          <p :if={@availability.draining}>
+            Las partidas en curso continúan hasta su liquidación; no se expulsa a sus participantes.
+          </p>
+          <p :if={@availability.running_count > @availability.max_active_rooms}>
+            Reducción de capacidad en curso. No se crearán nuevas salas hasta respetar el límite.
+          </p>
+          <p>
+            Partidas en curso: {@availability.running_count}. Salas en espera: {@availability.waiting_count}.
+          </p>
+          <p>
+            {if @availability.practice_enabled,
+              do: "Práctica habilitada para nuevas solicitudes.",
+              else: "Práctica deshabilitada para nuevas solicitudes."}
+          </p>
+        </div>
+        <.form for={%{}} as={:modes} id="mode-settings" action={~p"/admin/salas/disponibilidad"}>
+          <.input
+            type="checkbox"
+            id="competition-enabled"
+            name="modes[competition_enabled]"
+            checked={@availability.competition_enabled}
+            label="Permitir nuevas entradas competitivas"
+          />
+          <.input
+            type="checkbox"
+            id="practice-enabled"
+            name="modes[practice_enabled]"
+            checked={@availability.practice_enabled}
+            label="Permitir nuevas solicitudes de Práctica"
+          />
+          <p>
+            Deshabilitar la competición cancela las salas en espera y libera solo sus reservas de entrada. Las partidas en curso terminan bajo sus condiciones conservadas.
+          </p>
+          <p>
+            La Práctica ya descargada puede continuar en el dispositivo; este control no puede detenerla a distancia.
+          </p>
+          <.button>Guardar disponibilidad</.button>
+        </.form>
+      </section>
       <.form
         for={%{}}
         as={:settings}

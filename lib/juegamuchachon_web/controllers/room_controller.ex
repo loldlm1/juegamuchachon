@@ -69,5 +69,9 @@ defmodule JuegamuchachonWeb.RoomController do
 
   def error_message(:not_participant), do: "Solo puedes liberar tu propia participación."
   def error_message(:room_unavailable), do: "Sala no disponible. Elige otra sala manualmente."
+
+  def error_message(:competition_disabled),
+    do: "Competición deshabilitada para nuevas entradas. Las partidas en curso continúan."
+
   def error_message(_), do: "Solicitud inválida. Revisa la sala y vuelve a intentarlo."
 end

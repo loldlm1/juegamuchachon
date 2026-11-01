@@ -87,7 +87,44 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsConcurrencyTest do
            end) == {302, ["/users/log-in"]}
   end
 
-  defp blocked_write(context, change_auth) do
+  test "mode writes recheck role after the HTTP plugs while waiting for the gate", context do
+    assert blocked_write(
+             context,
+             fn ->
+               Repo.update_all(from(u in User, where: u.id == ^context.user.id),
+                 set: [role: :player]
+               )
+             end,
+             "/admin/salas/disponibilidad"
+           ) == {403, []}
+  end
+
+  test "mode writes recheck expired MFA after the HTTP plugs while waiting for the gate",
+       context do
+    assert blocked_write(
+             context,
+             fn ->
+               Agent.update(TestClock, &DateTime.add(&1, 1201, :second))
+
+               Repo.update_all(from(t in UserToken, where: t.id == ^context.session),
+                 set: [authenticated_at: Clock.utc_now()]
+               )
+             end,
+             "/admin/salas/disponibilidad"
+           ) == {302, ["/admin/mfa/challenge"]}
+  end
+
+  test "mode writes cannot outlive actual MFA recovery revoking their old session", context do
+    assert blocked_write(
+             context,
+             fn ->
+               assert {:ok, _} = Admin.recover_session(context.session, hd(context.codes))
+             end,
+             "/admin/salas/disponibilidad"
+           ) == {302, ["/users/log-in"]}
+  end
+
+  defp blocked_write(context, change_auth, path \\ @path) do
     parent = self()
 
     held =
@@ -118,18 +155,24 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsConcurrencyTest do
             send(parent, {:writing, backend})
 
             try do
-              response =
-                post(context.conn, @path, %{
-                  "settings" => %{
-                    "max_active_rooms" => "2",
-                    "min_players" => "2",
-                    "max_players" => "4",
-                    "entry_amount" => "25,50",
-                    "fee_percent" => "20,00",
-                    "fee_version" => "fixture-fee-v1",
-                    "rules_version" => "fixture-rules-short-v1"
+              params =
+                if path == "/admin/salas/disponibilidad" do
+                  %{"modes" => %{"competition_enabled" => "false", "practice_enabled" => "false"}}
+                else
+                  %{
+                    "settings" => %{
+                      "max_active_rooms" => "2",
+                      "min_players" => "2",
+                      "max_players" => "4",
+                      "entry_amount" => "25,50",
+                      "fee_percent" => "20,00",
+                      "fee_version" => "fixture-fee-v1",
+                      "rules_version" => "fixture-rules-short-v1"
+                    }
                   }
-                })
+                end
+
+              response = post(context.conn, path, params)
 
               {response.status, get_resp_header(response, "location")}
             after
