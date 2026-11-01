@@ -15,6 +15,7 @@ The architecture, specification and 20-ticket breakdown were approved and publis
 - Approved scope and acceptance: [specification](../specs/platform-foundation.md), [ticket index and execution graph](../tickets/platform-foundation/README.md), and [published manifest](../tickets/platform-foundation/manifest.json).
 - Acceptance evidence: [platform foundation evidence](../evidence/platform-foundation.md). Ticket readiness uses integrated, passing prerequisite evidence, even while GitHub issues remain open.
 - Current phase: reviewed planning handoff; bootstrap T01 using patched Elixir/Phoenix, then execute the verified graph. No application or operational acceptance checks have passed yet.
+- Execution scope amendment: the user deferred external staging email delivery/provider/inbox acceptance on 2026-11-01. Preserve confirmation/recovery and isolated automated mail tests; do not require SMTP credentials or claim external delivery acceptance. This overrides T16's external-email criterion for this run without rewriting the published specification.
 - Next action: complete T01 catalog request/database/browser checks before unlocking T02.
 
 ## Requirements stated by the user

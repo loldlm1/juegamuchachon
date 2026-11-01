@@ -11,6 +11,8 @@ Source: approved specification #1 and its 20 child tickets. The canonical execut
 
 ## Acceptance ledger
 
+User amendment during execution: external staging email delivery and an operator-owned real inbox check are deferred. Confirmation/recovery behavior and isolated mail tests remain required. T16/T20 must report external delivery as deferred, not passed.
+
 | Tickets | State | Evidence / prerequisite gate |
 | --- | --- | --- |
 | T01 / #2 | In progress | Bootstrap and catalog TDD pending |
