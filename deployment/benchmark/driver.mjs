@@ -21,9 +21,9 @@ const authorization=access?'Basic '+Buffer.from(`${access.username}:${access.pas
 const operator=process.env.BENCHMARK_OPERATOR||new URL('./operator.sh',import.meta.url).pathname;
 const output=process.env.BENCHMARK_REPORT||`/tmp/jm-benchmark-driver-${manifest.run_id}.json`;
 const contexts=[],lobbies=[],roomPages=[],clients=[],errors={page:0,console:0,http:0,console_kinds:{dev_live_reload:0,websocket:0,other:0}};
-const report={schema:'jm-benchmark-driver-v1',run_id:manifest.run_id,profile:manifest.profile,origin,kind:'internal-fixture-platform-only',input_hz:5,tick_ms:100,snapshot_ms:200,inactivity_ms:5000,entry_minor:1000,fee_basis_points:1500,payout_version:'fixture-equal-v1',seed:19770311,started_at:new Date().toISOString(),observations:[],errors};
+const report={schema:'jm-benchmark-driver-v1',run_id:manifest.run_id,profile:manifest.profile,origin,kind:'internal-fixture-platform-only',input_hz:5,tick_ms:100,snapshot_ms:200,inactivity_ms:5000,entry_minor:1000,fee_basis_points:1500,payout_version:'fixture-equal-v1',seed:19770311,started_at:new Date().toISOString(),observations:[],setup_counts:{logged_in:0,lobbies_connected:0},errors};
 const loop=monitorEventLoopDelay({resolution:20});loop.enable();
-let browser,server,inputTimer,sampleTimer,baselineCPU,baselineTime,measuredStart,seed=report.seed;
+let browser,server,inputTimer,sampleTimer,baselineCPU,baselineTime,measuredStart,seed=report.seed,phase='native_header_probe';
 const execute=promisify(execFile);
 function fixedError(code){throw new Error(code);}
 async function control(command){try{const {stdout:text}=await execute(operator,[command,manifest.run_id],{encoding:'utf8',timeout:60000,maxBuffer:131072});const line=text.split('\n').find(s=>s.startsWith('BENCHMARK_JSON:'));const value=JSON.parse(line?.slice(15));if(value.ok!==true)fixedError('operator_rejected');return value;}catch{fixedError(`operator_${command}_failed`);}}
@@ -44,19 +44,28 @@ async function sample(){const observedAt=Date.now(),observedMono=performance.now
 
 try{
   await verifyNativeHeaders();
+  phase='browser_launch';
   server=await chromium.launchServer({headless:true});browser=await chromium.connect(server.wsEndpoint());
+  phase='account_logins';
   let previous=0;
   for(const actor of manifest.actors){
     await delay(Math.max(0,1100-(performance.now()-previous)));previous=performance.now();
     const context=await browser.newContext({baseURL:origin,locale:'es-VE',httpCredentials:access||undefined,ignoreHTTPSErrors:false});contexts.push(context);
     await post(context,'/users/log-in',{'user[email]':actor.email,'user[password]':actor.password});
     const check=await html(context,'/salas');if(!check.includes('room-available'))fixedError('ordinary_login_missing');
+    report.setup_counts.logged_in++;
+    if(report.setup_counts.logged_in%10===0)console.log(JSON.stringify({phase:'setup_progress',step:phase,completed:report.setup_counts.logged_in,at:new Date().toISOString()}));
   }
+  phase='lobby_live_connections';
   for(let index=manifest.profile.competitors;index<manifest.actors.length;index++){
     const page=await contexts[index].newPage();observePage(page);await page.goto('/salas');await connected(page);lobbies.push(page);
+    report.setup_counts.lobbies_connected++;
+    if(report.setup_counts.lobbies_connected%5===0)console.log(JSON.stringify({phase:'setup_progress',step:phase,completed:report.setup_counts.lobbies_connected,at:new Date().toISOString()}));
   }
+  phase='fresh_collector';
   report.metrics_before=(await control('metrics')).metrics;
   if(report.metrics_before.matches.length!==0||report.metrics_before.counters.cohort_overflow!==0)fixedError('fresh_collector_required');
+  phase='room_bootstrap';
   const rooms=(await control('open')).rooms;if(!Array.isArray(rooms)||rooms.length!==2)fixedError('two_rooms_required');report.rooms=rooms;
   manifest.rooms=rooms;writeFileSync(process.env.BENCHMARK_MANIFEST,JSON.stringify(manifest),{mode:0o600});
   const seats=manifest.profile.seats,bootstrap=Math.min(2,seats-1),firstPages=[];
@@ -72,6 +81,7 @@ try{
   if(local)for(let i=0;i<2;i++){const page=await contexts[i*seats+seats-1].newPage();observePage(page);roomPages.push(page);await page.goto(`/salas/${rooms[i]}`);await connected(page);}
   const matches=[];for(const page of firstPages){await expect(page.locator('#open-game')).toBeVisible({timeout:15000});const href=await page.locator('#open-game').getAttribute('href');matches.push(href.split('/').pop());await expect(page.locator('#match-roster-size')).toHaveText(`Participantes fijados: ${seats}`);}
   report.matches=matches;
+  phase='native_game_connections';
   await Promise.all(manifest.actors.slice(0,manifest.profile.competitors).map(async(actor,index)=>{
     const context=contexts[index],match=matches[Math.floor(index/seats)];
     const token=csrf(await html(context,`/partidas/${match}`),true);
@@ -87,6 +97,7 @@ try{
   const serverDate=Date.parse(clockResponse.headers().date||'');
   report.clock_alignment=Number.isFinite(serverDate)?{server_http_date:new Date(serverDate).toISOString(),driver_midpoint_at:new Date((clockSent+clockReceived)/2).toISOString(),estimated_server_minus_driver_ms:serverDate-(clockSent+clockReceived)/2,uncertainty_ms:(clockReceived-clockSent)/2+1000,note:'HTTP Date has one-second precision; cross-host alignment is approximate.'}:{unavailable:true};
   measuredStart=performance.now();report.measured_started_at=new Date().toISOString();baselineTime=measuredStart;baselineCPU=process.cpuUsage();loop.reset();
+  phase='measured_workload';
   console.log(JSON.stringify({phase:'measurement_started',run_id:manifest.run_id,at:report.measured_started_at}));
   report.driver_browser_baseline=browserUsage();
   inputTimer=setInterval(()=>{for(const c of clients){seed=(Math.imul(seed,1664525)+1013904223)>>>0;c.offer(['left','right','stop'][seed%3]);}},200);
@@ -115,6 +126,7 @@ try{
   clearInterval(inputTimer);inputTimer=null;clearInterval(sampleTimer);sampleTimer=null;await sample();
   report.driver_cpu_us=process.cpuUsage(baselineCPU);report.driver_elapsed_ms=performance.now()-baselineTime;report.driver_browser_final=browserUsage();
   report.driver_event_loop_delay_ms={mean:loop.mean/1e6,max:loop.max/1e6,p95:loop.percentile(95)/1e6,p99:loop.percentile(99)/1e6};
+  phase='financial_readback';
   for(let i=0;i<clients.length;i++){
     const match=matches[Math.floor(i/seats)],context=contexts[i];
     let result;for(let n=0;n<40;n++){result=await html(context,`/partidas/${match}/resultado`);if(/data-status="settled"/.test(result))break;await delay(250);}
@@ -134,7 +146,7 @@ try{
   if(report.full_observed_samples===0)fixedError('expected_overlap_missing');
   if(errors.page||errors.console||errors.http||clients.some(c=>c.stats.errors||c.stats.timeouts))fixedError('workload_errors');
   report.ok=true;
-}catch(error){report.ok=false;report.failure_code=/^[a-z_]{1,64}$/.test(error?.message||'')?error.message:'workload_failed';}
+}catch(error){report.ok=false;report.failure_step=phase;report.failure_class=/timeout|timed out/i.test(error?.message||'')?'timeout':'unexpected_error';report.failure_code=/^[a-z_]{1,64}$/.test(error?.message||'')?error.message:`${phase}_failed`;}
 finally{
   report.clients=clients.map((c,index)=>({index,...c.report()}));
   clearInterval(inputTimer);clearInterval(sampleTimer);loop.disable();await Promise.allSettled(clients.map(c=>c.disconnect()));

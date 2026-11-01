@@ -42,7 +42,7 @@ def container(service):
         raise ValueError("one_staging_service_required")
     template = ('{"id":"{{.Id}}","loaded_image_id":"{{.Image}}","pid":{{.State.Pid}},'
                 '"memory_limit_bytes":{{.HostConfig.Memory}},"nano_cpus":{{.HostConfig.NanoCpus}},'
-                '"pids_limit":{{.HostConfig.PidsLimit}}}')
+                '"pids_limit":{{json .HostConfig.PidsLimit}}}')
     return json.loads(run(["docker", "inspect", "--format", template, ids[0]]))
 
 
