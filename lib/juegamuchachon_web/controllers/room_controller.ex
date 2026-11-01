@@ -26,6 +26,9 @@ defmodule JuegamuchachonWeb.RoomController do
               participation.status == "waiting" ->
                 "Entrada y plaza reservadas."
 
+              participation.status == "running" ->
+                "Partida iniciada. Tu entrada quedó comprometida una vez."
+
               true ->
                 "Solicitud ya procesada; consulta tu participación. No se reservó una nueva plaza."
             end

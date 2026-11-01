@@ -217,6 +217,12 @@ defmodule JuegamuchachonWeb.RoomsLive do
           </p>
           <p>Reglas: {@room.rules_version}. Oferta fija para esta sala.</p>
           <p>
+            La primera conexión debe llegar en 30 segundos; si no llega, se liberan plaza y saldo. Antes del inicio, perder la última conexión de tu cuenta libera la reserva. Cerrar una pestaña no la libera si otra sigue conectada.
+          </p>
+          <p>
+            Después del inicio, desconectarte no libera una entrada ya comprometida ni abre una plaza de reemplazo.
+          </p>
+          <p>
             Inicio autorizado: 180 segundos desde al menos dos conectados; antes si todos están listos o se llena la sala. Nuevas entradas no extienden el plazo; bajar de dos lo reinicia. Estar listo no es necesario al vencer el plazo.
           </p>
           <p>

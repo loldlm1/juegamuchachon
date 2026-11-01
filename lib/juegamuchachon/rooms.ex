@@ -720,7 +720,10 @@ defmodule Juegamuchachon.Rooms do
                inserted_at: now,
                updated_at: now
              }
-           ], on_conflict: :nothing, conflict_target: :id) do
+           ],
+           on_conflict: :nothing,
+           conflict_target: :id
+         ) do
       {1, _} -> {:ok, id}
       {0, _} -> {:error, :operation_conflict}
     end
