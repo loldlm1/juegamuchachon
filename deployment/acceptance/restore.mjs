@@ -28,6 +28,22 @@ export function financialSummary(snapshots,{issued,house}={}){
   if(issued!==undefined)must(available+reserved+fee===issued,'issuance_conservation_mismatch');
   return {available_minor:available,reserved_minor:reserved,incoming_capacity_minor:incoming,house_minor:fee,conserved_minor:available+reserved+fee,operations:operations.length,terminal_matches:matches.length,pot_minor:0};
 }
+export function restoredPaymentRequests(snapshot,userId){
+  const requests=[['recharge',10000,'completed','100,00'],['recharge',1234,'pending','12,34'],['withdrawal',234,'pending','2,34']];
+  return requests.map(([kind,amount,status,text])=>{
+    const matches=snapshot.operations.filter(o=>o.user_id===userId&&o.kind===kind&&o.amount_minor===amount&&o.status===status);
+    must(matches.length===1,'restore_payment_identity');
+    return {path:kind==='recharge'?'/saldo/recargas':'/saldo/retiros',fields:{[`${kind}[operation_id]`]:matches[0].id,[`${kind}[amount]`]:text},flash:kind==='recharge'?'Recarga simulada completada.':'Retiro simulado recibido.'};
+  });
+}
+export function financialReplayProof(before,after,expected){
+  const projection=snapshots=>snapshots.map(s=>Object.fromEntries(['wallets','operations','ledger','matches'].map(key=>[key,s[key]])));
+  financialSummary(before,expected);
+  const summary=financialSummary(after,expected);
+  must(summary.reserved_minor===0&&summary.incoming_capacity_minor===0,'restore_replay_held_capacity');
+  must(fingerprint(projection(before))===fingerprint(projection(after)),'restore_replay_changed_finances');
+  return summary;
+}
 
 // The source app/DB are stopped before this function. The clone has no public
 // port/network and uses the selected known-good image pinned by T17's resolver.
@@ -96,7 +112,26 @@ export async function verifyRestore({client,state,auxiliary,snapshot,auxSnapshot
     must(completed.operations.every(o=>o.status!=='pending')&&completed.wallets.every(w=>w.reserved_minor===0&&w.incoming_capacity_minor===0),'clone_pending_reconciliation');
     const byId=new Map(snapshot.operations.map(o=>[o.id,o]));
     for(const operation of completed.operations.filter(o=>o.kind==='match_settlement'||o.kind==='match_refund'))must(byId.has(operation.id),'clone_duplicate_terminal_effect');
-    evidence.normal_reconciliation_once=true;
+    const auxCompleted=(await client.operator('verify_snapshot',auxiliary.runId,'clone')).snapshot;
+    const expected={issued:32469,house:300};
+    evidence.after_normal_reconciliation=financialSummary([completed,auxCompleted],expected);
+    must(evidence.after_normal_reconciliation.reserved_minor===0&&evidence.after_normal_reconciliation.incoming_capacity_minor===0,'clone_aggregate_holds');
+    let replayCookie=sessionCookie(cookies[1]);
+    // Reuse the three original accepted identities from B through the ordinary
+    // authenticated forms. Success flash proves acceptance rather than merely
+    // treating an error redirect/no-op as an idempotent successful replay.
+    const replays=restoredPaymentRequests(snapshot,state.actors[1].id);
+    for(const replay of replays){
+      let wallet=await http(client,'/saldo',replayCookie);must(wallet.status===200,'clone_replay_wallet');
+      const result=await http(client,replay.path,wallet.cookie,{'_csrf_token':csrf(wallet.body),...replay.fields});
+      must(result.status===302&&result.location==='/saldo','clone_replay_http');
+      wallet=await http(client,result.location,result.cookie);replayCookie=wallet.cookie;
+      must(wallet.status===200&&wallet.body.includes(replay.flash),'clone_replay_not_accepted');
+    }
+    const replayed=(await client.operator('verify_snapshot',state.runId,'clone')).snapshot;
+    const auxReplayed=(await client.operator('verify_snapshot',auxiliary.runId,'clone')).snapshot;
+    evidence.after_original_http_replays=financialReplayProof([completed,auxCompleted],[replayed,auxReplayed],expected);
+    evidence.original_funding_credit_debit_replays=3;evidence.normal_reconciliation_once=true;
     await client.operator('verify_cleanup',auxiliary.runId,'clone');await client.operator('verify_cleanup',state.runId,'clone');
     evidence.scoped_clone_cleanup=true;
     await client.restore('stop');started=false;
