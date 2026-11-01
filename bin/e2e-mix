@@ -8,8 +8,27 @@ if [[ -f .env.dev ]]; then
 fi
 export MIX_ENV=dev
 export PGDATABASE="${E2E_DATABASE:-juegamuchachon_e2e}"
-case "$PGDATABASE" in
-  juegamuchachon_e2e*) ;;
-  *) echo "Browser setup requires an isolated juegamuchachon_e2e database." >&2; exit 1 ;;
+export PORT="${E2E_PORT:-4003}"
+[[ $PGDATABASE =~ ^juegamuchachon_e2e[A-Za-z0-9_]*$ ]] || { echo "E2E requires an owned juegamuchachon_e2e database." >&2; exit 1; }
+case "${E2E_INTERNAL_FIXTURE:-0}" in
+  0) exec mix "$@" ;;
+  1)
+    # This explicit local test harness never changes a release's production gate.
+    fixture_setup='Application.put_env(:juegamuchachon, :environment, :test); Application.put_env(:juegamuchachon, :rooms_fixture_enabled, true); Application.put_env(:juegamuchachon, :rooms_runtime_enabled, true); {:ok, _} = Application.ensure_all_started(:juegamuchachon)'
+    case "${1:-}" in
+      phx.server)
+        shift
+        [[ $# == 0 ]] || { echo "Unexpected E2E server arguments." >&2; exit 1; }
+        export PHX_SERVER=true
+        exec mix run --no-start --no-halt -e "$fixture_setup"
+        ;;
+      run)
+        shift
+        export PHX_SERVER=false
+        exec mix run --no-start -e "$fixture_setup" "$@"
+        ;;
+      *) exec mix "$@" ;;
+    esac
+    ;;
+  *) echo "E2E_INTERNAL_FIXTURE must be0 or1." >&2; exit 1 ;;
 esac
-exec mix "$@"
