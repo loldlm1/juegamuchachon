@@ -68,11 +68,18 @@ services:
     read_only: true
     tmpfs: ['/tmp:uid=10001,gid=10001,mode=1777']
     cap_drop: [ALL]
+    # The official binary has this file capability and requires it in the bound set.
+    cap_add: [NET_BIND_SERVICE]
     security_opt: [no-new-privileges:true]
     mem_limit: 96m
     cpus: 0.25
     pids_limit: 64
     restart: unless-stopped
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, --output, /dev/null, --header, 'Host: juegamuchachon-staging.duckdns.org', 'http://127.0.0.1/']
+      interval: 5s
+      timeout: 3s
+      retries: 20
     logging:
       driver: local
       options: {max-size: 5m, max-file: '2'}
