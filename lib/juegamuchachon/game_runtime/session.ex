@@ -147,7 +147,10 @@ defmodule Juegamuchachon.GameRuntime.Session do
         overrun:
           if(
             System.convert_time_unit(duration, :native, :microsecond) >
-              state.match.contract["tick_ms"] * 1000, do: 1, else: 0),
+              state.match.contract["tick_ms"] * 1000,
+            do: 1,
+            else: 0
+          ),
         queue_len: elem(Process.info(self(), :message_queue_len), 1)
       },
       state
