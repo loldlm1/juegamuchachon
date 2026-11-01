@@ -135,3 +135,12 @@ end
 
 # Explicit server-only opt-in; the private fixture environment gate still applies.
 config :juegamuchachon, :game_runtime_enabled, System.get_env("GAME_RUNTIME_ENABLED") == "true"
+
+# Private bounded capture and offline fixture preparation are independent opt-ins.
+# Production cannot enable either, even if copied environment flags are present.
+config :juegamuchachon,
+  benchmark_enabled:
+    environment in [:test, :staging] and System.get_env("BENCHMARK_ENABLED") == "true",
+  benchmark_fixture_enabled:
+    environment in [:test, :staging] and System.get_env("BENCHMARK_FIXTURES_ENABLED") == "true",
+  benchmark_run_id: System.get_env("BENCHMARK_RUN_ID")
