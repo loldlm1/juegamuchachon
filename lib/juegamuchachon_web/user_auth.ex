@@ -231,6 +231,21 @@ defmodule JuegamuchachonWeb.UserAuth do
     end
   end
 
+  def on_mount(:require_confirmed, _params, session, socket) do
+    socket = mount_current_scope(socket, session)
+
+    case socket.assigns.current_scope do
+      %{user: %{confirmed_at: confirmed}} when not is_nil(confirmed) ->
+        {:cont, socket}
+
+      _ ->
+        {:halt,
+         socket
+         |> Phoenix.LiveView.put_flash(:error, "Confirma tu correo antes de continuar.")
+         |> Phoenix.LiveView.redirect(to: ~p"/users/log-in")}
+    end
+  end
+
   def on_mount(:require_sudo_mode, _params, session, socket) do
     socket = mount_current_scope(socket, session)
 
@@ -281,6 +296,19 @@ defmodule JuegamuchachonWeb.UserAuth do
       |> maybe_store_return_to()
       |> redirect(to: ~p"/users/log-in")
       |> halt()
+    end
+  end
+
+  def require_confirmed_user(conn, _opts) do
+    case conn.assigns.current_scope do
+      %{user: %{confirmed_at: confirmed}} when not is_nil(confirmed) ->
+        conn
+
+      _ ->
+        conn
+        |> put_resp_content_type("text/html")
+        |> send_resp(403, "Confirma tu correo antes de continuar.")
+        |> halt()
     end
   end
 

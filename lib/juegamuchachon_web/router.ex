@@ -51,6 +51,17 @@ defmodule JuegamuchachonWeb.Router do
   ## Authentication routes
 
   scope "/", JuegamuchachonWeb do
+    pipe_through [:browser, :require_authenticated_user, :require_confirmed_user]
+
+    live_session :confirmed_player,
+      on_mount: [{JuegamuchachonWeb.UserAuth, :require_confirmed}] do
+      live "/saldo", WalletLive, :show
+    end
+
+    post "/saldo/recargas", WalletController, :recharge
+  end
+
+  scope "/", JuegamuchachonWeb do
     pipe_through [:browser, :require_authenticated_user]
 
     live_session :require_authenticated_user,

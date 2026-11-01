@@ -1,0 +1,35 @@
+defmodule JuegamuchachonWeb.WalletController do
+  use JuegamuchachonWeb, :controller
+  alias Juegamuchachon.{Wallets, RateLimit}
+
+  def recharge(conn, %{"recharge" => attrs}) when is_map(attrs) do
+    scope = conn.assigns.current_scope
+
+    if RateLimit.allow?({:simulated_recharge, scope.user.id}, 20) do
+      case Wallets.recharge(scope, attrs) do
+        {:ok, _} ->
+          conn
+          |> put_flash(:info, "Recarga simulada completada. No se transfirió dinero real.")
+          |> redirect(to: ~p"/saldo")
+
+        {:error, :invalid_amount} ->
+          conn
+          |> put_flash(
+            :error,
+            "Importe inválido. Usa un importe positivo con hasta dos decimales."
+          )
+          |> redirect(to: ~p"/saldo")
+
+        {:error, _} ->
+          conn
+          |> put_flash(:error, "Operación inválida. Revisa la solicitud.")
+          |> redirect(to: ~p"/saldo")
+      end
+    else
+      conn |> put_status(:too_many_requests) |> text("Demasiados intentos. Intenta más tarde.")
+    end
+  end
+
+  def recharge(conn, _params),
+    do: conn |> put_status(:unprocessable_entity) |> text("Solicitud inválida.")
+end
