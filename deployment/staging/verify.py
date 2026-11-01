@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import socket
 import ssl
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -96,13 +97,40 @@ def main():
         with context.wrap_socket(connection, server_hostname=host) as tls:
             certificate = tls.getpeercert()
             tls_version = tls.version()
-    for port in [4000, 5432]:
+    tcp_observations = {}
+    for port in [4000, 5432, 65534]:
         try:
             connection = socket.create_connection((host, port), timeout=2)
         except OSError:
+            tcp_observations[str(port)] = "not connected"
             continue
         connection.close()
-        raise AssertionError("An application/database port is publicly reachable.")
+        tcp_observations[str(port)] = "handshake completed"
+
+    # Some network paths acknowledge SYNs even for an unused negative-control
+    # port. Always verify the actual host listeners and Docker publications;
+    # a successful handshake alone cannot identify an exposed service.
+    host_probe = """
+import json, subprocess
+containers = json.loads(subprocess.check_output([
+    'docker', 'inspect', 'juegamuchachon-staging-app-1', 'juegamuchachon-staging-db-1'
+], text=True))
+listeners = subprocess.check_output([
+    'ss', '-H', '-lnt', '( sport = :4000 or sport = :5432 )'
+], text=True).strip()
+print(json.dumps({
+    'published_ports': {item['Name']: item['HostConfig']['PortBindings'] for item in containers},
+    'private_port_host_listeners': bool(listeners)
+}))
+"""
+    host_isolation = json.loads(subprocess.check_output([
+        "ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes",
+        "-o", "ForwardAgent=no", "root@82.39.186.45", "python3 -"
+    ], input=host_probe, text=True, timeout=30))
+    assert not host_isolation["private_port_host_listeners"], "A private port has a host listener."
+    assert all(not ports for ports in host_isolation["published_ports"].values()), "An app/database port is published."
+    if tcp_observations["65534"] == "not connected":
+        assert all(tcp_observations[str(port)] == "not connected" for port in [4000, 5432]), "A private port accepts external connections."
 
     print(json.dumps({
         "host": host, "tls_version": tls_version,
@@ -114,7 +142,9 @@ def main():
         "account_screen": "Spanish consent and secure host-only staging session",
         "private_settings": "anonymous request rejected",
         "development_mailbox": "not exposed",
-        "private_ports": "4000 and 5432 not reachable",
+        "private_ports": host_isolation,
+        "external_tcp_handshake_observations": tcp_observations,
+        "tcp_probe_limit": "A connected unused control port makes handshake-only exposure inference inconclusive.",
         "external_mail_delivery": "deferred; not tested",
     }, indent=2))
 
