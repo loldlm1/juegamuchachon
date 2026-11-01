@@ -97,6 +97,27 @@ defmodule Juegamuchachon.Admin do
 
   def session_status(_id), do: {:error, :unauthenticated}
 
+  @doc "Rechecks MFA while holding auth rows; callers acquire their domain gate first."
+  def with_verified_session(id, fun) when is_integer(id) and is_function(fun, 1) do
+    unless Repo.in_transaction?(), do: raise("Administrator authorization requires a transaction")
+
+    with %UserToken{user_id: user_id} <- Repo.get(UserToken, id),
+         %User{} <- Repo.one(from u in User, where: u.id == ^user_id, lock: "FOR SHARE"),
+         %UserToken{} <- Repo.one(from t in UserToken, where: t.id == ^id, lock: "FOR SHARE") do
+      Repo.one(from c in Credential, where: c.user_id == ^user_id, lock: "FOR SHARE")
+
+      case session_status(id) do
+        {:ok, session, :verified} -> fun.(session)
+        {:ok, _, _} -> {:error, :mfa_required}
+        error -> error
+      end
+    else
+      _ -> {:error, :unauthenticated}
+    end
+  end
+
+  def with_verified_session(_id, _fun), do: {:error, :unauthenticated}
+
   defp valid_recovery_grant?(token, credential) do
     token.mfa_recovery_version == credential.version and
       match?(%DateTime{}, token.mfa_recovery_expires_at) and
