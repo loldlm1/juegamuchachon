@@ -11,7 +11,7 @@ const ownedEmails: string[] = [];
 test.afterEach(async ({}, info) => {
   for (const error of info.errors) {
     for (const key of ['message', 'stack'] as const) {
-      if (error[key]) error[key] = error[key]!.replace(/(\/users\/log-in\/)[A-Za-z0-9_-]{20,}/g, '$1[redacted]').replace(/(data-csrf=")[^"]+/g, '$1[redacted]');
+      if (error[key]) error[key] = error[key]!.replace(/(\/users\/log-in\/)[A-Za-z0-9_-]{20,}/g, '$1[redacted]').replace(/(data-(?:csrf|phx-session|phx-static)=")[^"]+/g, '$1[redacted]');
     }
   }
   if (ownedRoom) {
@@ -24,6 +24,7 @@ test.afterEach(async ({}, info) => {
       true = Enum.all?(emails, &String.match?(&1, ~r/^rooms-(first|second)-[0-9a-f-]{36}@example\\.test$/))
       ids = Repo.all(from u in Juegamuchachon.Accounts.User, where: u.email in ^emails, select: u.id)
       {:ok, :cleaned} = Repo.transact(fn ->
+        Repo.one!(from s in Juegamuchachon.Rooms.Settings, where: s.id == 1, lock: "FOR UPDATE")
         Repo.delete_all(from r in Juegamuchachon.Rooms.Room, where: r.id == ^room_id)
         Repo.delete_all(from op in Juegamuchachon.Wallets.Operation, where: op.user_id in ^ids)
         Repo.delete_all(from w in Juegamuchachon.Wallets.Wallet, where: w.user_id in ^ids)
