@@ -87,4 +87,34 @@ defmodule Juegamuchachon.Benchmarks.CollectorTest do
     refute Juegamuchachon.Benchmarks.enabled?()
     refute Juegamuchachon.Benchmarks.fixtures_enabled?()
   end
+
+  test "an untrappable supervised restart replaces its old handler instead of accumulating callbacks" do
+    name = __MODULE__.Restarted
+    pid = start_supervised!({Collector, name: name, export: false, run_id: Ecto.UUID.generate()})
+    handlers = fn -> length(:telemetry.list_handlers([:juegamuchachon, :game, :update])) end
+    before = handlers.()
+    monitor = Process.monitor(pid)
+    Process.exit(pid, :kill)
+    assert_receive {:DOWN, ^monitor, :process, ^pid, :killed}
+    restarted = await_restart(name, pid, 100)
+    assert handlers.() == before
+    :telemetry.execute([:juegamuchachon, :game, :input], %{count: 1}, %{})
+    assert Collector.snapshot(restarted).counters.accepted_inputs == 1
+    stop_supervised!(Collector)
+    assert handlers.() == before - 1
+  end
+
+  defp await_restart(_, _, 0), do: flunk("Collector did not restart")
+
+  defp await_restart(name, old, remaining) do
+    case Process.whereis(name) do
+      pid when is_pid(pid) and pid != old ->
+        Collector.snapshot(pid)
+        pid
+
+      _ ->
+        Process.sleep(10)
+        await_restart(name, old, remaining - 1)
+    end
+  end
 end

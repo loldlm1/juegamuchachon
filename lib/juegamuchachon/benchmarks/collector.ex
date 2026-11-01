@@ -57,7 +57,10 @@ defmodule Juegamuchachon.Benchmarks.Collector do
     for key <- @counters, do: :ets.insert(table, {key, 0})
     for slot <- 0..1, do: :ets.insert(table, {{:cohort, slot}, nil, nil, nil})
     deadline = System.monotonic_time(:millisecond) + @window_ms
-    handler = {__MODULE__, make_ref()}
+    # A registered collector has one stable attachment across an untrappable
+    # kill/restart. terminate/2 alone cannot detach a killed process's handler.
+    handler = {__MODULE__, Keyword.get(opts, :name, __MODULE__) || self()}
+    :telemetry.detach(handler)
     :ok = :telemetry.attach_many(handler, @events, &__MODULE__.handle_event/4, {table, deadline})
 
     state = %{
