@@ -75,11 +75,19 @@ defmodule JuegamuchachonWeb.Router do
   end
 
   scope "/", JuegamuchachonWeb do
-    pipe_through [:browser, :rooms_integration, :require_authenticated_user, :require_confirmed_user]
-    live_session :integration_rooms, on_mount: [{JuegamuchachonWeb.UserAuth, :require_confirmed}] do
+    pipe_through [
+      :browser,
+      :rooms_integration,
+      :require_authenticated_user,
+      :require_confirmed_user
+    ]
+
+    live_session :integration_rooms,
+      on_mount: [{JuegamuchachonWeb.UserAuth, :require_confirmed}] do
       live "/salas", RoomsLive, :index
       live "/salas/:id", RoomsLive, :show
     end
+
     post "/salas/:id/entrar", RoomController, :join
     post "/salas/:id/salir", RoomController, :leave
   end

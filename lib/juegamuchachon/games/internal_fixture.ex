@@ -9,7 +9,14 @@ defmodule Juegamuchachon.Games.InternalFixture do
   def quote(settings) do
     settings
     |> Map.from_struct()
-    |> Map.take([:min_players, :max_players, :entry_minor, :fee_basis_points, :fee_version, :rules_version])
+    |> Map.take([
+      :min_players,
+      :max_players,
+      :entry_minor,
+      :fee_basis_points,
+      :fee_version,
+      :rules_version
+    ])
     |> Map.merge(%{game_key: "internal-integration", start_after_seconds: 180})
   end
 end

@@ -12,15 +12,50 @@ defmodule Juegamuchachon.Rooms.Settings do
     field :rules_version, :string, default: "fixture-rules-v1"
     timestamps(type: :utc_datetime)
   end
+
   def changeset(settings, attrs) do
     settings
-    |> cast(attrs, [:max_active_rooms, :min_players, :max_players, :entry_minor, :fee_basis_points, :fee_version, :rules_version])
-    |> validate_required([:max_active_rooms, :min_players, :max_players, :entry_minor, :fee_basis_points, :fee_version, :rules_version])
-    |> validate_number(:max_active_rooms, greater_than: 0, less_than_or_equal_to: min(Application.get_env(:juegamuchachon, :rooms_capacity_limit, 2), 100))
+    |> cast(attrs, [
+      :max_active_rooms,
+      :min_players,
+      :max_players,
+      :entry_minor,
+      :fee_basis_points,
+      :fee_version,
+      :rules_version
+    ])
+    |> validate_required([
+      :max_active_rooms,
+      :min_players,
+      :max_players,
+      :entry_minor,
+      :fee_basis_points,
+      :fee_version,
+      :rules_version
+    ])
+    |> validate_number(:max_active_rooms,
+      greater_than: 0,
+      less_than_or_equal_to:
+        min(Application.get_env(:juegamuchachon, :rooms_capacity_limit, 2), 100)
+    )
     |> validate_inclusion(:min_players, [2])
-    |> validate_number(:max_players, greater_than_or_equal_to: max(get_field(cast(settings, attrs, [:min_players]), :min_players) || 2, 2), less_than_or_equal_to: 12)
-    |> validate_number(:entry_minor, greater_than: 0, less_than_or_equal_to: div(Juegamuchachon.Money.max_minor(), max(get_field(cast(settings, attrs, [:max_players]), :max_players) || 12, 1)))
-    |> validate_number(:fee_basis_points, greater_than_or_equal_to: 0, less_than_or_equal_to: 10000)
+    |> validate_number(:max_players,
+      greater_than_or_equal_to:
+        max(get_field(cast(settings, attrs, [:min_players]), :min_players) || 2, 2),
+      less_than_or_equal_to: 12
+    )
+    |> validate_number(:entry_minor,
+      greater_than: 0,
+      less_than_or_equal_to:
+        div(
+          Juegamuchachon.Money.max_minor(),
+          max(get_field(cast(settings, attrs, [:max_players]), :max_players) || 12, 1)
+        )
+    )
+    |> validate_number(:fee_basis_points,
+      greater_than_or_equal_to: 0,
+      less_than_or_equal_to: 10000
+    )
     |> validate_format(:fee_version, ~r/\A[a-zA-Z0-9._-]{1,64}\z/)
     |> validate_format(:rules_version, ~r/\A[a-zA-Z0-9._-]{1,64}\z/)
   end
