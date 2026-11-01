@@ -4,6 +4,36 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
   import Juegamuchachon.AccountsFixtures
   alias Juegamuchachon.{Accounts, Repo}
 
+  defmodule ControlledClock do
+    @behaviour Juegamuchachon.Clock
+    def utc_now, do: Application.fetch_env!(:juegamuchachon, :account_test_now)
+  end
+
+  for event <- ["update_email", "update_password"] do
+    @event event
+    test "stale connected #{@event} asks for reauthentication", %{conn: conn} do
+      now = DateTime.utc_now(:second)
+      Application.put_env(:juegamuchachon, :clock, ControlledClock)
+      Application.put_env(:juegamuchachon, :account_test_now, now)
+
+      on_exit(fn ->
+        Application.delete_env(:juegamuchachon, :clock)
+        Application.delete_env(:juegamuchachon, :account_test_now)
+      end)
+
+      authed = log_in_user(conn, user_fixture())
+      {:ok, view, _} = live(authed, "/users/settings")
+      Application.put_env(:juegamuchachon, :account_test_now, DateTime.add(now, 21, :minute))
+
+      result =
+        render_submit(view, @event, %{
+          "user" => %{"email" => unique_user_email(), "password" => "a new safe password"}
+        })
+
+      assert {:error, {:live_redirect, %{to: "/users/log-in"}}} = result
+    end
+  end
+
   test "connected LiveView mounts do not disclose session credentials", %{conn: conn} do
     import ExUnit.CaptureLog
     authed = log_in_user(conn, user_fixture())
