@@ -10,6 +10,7 @@ defmodule Juegamuchachon.Application do
     children = [
       JuegamuchachonWeb.Telemetry,
       Juegamuchachon.Repo,
+      Juegamuchachon.RateLimit,
       {DNSCluster, query: Application.get_env(:juegamuchachon, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: Juegamuchachon.PubSub},
       # Start a worker by calling: Juegamuchachon.Worker.start_link(arg)
