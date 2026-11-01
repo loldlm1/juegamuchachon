@@ -40,7 +40,7 @@ function browserUsage(){
     const selected=[...owned].map(id=>rows.get(id)).filter(Boolean);return {processes:selected.length,rss_bytes_sum:selected.reduce((s,r)=>s+r.rss,0),cpu_ticks:selected.reduce((s,r)=>s+r.ticks,0),clock_ticks_per_second:Number(execFileSync('getconf',['CLK_TCK'],{encoding:'utf8'}).trim()),rss_note:'sum includes shared pages'};
   }catch{return {unavailable:true};}
 }
-async function sample(){const activeGame=clients.filter(c=>c.connected&&c.running&&performance.now()-(c.lastSnapshotAt||0)<2000).length;let activeLobby=0;for(const page of lobbies){try{if(await page.locator('[data-phx-main]').evaluate(e=>e.classList.contains('phx-connected')))activeLobby++;}catch{}}report.observations.push({elapsed_ms:Math.round(performance.now()-measuredStart),game_fresh:activeGame,lobby_connected:activeLobby,node_rss_bytes:process.memoryUsage().rss,browser:browserUsage()});if(report.observations.length>100)fixedError('sample_bound');}
+async function sample(){const observedAt=Date.now(),observedMono=performance.now();const activeGame=clients.filter(c=>c.connected&&c.running&&observedMono-(c.lastSnapshotAt||0)<2000).length;let activeLobby=0;for(const page of lobbies){try{if(await page.locator('[data-phx-main]').evaluate(e=>e.classList.contains('phx-connected')))activeLobby++;}catch{}}report.observations.push({at:new Date(observedAt).toISOString(),elapsed_ms:Math.round(observedMono-measuredStart),observation_duration_ms:performance.now()-observedMono,game_fresh:activeGame,lobby_connected:activeLobby,node_rss_bytes:process.memoryUsage().rss,browser:browserUsage()});if(report.observations.length>100)fixedError('sample_bound');}
 
 try{
   await verifyNativeHeaders();
@@ -82,7 +82,11 @@ try{
   }));
   await Promise.all(roomPages.map(page=>page.close()));roomPages.length=0;
   report.bootstrap_room_views_closed=true;
-  measuredStart=performance.now();baselineTime=measuredStart;baselineCPU=process.cpuUsage();loop.reset();
+  const clockSent=Date.now(),clockResponse=await contexts[0].request.get('/health'),clockReceived=Date.now();
+  if(clockResponse.status()!==200)fixedError('clock_alignment_health_failed');
+  const serverDate=Date.parse(clockResponse.headers().date||'');
+  report.clock_alignment=Number.isFinite(serverDate)?{server_http_date:new Date(serverDate).toISOString(),driver_midpoint_at:new Date((clockSent+clockReceived)/2).toISOString(),estimated_server_minus_driver_ms:serverDate-(clockSent+clockReceived)/2,uncertainty_ms:(clockReceived-clockSent)/2+1000,note:'HTTP Date has one-second precision; cross-host alignment is approximate.'}:{unavailable:true};
+  measuredStart=performance.now();report.measured_started_at=new Date().toISOString();baselineTime=measuredStart;baselineCPU=process.cpuUsage();loop.reset();
   report.driver_browser_baseline=browserUsage();
   inputTimer=setInterval(()=>{for(const c of clients){seed=(Math.imul(seed,1664525)+1013904223)>>>0;c.offer(['left','right','stop'][seed%3]);}},200);
   let sampling=false;sampleTimer=setInterval(()=>{if(!sampling){sampling=true;sample().catch(()=>errors.page++).finally(()=>sampling=false);}},2000);
@@ -105,6 +109,7 @@ try{
   while(clients.some(c=>!c.terminal)&&performance.now()<deadline)await delay(200);
   if(clients.some(c=>!['pending_settlement','settled'].includes(c.terminal)))fixedError('terminal_not_observed');
   report.active_workload_ms=performance.now()-measuredStart;
+  report.measured_finished_at=new Date().toISOString();
   clearInterval(inputTimer);inputTimer=null;clearInterval(sampleTimer);sampleTimer=null;await sample();
   report.driver_cpu_us=process.cpuUsage(baselineCPU);report.driver_elapsed_ms=performance.now()-baselineTime;report.driver_browser_final=browserUsage();
   report.driver_event_loop_delay_ms={mean:loop.mean/1e6,max:loop.max/1e6,p95:loop.percentile(95)/1e6,p99:loop.percentile(99)/1e6};
@@ -118,6 +123,7 @@ try{
   // or financial effect. No new admission identity or backend winner trigger.
   await post(contexts[0],`/salas/${rooms[0]}/entrar`,{'join[operation_id]':manifest.actors[0].join_id,'join[quote_id]':rooms[0]});
   report.invariants=await control('invariants');report.metrics_after=(await control('metrics')).metrics;report.clients=clients.map((c,index)=>({index,...c.report()}));
+  report.financial_readback_finished_at=new Date().toISOString();
   if(report.metrics_after.matches.length!==2||report.metrics_after.matches.some(m=>!Number.isInteger(m.outcome_at_ms))||report.metrics_after.counters.cohort_overflow!==0)fixedError('collector_cohort_missing');
   report.start_skew_ms=Math.abs(report.metrics_after.matches[0].started_at_ms-report.metrics_after.matches[1].started_at_ms);
   report.outcome_skew_ms=Math.abs(report.metrics_after.matches[0].outcome_at_ms-report.metrics_after.matches[1].outcome_at_ms);
