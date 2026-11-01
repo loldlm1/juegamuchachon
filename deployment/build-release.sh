@@ -27,6 +27,8 @@ docker image inspect --format '{{json .}}' "$image" > "$destination/image-inspec
 python3 - "$destination" "$revision" "$image" <<'PY'
 import hashlib,json,sys,tarfile
 from pathlib import Path
+sys.dont_write_bytecode=True
+from deployment.staging.compatibility import migration_schema
 directory=Path(sys.argv[1])
 metadata=json.loads((directory/'buildkit.json').read_text())
 image=json.loads((directory/'image-inspect.json').read_text())
@@ -34,7 +36,7 @@ archive_hash=hashlib.sha256()
 with (directory/'image.tar.gz').open('rb') as archive:
  for block in iter(lambda:archive.read(1024*1024),b''): archive_hash.update(block)
 sha=archive_hash.hexdigest()
-migrations={path.name:hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(Path('priv/repo/migrations').glob('*.exs'))}
+migrations=migration_schema(Path.cwd(),sys.argv[2])
 schema_sha=hashlib.sha256(json.dumps(migrations,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 with tarfile.open(directory/'image.tar.gz') as archive:
  entries=json.load(archive.extractfile('manifest.json'))

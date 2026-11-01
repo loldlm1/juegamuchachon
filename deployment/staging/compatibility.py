@@ -12,9 +12,26 @@ import subprocess
 import sys
 
 try:
-    from .release import ReleaseError, REV, atomic_json, checked, read_json, validate_contract, validate_manifest
+    from .release import ReleaseError, REV, MIGRATION, atomic_json, checked, read_json, schema_hash, validate_contract, validate_manifest
 except ImportError:
-    from release import ReleaseError, REV, atomic_json, checked, read_json, validate_contract, validate_manifest
+    from release import ReleaseError, REV, MIGRATION, atomic_json, checked, read_json, schema_hash, validate_contract, validate_manifest
+
+
+def migration_schema(repository, revision):
+    """Hash exact committed migrations, excluding only Ecto formatter metadata."""
+    if not isinstance(revision, str) or not REV.fullmatch(revision):
+        raise ReleaseError('explicit_source_revision_required')
+    def git(*args): return checked(['git', '-C', str(repository), *args], timeout=10)
+    paths = git('ls-tree', '-r', '--name-only', revision, 'priv/repo/migrations').decode().splitlines()
+    values = {}
+    for path in paths:
+        name = Path(path).name
+        if path == 'priv/repo/migrations/.formatter.exs': continue
+        if path != 'priv/repo/migrations/' + name or not MIGRATION.fullmatch(name):
+            raise ReleaseError('source_migration_name_invalid')
+        values[name] = hashlib.sha256(git('show', revision + ':' + path)).hexdigest()
+    schema_hash(values)
+    return values
 
 
 def prepare(repository, manifests, floor, evidence_path):
@@ -28,12 +45,8 @@ def prepare(repository, manifests, floor, evidence_path):
     for manifest in values:
         revision = manifest['source_revision']
         git('merge-base', '--is-ancestor', floor, revision)
-        files = git('ls-tree', '-r', '--name-only', revision, 'priv/repo/migrations').decode().splitlines()
-        expected = ['priv/repo/migrations/' + name for name in sorted(manifest['schema_migrations'])]
-        if sorted(files) != expected: raise ReleaseError('source_migration_set_mismatch')
-        for path in files:
-            if hashlib.sha256(git('show', revision + ':' + path)).hexdigest() != manifest['schema_migrations'][Path(path).name]:
-                raise ReleaseError('source_migration_hash_mismatch')
+        if migration_schema(repository, revision) != manifest['schema_migrations']:
+            raise ReleaseError('source_migration_hash_mismatch')
     schema = values[0]['schema_sha256']
     evidence = read_json(evidence_path)
     if evidence.get('environment') != 'staging' or evidence.get('source_revisions') != [item['source_revision'] for item in values] or evidence.get('schema_sha256') != schema or evidence.get('checks') != {'auth_mfa': True, 'financial_replay': True, 'schema_data': True}:
