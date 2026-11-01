@@ -29,7 +29,7 @@ User amendment during execution: external staging email delivery and an operator
 | T14 / #15 | Integrated; acceptance passed | 479c15c; shared274/274 at87.91%, three real-PG authorization races and integrated MFA browser1/1 |
 | T12 / #13 | Integrated; acceptance passed | d892149/merge346eeff;272/272 at87.20%,39 integrated affected tests, three PG races and actual pending/late browser1/1 |
 | T08 / #9 | Integrated; acceptance passed | 6fe2d41/merge38ffc69; shared309/309 at88.72%, integrated game/payment/settings browser5/5 |
-| T09 / #10 | Ready | T08 integrated and accepted; start from the current integration branch |
+| T09 / #10 | In progress | Worker starts from4dd1fef after T08 shared309/309 and browser5/5; actual public RED0/2 |
 | T10 / #11, T15 / #16, T17 / #18, T19–T20 / #20–#21 | Waiting | Follow the manifest; operational prerequisites require actual target acceptance |
 
 ## TDD and verification
@@ -182,3 +182,10 @@ Final acceptance:
 - Worker full before transport-only correction **283/283 at87.53%**; final affected23/23 and managed browser2/2 pass. Root independently reviewed runtime/contracts/channel/client/auth and another worker inspected pinned Phoenix/Bandit/WebSock callback/config compatibility; no remaining concrete blocker. Root merges retain T14's supported rules once and all three disabled operator runtimes/pollers. Final shared **309/309 at88.72%**, unchanged80% threshold; compile warnings-as-errors, format/migration-format, JS/Bash syntax and diff checks pass. No dependency added; worker npm audit0.
 - Final single integrated Chromium run **5/5 in3.8min** covers real owner MFA/future settings, authoritative input/replay/three reload reconnect cycles with unchanged90.00/0.00 before settlement, durable short terminal/readback, masked fragmentation, and pending/late payment reconciliation. Dummy accounts/local isolated mailbox only; no trace/screenshot/video. Managed server stopped, exact owned fixtures cleaned. Earlier cache/startup/overlapping-run failures are excluded and replaced by serial final proof.
 - Evidence: `/tmp/juegamuchachon-t08-report.md`, `-committed-full.log`, `-terminal-resource-red.log`, `-fragment-red.log`, `-fragment-origin-green.log`, `-integrated.log`, `-integrated-browser.log`. No staging deployment in this slice. T09 is now ready; its settlement must release only the match's frozen headroom, preserving T12 pending credits.
+
+
+### Cross-feature proxy quota correction — in progress
+
+- Review of accepted T02/T16 integration found all proxied HTTP and connected-form users keyed by Caddy's raw peer address. An isolated public HTTP/connected-LiveView reproducer passes2/4: after clientA consumes100 distinct HTTP subjects or120 validation events, clientB's first otherwise-valid request is wrongly limited. Both untrusted-header rotation controls remain GREEN, so no forwarding-header trust may be added without a verified proxy boundary. This is a correctness/security follow-up within existing auth/deployment scope, not an increase or waiver of quotas.
+- Worker preparation uses current integration4dd1fef, shared exact-peer/header resolution for HTTP and socket/longpoll contexts, Caddy overwriting one real-client-IP header, explicit stable gateway identity and default untrusted/direct header rejection. No target changes are authorized by this worker assignment; target network/identity/forgery acceptance must join the final staging rollout. A single load driver really has one source IP and must provision/pace accounts accordingly.
+- Actual initial evidence: `/tmp/juegamuchachon-proxy-red.exs`, `-red.log`; no implementation acceptance is claimed yet.
