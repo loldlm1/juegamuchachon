@@ -24,7 +24,7 @@ docker image save "$image" | gzip -1 > "$destination/image.tar.gz.candidate"
 mv "$destination/image.tar.gz.candidate" "$destination/image.tar.gz"
 docker image inspect --format '{{json .}}' "$image" > "$destination/image-inspect.json"
 python3 - "$destination" "$revision" "$image" <<'PY'
-import hashlib,json,sys
+import hashlib,json,sys,tarfile
 from pathlib import Path
 directory=Path(sys.argv[1])
 metadata=json.loads((directory/'buildkit.json').read_text())
@@ -33,14 +33,23 @@ archive_hash=hashlib.sha256()
 with (directory/'image.tar.gz').open('rb') as archive:
  for block in iter(lambda:archive.read(1024*1024),b''): archive_hash.update(block)
 sha=archive_hash.hexdigest()
+with tarfile.open(directory/'image.tar.gz') as archive:
+ entries=json.load(archive.extractfile('manifest.json'))
+ config_bytes=archive.extractfile(entries[0]['Config']).read()
+ config_digest='sha256:'+hashlib.sha256(config_bytes).hexdigest()
+ descriptor=metadata.get('containerimage.descriptor',{})
+ image_manifest=json.load(archive.extractfile('blobs/sha256/'+descriptor['digest'].split(':',1)[1]))
+ if image_manifest['config']['digest']!=config_digest:
+  raise SystemExit('Exported image configuration digest mismatch.')
 manifest={
  'source_revision':sys.argv[2], 'image_reference':sys.argv[3],
  'docker_image_id':image['Id'],
  'docker_descriptor':image.get('Descriptor'),
  'buildkit_export_digest':metadata.get('containerimage.digest'),
  'buildkit_export_descriptor':metadata.get('containerimage.descriptor'),
- 'buildkit_config_digest':metadata.get('containerimage.config.digest'),
- 'registry_repo_digests':image.get('RepoDigests',[]),
+ 'image_config_digest':config_digest,
+ 'image_config_media_type':image_manifest['config']['mediaType'],
+ 'docker_reported_repo_digests':image.get('RepoDigests',[]),
  'archive_sha256':sha,
 }
 (directory/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')

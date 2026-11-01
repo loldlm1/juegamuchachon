@@ -94,6 +94,15 @@ defmodule JuegamuchachonWeb.DeploymentConfigurationTest do
     refute Exception.message(exception) =~ "private-fixture"
   end
 
+  test "a database URL cannot silently fall back from an empty host" do
+    System.put_env(
+      "DATABASE_URL",
+      "ecto://juegamuchachon_staging:fixture@/juegamuchachon_staging"
+    )
+
+    assert_raise ArgumentError, ~r/DATABASE_URL/, fn -> release_configuration() end
+  end
+
   defp release_configuration do
     Config.Reader.read!(Path.expand("../../config/runtime.exs", __DIR__), env: :prod)
   end

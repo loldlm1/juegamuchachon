@@ -64,7 +64,7 @@ if config_env() == :prod do
   database_role = database_uri.userinfo && hd(String.split(database_uri.userinfo, ":", parts: 2))
 
   unless database_uri.scheme in ["ecto", "postgres", "postgresql"] and
-           is_binary(database_uri.host) and is_nil(database_uri.query) and
+           is_binary(database_uri.host) and database_uri.host != "" and is_nil(database_uri.query) and
            is_nil(database_uri.fragment) and database_uri.path == "/#{expected_database}" and
            database_role == expected_database do
     raise ArgumentError, "DATABASE_URL database and role must match the selected APP_ENV"
