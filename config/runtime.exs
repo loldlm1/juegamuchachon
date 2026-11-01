@@ -15,6 +15,28 @@ environment =
 config :juegamuchachon, :environment, environment
 config :juegamuchachon, :release_revision, System.get_env("SOURCE_REVISION", "development")
 
+# Only a pinned gateway address grants forwarding authority. Direct/local
+# execution defaults to no trusted proxies; never trust a private range.
+trusted_proxy_ips =
+  case System.get_env("TRUSTED_PROXY_IP") do
+    nil ->
+      []
+
+    value when byte_size(value) in 7..15 ->
+      case :inet.parse_strict_address(:binary.bin_to_list(value)) do
+        {:ok, {a, b, c, d} = address} when a != 0 and {a, b, c, d} != {255, 255, 255, 255} ->
+          [address]
+
+        _ ->
+          raise ArgumentError, "TRUSTED_PROXY_IP must be one exact IPv4 gateway address"
+      end
+
+    _ ->
+      raise ArgumentError, "TRUSTED_PROXY_IP must be one exact IPv4 gateway address"
+  end
+
+config :juegamuchachon, :trusted_proxy_ips, trusted_proxy_ips
+
 if System.get_env("PHX_SERVER") in ["true", "1"] do
   config :juegamuchachon, JuegamuchachonWeb.Endpoint, server: true
 end

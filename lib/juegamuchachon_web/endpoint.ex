@@ -14,8 +14,11 @@ defmodule JuegamuchachonWeb.Endpoint do
     longpoll: false
 
   socket "/live", Phoenix.LiveView.Socket,
-    websocket: [connect_info: [:peer_data, session: @session_options], max_frame_size: 65_536],
-    longpoll: [connect_info: [:peer_data, session: @session_options]]
+    websocket: [
+      connect_info: [:peer_data, :x_headers, session: @session_options],
+      max_frame_size: 65_536
+    ],
+    longpoll: [connect_info: [:peer_data, :x_headers, session: @session_options]]
 
   # Serve at "/" the static files from "priv/static" directory.
   #

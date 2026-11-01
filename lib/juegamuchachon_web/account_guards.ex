@@ -13,7 +13,9 @@ defmodule JuegamuchachonWeb.AccountGuards do
   def attach(socket) do
     if socket.view in @views and not Map.get(socket.assigns, :account_guards_attached, false) do
       peer = Phoenix.LiveView.get_connect_info(socket, :peer_data)
-      ip = if is_map(peer), do: Map.get(peer, :address, :unknown), else: :unknown
+      address = if is_map(peer), do: Map.get(peer, :address, :unknown), else: :unknown
+      headers = Phoenix.LiveView.get_connect_info(socket, :x_headers)
+      ip = JuegamuchachonWeb.ClientIP.resolve(address, headers)
 
       socket
       |> Phoenix.Component.assign(:account_guards_attached, true)
