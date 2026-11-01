@@ -29,8 +29,13 @@ defmodule JuegamuchachonWeb.Layouts do
         id="client-error"
         kind={:error}
         title="Se perdió la conexión"
-        phx-disconnected={JS.show(to: ".phx-client-error #client-error")}
-        phx-connected={JS.hide(to: "#client-error")}
+        phx-disconnected={
+          JS.show(to: ".phx-client-error #client-error")
+          |> JS.remove_attribute("hidden", to: ".phx-client-error #client-error")
+        }
+        phx-connected={
+          JS.hide(to: "#client-error") |> JS.set_attribute({"hidden", ""}, to: "#client-error")
+        }
         hidden
       >
         Intentando reconectar…
@@ -39,8 +44,13 @@ defmodule JuegamuchachonWeb.Layouts do
         id="server-error"
         kind={:error}
         title="Ocurrió un error"
-        phx-disconnected={JS.show(to: ".phx-server-error #server-error")}
-        phx-connected={JS.hide(to: "#server-error")}
+        phx-disconnected={
+          JS.show(to: ".phx-server-error #server-error")
+          |> JS.remove_attribute("hidden", to: ".phx-server-error #server-error")
+        }
+        phx-connected={
+          JS.hide(to: "#server-error") |> JS.set_attribute({"hidden", ""}, to: "#server-error")
+        }
         hidden
       >
         Intentando reconectar…
