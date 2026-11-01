@@ -23,11 +23,13 @@ defmodule Juegamuchachon.GameRuntime.Session do
       rates: %{},
       subscribers: %{},
       last_sent: now,
-      terminal: nil
+      terminal: nil,
+      last_tick_ms: now,
+      tick_due_ms: nil
     }
 
-    schedule(match.contract)
-    {:ok, state}
+    metric(:started, %{at_ms: now}, state)
+    {:ok, schedule(state)}
   end
 
   @impl true
@@ -107,26 +109,51 @@ defmodule Juegamuchachon.GameRuntime.Session do
   @impl true
   def handle_info(:tick, state) do
     started = System.monotonic_time()
+    actual_ms = Clock.now()
+    due = state.tick_due_ms
+    interval = max(actual_ms - state.last_tick_ms, 0)
     state = step(state)
-    metric(:tick, %{duration: System.monotonic_time() - started}, state)
+    step_duration = System.monotonic_time() - started
+    metric(:tick, %{duration: step_duration}, state)
+    terminal? = not is_nil(state.terminal)
+    state = %{state | last_tick_ms: actual_ms, tick_due_ms: nil}
 
-    if state.terminal do
-      broadcast(state)
-      {:stop, :normal, state}
-    else
-      now = Clock.now()
+    state =
+      if terminal? do
+        broadcast(state)
+        state
+      else
+        state =
+          if actual_ms - state.last_sent >= state.match.contract["snapshot_ms"] do
+            broadcast(state)
+            %{state | last_sent: actual_ms}
+          else
+            state
+          end
 
-      state =
-        if now - state.last_sent >= state.match.contract["snapshot_ms"] do
-          broadcast(state)
-          %{state | last_sent: now}
-        else
-          state
-        end
+        schedule(state)
+      end
 
-      schedule(state.match.contract)
-      {:noreply, state}
-    end
+    duration = System.monotonic_time() - started
+
+    metric(
+      :update,
+      %{
+        duration: duration,
+        step_duration: step_duration,
+        scheduled: if(is_integer(due), do: 1, else: 0),
+        scheduled_lateness_ms: if(is_integer(due), do: max(actual_ms - due, 0), else: 0),
+        interval_ms: interval,
+        overrun:
+          if(
+            System.convert_time_unit(duration, :native, :microsecond) >
+              state.match.contract["tick_ms"] * 1000, do: 1, else: 0),
+        queue_len: elem(Process.info(self(), :message_queue_len), 1)
+      },
+      state
+    )
+
+    if terminal?, do: {:stop, :normal, state}, else: {:noreply, state}
   end
 
   def handle_info({:DOWN, ref, :process, pid, _}, state) do
@@ -145,9 +172,20 @@ defmodule Juegamuchachon.GameRuntime.Session do
     if fixture.elapsed_ms >= state.match.contract["duration_ms"] do
       outcome = FiniteFixture.outcome(fixture)
 
+      started = System.monotonic_time()
+
       case Games.save_outcome(state.match.id, state.match.runtime_instance_id, outcome) do
-        {:ok, _} -> %{state | terminal: outcome}
-        _ -> raise "Unable to freeze finite game outcome"
+        {:ok, _} ->
+          metric(
+            :outcome_saved,
+            %{duration: System.monotonic_time() - started, at_ms: Clock.now()},
+            state
+          )
+
+          %{state | terminal: outcome}
+
+        _ ->
+          raise "Unable to freeze finite game outcome"
       end
     else
       state
@@ -167,19 +205,37 @@ defmodule Juegamuchachon.GameRuntime.Session do
 
   defp broadcast(state) do
     payload = snapshot(state)
+    measured? = Juegamuchachon.Benchmarks.enabled?()
 
-    Enum.each(state.subscribers, fn {pid, _} ->
-      # Keep a slow transport's snapshot backlog bounded; its next snapshot is
-      # sufficient. Gameplay progression never waits for browser delivery.
-      case Process.info(pid, :message_queue_len) do
-        {:message_queue_len, size} when size < 4 -> send(pid, {:game_state, payload})
-        _ -> :ok
-      end
-    end)
+    {sent, skipped, queue_max} =
+      Enum.reduce(state.subscribers, {0, 0, 0}, fn {pid, _}, {sent, skipped, maximum} ->
+        case Process.info(pid, :message_queue_len) do
+          {:message_queue_len, size} when size < 4 ->
+            message =
+              if measured?,
+                do: {:game_state, payload, System.monotonic_time()},
+                else: {:game_state, payload}
+
+            send(pid, message)
+            {sent + 1, skipped, max(maximum, size)}
+
+          {:message_queue_len, size} ->
+            {sent, skipped + 1, max(maximum, size)}
+
+          _ ->
+            {sent, skipped + 1, maximum}
+        end
+      end)
 
     metric(
       :snapshot,
-      %{bytes: byte_size(Jason.encode!(payload)), recipients: map_size(state.subscribers)},
+      %{
+        bytes: byte_size(Jason.encode!(payload)),
+        recipients: map_size(state.subscribers),
+        sent: sent,
+        skipped: skipped,
+        queue_max: queue_max
+      },
       state
     )
   end
@@ -188,11 +244,20 @@ defmodule Juegamuchachon.GameRuntime.Session do
     do:
       :telemetry.execute([:juegamuchachon, :game, event], measurements, %{
         match_id: state.match.id,
-        adapter: "finite-fixture-v1"
+        adapter: "finite-fixture-v1",
+        phase: if(is_nil(state.terminal), do: :running, else: :terminal)
       })
 
-  defp schedule(contract) do
-    if Application.get_env(:juegamuchachon, :game_runtime_auto_tick, true),
-      do: Process.send_after(self(), :tick, contract["tick_ms"])
+  # Preserve processing-plus-delay cadence. Due/lateness make its drift visible;
+  # this instrumentation does not silently introduce a fixed-rate game loop.
+  defp schedule(state) do
+    if Application.get_env(:juegamuchachon, :game_runtime_auto_tick, true) do
+      interval = state.match.contract["tick_ms"]
+      due = Clock.now() + interval
+      Process.send_after(self(), :tick, interval)
+      %{state | tick_due_ms: due}
+    else
+      %{state | tick_due_ms: nil}
+    end
   end
 end
