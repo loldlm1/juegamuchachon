@@ -1,0 +1,75 @@
+# Private staging workload
+
+This measures the platform with a finite internal fixture. It does not establish real-game FPS, 50-active-player capacity, an SLA or permission to increase room capacity. Rerun representative acceptance when the real game exists. The generator runs off the VPS, using pinned Node 24.16.0 and the existing Playwright package/Chromium; it adds no dependency.
+
+## Execution boundary
+
+Source checks and the reduced loopback smoke are separate from staging acceptance. Complete T10/T15 integration and T17 compatible A/B build, drain and rollback checks before staging load. Identify the final source, image **config digest**, archive hash and intended app/database/gateway caps from that handoff. A config digest is not a registry RepoDigest.
+
+Keep `RELEASE_DISTRIBUTION=none`. `operator.sh` uses a private release `eval` process with Repo, PubSub, RateLimit and dependency applications only. It never starts the application, Endpoint, boot recovery, game/room managers or financial workers. The live VM continues to own all runtime/recovery decisions. There is no public debug, fixture-administration, winner or metrics route. Production refuses both benchmark gates even if flags are copied.
+
+The staging window uses exactly two rooms with twelve seats, entry 1000 minor units, 1500 basis points, `fixture-fee-v1`, `fixture-rules-v1`, and derived `fixture-equal-v1`. Set this ordinary policy through the existing owner + MFA HTTP flow before the window. Preparation verifies it and refuses a mismatch; it never changes staging capacity or policy. The local-only smoke uses two rooms of two seats and the versioned ten-second rule under the test environment.
+
+## Flags and private inputs
+
+After T17 fixtures are terminal and cleaned, start a **fresh app VM** with a fresh UUID and these extra staging environment values on the same tested image:
+
+```
+BENCHMARK_ENABLED=true
+BENCHMARK_FIXTURES_ENABLED=true
+BENCHMARK_RUN_ID=<fresh UUID>
+ROOMS_FIXTURE_ENABLED=true
+GAME_RUNTIME_ENABLED=true
+```
+
+Keep the normal room, payment, settlement and recovery workers enabled in the live VM. Keep all resource caps unchanged: app 512 MiB / 1 CPU, PostgreSQL 384 MiB / 0.5 CPU, gateway 96 MiB / 0.25 CPU. Retain the exact trusted gateway address, private app/DB ports, HTTPS, Basic access, separate staging credentials and dormant production. The collector has a ten-minute window and two match slots; the driver refuses an inactive/wrong run or previously used cohort. Disable both benchmark flags after terminal cleanup using the normal drain/restart procedure.
+
+The fixed numeric snapshot is `/tmp/jm-benchmark-metrics.json` (mode 600, at most 64 KiB, atomic replacement, no history). It lives on the app's existing private tmpfs. It has no credentials, query text, parameters or player financial rows. Normal application logging remains bounded by the existing deployment.
+
+Prepare actors from the off-host checkout:
+
+```sh
+umask 077
+export BENCHMARK_MODE=staging
+export BENCHMARK_RUN_ID=<same UUID>
+deployment/benchmark/operator.sh prepare "$BENCHMARK_RUN_ID"
+```
+
+The operator prints only a count/path. Its private `/tmp/jm-benchmark-<UUID>.json` contains fifty scoped `example.test` players with consent, normal local confirmation-token consumption, ordinary password setup and simulated funding. No owner is promoted and no external mail is sent. Copy that exact file off-host with `docker exec ... cat ...` through strict-host SSH, redirecting directly to a mode-600 file under a mode-700 directory. Never print it, place it in argv, commit it or enable traces/screenshots. Use the existing private staging `access.json` (`username`/`password`) for gateway access. Do not disable TLS verification, invent proxy headers or raise account/IP quotas.
+
+```sh
+export BENCHMARK_ORIGIN=https://juegamuchachon-staging.duckdns.org
+export BENCHMARK_MANIFEST=/private/path/actors.json
+export BENCHMARK_ACCESS=/private/path/access.json
+export BENCHMARK_REPORT=/private/path/driver-result.json
+python3 deployment/benchmark/sampler.py --run-id "$BENCHMARK_RUN_ID" \
+  --seconds 240 --output /private/path/host-samples.jsonl &
+node deployment/benchmark/driver.mjs
+wait
+```
+
+These are operator instructions, not evidence that staging execution has occurred. The sampler is a strict-host, read-only SSH process on the generator; its remote reader samples host counters and only containers labeled for the staging app/database/gateway. It refuses changed resource caps. It does not inspect container environment variables, query text, production databases, backups, other services or enable PostgreSQL extensions/I/O timing.
+
+## Workload and interpretation
+
+Logins use normal HTTP password sessions, paced at 1.1 seconds/account under the unchanged 100/minute IP quota. Setup is outside the measured interval. Twenty-six isolated browser pages connect to `/salas`; each must receive a real room update. Two real room connections per staging room plus accepted, unexpired HTTP admissions fill each twelve-seat roster. Final admissions are released together, but actual start/outcome skew is recorded. After twenty-four authenticated native game channels join, the four bootstrap room views close. The measured population is 24 game channels + 26 genuine lobby LiveViews, with observed fresh-snapshot/connected counts sampled every two seconds. Churn intentionally changes those counts temporarily; no uninterrupted fifty-connection claim is inferred from sampled observations.
+
+The fixture is finite at 90 seconds, authoritative tick 100 ms, snapshot 200 ms, inactivity 5 seconds. The measured overlap is shorter than fixture duration because bootstrap takes time. Fixed seed 19770311 offers five actions/second/client below normal input guards. One input is in flight per client; one latest action may queue. Reports separate attempted offers, active offers, sends, ACKs, interrupted requests, rejected RPCs, timeouts and coalesced offers (offers made while another input is pending; the latest can still be sent). Heartbeats use normal Phoenix messages. Native socket buffers, pending refs, receive sizes, samples and histograms are bounded. Reconnect reuses the same authenticated roster/sequence and never admits or charges a replacement.
+
+The driver churns two game channels and two lobby pages, tests a funded extra player's rejected admission, and runs ordinary pending recharge/withdrawal HTTP work while playing. Private mock receipt completion is backend-only; normal workers reconcile it. Original accepted room/payment identities are retried. Owned result and Wallet HTML plus scoped DB invariants require one commit/settlement per competitor, exact prize/net, two frozen rosters, no held balances/capacity, balanced operations, zero pots and conservation including the house fee and late credit. For each full twelve-seat room: gross 12000, fee 1800, prize 850/player, net -150/player. These are the private equal fixture's economics only.
+
+Collector duration fields ending `_us` use microseconds; `_bytes` use bytes and queue fields are counts. Histogram percentiles are **bucket upper bounds**, with exact maxima and means also reported. Full update time includes step, broadcast, JSON encoding, sends and rescheduling, excluding its final telemetry callback; running and terminal persistence updates are separate. Scheduling lateness measures actual start minus scheduled due; intervals expose the existing processing-plus-delay cadence. Overruns compare full work to the quoted tick interval. No cadence change is made by instrumentation. Channel delivery measures enqueue-to-handler delay and handler work, not network latency or render time. Snapshot recipient/sent/skipped counts distinguish queue backpressure; JSON bytes are not wire traffic.
+
+Driver input RTT uses one clock from send to matching ACK. Snapshot arrival gaps are not one-way delay or FPS. The report also records Node CPU, event-loop delay, RSS and browser process-tree cumulative CPU/RSS (RSS sums include shared pages), so generator saturation is visible. Host CPU separates steal/iowait and excludes double-counted guest ticks. Container cgroup counters expose CPU usage/throttling, memory current/peak/events and interface bytes; they include sampler overhead. Interface bytes include protocol/TLS/proxy overhead at that layer and must not be added across interfaces as unique application traffic. Ecto retains numeric total/query/decode/queue timings and an error counter, without SQL or parameters; optional numeric PG activity includes the sampler query itself. PostgreSQL I/O timing remains explicitly unavailable unless already enabled independently.
+
+The driver closes its sockets/pages and deletes only exact owned terminal fixture rows/private actor input. Cleanup refuses running/pending matches rather than forcing an outcome. On an early failure let normal finite games finish, inspect the private report, then invoke `operator.sh cleanup <UUID>`. Preserve numeric evidence, delete the off-host actor copy, and restore the prior benchmark flags through the normal staging drain procedure. Never prune unrelated volumes/images or data.
+
+## Local checks
+
+```sh
+MIX_ENV=test MIX_TEST_PARTITION=t19 bin/mix-local test test/juegamuchachon/benchmarks
+node --test test/benchmark/protocol.test.mjs
+python3 -m unittest discover -s test/benchmark -p '*_test.py'
+```
+
+For the reduced smoke, use a new `juegamuchachon_e2e*` database and fresh run UUID, create/migrate/seed through Repo-only helpers, build local assets, then start `deployment/benchmark/local-server.sh` on loopback 4012 with that UUID. Run `operator.sh prepare <UUID>` in local mode, set `BENCHMARK_ORIGIN=http://127.0.0.1:4012` and the private manifest path, and execute the same driver. The wrapper forces the short profile/test gate and never changes release production behavior. Dev/test build directories remain separate. This local 4-game + 2-lobby smoke is not the target 24 + 26 capacity measurement.

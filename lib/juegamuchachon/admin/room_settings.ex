@@ -1,7 +1,7 @@
 defmodule Juegamuchachon.Admin.RoomSettings do
-  @moduledoc "Owner-authorized conditions for future offers; never publishes or executes a game."
+  @moduledoc "Owner-authorized future offers and admission availability; no publication or outcome controls."
   import Ecto.Query
-  alias Juegamuchachon.{Admin, Money, Repo}
+  alias Juegamuchachon.{Admin, Money, Repo, Rooms}
   alias Juegamuchachon.Games.InternalFixture
   alias Juegamuchachon.Rooms.Settings
   @fee_version "fixture-fee-v1"
@@ -45,10 +45,36 @@ defmodule Juegamuchachon.Admin.RoomSettings do
           |> add_amount_error(:entry_minor, entry_error)
           |> add_amount_error(:fee_basis_points, fee_error)
 
-        Repo.update(changeset)
+        save_policy(changeset)
       end
     end)
+    |> finish_policy()
   end
+
+  def update_modes(session_id, attrs) do
+    authorized(session_id, fn settings ->
+      if is_map(attrs) and Enum.sort(Map.keys(attrs)) == ~w(competition_enabled practice_enabled) and
+           Enum.all?(Map.values(attrs), &(&1 in ["true", "false"])) do
+        settings |> Settings.modes_changeset(attrs) |> save_policy()
+      else
+        {:error, :invalid_request}
+      end
+    end)
+    |> finish_policy()
+  end
+
+  defp save_policy(changeset) do
+    with {:ok, settings} <- Repo.update(changeset) do
+      {:ok, {settings, Rooms.enforce_policy!(settings)}}
+    end
+  end
+
+  defp finish_policy({:ok, {settings, users}}) do
+    Rooms.notify_policy(users)
+    {:ok, settings}
+  end
+
+  defp finish_policy(error), do: error
 
   defp authorized(session_id, fun) do
     Repo.transact(fn ->

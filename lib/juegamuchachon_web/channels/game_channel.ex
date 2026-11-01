@@ -61,29 +61,20 @@ defmodule JuegamuchachonWeb.GameChannel do
   end
 
   @impl true
-  def handle_info({:game_state, state}, socket) do
-    with true <- GameRuntime.enabled?(),
-         {:ok, match} <- Games.authorize(socket.assigns.identity, socket.assigns.match_id) do
-      result =
-        if state["status"] == "running" and match.status == "running",
-          do: {:ok, state},
-          else: GameRuntime.view(socket.assigns.identity, socket.assigns.match_id)
+  def handle_info({:game_state, state, sent_at}, socket) when is_integer(sent_at) do
+    started = System.monotonic_time()
+    result = deliver(state, socket)
 
-      case result do
-        {:ok, current} ->
-          push(socket, "state", current)
+    :telemetry.execute(
+      [:juegamuchachon, :game, :channel_delivery],
+      %{duration: System.monotonic_time() - started, queue_delay: max(started - sent_at, 0)},
+      %{match_id: socket.assigns.match_id}
+    )
 
-          if current["status"] == "running",
-            do: {:noreply, socket},
-            else: {:stop, :normal, socket}
-
-        _ ->
-          {:stop, :normal, socket}
-      end
-    else
-      _ -> {:stop, :normal, socket}
-    end
+    result
   end
+
+  def handle_info({:game_state, state}, socket), do: deliver(state, socket)
 
   def handle_info(:terminal_close, socket), do: {:stop, :normal, socket}
 
@@ -106,6 +97,30 @@ defmodule JuegamuchachonWeb.GameChannel do
 
       _ ->
         {:stop, :normal, socket}
+    end
+  end
+
+  defp deliver(state, socket) do
+    with true <- GameRuntime.enabled?(),
+         {:ok, match} <- Games.authorize(socket.assigns.identity, socket.assigns.match_id) do
+      result =
+        if state["status"] == "running" and match.status == "running",
+          do: {:ok, state},
+          else: GameRuntime.view(socket.assigns.identity, socket.assigns.match_id)
+
+      case result do
+        {:ok, current} ->
+          push(socket, "state", current)
+
+          if current["status"] == "running",
+            do: {:noreply, socket},
+            else: {:stop, :normal, socket}
+
+        _ ->
+          {:stop, :normal, socket}
+      end
+    else
+      _ -> {:stop, :normal, socket}
     end
   end
 

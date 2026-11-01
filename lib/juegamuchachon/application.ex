@@ -9,6 +9,7 @@ defmodule Juegamuchachon.Application do
   def start(_type, _args) do
     children = [
       JuegamuchachonWeb.Telemetry,
+      Juegamuchachon.Benchmarks.Collector,
       Juegamuchachon.Repo,
       Juegamuchachon.RateLimit,
       {DNSCluster, query: Application.get_env(:juegamuchachon, :dns_cluster_query) || :ignore},

@@ -5,6 +5,7 @@ defmodule Juegamuchachon.Rooms.Settings do
   schema "room_settings" do
     field :max_active_rooms, :integer, default: 2
     field :practice_enabled, :boolean, default: true
+    field :competition_enabled, :boolean, default: true
     field :min_players, :integer, default: 2
     field :max_players, :integer, default: 12
     field :entry_minor, :integer, default: 1000
@@ -12,6 +13,12 @@ defmodule Juegamuchachon.Rooms.Settings do
     field :fee_version, :string, default: "fixture-fee-v1"
     field :rules_version, :string, default: "fixture-rules-v1"
     timestamps(type: :utc_datetime)
+  end
+
+  def modes_changeset(settings, attrs) do
+    settings
+    |> cast(attrs, [:competition_enabled, :practice_enabled])
+    |> validate_required([:competition_enabled, :practice_enabled])
   end
 
   def changeset(settings, attrs) do

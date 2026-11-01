@@ -9,6 +9,83 @@ defmodule Juegamuchachon.Rooms do
 
   def enabled?, do: InternalFixture.enabled?()
 
+  def availability do
+    settings = Repo.get(Settings, 1) || %Settings{id: 1}
+
+    counts =
+      Repo.all(
+        from r in Room,
+          where: r.status in ["waiting", "running"],
+          group_by: r.status,
+          select: {r.status, count(r.id)}
+      )
+      |> Map.new()
+
+    running = Map.get(counts, "running", 0)
+
+    %{
+      competition_enabled: settings.competition_enabled,
+      practice_enabled: settings.practice_enabled,
+      max_active_rooms: settings.max_active_rooms,
+      running_count: running,
+      waiting_count: Map.get(counts, "waiting", 0),
+      draining:
+        running > settings.max_active_rooms or (not settings.competition_enabled and running > 0)
+    }
+  end
+
+  @doc false
+  def enforce_policy!(settings) do
+    unless Repo.in_transaction?(), do: raise("Room policy requires the settings transaction")
+
+    if enabled?() do
+      # The caller already owns the singleton gate. Do not reconcile waiting
+      # rooms here: an edit winning that gate must cancel before a pending start.
+      running = Repo.aggregate(from(r in Room, where: r.status == "running"), :count)
+
+      keep =
+        if settings.competition_enabled, do: max(settings.max_active_rooms - running, 0), else: 0
+
+      cancelled =
+        Repo.all(
+          from r in Room, where: r.status == "waiting", order_by: [asc: r.inserted_at, asc: r.id]
+        )
+        |> Enum.drop(keep)
+
+      ids = Enum.map(cancelled, & &1.id)
+
+      users =
+        Repo.all(
+          from p in Participation,
+            where: p.room_id in ^ids and p.status == "waiting",
+            select: p.user_id,
+            distinct: true,
+            order_by: p.user_id
+        )
+
+      Repo.all(
+        from u in Accounts.User, where: u.id in ^users, order_by: u.id, lock: "FOR KEY SHARE"
+      )
+
+      Enum.each(users, &lock_wallet!/1)
+      Enum.each(cancelled, fn room -> {:ok, _} = cancel_waiting_locked(room) end)
+      users
+    else
+      # Generic owner configuration never executes a private fixture in production.
+      []
+    end
+  end
+
+  @doc false
+  def notify_policy(users) do
+    Phoenix.PubSub.broadcast(Juegamuchachon.PubSub, "rooms:integration", :rooms_updated)
+
+    Enum.each(
+      users,
+      &Phoenix.PubSub.broadcast(Juegamuchachon.PubSub, "wallet:#{&1}", :wallet_updated)
+    )
+  end
+
   # Operator/test integration boundary, deliberately absent from public/admin HTTP.
   def configure_fixture(attrs) when is_map(attrs) do
     gated(fn ->
@@ -25,9 +102,11 @@ defmodule Juegamuchachon.Rooms do
         settings = lock_settings!()
         count = Repo.aggregate(from(r in Room, where: r.status in ["waiting", "running"]), :count)
 
-        if count < settings.max_active_rooms,
-          do: Repo.insert(struct(Room, InternalFixture.quote(settings))),
-          else: {:error, :room_capacity}
+        cond do
+          not settings.competition_enabled -> {:error, :competition_disabled}
+          count >= settings.max_active_rooms -> {:error, :room_capacity}
+          true -> Repo.insert(struct(Room, InternalFixture.quote(settings)))
+        end
       end)
     end)
   end
@@ -46,7 +125,8 @@ defmodule Juegamuchachon.Rooms do
          rooms: Enum.map(rows, &%{room: &1, occupancy: occupancy(&1.id)}),
          wallet: overview.wallet,
          participation: active(scope.user.id),
-         current_participation: active(scope.user.id)
+         current_participation: active(scope.user.id),
+         availability: availability()
        }}
     end
   end
@@ -85,7 +165,8 @@ defmodule Juegamuchachon.Rooms do
            Repo.aggregate(
              from(p in Participation, where: p.room_id == ^room.id and p.status == "running"),
              :count
-           )
+           ),
+         availability: availability()
        }}
     else
       nil -> {:error, :not_found}
@@ -101,6 +182,9 @@ defmodule Juegamuchachon.Rooms do
 
         op = Repo.get(Operation, operation_id) ->
           replay(op, wallet, room, "room_reservation", :join_operation_id)
+
+        not Repo.get!(Settings, 1).competition_enabled ->
+          {:error, :competition_disabled}
 
         room.status != "waiting" ->
           {:error, :room_unavailable}
@@ -156,36 +240,40 @@ defmodule Juegamuchachon.Rooms do
   end
 
   def cancel_fixture_room(room_id) do
-    with_room(room_id, [], fn room ->
-      case room.status do
-        "cancelled" ->
-          {:ok, room}
+    with_room(room_id, [], &cancel_waiting_locked/1, false)
+  end
 
-        "waiting" ->
-          Repo.all(
-            from(p in Participation,
-              where: p.room_id == ^room.id and p.status == "waiting",
-              order_by: p.user_id
-            )
+  defp cancel_waiting_locked(room) do
+    case room.status do
+      "cancelled" ->
+        {:ok, room}
+
+      "waiting" ->
+        Repo.all(
+          from(p in Participation,
+            where: p.room_id == ^room.id and p.status == "waiting",
+            order_by: p.user_id
           )
-          |> Enum.each(fn p ->
-            {:ok, _} =
-              release(
-                lock_wallet!(p.user_id),
-                room,
-                p,
-                Ecto.UUID.generate(),
-                "cancelled",
-                "room_cancellation"
-              )
-          end)
+        )
+        |> Enum.each(fn p ->
+          {:ok, _} =
+            release(
+              lock_wallet!(p.user_id),
+              room,
+              p,
+              Ecto.UUID.generate(),
+              "cancelled",
+              "room_cancellation"
+            )
+        end)
 
-          Repo.update(Ecto.Changeset.change(room, status: "cancelled", countdown_deadline: nil))
+        ids = Repo.all(from p in Participation, where: p.room_id == ^room.id, select: p.id)
+        Repo.delete_all(from c in Connection, where: c.participation_id in ^ids)
+        Repo.update(Ecto.Changeset.change(room, status: "cancelled", countdown_deadline: nil))
 
-        _ ->
-          {:error, :already_started}
-      end
-    end)
+      _ ->
+        {:error, :already_started}
+    end
   end
 
   @doc "Register one real owned connection, never a spectator or client-selected account."
