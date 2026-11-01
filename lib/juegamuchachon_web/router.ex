@@ -4,6 +4,7 @@ defmodule JuegamuchachonWeb.Router do
   import JuegamuchachonWeb.UserAuth
 
   pipeline :browser do
+    plug JuegamuchachonWeb.ClientIP
     plug :accepts, ["html"]
     plug :fetch_session
     plug :fetch_live_flash

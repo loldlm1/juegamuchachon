@@ -35,9 +35,12 @@ services:
     env_file:
       - path: ${STAGING_CONFIG_DIR:-/etc/juegamuchachon/staging}/app.env
         format: raw
-    networks: [web, database]
+    environment:
+      TRUSTED_PROXY_IP: ${STAGING_GATEWAY_IP:?Set the reviewed exact gateway address}
+    networks: [proxy, database]
     depends_on:
       db: {condition: service_healthy}
+      gateway: {condition: service_healthy}
     read_only: true
     tmpfs: ['/tmp:uid=10002,gid=10002,mode=1777']
     cap_drop: [ALL]
@@ -64,7 +67,10 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ${STAGING_DATA_DIR:-/var/lib/juegamuchachon/staging}/caddy-data:/data
       - ${STAGING_DATA_DIR:-/var/lib/juegamuchachon/staging}/caddy-config:/config
-    networks: [web]
+    networks:
+      web: {}
+      proxy:
+        ipv4_address: ${STAGING_GATEWAY_IP:?Set the reviewed exact gateway address}
     read_only: true
     tmpfs: ['/tmp:uid=10001,gid=10001,mode=1777']
     cap_drop: [ALL]
@@ -85,4 +91,9 @@ services:
       options: {max-size: 5m, max-file: '2'}
 networks:
   web: {}
+  proxy:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${STAGING_PROXY_SUBNET:?Set a validated nonoverlapping private subnet}
   database: {internal: true}

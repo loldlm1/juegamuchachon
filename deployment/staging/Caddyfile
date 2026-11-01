@@ -16,5 +16,7 @@ juegamuchachon-staging.duckdns.org {
 	}
 	reverse_proxy app:4000 {
 		header_up -Authorization
+		# Overwrite every caller value; this is a one-hop identity, not an XFF chain.
+		header_up X-Real-IP {remote_host}
 	}
 }

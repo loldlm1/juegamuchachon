@@ -113,14 +113,29 @@ def main():
     host_probe = """
 import json, subprocess
 containers = json.loads(subprocess.check_output([
-    'docker', 'inspect', 'juegamuchachon-staging-app-1', 'juegamuchachon-staging-db-1'
+    'docker', 'inspect', 'juegamuchachon-staging-app-1', 'juegamuchachon-staging-db-1', 'juegamuchachon-staging-gateway-1'
 ], text=True))
+app, database, gateway = containers
+proxy_name = 'juegamuchachon-staging_proxy'
+proxy_network = json.loads(subprocess.check_output(['docker', 'network', 'inspect', proxy_name], text=True))[0]
+app_networks = app['NetworkSettings']['Networks']
+gateway_networks = gateway['NetworkSettings']['Networks']
+gateway_proxy = gateway_networks.get(proxy_name, {})
+configured_proxy = [value.partition('=')[2] for value in app['Config']['Env'] if value.startswith('TRUSTED_PROXY_IP=')]
 listeners = subprocess.check_output([
     'ss', '-H', '-lnt', '( sport = :4000 or sport = :5432 )'
 ], text=True).strip()
 print(json.dumps({
-    'published_ports': {item['Name']: item['HostConfig']['PortBindings'] for item in containers},
-    'private_port_host_listeners': bool(listeners)
+    'published_ports': {item['Name']: item['HostConfig']['PortBindings'] for item in [app, database]},
+    'private_port_host_listeners': bool(listeners),
+    'proxy_context': {
+        'configured_gateway': configured_proxy,
+        'actual_gateway': gateway_proxy.get('IPAddress'),
+        'pinned_gateway': (gateway_proxy.get('IPAMConfig') or {}).get('IPv4Address'),
+        'internal': proxy_network['Internal'],
+        'shared_networks': sorted(set(app_networks) & set(gateway_networks)),
+        'database_on_proxy': proxy_name in database['NetworkSettings']['Networks'],
+    }
 }))
 """
     host_isolation = json.loads(subprocess.check_output([
@@ -129,6 +144,10 @@ print(json.dumps({
     ], input=host_probe, text=True, timeout=30))
     assert not host_isolation["private_port_host_listeners"], "A private port has a host listener."
     assert all(not ports for ports in host_isolation["published_ports"].values()), "An app/database port is published."
+    proxy = host_isolation["proxy_context"]
+    assert proxy["configured_gateway"] == [proxy["actual_gateway"]] and proxy["actual_gateway"], "Proxy trust differs from the real gateway."
+    assert proxy["pinned_gateway"] == proxy["actual_gateway"], "Gateway address is not pinned across replacement."
+    assert proxy["internal"] and proxy["shared_networks"] == ["juegamuchachon-staging_proxy"] and not proxy["database_on_proxy"], "Proxy network isolation differs from the reviewed topology."
     if tcp_observations["65534"] == "not connected":
         assert all(tcp_observations[str(port)] == "not connected" for port in [4000, 5432]), "A private port accepts external connections."
 
