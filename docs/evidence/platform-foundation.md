@@ -16,8 +16,9 @@ User amendment during execution: external staging email delivery and an operator
 | Tickets | State | Evidence / prerequisite gate |
 | --- | --- | --- |
 | T01 / #2 | Integrated; focused acceptance passed | `3abf549`: 7 ExUnit tests, browser smoke, local CSS/JS build; final cumulative coverage gate remains open |
-| T02 / #3 | In progress | Backend at `f46618b`: 136 tests pass, coverage 86.09%; browser/review acceptance pending |
-| T03–T20 / #4–#21 | Waiting | Follow the manifest; unlock only after integrated prerequisite acceptance |
+| T02 / #3 | Integrated; acceptance passed | `6ce6e99`: 141 ExUnit / 4 integrated browser tests pass, 86.19% coverage; review findings resolved |
+| T03 / #4, T04 / #5, T16 / #17 | Ready | T02's integrated acceptance passed; external T16 mail criterion explicitly deferred by user |
+| T05–T15 / #6–#16, T17–T20 / #18–#21 | Waiting | Follow the manifest; unlock only after integrated prerequisite acceptance |
 
 ## TDD and verification
 
@@ -35,7 +36,7 @@ Record each behavior, test target, actual RED and GREEN results, coverage and ga
 - Initial coverage: `bin/mix-local test --cover` ran 7 passing tests but exited 3 because measured overall coverage was **33.17%**, below the unchanged 80% target. Much of the unused generated form/component and framework scaffolding is not exercised by the first journey. This is an outstanding final verification requirement, not a passing coverage claim or a waived threshold. Do not add artificial tests merely to inflate it.
 - Initial PostgreSQL port configuration and dependency compilation failures were infrastructure setup failures, excluded from RED evidence. Upstream dependencies emit some Elixir 1.20 type/deprecation warnings during fresh compilation; application warnings-as-errors passed.
 
-### T02 — accounts (backend at `f46618b`; browser/review pending)
+### T02 — accounts (accepted at `6ce6e99`)
 
 - Journeys: register with current terms and explicit 18+ declaration; confirm email, log in/out, recover through a single-use email link, manage only the current account, and deny unconfirmed play. Test mail is isolated; external staging email remains explicitly deferred.
 - RED: `bin/mix-local test test/juegamuchachon_web/account_journey_test.exs` first executed 0/2 passing against missing routes, then 0/5 against generated auth missing consent, Spanish UI and eligibility. Subsequent executed public-workflow reproducers exposed HTTP 302 instead of quota 429; unlimited connected email-link requests; missing terms page; malformed-token and direct-password-change exceptions; token URLs and raw test session credentials in debug logs. Infrastructure/undefined-module failures while integrating the separate limiter are excluded from behavioral RED evidence.
@@ -44,3 +45,10 @@ Record each behavior, test target, actual RED and GREEN results, coverage and ga
 - Browser RED on `385b01e`: 3/3 failed on missing Spanish registration and English expired-link feedback. Worker is verifying normal registration/confirmation, logout/recovery/token replay and independent account settings through the dev-only isolated mailbox, without real delivery or fixture-account shortcuts. Final GREEN and integrated rerun are pending.
 - Rate limits are bounded to one application instance and reset on process restart. No shared/distributed limiter is claimed. PostgreSQL remains the authority for account/session data; ordinary request logging remains enabled while token-bearing paths and SQL parameter logging are suppressed. Query timing telemetry is retained.
 - Independent security/correctness review is in progress. No T03/T04/T16 prerequisite is treated as satisfied before that review and browser acceptance finish.
+
+Final acceptance:
+
+- Review found that connected LiveView debug mount logs still emitted the raw session map. A connected settings `live/2` test reproduced the credential disclosure; shared LiveViews now use `log: false` while retaining telemetry (`bdabb05`).
+- Review also found stale connected settings handlers raising `MatchError`. A controlled server clock refactor retained all 137 tests; advancing it 21 minutes reproduced both email/password event crashes. Both now navigate to Spanish reauthentication without mutation/crash (`0c9d28e`), with 139 passing tests. Additional otherwise-valid role/stale-terms tampering and old-session invalidation after recovered password replacement brought the suite to **141 passing tests** (`6ce6e99`). The reviewer confirmed both findings resolved, with no remaining concrete blockers.
+- Browser worker `5ae8644` passed all 3 account journeys. After merge `af796cf`, the complete browser suite passed **4/4 in 41.5 seconds**: catalog/assets, normal registration/consent/local-mail confirmation, logout/consumed-link rejection/email recovery, Spanish invalid/expired-link handling, separate owned settings, and an actual relayed WebSocket close/reconnect with visible Spanish feedback. Account traces/screenshots/video are disabled and failure diagnostics redact test tokens.
+- Final `bin/mix-local test --cover` passed at **86.19% overall**; warnings-as-errors, formatting and whitespace checks also passed. No external email, staging deployment, real game or cash behavior is claimed by these local checks. T03, T04 and T16 may now start; later gates still require their own integrated acceptance.
