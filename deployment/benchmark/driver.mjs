@@ -6,6 +6,7 @@ import {randomUUID} from 'node:crypto';
 import {performance,monitorEventLoopDelay} from 'node:perf_hooks';
 import {setTimeout as delay} from 'node:timers/promises';
 import {GameClient,Histogram,assertOrigin,verifyNativeHeaders} from './protocol.mjs';
+import {primeRoomAdmissions} from './admissions.mjs';
 
 if(process.version!=='v24.16.0')throw new Error('Use pinned Node v24.16.0');
 function privateJSON(path,max=65536){const s=lstatSync(path);if(!s.isFile()||s.size>max||(s.mode&0o077)!==0)throw new Error('private_input_required');return JSON.parse(readFileSync(path,'utf8'));}
@@ -75,7 +76,7 @@ try{
   // A genuine post-join PubSub update, not merely 26 open handshakes.
   for(const page of lobbies)for(const room of rooms)await expect(page.locator(`#room-${room}`)).toBeVisible();
   report.lobby_update_verified=lobbies.length;
-  for(let roomIndex=0;roomIndex<2;roomIndex++)for(let n=bootstrap;n<seats-1;n++)await joinHTTP(roomIndex*seats+n,rooms[roomIndex]);
+  await primeRoomAdmissions(rooms,seats,bootstrap,joinHTTP);
   const releaseAt=performance.now();await Promise.all(rooms.map((room,i)=>joinHTTP(i*seats+seats-1,room)));
   report.final_join_barrier_ms=performance.now()-releaseAt;
   if(local)for(let i=0;i<2;i++){const page=await contexts[i*seats+seats-1].newPage();observePage(page);roomPages.push(page);await page.goto(`/salas/${rooms[i]}`);await connected(page);}
