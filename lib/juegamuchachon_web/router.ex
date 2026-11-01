@@ -44,6 +44,8 @@ defmodule JuegamuchachonWeb.Router do
   scope "/admin", JuegamuchachonWeb do
     pipe_through [:browser, :admin_owner, :admin_mfa]
     live "/", AdminLive.Index, :index
+    get "/salas/configuracion", AdminRoomSettingsController, :edit
+    post "/salas/configuracion", AdminRoomSettingsController, :update
   end
 
   scope "/", JuegamuchachonWeb do

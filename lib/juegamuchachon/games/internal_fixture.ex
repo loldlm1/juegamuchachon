@@ -6,6 +6,10 @@ defmodule Juegamuchachon.Games.InternalFixture do
          System.get_env("ROOMS_FIXTURE_ENABLED") == "true")
   end
 
+  # Supported executable contracts; operator-only metadata snapshots may retain
+  # other labels without making those labels executable or publicly available.
+  def supported_rules, do: ["fixture-rules-v1", "fixture-rules-short-v1"]
+
   def quote(settings) do
     settings
     |> Map.from_struct()
