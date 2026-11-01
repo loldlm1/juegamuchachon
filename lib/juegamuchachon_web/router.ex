@@ -47,6 +47,7 @@ defmodule JuegamuchachonWeb.Router do
     live "/", AdminLive.Index, :index
     get "/salas/configuracion", AdminRoomSettingsController, :edit
     post "/salas/configuracion", AdminRoomSettingsController, :update
+    post "/salas/disponibilidad", AdminRoomSettingsController, :modes
   end
 
   scope "/", JuegamuchachonWeb do

@@ -113,7 +113,9 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
     assert new =~ "fixture-rules-short-v1"
   end
 
-  test "a started match and both existing offers survive a lower future room count", %{conn: conn} do
+  test "a started match survives lower capacity while the excess waiting offer is cancelled", %{
+    conn: conn
+  } do
     {owner, _user, _codes} = owner(conn)
     {first_player, first_scope} = funded_player(conn)
     {second_player, second_scope} = funded_player(conn)
@@ -138,7 +140,8 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
     assert save(owner, %{valid() | "max_active_rooms" => "1"}) |> redirected_to() == @path
     assert settings().max_active_rooms == 1
     assert Repo.get!(Room, started.id) == started
-    assert Repo.get!(Room, waiting.id) == waiting
+    assert Repo.get!(Room, waiting.id).status == "cancelled"
+    assert Repo.get!(Room, waiting.id).entry_minor == waiting.entry_minor
 
     assert for(scope <- [first_scope, second_scope], do: Repo.get!(Wallet, scope.user.id)) ==
              before_wallets

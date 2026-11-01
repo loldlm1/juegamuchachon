@@ -183,6 +183,25 @@ defmodule JuegamuchachonWeb.RoomsLive do
         <p>
           Solo Saldo de prueba gratuito y sin valor monetario. Sin espectadores, cola automática ni bots de plataforma.
         </p>
+        <p id="competition-status" role="status">
+          {if @availability.competition_enabled,
+            do: "Competición habilitada para nuevas entradas.",
+            else: "Competición deshabilitada para nuevas entradas."}
+        </p>
+        <p :if={@availability.draining} id="room-draining">
+          Mantenimiento: las partidas en curso continúan hasta su liquidación bajo sus condiciones conservadas.
+        </p>
+        <p :if={@availability.running_count > @availability.max_active_rooms}>
+          Reducción de capacidad en curso; no se crearán nuevas salas hasta respetar el límite.
+        </p>
+        <p>
+          {if @availability.practice_enabled,
+            do: "Práctica habilitada para nuevas solicitudes.",
+            else: "Práctica deshabilitada para nuevas solicitudes."}
+        </p>
+        <p :if={@room_id && @room.status == "cancelled"} id="room-cancelled">
+          Sala cancelada. Las reservas de entrada de esta sala se liberaron sin comisión; otras operaciones reservadas conservan su estado.
+        </p>
         <dl class="grid grid-cols-2 gap-4">
           <div>
             <dt>Disponible</dt><dd id="room-available">{Money.format(@wallet.available_minor)}</dd>
@@ -308,6 +327,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
   end
 
   defp phase("waiting"), do: "En espera"
+  defp phase("cancelled"), do: "Cancelada"
   defp phase("finished"), do: "Finalizada"
   defp phase("running"), do: "En curso; no admite nuevas entradas"
   defp phase(_), do: "No disponible"

@@ -3,7 +3,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsController do
   alias Juegamuchachon.{Games.InternalFixture, RateLimit}
   alias Juegamuchachon.Admin.RoomSettings
   alias JuegamuchachonWeb.AdminAuth
-  plug :limit_write when action == :update
+  plug :limit_write when action in [:update, :modes]
 
   def edit(conn, _params), do: render_current(conn)
 
@@ -19,12 +19,29 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsController do
           nil
       end
 
-    case RoomSettings.update(conn.assigns.admin_session_id, attrs) do
+    updated(conn, RoomSettings.update(conn.assigns.admin_session_id, attrs), attrs)
+  end
+
+  def modes(conn, params) do
+    attrs =
+      case params do
+        %{"modes" => values} ->
+          if Enum.all?(Map.keys(params), &(&1 in ["modes", "_csrf_token"])), do: values
+
+        _ ->
+          nil
+      end
+
+    updated(conn, RoomSettings.update_modes(conn.assigns.admin_session_id, attrs), %{})
+  end
+
+  defp updated(conn, result, attrs) do
+    case result do
       {:ok, _settings} ->
         conn
         |> put_flash(
           :info,
-          "Configuración guardada para nuevas ofertas. Las salas existentes conservan sus condiciones."
+          "Configuración guardada. Las salas en espera afectadas se cancelan y liberan sus reservas; las partidas en curso continúan. Entrada, comisión y reglas cambian solo para nuevas ofertas."
         )
         |> redirect(to: ~p"/admin/salas/configuracion")
 
@@ -60,6 +77,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsController do
           values: RoomSettings.values(settings, attrs),
           errors: errors,
           capacity_limit: RoomSettings.capacity_limit(),
+          availability: Juegamuchachon.Rooms.availability(),
           rules: InternalFixture.supported_rules()
         )
 
