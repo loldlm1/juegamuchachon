@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+umask 077
 cd "$(dirname "$0")/.."
 [[ -z $(git status --porcelain) ]] || { echo "Commit the reviewed source and remove untracked build inputs first." >&2; exit 1; }
 revision=$(git rev-parse HEAD)
@@ -33,6 +34,8 @@ archive_hash=hashlib.sha256()
 with (directory/'image.tar.gz').open('rb') as archive:
  for block in iter(lambda:archive.read(1024*1024),b''): archive_hash.update(block)
 sha=archive_hash.hexdigest()
+migrations={path.name:hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted(Path('priv/repo/migrations').glob('*.exs'))}
+schema_sha=hashlib.sha256(json.dumps(migrations,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 with tarfile.open(directory/'image.tar.gz') as archive:
  entries=json.load(archive.extractfile('manifest.json'))
  config_bytes=archive.extractfile(entries[0]['Config']).read()
@@ -42,6 +45,7 @@ with tarfile.open(directory/'image.tar.gz') as archive:
  if image_manifest['config']['digest']!=config_digest:
   raise SystemExit('Exported image configuration digest mismatch.')
 manifest={
+ 'artifact_format':1, 'release_scope':'staging',
  'source_revision':sys.argv[2], 'image_reference':sys.argv[3],
  'docker_image_id':image['Id'],
  'docker_descriptor':image.get('Descriptor'),
@@ -51,6 +55,8 @@ manifest={
  'image_config_media_type':image_manifest['config']['mediaType'],
  'docker_reported_repo_digests':image.get('RepoDigests',[]),
  'archive_sha256':sha,
+ 'archive_bytes':(directory/'image.tar.gz').stat().st_size,
+ 'schema_migrations':migrations, 'schema_sha256':schema_sha,
 }
 (directory/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 (directory/'image-inspect.json').unlink()
