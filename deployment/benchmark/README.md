@@ -73,3 +73,18 @@ python3 -m unittest discover -s test/benchmark -p '*_test.py'
 ```
 
 For the reduced smoke, use a new `juegamuchachon_e2e*` database and fresh run UUID, create/migrate/seed through Repo-only helpers, build local assets, then start `deployment/benchmark/local-server.sh` on loopback 4012 with that UUID. Run `operator.sh prepare <UUID>` in local mode, set `BENCHMARK_ORIGIN=http://127.0.0.1:4012` and the private manifest path, and execute the same driver. The wrapper forces the short profile/test gate and never changes release production behavior. Dev/test build directories remain separate. This local 4-game + 2-lobby smoke is not the target 24 + 26 capacity measurement.
+
+## Reproduce numeric receipt analysis
+
+After the driver and host reader finish, analyze their private numeric receipts off-host:
+
+```sh
+python3 deployment/benchmark/analyze.py /private/path/driver-result.json \
+  /private/path/host-samples.jsonl /private/path/new-analysis.json
+```
+
+The output path must be new; the analyzer writes it mode600. It makes no network, SSH or Docker calls. Failed/wrong runs, missing outer capture coverage, unavailable clock alignment, inconsistent histogram counts/sums and reset counters fail closed. Host capture must begin before the earliest possible measured start and end after the latest possible measured end under the recorded clock uncertainty; beginning capture only after `measurement_started` is too late. The strict inner interval uses server sample/export timestamps after excluding that uncertainty.
+
+Interval histogram counts/bins are differences. Percentiles remain bucket upper bounds; means reconstruct cumulative exported means with floating-point rounding uncertainty. A cumulative maximum cannot be subtracted to obtain an interval maximum. The legacy `whole_capture_histograms` field is explicitly the collector's cumulative window through financial readback and may include setup before host sampling began. Sampled interval memory maxima and cgroup lifetime peaks are separate; unavailable lifetime peak files remain null. CPU/traffic counter differences and host steal are observations over the reported subinterval, with reader overhead included.
+
+Read the driver's setup counts, timestamped population observations and their observation durations, churn period, effective sends/ACKs/coalescing, Node/browser CPU and event-loop delay alongside the numeric analysis. A sampled24+26 overlap is not uninterrupted fifty-client availability, nominal5Hz offers are not guaranteed achieved input rate, and RTT/snapshot arrival gaps are not FPS or one-way latency. Actual T19 acceptance still requires the completed target receipt and review; source/fixture tests establish no measured capacity.
