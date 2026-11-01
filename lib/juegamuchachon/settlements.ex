@@ -63,19 +63,12 @@ defmodule Juegamuchachon.Settlements do
   end
 
   defp plan(match) do
-    room = Repo.get!(Room, match.room_id)
-    ps = Repo.all(from p in Participation, where: p.match_id == ^match.id, order_by: p.user_id)
-    ids = Enum.map(ps, & &1.user_id)
-
-    with true <-
+    with {:ok, %{room: room, participants: ps, ids: ids}} <- entries(match),
+         true <-
            not is_nil(match.runtime_instance_id) and not is_nil(match.runtime_boot_id) and
              not is_nil(match.outcome_saved_at),
          true <- Games.Contracts.valid?(match.contract, room),
-         true <- length(ps) in 2..room.max_players and length(Enum.uniq(ids)) == length(ids),
-         :ok <- Games.Contracts.validate_outcome(match.outcome, match.contract, ids),
-         true <- match.capacity_minor == room.entry_minor * room.max_players,
-         true <- Enum.all?(ps, &valid_commit?(&1, room, match)),
-         true <- pot(match.id) == length(ps) * room.entry_minor do
+         :ok <- Games.Contracts.validate_outcome(match.outcome, match.contract, ids) do
       # FK protection follows the established User-before-wallet lock order.
       Repo.all(
         from u in Accounts.User, where: u.id in ^ids, order_by: u.id, lock: "FOR KEY SHARE"
@@ -112,6 +105,20 @@ defmodule Juegamuchachon.Settlements do
     else
       _ -> {:error, :invalid_outcome}
     end
+  end
+
+  @doc false
+  def entries(%Match{} = match) do
+    room = Repo.get!(Room, match.room_id)
+    ps = Repo.all(from p in Participation, where: p.match_id == ^match.id, order_by: p.user_id)
+    ids = Enum.map(ps, & &1.user_id)
+
+    if length(ps) in 2..room.max_players and length(Enum.uniq(ids)) == length(ids) and
+         match.capacity_minor == room.entry_minor * room.max_players and
+         Enum.all?(ps, &valid_commit?(&1, room, match)) and
+         pot(match.id) == length(ps) * room.entry_minor,
+       do: {:ok, %{room: room, participants: ps, ids: ids, gross: length(ps) * room.entry_minor}},
+       else: {:error, :invalid_entries}
   end
 
   defp valid_commit?(p, room, match) do
@@ -245,7 +252,7 @@ defmodule Juegamuchachon.Settlements do
          %Match{} = match <- Repo.get(Match, id),
          %Participation{} = p <- Repo.get_by(Participation, match_id: id, user_id: user_id),
          room <- Repo.get!(Room, match.room_id),
-         true <- Games.Contracts.valid?(match.contract, room) do
+         true <- readable_result?(match, room) do
       {:ok, %{match: match, room: room, participation: p, receipt: owner_receipt(match, user_id)}}
     else
       _ -> {:error, :not_found}
@@ -253,6 +260,14 @@ defmodule Juegamuchachon.Settlements do
   end
 
   def result(_, _), do: {:error, :not_found}
+
+  defp readable_result?(
+         %Match{status: "refunded", financial_receipt: %{"decision" => "refunded"}},
+         room
+       ),
+       do: room.game_key == "internal-integration"
+
+  defp readable_result?(match, room), do: Games.Contracts.valid?(match.contract, room)
 
   @doc false
   def owner_receipt(%Match{financial_receipt: receipt}, user_id) when is_map(receipt) do

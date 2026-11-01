@@ -270,7 +270,11 @@ defmodule JuegamuchachonWeb.RoomsLive do
             :if={@room.status == "finished" && @participation && @participation.match_id}
             id="match-finished"
           >
-            <h3>Partida liquidada</h3>
+            <h3>
+              {if @participation.status == "refunded",
+                do: "Partida anulada. Reembolso completado.",
+                else: "Partida liquidada"}
+            </h3>
             <.link href={~p"/partidas/#{@participation.match_id}/resultado"}>Ver Premio y beneficio neto</.link>
           </div>
           <.form

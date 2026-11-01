@@ -48,6 +48,11 @@ defmodule JuegamuchachonWeb.MatchResultLive do
               {if @receipt, do: Money.format(@receipt["net_minor"]), else: "Pendiente"}
             </dd>
           </div>
+          <div :if={@match.status == "refunded" && @receipt}>
+            <dt>Reembolso de entrada</dt><dd id="match-refund">
+              {Money.format(@receipt["refund_minor"])}
+            </dd>
+          </div>
           <div>
             <dt>Bote</dt><dd id="match-pot">
               {if @receipt,
@@ -57,17 +62,22 @@ defmodule JuegamuchachonWeb.MatchResultLive do
           </div>
           <div>
             <dt>Comisión de la casa sobre el Bote</dt><dd id="match-fee">
-              {fee(@room.fee_basis_points)}% · {if @receipt,
+              {fee(if @match.status == "refunded", do: 0, else: @room.fee_basis_points)}% · {if @receipt,
                 do: Money.format(@receipt["fee_minor"]),
                 else: "Pendiente"}
             </dd>
           </div>
         </dl>
-        <p>
+        <p :if={@match.status != "refunded"}>
           La comisión se calcula una vez sobre el Bote con redondeo hacia abajo al céntimo. El resto se reparte por igual en esta prueba; los céntimos restantes siguen el orden estable de las cuentas del plantel.
         </p>
-        <p>
+        <p :if={@match.status != "refunded"}>
           Premio no significa beneficio neto: se resta la Entrada ya comprometida. No se promete rentabilidad ni se vuelve a cobrar la Entrada al consultar este resultado.
+        </p>
+        <p :if={@match.status == "refunded"}>
+          La Entrada se reintegró completa por una interrupción de la plataforma. No hay comisión ni Premio; el beneficio neto es cero. La comisión cotizada de {fee(
+            @room.fee_basis_points
+          )}% no se aplica. La partida parcial no se reanuda.
         </p>
         <p :if={@receipt}>
           Condiciones conservadas: {@receipt["fee_version"]} · {@receipt["rules_version"]} · {@receipt[
@@ -75,7 +85,9 @@ defmodule JuegamuchachonWeb.MatchResultLive do
           ]}.
         </p>
         <p :if={@receipt} id="settlement-operation">
-          Movimiento de liquidación: {@receipt["operation_id"]}
+          Movimiento de {if @match.status == "refunded", do: "reembolso", else: "liquidación"}: {@receipt[
+            "operation_id"
+          ]}
         </p>
         <.link href={~p"/saldo"}>Ver saldo y movimientos</.link>
         <.link href={~p"/salas"}>Volver a las salas</.link>
@@ -86,6 +98,12 @@ defmodule JuegamuchachonWeb.MatchResultLive do
 
   defp status(%{status: "settled"}),
     do: "Partida liquidada una vez. Premio acreditado al saldo de prueba."
+
+  defp status(%{status: "refunded"}),
+    do: "Anulada por interrupción de la plataforma. Reembolso completo acreditado una vez."
+
+  defp status(%{recovery_error: error}) when not is_nil(error),
+    do: "Recuperación pendiente de revisión. No se modificó el saldo."
 
   defp status(%{settlement_error: error}) when not is_nil(error),
     do: "Liquidación pendiente de revisión. No se acreditó ningún premio."

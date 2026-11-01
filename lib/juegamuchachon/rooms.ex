@@ -61,7 +61,7 @@ defmodule Juegamuchachon.Rooms do
           from p in Participation,
             where:
               p.room_id == ^room_id and p.user_id == ^scope.user.id and
-                p.status in ["waiting", "running", "finished"]
+                p.status in ["waiting", "running", "finished", "refunded"]
         )
 
       {:ok,
@@ -139,7 +139,7 @@ defmodule Juegamuchachon.Rooms do
             nil ->
               {:error, :not_participant}
 
-            %Participation{status: status} when status in ["running", "finished"] ->
+            %Participation{status: status} when status in ["running", "finished", "refunded"] ->
               {:error, :already_started}
 
             %Participation{status: status} when status in ["left", "cancelled"] ->

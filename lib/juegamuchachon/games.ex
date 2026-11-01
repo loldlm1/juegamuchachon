@@ -144,4 +144,18 @@ defmodule Juegamuchachon.Games do
 
   def disconnect_session(id),
     do: JuegamuchachonWeb.Endpoint.broadcast(session_topic(id), "disconnect", %{})
+
+  @doc false
+  def unclaimed_interrupted(id) do
+    with {:ok, id} <- Ecto.UUID.cast(id) do
+      Repo.update_all(
+        from(m in Match,
+          where: m.id == ^id and m.status == "running" and is_nil(m.runtime_instance_id)
+        ),
+        set: [status: "interrupted"]
+      )
+    end
+
+    :ok
+  end
 end

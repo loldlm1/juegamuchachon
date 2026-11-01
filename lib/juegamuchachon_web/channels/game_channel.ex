@@ -47,13 +47,13 @@ defmodule JuegamuchachonWeb.GameChannel do
 
     case result do
       {:ok, response} ->
-        if response["status"] in ["pending_settlement", "settled", "interrupted"],
+        if response["status"] in ["pending_settlement", "settled", "interrupted", "refunded"],
           do: Process.send_after(self(), :terminal_close, 0)
 
         {:reply, {:ok, response}, socket}
 
       {:error, :unauthorized} ->
-        {:stop, :normal, {:error, %{reason: "unauthorized"}}, socket}
+        close_or_terminal(socket)
 
       {:error, reason} ->
         {:reply, {:error, %{reason: Atom.to_string(reason)}}, socket}
@@ -62,10 +62,10 @@ defmodule JuegamuchachonWeb.GameChannel do
 
   @impl true
   def handle_info({:game_state, state}, socket) do
-    if GameRuntime.enabled?() and
-         match?({:ok, _}, Games.authorize(socket.assigns.identity, socket.assigns.match_id)) do
+    with true <- GameRuntime.enabled?(),
+         {:ok, match} <- Games.authorize(socket.assigns.identity, socket.assigns.match_id) do
       result =
-        if state["status"] == "running",
+        if state["status"] == "running" and match.status == "running",
           do: {:ok, state},
           else: GameRuntime.view(socket.assigns.identity, socket.assigns.match_id)
 
@@ -81,7 +81,7 @@ defmodule JuegamuchachonWeb.GameChannel do
           {:stop, :normal, socket}
       end
     else
-      {:stop, :normal, socket}
+      _ -> {:stop, :normal, socket}
     end
   end
 
@@ -106,6 +106,20 @@ defmodule JuegamuchachonWeb.GameChannel do
 
       _ ->
         {:stop, :normal, socket}
+    end
+  end
+
+  defp close_or_terminal(socket) do
+    with true <- GameRuntime.enabled?(),
+         {:ok, %{"status" => status} = state} <-
+           GameRuntime.view(socket.assigns.identity, socket.assigns.match_id),
+         true <- status in ["pending_settlement", "settled", "refunded", "interrupted"] do
+      # Input and a finite ending can race. A still-authorized owner receives
+      # the saved decision before closure; revoked or foreign sessions get none.
+      push(socket, "state", state)
+      {:stop, :normal, {:error, %{reason: "finished"}}, socket}
+    else
+      _ -> {:stop, :normal, {:error, %{reason: "unauthorized"}}, socket}
     end
   end
 

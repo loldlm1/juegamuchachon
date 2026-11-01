@@ -8,6 +8,15 @@ defmodule Juegamuchachon.GameRuntime.Manager do
     # A new runtime boot must never replay an unfinished previous process.
     boot = if GameRuntime.enabled?(), do: Ecto.UUID.generate()
     :persistent_term.put({GameRuntime, :boot}, boot)
+
+    if Juegamuchachon.Recovery.enabled?() do
+      try do
+        Juegamuchachon.Recovery.process_pending()
+      rescue
+        _ -> :telemetry.execute([:juegamuchachon, :game, :recovery_pending], %{count: 1}, %{})
+      end
+    end
+
     {:ok, %{boot: boot, sessions: %{}}}
   end
 
@@ -50,8 +59,25 @@ defmodule Juegamuchachon.GameRuntime.Manager do
     end
   end
 
+  def handle_info({:retry_interrupt, id, instance}, state) do
+    interrupt(id, instance)
+    {:noreply, state}
+  end
+
+  def handle_info({:retry_unclaimed, id}, state) do
+    try do
+      Games.unclaimed_interrupted(id)
+      Juegamuchachon.Recovery.Worker.wake()
+    rescue
+      _ -> Process.send_after(self(), {:retry_unclaimed, id}, 1000)
+    end
+
+    {:noreply, state}
+  end
+
   defp interrupt(id, instance) do
     Games.interrupted(id, instance)
+    Juegamuchachon.Recovery.Worker.wake()
   rescue
     _ ->
       # A temporary persistence failure must not crash sibling sessions. The
@@ -59,6 +85,8 @@ defmodule Juegamuchachon.GameRuntime.Manager do
       :telemetry.execute([:juegamuchachon, :game, :interruption_pending], %{count: 1}, %{
         match_id: id
       })
+
+      Process.send_after(self(), {:retry_interrupt, id, instance}, 1000)
 
       :pending
   end
