@@ -49,6 +49,7 @@ defmodule JuegamuchachonWeb.UserAuth do
   """
   def log_out_user(conn) do
     user_token = get_session(conn, :user_token)
+    Juegamuchachon.Games.disconnect_token(user_token)
     user_token && Accounts.delete_user_session_token(user_token)
 
     if live_socket_id = get_session(conn, :live_socket_id) do
@@ -181,7 +182,8 @@ defmodule JuegamuchachonWeb.UserAuth do
   Disconnects existing sockets for the given tokens.
   """
   def disconnect_sessions(tokens) do
-    Enum.each(tokens, fn %{token: token} ->
+    Enum.each(tokens, fn %{token: token} = row ->
+      if Map.get(row, :id), do: Juegamuchachon.Games.disconnect_session(row.id)
       JuegamuchachonWeb.Endpoint.broadcast(user_session_topic(token), "disconnect", %{})
     end)
   end

@@ -419,6 +419,7 @@ defmodule Juegamuchachon.Rooms do
                       lock: "FOR KEY SHARE"
                   )
 
+              original_status = room.status
               before = signature(room)
               room = if before_action, do: reconcile_locked(room, extra_users), else: room
               reply = fun.(room)
@@ -427,12 +428,22 @@ defmodule Juegamuchachon.Rooms do
               users = Enum.uniq(before.users ++ after_state.users ++ extra_users)
 
               {:ok,
-               %{reply: refresh_reply(reply, room), changed: before != after_state, users: users}}
+               %{
+                 reply: refresh_reply(reply, room),
+                 changed: before != after_state,
+                 users: users,
+                 launch:
+                   if(original_status == "waiting" and room.status == "running",
+                     do: Repo.get_by!(Match, room_id: room.id).id
+                   )
+               }}
           end
         end)
 
       case result do
-        {:ok, %{reply: reply, changed: changed, users: users}} ->
+        {:ok, %{reply: reply, changed: changed, users: users, launch: launch}} ->
+          if launch, do: Juegamuchachon.GameRuntime.launch(launch)
+
           if changed do
             Phoenix.PubSub.broadcast(Juegamuchachon.PubSub, "rooms:integration", :rooms_updated)
 
@@ -577,7 +588,13 @@ defmodule Juegamuchachon.Rooms do
   end
 
   defp start_locked(room, participants, now) do
-    match = Repo.insert!(%Match{room_id: room.id, started_at: now})
+    match =
+      Repo.insert!(
+        struct(
+          Match,
+          Map.merge(%{room_id: room.id, started_at: now}, Juegamuchachon.GameRuntime.birth(room))
+        )
+      )
 
     Enum.each(participants, fn p ->
       wallet = lock_wallet!(p.user_id)

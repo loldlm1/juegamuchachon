@@ -5,6 +5,14 @@ defmodule JuegamuchachonWeb.Endpoint do
   # runtime, so staging and production use one immutable release artifact.
   @session_options {JuegamuchachonWeb.CookieConfig, :session_options, []}
 
+  socket "/game", JuegamuchachonWeb.GameSocket,
+    websocket: [
+      connect_info: [session: @session_options],
+      max_frame_size: 4096,
+      check_origin: {JuegamuchachonWeb.GameSocket, :allowed_origin?, []}
+    ],
+    longpoll: false
+
   socket "/live", Phoenix.LiveView.Socket,
     websocket: [connect_info: [:peer_data, session: @session_options], max_frame_size: 65_536],
     longpoll: [connect_info: [:peer_data, session: @session_options]]

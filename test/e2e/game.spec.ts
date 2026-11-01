@@ -1,0 +1,121 @@
+import { execFileSync } from 'node:child_process';
+import { expect, test, type Page } from '@playwright/test';
+import { registerAndConfirm } from './support/player';
+
+test.use({trace: 'off', screenshot: 'off', video: 'off'});
+test.setTimeout(120_000);
+test.skip(process.env.E2E_INTERNAL_FIXTURE !== '1', 'Requires guarded isolated game fixture.');
+let ownedRoom: string | undefined;
+const emails: string[] = [];
+test.afterEach(async ({}, info) => {
+  for (const error of info.errors) for (const key of ['message','stack'] as const) {
+    if(error[key]) error[key] = error[key]!.replace(/(\/users\/log-in\/)[A-Za-z0-9_-]{20,}/g,'$1[redacted]').replace(/(_csrf_token=)[^&\s]+/g,'$1[redacted]');
+  }
+  if(ownedRoom) execFileSync('bin/e2e-mix',['run','-e', `
+    import Ecto.Query
+    alias Juegamuchachon.Repo
+    id = System.fetch_env!("GAME_ROOM_ID")
+    {:ok, ^id} = Ecto.UUID.cast(id)
+    emails = System.fetch_env!("GAME_EMAILS") |> String.split("\\n", trim: true)
+    true = Enum.all?(emails, &String.match?(&1, ~r/^game-(one|two)-[0-9a-f-]{36}@example\\.test$/))
+    ids = Repo.all(from u in Juegamuchachon.Accounts.User, where: u.email in ^emails, select: u.id)
+    {:ok, :clean} = Repo.transact(fn ->
+      Repo.one!(from s in Juegamuchachon.Rooms.Settings, where: s.id == 1, lock: "FOR UPDATE")
+      Repo.delete_all(from r in Juegamuchachon.Rooms.Room, where: r.id == ^id)
+      Repo.delete_all(from o in Juegamuchachon.Wallets.Operation, where: o.user_id in ^ids)
+      Repo.delete_all(from w in Juegamuchachon.Wallets.Wallet, where: w.user_id in ^ids)
+      Repo.delete_all(from u in Juegamuchachon.Accounts.User, where: u.id in ^ids)
+      {:ok, :clean}
+    end)
+  `], {stdio:['ignore','pipe','pipe'], env:{...process.env,GAME_ROOM_ID:ownedRoom,GAME_EMAILS:emails.join('\n')}});
+  ownedRoom=undefined; emails.length=0;
+});
+function fixture(short: boolean) {
+  const output=execFileSync('bin/e2e-mix',['run','-e',`{:ok,_}=Juegamuchachon.Rooms.configure_fixture(%{"max_players"=>2,"rules_version"=>"${short?'fixture-rules-short-v1':'fixture-rules-v1'}"}); {:ok,r}=Juegamuchachon.Rooms.open_fixture_room(); IO.puts("GAME_ROOM:"<>r.id)`],{encoding:'utf8',stdio:['ignore','pipe','pipe']});
+  const id=output.match(/GAME_ROOM:([a-f0-9-]{36})/)?.[1];
+  if(!id) throw new Error('Isolated game room unavailable');
+  ownedRoom=id; return id;
+}
+async function player(page:Page,prefix:string) {
+  emails.push(await registerAndConfirm(page,prefix));
+  await page.goto('/saldo');
+  await page.locator('#recharge-amount').fill('100,00');
+  await page.getByRole('button',{name:'Recarga simulada gratuita',exact:true}).click();
+  await expect(page.locator('#available-balance')).toContainText('Bs 100,00');
+}
+async function enter(page:Page,room:string) {
+  await page.goto(`/salas/${room}`);
+  await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
+  await page.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();
+  await expect(page.locator('#room-ready')).toBeVisible();
+}
+async function nativeProbe(page:Page,id:string) {
+  return page.evaluate(async (match) => {
+    const csrf=document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')!.content;
+    const url=new URL('/game/websocket',location.href);url.protocol=location.protocol==='https:'?'wss:':'ws:';
+    url.searchParams.set('vsn','2.0.0');url.searchParams.set('_csrf_token',csrf);
+    return await new Promise<string[]>((resolve,reject)=>{
+      const ws=new WebSocket(url);const results:string[]=[];
+      const timer=setTimeout(()=>{ws.close();reject(new Error('Native game transport timed out'));},7000);
+      const topic=`game:${match}`;
+      ws.onopen=()=>ws.send(JSON.stringify(['1','1',topic,'phx_join',{}]));
+      ws.onerror=()=>{clearTimeout(timer);reject(new Error('Native game transport failed'));};
+      ws.onmessage=event=>{
+        const frame=JSON.parse(event.data);if(frame[3]!=='phx_reply')return;
+        const ref=frame[1],reply=frame[4];
+        if(ref==='1') {results.push(reply.status);ws.send(JSON.stringify(['1','2',topic,'input',{seq:1,action:'right'}]));}
+        if(ref==='2') {results.push(reply.response.reason);ws.send(JSON.stringify(['1','3',topic,'winner',{user_id:1}]));}
+        if(ref==='3') {results.push(reply.response.reason);clearTimeout(timer);ws.close();resolve(results);}
+      };
+    });
+  },id);
+}
+
+test('authoritative WS rejects replay and reconnects without seat or charge',async({page,browser,baseURL})=>{
+  const room=fixture(false);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.name));
+  const context=await browser.newContext({baseURL,locale:'es-VE'});
+  try {
+    const second=await context.newPage();await player(page,'game-one');await player(second,'game-two');
+    await enter(page,room);await enter(second,room);
+    await expect(page.locator('#open-game')).toBeVisible();
+    await page.locator('#open-game').click();await second.locator('#open-game').click();
+    await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','running');
+    await expect(second.locator('#authoritative-game')).toHaveAttribute('data-status','running');
+    await page.locator('#game-right').click();
+    await expect(page.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
+    const id=await page.locator('#authoritative-game').getAttribute('data-match-id');
+    expect(await nativeProbe(page,id!)).toEqual(['ok','sequence','invalid_input']);
+    await expect(page.locator('#game-state')).toContainText('Puntos:');
+    const previous=Number(await page.locator('#authoritative-game').getAttribute('data-elapsed'));
+    await page.reload();
+    await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','running');
+    await expect(page.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
+    await expect.poll(async()=>Number(await page.locator('#authoritative-game').getAttribute('data-elapsed'))).toBeGreaterThanOrEqual(previous);
+    const balance=await page.context().newPage();await balance.goto('/saldo');
+    await expect(balance.locator('#available-balance')).toContainText('Bs 90,00');
+    await expect(balance.locator('#reserved-balance')).toContainText('Bs 0,00');await balance.close();
+    const denied=await page.request.get(`/partidas/${crypto.randomUUID()}`);expect(denied.status()).toBe(404);
+    const wrongOrigin=await page.request.get('/game/websocket?vsn=2.0.0',{headers:{origin:'https://attacker.example',connection:'upgrade',upgrade:'websocket','sec-websocket-version':'13','sec-websocket-key':'dGhlIHNhbXBsZSBub25jZQ=='}});
+    expect(wrongOrigin.status()).toBe(403);
+    const badCsrf=await page.evaluate(()=>new Promise<boolean>(resolve=>{
+      const url=new URL('/game/websocket?vsn=2.0.0&_csrf_token=invalid',location.href);url.protocol='ws:';
+      const ws=new WebSocket(url);ws.onerror=()=>resolve(true);ws.onopen=()=>{ws.close();resolve(false);};
+    }));expect(badCsrf).toBe(true);
+    expect(errors).toEqual([]);
+  } finally {await context.close();}
+});
+
+test('finite fixture freezes a durable pending-settlement result and reads it after reload',async({page,browser,baseURL})=>{
+  const room=fixture(true);const context=await browser.newContext({baseURL,locale:'es-VE'});
+  try {
+    const second=await context.newPage();await player(page,'game-one');await player(second,'game-two');
+    await enter(page,room);await enter(second,room);await expect(page.locator('#open-game')).toBeVisible();
+    await page.locator('#open-game').click();
+    await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','pending_settlement',{timeout:20000});
+    await expect(page.locator('#game-status')).toHaveText('Resultado guardado. Liquidación pendiente.');
+    await expect(page.locator('#game-right')).toBeDisabled();
+    const outcome=await page.locator('#game-state').textContent();await page.reload();
+    await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','pending_settlement');
+    await expect(page.locator('#game-state')).toHaveText(outcome!);
+  } finally {await context.close();}
+});

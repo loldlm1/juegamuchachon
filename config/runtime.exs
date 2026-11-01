@@ -110,3 +110,6 @@ case System.get_env("MFA_ENCRYPTION_KEY") do
         raise "MFA_ENCRYPTION_KEY must be a Base64-encoded 32-byte key"
     end
 end
+
+# Explicit server-only opt-in; the private fixture environment gate still applies.
+config :juegamuchachon, :game_runtime_enabled, System.get_env("GAME_RUNTIME_ENABLED") == "true"

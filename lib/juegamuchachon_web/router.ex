@@ -93,6 +93,7 @@ defmodule JuegamuchachonWeb.Router do
 
     post "/salas/:id/entrar", RoomController, :join
     post "/salas/:id/salir", RoomController, :leave
+    get "/partidas/:id", GameController, :show
     get "/practica/integracion", PracticeController, :show
     get "/practica/integracion/worker.js", PracticeController, :worker
   end

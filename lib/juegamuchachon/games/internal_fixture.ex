@@ -6,6 +6,8 @@ defmodule Juegamuchachon.Games.InternalFixture do
          System.get_env("ROOMS_FIXTURE_ENABLED") == "true")
   end
 
+  def supported_rules, do: ["fixture-rules-v1", "fixture-rules-short-v1"]
+
   def quote(settings) do
     settings
     |> Map.from_struct()
