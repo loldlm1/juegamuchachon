@@ -18,7 +18,7 @@ function mountGame() {
   let disposed = false, sequence = 0, inFlight = false, queued = null, running = false
   const disable = value => buttons.forEach(button => {button.disabled = value})
   function disconnected() {
-    if(disposed || ['pending_settlement', 'interrupted'].includes(root.dataset.status)) return
+    if(disposed || ['pending_settlement', 'settled', 'interrupted'].includes(root.dataset.status)) return
     running = false; inFlight = false; queued = null; disable(true)
     root.dataset.status = 'connecting'
     status.textContent = 'Conexión interrumpida. Recuperando el estado del servidor…'
@@ -46,9 +46,9 @@ function mountGame() {
       const own = state.players.find(p => String(p.user_id) === user)
       stateText.textContent = own ? `Posición: ${own.position} · Puntos: ${own.score} · Plantel: ${state.players.length}` : 'Estado no disponible.'
       draw(state.players); disable(false)
-    } else if(state.status === 'pending_settlement' && Array.isArray(state.outcome?.players) && state.outcome.players.length <= 12 && state.outcome.players.every(p => p && Number.isInteger(p.user_id) && Number.isInteger(p.rank) && Number.isInteger(p.score))) {
-      running = false; queued = null; disable(true); root.dataset.status = 'pending_settlement'
-      status.textContent = 'Resultado guardado. Liquidación pendiente.'
+    } else if(['pending_settlement', 'settled'].includes(state.status) && Array.isArray(state.outcome?.players) && state.outcome.players.length <= 12 && state.outcome.players.every(p => p && Number.isInteger(p.user_id) && Number.isInteger(p.rank) && Number.isInteger(p.score))) {
+      running = false; queued = null; disable(true); root.dataset.status = state.status
+      status.textContent = state.status === 'settled' ? 'Partida liquidada una vez. Consulta tu Premio y beneficio neto.' : 'Resultado guardado. Liquidación pendiente.'
       stateText.textContent = state.outcome.players.map(p => `Participante ${p.user_id}: puesto ${p.rank}, puntos ${p.score}`).join(' · ')
       channel.leave(); socket.disconnect()
     } else if(state.status === 'interrupted') {

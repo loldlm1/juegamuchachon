@@ -51,7 +51,9 @@ defmodule Juegamuchachon.GameFixtures do
     {:ok, _} =
       Rooms.configure_fixture(%{
         "max_players" => Keyword.get(opts, :max, 2),
-        "rules_version" => Keyword.get(opts, :rules, "fixture-rules-short-v1")
+        "rules_version" => Keyword.get(opts, :rules, "fixture-rules-short-v1"),
+        "entry_minor" => Keyword.get(opts, :entry_minor, 1000),
+        "fee_basis_points" => Keyword.get(opts, :fee_basis_points, 1500)
       })
 
     {:ok, room} = Rooms.open_fixture_room()
@@ -61,7 +63,10 @@ defmodule Juegamuchachon.GameFixtures do
         scope = Scope.for_user(user)
 
         {:ok, _} =
-          Wallets.recharge(scope, %{"operation_id" => Ecto.UUID.generate(), "amount" => "100,00"})
+          Wallets.recharge(scope, %{
+            "operation_id" => Ecto.UUID.generate(),
+            "amount" => Keyword.get(opts, :balance, "100,00")
+          })
 
         {:ok, _} =
           Rooms.join(scope, room.id, %{
@@ -77,6 +82,14 @@ defmodule Juegamuchachon.GameFixtures do
         {:ok, identity} = Juegamuchachon.Games.authenticate(token)
         %{user: user, token: token, identity: identity}
       end
+
+    if Keyword.get(opts, :ready_all, false) do
+      for actor <- actors do
+        p = Repo.get_by!(Rooms.Participation, room_id: room.id, user_id: actor.user.id)
+        c = Repo.get_by!(Rooms.Connection, participation_id: p.id)
+        {:ok, _} = Rooms.ready(actor.token, c.id, %{"ready" => "true"})
+      end
+    end
 
     %{actors: actors, match: Repo.get_by!(Rooms.Match, room_id: room.id), room: room}
   end

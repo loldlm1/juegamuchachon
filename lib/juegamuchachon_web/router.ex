@@ -91,6 +91,7 @@ defmodule JuegamuchachonWeb.Router do
       on_mount: [{JuegamuchachonWeb.UserAuth, :require_confirmed}] do
       live "/salas", RoomsLive, :index
       live "/salas/:id", RoomsLive, :show
+      live "/partidas/:id/resultado", MatchResultLive, :show
     end
 
     post "/salas/:id/entrar", RoomController, :join

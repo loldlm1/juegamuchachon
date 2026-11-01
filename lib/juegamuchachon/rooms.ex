@@ -61,7 +61,7 @@ defmodule Juegamuchachon.Rooms do
           from p in Participation,
             where:
               p.room_id == ^room_id and p.user_id == ^scope.user.id and
-                p.status in ["waiting", "running"]
+                p.status in ["waiting", "running", "finished"]
         )
 
       {:ok,
@@ -139,7 +139,7 @@ defmodule Juegamuchachon.Rooms do
             nil ->
               {:error, :not_participant}
 
-            %Participation{status: "running"} ->
+            %Participation{status: status} when status in ["running", "finished"] ->
               {:error, :already_started}
 
             %Participation{status: status} when status in ["left", "cancelled"] ->
@@ -592,7 +592,14 @@ defmodule Juegamuchachon.Rooms do
       Repo.insert!(
         struct(
           Match,
-          Map.merge(%{room_id: room.id, started_at: now}, Juegamuchachon.GameRuntime.birth(room))
+          Map.merge(
+            %{
+              room_id: room.id,
+              started_at: now,
+              capacity_minor: room.entry_minor * room.max_players
+            },
+            Juegamuchachon.GameRuntime.birth(room)
+          )
         )
       )
 
@@ -800,6 +807,12 @@ defmodule Juegamuchachon.Rooms do
 
   defp lock_wallet!(id),
     do: Repo.one!(from w in Wallet, where: w.user_id == ^id, lock: "FOR UPDATE")
+
+  @doc false
+  def lock_gate! do
+    unless Repo.in_transaction?(), do: raise("Room gate requires a transaction")
+    lock_settings!()
+  end
 
   defp lock_settings! do
     Repo.insert!(%Settings{id: 1}, on_conflict: :nothing, conflict_target: :id)

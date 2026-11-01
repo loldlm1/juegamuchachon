@@ -18,7 +18,12 @@ defmodule Juegamuchachon.Wallets do
             limit: 100
         )
 
-      {:ok, %{wallet: wallet, operations: operations}}
+      {:ok,
+       %{
+         wallet: wallet,
+         operations: operations,
+         settlements: Juegamuchachon.Settlements.history(id, Enum.map(operations, & &1.id))
+       }}
     else
       _ -> {:error, :ineligible}
     end

@@ -28,7 +28,8 @@ defmodule Juegamuchachon.Games.Contracts do
 
   def valid?(contract, room), do: freeze(room) == {:ok, contract}
 
-  def validate_outcome(outcome, contract, roster) when is_map(outcome) do
+  def validate_outcome(outcome, contract, roster)
+      when is_map(outcome) and not is_struct(outcome) do
     ids = Enum.sort(roster)
     rows = outcome["players"]
 

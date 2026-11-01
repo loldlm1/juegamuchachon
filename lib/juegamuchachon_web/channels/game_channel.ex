@@ -47,7 +47,7 @@ defmodule JuegamuchachonWeb.GameChannel do
 
     case result do
       {:ok, response} ->
-        if response["status"] in ["pending_settlement", "interrupted"],
+        if response["status"] in ["pending_settlement", "settled", "interrupted"],
           do: Process.send_after(self(), :terminal_close, 0)
 
         {:reply, {:ok, response}, socket}
@@ -64,8 +64,22 @@ defmodule JuegamuchachonWeb.GameChannel do
   def handle_info({:game_state, state}, socket) do
     if GameRuntime.enabled?() and
          match?({:ok, _}, Games.authorize(socket.assigns.identity, socket.assigns.match_id)) do
-      push(socket, "state", state)
-      if state["status"] == "running", do: {:noreply, socket}, else: {:stop, :normal, socket}
+      result =
+        if state["status"] == "running",
+          do: {:ok, state},
+          else: GameRuntime.view(socket.assigns.identity, socket.assigns.match_id)
+
+      case result do
+        {:ok, current} ->
+          push(socket, "state", current)
+
+          if current["status"] == "running",
+            do: {:noreply, socket},
+            else: {:stop, :normal, socket}
+
+        _ ->
+          {:stop, :normal, socket}
+      end
     else
       {:stop, :normal, socket}
     end
