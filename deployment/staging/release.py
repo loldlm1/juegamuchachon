@@ -189,17 +189,21 @@ SELECT 'T17:' || json_build_object(
 """
 
 
-def snapshot_value(data, versions, require_closed=True):
+def snapshot_value(data, versions, require_closed=True, allow_uninitialized_settings=False):
     try:
         lines = [line[4:] for line in data.decode('ascii').splitlines() if line.startswith('T17:')]
         if len(lines) != 1: raise ValueError()
         value = json.loads(lines[0])
         if value['database'] != 'juegamuchachon_staging' or value['role'] != 'juegamuchachon_staging' or value['restricted'] is not True or value['versions'] != versions: raise ValueError()
+        if any(type(value[key]) is not int or value[key] < 0 for key in ['rooms', 'matches', 'participants']): raise ValueError()
+        empty = not any(value[key] for key in ['rooms', 'matches', 'participants'])
         settings = value['settings']
+        # Only pre-start inspection may bootstrap lazy settings in an empty DB.
+        # A missing row cannot hold the singleton gate for any shutdown/abort.
+        if settings is None and allow_uninitialized_settings and not require_closed and empty: return True
         if not isinstance(settings, dict) or type(settings.get('competition')) is not bool or type(settings.get('practice')) is not bool: raise ValueError()
         if require_closed and (settings['competition'] or settings['practice']): raise ReleaseError('admissions_not_closed')
-        if any(type(value[key]) is not int or value[key] < 0 for key in ['rooms', 'matches', 'participants']): raise ValueError()
-        return not any(value[key] for key in ['rooms', 'matches', 'participants'])
+        return empty
     except (UnicodeError, KeyError, TypeError, ValueError) as error: raise ReleaseError('invalid_drain_snapshot') from error
 
 
@@ -558,7 +562,7 @@ class DockerBackend:
         self.compose(manifest, 'run', '--rm', '--no-deps', 'app', '/app/bin/migrate')
         self.scoped('db', True)
         command = ['docker', 'exec', '-i', self.profile.database, 'psql', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-U', 'juegamuchachon_staging', '-d', 'juegamuchachon_staging']
-        snapshot_value(checked(command, SNAPSHOT.encode(), timeout=10, env=self.env), versions(manifest), require_closed=False)
+        snapshot_value(checked(command, SNAPSHOT.encode(), timeout=10, env=self.env), versions(manifest), require_closed=False, allow_uninitialized_settings=True)
         self.compose(manifest, 'up', '-d', '--wait', 'app', 'gateway')
 
     def verify_health(self, manifest):

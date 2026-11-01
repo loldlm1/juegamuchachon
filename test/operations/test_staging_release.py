@@ -18,7 +18,7 @@ import unittest
 from unittest.mock import patch
 
 from deployment.staging.release import (
-    ReleaseError, Profile, Manager, DrainGuard, DockerBackend, checked, validate_archive,
+    ReleaseError, Profile, Manager, DrainGuard, DockerBackend, checked, validate_archive, SNAPSHOT, snapshot_value,
 )
 
 PG = 'postgres:18.6-alpine@sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5'
@@ -364,6 +364,24 @@ class PostgreSQLDrainTests(unittest.TestCase):
         self.command = ['docker', 'exec', '-i', self.name, 'psql', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-U', 'juegamuchachon_staging', '-d', 'juegamuchachon_staging']
 
     def guard(self, **kwargs): return DrainGuard(self.command, ['20261102050000'], **kwargs)
+
+    def test_empty_lazy_settings_bootstrap_does_not_weaken_guarded_shutdown(self):
+        self.sql('DELETE FROM room_settings')
+        def snapshot():
+            return ('\n'.join(self.sql(SNAPSHOT).splitlines()) + '\n').encode()
+        for closed in [False, True]:
+            with self.assertRaisesRegex(ReleaseError, 'invalid_drain_snapshot'):
+                snapshot_value(snapshot(), ['20261102050000'], require_closed=closed)
+            with self.assertRaisesRegex(ReleaseError, 'invalid_drain_snapshot'):
+                with self.guard(require_closed=closed): pass
+        self.assertTrue(snapshot_value(snapshot(), ['20261102050000'], require_closed=False,
+                                       allow_uninitialized_settings=True))
+        with self.assertRaisesRegex(ReleaseError, 'invalid_drain_snapshot'):
+            snapshot_value(snapshot(), ['20261102050000'], allow_uninitialized_settings=True)
+        self.sql("INSERT INTO rooms VALUES('00000000-0000-0000-0000-000000000001','waiting')")
+        with self.assertRaisesRegex(ReleaseError, 'invalid_drain_snapshot'):
+            snapshot_value(snapshot(), ['20261102050000'], require_closed=False,
+                           allow_uninitialized_settings=True)
 
     def test_closed_empty_database_is_drained_but_either_open_mode_refuses(self):
         with self.guard(): pass
