@@ -1,24 +1,14 @@
 defmodule JuegamuchachonWeb.ErrorHTML do
-  @moduledoc """
-  This module is invoked by your endpoint in case of errors on HTML requests.
-
-  See config/config.exs.
-  """
   use JuegamuchachonWeb, :html
 
-  # If you want to customize your error pages,
-  # uncomment the embed_templates/1 call below
-  # and add pages to the error directory:
-  #
-  #   * lib/juegamuchachon_web/controllers/error_html/404.html.heex
-  #   * lib/juegamuchachon_web/controllers/error_html/500.html.heex
-  #
-  # embed_templates "error_html/*"
+  def render(template, _assigns), do: message(template)
 
-  # The default is to render a plain text page based on
-  # the template name. For example, "404.html" becomes
-  # "Not Found".
-  def render(template, _assigns) do
-    Phoenix.Controller.status_message_from_template(template)
-  end
+  def message("400" <> _), do: "Solicitud inválida."
+  def message("401" <> _), do: "Inicia sesión para continuar."
+  def message("403" <> _), do: "No tienes acceso a esta acción."
+  def message("404" <> _), do: "Página no encontrada"
+  def message("422" <> _), do: "Revisa los datos e intenta de nuevo."
+  def message("429" <> _), do: "Demasiados intentos. Intenta más tarde."
+  def message("503" <> _), do: "Estamos en mantenimiento. Vuelve pronto."
+  def message(_), do: "Ocurrió un error. Intenta de nuevo más tarde."
 end

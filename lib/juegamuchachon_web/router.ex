@@ -18,6 +18,7 @@ defmodule JuegamuchachonWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    post "/juegos/:slug/:mode", PageController, :launch
   end
 
   # Other scopes may use custom stacks.
