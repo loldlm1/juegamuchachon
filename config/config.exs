@@ -26,6 +26,10 @@ config :juegamuchachon,
 
 config :juegamuchachon, JuegamuchachonWeb.Gettext, default_locale: "es"
 
+# Query parameters include raw authentication session tokens; retain query
+# telemetry for timing, but never log SQL parameter values.
+config :juegamuchachon, Juegamuchachon.Repo, log: false
+
 # Configure the endpoint
 config :juegamuchachon, JuegamuchachonWeb.Endpoint,
   url: [host: "localhost"],

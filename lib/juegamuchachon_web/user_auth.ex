@@ -258,6 +258,7 @@ defmodule JuegamuchachonWeb.UserAuth do
 
       Scope.for_user(user)
     end)
+    |> JuegamuchachonWeb.AccountGuards.attach()
   end
 
   @doc "Returns the path to redirect to after log in."

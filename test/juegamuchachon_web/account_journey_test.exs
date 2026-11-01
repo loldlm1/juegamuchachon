@@ -4,6 +4,18 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
   import Juegamuchachon.AccountsFixtures
   alias Juegamuchachon.{Accounts, Repo}
 
+  test "database query logs do not disclose live session credentials", %{conn: conn} do
+    import ExUnit.CaptureLog
+    authed = log_in_user(conn, user_fixture())
+    session_token = get_session(authed, :user_token)
+    previous = Logger.level()
+    Logger.configure(level: :debug)
+    on_exit(fn -> Logger.configure(level: previous) end)
+    log = capture_log(fn -> get(authed, "/users/settings") end)
+    assert log =~ "GET /users/settings"
+    refute log =~ inspect(session_token)
+  end
+
   test "email-link requests are limited through connected LiveView events", %{conn: conn} do
     email = unique_user_email()
 
