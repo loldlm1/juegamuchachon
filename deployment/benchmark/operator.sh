@@ -15,9 +15,9 @@ case ${BENCHMARK_MODE:-local} in
     ;;
   staging)
     # Fixed authorized host/service. No shell supplied by a manifest or player.
-    container=$(ssh -o BatchMode=yes -o StrictHostKeyChecking=yes root@82.39.186.45 'docker ps -q --filter label=com.docker.compose.project=juegamuchachon-staging --filter label=com.docker.compose.service=app')
+    container=$(ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ForwardAgent=no root@82.39.186.45 'docker ps -q --filter label=com.docker.compose.project=juegamuchachon-staging --filter label=com.docker.compose.service=app')
     [[ $container =~ ^[a-f0-9]{12}$ ]] || { echo 'Expected one staging application.' >&2; exit 1; }
-    exec ssh -o BatchMode=yes -o StrictHostKeyChecking=yes root@82.39.186.45 "docker exec $container /app/bin/juegamuchachon eval 'Juegamuchachon.Benchmarks.Operator.run(:$command, \"$run_id\")'"
+    exec ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ForwardAgent=no root@82.39.186.45 "docker exec $container /app/bin/juegamuchachon eval 'Juegamuchachon.Benchmarks.Operator.run(:$command, \"$run_id\")'"
     ;;
   *) echo 'Invalid benchmark mode.' >&2; exit 1 ;;
 esac

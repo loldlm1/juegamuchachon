@@ -123,7 +123,7 @@ def main():
         descriptor = os.open(args.output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(descriptor, "w") as output:
             command = f"python3 - --remote --seconds {args.seconds} --run-id {args.run_id}"
-            result = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "root@82.39.186.45", command],
+            result = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ForwardAgent=no", "root@82.39.186.45", command],
                                     input=Path(__file__).read_bytes(), stdout=output, stderr=subprocess.PIPE, timeout=args.seconds + 30)
             if result.returncode:
                 raise SystemExit("Staging sampler failed; raw remote errors were not exported")
