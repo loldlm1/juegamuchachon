@@ -17,7 +17,7 @@ defmodule JuegamuchachonWeb.GameHTML do
           El servidor fija el tiempo, el plantel y el resultado. Desconectarte no pausa la Partida ni devuelve la entrada. No hay reemplazos ni bots de plataforma.
         </p>
         <p>
-          Las reglas de prueba duran 90 segundos (10 segundos para la versión corta). Tras 5 segundos sin entrada, el movimiento se detiene. El reparto de prueba se identifica como fixture-equal-v1; la liquidación permanece pendiente.
+          Las reglas de prueba duran 90 segundos (10 segundos para la versión corta). Tras 5 segundos sin entrada, el movimiento se detiene. El reparto de prueba se identifica como fixture-equal-v1; la liquidación automática usa las condiciones conservadas de la Entrada.
         </p>
         <p id="game-status" role="status" aria-live="polite">Conectando con el servidor…</p>
         <p id="game-time"></p>
@@ -34,6 +34,7 @@ defmodule JuegamuchachonWeb.GameHTML do
           <button id="game-stop" class="btn" disabled>Detener</button>
           <button id="game-right" class="btn" disabled>Derecha</button>
         </div>
+        <.link id="view-match-result" href={~p"/partidas/#{@match_id}/resultado"}>Ver Premio, Entrada y beneficio neto</.link>
         <.link href={~p"/salas"}>Volver a las salas</.link>
       </section>
     </Layouts.app>

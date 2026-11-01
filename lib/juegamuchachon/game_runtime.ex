@@ -42,6 +42,14 @@ defmodule Juegamuchachon.GameRuntime do
         {"pending_settlement", _} ->
           {:ok, %{"status" => "pending_settlement", "outcome" => match.outcome}}
 
+        {"settled", _} ->
+          {:ok,
+           %{
+             "status" => "settled",
+             "outcome" => match.outcome,
+             "receipt" => Juegamuchachon.Settlements.owner_receipt(match, identity.user_id)
+           }}
+
         _ ->
           {:ok, %{"status" => "interrupted"}}
       end

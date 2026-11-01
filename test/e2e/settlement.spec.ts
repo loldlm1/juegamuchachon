@@ -1,0 +1,85 @@
+import {execFileSync} from 'node:child_process';
+import {expect, test, type Page} from '@playwright/test';
+import {registerAndConfirm} from './support/player';
+
+test.use({trace: 'off',screenshot: 'off',video: 'off'});
+test.setTimeout(120_000);
+test.skip(process.env.E2E_INTERNAL_FIXTURE !== '1','Requires guarded isolated fixture server.');
+let roomId:string|undefined;
+const emails:string[]=[];
+test.afterEach(async ({},info)=>{
+  for(const error of info.errors) for(const key of ['message','stack'] as const) if(error[key]) error[key]=error[key]!.replace(/(\/users\/log-in\/)[A-Za-z0-9_-]{20,}/g,'$1[redacted]').replace(/(data-(?:csrf|phx-session|phx-static)=")[^"]+/g,'$1[redacted]');
+  if(roomId) execFileSync('bin/e2e-mix',['run','-e',`
+    import Ecto.Query
+    alias Juegamuchachon.Repo
+    room_id=System.fetch_env!("SETTLEMENT_ROOM_ID")
+    {:ok,^room_id}=Ecto.UUID.cast(room_id)
+    emails=System.fetch_env!("SETTLEMENT_EMAILS") |> String.split("\\n",trim: true)
+    true=Enum.all?(emails,&String.match?(&1,~r/^settlement-(one|two)-[0-9a-f-]{36}@example\\.test$/))
+    ids=Repo.all(from u in Juegamuchachon.Accounts.User,where: u.email in ^emails,select: u.id)
+    {:ok,:cleaned}=Repo.transact(fn ->
+      Juegamuchachon.Rooms.lock_gate!()
+      Repo.delete_all(from r in Juegamuchachon.Rooms.Room,where: r.id == ^room_id)
+      Repo.delete_all(from o in Juegamuchachon.Wallets.Operation,where: o.user_id in ^ids)
+      Repo.delete_all(from w in Juegamuchachon.Wallets.Wallet,where: w.user_id in ^ids)
+      Repo.delete_all(from u in Juegamuchachon.Accounts.User,where: u.id in ^ids)
+      {:ok,:cleaned}
+    end)
+  `],{stdio:['ignore','pipe','pipe'],env:{...process.env,SETTLEMENT_ROOM_ID:roomId,SETTLEMENT_EMAILS:emails.join('\n')}});
+});
+async function funded(page:Page,prefix:string) {
+  emails.push(await registerAndConfirm(page,prefix));
+  await page.goto('/saldo');
+  await page.locator('#recharge-amount').fill('100,00');
+  await page.getByRole('button',{name:'Recarga simulada gratuita',exact:true}).click();
+  await expect(page.locator('#available-balance')).toContainText('Bs 100,00');
+}
+async function enter(page:Page,id:string) {
+  await page.goto(`/salas/${id}`);
+  await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
+  await page.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();
+  await expect(page.locator('#room-ready')).toBeVisible();
+}
+test('normal finite play settles automatically once and shows owner Premio Entrada net and history',async({page,browser,baseURL})=>{
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.name));
+  const output=execFileSync('bin/e2e-mix',['run','-e','{:ok,_}=Juegamuchachon.Rooms.configure_fixture(%{"max_players"=>2,"entry_minor"=>1000,"fee_basis_points"=>1500,"rules_version"=>"fixture-rules-short-v1"}); {:ok,r}=Juegamuchachon.Rooms.open_fixture_room(); IO.puts("SETTLEMENT_ROOM:"<>r.id)'],{encoding:'utf8',stdio:['ignore','pipe','pipe']});
+  roomId=output.match(/SETTLEMENT_ROOM:([a-f0-9-]{36})/)?.[1];
+  if(!roomId) throw new Error('Isolated settlement room missing');
+  const context=await browser.newContext({baseURL,locale:'es-VE'});
+  try {
+    const second=await context.newPage();second.on('pageerror',e=>errors.push(e.name));
+    await funded(page,'settlement-one');await funded(second,'settlement-two');
+    await enter(page,roomId);await enter(second,roomId);
+    await expect(page.locator('#open-game')).toBeVisible();await page.locator('#open-game').click();
+    await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','running');
+    await page.locator('#game-right').click();await expect(page.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
+    await page.locator('#view-match-result').click();
+    await expect(page.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:20000});
+    await expect(page.locator('#match-entry')).toHaveText('Bs 10,00');
+    await expect(page.locator('#match-prize')).toHaveText('Bs 8,50');
+    await expect(page.locator('#match-net')).toHaveText('Bs -1,50');
+    await expect(page.locator('#match-pot')).toHaveText('Bs 20,00');
+    await expect(page.locator('#match-fee')).toHaveText('15,00% · Bs 3,00');
+    const resultURL=page.url();const ownOperation=await page.locator('#settlement-operation').textContent();
+    await page.reload();await expect(page.locator('#match-result')).toHaveAttribute('data-status','settled');
+    await expect(page.locator('#settlement-operation')).toHaveText(ownOperation!);
+    await expect(second.locator('#match-finished')).toBeVisible();
+    await second.locator('#match-finished a').click();
+    await expect(second.locator('#match-prize')).toHaveText('Bs 8,50');
+    await expect(second.locator('#settlement-operation')).not.toHaveText(ownOperation!);
+    for(const player of [page,second]) {
+      await player.getByRole('link',{name:'Ver saldo y movimientos',exact:true}).click();
+      await expect(player.locator('#available-balance')).toContainText('Bs 98,50');
+      await expect(player.locator('#reserved-balance')).toContainText('Bs 0,00');
+      const movement=player.locator('li').filter({hasText:'Liquidación de entrada'});
+      await expect(movement).toHaveCount(1);
+      await expect(movement).toContainText('Entrada ya comprometida Bs 10,00');
+      await expect(movement).toContainText('Premio Bs 8,50');
+      await expect(movement).toContainText('Beneficio neto de una partida Bs -1,50');
+      await player.reload();await expect(player.locator('#available-balance')).toContainText('Bs 98,50');
+      await expect(player.locator('li').filter({hasText:'Liquidación de entrada'})).toHaveCount(1);
+    }
+    await page.goto(resultURL);await expect(page.locator('#settlement-operation')).toHaveText(ownOperation!);
+    expect(errors).toEqual([]);
+  } finally {await context.close();}
+});

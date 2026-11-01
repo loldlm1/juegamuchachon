@@ -130,6 +130,9 @@ defmodule JuegamuchachonWeb.RoomsLive do
       is_nil(p) ->
         clear_connection(socket)
 
+      p.status not in ["waiting", "running"] ->
+        clear_connection(socket)
+
       socket.private.room_participation_id == p.id and socket.private.room_connection_id != nil ->
         socket
 
@@ -263,6 +266,13 @@ defmodule JuegamuchachonWeb.RoomsLive do
               href={~p"/partidas/#{@participation.match_id}"}
             >Abrir Partida de integración</.link>
           </div>
+          <div
+            :if={@room.status == "finished" && @participation && @participation.match_id}
+            id="match-finished"
+          >
+            <h3>Partida liquidada</h3>
+            <.link href={~p"/partidas/#{@participation.match_id}/resultado"}>Ver Premio y beneficio neto</.link>
+          </div>
           <.form
             :if={!@participation}
             for={%{}}
@@ -298,6 +308,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
   end
 
   defp phase("waiting"), do: "En espera"
+  defp phase("finished"), do: "Finalizada"
   defp phase("running"), do: "En curso; no admite nuevas entradas"
   defp phase(_), do: "No disponible"
 

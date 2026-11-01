@@ -5,6 +5,11 @@ defmodule Juegamuchachon.Rooms.Match do
   schema "matches" do
     belongs_to :room, Juegamuchachon.Rooms.Room, type: :binary_id
     field :status, :string, default: "running"
+    field :capacity_minor, :integer
+    field :financial_receipt, :map
+    field :settled_at, :utc_datetime
+    field :settlement_last_attempt_at, :utc_datetime_usec
+    field :settlement_error, :string
     field :started_at, :utc_datetime
     field :runtime_boot_id, Ecto.UUID
     field :runtime_instance_id, Ecto.UUID

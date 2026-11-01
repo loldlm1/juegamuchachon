@@ -100,7 +100,7 @@ defmodule Juegamuchachon.Games do
                )
              )}
 
-          "pending_settlement" ->
+          status when status in ["pending_settlement", "settled"] ->
             if match.outcome == outcome, do: {:ok, match}, else: {:error, :outcome_conflict}
 
           _ ->

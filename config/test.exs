@@ -1,5 +1,6 @@
 import Config
 config :juegamuchachon, :payment_worker_enabled, false
+config :juegamuchachon, :settlement_worker_enabled, false
 
 # Only in tests, remove the complexity from the password hashing algorithm
 config :bcrypt_elixir, :log_rounds, 1

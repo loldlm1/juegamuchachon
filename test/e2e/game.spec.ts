@@ -183,11 +183,11 @@ test('finite fixture freezes a durable pending-settlement result and reads it af
     const second=await context.newPage();await player(page,'game-one');await player(second,'game-two');
     await enter(page,room);await enter(second,room);await expect(page.locator('#open-game')).toBeVisible();
     await page.locator('#open-game').click();
-    await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','pending_settlement',{timeout:20000});
-    await expect(page.locator('#game-status')).toHaveText('Resultado guardado. Liquidación pendiente.');
+    await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status',/^(pending_settlement|settled)$/,{timeout:20000});
+    await expect(page.locator('#game-status')).toHaveText(/^(Resultado guardado\. Liquidación pendiente\.|Partida liquidada una vez\. Consulta tu Premio y beneficio neto\.)$/);
     await expect(page.locator('#game-right')).toBeDisabled();
     const outcome=await page.locator('#game-state').textContent();await page.reload();
-    await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','pending_settlement');
+    await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status',/^(pending_settlement|settled)$/);
     await expect(page.locator('#game-state')).toHaveText(outcome!);
   } finally {await context.close();}
 });
