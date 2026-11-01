@@ -15,7 +15,7 @@ User amendment during execution: external staging email delivery and an operator
 
 | Tickets | State | Evidence / prerequisite gate |
 | --- | --- | --- |
-| T01 / #2 | Integrated; focused acceptance passed | `3abf549`: 7 ExUnit tests, browser smoke, local CSS/JS build; final cumulative coverage gate remains open |
+| T01 / #2 | Integrated; acceptance passed | `3abf549`: catalog persistence/browser/assets; subsequent cumulative coverage exceeds80% |
 | T02 / #3 | Integrated; acceptance passed | `6ce6e99`: 141 ExUnit / 4 integrated browser tests pass, 86.19% coverage; review findings resolved |
 | T03 / #4 | Integrated; acceptance passed | `e038fed`: exact balances, owner/duplicate/race/DB checks and real backend-restart browser probe pass |
 | T04 / #5 | Integrated; acceptance passed | `7ce4a24`: owner/MFA code reviewed; integrated suite and browser enrollment/new-login challenge pass |
@@ -91,7 +91,7 @@ Final acceptance:
 
 - Executed recovery HTTP/concurrency RED **0/8** against missing recovery routes after valid T04 enrollment/code issuance. GREEN **9/9** covers one-use hash-only saved codes, normal recent-login owner gate, old token/proof revocation, five-minute version-bound replacement grant, expiry during pending enrollment, unused-code retry, malformed payloads/rate limits and logging/cookie/flash secrecy. The same-code race uses **two distinct PG backend PIDs** and permits exactly one grant/consumed code.
 - Recovery rotates every old normal/remember/email token, increments credential version, and leaves a durable recovery-required state. Email/password login cannot turn recovery into first-time enrollment. Old unused codes survive until replacement TOTP succeeds, then all codes are replaced. Administration remains denied before successful reenrollment; ordinary player access remains available. No dedicated admin audit feature was added.
-- Worker full **178/178**, **87.14%** coverage; all **6 browser journeys** pass, including lost-authenticator recovery, new enrollment and subsequent normal challenge. Warnings-as-errors, format and diff checks pass. Root independently reviewed security/correctness without a concrete finding, merged while preserving T16 environment cookie helpers, then ran the affected recovery/MFA/cookie/withdrawal integration suite: **32/32 passed**. A complete integrated browser/coverage rerun is underway; no target email or production acceptance is claimed.
+- Worker full **178/178**, **87.14%** coverage; all **6 browser journeys** pass, including lost-authenticator recovery, new enrollment and subsequent normal challenge. Warnings-as-errors, format and diff checks pass. Root independently reviewed security/correctness without a concrete finding, merged while preserving T16 environment cookie helpers, then ran the affected recovery/MFA/cookie/withdrawal integration suite: **32/32 passed**. The complete shared ExUnit rerun passes **200/200 at86.17%**. The integrated browser rerun is underway; no target email or production acceptance is claimed.
 - Detailed transient evidence: `/tmp/juegamuchachon-t05-evidence.md`. Runtime keys/codes are private and absent from this report. Attempt limits remain single-instance and reset on restart.
 
 ### T11 — simulated withdrawal (accepted at `454c59b`)
