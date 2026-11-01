@@ -26,7 +26,7 @@ FROM ${RUNNER_IMAGE} AS final
 RUN apt-get update && apt-get install -y --no-install-recommends libstdc++6 openssl libncurses6 ca-certificates curl && rm -rf /var/lib/apt/lists/* && groupadd --gid 10002 app && useradd --uid 10002 --gid app --no-create-home --shell /usr/sbin/nologin app
 ARG SOURCE_REVISION
 RUN test "${#SOURCE_REVISION}" -eq 40
-LABEL org.opencontainers.image.source="https://github.com/loldlm1/juegamuchachon" org.opencontainers.image.revision="${SOURCE_REVISION}"
+LABEL org.opencontainers.image.source="https://github.com/loldlm1/juegamuchachon" org.opencontainers.image.revision="${SOURCE_REVISION}" io.juegamuchachon.release-scope="staging"
 ENV MIX_ENV=prod LANG=C.UTF-8 LC_ALL=C.UTF-8 HOME=/tmp RELEASE_TMP=/tmp RELEASE_DISTRIBUTION=none ERL_AFLAGS="+S 2:2 +A 4" PORT=4000 SOURCE_REVISION=${SOURCE_REVISION}
 WORKDIR /app
 COPY --from=builder --chown=10002:10002 /app/_build/prod/rel/juegamuchachon ./
