@@ -87,6 +87,7 @@ try{
   const serverDate=Date.parse(clockResponse.headers().date||'');
   report.clock_alignment=Number.isFinite(serverDate)?{server_http_date:new Date(serverDate).toISOString(),driver_midpoint_at:new Date((clockSent+clockReceived)/2).toISOString(),estimated_server_minus_driver_ms:serverDate-(clockSent+clockReceived)/2,uncertainty_ms:(clockReceived-clockSent)/2+1000,note:'HTTP Date has one-second precision; cross-host alignment is approximate.'}:{unavailable:true};
   measuredStart=performance.now();report.measured_started_at=new Date().toISOString();baselineTime=measuredStart;baselineCPU=process.cpuUsage();loop.reset();
+  console.log(JSON.stringify({phase:'measurement_started',run_id:manifest.run_id,at:report.measured_started_at}));
   report.driver_browser_baseline=browserUsage();
   inputTimer=setInterval(()=>{for(const c of clients){seed=(Math.imul(seed,1664525)+1013904223)>>>0;c.offer(['left','right','stop'][seed%3]);}},200);
   let sampling=false;sampleTimer=setInterval(()=>{if(!sampling){sampling=true;sample().catch(()=>errors.page++).finally(()=>sampling=false);}},2000);
@@ -110,6 +111,7 @@ try{
   if(clients.some(c=>!['pending_settlement','settled'].includes(c.terminal)))fixedError('terminal_not_observed');
   report.active_workload_ms=performance.now()-measuredStart;
   report.measured_finished_at=new Date().toISOString();
+  console.log(JSON.stringify({phase:'measurement_finished',run_id:manifest.run_id,at:report.measured_finished_at}));
   clearInterval(inputTimer);inputTimer=null;clearInterval(sampleTimer);sampleTimer=null;await sample();
   report.driver_cpu_us=process.cpuUsage(baselineCPU);report.driver_elapsed_ms=performance.now()-baselineTime;report.driver_browser_final=browserUsage();
   report.driver_event_loop_delay_ms={mean:loop.mean/1e6,max:loop.max/1e6,p95:loop.percentile(95)/1e6,p99:loop.percentile(99)/1e6};
