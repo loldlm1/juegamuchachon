@@ -18,7 +18,7 @@ defmodule Juegamuchachon.SettlementsTest do
     assert {receipt["gross_minor"], receipt["fee_minor"], receipt["pool_minor"]} == {7, 1, 6}
     assert Enum.map(receipt["players"], & &1["prize_minor"]) == [1, 1, 1, 1, 1, 1, 0]
     assert Enum.map(receipt["players"], & &1["net_minor"]) == [0, 0, 0, 0, 0, 0, -1]
-    assert Enum.sum(Enum.map(receipt["players"], & &1["fee_share_minor"])) == 1
+    assert Enum.sum(Enum.map(receipt["players"], & &1["house_fee_minor"])) == 1
     assert financial_sum(match.id, "pot") == 0
     assert_house(match, 1)
     assert_ledger_balanced(match)
