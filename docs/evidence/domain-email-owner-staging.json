@@ -733,7 +733,7 @@
   "unfinished_acceptance": {
     "issue23": "Actual Gmail authentication and received confirmation/access/recovery/email-change mail after provider approval; production-launch gate, no longer staging dependency.",
     "issue24": "Actual requested owner personal registration/terms/adult declaration, private confirmation/password choice, explicit promotion and Authenticator/recovery-code setup. Synthetic normal staging journey passed; real identity remains absent.",
-    "issue25": "Deployment automation/production contracts deferred to a later PR."
+    "issue25": "Deferred from this release by the owner. Keep OPEN until PR22 merges, then perform authorized manual NOT_PLANNED closure; automation was not implemented. Reopen when selected later."
   },
   "limits": [
     "Fake mail does not establish external mailbox ownership or real inbox delivery.",
@@ -759,7 +759,17 @@
       "comment": "https://github.com/loldlm1/juegamuchachon/issues/24#issuecomment-6579528123"
     },
     "parent_comment": "https://github.com/loldlm1/juegamuchachon/issues/1#issuecomment-6579529415",
-    "issue25": "OPEN/deferred",
+    "issue25": "OPEN pending authorized manual NOT_PLANNED closure after PR22 merge",
     "main_merged": false
-  }
+  },
+  "post_merge_actions": [
+    {
+      "issue": 25,
+      "condition": "PR22 is merged",
+      "action": "close with reason not planned, recording deferred/unimplemented automation",
+      "execution": "manual; no automatic closure workflow installed",
+      "authorization": "owner clarification2026-11-02",
+      "decision_comment": "https://github.com/loldlm1/juegamuchachon/issues/25#issuecomment-6580515049"
+    }
+  ]
 }
