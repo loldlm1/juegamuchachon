@@ -148,6 +148,7 @@ defmodule JuegamuchachonWeb.Router do
 
     live_session :current_user,
       on_mount: [{JuegamuchachonWeb.UserAuth, :mount_current_scope}] do
+      live "/ranking", RankingLive, :index
       live "/users/register", UserLive.Registration, :new
       live "/users/log-in", UserLive.Login, :new
     end

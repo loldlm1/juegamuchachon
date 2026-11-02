@@ -80,6 +80,13 @@ test('normal finite play settles automatically once and shows owner Premio Entra
       await expect(movement).toContainText(`Beneficio neto de una partida ${net}`);
       await player.reload();await expect(player.locator('#available-balance')).toHaveText(balance);
       await expect(player.locator('li').filter({hasText:'Liquidación de entrada'})).toHaveCount(1);
+      await player.getByRole('link',{name:'Ranking de ganancias',exact:true}).click();
+      await expect(player.locator('#ranking')).toHaveAttribute('data-period','daily');
+      await expect(player.locator('#ranking-own p')).toHaveText(new RegExp(` · ${net}$`));
+      for (const email of emails) await expect(player.locator('#ranking')).not.toContainText(email);
+      await player.getByRole('link',{name:'Esta semana',exact:true}).click();
+      await expect(player.locator('#ranking')).toHaveAttribute('data-period','weekly');
+      await expect(player.locator('#ranking-own p')).toHaveText(new RegExp(` · ${net}$`));
     }
     await page.goto(resultURL);await expect(page.locator('#settlement-operation')).toHaveText(ownOperation!);
     expect(errors).toEqual([]);

@@ -14,6 +14,9 @@ defmodule Juegamuchachon.GameRuntime.Session do
   @impl true
   def init(match) do
     now = Clock.now()
+    # Capture the wall pair before roster reads or persistence can delay launch.
+    wall_start = Juegamuchachon.Clock.utc_now()
+    {:ok, match} = Games.start_runtime(match.id, match.runtime_instance_id, wall_start)
     roster = Games.roster(match.id)
 
     state = %{
