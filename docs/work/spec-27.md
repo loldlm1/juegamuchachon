@@ -6,9 +6,9 @@
 | Approved decisions | Owner-approved [specification](../specs/manual-qa-improvements.md), [discussion](../plans/manual-qa-improvements-discussion.md), glossary and ADRs 0007/0008; public HTTP/LiveView/Channel journeys with PostgreSQL, browser behavior tests and separate bounded staging mail receipt evidence. |
 | Authorization | Owner explicitly invoked `mattpocock-skills:implement-spec` on 2026-11-02. The installed `/home/loldlm/.codex/workflow/execute.md` hybrid contract authorizes routine task commits, integration merges, task pushes, issue progress and one draft PR in `loldlm1/juegamuchachon`. Final main merge, release, deployment and SMTP activation need separate authorization. No extra ECC checkpoint commits selected. |
 | Review baseline | `main` at immutable `b5bc1a71aa07b14b25e27c3c21aa9a723c643c8c`; local and remote main matched at startup. |
-| Working pointers | Integration `spec/27-manual-qa-improvements` in the main checkout. Worker branches `worker/spec27-issue<N>` in `/tmp/jm-spec27-issue<N>`. No PR yet; open one after first ticket integration. Historical unrelated worktrees are preserved. |
+| Working pointers | Integration `spec/27-manual-qa-improvements` in the main checkout. Active workers `worker/spec27-issue28` and `worker/spec27-issue31` in corresponding `/tmp/jm-spec27-issue<N>` worktrees. No PR yet; open one after first ticket integration. Historical unrelated worktrees are preserved. [Startup issue progress](https://github.com/loldlm1/juegamuchachon/issues/27#issuecomment-6588502374). |
 | Phase | Implementation under the installed hybrid execution contract. |
-| Integration and validation evidence | Startup reconciliation: all 17 issues open, approved 19 blocker edges intact, no comments or existing open PR. Planning documents committed before worker branches. No application validation yet. Detailed ticket evidence will be linked below. |
+| Integration and validation evidence | Startup reconciliation verified all 17 live ticket body hashes/titles and 19 blocker edges against the approved manifest; no pre-existing ticket comments or open PR. Planning committed at `2cb33d4`. At that unchanged application baseline, `MIX_TEST_PARTITION=spec27_base ERL_FLAGS='+S 4:4' bin/mix-local test --cover` passed: 458 tests, 0 failures, 85.13% total coverage (80% gate). Worker evidence will be linked below; no target receipt or deployment evidence yet. |
 | Blockers | No initial local implementation blocker. #44 requires actual bounded staging receipt evidence on the final artifact under separately applicable operational authorization; fake/local tests cannot replace it. |
 | Amendment | None. |
 | Next action | Implement #28 durable account-mail control and #31 public usernames in isolated worktrees, using ECC TDD and focused security checks. |
@@ -19,10 +19,10 @@ Dependencies are satisfied for execution only after prerequisite code is integra
 
 | Ticket | State | Integration and evidence |
 | --- | --- | --- |
-| #28 | Selected next | Durable account mail |
+| #28 | Implementing | Durable account mail |
 | #29 | Pending #28 | Verification and unverified practice |
 | #30 | Pending | One-time terms |
-| #31 | Selected next | Public usernames |
+| #31 | Implementing | Public usernames |
 | #32 | Pending #29, #31 | Password reset and legacy setup |
 | #33 | Pending #30, #32 | Registration and login cutover |
 | #34 | Pending | Spanish mobile interface |
