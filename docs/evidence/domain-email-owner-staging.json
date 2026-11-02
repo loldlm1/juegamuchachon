@@ -771,5 +771,26 @@
       "authorization": "owner clarification2026-11-02",
       "decision_comment": "https://github.com/loldlm1/juegamuchachon/issues/25#issuecomment-6580515049"
     }
+  ],
+  "planned_followups": [
+    {
+      "issue": 26,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/26",
+      "parent": 1,
+      "related": [
+        22,
+        23,
+        24
+      ],
+      "state": "OPEN",
+      "label": "ready-for-agent",
+      "native_open_blockers": 0,
+      "acceptance_criteria": 9,
+      "scope": "Public staging without Basic gate; local private admin/SMTP provisioning defaults and controlled one-time pending-owner bootstrap.",
+      "implemented": false,
+      "deployed": false,
+      "current_target_changed": false,
+      "project_global_rule": "planned project-scoped convention, no cross-project Codex change"
+    }
   ]
 }
