@@ -34,8 +34,9 @@ defmodule JuegamuchachonWeb.MatchResultLive do
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <section id="match-result" data-status={@match.status} class="space-y-5">
         <h1 class="text-3xl font-bold">Resultado de la partida</h1>
-        <p>
-          Simulación privada sin valor monetario. El reparto fixture-equal-v1 es una prueba de integración; no selecciona los premios del Juego público.
+        <p>Simulación privada sin valor monetario.</p>
+        <p id="payout-rule">
+          {payout_rule(@match.contract["payout_version"])}
         </p>
         <ul id="result-players" aria-label="Jugadores">
           <li :for={player <- (@match.outcome || %{})["players"] || []}>
@@ -80,7 +81,7 @@ defmodule JuegamuchachonWeb.MatchResultLive do
           </div>
         </dl>
         <p :if={@match.status != "refunded"}>
-          La comisión se calcula una vez sobre el Bote con redondeo hacia abajo al céntimo. El resto se reparte por igual en esta prueba; los céntimos restantes siguen el orden estable de las cuentas del plantel.
+          La comisión se calcula una vez sobre el Bote con redondeo hacia abajo al céntimo. El premio disponible se distribuye según el contrato indicado; las centésimas restantes siguen el orden ascendente del identificador de las cuentas elegibles para ese reparto.
         </p>
         <p :if={@match.status != "refunded"}>
           Premio no significa beneficio neto: se resta la Entrada ya comprometida. No se promete rentabilidad ni se vuelve a cobrar la Entrada al consultar este resultado.
@@ -107,8 +108,18 @@ defmodule JuegamuchachonWeb.MatchResultLive do
     """
   end
 
+  defp payout_rule("fixture-highest-score-v1"),
+    do:
+      "fixture-highest-score-v1: la mayor puntuación gana el bote tras la comisión de la casa. Si hay empate en esa puntuación, se comparte el premio entre quienes la alcanzaron."
+
+  defp payout_rule("fixture-equal-v1"),
+    do:
+      "fixture-equal-v1: reparto igualitario de prueba entre todos los participantes, según el contrato conservado."
+
+  defp payout_rule(_), do: "Se conservan las condiciones originales de la partida."
+
   defp status(%{status: "settled"}),
-    do: "Partida liquidada una vez. Premio acreditado al saldo de prueba."
+    do: "Partida liquidada una vez. Resultado reflejado en el saldo de prueba."
 
   defp status(%{status: "refunded"}),
     do: "Anulada por interrupción de la plataforma. Reembolso completo acreditado una vez."

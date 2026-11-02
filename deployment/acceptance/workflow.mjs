@@ -97,7 +97,8 @@ try{
   await expect(one.locator('#open-game')).toBeVisible();const gamePath=await one.locator('#open-game').getAttribute('href'),settledId=gamePath.split('/').pop();
   await one.goto(gamePath);await expect(one.locator('#authoritative-game')).toHaveAttribute('data-status','running');await one.locator('#game-right').click();await expect(one.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
   await one.reload();await expect(one.locator('#authoritative-game')).toHaveAttribute('data-status','running');await expect(one.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
-  await one.goto(gamePath+'/resultado');await expect(one.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:120000});await expect(one.locator('#match-prize')).toHaveText('Bs 8,50');await expect(one.locator('#match-net')).toHaveText('Bs -1,50');
+  // Only player one moves: the new saved rule awards the 2000 - 300 pool to that player.
+  await one.goto(gamePath+'/resultado');await expect(one.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:120000});await expect(one.locator('#match-prize')).toHaveText('Bs 17,00');await expect(one.locator('#match-net')).toHaveText('Bs 7,00');
   const original=(await snapshot()).matches.find(m=>m.id===settledId);report.checks.normal_settlement_reconnect_once=true;
 
   setPhase('owned_vm_crash');await configure(owner,{rules:'fixture-rules-v1'});
@@ -112,7 +113,7 @@ try{
   const second=await receipts();await payment(second);
   setPhase('backup_a');report.backup_a_snapshot_sha256=fingerprint(await snapshot());await client.backup();report.backup_a=await client.backupEvidence();
   // Change state between retained snapshots through ordinary account/payment UI.
-  await fund(one,'0,01');await expect(one.locator('#available-balance')).toContainText('Bs 108,51');
+  await fund(one,'0,01');await expect(one.locator('#available-balance')).toContainText('Bs 117,01');
   primary.state.actors[2].password=randomBytes(24).toString('base64url');await two.goto('/users/settings');await waitConnected(two);await two.getByLabel('Nueva contraseña',{exact:true}).fill(primary.state.actors[2].password);await two.getByLabel('Confirmar nueva contraseña',{exact:true}).fill(primary.state.actors[2].password);await two.locator('#password_form').getByRole('button').click();await expect(two.locator('#flash-info')).toContainText('Contraseña actualizada');persist();
   setPhase('backup_b');const snapshotB=await snapshot(),auxSnapshotB=await snapshot(auxId),stateB=structuredClone(primary.state),auxB=structuredClone(auxiliary.state);for(const context of primary.contexts)contextCookies.push(await context.cookies(access.url));
   savePrivate(directory+'/backup-private.json',{state:stateB,auxiliary:auxB,cookies:contextCookies,snapshot:snapshotB,auxSnapshot:auxSnapshotB});

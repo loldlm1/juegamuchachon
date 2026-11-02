@@ -238,7 +238,9 @@ defmodule Juegamuchachon.Benchmarks.Operator do
     %{ok: true, removed_accounts: length(ids)}
   end
 
-  defp verify(m) do
+  @doc "Read-only, guarded verification of an owned fixture cohort; no runtime or financial commands."
+  def verify(m) do
+    :ok = guard()
     ids = owned_ids!(m)
     rooms = m["rooms"]
     p = m["profile"]
@@ -254,33 +256,64 @@ defmodule Juegamuchachon.Benchmarks.Operator do
     competitors = m["actors"] |> Enum.take(p["competitors"]) |> Enum.map(& &1["id"])
     mixed_id = List.last(ids)
 
-    for match <- matches do
-      ps = Repo.all(from row in Participation, where: row.match_id == ^match.id)
+    players =
+      for match <- matches, reduce: [] do
+        players ->
+          ps =
+            Repo.all(
+              from row in Participation, where: row.match_id == ^match.id, order_by: row.user_id
+            )
 
-      true =
-        length(ps) == p["seats"] and
-          Enum.all?(
-            ps,
-            &(&1.status == "finished" and &1.prize_minor == 850 and &1.net_minor == -150)
-          )
+          expected = expected_prizes(match, ps)
 
-      true =
-        Enum.count(
-          operations,
-          &(&1.kind == "match_settlement" and
-              &1.user_id in Enum.map(ps, fn row -> row.user_id end))
-        ) == p["seats"]
+          true =
+            length(ps) == p["seats"] and
+              Enum.all?(
+                ps,
+                &(&1.status == "finished" and &1.prize_minor == expected[&1.user_id] and
+                    &1.net_minor == expected[&1.user_id] - 1000)
+              )
 
-      true =
-        Enum.sum(for e <- entries, e.account == "match:#{match.id}:pot", do: e.delta_minor) == 0
-    end
+          true =
+            Enum.count(
+              operations,
+              &(&1.kind == "match_settlement" and
+                  &1.user_id in Enum.map(ps, fn row -> row.user_id end))
+            ) == p["seats"]
+
+          true =
+            Enum.sum(for e <- entries, e.account == "match:#{match.id}:pot", do: e.delta_minor) ==
+              0
+
+          players ++
+            Enum.map(ps, fn row ->
+              prize = expected[row.user_id]
+              receipt = Juegamuchachon.Settlements.owner_receipt(match, row.user_id)
+
+              true =
+                {receipt["entry_minor"], receipt["prize_minor"], receipt["net_minor"]} ==
+                  {1000, prize, prize - 1000}
+
+              %{
+                user_id: row.user_id,
+                match_id: match.id,
+                prize_minor: prize,
+                net_minor: prize - 1000,
+                available_minor: 9000 + prize
+              }
+            end)
+      end
+
+    players = Enum.sort_by(players, & &1.user_id)
+    true = Enum.map(players, & &1.user_id) == Enum.sort(competitors)
+    expected_balances = Map.new(players, &{&1.user_id, &1.available_minor})
 
     for id <- ids do
       w = Repo.get!(Wallet, id)
 
       expected =
         cond do
-          id in competitors -> 9_850
+          id in competitors -> Map.fetch!(expected_balances, id)
           id == mixed_id -> 10_234
           true -> 10_000
         end
@@ -296,6 +329,7 @@ defmodule Juegamuchachon.Benchmarks.Operator do
     true = Repo.get!(Operation, m["mixed"]["credit"]).status == "completed"
     true = Repo.get!(Operation, m["mixed"]["debit"]).status == "failed"
     house = Enum.sum(for e <- entries, e.account == "system:test_house_fee", do: e.delta_minor)
+    true = Enum.all?(entries, &(&1.account != "system:test_house_fee" or &1.delta_minor > 0))
     wallets = Repo.all(from w in Wallet, where: w.user_id in ^ids)
     true = house == p["competitors"] * 150
     true = Enum.sum(Enum.map(wallets, & &1.available_minor)) + house == length(ids) * 10_000 + 234
@@ -307,12 +341,55 @@ defmodule Juegamuchachon.Benchmarks.Operator do
       commits: p["competitors"],
       settlements: p["competitors"],
       contracts: Enum.map(matches, & &1.contract),
+      players: players,
       house_minor: house,
       issued_minor: length(ids) * 10_000 + 234,
       pot_minor: 0,
       reserved_minor: 0,
       incoming_minor: 0
     }
+  end
+
+  # Independent readback from saved scores/contract, not settlement receipts.
+  defp expected_prizes(match, ps) do
+    alias Juegamuchachon.Games.Contracts
+    room = Repo.get!(Room, match.room_id)
+    true = Contracts.valid?(match.contract, room)
+    :ok = Contracts.validate_outcome(match.outcome, match.contract, Enum.map(ps, & &1.user_id))
+    true = match.contract["entry_minor"] == 1000 and match.contract["fee_basis_points"] == 1500
+    gross = length(ps) * 1000
+    fee = div(gross * 1500, 10000)
+    pool = gross - fee
+    receipt = match.financial_receipt
+
+    true =
+      {receipt["gross_minor"], receipt["fee_minor"], receipt["pool_minor"]} == {gross, fee, pool}
+
+    scores = match.outcome["players"]
+    highest = hd(scores)["score"]
+
+    winners =
+      case match.contract["payout_version"] do
+        "fixture-equal-v1" ->
+          Enum.map(ps, & &1.user_id)
+
+        "fixture-highest-score-v1" ->
+          for row <- scores, row["score"] == highest, do: row["user_id"]
+      end
+      |> Enum.sort()
+
+    Map.new(ps, fn p ->
+      prize =
+        case Enum.find_index(winners, &(&1 == p.user_id)) do
+          nil ->
+            0
+
+          index ->
+            div(pool, length(winners)) + if(index < rem(pool, length(winners)), do: 1, else: 0)
+        end
+
+      {p.user_id, prize}
+    end)
   end
 
   defp owned_ids!(m) do

@@ -26,6 +26,11 @@ defmodule JuegamuchachonWeb.SettlementConcurrencyTest do
     previous = Repo.get(Settings, 1)
     GameFixtures.runtime_setup()
     fixture = GameFixtures.game_fixture()
+    actor = hd(fixture.actors)
+
+    {:ok, _} =
+      GameRuntime.input(actor.identity, fixture.match.id, %{"seq" => 1, "action" => "right"})
+
     GameFixtures.Clock.advance(10_000)
     {:ok, _} = GameRuntime.advance(fixture.match.id)
     {:ok, extra} = Rooms.open_fixture_room()
@@ -118,7 +123,7 @@ defmodule JuegamuchachonWeb.SettlementConcurrencyTest do
     assert [{:ok, "settled"}, {:ok, "completed"}] =
              race(lock, [fn -> Settlements.settle(match.id) end, fn -> Payments.process(id) end])
 
-    assert %{available_minor: 11084, reserved_minor: 0, incoming_capacity_minor: 0} =
+    assert %{available_minor: 11934, reserved_minor: 0, incoming_capacity_minor: 0} =
              Repo.get!(Wallet, actor.user.id)
 
     settled_once(fixture)
@@ -157,11 +162,11 @@ defmodule JuegamuchachonWeb.SettlementConcurrencyTest do
       ])
 
     assert settled == {:ok, "settled"}
-    assert credit in [{:ok, "completed"}, {:error, :invalid_amount}]
+    assert credit == {:error, :invalid_amount}
     wallet = Repo.get!(Wallet, actor.user.id)
 
     assert wallet.available_minor ==
-             Money.max_minor() - 1151 + if(credit == {:ok, "completed"}, do: 1000, else: 0)
+             Money.max_minor() - 301 + if(credit == {:ok, "completed"}, do: 1000, else: 0)
 
     assert wallet.incoming_capacity_minor == 0
     settled_once(fixture)
@@ -187,7 +192,7 @@ defmodule JuegamuchachonWeb.SettlementConcurrencyTest do
     assert settled == {:ok, "settled"}
     assert debit in [{:ok, "pending"}, {:error, :insufficient_funds}]
     wallet = Repo.get!(Wallet, actor.user.id)
-    assert wallet.available_minor + wallet.reserved_minor == 9850
+    assert wallet.available_minor + wallet.reserved_minor == 10700
     assert wallet.reserved_minor == if(debit == {:ok, "pending"}, do: 9850, else: 0)
     settled_once(fixture)
   end
@@ -212,7 +217,7 @@ defmodule JuegamuchachonWeb.SettlementConcurrencyTest do
     assert admitted in [{:ok, "waiting"}, {:error, :already_participating}]
     assert left == {:error, :already_started}
     wallet = Repo.get!(Wallet, actor.user.id)
-    assert wallet.available_minor == if(admitted == {:ok, "waiting"}, do: 8850, else: 9850)
+    assert wallet.available_minor == if(admitted == {:ok, "waiting"}, do: 9700, else: 10700)
     assert wallet.reserved_minor == if(admitted == {:ok, "waiting"}, do: 1000, else: 0)
     assert wallet.incoming_capacity_minor == if(admitted == {:ok, "waiting"}, do: 1000, else: 0)
     settled_once(fixture)
@@ -225,10 +230,14 @@ defmodule JuegamuchachonWeb.SettlementConcurrencyTest do
     ps = Repo.all(from p in Participation, where: p.match_id == ^match.id)
     assert length(ps) == 2
 
-    assert Enum.all?(
-             ps,
-             &(&1.status == "finished" and &1.prize_minor == 850 and &1.net_minor == -150)
-           )
+    winner_id = hd(fixture.actors).user.id
+
+    for p <- ps do
+      expected_prize = if p.user_id == winner_id, do: 1700, else: 0
+      assert p.status == "finished"
+      assert p.prize_minor == expected_prize
+      assert p.net_minor == expected_prize - 1000
+    end
 
     op_ids = Enum.map(ps, & &1.settlement_operation_id)
     assert length(Enum.uniq(op_ids)) == 2
