@@ -1,0 +1,31 @@
+# Ticket #32 independent integration review
+
+Reviewed [ticket #32](https://github.com/loldlm1/juegamuchachon/issues/32), its [acceptance criteria](../../tickets/manual-qa-improvements/05-password-reset-and-legacy-setup.md), [worker evidence](issue-32.md), and the [verification contract](../../accounts/email-verification.md). Immutable specification baseline remains `b5bc1a71aa07b14b25e27c3c21aa9a723c643c8c`. The reviewed delta is integration `18f355afcf76e3dd3b8eb9fe348cf16356b14de3` to worker `826d5769465126aa5dfd894d6141299621077193`.
+
+Independent ECC security-review and verification-loop found no blocking correctness, security, regression or scope finding. No implementation fix or new RED/GREEN cycle was needed; the worker's actual ECC TDD evidence remains linked above. The clean integration branch received a conflict-free non-fast-forward merge at `c4132f584177b90b2e469f243761bea0c9c2aa79`. Its application and test source exactly matches the reviewed worker.
+
+## Reviewed guarantees
+
+- Username/email lookup grants no authority. Recovery requires existing current-address proof plus the reset credential's own valid delivery provenance. Fake real-address mail cannot inherit earlier genuine proof; genuine SMTP credentials remain usable during a later outage. Synthetic fixtures retain their existing environment/recipient restrictions and do not establish real receipt.
+- Reset uses a random, SHA-256-stored, account/address-bound `reset_password` credential, rejects the exact fifteen-minute expiry and future issuance, and cannot substitute for verification or login. GET only inspects. Explicit POST rechecks after locking the account and consumes once; invalid passwords retain authority and another signed-in account is refused.
+- Successful reset changes only the password, revokes existing session/email credentials, disconnects live/game sessions, clears this browser's session and remembered cookie, and returns to normal login. Account/financial identity, role, factual proof/consent, MFA enrollment, spent recovery codes and restricted recovery state remain intact.
+- Password writes and session issuance share the account lock. Issuance compares the previously authenticated password hash to the current hash, fencing a login that checked the old password before reset. The independent-PostgreSQL HTTP race test exercises this ordering; denied login clears its earlier welcome flash. Normal renewal and the fixed MFA deadline retain their existing logic.
+- Logged-out passwordless legacy accounts can deliberately request verification, explicitly consume that separate proof without login/password creation, then deliberately request password setup under the shared cooldown. Password-bearing verification still requires its own fresh session. Temporary magic login remains for #33's cutover; #33 should reuse this public entry and identifier lookup and retain the issuance fence.
+- Both anonymous mail endpoints use generic, truthful retry guidance and the same bounded SMTP response window. They retain CSRF, IP/subject and input bounds; password-shaped malformed requests cannot fall through into unrelated actions. All account mail purposes share the durable recipient/global budget. Failed sends remove only newly issued credentials, preserving earlier usable links.
+- Reset pages retain private/no-store and no-referrer headers, token/password parameter redaction and credential-path log exclusion. Shared #35 notice/auth hooks remain intact. Scoped added-line inspection found no private-key, credential-assignment or debug-output matches; only synthetic test passwords are introduced. No dependency/schema change or secret finding was present.
+
+## Integration verification
+
+Executed on merged `c4132f5` in the main checkout with `MIX_TEST_PARTITION=spec27_merge32 ERL_FLAGS='+S 4:4'`, the existing real PostgreSQL service, and pinned Node 24.16.0. The coordinator released the heavy slot before these commands; no other worker build, test or browser workload overlapped.
+
+- `MIX_ENV=test bin/mix-local compile --warnings-as-errors`: passed.
+- `bin/mix-local test` targeting `password_reset_journey_test.exs`, `password_reset_concurrency_test.exs`, `email_verification_journey_test.exs`, `email_verification_concurrency_test.exs`, `user_auth_test.exs`, `controllers/user_session_controller_test.exs`, `account_limits_test.exs`, `admin_mfa_test.exs`, `admin_lifetime_test.exs`, `admin_recovery_test.exs`, `admin_session_renewal_concurrency_test.exs`, `bounded_account_mail_test.exs`, `account_mail_persistence_test.exs`, `mail_delivery_failure_test.exs`, and `live/notice_test.exs` under `test/juegamuchachon_web/`, plus `accounts_test.exs`, `email_proof_test.exs`, `mail/account_delivery_test.exs` and `mail/token_failure_test.exs` under `test/juegamuchachon/`: **176 passed, 0 failures**, seed `879836`, 27.9 seconds. This includes independent reset/login races, public legacy setup, proof provenance, mail failure/restart/budget behavior and retained MFA/session/notice protections.
+- `MIX_ENV=test bin/mix-local format --check-formatted`: passed.
+- Pinned `node --check test/e2e/password-reset.spec.ts`: passed. No standalone TypeScript checker or JavaScript lint script is configured.
+- `git diff --check 18f355a..HEAD`: passed. Main checkout was clean before merging and after validation.
+
+## Evidence limits
+
+This merger did not repeat application coverage, browser journeys, dependency audits or asset builds. Worker evidence records **535 tests passed, 0 failures; 87.62% total coverage** at `ae8838bfefda5f8acc7cb51b1fcbdbd0a57f2ab8`, above the configured 80% gate; final worker `826d576` changes only that evidence. The worker's mobile legacy-verification/separate-reset/normal-login journey passed **1/1**, and assets built successfully. No new concern justified repeating these checks. This is the combined revision through #32/#35, not final all-ticket assembled coverage or target acceptance.
+
+No deployment, real mail, SMTP activation, owner credential reset or final main merge was performed. Final-artifact receipt and target evidence remain #44 requirements. The coordinator owns shared record/GitHub updates and subsequent ticket scheduling. The heavy validation slot is released; the main checkout is released after this evidence commit.
