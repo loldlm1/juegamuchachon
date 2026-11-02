@@ -47,15 +47,15 @@ defmodule Juegamuchachon.Mail.AccountDeliveryTest do
         )
 
       configure_smtp(user, {:ok, "accepted"})
-      earlier = extract_user_token(&Accounts.deliver_login_instructions(user, &1))
+      earlier = extract_user_token(&Accounts.deliver_verification_instructions(user, &1))
       assert_receive :transport_attempt
       set_time(~U[2026-11-02 23:01:00Z])
       configure_smtp(user, failure)
-      assert {:error, _} = Accounts.deliver_login_instructions(user, & &1)
+      assert {:error, _} = Accounts.deliver_verification_instructions(user, & &1)
       assert_receive :transport_attempt
-      assert {:error, :rate_limited} = Accounts.deliver_login_instructions(user, & &1)
+      assert {:error, :rate_limited} = Accounts.deliver_verification_instructions(user, & &1)
       refute_receive :transport_attempt
-      assert Accounts.get_user_by_magic_link_token(earlier).id == user.id
+      assert Accounts.get_user_by_verification_token(earlier).id == user.id
 
       assert Repo.aggregate(from(t in Accounts.UserToken, where: t.user_id == ^user.id), :count) ==
                1
@@ -81,7 +81,7 @@ defmodule Juegamuchachon.Mail.AccountDeliveryTest do
     ])
 
     configure_smtp(first, {:ok, "accepted"})
-    assert {:ok, _} = Accounts.deliver_login_instructions(first, & &1)
+    assert {:ok, _} = Accounts.deliver_verification_instructions(first, & &1)
     assert_receive :transport_attempt
     configure_smtp(second, {:ok, "accepted"})
 
@@ -95,11 +95,11 @@ defmodule Juegamuchachon.Mail.AccountDeliveryTest do
 
     Application.put_env(:juegamuchachon, Mailer, adapter: Swoosh.Adapters.Test)
     fake = unconfirmed_user_fixture()
-    assert {:ok, _} = Accounts.deliver_login_instructions(fake, & &1)
+    assert {:ok, _} = Accounts.deliver_verification_instructions(fake, & &1)
 
     configure_smtp(second, {:ok, "accepted"})
     set_time(~U[2026-11-03 00:00:00Z])
-    assert {:ok, _} = Accounts.deliver_login_instructions(second, & &1)
+    assert {:ok, _} = Accounts.deliver_verification_instructions(second, & &1)
     assert_receive :transport_attempt
   end
 
@@ -118,11 +118,14 @@ defmodule Juegamuchachon.Mail.AccountDeliveryTest do
 
     Repo.insert_all("account_mail_budgets", rows)
     user = unconfirmed_user_fixture()
-    assert {:error, :rate_limited} = Accounts.deliver_login_instructions(user, & &1)
+    assert {:error, :rate_limited} = Accounts.deliver_verification_instructions(user, & &1)
     refute Repo.exists?(from t in Accounts.UserToken, where: t.user_id == ^user.id)
     set_time(DateTime.add(now, 3600, :second))
-    assert {:ok, _} = Accounts.deliver_login_instructions(user, & &1)
-    assert Repo.aggregate("account_mail_budgets", :count) == 1
+    assert {:ok, _} = Accounts.deliver_verification_instructions(user, & &1)
+    expired_keys = Enum.map(rows, & &1.key)
+    refute Repo.exists?(from b in "account_mail_budgets", where: b.key in ^expired_keys)
+    recipient = :crypto.hash(:sha256, String.downcase(user.email))
+    assert Repo.exists?(from b in "account_mail_budgets", where: b.key == ^recipient)
   end
 
   test "admitted mail prunes expired email tokens without touching live or unrelated credentials" do
@@ -141,7 +144,7 @@ defmodule Juegamuchachon.Mail.AccountDeliveryTest do
         Repo.insert!(%{token | inserted_at: DateTime.add(now, -age, :second)})
       end
 
-    assert {:ok, _} = Accounts.deliver_login_instructions(user, & &1)
+    assert {:ok, _} = Accounts.deliver_verification_instructions(user, & &1)
     [expired_login, expired_change | preserved] = tokens
     refute Repo.get(Accounts.UserToken, expired_login.id)
     refute Repo.get(Accounts.UserToken, expired_change.id)

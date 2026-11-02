@@ -82,7 +82,7 @@ export async function verifyRestore({client,state,auxiliary,snapshot,auxSnapshot
     evidence.prior_sessions_valid=await verifyPriorSessions(client,state.actors,cookies);
     // A fresh normal password login must still challenge the restored MFA.
     let response=await http(client,'/users/log-in');
-    response=await http(client,'/users/log-in',response.cookie,{'_csrf_token':csrf(response.body),'user[email]':state.owner.email,'user[password]':state.owner.password});
+    response=await http(client,'/users/log-in',response.cookie,{'_csrf_token':csrf(response.body),'user[identifier]':state.owner.email,'user[password]':state.owner.password});
     must(response.status===302,'restore_password_login');
     response=await http(client,'/admin',response.cookie);
     must(response.status===302&&response.location==='/admin/mfa/challenge','restore_mfa_bypass');
@@ -99,7 +99,7 @@ export async function verifyRestore({client,state,auxiliary,snapshot,auxSnapshot
     // The restored player's old/current password may have been changed again
     // on source after B. B's exact current password must work in this clone.
     let player=await http(client,'/users/log-in');
-    player=await http(client,'/users/log-in',player.cookie,{'_csrf_token':csrf(player.body),'user[email]':state.actors[2].email,'user[password]':state.actors[2].password});
+    player=await http(client,'/users/log-in',player.cookie,{'_csrf_token':csrf(player.body),'user[identifier]':state.actors[2].email,'user[password]':state.actors[2].password});
     must(player.status===302,'restore_player_password');
     player=await http(client,'/admin',player.cookie);must(player.status===403,'restore_player_admin_denial');
     evidence.player_admin_denied=true;

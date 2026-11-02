@@ -30,13 +30,13 @@ defmodule Juegamuchachon.Mail.TokenFailureTest do
 
   test "failed delivery safely cleans an already-removed token and retains older successful links" do
     user = unconfirmed_user_fixture()
-    assert {:ok, _} = Accounts.deliver_login_instructions(user, fn _ -> "isolated-url" end)
-    older = Repo.get_by!(Accounts.UserToken, user_id: user.id, context: "login")
+    assert {:ok, _} = Accounts.deliver_verification_instructions(user, fn _ -> "isolated-url" end)
+    older = Repo.get_by!(Accounts.UserToken, user_id: user.id, context: "verify_email")
     Application.put_env(:juegamuchachon, Mailer, adapter: FailingAdapter)
     Application.put_env(:juegamuchachon, :clock, NextMinuteClock)
 
     assert {:error, :delivery_failed} =
-             Accounts.deliver_login_instructions(user, fn _ ->
+             Accounts.deliver_verification_instructions(user, fn _ ->
                fresh =
                  Repo.one!(
                    from token in Accounts.UserToken,

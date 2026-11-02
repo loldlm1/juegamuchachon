@@ -79,27 +79,24 @@ defmodule Juegamuchachon.OwnerBootstrapTest do
     assert Accounts.get_user_by_session_token(token)
   end
 
-  test "unconfirmed password owner confirmation requires its fresh logged-in session and genuine declarations" do
+  test "password owner verification requires its own fresh login and preserves credentials" do
     assert {:ok, :created} = Admin.bootstrap_owner(@email, @password)
     user = Accounts.get_user_by_email(@email)
     raw = Accounts.generate_user_session_token(user)
-    link = extract_user_token(&Accounts.deliver_login_instructions(user, &1))
-    assert {:error, :onboarding_required} = Accounts.login_user_by_magic_link(link, raw)
     assert {:error, _} = Accounts.complete_onboarding(raw, %{"accept_terms" => "true"})
     assert {:ok, declared} = Accounts.complete_onboarding(raw, declarations())
-    assert declared.terms_accepted_at
-    refute declared.adult_declared_at
-    assert {:error, :reauthenticate} = Accounts.login_user_by_magic_link(link, nil)
+    link = extract_user_token(&Accounts.deliver_verification_instructions(declared, &1))
+    assert {:error, :reauthenticate} = Accounts.verify_user_email(link)
 
     assert {:error, :reauthenticate} =
-             Accounts.login_user_by_magic_link(link, :crypto.strong_rand_bytes(32))
+             Accounts.verify_user_email(link, :crypto.strong_rand_bytes(32))
 
-    assert_raise RuntimeError, fn -> Accounts.login_user_by_magic_link(link) end
-    assert {:ok, {confirmed, expired}} = Accounts.login_user_by_magic_link(link, raw)
-    assert confirmed.confirmed_at
-    assert confirmed.hashed_password == user.hashed_password
-    assert Enum.any?(expired, &(&1.token == raw))
-    assert {:error, :not_found} = Accounts.login_user_by_magic_link(link, raw)
+    assert {:ok, verified} = Accounts.verify_user_email(link, raw)
+    assert User.email_verified?(verified)
+    refute verified.confirmed_at
+    assert verified.hashed_password == user.hashed_password
+    assert Accounts.get_user_by_session_token(raw)
+    assert {:error, :invalid_token} = Accounts.verify_user_email(link, raw)
   end
 
   test "pending owner DB state cannot be confirmed before declarations or used financially" do
@@ -139,19 +136,19 @@ defmodule Juegamuchachon.OwnerBootstrapTest do
     Accounts.delete_user_session_token(revoked)
     assert {:error, :reauthenticate} = Accounts.complete_onboarding(revoked, declarations())
     assert {:ok, declared} = Accounts.complete_onboarding(fresh, declarations())
-    link = extract_user_token(&Accounts.deliver_login_instructions(declared, &1))
+    link = extract_user_token(&Accounts.deliver_verification_instructions(declared, &1))
 
     for at <- [DateTime.add(now, -1201), DateTime.add(now, 30)] do
       token = Accounts.generate_user_session_token(%{declared | authenticated_at: at})
-      assert {:error, :reauthenticate} = Accounts.login_user_by_magic_link(link, token)
+      assert {:error, :reauthenticate} = Accounts.verify_user_email(link, token)
     end
 
     other = user_fixture()
     other_token = Accounts.generate_user_session_token(other)
-    assert {:error, :reauthenticate} = Accounts.login_user_by_magic_link(link, other_token)
-    assert {:error, :reauthenticate} = Accounts.login_user_by_magic_link(link, revoked)
+    assert {:error, :reauthenticate} = Accounts.verify_user_email(link, other_token)
+    assert {:error, :reauthenticate} = Accounts.verify_user_email(link, revoked)
     refute Repo.get!(User, user.id).confirmed_at
-    assert {:ok, {_confirmed, _}} = Accounts.login_user_by_magic_link(link, fresh)
+    assert {:ok, _verified} = Accounts.verify_user_email(link, fresh)
   end
 
   test "database rejects nullable player and partially accepted declaration states" do

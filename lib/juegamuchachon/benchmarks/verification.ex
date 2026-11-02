@@ -63,17 +63,11 @@ defmodule Juegamuchachon.Benchmarks.Verification do
   defp perform(:verify_links, id, users) do
     actors =
       for user <- users do
-        ref = make_ref()
-
         verification_ref = make_ref()
 
         {:ok, _} =
-          Accounts.deliver_registration_instructions(
+          Accounts.deliver_verification_instructions(
             user,
-            fn token ->
-              Process.put(ref, token)
-              "https://example.test/users/log-in/" <> token
-            end,
             fn token ->
               Process.put(verification_ref, token)
               "https://example.test/users/verify-email/" <> token
@@ -83,7 +77,6 @@ defmodule Juegamuchachon.Benchmarks.Verification do
         %{
           id: user.id,
           email: user.email,
-          token: Process.delete(ref),
           verification_token: Process.delete(verification_ref)
         }
       end

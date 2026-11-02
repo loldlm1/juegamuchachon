@@ -5,8 +5,8 @@ test.use({ trace: 'off', screenshot: 'off', video: 'off' });
 test.setTimeout(60_000);
 test.afterEach(async ({}, info) => {
   for (const error of info.errors) {
-    if (error.message) error.message = error.message.replace(/(\/users\/(?:log-in|verify-email)\/)[A-Za-z0-9_-]{20,}/g, '$1[redacted]');
-    if (error.stack) error.stack = error.stack.replace(/(\/users\/(?:log-in|verify-email)\/)[A-Za-z0-9_-]{20,}/g, '$1[redacted]');
+    if (error.message) error.message = error.message.replace(/(\/users\/(?:log-in|verify-email|reset-password)\/)[A-Za-z0-9_-]{20,}/g, '$1[redacted]');
+    if (error.stack) error.stack = error.stack.replace(/(\/users\/(?:log-in|verify-email|reset-password)\/)[A-Za-z0-9_-]{20,}/g, '$1[redacted]');
   }
 });
 

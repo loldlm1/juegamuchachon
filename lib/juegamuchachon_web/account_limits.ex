@@ -79,15 +79,6 @@ defmodule JuegamuchachonWeb.AccountLimits do
     end
   end
 
-  defp subject(%{
-         request_path: "/users/log-in",
-         body_params: %{"user" => %{"token" => token}}
-       }) do
-    if bounded_string?(token, 256) and byte_size(token) > 0,
-      do: {:ok, {:token, token}},
-      else: :invalid
-  end
-
   defp subject(%{body_params: %{"user" => %{"password" => password} = params}} = conn)
        when conn.request_path in ["/users/log-in", "/users/update-password"] do
     email =
@@ -95,11 +86,14 @@ defmodule JuegamuchachonWeb.AccountLimits do
         get_in(conn.assigns, [:current_scope, Access.key(:user), Access.key(:email)]) ||
           params["email"]
       else
-        params["email"]
+        Map.get(params, "identifier", params["email"])
       end
 
     if bounded_string?(email, 160) and bounded_string?(password, 72) do
-      {:ok, {:email, email |> String.trim() |> String.downcase()}}
+      normalized = email |> String.trim() |> String.downcase()
+      user = Juegamuchachon.Accounts.get_user_by_identifier(normalized)
+      # Both aliases spend the same account allowance; unknown identifiers remain generic.
+      {:ok, if(user, do: {:account, user.id}, else: {:identifier, normalized})}
     else
       :invalid
     end
@@ -108,7 +102,9 @@ defmodule JuegamuchachonWeb.AccountLimits do
   defp subject(_conn), do: :invalid
 
   defp bounded_string?(value, max_bytes),
-    do: is_binary(value) and byte_size(value) <= max_bytes and String.valid?(value)
+    do:
+      is_binary(value) and byte_size(value) <= max_bytes and String.valid?(value) and
+        not String.contains?(value, <<0>>)
 
   defp reject(conn, status, message) do
     conn = if status == 429, do: put_resp_header(conn, "retry-after", "60"), else: conn

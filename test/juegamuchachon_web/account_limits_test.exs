@@ -55,26 +55,17 @@ defmodule JuegamuchachonWeb.AccountLimitsTest do
     assert conn |> Map.put(:remote_ip, ip) |> get("/") |> html_response(200) =~ "Catálogo"
   end
 
-  test "magic-link consumption and password-update requests are limited", %{
+  test "retired token consumption is invalid and password-update requests remain limited", %{
     conn: conn,
     ip: ip,
     email: email
   } do
     token = Base.url_encode64(:crypto.hash(:sha256, email), padding: false)
 
-    for _ <- 1..10 do
-      response =
-        conn
-        |> Map.put(:remote_ip, ip)
-        |> post("/users/log-in", %{"user" => %{"token" => token}})
-
-      assert redirected_to(response) == "/users/log-in"
-    end
-
     assert conn
            |> Map.put(:remote_ip, ip)
            |> post("/users/log-in", %{"user" => %{"token" => token}})
-           |> html_response(429) =~ "Demasiados intentos"
+           |> html_response(422) =~ "Solicitud inválida"
 
     for _ <- 1..10 do
       response = password_update(conn, email, ip)

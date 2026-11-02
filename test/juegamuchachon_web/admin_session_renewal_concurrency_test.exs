@@ -27,11 +27,10 @@ defmodule JuegamuchachonWeb.AdminSessionRenewalConcurrencyTest do
     Application.put_env(:juegamuchachon, :clock, TestClock)
     user = user_fixture()
     {:ok, user} = Admin.promote_owner(user.email)
-    token = extract_user_token(&Accounts.deliver_login_instructions(user, &1))
 
     conn =
       post(build_conn(), "/users/log-in", %{
-        "user" => %{"token" => token, "remember_me" => "true"}
+        "user" => %{"identifier" => user.email, "password" => valid_user_password()}
       })
 
     raw = get_session(conn, :user_token)

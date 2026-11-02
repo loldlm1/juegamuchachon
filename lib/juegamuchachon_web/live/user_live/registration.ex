@@ -51,6 +51,17 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
             required
           />
 
+          <.input
+            field={@form[:password]}
+            type="password"
+            label="Contraseña"
+            autocomplete="new-password"
+            minlength="12"
+            maxlength="72"
+            required
+          />
+          <p>Usa entre 12 y 72 caracteres.</p>
+
           <.input field={@form[:accept_terms]} type="checkbox" label="Acepto los términos" />
           <.link href="/terminos" target="_blank">Leer términos de uso</.link>
 
@@ -70,7 +81,8 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
   end
 
   def mount(_params, _session, socket) do
-    changeset = User.registration_changeset(%User{}, %{}, validate_unique: false)
+    changeset =
+      User.registration_changeset(%User{}, %{}, validate_unique: false, hash_password: false)
 
     {:ok, assign_form(socket, changeset), temporary_assigns: [form: nil]}
   end
@@ -80,9 +92,8 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
     case Accounts.register_user(user_params) do
       {:ok, user} ->
         delivery =
-          Accounts.deliver_registration_instructions(
+          Accounts.deliver_verification_instructions(
             user,
-            &url(~p"/users/log-in/#{&1}"),
             &url(~p"/users/verify-email/#{&1}")
           )
 
@@ -92,14 +103,14 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
               put_flash(
                 socket,
                 :info,
-                "Enviamos a #{user.email} un enlace para verificar tu correo y otro para acceder a tu cuenta."
+                "Enviamos a #{user.email} un enlace para verificar tu correo. Inicia sesión con tu contraseña para confirmarlo."
               )
 
             {:error, _} ->
               put_flash(
                 socket,
                 :error,
-                "Creamos tu cuenta, pero no pudimos confirmar el envío del correo. Espera al menos un minuto antes de solicitar un nuevo enlace de acceso."
+                "Creamos tu cuenta, pero no pudimos confirmar el envío del correo. Espera al menos un minuto antes de solicitar una nueva verificación. Puedes iniciar sesión con tu contraseña."
               )
           end
 
@@ -114,7 +125,12 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
   end
 
   def handle_event("validate", %{"user" => user_params}, socket) do
-    changeset = User.registration_changeset(%User{}, user_params, validate_unique: false)
+    changeset =
+      User.registration_changeset(%User{}, user_params,
+        validate_unique: false,
+        hash_password: false
+      )
+
     {:noreply, assign_form(socket, Map.put(changeset, :action, :validate))}
   end
 

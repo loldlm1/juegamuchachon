@@ -9,7 +9,7 @@ defmodule JuegamuchachonWeb.EmailVerificationConcurrencyTest do
 
   test "independent confirmation POSTs consume the proof once without creating a session" do
     :ok = Sandbox.checkout(Repo, sandbox: false)
-    user = unconfirmed_user_fixture()
+    user = passwordless_user_fixture()
     token = extract_user_token(&Accounts.deliver_verification_instructions(user, &1))
 
     on_exit(fn ->

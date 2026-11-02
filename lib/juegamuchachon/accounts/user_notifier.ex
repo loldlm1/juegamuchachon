@@ -2,7 +2,6 @@ defmodule Juegamuchachon.Accounts.UserNotifier do
   import Swoosh.Email
 
   alias Juegamuchachon.Mailer
-  alias Juegamuchachon.Accounts.User
 
   # Delivers the email using the application mailer.
   defp deliver(recipient, subject, body, options \\ []) do
@@ -42,21 +41,6 @@ defmodule Juegamuchachon.Accounts.UserNotifier do
     """)
   end
 
-  def deliver_registration_instructions(user, access_url, verification_url) do
-    deliver(user.email, "Verifica tu correo y accede a tu cuenta", """
-    Hola #{user.email},
-
-    Verifica tu correo con este enlace de un solo uso (caduca en 7 días):
-    #{verification_url}
-
-    La verificación no inicia sesión ni cambia tu contraseña.
-    Mientras completamos el acceso con contraseña, este enlace separado permite acceder a tu cuenta (caduca en 15 minutos):
-    #{access_url}
-
-    El enlace de acceso no verifica tu correo. Si no creaste esta cuenta, ignora este mensaje.
-    """)
-  end
-
   def deliver_password_reset_instructions(user, url, options \\ []) do
     deliver(
       user.email,
@@ -89,60 +73,6 @@ defmodule Juegamuchachon.Accounts.UserNotifier do
       Abre el enlace y pulsa Confirmar correo. No inicia sesión ni cambia tu contraseña.
       Si ya tienes contraseña, usa el navegador donde acabas de iniciar sesión.
       Si no solicitaste esta verificación, ignora este mensaje.
-      """,
-      options
-    )
-  end
-
-  @doc """
-  Deliver instructions to log in with a magic link.
-  """
-  def deliver_login_instructions(user, url, options \\ []) do
-    case user do
-      %User{confirmed_at: nil} -> deliver_confirmation_instructions(user, url, options)
-      _ -> deliver_magic_link_instructions(user, url, options)
-    end
-  end
-
-  defp deliver_magic_link_instructions(user, url, options) do
-    deliver(
-      user.email,
-      "Accede o recupera tu cuenta",
-      """
-
-      ==============================
-
-      Hola #{user.email},
-
-      Para acceder o recuperar tu cuenta, abre este enlace (caduca en 15 minutos):
-
-      #{url}
-
-      Si no solicitaste este acceso, ignora este mensaje.
-
-      ==============================
-      """,
-      options
-    )
-  end
-
-  defp deliver_confirmation_instructions(user, url, options) do
-    deliver(
-      user.email,
-      "Acceso temporal a tu cuenta",
-      """
-
-      ==============================
-
-      Hola #{user.email},
-
-      Para acceder temporalmente a tu cuenta, abre este enlace (caduca en 15 minutos):
-
-      #{url}
-
-      Si no creaste esta cuenta, ignora este mensaje.
-
-      ==============================
       """,
       options
     )

@@ -171,8 +171,12 @@ defmodule JuegamuchachonWeb.AdminLifetimeTest do
   } do
     %{conn: current, user: user} = enrolled(conn)
     old = get_session(current, :user_token)
-    token = extract_user_token(&Accounts.deliver_login_instructions(user, &1))
-    logged_in = post(recycle(current), "/users/log-in", %{"user" => %{"token" => token}})
+
+    logged_in =
+      post(recycle(current), "/users/log-in", %{
+        "user" => %{"identifier" => user.email, "password" => valid_user_password()}
+      })
+
     assert redirected_to(logged_in)
     refute Accounts.get_user_by_session_token(old)
     assert get(recycle(logged_in), "/admin") |> redirected_to() == "/admin/mfa/challenge"
@@ -192,8 +196,8 @@ defmodule JuegamuchachonWeb.AdminLifetimeTest do
         do:
           post(conn, "/users/log-in", %{
             "user" => %{
-              "token" => extract_user_token(&Accounts.deliver_login_instructions(user, &1)),
-              "remember_me" => "true"
+              "identifier" => user.email,
+              "password" => valid_user_password()
             }
           }),
         else: log_in_user(conn, user)

@@ -31,7 +31,7 @@ test.afterEach(async ({}, info) => {
   for (const error of info.errors) {
     for (const key of ['message', 'stack', 'value'] as const) {
       error[key] = error[key]
-        ?.replace(/\/users\/log-in\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
+        ?.replace(/\/users\/(?:log-in|verify-email|reset-password)\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
         .replace(/\b[A-Z2-7]{26,32}\b/g, '[REDACTED MFA MATERIAL]')
         .replace(/\b[0-9]{6}\b/g, '[REDACTED CODE]');
     }

@@ -1,118 +1,15 @@
-defmodule JuegamuchachonWeb.UserLive.ConfirmationTest do
+defmodule JuegamuchachonWeb.UserLive.RetiredConfirmationTest do
   use JuegamuchachonWeb.ConnCase, async: true
-
-  import Phoenix.LiveViewTest
   import Juegamuchachon.AccountsFixtures
 
-  alias Juegamuchachon.Accounts
-
-  setup do
-    %{unconfirmed_user: unconfirmed_user_fixture(), confirmed_user: user_fixture()}
-  end
-
-  describe "Confirm user" do
-    test "renders confirmation page for unconfirmed user", %{conn: conn, unconfirmed_user: user} do
-      token =
-        extract_user_token(fn url ->
-          Accounts.deliver_login_instructions(user, url)
-        end)
-
-      {:ok, _lv, html} = live(conn, ~p"/users/log-in/#{token}")
-      assert html =~ "Acceder y recordar este dispositivo"
-    end
-
-    test "renders login page for confirmed user", %{conn: conn, confirmed_user: user} do
-      token =
-        extract_user_token(fn url ->
-          Accounts.deliver_login_instructions(user, url)
-        end)
-
-      {:ok, _lv, html} = live(conn, ~p"/users/log-in/#{token}")
-      refute html =~ "Confirm my account"
-      assert html =~ "Recordar este dispositivo"
-    end
-
-    test "renders login page for already logged in user", %{conn: conn, confirmed_user: user} do
-      conn = log_in_user(conn, user)
-
-      token =
-        extract_user_token(fn url ->
-          Accounts.deliver_login_instructions(user, url)
-        end)
-
-      {:ok, _lv, html} = live(conn, ~p"/users/log-in/#{token}")
-      refute html =~ "Confirm my account"
-      assert html =~ "Iniciar sesión"
-    end
-
-    test "confirms the given token once", %{conn: conn, unconfirmed_user: user} do
-      token =
-        extract_user_token(fn url ->
-          Accounts.deliver_login_instructions(user, url)
-        end)
-
-      {:ok, lv, _html} = live(conn, ~p"/users/log-in/#{token}")
-
-      form = form(lv, "#confirmation_form", %{"user" => %{"token" => token}})
-      render_submit(form)
-
-      conn = follow_trigger_action(form, conn)
-
-      assert Phoenix.Flash.get(conn.assigns.flash, :info) =~
-               "Acceso confirmado"
-
-      assert Accounts.get_user!(user.id).confirmed_at
-      # we are logged in now
-      assert get_session(conn, :user_token)
-      assert redirected_to(conn) == ~p"/"
-
-      # log out, new conn
-      conn = build_conn()
-
-      {:ok, _lv, html} =
-        live(conn, ~p"/users/log-in/#{token}")
-        |> follow_redirect(conn, ~p"/users/log-in")
-
-      assert html =~ "El enlace es inválido o ha caducado"
-    end
-
-    test "logs confirmed user in without changing confirmed_at", %{
-      conn: conn,
-      confirmed_user: user
-    } do
-      token =
-        extract_user_token(fn url ->
-          Accounts.deliver_login_instructions(user, url)
-        end)
-
-      {:ok, lv, _html} = live(conn, ~p"/users/log-in/#{token}")
-
-      form = form(lv, "#login_form", %{"user" => %{"token" => token}})
-      render_submit(form)
-
-      conn = follow_trigger_action(form, conn)
-
-      assert Phoenix.Flash.get(conn.assigns.flash, :info) =~
-               "Te damos la bienvenida."
-
-      assert Accounts.get_user!(user.id).confirmed_at == user.confirmed_at
-
-      # log out, new conn
-      conn = build_conn()
-
-      {:ok, _lv, html} =
-        live(conn, ~p"/users/log-in/#{token}")
-        |> follow_redirect(conn, ~p"/users/log-in")
-
-      assert html =~ "El enlace es inválido o ha caducado"
-    end
-
-    test "raises error for invalid token", %{conn: conn} do
-      {:ok, _lv, html} =
-        live(conn, ~p"/users/log-in/invalid-token")
-        |> follow_redirect(conn, ~p"/users/log-in")
-
-      assert html =~ "El enlace es inválido o ha caducado"
+  test "historical valid access links have no public route or credential consumer", %{conn: conn} do
+    for user <- [user_fixture(), legacy_user_fixture()] do
+      {token, _} = generate_user_magic_link_token(user)
+      assert get(conn, "/users/log-in/#{token}").status == 404
+      response = post(conn, "/users/log-in", %{"user" => %{"token" => token}})
+      assert response.status == 422
+      refute get_session(response, :user_token)
+      assert Juegamuchachon.Accounts.get_user!(user.id) == user
     end
   end
 end

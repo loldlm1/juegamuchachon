@@ -157,12 +157,18 @@ defmodule JuegamuchachonWeb.AdminMFATest do
     assert {:ok, _, :enroll} = Admin.session_status(session_id(conn))
   end
 
-  test "ordinary email recovery cannot replace or bypass an active authenticator", %{conn: conn} do
+  test "normal password reauthentication cannot replace or bypass an active authenticator", %{
+    conn: conn
+  } do
     {first, user} = owner_session(conn)
     {_secret, _, _} = enroll(first)
     credential = Repo.get_by!(Credential, user_id: user.id)
-    token = extract_user_token(&Accounts.deliver_login_instructions(user, &1))
-    recovered = post(conn, "/users/log-in", %{"user" => %{"token" => token}})
+
+    recovered =
+      post(conn, "/users/log-in", %{
+        "user" => %{"identifier" => user.email, "password" => valid_user_password()}
+      })
+
     assert get(recycle(recovered), "/admin") |> redirected_to() == "/admin/mfa/challenge"
     assert post(recycle(recovered), "/admin/mfa/start").status == 422
 

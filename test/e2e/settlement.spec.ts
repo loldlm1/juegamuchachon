@@ -8,7 +8,7 @@ test.skip(process.env.E2E_INTERNAL_FIXTURE !== '1','Requires guarded isolated fi
 let roomId:string|undefined;
 const emails:string[]=[];
 test.afterEach(async ({},info)=>{
-  for(const error of info.errors) for(const key of ['message','stack'] as const) if(error[key]) error[key]=error[key]!.replace(/(\/users\/log-in\/)[A-Za-z0-9_-]{20,}/g,'$1[redacted]').replace(/(data-(?:csrf|phx-session|phx-static)=")[^"]+/g,'$1[redacted]');
+  for(const error of info.errors) for(const key of ['message','stack'] as const) if(error[key]) error[key]=error[key]!.replace(/(\/users\/(?:log-in|verify-email|reset-password)\/)[A-Za-z0-9_-]{20,}/g,'$1[redacted]').replace(/(data-(?:csrf|phx-session|phx-static)=")[^"]+/g,'$1[redacted]');
   if(roomId) execFileSync('bin/e2e-mix',['run','-e',`
     import Ecto.Query
     alias Juegamuchachon.Repo
