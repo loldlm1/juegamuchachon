@@ -73,6 +73,7 @@ async function registerAndConfirm(page: Page, email: string) {
   await expect(terms).not.toBeChecked();
   await expect(adult).not.toBeChecked();
   await expect(page.locator('input[name="user[terms_version]"]')).toHaveValue('2026-11-01');
+  await page.getByLabel('Nombre de usuario', { exact: true }).fill(`player_${randomUUID().replaceAll('-', '').slice(0, 13)}`);
   await page.getByLabel('Correo electrónico', { exact: true }).fill(email);
   await terms.check();
   await adult.check();

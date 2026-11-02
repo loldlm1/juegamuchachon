@@ -10,11 +10,13 @@ defmodule Juegamuchachon.AccountsFixtures do
   alias Juegamuchachon.Accounts.Scope
 
   def unique_user_email, do: "user#{System.unique_integer()}@example.com"
+  def unique_username, do: "player_#{System.unique_integer([:positive])}"
   def valid_user_password, do: "hello world!"
 
   def valid_user_attributes(attrs \\ %{}) do
     Enum.into(attrs, %{
       email: unique_user_email(),
+      username: unique_username(),
       accept_terms: true,
       adult_declaration: true,
       terms_version: Accounts.User.terms_version()

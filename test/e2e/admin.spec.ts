@@ -37,6 +37,7 @@ async function emailedLink(page: Page, email: string) {
 async function register(page: Page, email: string) {
   await page.goto('/users/register');
   await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
+  await page.getByLabel('Nombre de usuario', { exact: true }).fill(`player_${randomUUID().replaceAll('-', '').slice(0, 13)}`);
   await page.getByLabel('Correo electrónico', { exact: true }).fill(email);
   await page.getByLabel('Acepto los términos', { exact: true }).check();
   await page.getByLabel('Declaro que tengo 18 años o más', { exact: true }).check();

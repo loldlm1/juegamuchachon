@@ -7,7 +7,11 @@ defmodule JuegamuchachonWeb.GameController do
     with {:ok, identity} <- Juegamuchachon.Games.authenticate(get_session(conn, :user_token)),
          {:ok, _} <- Juegamuchachon.Games.authorize(identity, id),
          true <- Juegamuchachon.GameRuntime.enabled?() do
-      render(conn, :show, match_id: id, user_id: identity.user_id)
+      render(conn, :show,
+        match_id: id,
+        user_id: identity.user_id,
+        player_names: Juegamuchachon.Games.public_roster(id)
+      )
     else
       _ -> conn |> put_status(:not_found) |> html("No disponible.")
     end

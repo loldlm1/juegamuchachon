@@ -13,7 +13,13 @@ defmodule JuegamuchachonWeb.Layouts do
       <nav aria-label="Navegación principal" class="ml-auto">
         <a href="/">Catálogo</a>
         <%= if @current_scope do %>
-          <span class="text-sm">{@current_scope.user.email}</span>
+          <span id="public-username" class="text-sm">{Juegamuchachon.Accounts.User.public_name(
+            @current_scope.user
+          )}</span>
+          <.link
+            :if={!Juegamuchachon.Accounts.User.username_complete?(@current_scope.user)}
+            href={~p"/users/username"}
+          >Elegir nombre de usuario</.link>
           <.link href={~p"/users/settings"}>Mi cuenta</.link>
           <.link href={~p"/saldo"}>Saldo de prueba</.link>
           <.link :if={@current_scope.user.role == :admin} href={~p"/admin"}>Administración</.link>

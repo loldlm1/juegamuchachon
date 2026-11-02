@@ -9,6 +9,7 @@ defmodule Juegamuchachon.Games do
     with true <- InternalFixture.enabled?(),
          {user, _} <- Accounts.get_user_by_session_token(token),
          true <- Accounts.User.eligible?(user),
+         true <- Accounts.User.username_complete?(user),
          %Accounts.UserToken{id: id} <-
            Repo.get_by(Accounts.UserToken, token: token, context: "session") do
       {:ok, %{user_id: user.id, session_id: id}}
@@ -50,7 +51,7 @@ defmodule Juegamuchachon.Games do
           t.id == ^session and t.user_id == ^user and t.context == "session" and
             t.inserted_at > ^cutoff and not is_nil(u.confirmed_at) and
             u.terms_version == ^terms and not is_nil(u.terms_accepted_at) and
-            not is_nil(u.adult_declared_at)
+            not is_nil(u.adult_declared_at) and not is_nil(u.username)
     )
   end
 
@@ -62,6 +63,19 @@ defmodule Juegamuchachon.Games do
           order_by: p.user_id,
           select: p.user_id
       )
+
+  @doc "Public labels for an already-authorized match; private account fields are never selected."
+  def public_roster(match_id) do
+    Repo.all(
+      from p in Participation,
+        join: u in Accounts.User,
+        on: u.id == p.user_id,
+        where: p.match_id == ^match_id,
+        order_by: p.user_id,
+        select: {u.id, u.username}
+    )
+    |> Map.new(fn {id, name} -> {id, name || "Jugador"} end)
+  end
 
   @doc false
   def claim(match_id, boot) do

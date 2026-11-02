@@ -177,6 +177,9 @@ defmodule Juegamuchachon.Rooms do
   def join(scope, room_id, attrs) do
     command(scope, room_id, attrs, ~w(operation_id quote_id), fn wallet, room, operation_id ->
       cond do
+        not Accounts.User.username_complete?(Repo.get!(Accounts.User, wallet.user_id)) ->
+          {:error, :username_required}
+
         attrs["quote_id"] != room.id ->
           {:error, :quote_mismatch}
 
@@ -605,7 +608,7 @@ defmodule Juegamuchachon.Rooms do
           p.room_id == ^room.id and
             (c.expires_at <= ^now or is_nil(t.id) or t.context != "session" or
                t.inserted_at <= ^DateTime.add(now, -14 * 86400, :second) or is_nil(u.confirmed_at) or
-               is_nil(u.terms_accepted_at) or is_nil(u.adult_declared_at) or
+               is_nil(u.terms_accepted_at) or is_nil(u.adult_declared_at) or is_nil(u.username) or
                is_nil(u.terms_version) or
                u.terms_version != ^terms or u.id != p.user_id),
         select: c.id
@@ -762,6 +765,7 @@ defmodule Juegamuchachon.Rooms do
   defp session(token) when is_binary(token) and byte_size(token) == 32 do
     with {user, _} <- Accounts.get_user_by_session_token(token),
          true <- Accounts.User.eligible?(user),
+         true <- Accounts.User.username_complete?(user),
          %Accounts.UserToken{} = row <-
            Repo.get_by(Accounts.UserToken, token: token, context: "session") do
       {:ok, %{id: row.id, user: user}}

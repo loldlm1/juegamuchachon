@@ -58,6 +58,7 @@ export async function bootstrap({browser,access,runId,operator,readManifest,stat
       await expect(page.locator('input[name="user[terms_version]"]')).toHaveValue('2026-11-01');
       await expect(page.getByLabel('Acepto los términos',{exact:true})).not.toBeChecked();
       await expect(page.getByLabel('Declaro que tengo 18 años o más',{exact:true})).not.toBeChecked();
+      await page.getByLabel('Nombre de usuario',{exact:true}).fill(`${actor.name}_${runId.replaceAll('-', '').slice(0,12)}`);
       await page.getByLabel('Correo electrónico',{exact:true}).fill(actor.email);
       await page.getByLabel('Acepto los términos',{exact:true}).check();
       await page.getByLabel('Declaro que tengo 18 años o más',{exact:true}).check();
