@@ -50,19 +50,32 @@ defmodule JuegamuchachonWeb.CoreComponents do
   attr :flash, :map, default: %{}, doc: "the map of flash messages to display"
   attr :title, :string, default: nil
   attr :kind, :atom, values: [:info, :error], doc: "used for styling and flash lookup"
+
+  attr :dismissible, :boolean,
+    default: true,
+    doc: "false for status owned by the connection lifecycle"
+
   attr :rest, :global, doc: "the arbitrary HTML attributes to add to the flash container"
 
   slot :inner_block, doc: "the optional inner block that renders the flash message"
 
   def flash(assigns) do
-    assigns = assign_new(assigns, :id, fn -> "flash-#{assigns.kind}" end)
+    assigns =
+      assigns
+      |> assign_new(:id, fn -> "flash-#{assigns.kind}" end)
+      |> assign(:notice_id, JuegamuchachonWeb.Notices.id(assigns.flash, assigns.kind))
 
     ~H"""
     <div
       :if={msg = render_slot(@inner_block) || Phoenix.Flash.get(@flash, @kind)}
       id={@id}
-      phx-click={JS.push("lv:clear-flash", value: %{key: @kind}) |> hide("##{@id}")}
-      role="alert"
+      data-notice={@dismissible && @kind}
+      data-notice-id={@notice_id}
+      data-notice-dismiss={
+        @notice_id && JS.push("dismiss_notice", value: %{key: @kind, id: @notice_id})
+      }
+      role={if @kind == :info, do: "status", else: "alert"}
+      aria-atomic="true"
       class="toast toast-top toast-end z-50"
       {@rest}
     >
@@ -78,7 +91,13 @@ defmodule JuegamuchachonWeb.CoreComponents do
           <p>{msg}</p>
         </div>
         <div class="flex-1" />
-        <button type="button" class="group self-start cursor-pointer" aria-label={gettext("Cerrar")}>
+        <button
+          :if={@dismissible}
+          type="button"
+          data-notice-close
+          class="group self-start cursor-pointer"
+          aria-label={gettext("Cerrar")}
+        >
           <.icon name="hero-x-mark" class="size-5 opacity-40 group-hover:opacity-70" />
         </button>
       </div>

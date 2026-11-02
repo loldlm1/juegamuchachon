@@ -182,6 +182,16 @@ defmodule JuegamuchachonWeb.AdminMFATest do
     assert get(conn, "/admin") |> redirected_to() == "/admin/mfa/challenge"
   end
 
+  test "notice dismissal still rechecks the connected administrator credential", %{conn: conn} do
+    {conn, user} = owner_session(conn)
+    {_secret, response, _} = enroll(conn)
+    {:ok, view, _} = live(response, "/admin")
+    Repo.update_all(from(c in Credential, where: c.user_id == ^user.id), inc: [version: 1])
+
+    assert {:error, {:redirect, %{to: "/admin/mfa/challenge"}}} =
+             render_hook(view, "dismiss_notice", %{"key" => "info", "id" => "old-notice"})
+  end
+
   test "removed role, revoked normal login and stale authentication fail closed", %{conn: conn} do
     {conn, user} = owner_session(conn)
     {_secret, response, _} = enroll(conn)

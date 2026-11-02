@@ -284,7 +284,10 @@ defmodule JuegamuchachonWeb.UserAuth do
     else
       socket =
         socket
-        |> Phoenix.LiveView.put_flash(:error, "Debes iniciar sesión para acceder a esta página.")
+        |> JuegamuchachonWeb.Notices.put_flash(
+          :error,
+          "Debes iniciar sesión para acceder a esta página."
+        )
         |> Phoenix.LiveView.redirect(to: ~p"/users/log-in")
 
       {:halt, socket}
@@ -301,7 +304,7 @@ defmodule JuegamuchachonWeb.UserAuth do
         else
           {:halt,
            socket
-           |> Phoenix.LiveView.put_flash(
+           |> JuegamuchachonWeb.Notices.put_flash(
              :error,
              "Completa y confirma tu cuenta antes de continuar."
            )
@@ -311,7 +314,7 @@ defmodule JuegamuchachonWeb.UserAuth do
       _ ->
         {:halt,
          socket
-         |> Phoenix.LiveView.put_flash(:error, "Confirma tu correo antes de continuar.")
+         |> JuegamuchachonWeb.Notices.put_flash(:error, "Confirma tu correo antes de continuar.")
          |> Phoenix.LiveView.redirect(to: ~p"/users/log-in")}
     end
   end
@@ -329,7 +332,7 @@ defmodule JuegamuchachonWeb.UserAuth do
       true ->
         socket =
           socket
-          |> Phoenix.LiveView.put_flash(
+          |> JuegamuchachonWeb.Notices.put_flash(
             :error,
             "Debes confirmar tu acceso para entrar a esta página."
           )
