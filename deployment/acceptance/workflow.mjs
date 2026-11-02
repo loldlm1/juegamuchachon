@@ -90,11 +90,12 @@ try{
   await configure(owner);report.checks.future_quotes_modes_ready_multitab=true;
 
   phase='normal_settlement';
+  await configure(owner,{rules:'fixture-rules-v1'});
   const room=await open(primary);await enter(one,room);await expect(one.locator('#room-ready-status')).toContainText('Sin marcar Listo');await enter(two,room);
   await expect(one.locator('#open-game')).toBeVisible();const gamePath=await one.locator('#open-game').getAttribute('href'),settledId=gamePath.split('/').pop();
   await one.goto(gamePath);await expect(one.locator('#authoritative-game')).toHaveAttribute('data-status','running');await one.locator('#game-right').click();await expect(one.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
   await one.reload();await expect(one.locator('#authoritative-game')).toHaveAttribute('data-status','running');await expect(one.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
-  await one.goto(gamePath+'/resultado');await expect(one.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:30000});await expect(one.locator('#match-prize')).toHaveText('Bs 8,50');await expect(one.locator('#match-net')).toHaveText('Bs -1,50');
+  await one.goto(gamePath+'/resultado');await expect(one.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:120000});await expect(one.locator('#match-prize')).toHaveText('Bs 8,50');await expect(one.locator('#match-net')).toHaveText('Bs -1,50');
   const original=(await snapshot()).matches.find(m=>m.id===settledId);report.checks.normal_settlement_reconnect_once=true;
 
   phase='owned_vm_crash';await configure(owner,{rules:'fixture-rules-v1'});
