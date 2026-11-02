@@ -5,6 +5,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <h1 class="text-2xl font-bold">Configuración de futuras salas</h1>
+      <JuegamuchachonWeb.AdminComponents.section_nav current={:games} />
       <p>
         Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje. La entrada, comisión y reglas cambian solo para nuevas ofertas. Reducir el número de salas cancela las salas en espera excedentes y libera sus reservas; las partidas iniciadas conservan sus condiciones.
       </p>
