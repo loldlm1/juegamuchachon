@@ -233,7 +233,7 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
 
     for mode <- ["competicion", "practica"] do
       response = post(conn, "/juegos/personalizado/#{mode}")
-      assert html_response(response, 403) =~ "Confirma tu correo"
+      assert html_response(response, 403) =~ "Verifica tu correo"
     end
   end
 
