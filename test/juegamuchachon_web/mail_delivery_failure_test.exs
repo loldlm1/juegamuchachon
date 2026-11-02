@@ -39,7 +39,7 @@ defmodule JuegamuchachonWeb.MailDeliveryFailureTest do
       |> follow_redirect(conn, ~p"/users/log-in")
 
     assert html =~ "Creamos tu cuenta"
-    assert html =~ "no pudimos enviar"
+    assert html =~ "no pudimos confirmar el envío"
     assert html =~ "Recibir enlace de acceso"
     refute html =~ "Enviamos un enlace"
     assert user = Accounts.get_user_by_email(email)
@@ -84,7 +84,7 @@ defmodule JuegamuchachonWeb.MailDeliveryFailureTest do
       |> form("#email_form", user: %{email: "new@realmail.com"})
       |> render_submit()
 
-    assert html =~ "No pudimos enviar el correo. Vuelve a intentarlo más tarde."
+    assert html =~ "No pudimos confirmar el envío del correo. Vuelve a intentarlo más tarde."
     refute html =~ "Enviamos un enlace de confirmación"
     assert Accounts.get_user_by_email(user.email)
 
@@ -103,23 +103,25 @@ defmodule JuegamuchachonWeb.MailDeliveryFailureTest do
 
     fail_delivery()
     html = view |> form("#email_form", user: %{email: "second@realmail.com"}) |> render_submit()
-    assert html =~ "No pudimos enviar el correo"
+    assert html =~ "No pudimos confirmar el envío del correo"
     refute html =~ "Enviamos un enlace de confirmación"
   end
 
   test "SMTP login uses the same bounded response window for success, failure and unknown users",
        %{conn: conn} do
     user = user_fixture(email: "timing-owner@realmail.com")
+    failed_user = user_fixture(email: "timing-failure@realmail.com")
 
     for {email, result} <- [
           {user.email, {:ok, "accepted"}},
-          {user.email, {:error, :synthetic_failure}},
+          {failed_user.email, {:error, :synthetic_failure}},
+          {user.email, {:ok, "rate-limited"}},
           {"unknown@realmail.com", {:ok, "unused"}}
         ] do
       Application.put_env(:juegamuchachon, Mailer,
         adapter: Juegamuchachon.Mail.SMTP,
         environment: :staging,
-        recipient_allowlist: [user.email],
+        recipient_allowlist: [user.email, failed_user.email],
         smtp_adapter: ControlledSMTP,
         test_result: result,
         delivery_timeout: 100

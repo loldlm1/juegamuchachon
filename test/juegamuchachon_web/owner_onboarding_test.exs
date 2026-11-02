@@ -7,6 +7,11 @@ defmodule JuegamuchachonWeb.OwnerOnboardingTest do
   @email "onboarding-owner@example.test"
   @password "synthetic onboarding password"
 
+  defmodule FailingAdapter do
+    use Swoosh.Adapter
+    def deliver(_email, _config), do: {:error, :delivery_failed}
+  end
+
   setup do
     previous = Application.fetch_env(:juegamuchachon, :owner_email)
     Application.put_env(:juegamuchachon, :owner_email, @email)
@@ -61,7 +66,8 @@ defmodule JuegamuchachonWeb.OwnerOnboardingTest do
     refute declared.confirmed_at
     assert redirected_to(get(recycle(valid), "/users/settings")) == "/users/onboarding"
     {:error, {:redirect, %{to: "/users/onboarding"}}} = live(recycle(valid), "/users/settings")
-    link = extract_user_token(&Accounts.deliver_login_instructions(declared, &1))
+    assert_receive {:email, confirmation}
+    [_, link] = Regex.run(~r{/users/log-in/([^\s]+)}, confirmation.text_body)
     anonymous = post(build_conn(), "/users/log-in", %{"user" => %{"token" => link}})
     assert redirected_to(anonymous) == "/users/log-in"
     refute Repo.get!(User, declared.id).confirmed_at
@@ -77,6 +83,37 @@ defmodule JuegamuchachonWeb.OwnerOnboardingTest do
     {:ok, _view, html} = live(conn, "/users/log-in/#{link}")
     assert html =~ "Abre este enlace en el navegador donde ingresaste tu contraseña."
     refute html =~ "Puedes configurar una contraseña en tu cuenta después"
+  end
+
+  test "owner mail failure preserves credentials and offers truthful bounded guidance", %{
+    conn: conn
+  } do
+    mailer = Application.fetch_env!(:juegamuchachon, Juegamuchachon.Mailer)
+    Application.put_env(:juegamuchachon, Juegamuchachon.Mailer, adapter: FailingAdapter)
+    on_exit(fn -> Application.put_env(:juegamuchachon, Juegamuchachon.Mailer, mailer) end)
+    assert {:ok, :created} = Admin.bootstrap_owner(@email, @password)
+    original = Accounts.get_user_by_email(@email)
+
+    signed_in =
+      post(conn, "/users/log-in", %{"user" => %{"email" => @email, "password" => @password}})
+
+    response =
+      post(recycle(signed_in), "/users/onboarding", %{
+        "user" => %{
+          "accept_terms" => "true",
+          "adult_declaration" => "true",
+          "terms_version" => User.terms_version()
+        }
+      })
+
+    assert redirected_to(response) == "/users/onboarding"
+    guidance = Phoenix.Flash.get(response.assigns.flash, :error)
+    assert guidance =~ "No pudimos confirmar el envío"
+    assert guidance =~ "Espera al menos un minuto"
+    user = Accounts.get_user_by_email(@email)
+    assert user.id == original.id
+    assert user.hashed_password == original.hashed_password
+    refute user.confirmed_at
   end
 
   test "anonymous requests cannot fabricate owner declarations", %{conn: conn} do

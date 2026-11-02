@@ -97,7 +97,7 @@ async function registerAndConfirm(page: Page, email: string) {
   return confirmationLink;
 }
 
-test('a player registers, confirms email, signs out and recovers access by email', async ({ page }) => {
+test('a player confirms once and repeated account mail is suppressed with retry guidance', async ({ page }) => {
   const email = newEmail();
   const usedConfirmation = await test.step('Register and confirm through the local mailbox', () =>
     registerAndConfirm(page, email),
@@ -111,22 +111,22 @@ test('a player registers, confirms email, signs out and recovers access by email
     await expect(page.locator('#flash-error')).toContainText(/inválido|no es válido/i);
   });
 
-  await test.step('Recover access using a fresh normal email link', async () => {
+  await test.step('An immediate recovery request preserves the mailbox and gives bounded guidance', async () => {
     await waitForLiveView(page);
     const emailLogin = page.locator('#login_form_magic');
     await emailLogin.getByLabel('Correo electrónico', { exact: true }).fill(email);
     await emailLogin.getByRole('button').click();
-    await expect(page.locator('#flash-info')).toContainText(/correo|instrucciones/i);
+    await expect(page.locator('#flash-info')).toContainText(/Espera al menos un minuto/i);
 
-    const recoveryLink = await latestEmailLink(page, email, /Inicia|Acceso|Accede/i);
-    await visitEmailLink(page, recoveryLink);
-    await waitForLiveView(page);
-    await page.locator('#login_form').getByRole('button').first().click();
-    await expect(page.locator('a[href="/users/settings"]')).toBeVisible();
+    const retainedLink = await latestEmailLink(page, email, /Confirma/i);
+    if (retainedLink !== usedConfirmation) {
+      throw new Error('An immediate duplicate request unexpectedly replaced the account email.');
+    }
+    await visitEmailLink(page, retainedLink);
+    await expect.poll(() => new URL(page.url()).pathname === '/users/log-in').toBe(true);
+    await expect(page.locator('#flash-error')).toContainText(/inválido|no es válido/i);
+    await expect(page.locator('a[href="/users/settings"]')).toHaveCount(0);
   });
-
-  await page.goto('/users/settings');
-  await expect(page.locator('#email_form').getByLabel('Correo electrónico', { exact: true })).toHaveValue(email);
 });
 
 test('an invalid or expired email link displays a Spanish recovery message', async ({ page }) => {

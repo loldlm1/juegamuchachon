@@ -31,7 +31,6 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
 
   test "password recovery invalidates an older browser session", %{conn: conn} do
     user = user_fixture() |> set_password()
-    assert_receive {:email, _setup_email}
 
     old_session =
       post(conn, "/users/log-in", %{
