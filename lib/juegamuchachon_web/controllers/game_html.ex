@@ -8,6 +8,7 @@ defmodule JuegamuchachonWeb.GameHTML do
         id="authoritative-game"
         data-match-id={@match_id}
         data-user-id={@user_id}
+        data-player-names={Jason.encode!(@player_names)}
         data-status="connecting"
         class="space-y-5"
       >
@@ -28,6 +29,9 @@ defmodule JuegamuchachonWeb.GameHTML do
           aria-label="Posiciones confirmadas por el servidor"
           class="w-full border rounded"
         />
+        <ul id="game-roster" aria-label="Jugadores">
+          <li :for={{_id, name} <- Enum.sort(@player_names)}>{name}</li>
+        </ul>
         <p id="game-state" aria-live="polite"></p>
         <div class="flex gap-3">
           <button id="game-left" class="btn" disabled>Izquierda</button>

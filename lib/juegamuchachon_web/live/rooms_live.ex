@@ -1,6 +1,6 @@
 defmodule JuegamuchachonWeb.RoomsLive do
   use JuegamuchachonWeb, :live_view
-  alias Juegamuchachon.{Rooms, Money}
+  alias Juegamuchachon.{Rooms, Money, Accounts}
 
   def mount(params, session, socket) do
     socket = %{
@@ -39,9 +39,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
             socket
 
           {:error, :ineligible} ->
-            socket
-            |> put_flash(:error, "Confirma tu acceso para continuar.")
-            |> redirect(to: ~p"/users/log-in")
+            redirect_for_account(socket)
 
           _ ->
             clear_connection(socket) |> load()
@@ -77,10 +75,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
         {:noreply, load(socket)}
 
       {:error, :ineligible} ->
-        {:noreply,
-         socket
-         |> put_flash(:error, "Confirma tu acceso para continuar.")
-         |> redirect(to: ~p"/users/log-in")}
+        {:noreply, redirect_for_account(socket)}
 
       {:error, :rate_limited} ->
         {:noreply, put_flash(socket, :error, "Demasiados intentos. Intenta más tarde.")}
@@ -152,13 +147,25 @@ defmodule JuegamuchachonWeb.RoomsLive do
             socket |> assign(data) |> assign(:room_connected, true)
 
           {:error, :ineligible} ->
-            socket
-            |> put_flash(:error, "Confirma tu acceso para continuar.")
-            |> redirect(to: ~p"/users/log-in")
+            redirect_for_account(socket)
 
           _ ->
             clear_connection(socket)
         end
+    end
+  end
+
+  defp redirect_for_account(socket) do
+    case Accounts.get_user_by_session_token(socket.private.room_session_token) do
+      {%Accounts.User{username: nil}, _} ->
+        socket
+        |> put_flash(:error, "Elige tu nombre de usuario para competir.")
+        |> redirect(to: ~p"/users/username")
+
+      _ ->
+        socket
+        |> put_flash(:error, "Confirma tu acceso para continuar.")
+        |> redirect(to: ~p"/users/log-in")
     end
   end
 

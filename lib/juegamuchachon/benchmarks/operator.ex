@@ -37,6 +37,13 @@ defmodule Juegamuchachon.Benchmarks.Operator do
             {:ok, user} =
               Accounts.register_user(%{
                 email: "bench-#{run_id}-#{index}@example.test",
+                username:
+                  "bench_" <>
+                    binary_part(
+                      Base.encode16(:crypto.hash(:sha256, "#{run_id}:#{index}"), case: :lower),
+                      0,
+                      14
+                    ),
                 accept_terms: true,
                 adult_declaration: true,
                 terms_version: User.terms_version()

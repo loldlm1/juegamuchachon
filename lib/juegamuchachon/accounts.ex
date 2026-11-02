@@ -80,6 +80,28 @@ defmodule Juegamuchachon.Accounts do
     |> Repo.insert()
   end
 
+  @doc "Choose a fixed public name for the account owning a still-valid normal session."
+  def choose_username(token, attrs)
+      when is_binary(token) and byte_size(token) == 32 and is_map(attrs) do
+    Repo.transact(fn ->
+      with %UserToken{user_id: id} <- Repo.get_by(UserToken, token: token, context: "session"),
+           %User{} = user <- Repo.one(from u in User, where: u.id == ^id, lock: "FOR UPDATE"),
+           %UserToken{} <-
+             Repo.one(
+               from t in UserToken,
+                 where: t.token == ^token and t.context == "session",
+                 lock: "FOR UPDATE"
+             ),
+           {_, _} <- get_user_by_session_token(token) do
+        user |> User.username_changeset(attrs) |> Repo.update()
+      else
+        _ -> {:error, :reauthenticate}
+      end
+    end)
+  end
+
+  def choose_username(_, _), do: {:error, :reauthenticate}
+
   @doc "Save genuine declarations under the current fresh normal session and account lock."
   def complete_onboarding(token, attrs)
       when is_binary(token) and byte_size(token) == 32 and is_map(attrs) do

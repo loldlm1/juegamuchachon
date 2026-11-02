@@ -7,6 +7,8 @@ function mountGame() {
   const csrf = document.querySelector('meta[name="csrf-token"]')?.content
   const match = root.dataset.matchId
   const user = root.dataset.userId
+  const playerNames = JSON.parse(root.dataset.playerNames || '{}')
+  const playerName = id => typeof playerNames[id] === 'string' ? playerNames[id] : 'Jugador'
   if (!csrf || !match || !user) return
   const status = root.querySelector('#game-status')
   const stateText = root.querySelector('#game-state')
@@ -44,12 +46,12 @@ function mountGame() {
       status.textContent = 'Partida en curso. Estado confirmado por el servidor.'
       time.textContent = `Tiempo del servidor: ${(state.elapsed_ms / 1000).toFixed(1)} s`
       const own = state.players.find(p => String(p.user_id) === user)
-      stateText.textContent = own ? `Posición: ${own.position} · Puntos: ${own.score} · Plantel: ${state.players.length}` : 'Estado no disponible.'
+      stateText.textContent = own ? `${playerName(own.user_id)} · Posición: ${own.position} · Puntos: ${own.score} · Plantel: ${state.players.length}` : 'Estado no disponible.'
       draw(state.players); disable(false)
     } else if(['pending_settlement', 'settled'].includes(state.status) && Array.isArray(state.outcome?.players) && state.outcome.players.length <= 12 && state.outcome.players.every(p => p && Number.isInteger(p.user_id) && Number.isInteger(p.rank) && Number.isInteger(p.score))) {
       running = false; queued = null; disable(true); root.dataset.status = state.status
       status.textContent = state.status === 'settled' ? 'Partida liquidada una vez. Consulta tu Premio y beneficio neto.' : 'Resultado guardado. Liquidación pendiente.'
-      stateText.textContent = state.outcome.players.map(p => `Participante ${p.user_id}: puesto ${p.rank}, puntos ${p.score}`).join(' · ')
+      stateText.textContent = state.outcome.players.map(p => `${playerName(p.user_id)}: puesto ${p.rank}, puntos ${p.score}`).join(' · ')
       channel.leave(); socket.disconnect()
     } else if(state.status === 'refunded') {
       running = false; queued = null; disable(true); root.dataset.status = 'refunded'

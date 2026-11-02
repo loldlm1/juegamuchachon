@@ -29,13 +29,26 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
             <li :for={{_field, error} <- @form.source.errors}>{translate_error(error)}</li>
           </ul>
           <.input
-            field={@form[:email]}
-            type="email"
-            label="Correo electrónico"
+            field={@form[:username]}
+            type="text"
+            label="Nombre de usuario"
             autocomplete="username"
+            minlength="3"
+            maxlength="20"
             spellcheck="false"
             required
             phx-mounted={JS.focus()}
+          />
+          <p>
+            Entre 3 y 20 letras de la A a la Z, números o guiones bajos. Será público y no se podrá cambiar.
+          </p>
+          <.input
+            field={@form[:email]}
+            type="email"
+            label="Correo electrónico"
+            autocomplete="email"
+            spellcheck="false"
+            required
           />
 
           <.input field={@form[:accept_terms]} type="checkbox" label="Acepto los términos" />
