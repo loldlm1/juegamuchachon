@@ -70,11 +70,15 @@ try {
   await inbox.goto('/dev/mailbox');
   await expect(inbox.locator('#email-details__to')).toContainText(email);
   const link = await inbox.locator('#text-body-content a[href*="/users/log-in/"]').first().getAttribute('href');
+  const proof = await inbox.locator('#text-body-content a[href*="/users/verify-email/"]').first().getAttribute('href');
   await inbox.close();
   await page.goto(new URL(link).pathname);
   await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
   await page.locator('#confirmation_form').getByRole('button').last().click();
   await expect(page.locator('a[href="/users/settings"]')).toBeVisible();
+  await page.goto(new URL(proof).pathname);
+  await page.locator('#email_verification_form').getByRole('button').click();
+  await expect(page).toHaveURL(/\/users\/verification$/);
   await page.goto('/saldo');
   phase = 'normal free recharge';
   await expect(page.locator('#available-balance')).toHaveText('Bs 0,00');

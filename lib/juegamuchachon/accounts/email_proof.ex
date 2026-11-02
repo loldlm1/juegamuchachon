@@ -33,9 +33,19 @@ defmodule Juegamuchachon.Accounts.EmailProof do
   # Staging only permits the existing explicitly enabled, owned benchmark identities.
   def isolated_recipient_pattern do
     case Application.get_env(:juegamuchachon, :environment) do
-      environment when environment in [:test, :dev] -> @local_pattern
-      :staging -> if Benchmarks.fixtures_enabled?(), do: @benchmark_pattern
-      _ -> nil
+      environment when environment in [:test, :dev] ->
+        @local_pattern
+
+      :staging ->
+        if Benchmarks.fixtures_enabled?() and
+             Application.get_env(:juegamuchachon, Mailer)[:adapter] in [
+               Swoosh.Adapters.Local,
+               Swoosh.Adapters.Test
+             ],
+           do: @benchmark_pattern
+
+      _ ->
+        nil
     end
   end
 end

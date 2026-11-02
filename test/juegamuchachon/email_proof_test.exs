@@ -56,6 +56,11 @@ defmodule Juegamuchachon.EmailProofTest do
       assert verified.email_verification_source == "test_protocol"
       refute User.mailbox_verified?(verified)
       assert Repo.exists?(from u in User.verified_users_query(), where: u.id == ^user.id)
+      previous_mailer = Application.fetch_env!(:juegamuchachon, Mailer)
+      Application.put_env(:juegamuchachon, Mailer, adapter: Juegamuchachon.Mail.SMTP)
+      refute User.email_verified?(verified)
+      refute Repo.exists?(from u in User.verified_users_query(), where: u.id == ^user.id)
+      Application.put_env(:juegamuchachon, Mailer, previous_mailer)
       Application.put_env(:juegamuchachon, :benchmark_fixture_enabled, false)
       refute User.email_verified?(verified)
       refute Repo.exists?(from u in User.verified_users_query(), where: u.id == ^user.id)
