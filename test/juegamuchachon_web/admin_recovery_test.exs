@@ -115,6 +115,8 @@ defmodule JuegamuchachonWeb.AdminRecoveryTest do
     assert post(recycle(first_login), "/admin/mfa/start").status == 422
     grant = recover(recycle(first_login), hd(codes))
     assert redirected_to(grant) == "/admin/mfa/enroll"
+    # A deliberate second message obeys the shared recipient cooldown.
+    advance(60)
     second_login = email_login(conn, user)
     assert {:ok, _, :recover} = Admin.session_status(id(second_login))
     assert get(recycle(second_login), "/admin") |> redirected_to() == "/admin/mfa/recovery"

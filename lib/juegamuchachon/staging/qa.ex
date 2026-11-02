@@ -97,10 +97,9 @@ defmodule Juegamuchachon.Staging.QA do
         {:error, :registration_required}
 
       %Accounts.User{} = user ->
-        if user.terms_version == Accounts.User.terms_version() and
-             not is_nil(user.terms_accepted_at) and not is_nil(user.adult_declared_at),
-           do: {:ok, user},
-           else: {:error, :registration_consent_required}
+        if Accounts.User.declarations_complete?(user),
+          do: {:ok, user},
+          else: {:error, :registration_consent_required}
     end
   end
 

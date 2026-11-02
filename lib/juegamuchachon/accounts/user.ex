@@ -14,16 +14,15 @@ defmodule Juegamuchachon.Accounts.User do
     field :terms_accepted_at, :utc_datetime
     field :adult_declared_at, :utc_datetime
     field :accept_terms, :boolean, virtual: true, default: false
-    field :adult_declaration, :boolean, virtual: true, default: false
 
     timestamps(type: :utc_datetime)
   end
 
-  def terms_version, do: "2026-11-01"
+  def terms_version, do: "2026-11-02"
 
   def declarations_complete?(%__MODULE__{} = user) do
-    user.terms_version == terms_version() and not is_nil(user.terms_accepted_at) and
-      not is_nil(user.adult_declared_at)
+    is_binary(user.terms_version) and user.terms_version != "" and
+      not is_nil(user.terms_accepted_at)
   end
 
   def declarations_complete?(_), do: false
@@ -62,24 +61,24 @@ defmodule Juegamuchachon.Accounts.User do
     end
   end
 
-  def declarations_changeset(user, attrs) do
-    changeset =
-      user
-      |> cast(attrs, [:accept_terms, :adult_declaration, :terms_version])
-      |> validate_acceptance(:accept_terms, message: "Debes aceptar los términos")
-      |> validate_acceptance(:adult_declaration,
-        message: "Debes declarar que tienes 18 años o más"
-      )
-      |> validate_inclusion(:terms_version, [terms_version()],
-        message: "Acepta la versión actual de los términos"
-      )
-      |> validate_required([:terms_version])
+  def declarations_changeset(user_or_changeset, attrs) do
+    changeset = change(user_or_changeset)
 
-    if changeset.valid? do
-      now = Juegamuchachon.Clock.utc_now()
-      changeset |> put_change(:terms_accepted_at, now) |> put_change(:adult_declared_at, now)
-    else
+    if declarations_complete?(changeset.data) do
       changeset
+    else
+      changeset =
+        changeset
+        |> cast(attrs, [:accept_terms, :terms_version])
+        |> validate_acceptance(:accept_terms, message: "Debes aceptar los términos")
+        |> validate_inclusion(:terms_version, [terms_version()],
+          message: "Acepta la versión actual de los términos"
+        )
+        |> validate_required([:terms_version])
+
+      if changeset.valid?,
+        do: put_change(changeset, :terms_accepted_at, Juegamuchachon.Clock.utc_now()),
+        else: changeset
     end
   end
 
@@ -88,27 +87,11 @@ defmodule Juegamuchachon.Accounts.User do
       user
       |> email_changeset(attrs, opts)
       |> username_changeset(attrs)
-      |> cast(attrs, [:accept_terms, :adult_declaration, :terms_version])
-      |> validate_acceptance(:accept_terms, message: "Debes aceptar los términos")
-      |> validate_acceptance(:adult_declaration,
-        message: "Debes declarar que tienes 18 años o más"
-      )
-      |> validate_inclusion(:terms_version, [terms_version()],
-        message: "Acepta la versión actual de los términos"
-      )
-      |> validate_required([:terms_version])
+      |> declarations_changeset(attrs)
 
-    changeset =
-      if Map.has_key?(attrs, "role") or Map.has_key?(attrs, :role),
-        do: add_error(changeset, :base, "No puedes elegir un rol"),
-        else: changeset
-
-    if changeset.valid? do
-      now = DateTime.utc_now(:second)
-      changeset |> put_change(:terms_accepted_at, now) |> put_change(:adult_declared_at, now)
-    else
-      changeset
-    end
+    if Map.has_key?(attrs, "role") or Map.has_key?(attrs, :role),
+      do: add_error(changeset, :base, "No puedes elegir un rol"),
+      else: changeset
   end
 
   @doc """

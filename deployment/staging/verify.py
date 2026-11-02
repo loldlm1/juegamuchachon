@@ -143,8 +143,9 @@ def main():
 
     code, headers, registration = fetch("/users/register")
     assert code == 200
-    for text in ["Crear cuenta", "Acepto los términos", "Declaro que tengo 18 años o más"]:
+    for text in ["Crear cuenta", "Acepto los términos", "Leer términos de uso"]:
         assert text in registration
+    assert "Declaro que tengo 18 años o más" not in registration
     cookies = SimpleCookie()
     for header in headers.get_all("Set-Cookie", []):
         cookies.load(header)

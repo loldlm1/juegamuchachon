@@ -25,7 +25,6 @@ defmodule Juegamuchachon.Benchmarks.VerificationSnapshotTest do
                 email: "acceptance-#{name}-#{id}@example.test",
                 username: "#{name}_#{String.slice(id, 0, 8)}",
                 accept_terms: true,
-                adult_declaration: true,
                 terms_version: Accounts.User.terms_version()
               })
 

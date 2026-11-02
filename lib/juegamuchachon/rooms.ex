@@ -594,7 +594,6 @@ defmodule Juegamuchachon.Rooms do
 
   defp reconcile_locked(room, extra_users) do
     now = Clock.utc_now()
-    terms = Accounts.User.terms_version()
 
     stale =
       from c in Connection,
@@ -608,9 +607,8 @@ defmodule Juegamuchachon.Rooms do
           p.room_id == ^room.id and
             (c.expires_at <= ^now or is_nil(t.id) or t.context != "session" or
                t.inserted_at <= ^DateTime.add(now, -14 * 86400, :second) or is_nil(u.confirmed_at) or
-               is_nil(u.terms_accepted_at) or is_nil(u.adult_declared_at) or is_nil(u.username) or
-               is_nil(u.terms_version) or
-               u.terms_version != ^terms or u.id != p.user_id),
+               is_nil(u.terms_accepted_at) or is_nil(u.username) or
+               is_nil(u.terms_version) or u.terms_version == "" or u.id != p.user_id),
         select: c.id
 
     Repo.delete_all(from c in Connection, where: c.id in subquery(stale))

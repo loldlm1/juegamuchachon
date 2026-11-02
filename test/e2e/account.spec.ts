@@ -68,15 +68,20 @@ async function registerAndConfirm(page: Page, email: string) {
   await waitForLiveView(page);
 
   const terms = page.getByLabel('Acepto los términos', { exact: true });
-  const adult = page.getByLabel('Declaro que tengo 18 años o más', { exact: true });
 
   await expect(terms).not.toBeChecked();
-  await expect(adult).not.toBeChecked();
-  await expect(page.locator('input[name="user[terms_version]"]')).toHaveValue('2026-11-01');
+  await expect(page.locator('#registration_form input[type=checkbox]')).toHaveCount(1);
+  await expect(page.locator('input[name="user[terms_version]"]')).toHaveValue('2026-11-02');
+  const termsPagePromise = page.context().waitForEvent('page');
+  await page.getByRole('link', { name: 'Leer términos de uso', exact: true }).click();
+  const termsPage = await termsPagePromise;
+  await expect(termsPage.getByRole('heading', { name: 'Términos de uso', exact: true })).toBeVisible();
+  await expect(termsPage.getByRole('main')).toContainText('sin valor monetario');
+  await expect(termsPage.getByRole('main')).not.toContainText('declaras que tienes 18');
+  await termsPage.close();
   await page.getByLabel('Nombre de usuario', { exact: true }).fill(`player_${randomUUID().replaceAll('-', '').slice(0, 13)}`);
   await page.getByLabel('Correo electrónico', { exact: true }).fill(email);
   await terms.check();
-  await adult.check();
   await page.getByRole('button', { name: 'Crear cuenta', exact: true }).click();
 
   await expect(page).toHaveURL(/\/users\/log-in$/);
