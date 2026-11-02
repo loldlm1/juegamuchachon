@@ -109,7 +109,10 @@ defmodule JuegamuchachonWeb.AdminAuth do
       end
 
     socket
-    |> Phoenix.LiveView.put_flash(:error, "Confirma tu acceso de administración para continuar.")
+    |> JuegamuchachonWeb.Notices.put_flash(
+      :error,
+      "Confirma tu acceso de administración para continuar."
+    )
     |> Phoenix.LiveView.redirect(to: destination)
   end
 end

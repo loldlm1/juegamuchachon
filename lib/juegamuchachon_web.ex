@@ -53,6 +53,9 @@ defmodule JuegamuchachonWeb do
       # LiveView's debug mount logger includes the raw session map. Keep
       # telemetry, but never emit authentication credentials to logs.
       use Phoenix.LiveView, log: false
+      import Phoenix.LiveView, except: [put_flash: 3]
+      import JuegamuchachonWeb.Notices, only: [put_flash: 3]
+      on_mount JuegamuchachonWeb.Notices
 
       unquote(html_helpers())
     end

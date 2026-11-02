@@ -26,6 +26,9 @@ defmodule JuegamuchachonWeb.AccountGuards do
     end
   end
 
+  # UI-only dismissal is validated by the shared notice hook after these guards.
+  defp guard_event("dismiss_notice", _params, socket), do: {:cont, socket}
+
   defp guard_event(event, %{"user" => attrs}, socket) when event in @events and is_map(attrs) do
     bounded? =
       map_size(attrs) <= 12 and
@@ -65,5 +68,7 @@ defmodule JuegamuchachonWeb.AccountGuards do
   end
 
   defp guard_event(_event, _params, socket), do: reject(socket, "Solicitud inválida.")
-  defp reject(socket, message), do: {:halt, Phoenix.LiveView.put_flash(socket, :error, message)}
+
+  defp reject(socket, message),
+    do: {:halt, JuegamuchachonWeb.Notices.put_flash(socket, :error, message)}
 end
