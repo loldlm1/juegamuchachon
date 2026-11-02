@@ -104,7 +104,7 @@ defmodule Juegamuchachon.Admin.Inspection do
 
   defp search_params(params) when is_map(params) do
     with q when is_binary(q) and byte_size(q) <= 640 <- Map.get(params, "q", ""),
-         true <- String.valid?(q) and String.length(q) <= 160,
+         true <- String.valid?(q) and not String.contains?(q, <<0>>) and String.length(q) <= 160,
          {:ok, after_id} <- cursor(Map.get(params, "after")) do
       {:ok, String.trim(q), after_id}
     else

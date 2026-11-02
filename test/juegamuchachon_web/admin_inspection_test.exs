@@ -241,6 +241,7 @@ defmodule JuegamuchachonWeb.AdminInspectionTest do
 
     for params <- [
           %{"q" => String.duplicate("a", 641)},
+          %{"q" => "private" <> <<0>> <> "account"},
           %{"q" => ["name"]},
           %{"after" => "-1"},
           %{"after" => "9223372036854775808"},
@@ -250,6 +251,10 @@ defmodule JuegamuchachonWeb.AdminInspectionTest do
       assert has_element?(view, "#users-error", "Búsqueda inválida")
       refute has_element?(view, "#admin-users tbody tr")
     end
+
+    {:ok, connected, _} = live(owner.conn, "/admin/usuarios")
+    render_submit(connected, "search", %{"q" => "private" <> <<0>> <> "account"})
+    assert has_element?(connected, "#users-error", "Búsqueda inválida")
 
     for id <- ["not-an-id", "0", "9223372036854775808", "99999999"] do
       assert get(owner.conn, "/admin/usuarios/#{id}") |> html_response(200) =~
