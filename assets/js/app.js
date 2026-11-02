@@ -26,6 +26,7 @@ import {hooks as colocatedHooks} from "phoenix-colocated/juegamuchachon"
 import topbar from "../vendor/topbar"
 import {initPractice} from "./practice"
 import {initGame} from "./game"
+import {initNotices} from "./notices"
 
 initPractice()
 initGame()
@@ -36,6 +37,8 @@ const liveSocket = new LiveSocket("/live", Socket, {
   params: {_csrf_token: csrfToken},
   hooks: {...colocatedHooks},
 })
+
+initNotices(liveSocket)
 
 // Show progress bar on live navigation and form submits
 topbar.config({barColors: {0: "#29d"}, shadowColor: "rgba(0, 0, 0, .3)"})

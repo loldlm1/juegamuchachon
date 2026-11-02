@@ -40,11 +40,12 @@ defmodule JuegamuchachonWeb.Layouts do
 
   def flash_group(assigns) do
     ~H"""
-    <div id={@id} aria-live="polite">
+    <div id={@id}>
       <.flash kind={:info} flash={@flash} />
       <.flash kind={:error} flash={@flash} />
       <.flash
         id="client-error"
+        dismissible={false}
         kind={:error}
         title="Se perdió la conexión"
         phx-disconnected={
@@ -60,6 +61,7 @@ defmodule JuegamuchachonWeb.Layouts do
       </.flash>
       <.flash
         id="server-error"
+        dismissible={false}
         kind={:error}
         title="Ocurrió un error"
         phx-disconnected={
