@@ -83,13 +83,7 @@ defmodule Juegamuchachon.Settlements do
       gross = length(ps) * room.entry_minor
       fee = div(gross * room.fee_basis_points, 10_000)
       pool = gross - fee
-      quotient = div(pool, length(ps))
-      remainder = rem(pool, length(ps))
-
-      awards =
-        ps
-        |> Enum.with_index()
-        |> Enum.map(fn {p, index} -> {p, quotient + if(index < remainder, do: 1, else: 0)} end)
+      {awards, house_fees} = distribution(match, ps, pool, fee, room.entry_minor)
 
       if map_size(wallets) == length(ps) and
            Enum.all?(awards, fn {p, prize} ->
@@ -100,11 +94,52 @@ defmodule Juegamuchachon.Settlements do
            end),
          do:
            {:ok,
-            %{room: room, awards: awards, wallets: wallets, gross: gross, fee: fee, pool: pool}},
+            %{
+              room: room,
+              awards: awards,
+              house_fees: house_fees,
+              wallets: wallets,
+              gross: gross,
+              fee: fee,
+              pool: pool
+            }},
          else: {:error, :invalid_capacity}
     else
       _ -> {:error, :invalid_outcome}
     end
+  end
+
+  defp distribution(%{contract: %{"payout_version" => "fixture-equal-v1"}}, ps, pool, _fee, entry) do
+    prizes = shares(pool, ps)
+    awards = Enum.map(ps, &{&1, prizes[&1.user_id]})
+    {awards, Map.new(awards, fn {p, prize} -> {p.user_id, entry - prize} end)}
+  end
+
+  defp distribution(
+         %{contract: %{"payout_version" => "fixture-highest-score-v1"}, outcome: outcome},
+         ps,
+         pool,
+         fee,
+         _entry
+       ) do
+    highest = outcome["players"] |> Enum.map(& &1["score"]) |> Enum.max()
+
+    winners =
+      outcome["players"] |> Enum.filter(&(&1["score"] == highest)) |> MapSet.new(& &1["user_id"])
+
+    prizes = shares(pool, Enum.filter(ps, &MapSet.member?(winners, &1.user_id)))
+    {Enum.map(ps, &{&1, Map.get(prizes, &1.user_id, 0)}), shares(fee, ps)}
+  end
+
+  # Participants are ordered by ascending account ID in entries/1. This same
+  # stable order assigns residual hundredths; display rank never breaks a tie.
+  defp shares(amount, ps) do
+    quotient = div(amount, length(ps))
+    remainder = rem(amount, length(ps))
+
+    ps
+    |> Enum.with_index()
+    |> Map.new(fn {p, i} -> {p.user_id, quotient + if(i < remainder, do: 1, else: 0)} end)
   end
 
   @doc false
@@ -160,7 +195,7 @@ defmodule Juegamuchachon.Settlements do
     players =
       Enum.map(plan.awards, fn {p, prize} ->
         id = Ecto.UUID.generate()
-        fee_share = plan.room.entry_minor - prize
+        fee_share = plan.house_fees[p.user_id]
 
         Repo.insert!(%Operation{
           id: id,
@@ -172,7 +207,7 @@ defmodule Juegamuchachon.Settlements do
         })
 
         legs = [
-          {"match:#{match.id}:pot", -plan.room.entry_minor},
+          {"match:#{match.id}:pot", -(prize + fee_share)},
           {"user:#{p.user_id}:available", prize},
           {"system:test_house_fee", fee_share}
         ]
@@ -209,9 +244,9 @@ defmodule Juegamuchachon.Settlements do
           "operation_id" => id,
           "entry_minor" => plan.room.entry_minor,
           "prize_minor" => prize,
-          "net_minor" => prize - plan.room.entry_minor,
-          "fee_share_minor" => fee_share
+          "net_minor" => prize - plan.room.entry_minor
         }
+        |> Map.put(if(legacy?(match), do: "fee_share_minor", else: "house_fee_minor"), fee_share)
       end)
 
     ids = Enum.map(plan.awards, fn {p, _} -> p.id end)
@@ -219,7 +254,7 @@ defmodule Juegamuchachon.Settlements do
     Repo.update!(Ecto.Changeset.change(plan.room, status: "finished", countdown_deadline: nil))
 
     receipt = %{
-      "version" => 1,
+      "version" => if(legacy?(match), do: 1, else: 2),
       "decision" => "settled",
       "payout_version" => match.contract["payout_version"],
       "rules_version" => match.contract["rules_version"],
@@ -242,6 +277,8 @@ defmodule Juegamuchachon.Settlements do
       )
     )
   end
+
+  defp legacy?(match), do: match.contract["payout_version"] == "fixture-equal-v1"
 
   @doc "Read-only owner result; reading cannot initiate settlement."
   def result(%Scope{user: %{id: user_id}}, id) do

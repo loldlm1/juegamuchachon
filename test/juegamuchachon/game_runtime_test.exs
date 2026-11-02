@@ -50,7 +50,7 @@ defmodule Juegamuchachon.GameRuntimeTest do
     assert Enum.sort(Enum.map(outcome["players"], & &1["user_id"])) ==
              Enum.sort(Enum.map(actors, & &1.user.id))
 
-    assert outcome["payout_version"] == "fixture-equal-v1"
+    assert outcome["payout_version"] == "fixture-highest-score-v1"
     assert {:ok, ^saved} = Games.save_outcome(match.id, saved.runtime_instance_id, outcome)
 
     assert {:error, :invalid_outcome} =
@@ -217,7 +217,7 @@ defmodule Juegamuchachon.GameRuntimeTest do
 
   test "runtime contracts whitelist actual rule and fee versions", %{room: room} do
     assert {:ok, contract} = Games.Contracts.freeze(room)
-    assert contract["payout_version"] == "fixture-equal-v1"
+    assert contract["payout_version"] == "fixture-highest-score-v1"
 
     for field <- [:rules_version, :fee_version, :game_key] do
       assert {:error, :unsupported_contract} =
