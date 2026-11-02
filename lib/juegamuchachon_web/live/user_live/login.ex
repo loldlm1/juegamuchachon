@@ -102,15 +102,37 @@ defmodule JuegamuchachonWeb.UserLive.Login do
   end
 
   def handle_event("submit_magic", %{"user" => %{"email" => email}}, socket) do
+    config = Application.get_env(:juegamuchachon, Juegamuchachon.Mailer, [])
+
+    deadline =
+      if config[:adapter] == Juegamuchachon.Mail.SMTP do
+        window = min(config[:delivery_timeout] || 10_000, 10_000)
+        System.monotonic_time(:millisecond) + window
+      end
+
     if user = Accounts.get_user_by_email(email) do
-      Accounts.deliver_login_instructions(
-        user,
-        &url(~p"/users/log-in/#{&1}")
-      )
+      remaining = if deadline, do: max(deadline - System.monotonic_time(:millisecond), 0)
+
+      unless remaining == 0 do
+        options = if deadline, do: [delivery_deadline: deadline], else: []
+
+        Accounts.deliver_login_instructions(
+          user,
+          &url(~p"/users/log-in/#{&1}"),
+          options
+        )
+      end
+    end
+
+    if deadline do
+      # Real SMTP must not expose account existence through provider latency.
+      # Lookup, delivery and padding share one bounded public response window.
+      Process.sleep(max(deadline - System.monotonic_time(:millisecond), 0))
     end
 
     info =
-      "Si tu correo está registrado, recibirás un enlace para acceder o recuperar tu cuenta."
+      "Si tu correo está registrado, puedes recibir un enlace para acceder o recuperar tu cuenta. " <>
+        "Si no llega, vuelve a intentarlo más tarde."
 
     {:noreply,
      socket

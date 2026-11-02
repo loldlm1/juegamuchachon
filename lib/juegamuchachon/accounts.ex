@@ -271,18 +271,35 @@ defmodule Juegamuchachon.Accounts do
       when is_function(update_email_url_fun, 1) do
     {encoded_token, user_token} = UserToken.build_email_token(user, "change:#{current_email}")
 
-    Repo.insert!(user_token)
-    UserNotifier.deliver_update_email_instructions(user, update_email_url_fun.(encoded_token))
+    deliver_email_token(user_token, fn ->
+      UserNotifier.deliver_update_email_instructions(user, update_email_url_fun.(encoded_token))
+    end)
   end
 
   @doc """
   Delivers the magic link login instructions to the given user.
   """
-  def deliver_login_instructions(%User{} = user, magic_link_url_fun)
+  def deliver_login_instructions(%User{} = user, magic_link_url_fun, options \\ [])
       when is_function(magic_link_url_fun, 1) do
     {encoded_token, user_token} = UserToken.build_email_token(user, "login")
-    Repo.insert!(user_token)
-    UserNotifier.deliver_login_instructions(user, magic_link_url_fun.(encoded_token))
+
+    deliver_email_token(user_token, fn ->
+      UserNotifier.deliver_login_instructions(user, magic_link_url_fun.(encoded_token), options)
+    end)
+  end
+
+  defp deliver_email_token(user_token, deliver) do
+    token = Repo.insert!(user_token)
+
+    case deliver.() do
+      {:ok, _email} = result ->
+        result
+
+      {:error, _reason} = error ->
+        # Confirmation/recovery can consume the token while SMTP is pending.
+        Repo.delete_all(from(user_token in UserToken, where: user_token.id == ^token.id))
+        error
+    end
   end
 
   @doc """

@@ -118,14 +118,23 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
     if Accounts.sudo_mode?(user) do
       case Accounts.change_user_email(user, user_params) do
         %{valid?: true} = changeset ->
-          Accounts.deliver_user_update_email_instructions(
-            Ecto.Changeset.apply_action!(changeset, :insert),
-            user.email,
-            &url(~p"/users/settings/confirm-email/#{&1}")
-          )
+          case Accounts.deliver_user_update_email_instructions(
+                 Ecto.Changeset.apply_action!(changeset, :insert),
+                 user.email,
+                 &url(~p"/users/settings/confirm-email/#{&1}")
+               ) do
+            {:ok, _} ->
+              {:noreply,
+               socket
+               |> clear_flash(:error)
+               |> put_flash(:info, "Enviamos un enlace de confirmación al nuevo correo.")}
 
-          info = "Enviamos un enlace de confirmación al nuevo correo."
-          {:noreply, socket |> put_flash(:info, info)}
+            {:error, _} ->
+              {:noreply,
+               socket
+               |> clear_flash(:info)
+               |> put_flash(:error, "No pudimos enviar el correo. Vuelve a intentarlo más tarde.")}
+          end
 
         changeset ->
           {:noreply, assign(socket, :email_form, to_form(changeset, action: :insert))}

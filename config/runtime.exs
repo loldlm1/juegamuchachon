@@ -110,12 +110,14 @@ if config_env() == :prod do
     check_origin: ["https://#{host}"],
     http: [ip: {0, 0, 0, 0}],
     secret_key_base: secret_key_base
-
-  # External delivery was deferred explicitly. This private memory adapter is
-  # not an external inbox, and release builds expose no development mailbox.
-  config :juegamuchachon, Juegamuchachon.Mailer, adapter: Swoosh.Adapters.Local
-  config :swoosh, local: true, api_client: false
 end
+
+# Real delivery is an explicit runtime opt-in. Tests always retain Test; private
+# fixture/benchmark commands continue to require the direct Local/Test adapters.
+mail = Juegamuchachon.Mail.Configuration.build(environment)
+config :juegamuchachon, Juegamuchachon.Mailer, mail.mailer
+config :juegamuchachon, :mail_from, mail.from
+config :swoosh, local: mail.mailer[:adapter] == Swoosh.Adapters.Local, api_client: false
 
 # MFA secret encryption is independent of session signing and requires a separate
 # environment-specific 32-byte key. Never print the configured value on failure.

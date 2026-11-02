@@ -72,18 +72,32 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
   def handle_event("save", %{"user" => user_params}, socket) do
     case Accounts.register_user(user_params) do
       {:ok, user} ->
-        {:ok, _} =
+        delivery =
           Accounts.deliver_login_instructions(
             user,
             &url(~p"/users/log-in/#{&1}")
           )
 
+        socket =
+          case delivery do
+            {:ok, _} ->
+              put_flash(
+                socket,
+                :info,
+                "Enviamos un enlace a #{user.email} para confirmar tu cuenta."
+              )
+
+            {:error, _} ->
+              put_flash(
+                socket,
+                :error,
+                "Creamos tu cuenta, pero no pudimos enviar el correo. Solicita un nuevo enlace de acceso."
+              )
+          end
+
         {:noreply,
          socket
-         |> put_flash(
-           :info,
-           "Enviamos un enlace a #{user.email} para confirmar tu cuenta."
-         )
+         |> put_flash(:email, user.email)
          |> push_navigate(to: ~p"/users/log-in")}
 
       {:error, %Ecto.Changeset{} = changeset} ->

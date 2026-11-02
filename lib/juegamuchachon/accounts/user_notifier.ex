@@ -5,17 +5,21 @@ defmodule Juegamuchachon.Accounts.UserNotifier do
   alias Juegamuchachon.Accounts.User
 
   # Delivers the email using the application mailer.
-  defp deliver(recipient, subject, body) do
+  defp deliver(recipient, subject, body, options \\ []) do
     email =
       new()
       |> to(recipient)
-      |> from({"Juegamuchachon", "no-reply@juegamuchachon.invalid"})
+      |> from({"Juegamuchachon", sender()})
       |> subject(subject)
       |> text_body(body)
 
-    with {:ok, _metadata} <- Mailer.deliver(email) do
+    with {:ok, _metadata} <- Mailer.deliver(email, options) do
       {:ok, email}
     end
+  end
+
+  defp sender do
+    Application.get_env(:juegamuchachon, :mail_from, "no-reply@juegamuchachon.invalid")
   end
 
   @doc """
@@ -41,44 +45,54 @@ defmodule Juegamuchachon.Accounts.UserNotifier do
   @doc """
   Deliver instructions to log in with a magic link.
   """
-  def deliver_login_instructions(user, url) do
+  def deliver_login_instructions(user, url, options \\ []) do
     case user do
-      %User{confirmed_at: nil} -> deliver_confirmation_instructions(user, url)
-      _ -> deliver_magic_link_instructions(user, url)
+      %User{confirmed_at: nil} -> deliver_confirmation_instructions(user, url, options)
+      _ -> deliver_magic_link_instructions(user, url, options)
     end
   end
 
-  defp deliver_magic_link_instructions(user, url) do
-    deliver(user.email, "Accede o recupera tu cuenta", """
+  defp deliver_magic_link_instructions(user, url, options) do
+    deliver(
+      user.email,
+      "Accede o recupera tu cuenta",
+      """
 
-    ==============================
+      ==============================
 
-    Hola #{user.email},
+      Hola #{user.email},
 
-    Para acceder o recuperar tu cuenta, abre este enlace (caduca en 15 minutos):
+      Para acceder o recuperar tu cuenta, abre este enlace (caduca en 15 minutos):
 
-    #{url}
+      #{url}
 
-    Si no solicitaste este acceso, ignora este mensaje.
+      Si no solicitaste este acceso, ignora este mensaje.
 
-    ==============================
-    """)
+      ==============================
+      """,
+      options
+    )
   end
 
-  defp deliver_confirmation_instructions(user, url) do
-    deliver(user.email, "Confirma tu cuenta", """
+  defp deliver_confirmation_instructions(user, url, options) do
+    deliver(
+      user.email,
+      "Confirma tu cuenta",
+      """
 
-    ==============================
+      ==============================
 
-    Hola #{user.email},
+      Hola #{user.email},
 
-    Para confirmar tu cuenta, abre este enlace (caduca en 15 minutos):
+      Para confirmar tu cuenta, abre este enlace (caduca en 15 minutos):
 
-    #{url}
+      #{url}
 
-    Si no creaste esta cuenta, ignora este mensaje.
+      Si no creaste esta cuenta, ignora este mensaje.
 
-    ==============================
-    """)
+      ==============================
+      """,
+      options
+    )
   end
 end
