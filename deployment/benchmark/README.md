@@ -4,7 +4,7 @@ This measures the platform with a finite internal fixture. It does not establish
 
 ## Execution boundary
 
-Source checks and the reduced loopback smoke are separate from staging acceptance. Complete T10/T15 integration and T17 compatible A/B build, drain and rollback checks before staging load. Identify the final source, image **config digest**, archive hash and intended app/database/gateway caps from that handoff. A config digest is not a registry RepoDigest.
+Source checks and the reduced loopback smoke are separate from staging acceptance. Complete T10/T15 integration and T17 compatible A/B build, drain and rollback checks before staging load. Identify the final source, **loaded image ID**, distinct **OCI config digest**, archive hash and intended app/database/gateway caps from that handoff. A config digest is not a registry RepoDigest.
 
 Keep `RELEASE_DISTRIBUTION=none`. `operator.sh` uses a private release `eval` process with Repo, PubSub, RateLimit and dependency applications only. It never starts the application, Endpoint, boot recovery, game/room managers or financial workers. The live VM continues to own all runtime/recovery decisions. There is no public debug, fixture-administration, winner or metrics route. Production refuses both benchmark gates even if flags are copied.
 
@@ -12,7 +12,7 @@ The staging window uses exactly two rooms with twelve seats, entry 1000 minor un
 
 ## Flags and private inputs
 
-After T17 fixtures are terminal and cleaned, start a **fresh app VM** with a fresh UUID and these extra staging environment values on the same tested image:
+Before overriding the run flags, record the exact prior values and whether each was present for `BENCHMARK_ENABLED`, `BENCHMARK_FIXTURES_ENABLED` and `BENCHMARK_RUN_ID`, with collection off. After T17 fixtures are terminal and cleaned, start a **fresh app VM** with a fresh UUID and these extra staging environment values on the same tested image:
 
 ```
 BENCHMARK_ENABLED=true
@@ -22,7 +22,7 @@ ROOMS_FIXTURE_ENABLED=true
 GAME_RUNTIME_ENABLED=true
 ```
 
-Keep the normal room, payment, settlement and recovery workers enabled in the live VM. Keep all resource caps unchanged: app 512 MiB / 1 CPU, PostgreSQL 384 MiB / 0.5 CPU, gateway 96 MiB / 0.25 CPU. Retain the exact trusted gateway address, private app/DB ports, HTTPS, Basic access, separate staging credentials and dormant production. The collector has a ten-minute window and two match slots; the driver refuses an inactive/wrong run or previously used cohort. Disable both benchmark flags after terminal cleanup using the normal drain/restart procedure.
+Keep the normal room, payment, settlement and recovery workers enabled in the live VM. Keep all resource caps unchanged: app 512 MiB / 1 CPU, PostgreSQL 384 MiB / 0.5 CPU, gateway 96 MiB / 0.25 CPU. Retain the exact trusted gateway address, private app/DB ports, HTTPS, Basic access, separate staging credentials and dormant production. The collector has a 600-second window from fresh VM startup and two match slots; the driver refuses an inactive/wrong run or previously used cohort. The separate 900-second off-host driver watchdog does not extend this window or the host reader's maximum 300-second capture. After terminal cleanup, restore the recorded three-flag state through the normal drain/restart procedure, with collection off. Retain the private fixture gate only for a subsequent authorized T20 journey; that handoff can require its prior value to remain true.
 
 The fixed numeric snapshot is `/tmp/jm-benchmark-metrics.json` (mode 600, at most 64 KiB, atomic replacement, no history). It lives on the app's existing private tmpfs. It has no credentials, query text, parameters or player financial rows. Normal application logging remains bounded by the existing deployment.
 
@@ -42,11 +42,18 @@ export BENCHMARK_ORIGIN=https://juegamuchachon-staging.duckdns.org
 export BENCHMARK_MANIFEST=/private/path/actors.json
 export BENCHMARK_ACCESS=/private/path/access.json
 export BENCHMARK_REPORT=/private/path/driver-result.json
-python3 deployment/benchmark/sampler.py --run-id "$BENCHMARK_RUN_ID" \
-  --seconds 240 --output /private/path/host-samples.jsonl &
-node deployment/benchmark/driver.mjs
-wait
+timeout --kill-after=30s 900s node deployment/benchmark/driver.mjs
 ```
+
+Allow for WAN setup: fifty serial normal logins and twenty-six genuine lobby connections can take roughly 300 seconds before gameplay. An optional separate 300-second setup capture may start alongside the driver, but it cannot serve as the sole measurement capture. In a second terminal, export the same `BENCHMARK_RUN_ID` and start a fresh measurement reader no later than the driver's `setup_progress` marker for 40 completed `account_logins`:
+
+```sh
+# Use the same run UUID and a new private output path for every capture.
+python3 deployment/benchmark/sampler.py --run-id "$BENCHMARK_RUN_ID" \
+  --seconds 300 --output /private/path/measurement-host-samples.jsonl
+```
+
+Before games start, validate the flushed header's schema/run UUID, loaded image identities and fixed service caps, then the first numeric sample's timestamp and matching runtime run UUID. A running sampler process alone is insufficient. Leave enough reader time to cover the complete measured interval plus the recorded clock-alignment uncertainty on both ends. If setup consumes that budget, renew the reader with a fresh output before gameplay; a capture started after measurement begins cannot repair missing coverage. If the collector's 600-second window cannot cover gameplay and terminal readback, finish/clean any finite games, drain normally, then restart a fresh app VM/run UUID and repeat. Do not reset a live collector or accept a partial window. The watchdog bounds the off-host process only; expiration never authorizes a forced game outcome or skipped terminal cleanup.
 
 These are operator instructions, not evidence that staging execution has occurred. The sampler records Docker container `.Image` as `loaded_image_id` (the OCI manifest image ID on the pinned Docker29 target); the distinct OCI config digest remains in the immutable artifact manifest. The sampler is a strict-host, read-only SSH process on the generator; its remote reader samples host counters and only containers labeled for the staging app/database/gateway. It refuses changed resource caps. It does not inspect container environment variables, query text, production databases, backups, other services or enable PostgreSQL extensions/I/O timing.
 
@@ -64,7 +71,7 @@ Collector duration fields ending `_us` use microseconds; `_bytes` use bytes and 
 
 Driver input RTT uses one clock from send to matching ACK. Snapshot arrival gaps are not one-way delay or FPS. The report also records Node CPU, event-loop delay, RSS and browser process-tree cumulative CPU/RSS (RSS sums include shared pages), so generator saturation is visible. Host CPU separates steal/iowait and excludes double-counted guest ticks. Container cgroup counters expose CPU usage/throttling, memory current/peak/events and interface bytes; they include sampler overhead. Interface bytes include protocol/TLS/proxy overhead at that layer and must not be added across interfaces as unique application traffic. Ecto retains numeric total/query/decode/queue timings and an error counter, without SQL or parameters; optional numeric PG activity includes the sampler query itself. PostgreSQL I/O timing remains explicitly unavailable unless already enabled independently.
 
-The driver closes its sockets/pages and deletes only exact owned terminal fixture rows/private actor input. Cleanup refuses running/pending matches rather than forcing an outcome. On an early failure let normal finite games finish, inspect the private report, then invoke `operator.sh cleanup <UUID>`. Preserve numeric evidence, delete the off-host actor copy, and restore the prior benchmark flags through the normal staging drain procedure. Never prune unrelated volumes/images or data.
+The driver closes its sockets/pages and deletes only exact owned terminal fixture rows/private actor input. Cleanup refuses running/pending matches rather than forcing an outcome. On an early failure let normal finite games finish, inspect the private report, then invoke `operator.sh cleanup <UUID>`. Preserve numeric evidence, delete the off-host actor copy, and restore the exact recorded values/presence of the three benchmark flags through the normal staging drain procedure, with collection off. Keep the private fixture gate only for a subsequent authorized T20 journey. Normally leave both modes closed, app/database stopped and gateway healthy when unused. Never prune unrelated volumes/images or data.
 
 ## Local checks
 
@@ -82,7 +89,7 @@ After the driver and host reader finish, analyze their private numeric receipts 
 
 ```sh
 python3 deployment/benchmark/analyze.py /private/path/driver-result.json \
-  /private/path/host-samples.jsonl /private/path/new-analysis.json
+  /private/path/measurement-host-samples.jsonl /private/path/new-analysis.json
 ```
 
 The output path must be new; the analyzer writes it mode600. It makes no network, SSH or Docker calls. Failed/wrong runs, missing outer capture coverage, unavailable clock alignment, inconsistent histogram counts/sums and reset counters fail closed. Host capture must begin before the earliest possible measured start and end after the latest possible measured end under the recorded clock uncertainty; beginning capture only after `measurement_started` is too late. The strict inner interval uses server sample/export timestamps after excluding that uncertainty.
