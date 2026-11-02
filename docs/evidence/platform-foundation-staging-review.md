@@ -33,7 +33,7 @@ Balances are non-purchasable and nonredeemable test units. Real money, external 
 | Dependency checks | Hex reports no advisory/retired dependency; npm audit reports zero vulnerabilities in 70 dependencies |
 | Staging HTTPS/isolation | Trusted public TLS, protected staging, secure host-only sessions, exact proxy trust, forged-header quotas and gateway error-log privacy pass |
 | Release/drain/rollback | Actual A2→B→A2→B, canonical 90-second drain, newest account/MFA/payment data, original-identity replay, bounded image retention and scoped cleanup pass; [durable release receipt](platform-foundation-staging-release.json) |
-| Final fixture workload | Pending actual T19 acceptance; setup-only attempts establish no capacity |
+| Final fixture workload | Accepted on exact B:40 sampled24+26 overlaps over82.394s, full host capture, two normal settlements and scoped cleanup; [numeric receipt](platform-foundation-staging-workload.json) and [compressed host capture](platform-foundation-staging-workload-host.jsonl.gz) |
 | Assembled workflow and final artifact restore | Pending actual T20 acceptance |
 
 Focused source, real PostgreSQL contention, browser and failure tests remain in the [detailed evidence](platform-foundation.md). Coverage percentages for the application and native operation/harness tools are recorded separately; an actual staging drill does not silently raise measured source coverage.
