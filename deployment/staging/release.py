@@ -30,6 +30,15 @@ DIGEST = re.compile(r'sha256:[0-9a-f]{64}\Z')
 MIGRATION = re.compile(r'[0-9]{14}_[a-z0-9_]+\.exs\Z')
 CHECKS = {'https', 'access', 'accounts_mfa', 'financial_replay', 'compatibility'}
 
+# Format two permits this one reviewed forward-only expansion. The source hash
+# is bound before admission; it is never a general migration-mismatch override.
+PENDING_OWNER_EXPANSION = {
+    'kind': 'pending_owner_declarations_v1',
+    'base_schema_sha256': 'd6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd',
+    'migration': '20261102060000_allow_pending_owner_declarations.exs',
+    'migration_sha256': 'e38688e2df8c86f403d35af56fa0e2b67ef5f914de79224c9da08c1ffc31ee06',
+}
+
 
 class ReleaseError(Exception):
     """Non-sensitive operator failure code; subprocess stderr is never copied."""
@@ -75,16 +84,25 @@ def validate_manifest(value):
 
 def validate_contract(value):
     try:
-        if value['format'] != 1 or value['environment'] != 'staging' or not REV.fullmatch(value['security_floor_revision']): raise ValueError()
+        if type(value['format']) is not int or value['format'] not in [1, 2] or value['environment'] != 'staging' or not REV.fullmatch(value['security_floor_revision']): raise ValueError()
         if not SHA.fullmatch(value['evidence_sha256']) or schema_hash(value['schema_migrations']) != value['schema_sha256']: raise ValueError()
         if not isinstance(value['artifacts'], list) or not 2 <= len(value['artifacts']) <= 4: raise ValueError()
-        identities = []; revisions = []
+        schemas = [value['schema_migrations']]
+        if value['format'] == 2:
+            expansion = value['migration_expansion']
+            if expansion != PENDING_OWNER_EXPANSION or not SHA.fullmatch(expansion['migration_sha256']): raise ValueError()
+            base = dict(value['schema_migrations'])
+            if base.pop(expansion['migration'], None) != expansion['migration_sha256'] or schema_hash(base) != expansion['base_schema_sha256']: raise ValueError()
+            schemas.append(base)
+        identities = []; revisions = []; seen_schemas = set()
         for manifest in value['artifacts']:
             validate_manifest(manifest)
-            if manifest['schema_sha256'] != value['schema_sha256'] or manifest['schema_migrations'] != value['schema_migrations']: raise ValueError()
+            if manifest['schema_migrations'] not in schemas: raise ValueError()
+            seen_schemas.add(manifest['schema_sha256'])
             identities.append(manifest['docker_image_id'])
             revisions.append(manifest['source_revision'])
         if len(set(identities)) != len(identities) or len(set(revisions)) != len(revisions): raise ValueError()
+        if value['format'] == 2 and seen_schemas != {value['schema_sha256'], PENDING_OWNER_EXPANSION['base_schema_sha256']}: raise ValueError()
     except (KeyError, TypeError, ValueError) as error: raise ReleaseError('invalid_compatibility_contract') from error
     return value
 
@@ -194,7 +212,8 @@ def snapshot_value(data, versions, require_closed=True, allow_uninitialized_sett
         lines = [line[4:] for line in data.decode('ascii').splitlines() if line.startswith('T17:')]
         if len(lines) != 1: raise ValueError()
         value = json.loads(lines[0])
-        if value['database'] != 'juegamuchachon_staging' or value['role'] != 'juegamuchachon_staging' or value['restricted'] is not True or value['versions'] != versions: raise ValueError()
+        accepted = versions if versions and isinstance(versions[0], list) else [versions]
+        if value['database'] != 'juegamuchachon_staging' or value['role'] != 'juegamuchachon_staging' or value['restricted'] is not True or value['versions'] not in accepted: raise ValueError()
         if any(type(value[key]) is not int or value[key] < 0 for key in ['rooms', 'matches', 'participants']): raise ValueError()
         empty = not any(value[key] for key in ['rooms', 'matches', 'participants'])
         settings = value['settings']
@@ -321,6 +340,7 @@ def atomic_json(path, value):
 class Manager:
     def __init__(self, profile, backend, contract):
         self.profile = profile; self.backend = backend; self.contract = validate_contract(contract)
+        if isinstance(backend, DockerBackend): backend.contract = self.contract
 
     def state(self):
         if not self.profile.state_file.exists():
@@ -389,7 +409,7 @@ class Manager:
             self.stop_running(state)
         elif old:
             if hasattr(self.backend, 'ensure_database'): self.backend.ensure_database(old['manifest'])
-            with self.backend.drain_guard(versions(old['manifest'])): pass
+            with self.backend.drain_guard(accepted_versions(old['manifest'], self.contract)): pass
         previous = [item for item in ([old] if old and old['known_good'] else []) + state['previous']
                     if item['manifest']['docker_image_id'] != manifest['docker_image_id']]
         retired = previous[2:] + ([old] if old and not old['known_good'] else [])
@@ -435,11 +455,11 @@ class Manager:
                 self.stop_running(state)
             elif state['current']:
                 if hasattr(self.backend, 'ensure_database'): self.backend.ensure_database(state['current']['manifest'])
-                with self.backend.drain_guard(versions(state['current']['manifest'])): pass
+                with self.backend.drain_guard(accepted_versions(state['current']['manifest'], self.contract)): pass
             self.backend.stop_db(); state['phase'] = 'stopped'; self.save(state)
 
     def stop_running(self, state):
-        with self.backend.drain_guard(versions(state['current']['manifest'])) as guard:
+        with self.backend.drain_guard(accepted_versions(state['current']['manifest'], self.contract)) as guard:
             if guard: guard.ensure_alive()
             try:
                 self.backend.stop_app()
@@ -482,9 +502,19 @@ class Manager:
 def versions(manifest): return sorted(name[:14] for name in manifest['schema_migrations'])
 
 
+def accepted_versions(manifest, contract=None):
+    """Old images can retain the exact reviewed expanded schema, never roll it down."""
+    if contract and contract['format'] == 2:
+        validate_contract(contract)
+        if manifest not in contract['artifacts']: raise ReleaseError('artifact_not_admitted')
+        if manifest['schema_sha256'] == PENDING_OWNER_EXPANSION['base_schema_sha256']:
+            return [versions(manifest), sorted(name[:14] for name in contract['schema_migrations'])]
+    return versions(manifest)
+
+
 class DockerBackend:
     def __init__(self, profile):
-        self.profile = profile; self.guard = None
+        self.profile = profile; self.guard = None; self.contract = None
         self.env = {key: value for key, value in os.environ.items() if not key.startswith('COMPOSE_') and key not in
                     ['APP_IMAGE', 'STAGING_CONFIG_DIR', 'STAGING_DATA_DIR', 'STAGING_GATEWAY_IP', 'STAGING_PROXY_SUBNET', 'DOCKER_CONTEXT', 'DOCKER_TLS_VERIFY', 'DOCKER_CERT_PATH']}
         self.env.update(DOCKER_HOST='unix:///var/run/docker.sock', STAGING_CONFIG_DIR='/etc/juegamuchachon/staging', STAGING_DATA_DIR='/var/lib/juegamuchachon/staging')
@@ -564,7 +594,7 @@ class DockerBackend:
         self.compose(manifest, 'run', '--rm', '--no-deps', 'app', '/app/bin/migrate')
         self.scoped('db', True)
         command = ['docker', 'exec', '-i', self.profile.database, 'psql', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-U', 'juegamuchachon_staging', '-d', 'juegamuchachon_staging']
-        snapshot_value(checked(command, SNAPSHOT.encode(), timeout=10, env=self.env), versions(manifest), require_closed=False, allow_uninitialized_settings=True)
+        snapshot_value(checked(command, SNAPSHOT.encode(), timeout=10, env=self.env), accepted_versions(manifest, self.contract), require_closed=False, allow_uninitialized_settings=True)
         self.compose(manifest, 'up', '-d', '--wait', 'app', 'gateway')
 
     def verify_health(self, manifest):

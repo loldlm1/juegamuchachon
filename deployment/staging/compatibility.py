@@ -12,9 +12,9 @@ import subprocess
 import sys
 
 try:
-    from .release import ReleaseError, REV, MIGRATION, atomic_json, checked, read_json, schema_hash, validate_contract, validate_manifest
+    from .release import ReleaseError, REV, MIGRATION, PENDING_OWNER_EXPANSION, atomic_json, checked, read_json, schema_hash, validate_contract, validate_manifest
 except ImportError:
-    from release import ReleaseError, REV, MIGRATION, atomic_json, checked, read_json, schema_hash, validate_contract, validate_manifest
+    from release import ReleaseError, REV, MIGRATION, PENDING_OWNER_EXPANSION, atomic_json, checked, read_json, schema_hash, validate_contract, validate_manifest
 
 
 def migration_schema(repository, revision):
@@ -34,7 +34,7 @@ def migration_schema(repository, revision):
     return values
 
 
-def prepare(repository, manifests, floor, evidence_path):
+def prepare(repository, manifests, floor, evidence_path, pending_owner_expansion=False):
     if not isinstance(floor, str) or not REV.fullmatch(floor) or not 2 <= len(manifests) <= 4:
         raise ReleaseError('explicit_accepted_floor_and_artifacts_required')
     repository = Path(repository).resolve()
@@ -47,13 +47,22 @@ def prepare(repository, manifests, floor, evidence_path):
         git('merge-base', '--is-ancestor', floor, revision)
         if migration_schema(repository, revision) != manifest['schema_migrations']:
             raise ReleaseError('source_migration_hash_mismatch')
-    schema = values[0]['schema_sha256']
+    selected = values[0]
+    if pending_owner_expansion:
+        selected = next((item for item in values if item['schema_migrations'].get(PENDING_OWNER_EXPANSION['migration']) == PENDING_OWNER_EXPANSION['migration_sha256']), None)
+        if selected is None: raise ReleaseError('reviewed_pending_owner_expansion_required')
+    schema = selected['schema_sha256']
     evidence = read_json(evidence_path)
     if evidence.get('environment') != 'staging' or evidence.get('source_revisions') != [item['source_revision'] for item in values] or evidence.get('schema_sha256') != schema or evidence.get('checks') != {'auth_mfa': True, 'financial_replay': True, 'schema_data': True}:
         raise ReleaseError('complete_actual_local_compatibility_evidence_required')
-    return validate_contract({'format': 1, 'environment': 'staging', 'security_floor_revision': floor,
-        'schema_migrations': values[0]['schema_migrations'], 'schema_sha256': schema,
-        'artifacts': values, 'evidence_sha256': hashlib.sha256(Path(evidence_path).read_bytes()).hexdigest()})
+    contract = {'format': 1, 'environment': 'staging', 'security_floor_revision': floor,
+        'schema_migrations': selected['schema_migrations'], 'schema_sha256': schema,
+        'artifacts': values, 'evidence_sha256': hashlib.sha256(Path(evidence_path).read_bytes()).hexdigest()}
+    if pending_owner_expansion:
+        if evidence.get('migration_expansion') != PENDING_OWNER_EXPANSION:
+            raise ReleaseError('complete_actual_local_compatibility_evidence_required')
+        contract.update(format=2, migration_expansion=PENDING_OWNER_EXPANSION.copy())
+    return validate_contract(contract)
 
 
 def main():
@@ -62,9 +71,10 @@ def main():
     parser.add_argument('--floor', required=True)
     parser.add_argument('--evidence', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--pending-owner-expansion', action='store_true', help='Admit only the reviewed consent expansion with explicit actual-image evidence')
     parser.add_argument('manifests', type=Path, nargs='+')
     args = parser.parse_args()
-    value = prepare(args.repository, args.manifests, args.floor, args.evidence)
+    value = prepare(args.repository, args.manifests, args.floor, args.evidence, pending_owner_expansion=args.pending_owner_expansion)
     atomic_json(args.output, value)
     print(json.dumps({'admitted_revisions': [item['source_revision'] for item in value['artifacts']],
                       'schema_sha256': value['schema_sha256'], 'evidence_sha256': value['evidence_sha256']}))
