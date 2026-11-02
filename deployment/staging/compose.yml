@@ -37,7 +37,7 @@ services:
         format: raw
     environment:
       TRUSTED_PROXY_IP: ${STAGING_GATEWAY_IP:?Set the reviewed exact gateway address}
-    networks: [proxy, database]
+    networks: [proxy, database, mail_egress]
     depends_on:
       db: {condition: service_healthy}
       gateway: {condition: service_healthy}
@@ -97,3 +97,6 @@ networks:
       config:
         - subnet: ${STAGING_PROXY_SUBNET:?Set a validated nonoverlapping private subnet}
   database: {internal: true}
+  # Only the app needs outbound Gmail; DB and gateway never join this bridge.
+  mail_egress:
+    driver: bridge

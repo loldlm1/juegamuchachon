@@ -32,6 +32,9 @@ services:
     env_file:
       - path: /etc/juegamuchachon/staging/app.env
         format: raw
+    # Synthetic restore/acceptance accounts must never contact a real inbox.
+    environment:
+      MAIL_DELIVERY_MODE: fake
     networks: [database]
     depends_on:
       db: {condition: service_healthy}

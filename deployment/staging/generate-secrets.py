@@ -40,6 +40,7 @@ def main():
     write_private(destination / "app.env", "\n".join([
         "APP_ENV=staging", "PHX_HOST=juegamuchachon-staging.duckdns.org",
         "PHX_SERVER=true", "PORT=4000", "POOL_SIZE=5", "RELEASE_DISTRIBUTION=none",
+        "MAIL_DELIVERY_MODE=fake", "MAIL_FROM=juegamuchachon@gmail.com",
         f"DATABASE_URL=ecto://juegamuchachon_staging:{database_password}@db:5432/juegamuchachon_staging",
         "SECRET_KEY_BASE=" + base64.b64encode(secrets.token_bytes(64)).decode(),
         "MFA_ENCRYPTION_KEY=" + base64.b64encode(secrets.token_bytes(32)).decode(),

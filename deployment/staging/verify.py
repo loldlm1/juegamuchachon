@@ -14,6 +14,69 @@ import urllib.parse
 import urllib.request
 
 
+HOST_PROBE = """
+import json, subprocess
+containers = json.loads(subprocess.check_output([
+    'docker', 'inspect', 'juegamuchachon-staging-app-1', 'juegamuchachon-staging-db-1', 'juegamuchachon-staging-gateway-1'
+], text=True))
+app, database, gateway = containers
+proxy_name = 'juegamuchachon-staging_proxy'
+proxy_network = json.loads(subprocess.check_output(['docker', 'network', 'inspect', proxy_name], text=True))[0]
+mail_name = 'juegamuchachon-staging_mail_egress'
+mail_network = json.loads(subprocess.check_output(['docker', 'network', 'inspect', mail_name], text=True))[0]
+database_name = 'juegamuchachon-staging_database'
+database_network = json.loads(subprocess.check_output(['docker', 'network', 'inspect', database_name], text=True))[0]
+app_networks = app['NetworkSettings']['Networks']
+gateway_networks = gateway['NetworkSettings']['Networks']
+gateway_proxy = gateway_networks.get(proxy_name, {})
+configured_proxy = [value.partition('=')[2] for value in app['Config']['Env'] if value.startswith('TRUSTED_PROXY_IP=')]
+listeners = subprocess.check_output([
+    'ss', '-H', '-lnt', '( sport = :4000 or sport = :5432 )'
+], text=True).strip()
+print(json.dumps({
+    'published_ports': {item['Name']: item['HostConfig']['PortBindings'] for item in [app, database]},
+    'private_port_host_listeners': bool(listeners),
+    'database_context': {
+        'internal': database_network['Internal'],
+        'networks': sorted(database['NetworkSettings']['Networks']),
+    },
+    'mail_context': {
+        'configured_mode': [value.partition('=')[2] for value in app['Config']['Env'] if value.startswith('MAIL_DELIVERY_MODE=')],
+        'driver': mail_network['Driver'],
+        'internal': mail_network['Internal'],
+        'members': sorted(endpoint['Name'] for endpoint in (mail_network.get('Containers') or {}).values()),
+        'app_attached': mail_name in app_networks,
+        'database_attached': mail_name in database['NetworkSettings']['Networks'],
+        'gateway_attached': mail_name in gateway_networks,
+    },
+    'proxy_context': {
+        'configured_gateway': configured_proxy,
+        'actual_gateway': gateway_proxy.get('IPAddress'),
+        'pinned_gateway': (gateway_proxy.get('IPAMConfig') or {}).get('IPv4Address'),
+        'internal': proxy_network['Internal'],
+        'shared_networks': sorted(set(app_networks) & set(gateway_networks)),
+        'database_on_proxy': proxy_name in database['NetworkSettings']['Networks'],
+    }
+}))
+"""
+
+
+def validate_host_isolation(host_isolation):
+    assert not host_isolation["private_port_host_listeners"], "A private port has a host listener."
+    assert all(not ports for ports in host_isolation["published_ports"].values()), "An app/database port is published."
+    proxy = host_isolation["proxy_context"]
+    assert proxy["configured_gateway"] == [proxy["actual_gateway"]] and proxy["actual_gateway"], "Proxy trust differs from the real gateway."
+    assert proxy["pinned_gateway"] == proxy["actual_gateway"], "Gateway address is not pinned across replacement."
+    assert proxy["internal"] and proxy["shared_networks"] == ["juegamuchachon-staging_proxy"] and not proxy["database_on_proxy"], "Proxy network isolation differs from the reviewed topology."
+    database = host_isolation["database_context"]
+    assert database["internal"] and database["networks"] == ["juegamuchachon-staging_database"], "Database must remain on its internal-only network."
+    mail = host_isolation["mail_context"]
+    assert mail["configured_mode"] in [["fake"], ["smtp"]], "Mail mode must be explicitly configured."
+    assert mail["driver"] == "bridge" and not mail["internal"], "Mail egress must use its dedicated outbound bridge."
+    assert mail["members"] == ["juegamuchachon-staging-app-1"], "Only the staging app may join mail egress."
+    assert mail["app_attached"] and not mail["database_attached"] and not mail["gateway_attached"], "Mail egress isolation differs from the reviewed topology."
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
@@ -110,44 +173,11 @@ def main():
     # Some network paths acknowledge SYNs even for an unused negative-control
     # port. Always verify the actual host listeners and Docker publications;
     # a successful handshake alone cannot identify an exposed service.
-    host_probe = """
-import json, subprocess
-containers = json.loads(subprocess.check_output([
-    'docker', 'inspect', 'juegamuchachon-staging-app-1', 'juegamuchachon-staging-db-1', 'juegamuchachon-staging-gateway-1'
-], text=True))
-app, database, gateway = containers
-proxy_name = 'juegamuchachon-staging_proxy'
-proxy_network = json.loads(subprocess.check_output(['docker', 'network', 'inspect', proxy_name], text=True))[0]
-app_networks = app['NetworkSettings']['Networks']
-gateway_networks = gateway['NetworkSettings']['Networks']
-gateway_proxy = gateway_networks.get(proxy_name, {})
-configured_proxy = [value.partition('=')[2] for value in app['Config']['Env'] if value.startswith('TRUSTED_PROXY_IP=')]
-listeners = subprocess.check_output([
-    'ss', '-H', '-lnt', '( sport = :4000 or sport = :5432 )'
-], text=True).strip()
-print(json.dumps({
-    'published_ports': {item['Name']: item['HostConfig']['PortBindings'] for item in [app, database]},
-    'private_port_host_listeners': bool(listeners),
-    'proxy_context': {
-        'configured_gateway': configured_proxy,
-        'actual_gateway': gateway_proxy.get('IPAddress'),
-        'pinned_gateway': (gateway_proxy.get('IPAMConfig') or {}).get('IPv4Address'),
-        'internal': proxy_network['Internal'],
-        'shared_networks': sorted(set(app_networks) & set(gateway_networks)),
-        'database_on_proxy': proxy_name in database['NetworkSettings']['Networks'],
-    }
-}))
-"""
     host_isolation = json.loads(subprocess.check_output([
         "ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes",
         "-o", "ForwardAgent=no", "root@82.39.186.45", "python3 -"
-    ], input=host_probe, text=True, timeout=30))
-    assert not host_isolation["private_port_host_listeners"], "A private port has a host listener."
-    assert all(not ports for ports in host_isolation["published_ports"].values()), "An app/database port is published."
-    proxy = host_isolation["proxy_context"]
-    assert proxy["configured_gateway"] == [proxy["actual_gateway"]] and proxy["actual_gateway"], "Proxy trust differs from the real gateway."
-    assert proxy["pinned_gateway"] == proxy["actual_gateway"], "Gateway address is not pinned across replacement."
-    assert proxy["internal"] and proxy["shared_networks"] == ["juegamuchachon-staging_proxy"] and not proxy["database_on_proxy"], "Proxy network isolation differs from the reviewed topology."
+    ], input=HOST_PROBE, text=True, timeout=30))
+    validate_host_isolation(host_isolation)
     if tcp_observations["65534"] == "not connected":
         assert all(tcp_observations[str(port)] == "not connected" for port in [4000, 5432]), "A private port accepts external connections."
 
@@ -164,7 +194,8 @@ print(json.dumps({
         "private_ports": host_isolation,
         "external_tcp_handshake_observations": tcp_observations,
         "tcp_probe_limit": "A connected unused control port makes handshake-only exposure inference inconclusive.",
-        "external_mail_delivery": "deferred; not tested",
+        "configured_mail_mode": host_isolation["mail_context"]["configured_mode"][0],
+        "external_mail_delivery": "not tested by this verifier; requires separate approved-recipient evidence",
     }, indent=2))
 
 
