@@ -7,6 +7,7 @@ import {performance,monitorEventLoopDelay} from 'node:perf_hooks';
 import {setTimeout as delay} from 'node:timers/promises';
 import {GameClient,Histogram,assertOrigin,verifyNativeHeaders} from './protocol.mjs';
 import {primeRoomAdmissions} from './admissions.mjs';
+import {getResponse,readHTML,postForm,requestDiagnostic,requestPolicy} from './requests.mjs';
 
 if(process.version!=='v24.16.0')throw new Error('Use pinned Node v24.16.0');
 function privateJSON(path,max=65536){const s=lstatSync(path);if(!s.isFile()||s.size>max||(s.mode&0o077)!==0)throw new Error('private_input_required');return JSON.parse(readFileSync(path,'utf8'));}
@@ -22,15 +23,15 @@ const authorization=access?'Basic '+Buffer.from(`${access.username}:${access.pas
 const operator=process.env.BENCHMARK_OPERATOR||new URL('./operator.sh',import.meta.url).pathname;
 const output=process.env.BENCHMARK_REPORT||`/tmp/jm-benchmark-driver-${manifest.run_id}.json`;
 const contexts=[],lobbies=[],roomPages=[],clients=[],errors={page:0,console:0,http:0,console_kinds:{dev_live_reload:0,websocket:0,other:0}};
-const report={schema:'jm-benchmark-driver-v1',run_id:manifest.run_id,profile:manifest.profile,origin,kind:'internal-fixture-platform-only',input_hz:5,tick_ms:100,snapshot_ms:200,inactivity_ms:5000,entry_minor:1000,fee_basis_points:1500,payout_version:'fixture-equal-v1',seed:19770311,started_at:new Date().toISOString(),observations:[],setup_counts:{logged_in:0,lobbies_connected:0},errors};
+const report={schema:'jm-benchmark-driver-v1',run_id:manifest.run_id,profile:manifest.profile,origin,kind:'internal-fixture-platform-only',input_hz:5,tick_ms:100,snapshot_ms:200,inactivity_ms:5000,entry_minor:1000,fee_basis_points:1500,payout_version:'fixture-equal-v1',seed:19770311,started_at:new Date().toISOString(),http_request_policy:requestPolicy,observations:[],setup_counts:{logged_in:0,lobbies_connected:0},errors};
 const loop=monitorEventLoopDelay({resolution:20});loop.enable();
 let browser,server,inputTimer,sampleTimer,baselineCPU,baselineTime,measuredStart,seed=report.seed,phase='native_header_probe';
 const execute=promisify(execFile);
 function fixedError(code){throw new Error(code);}
 async function control(command){try{const {stdout:text}=await execute(operator,[command,manifest.run_id],{encoding:'utf8',timeout:60000,maxBuffer:131072});const line=text.split('\n').find(s=>s.startsWith('BENCHMARK_JSON:'));const value=JSON.parse(line?.slice(15));if(value.ok!==true)fixedError('operator_rejected');return value;}catch{fixedError(`operator_${command}_failed`);}}
 function csrf(html,meta=false){if(html.length>1_048_576)fixedError('html_bound');const tags=html.match(meta?/<meta\b[^>]*>/g:/<input\b[^>]*>/g)||[];for(const tag of tags){const attrs=Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(m=>[m[1],m[2]]));if(attrs.name===(meta?'csrf-token':'_csrf_token'))return attrs[meta?'content':'value'];}if(!meta)return csrf(html,true);fixedError('csrf_missing');}
-async function html(context,path){const r=await context.request.get(path);if(!r.ok())fixedError('http_read_failed');return r.text();}
-async function post(context,path,fields){const token=csrf(await html(context,path.startsWith('/saldo')?'/saldo':path.includes('/entrar')?path.replace('/entrar',''):'/users/log-in'));const r=await context.request.post(path,{form:{_csrf_token:token,...fields},maxRedirects:0});if(r.status()!==302)fixedError('http_form_failed');return r;}
+async function html(context,path,substep='html_read'){return readHTML(context,path,substep);}
+async function post(context,path,fields){const token=csrf(await html(context,path.startsWith('/saldo')?'/saldo':path.includes('/entrar')?path.replace('/entrar',''):'/users/log-in','csrf_read'));return postForm(context,path,{_csrf_token:token,...fields});}
 function observePage(page){page.on('pageerror',()=>errors.page++);page.on('console',m=>{if(m.type()==='error'){errors.console++;const text=m.text();const kind=text.includes('/phoenix/live_reload')?'dev_live_reload':text.includes('WebSocket')?'websocket':'other';errors.console_kinds[kind]++;}});page.on('response',r=>{if(r.status()>=400)errors.http++;});}
 async function connected(page){await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/,{timeout:15000});}
 async function joinHTTP(actorIndex,room){const actor=manifest.actors[actorIndex];actor.join_id=randomUUID();await post(contexts[actorIndex],`/salas/${room}/entrar`,{'join[operation_id]':actor.join_id,'join[quote_id]':room});}
@@ -93,7 +94,7 @@ try{
   }));
   await Promise.all(roomPages.map(page=>page.close()));roomPages.length=0;
   report.bootstrap_room_views_closed=true;
-  const clockSent=Date.now(),clockResponse=await contexts[0].request.get('/health'),clockReceived=Date.now();
+  const clockSent=Date.now(),clockResponse=await getResponse(contexts[0],'/health','health_read'),clockReceived=Date.now();
   if(clockResponse.status()!==200)fixedError('clock_alignment_health_failed');
   const serverDate=Date.parse(clockResponse.headers().date||'');
   report.clock_alignment=Number.isFinite(serverDate)?{server_http_date:new Date(serverDate).toISOString(),driver_midpoint_at:new Date((clockSent+clockReceived)/2).toISOString(),estimated_server_minus_driver_ms:serverDate-(clockSent+clockReceived)/2,uncertainty_ms:(clockReceived-clockSent)/2+1000,note:'HTTP Date has one-second precision; cross-host alignment is approximate.'}:{unavailable:true};
@@ -147,7 +148,7 @@ try{
   if(report.full_observed_samples===0)fixedError('expected_overlap_missing');
   if(errors.page||errors.console||errors.http||clients.some(c=>c.stats.errors||c.stats.timeouts))fixedError('workload_errors');
   report.ok=true;
-}catch(error){report.ok=false;report.failure_step=phase;report.failure_class=/timeout|timed out/i.test(error?.message||'')?'timeout':'unexpected_error';report.failure_code=/^[a-z_]{1,64}$/.test(error?.message||'')?error.message:`${phase}_failed`;}
+}catch(error){report.ok=false;report.failure_step=phase;const diagnostic=requestDiagnostic(error);if(diagnostic)report.request_failure=diagnostic;report.failure_class=diagnostic?.failure_class||(/timeout|timed out/i.test(error?.message||'')?'timeout':'unexpected_error');report.failure_code=/^[a-z_]{1,64}$/.test(error?.message||'')?error.message:`${phase}_failed`;}
 finally{
   report.clients=clients.map((c,index)=>({index,...c.report()}));
   clearInterval(inputTimer);clearInterval(sampleTimer);loop.disable();await Promise.allSettled(clients.map(c=>c.disconnect()));
