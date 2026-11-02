@@ -106,10 +106,10 @@ export async function openAdminAfterPassword(page){
   await page.locator('a[href="/users/settings"]').waitFor({state:'visible'});
   await page.goto('/admin');
 }
-export async function loginOwner({browser,access,state,localFixture=false}){
+export async function loginOwner({browser,access,state,localFixture=false,onPage=()=>{}}){
   let phase='password';const context=await actorContext(browser,access,{localFixture});
   try{
-    const page=await context.newPage();await page.goto('/users/log-in');await waitConnected(page);
+    const page=await context.newPage();onPage(page);await page.goto('/users/log-in');await waitConnected(page);
     const form=page.locator('#login_form_password');await form.getByLabel('Correo electrónico',{exact:true}).fill(state.owner.email);
     await form.getByLabel('Contraseña',{exact:true}).fill(state.owner.password);
     await form.getByRole('button',{name:'Iniciar sesión solo esta vez',exact:true}).click();

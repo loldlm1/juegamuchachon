@@ -2,7 +2,7 @@
 // payment identities or recovery codes are recreated by this operator tool.
 import {chromium} from '@playwright/test';
 import {createHash} from 'node:crypto';
-import {existsSync,readFileSync,rmSync} from 'node:fs';
+import {readFileSync,writeFileSync} from 'node:fs';
 import {loginOwner,configure,savePrivate} from './bootstrap.mjs';
 import {StagingClient,privateJSON} from './client.mjs';
 import {verifyRestore,fingerprint,financialSummary} from './restore.mjs';
@@ -13,7 +13,10 @@ const original=privateJSON(d+'/report.json'),primary=privateJSON(d+'/primary.jso
 const mfa=privateJSON(d+'/mfa-normal-probe.json'),contrast=privateJSON(d+'/logout-ready-contrast.json'),manifest=JSON.parse(readFileSync(c.manifest)),access=privateJSON(c.access);
 const checkpointOnly=process.env.ACCEPTANCE_CHECKPOINT_ONLY==='1';
 const client=new StagingClient({manifest}),output=d+(checkpointOnly?'/checkpoint-validation-report.json':'/continuation-report.json');
-const report={schema:'jm-staging-acceptance-continuation-v1',run_id:c.run_id,kind:'same-run-continuation-after-proven-client-readiness-error',source_revision:manifest.source_revision,image_id:manifest.docker_image_id,image_config_digest:manifest.image_config_digest,schema_sha256:manifest.schema_sha256,phase_history:[],checks:{},original_execution_remains_failed:true,original_console_error_count:original.errors?.console,started_at:new Date().toISOString(),source_stopped:false};
+// Reserve exclusively before any SSH and outside catch/finally. A refused
+// repeat/concurrent attempt cannot replace the receipt for earlier effects.
+if(!checkpointOnly)writeFileSync(output,JSON.stringify({schema:'jm-staging-acceptance-continuation-reservation-v1',run_id:c.run_id,reserved_at:new Date().toISOString()}),{flag:'wx',mode:0o600});
+const report={schema:'jm-staging-acceptance-continuation-v1',run_id:c.run_id,kind:'same-run-continuation-after-proven-client-readiness-error',source_revision:manifest.source_revision,image_id:manifest.docker_image_id,image_config_digest:manifest.image_config_digest,schema_sha256:manifest.schema_sha256,phase_history:[],checks:{},source_owner_browser_errors:{page:0,console:0},original_execution_remains_failed:true,original_console_error_count:original.errors?.console,started_at:new Date().toISOString(),source_stopped:false};
 let browser,auth,phase='checkpoint_validation';
 const must=(value,code)=>{if(!value)throw new Error(code);};
 const digestFile=path=>createHash('sha256').update(readFileSync(path)).digest('hex');
@@ -22,6 +25,8 @@ function currentSecretDigest(key){must(/^[A-Z2-7]{32}$/.test(key),'private_curre
 function mark(name){phase=name;const at=new Date().toISOString();report.phase_history.push({phase:name,at});console.log(JSON.stringify({phase:name,run_id:c.run_id,at}));}
 async function snapshot(run,scope='source'){return (await client.operator('verify_snapshot',run,scope)).snapshot;}
 try{
+  for(const name of ['report.json','backup-private.json','mfa-normal-probe.json','logout-ready-contrast.json'])must(/^[a-f0-9]{64}$/.test(c.expected_file_sha256?.[name]||'')&&digestFile(d+'/'+name)===c.expected_file_sha256[name],'approved_checkpoint_file_changed');
+  must(/^[a-f0-9]{64}$/.test(c.expected_backup_sha256||'')&&Number.isSafeInteger(c.expected_backup_bytes)&&c.expected_backup_bytes>0&&original.backup_b.sha256===c.expected_backup_sha256&&original.backup_b.bytes===c.expected_backup_bytes,'approved_backup_metadata_changed');
   must(original.run_id===c.run_id&&primary.runId===c.run_id&&backup.state.runId===c.run_id&&original.aux_run_id===auxiliary.runId&&backup.auxiliary.runId===auxiliary.runId,'checkpoint_scope_mismatch');
   must(primary.actors.length===3&&auxiliary.actors.length===3&&new Set([...primary.actors,...auxiliary.actors].map(a=>a.id)).size===6&&ids(primary)===ids(backup.state)&&ids(auxiliary)===ids(backup.auxiliary),'checkpoint_actor_mismatch');
   must(original.failed_phase==='post_backup_mfa_recovery'&&original.failure_code==='assembled_workflow_failed'&&original.ok===false&&original.errors.page===0&&original.errors.console===1,'unexpected_interruption');
@@ -35,13 +40,13 @@ try{
   must(primary.owner.id===primary.actors[0].id&&ids({actors:live.users})===ids(primary)&&ids({actors:auxLive.users})===ids(auxiliary)&&ids({actors:backup.snapshot.users})===ids(backup.state)&&ids({actors:backup.auxSnapshot.users})===ids(backup.auxiliary),'snapshot_actor_binding_mismatch');
   must(live.owner_mfa?.version===3&&backup.snapshot.owner_mfa?.version===1&&live.owner_mfa.activated_at&&!live.owner_mfa.recovery_required&&live.owner_mfa.recovery_codes_count===8&&live.owner_mfa.secret_roundtrip&&live.owner_mfa.secret_digest===currentSecretDigest(primary.owner.secret)&&primary.owner.secret!==backup.state.owner.secret,'current_mfa_checkpoint_mismatch');
   const current=financialSummary([live,auxLive],{issued:32469,house:300});must(current.reserved_minor===0&&current.incoming_capacity_minor===0&&live.matches.length===2&&live.operations.every(o=>o.status!=='pending'),'source_financial_checkpoint_mismatch');
-  const retained=await client.backupEvidence();must(retained.sha256===original.backup_b.sha256&&retained.bytes===original.backup_b.bytes,'selected_B_archive_changed');
+  const retained=await client.backupEvidence();must(retained.sha256===c.expected_backup_sha256&&retained.bytes===c.expected_backup_bytes,'selected_B_archive_changed');
   report.checkpoint={original_report_sha256:digestFile(d+'/report.json'),private_B_state_sha256:digestFile(d+'/backup-private.json'),normal_mfa_proof_sha256:digestFile(d+'/mfa-normal-probe.json'),connected_logout_proof_sha256:digestFile(d+'/logout-ready-contrast.json'),archive_sha256:retained.sha256,archive_bytes:retained.bytes,source_mfa_version:3,backup_mfa_version:1,source_financial:current,backup_financial:saved};
   report.verified_prior_checks=original.checks;report.checks.genuine_mfa_recovery_reenroll_old_material_denied=true;
   if(checkpointOnly){report.ok=true;report.checkpoint_only=true;console.log(JSON.stringify({ok:true,checkpoint_only:true,run_id:c.run_id,source_financial:current,backup_sha256:retained.sha256}));}
   else{
-    must(!existsSync(output),'continuation_already_attempted');mark('source_post_recovery_close');savePrivate(output,report);
-    browser=await chromium.launch({headless:true});auth=await loginOwner({browser,access,state:primary});await configure(auth.page,{seats:12,rules:'fixture-rules-v1',competition:false,practice:false});savePrivate(d+'/primary.json',primary);await auth.context.close();auth=null;await browser.close();browser=null;
+    mark('source_post_recovery_close');savePrivate(output,report);
+    browser=await chromium.launch({headless:true});auth=await loginOwner({browser,access,state:primary,onPage:page=>{page.on('pageerror',()=>report.source_owner_browser_errors.page++);page.on('console',message=>{if(message.type()==='error')report.source_owner_browser_errors.console++;});}});await configure(auth.page,{seats:12,rules:'fixture-rules-v1',competition:false,practice:false});must(report.source_owner_browser_errors.page===0&&report.source_owner_browser_errors.console===0,'source_owner_browser_errors');savePrivate(d+'/primary.json',primary);await auth.context.close();auth=null;await browser.close();browser=null;
     const post=await snapshot(primary.runId),auxPost=await snapshot(auxiliary.runId);report.source_post_financial=financialSummary([post,auxPost],{issued:32469,house:300});must(report.source_post_financial.reserved_minor===0&&report.source_post_financial.incoming_capacity_minor===0,'source_post_holds');report.source_post_snapshot_sha256=fingerprint(post);report.source_post_aux_sha256=fingerprint(auxPost);
     await client.release('stop');report.source_stopped=true;mark('failed_backup_preserves_B');let failed=false;try{await client.backup();}catch{failed=true;}must(failed,'stopped_database_backup_unexpected_success');
     const afterFailed=await client.backupEvidence();must(afterFailed.sha256===retained.sha256&&afterFailed.bytes===retained.bytes&&afterFailed.status.result==='failed'&&Date.parse(afterFailed.status.attempt_at)>Date.parse(original.backup_b.status.attempt_at)&&afterFailed.status.last_success.dump_sha256===original.backup_b.status.last_success.dump_sha256,'failed_backup_did_not_preserve_B');report.failed_backup=afterFailed;report.checks.failed_backup_preserved_latest=true;savePrivate(output,report);
