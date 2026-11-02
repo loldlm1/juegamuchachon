@@ -6,12 +6,12 @@
 | Approved decisions | Owner-approved [specification](../specs/manual-qa-improvements.md), [discussion](../plans/manual-qa-improvements-discussion.md), glossary and ADRs 0007/0008; public HTTP/LiveView/Channel journeys with PostgreSQL, browser behavior tests and separate bounded staging mail receipt evidence. |
 | Authorization | Owner explicitly invoked `mattpocock-skills:implement-spec` on 2026-11-02. The installed `/home/loldlm/.codex/workflow/execute.md` hybrid contract authorizes routine task commits, integration merges, task pushes, issue progress and one draft PR in `loldlm1/juegamuchachon`. Owner subsequently authorized a standalone VPS SMTP check and one message to the selected owner mailbox, then confirmed Inbox receipt and instructed continuing the existing plan. No application-wide SMTP, deployment, final main merge, release or production activation grant follows. No extra ECC checkpoint commits selected. |
 | Review baseline | `main` at immutable `b5bc1a71aa07b14b25e27c3c21aa9a723c643c8c`; local and remote main matched at startup. |
-| Working pointers | Integration `spec/27-manual-qa-improvements` in the main checkout; [draft PR #45](https://github.com/loldlm1/juegamuchachon/pull/45). Active #30 worker and next #29 worker use `worker/spec27-issue<N>` in `/tmp/jm-spec27-issue<N>`; #28/#31 worktrees retained pending safe cleanup. Historical unrelated worktrees preserved. [Startup issue progress](https://github.com/loldlm1/juegamuchachon/issues/27#issuecomment-6588502374). |
+| Working pointers | Integration `spec/27-manual-qa-improvements` in the main checkout; [draft PR #45](https://github.com/loldlm1/juegamuchachon/pull/45). Active #29 worker and next #41 worker use `worker/spec27-issue<N>` in `/tmp/jm-spec27-issue<N>`; completed task worktrees retained pending safe cleanup. Historical unrelated worktrees preserved. [Startup issue progress](https://github.com/loldlm1/juegamuchachon/issues/27#issuecomment-6588502374). |
 | Phase | Implementation under the installed hybrid execution contract. |
-| Integration and validation evidence | Startup reconciliation verified all 17 live ticket body hashes/titles and 19 blocker edges against the approved manifest; no pre-existing ticket comments or open PR. Planning committed at `2cb33d4`. At that unchanged application baseline, `MIX_TEST_PARTITION=spec27_base ERL_FLAGS='+S 4:4' bin/mix-local test --cover` passed: 458 tests, 0 failures, 85.13% total coverage (80% gate). Worker evidence will be linked below; no target receipt or deployment evidence yet. |
+| Integration and validation evidence | Startup reconciliation verified all 17 live ticket body hashes/titles and 19 blocker edges against the approved manifest. Original baseline: 458 tests, 0 failures, 85.13% coverage. #28/#30/#31 integrated and independently reviewed; latest complete #30 worker run: 485 tests, 0 failures, 85.53% coverage, 14 browser journeys. Merged #30 regression: 178 tests plus compile/format/diff checks pass. Detailed evidence below. Standalone host SMTP receipt passed; final-artifact receipt/deployment evidence remains outstanding. |
 | Blockers | No initial local implementation blocker. #44 requires actual bounded staging receipt evidence on the final artifact under separately applicable operational authorization; fake/local tests cannot replace it. |
 | Amendment | None. |
-| Next action | Implement #29 dedicated email verification on the integrated durable-mail path, while #30 completes one-time terms. |
+| Next action | Continue #29 dedicated email verification and implement #41 versioned winner/tie payouts independently. |
 
 ## Ticket state
 
@@ -20,21 +20,21 @@ Dependencies are satisfied for execution only after prerequisite code is integra
 | Ticket | State | Integration and evidence |
 | --- | --- | --- |
 | #28 | Integrated and locally verified | `70ebc5d`; [worker evidence](spec27/issue-28.md), [independent merge review](spec27/merge-28.md). Merged 161 tests, compiler/formatter pass; worker browser 4/4 and admission coverage 100%. |
-| #29 | Unblocked; selected next | Verification and unverified practice |
-| #30 | Implementing | One-time terms |
+| #29 | Implementing | Verification and unverified practice |
+| #30 | Integrated and locally verified | `65d0e4b`; [worker evidence](spec27/issue-30.md), [independent merge review](spec27/merge-30.md). Worker 485 tests/85.53% coverage/14 browser journeys; merged 178 focused tests and compile/format pass. |
 | #31 | Integrated and locally verified | `d68fd80`; [worker evidence](spec27/issue-31.md), [independent merge review](spec27/merge-31.md). Merged 157 tests, compile/format pass; worker 7 browser tests pass. Stale login email-label assertions corrected and passing in #28's merged 161-test run. |
-| #32 | Pending #29, #31 | Password reset and legacy setup |
-| #33 | Pending #30, #32 | Registration and login cutover |
+| #32 | Pending #29 | Password reset and legacy setup; #31 prerequisite satisfied |
+| #33 | Pending #32 | Registration and login cutover; #30 prerequisite satisfied |
 | #34 | Pending | Spanish mobile interface |
 | #35 | Pending | Notice lifetimes |
 | #36 | Pending | Local Authenticator QR |
 | #37 | Pending | Chapita presentation |
-| #38 | Pending #31 | Admin overview and user search |
+| #38 | Unblocked | Admin overview and user search |
 | #39 | Pending #38 | Read-only movement traceability |
 | #40 | Pending | Juegos settings |
-| #41 | Pending | Versioned winner payouts |
-| #42 | Pending #31, #41 | Discoverable staging game |
-| #43 | Pending #31 | Daily and weekly ranking |
+| #41 | Selected next | Versioned winner payouts |
+| #42 | Pending #41 | Discoverable staging game; #31 prerequisite satisfied |
+| #43 | Unblocked | Daily and weekly ranking |
 | #44 | Pending final frontier | Assembled validation and target receipt |
 
 ## Evidence conventions
