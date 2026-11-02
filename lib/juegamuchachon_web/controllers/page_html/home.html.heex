@@ -1,0 +1,27 @@
+<Layouts.app flash={@flash} current_scope={@current_scope}>
+  <section aria-labelledby="catalog-title" class="space-y-6">
+    <div>
+      <p class="text-sm font-semibold text-primary">Juegamuchachon</p>
+      <h1 id="catalog-title" class="text-3xl font-bold">Catálogo de juegos</h1>
+      <p>Descubre nuestros juegos y sus modalidades.</p>
+    </div>
+    <aside class="alert alert-info block" aria-label="Saldo de prueba">
+      <h2 class="font-semibold">Saldo de prueba inicial: Bs 0,00</h2>
+      <p>
+        Es gratuito y sin valor monetario. No puede comprarse, canjearse, retirarse como dinero real ni convertirse posteriormente en bolívares reales.
+      </p>
+    </aside>
+    <p :if={@games == []}>Estamos preparando el catálogo. Vuelve pronto.</p>
+    <article :for={game <- @games} class="card bg-base-200 border border-base-300 p-6 space-y-3">
+      <span class="text-sm">{game.category}</span>
+      <h2 class="text-xl font-bold">{game.title}</h2>
+      <p>Estamos preparando este juego. Aún no está disponible.</p>
+      <p>Competición: No disponible</p>
+      <p>Práctica: No disponible</p>
+      <div class="flex flex-wrap gap-3">
+        <button class="btn" disabled>Entrar a competición</button>
+        <button class="btn" disabled>Iniciar práctica</button>
+      </div>
+    </article>
+  </section>
+</Layouts.app>

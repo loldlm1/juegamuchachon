@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+bin/e2e-mix ecto.create
+bin/e2e-mix ecto.migrate
+bin/e2e-mix run priv/repo/seeds.exs
+bin/e2e-mix esbuild.install --if-missing
+bin/e2e-mix assets.build
+exec bin/e2e-mix phx.server

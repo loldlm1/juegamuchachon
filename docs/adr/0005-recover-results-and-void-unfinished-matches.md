@@ -1,0 +1,3 @@
+# Recover saved outcomes and void unfinished matches
+
+The user accepted preserving a valid durable final result and completing its settlement once after an application failure, while platform-interrupted matches without that result receive a full entry refund with no commission. Use this first-release recovery model instead of resuming partially played matches, keeping the game-runtime recovery problem bounded and preventing both prizes and refunds for the same outcome. This relies on the database remaining recoverable; complete storage loss is governed separately by the backup policy and its possible data-loss window.

@@ -1,0 +1,3 @@
+# Run solo practice on the player's device
+
+The user accepted browser-local solo practice with bots, no wallet rewards and no use of competitive server-room capacity. Keep practice simulation off the VPS to preserve the small host's resources for shared gameplay, accepting that the first game needs a browser practice implementation instead of relying exclusively on a shared server-side simulation. Ordinary page, authentication and asset requests still use infrastructure; client-side isolation should contain ordinary practice failures without claiming immunity from every browser/device failure.

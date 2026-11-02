@@ -1,0 +1,29 @@
+import { randomUUID } from 'node:crypto';
+import { expect, type Page } from '@playwright/test';
+
+export async function registerAndConfirm(page: Page, prefix = 'fixture') {
+  const email = `${prefix}-${randomUUID()}@example.test`;
+  await page.goto('/users/register');
+  await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
+  await page.getByLabel('Correo electrónico', { exact: true }).fill(email);
+  await page.getByLabel('Acepto los términos', { exact: true }).check();
+  await page.getByLabel('Declaro que tengo 18 años o más', { exact: true }).check();
+  await page.getByRole('button', { name: 'Crear cuenta', exact: true }).click();
+  await expect(page).toHaveURL(/\/users\/log-in$/);
+  const mailbox = await page.context().newPage();
+  let link: string;
+  try {
+    await mailbox.goto('/dev/mailbox');
+    if (!(await mailbox.locator('#email-details__to').textContent())?.includes(email)) {
+      throw new Error('Expected the isolated account confirmation email.');
+    }
+    const href = await mailbox.locator('#text-body-content a[href*="/users/log-in/"]').first().getAttribute('href');
+    if (!href) throw new Error('Expected the isolated confirmation link.');
+    link = new URL(href).pathname;
+  } finally { await mailbox.close(); }
+  try { await page.goto(link); } catch { throw new Error('Unable to open isolated confirmation.'); }
+  await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
+  await page.locator('#confirmation_form').getByRole('button').first().click();
+  await expect(page.locator('a[href="/users/settings"]')).toBeVisible();
+  return email;
+}

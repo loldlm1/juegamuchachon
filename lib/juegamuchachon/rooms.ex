@@ -1,0 +1,933 @@
+defmodule Juegamuchachon.Rooms do
+  @moduledoc "Durable manual admission and pre-start release for the private integration contract."
+  import Ecto.Query
+  alias Juegamuchachon.{Repo, Wallets, Money, Accounts, Clock, RateLimit}
+  alias Juegamuchachon.Accounts.Scope
+  alias Juegamuchachon.Games.InternalFixture
+  alias Juegamuchachon.Rooms.{Settings, Room, Participation, Connection, Match}
+  alias Juegamuchachon.Wallets.{Wallet, Operation, Entry}
+
+  def enabled?, do: InternalFixture.enabled?()
+
+  def availability do
+    settings = Repo.get(Settings, 1) || %Settings{id: 1}
+
+    counts =
+      Repo.all(
+        from r in Room,
+          where: r.status in ["waiting", "running"],
+          group_by: r.status,
+          select: {r.status, count(r.id)}
+      )
+      |> Map.new()
+
+    running = Map.get(counts, "running", 0)
+
+    %{
+      competition_enabled: settings.competition_enabled,
+      practice_enabled: settings.practice_enabled,
+      max_active_rooms: settings.max_active_rooms,
+      running_count: running,
+      waiting_count: Map.get(counts, "waiting", 0),
+      draining:
+        running > settings.max_active_rooms or (not settings.competition_enabled and running > 0)
+    }
+  end
+
+  @doc false
+  def enforce_policy!(settings) do
+    unless Repo.in_transaction?(), do: raise("Room policy requires the settings transaction")
+
+    if enabled?() do
+      # The caller already owns the singleton gate. Do not reconcile waiting
+      # rooms here: an edit winning that gate must cancel before a pending start.
+      running = Repo.aggregate(from(r in Room, where: r.status == "running"), :count)
+
+      keep =
+        if settings.competition_enabled, do: max(settings.max_active_rooms - running, 0), else: 0
+
+      cancelled =
+        Repo.all(
+          from r in Room, where: r.status == "waiting", order_by: [asc: r.inserted_at, asc: r.id]
+        )
+        |> Enum.drop(keep)
+
+      ids = Enum.map(cancelled, & &1.id)
+
+      users =
+        Repo.all(
+          from p in Participation,
+            where: p.room_id in ^ids and p.status == "waiting",
+            select: p.user_id,
+            distinct: true,
+            order_by: p.user_id
+        )
+
+      Repo.all(
+        from u in Accounts.User, where: u.id in ^users, order_by: u.id, lock: "FOR KEY SHARE"
+      )
+
+      Enum.each(users, &lock_wallet!/1)
+      Enum.each(cancelled, fn room -> {:ok, _} = cancel_waiting_locked(room) end)
+      users
+    else
+      # Generic owner configuration never executes a private fixture in production.
+      []
+    end
+  end
+
+  @doc false
+  def notify_policy(users) do
+    Phoenix.PubSub.broadcast(Juegamuchachon.PubSub, "rooms:integration", :rooms_updated)
+
+    Enum.each(
+      users,
+      &Phoenix.PubSub.broadcast(Juegamuchachon.PubSub, "wallet:#{&1}", :wallet_updated)
+    )
+  end
+
+  # Operator/test integration boundary, deliberately absent from public/admin HTTP.
+  def configure_fixture(attrs) when is_map(attrs) do
+    gated(fn ->
+      Repo.transact(fn ->
+        settings = lock_settings!()
+        settings |> Settings.changeset(attrs) |> Repo.update()
+      end)
+    end)
+  end
+
+  def open_fixture_room do
+    gated(fn ->
+      Repo.transact(fn ->
+        settings = lock_settings!()
+        count = Repo.aggregate(from(r in Room, where: r.status in ["waiting", "running"]), :count)
+
+        cond do
+          not settings.competition_enabled -> {:error, :competition_disabled}
+          count >= settings.max_active_rooms -> {:error, :room_capacity}
+          true -> Repo.insert(struct(Room, InternalFixture.quote(settings)))
+        end
+      end)
+    end)
+  end
+
+  def lobby(scope) do
+    with :ok <- enabled(), {:ok, overview} <- eligible(scope) do
+      rows =
+        Repo.all(
+          from r in Room,
+            where: r.status in ["waiting", "running"],
+            order_by: [asc: r.inserted_at, asc: r.id]
+        )
+
+      {:ok,
+       %{
+         rooms: Enum.map(rows, &%{room: &1, occupancy: occupancy(&1.id)}),
+         wallet: overview.wallet,
+         participation: active(scope.user.id),
+         current_participation: active(scope.user.id),
+         availability: availability()
+       }}
+    end
+  end
+
+  def quote(scope, room_id) do
+    with :ok <- enabled(),
+         {:ok, _} <- uuid(room_id),
+         {:ok, overview} <- eligible(scope),
+         %Room{} = room <- Repo.get(Room, room_id) do
+      own =
+        Repo.one(
+          from p in Participation,
+            where:
+              p.room_id == ^room_id and p.user_id == ^scope.user.id and
+                p.status in ["waiting", "running", "finished", "refunded"]
+        )
+
+      {:ok,
+       %{
+         room: room,
+         quote_id: room.id,
+         occupancy: occupancy(room.id),
+         wallet: overview.wallet,
+         participation: own,
+         current_participation: active(scope.user.id),
+         connected_count: connected_count(room.id),
+         ready_count:
+           Repo.aggregate(
+             from(p in Participation,
+               where: p.room_id == ^room.id and p.status in ["waiting", "running"] and p.ready
+             ),
+             :count
+           ),
+         match: Repo.get_by(Match, room_id: room.id),
+         roster_size:
+           Repo.aggregate(
+             from(p in Participation, where: p.room_id == ^room.id and p.status == "running"),
+             :count
+           ),
+         availability: availability()
+       }}
+    else
+      nil -> {:error, :not_found}
+      error -> error
+    end
+  end
+
+  def join(scope, room_id, attrs) do
+    command(scope, room_id, attrs, ~w(operation_id quote_id), fn wallet, room, operation_id ->
+      cond do
+        attrs["quote_id"] != room.id ->
+          {:error, :quote_mismatch}
+
+        op = Repo.get(Operation, operation_id) ->
+          replay(op, wallet, room, "room_reservation", :join_operation_id)
+
+        not Repo.get!(Settings, 1).competition_enabled ->
+          {:error, :competition_disabled}
+
+        room.status != "waiting" ->
+          {:error, :room_unavailable}
+
+        active(wallet.user_id) ->
+          {:error, :already_participating}
+
+        occupancy(room.id) >= room.max_players ->
+          {:error, :room_full}
+
+        wallet.available_minor < room.entry_minor ->
+          {:error, :insufficient_funds}
+
+        total(wallet) + room.entry_minor * (room.max_players - 1) > Money.max_minor() ->
+          {:error, :insufficient_capacity}
+
+        true ->
+          reserve(wallet, room, operation_id)
+      end
+    end)
+  end
+
+  def leave(scope, room_id, attrs) do
+    command(scope, room_id, attrs, ~w(operation_id), fn wallet, room, operation_id ->
+      case Repo.get(Operation, operation_id) do
+        nil when room.status == "running" ->
+          {:error, :already_started}
+
+        nil ->
+          case Repo.one(
+                 from p in Participation,
+                   where: p.room_id == ^room.id and p.user_id == ^wallet.user_id,
+                   order_by: [desc: p.sequence],
+                   limit: 1
+               ) do
+            nil ->
+              {:error, :not_participant}
+
+            %Participation{status: status} when status in ["running", "finished", "refunded"] ->
+              {:error, :already_started}
+
+            %Participation{status: status} when status in ["left", "cancelled"] ->
+              {:error, :already_left}
+
+            participation ->
+              release(wallet, room, participation, operation_id, "left", "room_release")
+          end
+
+        op ->
+          replay(op, wallet, room, "room_release", :leave_operation_id)
+      end
+    end)
+  end
+
+  def cancel_fixture_room(room_id) do
+    with_room(room_id, [], &cancel_waiting_locked/1, false)
+  end
+
+  defp cancel_waiting_locked(room) do
+    case room.status do
+      "cancelled" ->
+        {:ok, room}
+
+      "waiting" ->
+        Repo.all(
+          from(p in Participation,
+            where: p.room_id == ^room.id and p.status == "waiting",
+            order_by: p.user_id
+          )
+        )
+        |> Enum.each(fn p ->
+          {:ok, _} =
+            release(
+              lock_wallet!(p.user_id),
+              room,
+              p,
+              Ecto.UUID.generate(),
+              "cancelled",
+              "room_cancellation"
+            )
+        end)
+
+        ids = Repo.all(from p in Participation, where: p.room_id == ^room.id, select: p.id)
+        Repo.delete_all(from c in Connection, where: c.participation_id in ^ids)
+        Repo.update(Ecto.Changeset.change(room, status: "cancelled", countdown_deadline: nil))
+
+      _ ->
+        {:error, :already_started}
+    end
+  end
+
+  @doc "Register one real owned connection, never a spectator or client-selected account."
+  def connect(token, room_id) do
+    with :ok <- enabled(), {:ok, session} <- session(token) do
+      result =
+        with_room(
+          room_id,
+          [session.user.id],
+          fn room ->
+            with {:ok, fresh} <- session(token),
+                 %Participation{} = p <- active_in_room(fresh.user.id, room.id) do
+              if Repo.aggregate(from(c in Connection, where: c.participation_id == ^p.id), :count) <
+                   8 do
+                conn =
+                  Repo.insert!(%Connection{
+                    participation_id: p.id,
+                    session_token_id: fresh.id,
+                    expires_at: DateTime.add(Clock.utc_now(), 30, :second)
+                  })
+
+                p = Repo.update!(Ecto.Changeset.change(p, connected_once: true))
+                {:ok, %{connection: conn, participation: p}}
+              else
+                {:error, :connection_limit}
+              end
+            else
+              nil -> {:error, :not_participant}
+              error -> error
+            end
+          end,
+          true,
+          session.id
+        )
+
+      case result do
+        {:ok, %{connection: conn}} ->
+          case Juegamuchachon.Rooms.Runtime.track(conn.id, self()) do
+            :ok ->
+              result
+
+            _ ->
+              disconnect(conn.id)
+              {:error, :temporarily_unavailable}
+          end
+
+        _ ->
+          result
+      end
+    end
+  end
+
+  def ready(token, connection_id, attrs) do
+    with :ok <- enabled(),
+         :ok <- shape(attrs, ~w(ready)),
+         true <- attrs["ready"] in ["true", "false"],
+         {:ok, session} <- session(token),
+         {:ok, _} <- uuid(connection_id),
+         %Connection{} = conn <- Repo.get(Connection, connection_id),
+         %Participation{user_id: owner} = p <- Repo.get(Participation, conn.participation_id),
+         :ok <- owns_connection(owner, session.user.id),
+         :ok <- ready_limit(owner) do
+      with_room(
+        p.room_id,
+        [owner],
+        fn room ->
+          with {:ok, fresh} <- session(token),
+               %Connection{session_token_id: id} <- Repo.get(Connection, connection_id),
+               true <- id == fresh.id do
+            if room.status == "waiting" do
+              p = Repo.get!(Participation, p.id)
+
+              {:ok,
+               %{
+                 participation:
+                   Repo.update!(Ecto.Changeset.change(p, ready: attrs["ready"] == "true"))
+               }}
+            else
+              {:error, :already_started}
+            end
+          else
+            false -> {:error, :not_connected}
+            nil -> {:error, :not_connected}
+            error -> error
+          end
+        end,
+        true,
+        session.id
+      )
+    else
+      false -> {:error, :invalid_request}
+      nil -> {:error, :not_connected}
+      error -> error
+    end
+  end
+
+  def heartbeat(token, connection_id) do
+    with :ok <- enabled(),
+         {:ok, session} <- session(token),
+         {:ok, _} <- uuid(connection_id),
+         %Connection{} = conn <- Repo.get(Connection, connection_id),
+         %Participation{user_id: owner} = p <- Repo.get(Participation, conn.participation_id),
+         true <- owner == session.user.id do
+      with_room(
+        p.room_id,
+        [owner],
+        fn _room ->
+          with {:ok, fresh} <- session(token),
+               %Connection{session_token_id: id} = current <- Repo.get(Connection, connection_id),
+               true <- id == fresh.id do
+            {:ok,
+             Repo.update!(
+               Ecto.Changeset.change(current,
+                 expires_at: DateTime.add(Clock.utc_now(), 30, :second)
+               )
+             )}
+          else
+            nil -> {:error, :not_connected}
+            false -> {:error, :not_connected}
+            error -> error
+          end
+        end,
+        true,
+        session.id
+      )
+    else
+      nil -> {:error, :not_connected}
+      false -> {:error, :not_connected}
+      error -> error
+    end
+  end
+
+  @doc "Backend transport callback; no browser endpoint accepts a connection identity."
+  def disconnect(connection_id) do
+    with :ok <- enabled(), {:ok, _} <- uuid(connection_id) do
+      case Repo.get(Connection, connection_id) do
+        nil ->
+          {:ok, :gone}
+
+        conn ->
+          p = Repo.get!(Participation, conn.participation_id)
+
+          with_room(
+            p.room_id,
+            [],
+            fn room ->
+              Repo.delete_all(from c in Connection, where: c.id == ^connection_id)
+              {:ok, room}
+            end,
+            false
+          )
+      end
+    end
+  end
+
+  @doc "Server clock boundary; accepts no client deadline or outcome."
+  def tick(room_id), do: with_room(room_id, [], &{:ok, &1})
+
+  def tick_all do
+    with :ok <- enabled() do
+      Repo.all(
+        from r in Room, where: r.status in ["waiting", "running"], limit: 100, select: r.id
+      )
+      |> Enum.each(&tick/1)
+
+      :ok
+    end
+  end
+
+  @doc false
+  def reset_connections do
+    with :ok <- enabled() do
+      Repo.transact(fn ->
+        lock_settings!()
+        Repo.delete_all(Connection)
+        {:ok, :cleared}
+      end)
+
+      tick_all()
+    end
+  end
+
+  defp command(scope, room_id, attrs, keys, action) do
+    with :ok <- enabled(),
+         :ok <- shape(attrs, keys),
+         {:ok, _} <- uuid(room_id),
+         {:ok, id} <- uuid(attrs["operation_id"]),
+         {:ok, _} <- eligible(scope) do
+      with_room(room_id, [scope.user.id], fn room ->
+        with {:ok, _} <- eligible(scope), do: action.(lock_wallet!(scope.user.id), room, id)
+      end)
+    end
+  end
+
+  defp with_room(room_id, extra_users, fun, before_action \\ true, session_id \\ nil) do
+    with :ok <- enabled(), {:ok, _} <- uuid(room_id) do
+      result =
+        Repo.transact(fn ->
+          lock_settings!()
+
+          case Repo.get(Room, room_id) do
+            nil ->
+              {:error, :not_found}
+
+            room ->
+              # Match account recovery's User-before-Token order. No lease is
+              # touched until all affected users and wallets are locked in order.
+              users =
+                Repo.all(
+                  from p in Participation,
+                    where: p.room_id == ^room.id and p.status in ["waiting", "running"],
+                    select: p.user_id
+                )
+
+              users = Enum.sort(Enum.uniq(users ++ extra_users))
+
+              Repo.all(
+                from u in Accounts.User,
+                  where: u.id in ^users,
+                  order_by: u.id,
+                  lock: "FOR KEY SHARE"
+              )
+
+              Enum.each(users, &lock_wallet!/1)
+
+              if session_id,
+                do:
+                  Repo.one(
+                    from t in Accounts.UserToken,
+                      where: t.id == ^session_id,
+                      lock: "FOR KEY SHARE"
+                  )
+
+              original_status = room.status
+              before = signature(room)
+              room = if before_action, do: reconcile_locked(room, extra_users), else: room
+              reply = fun.(room)
+              room = reconcile_locked(Repo.get!(Room, room.id), extra_users)
+              after_state = signature(room)
+              users = Enum.uniq(before.users ++ after_state.users ++ extra_users)
+
+              {:ok,
+               %{
+                 reply: refresh_reply(reply, room),
+                 changed: before != after_state,
+                 users: users,
+                 launch:
+                   if(original_status == "waiting" and room.status == "running",
+                     do: Repo.get_by!(Match, room_id: room.id).id
+                   )
+               }}
+          end
+        end)
+
+      case result do
+        {:ok, %{reply: reply, changed: changed, users: users, launch: launch}} ->
+          if launch, do: Juegamuchachon.GameRuntime.launch(launch)
+
+          if changed do
+            Phoenix.PubSub.broadcast(Juegamuchachon.PubSub, "rooms:integration", :rooms_updated)
+
+            Enum.each(
+              users,
+              &Phoenix.PubSub.broadcast(Juegamuchachon.PubSub, "wallet:#{&1}", :wallet_updated)
+            )
+          end
+
+          reply
+
+        error ->
+          error
+      end
+    end
+  end
+
+  defp refresh_reply({:ok, %{participation: %Participation{} = p} = outcome}, room) do
+    {:ok,
+     Map.merge(outcome, %{
+       participation: Repo.get!(Participation, p.id),
+       wallet: Repo.get!(Wallet, p.user_id),
+       room: room
+     })}
+  end
+
+  defp refresh_reply({:ok, %Room{}}, room), do: {:ok, room}
+  defp refresh_reply(reply, _room), do: reply
+
+  defp signature(room) do
+    ps =
+      Repo.all(
+        from p in Participation,
+          where: p.room_id == ^room.id and p.status in ["waiting", "running"],
+          order_by: p.user_id,
+          select: {p.id, p.user_id, p.status, p.ready}
+      )
+
+    ids =
+      Repo.all(
+        from c in Connection,
+          join: p in Participation,
+          on: p.id == c.participation_id,
+          where: p.room_id == ^room.id,
+          order_by: c.id,
+          select: c.id
+      )
+
+    %{
+      status: room.status,
+      deadline: room.countdown_deadline,
+      participants: ps,
+      connections: ids,
+      users: Enum.map(ps, &elem(&1, 1))
+    }
+  end
+
+  defp reconcile_locked(room, extra_users) do
+    now = Clock.utc_now()
+    terms = Accounts.User.terms_version()
+
+    stale =
+      from c in Connection,
+        join: p in Participation,
+        on: p.id == c.participation_id,
+        left_join: t in Accounts.UserToken,
+        on: t.id == c.session_token_id,
+        left_join: u in Accounts.User,
+        on: u.id == t.user_id,
+        where:
+          p.room_id == ^room.id and
+            (c.expires_at <= ^now or is_nil(t.id) or t.context != "session" or
+               t.inserted_at <= ^DateTime.add(now, -14 * 86400, :second) or is_nil(u.confirmed_at) or
+               is_nil(u.terms_accepted_at) or is_nil(u.adult_declared_at) or
+               is_nil(u.terms_version) or
+               u.terms_version != ^terms or u.id != p.user_id),
+        select: c.id
+
+    Repo.delete_all(from c in Connection, where: c.id in subquery(stale))
+
+    participants =
+      Repo.all(
+        from p in Participation,
+          where: p.room_id == ^room.id and p.status in ["waiting", "running"],
+          order_by: p.user_id
+      )
+
+    (Enum.map(participants, & &1.user_id) ++ extra_users)
+    |> Enum.uniq()
+    |> Enum.sort()
+    |> Enum.each(&lock_wallet!/1)
+
+    if room.status == "waiting" do
+      Enum.each(participants, fn p ->
+        has_connection = Repo.exists?(from c in Connection, where: c.participation_id == ^p.id)
+
+        if (p.connected_once and not has_connection) or
+             (not p.connected_once and DateTime.compare(p.connect_by, now) != :gt) do
+          {:ok, _} =
+            release(
+              lock_wallet!(p.user_id),
+              room,
+              p,
+              Ecto.UUID.generate(),
+              "left",
+              "room_release"
+            )
+        end
+      end)
+
+      remaining =
+        Repo.all(
+          from p in Participation,
+            where: p.room_id == ^room.id and p.status == "waiting",
+            order_by: p.user_id
+        )
+
+      count = connected_count(room.id)
+
+      cond do
+        count < 2 ->
+          if room.countdown_deadline,
+            do: Repo.update!(Ecto.Changeset.change(room, countdown_deadline: nil)),
+            else: room
+
+        true ->
+          room =
+            if room.countdown_deadline,
+              do: room,
+              else:
+                Repo.update!(
+                  Ecto.Changeset.change(room,
+                    countdown_deadline: DateTime.add(now, room.start_after_seconds, :second)
+                  )
+                )
+
+          if length(remaining) == room.max_players or Enum.all?(remaining, & &1.ready) or
+               DateTime.compare(room.countdown_deadline, now) != :gt,
+             do: start_locked(room, remaining, now),
+             else: room
+      end
+    else
+      room
+    end
+  end
+
+  defp start_locked(room, participants, now) do
+    match =
+      Repo.insert!(
+        struct(
+          Match,
+          Map.merge(
+            %{
+              room_id: room.id,
+              started_at: now,
+              capacity_minor: room.entry_minor * room.max_players
+            },
+            Juegamuchachon.GameRuntime.birth(room)
+          )
+        )
+      )
+
+    Enum.each(participants, fn p ->
+      wallet = lock_wallet!(p.user_id)
+      id = Ecto.UUID.generate()
+      {:ok, _} = operation(p.user_id, id, "room_commit", room.entry_minor)
+
+      Repo.update!(
+        Ecto.Changeset.change(wallet,
+          reserved_minor: wallet.reserved_minor - room.entry_minor,
+          incoming_capacity_minor: wallet.incoming_capacity_minor + room.entry_minor
+        )
+      )
+
+      Repo.update!(
+        Ecto.Changeset.change(p, status: "running", match_id: match.id, commit_operation_id: id)
+      )
+
+      Repo.insert_all(Entry, [
+        %{
+          operation_id: id,
+          account: "user:#{p.user_id}:reserved",
+          delta_minor: -room.entry_minor,
+          inserted_at: now
+        },
+        %{
+          operation_id: id,
+          account: "match:#{match.id}:pot",
+          delta_minor: room.entry_minor,
+          inserted_at: now
+        }
+      ])
+    end)
+
+    Repo.update!(
+      Ecto.Changeset.change(room, status: "running", started_at: now, countdown_deadline: nil)
+    )
+  end
+
+  defp connected_count(room_id) do
+    Repo.one(
+      from p in Participation,
+        join: c in Connection,
+        on: c.participation_id == p.id,
+        where: p.room_id == ^room_id and p.status in ["waiting", "running"],
+        select: count(p.id, :distinct)
+    )
+  end
+
+  defp active_in_room(user, room),
+    do:
+      Repo.one(
+        from p in Participation,
+          where: p.user_id == ^user and p.room_id == ^room and p.status in ["waiting", "running"]
+      )
+
+  defp owns_connection(owner, owner), do: :ok
+  defp owns_connection(_, _), do: {:error, :not_connected}
+
+  defp ready_limit(owner),
+    do: if(RateLimit.allow?({:room_ready, owner}, 60), do: :ok, else: {:error, :rate_limited})
+
+  @doc false
+  def connection_ids do
+    with :ok <- enabled(), do: {:ok, Repo.all(from c in Connection, limit: 9600, select: c.id)}
+  end
+
+  defp session(token) when is_binary(token) and byte_size(token) == 32 do
+    with {user, _} <- Accounts.get_user_by_session_token(token),
+         true <- Accounts.User.eligible?(user),
+         %Accounts.UserToken{} = row <-
+           Repo.get_by(Accounts.UserToken, token: token, context: "session") do
+      {:ok, %{id: row.id, user: user}}
+    else
+      _ -> {:error, :ineligible}
+    end
+  end
+
+  defp session(_), do: {:error, :ineligible}
+
+  defp reserve(wallet, room, id) do
+    with {:ok, _} <- operation(wallet.user_id, id, "room_reservation", room.entry_minor) do
+      wallet =
+        Repo.update!(
+          Ecto.Changeset.change(wallet,
+            available_minor: wallet.available_minor - room.entry_minor,
+            reserved_minor: wallet.reserved_minor + room.entry_minor,
+            incoming_capacity_minor:
+              wallet.incoming_capacity_minor + room.entry_minor * (room.max_players - 1)
+          )
+        )
+
+      participation =
+        Repo.insert!(%Participation{
+          room_id: room.id,
+          user_id: wallet.user_id,
+          join_operation_id: id,
+          connect_by: DateTime.add(Clock.utc_now(), 30, :second)
+        })
+
+      ledger(id, wallet.user_id, -room.entry_minor)
+      {:ok, %{participation: participation, wallet: wallet}}
+    end
+  end
+
+  defp release(wallet, room, participation, id, status, kind) do
+    with {:ok, _} <- operation(wallet.user_id, id, kind, room.entry_minor) do
+      wallet =
+        Repo.update!(
+          Ecto.Changeset.change(wallet,
+            available_minor: wallet.available_minor + room.entry_minor,
+            reserved_minor: wallet.reserved_minor - room.entry_minor,
+            incoming_capacity_minor:
+              wallet.incoming_capacity_minor - room.entry_minor * (room.max_players - 1)
+          )
+        )
+
+      Repo.delete_all(from c in Connection, where: c.participation_id == ^participation.id)
+
+      participation =
+        Repo.update!(Ecto.Changeset.change(participation, status: status, leave_operation_id: id))
+
+      ledger(id, wallet.user_id, room.entry_minor)
+      {:ok, %{participation: participation, wallet: wallet}}
+    end
+  end
+
+  defp operation(user_id, id, kind, amount) do
+    now = DateTime.utc_now(:second)
+
+    case Repo.insert_all(
+           Operation,
+           [
+             %{
+               id: id,
+               user_id: user_id,
+               kind: kind,
+               status: "completed",
+               amount_minor: amount,
+               currency: "VES_TEST",
+               inserted_at: now,
+               updated_at: now
+             }
+           ],
+           on_conflict: :nothing,
+           conflict_target: :id
+         ) do
+      {1, _} -> {:ok, id}
+      {0, _} -> {:error, :operation_conflict}
+    end
+  end
+
+  defp replay(
+         %Operation{user_id: owner, kind: kind, id: id},
+         %{user_id: owner} = wallet,
+         room,
+         kind,
+         field
+       ) do
+    case Repo.one(
+           from p in Participation,
+             where: field(p, ^field) == ^id and p.room_id == ^room.id and p.user_id == ^owner
+         ) do
+      nil -> {:error, :operation_conflict}
+      participation -> {:ok, %{participation: participation, wallet: wallet}}
+    end
+  end
+
+  defp replay(_, _, _, _, _), do: {:error, :operation_conflict}
+
+  defp ledger(id, user_id, available_delta) do
+    now = DateTime.utc_now(:second)
+
+    Repo.insert_all(Entry, [
+      %{
+        operation_id: id,
+        account: "user:#{user_id}:available",
+        delta_minor: available_delta,
+        inserted_at: now
+      },
+      %{
+        operation_id: id,
+        account: "user:#{user_id}:reserved",
+        delta_minor: -available_delta,
+        inserted_at: now
+      }
+    ])
+  end
+
+  defp active(id),
+    do:
+      Repo.one(
+        from p in Participation, where: p.user_id == ^id and p.status in ["waiting", "running"]
+      )
+
+  defp occupancy(id),
+    do:
+      Repo.aggregate(
+        from(p in Participation, where: p.room_id == ^id and p.status in ["waiting", "running"]),
+        :count
+      )
+
+  defp total(w), do: w.available_minor + w.reserved_minor + w.incoming_capacity_minor
+
+  defp lock_wallet!(id),
+    do: Repo.one!(from w in Wallet, where: w.user_id == ^id, lock: "FOR UPDATE")
+
+  @doc false
+  def lock_gate! do
+    unless Repo.in_transaction?(), do: raise("Room gate requires a transaction")
+    lock_settings!()
+  end
+
+  defp lock_settings! do
+    Repo.insert!(%Settings{id: 1}, on_conflict: :nothing, conflict_target: :id)
+    Repo.one!(from s in Settings, where: s.id == 1, lock: "FOR UPDATE")
+  end
+
+  defp eligible(%Scope{user: %{id: id}} = scope) when is_integer(id), do: Wallets.overview(scope)
+  defp eligible(_), do: {:error, :ineligible}
+  defp enabled, do: if(enabled?(), do: :ok, else: {:error, :fixture_disabled})
+  defp gated(fun), do: with(:ok <- enabled(), do: fun.())
+
+  defp uuid(value) do
+    case Ecto.UUID.cast(value) do
+      {:ok, value} -> {:ok, value}
+      _ -> {:error, :invalid_request}
+    end
+  end
+
+  defp shape(attrs, keys) when is_map(attrs) do
+    if Map.keys(attrs) |> Enum.sort() == Enum.sort(keys) and
+         Enum.all?(Map.values(attrs), &(is_binary(&1) and byte_size(&1) <= 64)),
+       do: :ok,
+       else: {:error, :invalid_request}
+  end
+
+  defp shape(_, _), do: {:error, :invalid_request}
+end

@@ -1,0 +1,28 @@
+{
+	admin off
+	# Runtime proxy failures must not retain login paths, CSRF queries or headers.
+	log default {
+		format filter {
+			wrap json
+			fields {
+				request delete
+			}
+		}
+	}
+	servers {
+		protocols h1 h2
+	}
+}
+
+juegamuchachon-staging.duckdns.org {
+	header {
+		X-Robots-Tag "noindex, nofollow, noarchive"
+		Strict-Transport-Security "max-age=15552000"
+		-Server
+	}
+	reverse_proxy app:4000 {
+		header_up -Authorization
+		# Overwrite every caller value; this is a one-hop identity, not an XFF chain.
+		header_up X-Real-IP {remote_host}
+	}
+}

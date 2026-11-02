@@ -1,0 +1,165 @@
+defmodule Juegamuchachon.Admin.RoomSettings do
+  @moduledoc "Owner-authorized future offers and admission availability; no publication or outcome controls."
+  import Ecto.Query
+  alias Juegamuchachon.{Admin, Money, Repo, Rooms}
+  alias Juegamuchachon.Games.InternalFixture
+  alias Juegamuchachon.Rooms.Settings
+  @fee_version "fixture-fee-v1"
+  @fields ~w(max_active_rooms min_players max_players entry_amount fee_percent fee_version rules_version)
+
+  def fields, do: @fields
+  def fee_version, do: @fee_version
+
+  def capacity_limit do
+    case Application.get_env(:juegamuchachon, :rooms_capacity_limit, 2) do
+      limit when is_integer(limit) and limit in 1..100 -> limit
+      _ -> 2
+    end
+  end
+
+  def fetch(session_id), do: authorized(session_id, &{:ok, &1})
+
+  def update(session_id, attrs) do
+    authorized(session_id, fn settings ->
+      with :ok <- shape(attrs) do
+        params =
+          Map.take(attrs, ~w(max_active_rooms min_players max_players fee_version rules_version))
+
+        {entry, entry_error} = amount(attrs["entry_amount"])
+        {fee, fee_error} = fee(attrs["fee_percent"])
+
+        changeset =
+          settings
+          |> Settings.changeset(
+            Map.merge(params, %{"entry_minor" => entry, "fee_basis_points" => fee})
+          )
+          |> Ecto.Changeset.validate_number(:max_active_rooms,
+            less_than_or_equal_to: capacity_limit()
+          )
+          |> Ecto.Changeset.validate_inclusion(:rules_version, InternalFixture.supported_rules(),
+            message: "no tiene una integración de reglas y premios compatible"
+          )
+          |> Ecto.Changeset.validate_inclusion(:fee_version, [@fee_version],
+            message: "no corresponde al cálculo de comisión disponible"
+          )
+          |> add_amount_error(:entry_minor, entry_error)
+          |> add_amount_error(:fee_basis_points, fee_error)
+
+        save_policy(changeset)
+      end
+    end)
+    |> finish_policy()
+  end
+
+  def update_modes(session_id, attrs) do
+    authorized(session_id, fn settings ->
+      if is_map(attrs) and Enum.sort(Map.keys(attrs)) == ~w(competition_enabled practice_enabled) and
+           Enum.all?(Map.values(attrs), &(&1 in ["true", "false"])) do
+        settings |> Settings.modes_changeset(attrs) |> save_policy()
+      else
+        {:error, :invalid_request}
+      end
+    end)
+    |> finish_policy()
+  end
+
+  defp save_policy(changeset) do
+    with {:ok, settings} <- Repo.update(changeset) do
+      {:ok, {settings, Rooms.enforce_policy!(settings)}}
+    end
+  end
+
+  defp finish_policy({:ok, {settings, users}}) do
+    Rooms.notify_policy(users)
+    {:ok, settings}
+  end
+
+  defp finish_policy(error), do: error
+
+  defp authorized(session_id, fun) do
+    Repo.transact(fn ->
+      # The same singleton gate precedes every T07 user/wallet/token lock. Do not
+      # acquire owner auth locks before this gate (including on rejected writes).
+      Repo.insert!(%Settings{id: 1}, on_conflict: :nothing, conflict_target: :id)
+      settings = Repo.one!(from s in Settings, where: s.id == 1, lock: "FOR UPDATE")
+      Admin.with_verified_session(session_id, fn _session -> fun.(settings) end)
+    end)
+  end
+
+  def values(settings, attrs \\ %{}) do
+    defaults = %{
+      "max_active_rooms" => Integer.to_string(settings.max_active_rooms),
+      "min_players" => "2",
+      "max_players" => Integer.to_string(settings.max_players),
+      "entry_amount" => decimal(settings.entry_minor),
+      "fee_percent" => decimal(settings.fee_basis_points),
+      "fee_version" => @fee_version,
+      "rules_version" => settings.rules_version
+    }
+
+    if is_map(attrs) do
+      Enum.reduce(@fields -- ~w(min_players fee_version), defaults, fn field, values ->
+        case Map.fetch(attrs, field) do
+          {:ok, value} when is_binary(value) and byte_size(value) <= 64 ->
+            Map.put(values, field, if(String.valid?(value), do: value, else: ""))
+
+          {:ok, _} ->
+            Map.put(values, field, "")
+
+          :error ->
+            values
+        end
+      end)
+    else
+      defaults
+    end
+  end
+
+  defp decimal(value),
+    do:
+      "#{div(value, 100)},#{value |> rem(100) |> Integer.to_string() |> String.pad_leading(2, "0")}"
+
+  defp shape(attrs) when is_map(attrs) do
+    if Enum.sort(Map.keys(attrs)) == Enum.sort(@fields) and
+         Enum.all?(
+           Map.values(attrs),
+           &(is_binary(&1) and byte_size(&1) <= 64 and String.valid?(&1))
+         ),
+       do: :ok,
+       else: {:error, :invalid_request}
+  end
+
+  defp shape(_), do: {:error, :invalid_request}
+
+  defp amount(value) do
+    case Money.parse(value) do
+      {:ok, minor} -> {minor, nil}
+      _ -> {nil, "debe ser un importe positivo exacto con un máximo de dos decimales"}
+    end
+  end
+
+  defp fee(value) when byte_size(value) <= 8 do
+    result =
+      case Regex.run(~r/\A([0-9]{1,3})(?:[.,]([0-9]{1,2}))?\z/, value) do
+        [_, whole] ->
+          String.to_integer(whole) * 100
+
+        [_, whole, fraction] ->
+          String.to_integer(whole) * 100 +
+            String.to_integer(String.pad_trailing(fraction, 2, "0"))
+
+        _ ->
+          nil
+      end
+
+    if is_integer(result) and result in 0..10_000,
+      do: {result, nil},
+      else: {nil, "debe estar entre 0 y 100, con un máximo de dos decimales"}
+  end
+
+  defp fee(_), do: {nil, "debe estar entre 0 y 100, con un máximo de dos decimales"}
+  defp add_amount_error(changeset, _field, nil), do: changeset
+
+  defp add_amount_error(changeset, field, message),
+    do: Ecto.Changeset.add_error(changeset, field, message)
+end

@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres@sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5
+    container_name: juegamuchachon-local-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Set a local database user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate a local database password}
+    ports:
+      - "127.0.0.1:55476:5432"
+    volumes:
+      - postgres:/var/lib/postgresql
+    mem_limit: 512m
+    cpus: 1
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+volumes:
+  postgres:
+    name: juegamuchachon-local-pg18

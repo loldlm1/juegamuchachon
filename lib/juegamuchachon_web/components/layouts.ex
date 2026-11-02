@@ -1,0 +1,73 @@
+defmodule JuegamuchachonWeb.Layouts do
+  use JuegamuchachonWeb, :html
+  embed_templates "layouts/*"
+
+  attr :flash, :map, required: true
+  attr :current_scope, :map, default: nil
+  slot :inner_block, required: true
+
+  def app(assigns) do
+    ~H"""
+    <header class="navbar bg-base-200 px-6">
+      <a href="/" class="font-bold">Juegamuchachon</a>
+      <nav aria-label="Navegación principal" class="ml-auto">
+        <a href="/">Catálogo</a>
+        <%= if @current_scope do %>
+          <span class="text-sm">{@current_scope.user.email}</span>
+          <.link href={~p"/users/settings"}>Mi cuenta</.link>
+          <.link href={~p"/saldo"}>Saldo de prueba</.link>
+          <.link :if={@current_scope.user.role == :admin} href={~p"/admin"}>Administración</.link>
+          <.link href={~p"/users/log-out"} method="delete">Cerrar sesión</.link>
+        <% else %>
+          <.link href={~p"/users/register"}>Crear cuenta</.link>
+          <.link href={~p"/users/log-in"}>Iniciar sesión</.link>
+        <% end %>
+      </nav>
+    </header>
+    <main class="mx-auto max-w-3xl px-6 py-10">{render_slot(@inner_block)}</main>
+    <.flash_group flash={@flash} />
+    """
+  end
+
+  attr :flash, :map, required: true
+  attr :id, :string, default: "flash-group"
+
+  def flash_group(assigns) do
+    ~H"""
+    <div id={@id} aria-live="polite">
+      <.flash kind={:info} flash={@flash} />
+      <.flash kind={:error} flash={@flash} />
+      <.flash
+        id="client-error"
+        kind={:error}
+        title="Se perdió la conexión"
+        phx-disconnected={
+          JS.show(to: ".phx-client-error #client-error")
+          |> JS.remove_attribute("hidden", to: ".phx-client-error #client-error")
+        }
+        phx-connected={
+          JS.hide(to: "#client-error") |> JS.set_attribute({"hidden", ""}, to: "#client-error")
+        }
+        hidden
+      >
+        Intentando reconectar…
+      </.flash>
+      <.flash
+        id="server-error"
+        kind={:error}
+        title="Ocurrió un error"
+        phx-disconnected={
+          JS.show(to: ".phx-server-error #server-error")
+          |> JS.remove_attribute("hidden", to: ".phx-server-error #server-error")
+        }
+        phx-connected={
+          JS.hide(to: "#server-error") |> JS.set_attribute({"hidden", ""}, to: "#server-error")
+        }
+        hidden
+      >
+        Intentando reconectar…
+      </.flash>
+    </div>
+    """
+  end
+end

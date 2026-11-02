@@ -1,0 +1,98 @@
+defmodule Juegamuchachon.Accounts.UserNotifier do
+  import Swoosh.Email
+
+  alias Juegamuchachon.Mailer
+  alias Juegamuchachon.Accounts.User
+
+  # Delivers the email using the application mailer.
+  defp deliver(recipient, subject, body, options \\ []) do
+    email =
+      new()
+      |> to(recipient)
+      |> from({"Juegamuchachon", sender()})
+      |> subject(subject)
+      |> text_body(body)
+
+    with {:ok, _metadata} <- Mailer.deliver(email, options) do
+      {:ok, email}
+    end
+  end
+
+  defp sender do
+    Application.get_env(:juegamuchachon, :mail_from, "no-reply@juegamuchachon.invalid")
+  end
+
+  @doc """
+  Deliver instructions to update a user email.
+  """
+  def deliver_update_email_instructions(user, url) do
+    deliver(user.email, "Confirma tu nuevo correo", """
+
+    ==============================
+
+    Hola #{user.email},
+
+    Para confirmar tu nuevo correo, abre este enlace:
+
+    #{url}
+
+    Si no solicitaste este cambio, ignora este mensaje.
+
+    ==============================
+    """)
+  end
+
+  @doc """
+  Deliver instructions to log in with a magic link.
+  """
+  def deliver_login_instructions(user, url, options \\ []) do
+    case user do
+      %User{confirmed_at: nil} -> deliver_confirmation_instructions(user, url, options)
+      _ -> deliver_magic_link_instructions(user, url, options)
+    end
+  end
+
+  defp deliver_magic_link_instructions(user, url, options) do
+    deliver(
+      user.email,
+      "Accede o recupera tu cuenta",
+      """
+
+      ==============================
+
+      Hola #{user.email},
+
+      Para acceder o recuperar tu cuenta, abre este enlace (caduca en 15 minutos):
+
+      #{url}
+
+      Si no solicitaste este acceso, ignora este mensaje.
+
+      ==============================
+      """,
+      options
+    )
+  end
+
+  defp deliver_confirmation_instructions(user, url, options) do
+    deliver(
+      user.email,
+      "Confirma tu cuenta",
+      """
+
+      ==============================
+
+      Hola #{user.email},
+
+      Para confirmar tu cuenta, abre este enlace (caduca en 15 minutos):
+
+      #{url}
+
+      Si no creaste esta cuenta, ignora este mensaje.
+
+      ==============================
+      """,
+      options
+    )
+  end
+end

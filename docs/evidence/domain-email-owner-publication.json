@@ -1,0 +1,163 @@
+{
+  "repository": "loldlm1/juegamuchachon",
+  "source_revision": "c9e6f69348cfbacba63d3eb9d9d4c73d72b7a673",
+  "authorization": "Owner explicitly requested ticket creation after answering Q10/Q11 on 2026-11-02; automation deferred to later PR.",
+  "issues": [
+    {
+      "key": "mail",
+      "title": "Verify Gmail account email in staging with selectable fake delivery",
+      "file": "mail.md",
+      "label": "ready-for-agent",
+      "target": "PR #22",
+      "number": 23,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/23",
+      "parent": 1,
+      "blocked_by": [],
+      "body_sha256": "4028785763e547a128dcf6cb4f4ab383f8d61613829efae41684cbce504b6d41",
+      "implementation_status": "not started"
+    },
+    {
+      "key": "owner",
+      "title": "Provision the owner with remembered fourteen-day admin access",
+      "file": "owner.md",
+      "label": "ready-for-agent",
+      "target": "PR #22",
+      "number": 24,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/24",
+      "parent": 1,
+      "blocked_by": [
+        23
+      ],
+      "body_sha256": "c2d240c0ac3e578c1d2f0a8d5c6e53c165be41d8f5bd9fe9b73365068fdbdab3",
+      "implementation_status": "not started"
+    },
+    {
+      "key": "automation",
+      "title": "Automate staging after main merges and gate production promotion",
+      "file": "automation.md",
+      "label": "needs-triage",
+      "target": "later PR",
+      "number": 25,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/25",
+      "parent": 1,
+      "blocked_by": [
+        23,
+        24
+      ],
+      "body_sha256": "2ed50a4f294c7724287b8bc8ad80277405a1c33e4f90040a17214871c3aa5731",
+      "implementation_status": "not started"
+    }
+  ],
+  "parent_body_sha256_before": "f6756a5d2ecdf0161255c638264419dc0bb69f6ba702e64d62f08d5202a9b664",
+  "original_child_numbers": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "pr_body_sha256_before": "2ebc8382e5b027a8d4ce94fa988a7044d714a26b12bbdc5d10e3d4f73ddb5609",
+  "pr_update": {
+    "number": 22,
+    "url": "https://github.com/loldlm1/juegamuchachon/pull/22",
+    "body_sha256_after": "4a7a08603cdb56a9c53c4c5832ac61372898cdfa685be19d41d586e6f7de0206",
+    "closing_issue_numbers_expected": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "pending_current_pr_issues": [
+      23,
+      24
+    ],
+    "deferred_issue": 25,
+    "parent_closing_reference_removed": true
+  },
+  "parent_comment": {
+    "url": "https://github.com/loldlm1/juegamuchachon/issues/1#issuecomment-6576668139",
+    "body_sha256": "e3801f5ce2cd5c03bc2bd725136f5acc51070d9a241c049d1d082cbce0a718ee"
+  },
+  "verified_at": "2026-11-02T12:05:13.785277+00:00",
+  "verification": {
+    "original_issue_bodies_preserved": 21,
+    "original_native_blocker_edges_preserved": 31,
+    "original_child_links_preserved": 20,
+    "new_child_links_verified": 3,
+    "new_blocker_edges_verified": 3,
+    "new_labels_and_body_hashes_verified": true,
+    "parent_open": true,
+    "original_twenty_child_closing_references_preserved": true,
+    "parent_closing_reference_removed": true,
+    "new_pending_issues_not_claimed_complete": true,
+    "parent_comment_and_pr_body_verified": true,
+    "application_head_unchanged": true
+  },
+  "execution": {
+    "implementation_performed": false,
+    "smtp_authentication_or_delivery_tested": false,
+    "merge_performed": false,
+    "deployment_performed": false,
+    "billing_settings_changed": false
+  },
+  "ticket_convention_alignment": {
+    "authorized": "Owner requested Matt convention alignment before ECC TDD implementation.",
+    "verified_at": "2026-11-02T12:20:33.281734+00:00",
+    "changes": "Generalize brittle implementation references and normalize headings only; approved slices and guarantees unchanged.",
+    "issues": [
+      {
+        "issue": 23,
+        "body_sha256_before": "4028785763e547a128dcf6cb4f4ab383f8d61613829efae41684cbce504b6d41",
+        "body_sha256_after": "928c8ce8ff4452b9ef165979445f5da3dd41107e8aa33c33148e00285c039afc",
+        "labels_and_blockers_preserved": true,
+        "acceptance_count": 8
+      },
+      {
+        "issue": 24,
+        "body_sha256_before": "c2d240c0ac3e578c1d2f0a8d5c6e53c165be41d8f5bd9fe9b73365068fdbdab3",
+        "body_sha256_after": "d4d2f94aa2f9bd609fd36c20bbd8dd71090ae24f51f04d3ab1ce0fd0a37a3f15",
+        "labels_and_blockers_preserved": true,
+        "acceptance_count": 7
+      },
+      {
+        "issue": 25,
+        "body_sha256_before": "2ed50a4f294c7724287b8bc8ad80277405a1c33e4f90040a17214871c3aa5731",
+        "body_sha256_after": "9657db2ab5ad618fc03827c959bdd4b8643eb19d2a424741e4d8e2094fc8171b",
+        "labels_and_blockers_preserved": true,
+        "acceptance_count": 9
+      }
+    ],
+    "parent_modified": false
+  }
+}

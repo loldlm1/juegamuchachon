@@ -1,0 +1,19 @@
+{
+  "environment": "staging",
+  "confirmed_at": [
+    "2026-11-02T16:51:10Z"
+  ],
+  "admin_count": 1,
+  "admins_confirmed_now": 1,
+  "confirmed_admin_count": 1,
+  "revoked_preconfirmation_tokens": 4,
+  "unaffected_table_projections": 14,
+  "unrelated_data_passwords_roles_consent_and_mfa_preserved": true,
+  "mfa_bypass": false,
+  "confirmation_source": "explicit owner-authorized staging operator update",
+  "recorded_at": "2026-11-02T16:51:11+00:00",
+  "source_revision": "1c2fb9cb1205faafeb9d2952ce34906c2ff7228d",
+  "approval": "Owner explicitly requested staging DB-only confirmation for all current admins, without code changes.",
+  "scope": "Current staging admin records only; no automatic policy for future admins or production.",
+  "verification": "Exact known-good staging image plus transaction assertions and public HTTPS200; application code unchanged."
+}

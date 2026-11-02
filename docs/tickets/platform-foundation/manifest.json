@@ -1,0 +1,549 @@
+{
+  "parent_issue": "https://github.com/loldlm1/juegamuchachon/issues/1",
+  "parent_number": 1,
+  "parent_body_sha256": "f6756a5d2ecdf0161255c638264419dc0bb69f6ba702e64d62f08d5202a9b664",
+  "state": "published-and-verified",
+  "publication": {
+    "tracker": "GitHub",
+    "repository": "loldlm1/juegamuchachon",
+    "label": "ready-for-agent",
+    "native_sub_issues": true,
+    "native_blockers": true,
+    "preserve_parent_body_title_labels_state_comments": true,
+    "approval": "User explicitly approved the 20-ticket breakdown and graph and requested creation.",
+    "started_at": "2026-11-01T16:07:50.168531+00:00",
+    "parent_before": {
+      "title": "Build the simulation-only gaming platform foundation",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "body_sha256": "f6756a5d2ecdf0161255c638264419dc0bb69f6ba702e64d62f08d5202a9b664",
+      "comments_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "created_at": "2026-11-01T16:10:22.659541+00:00",
+    "verified_at": "2026-11-01T16:12:02.105902+00:00",
+    "verification": {
+      "independent_review": "passed with no findings",
+      "children": 20,
+      "native_blocker_edges": 31,
+      "all_open": true,
+      "all_ready_for_agent": true,
+      "approved_bodies_and_titles_match": true,
+      "native_relationships_match": true,
+      "parent_body_title_labels_state_comments_unchanged": true,
+      "initial_frontier": [
+        "T01"
+      ],
+      "initial_frontier_issue_numbers": [
+        2
+      ]
+    }
+  },
+  "tickets": [
+    {
+      "id": "T01",
+      "title": "Browse a Spanish catalog with one unavailable Juego",
+      "blocked_by": [],
+      "source_stories": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11
+      ],
+      "body_file": "01-spanish-catalog.md",
+      "issue_number": 2,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/2",
+      "blocked_by_issue_numbers": [],
+      "publication_state": "verified",
+      "issue_database_id": 6149053198,
+      "published_body_sha256": "ef57afddbe7d19d98c4b24521d19ad7c0c214962702b9fdc5444358824c0223e"
+    },
+    {
+      "id": "T02",
+      "title": "Register and recover a confirmed player account",
+      "blocked_by": [
+        "T01"
+      ],
+      "source_stories": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "body_file": "02-confirmed-player-account.md",
+      "issue_number": 3,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/3",
+      "blocked_by_issue_numbers": [
+        2
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149054084,
+      "published_body_sha256": "4a334068cc5e93ce7415cc442f8088ae744676463d6170184704c01745288a8c"
+    },
+    {
+      "id": "T03",
+      "title": "Recharge and inspect an exact Saldo de prueba",
+      "blocked_by": [
+        "T02"
+      ],
+      "source_stories": [
+        2,
+        3,
+        22,
+        43,
+        44,
+        49
+      ],
+      "body_file": "03-free-test-balance.md",
+      "issue_number": 4,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/4",
+      "blocked_by_issue_numbers": [
+        3
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149055140,
+      "published_body_sha256": "576e5d1d4a8624dbf6ec9ea71ee9218ea8fa78a4b6899fda8d750daea90462d0"
+    },
+    {
+      "id": "T04",
+      "title": "Provision the owner and require admin Authenticator codes",
+      "blocked_by": [
+        "T02"
+      ],
+      "source_stories": [
+        50,
+        51,
+        52
+      ],
+      "body_file": "04-admin-role-totp.md",
+      "issue_number": 5,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/5",
+      "blocked_by_issue_numbers": [
+        3
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149056069,
+      "published_body_sha256": "f2fe0a8d61637a390b1297063ddb97ed3719e5654ea5e6ceebee0869db9dcee9"
+    },
+    {
+      "id": "T05",
+      "title": "Recover admin MFA without weakening the second factor",
+      "blocked_by": [
+        "T04"
+      ],
+      "source_stories": [
+        51,
+        52
+      ],
+      "body_file": "05-admin-mfa-recovery.md",
+      "issue_number": 6,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/6",
+      "blocked_by_issue_numbers": [
+        5
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149056961,
+      "published_body_sha256": "eeb643b3eee25fa78f6c80ef44729ad65174fbed2f262517a2b8f9c9275b141a"
+    },
+    {
+      "id": "T06",
+      "title": "Join and leave a quoted Sala with an atomic Entrada reservation",
+      "blocked_by": [
+        "T03"
+      ],
+      "source_stories": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        30,
+        36,
+        56,
+        71,
+        72,
+        73,
+        74
+      ],
+      "body_file": "06-manual-sala-reservations.md",
+      "issue_number": 7,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/7",
+      "blocked_by_issue_numbers": [
+        4
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149058103,
+      "published_body_sha256": "1f3b3be8d6be2be99ac9ca7892fe242a864b50f5c5b35b3146046714315678c5"
+    },
+    {
+      "id": "T07",
+      "title": "Start a Partida using Listo and the 180-second countdown",
+      "blocked_by": [
+        "T06"
+      ],
+      "source_stories": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        73,
+        74
+      ],
+      "body_file": "07-readiness-and-start.md",
+      "issue_number": 8,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/8",
+      "blocked_by_issue_numbers": [
+        7
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149059012,
+      "published_body_sha256": "0c50da64c535718e535ff8c12c9df711cb457d0063ffe383441d5f1cafbccae2"
+    },
+    {
+      "id": "T08",
+      "title": "Run authoritative fixture play and reconnect to the same seat",
+      "blocked_by": [
+        "T07"
+      ],
+      "source_stories": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        71,
+        72,
+        73,
+        74
+      ],
+      "body_file": "08-authoritative-fixture-and-reconnect.md",
+      "issue_number": 9,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/9",
+      "blocked_by_issue_numbers": [
+        8
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149059912,
+      "published_body_sha256": "b0c4922bb9d8752f26216f60c98ec21cca93c589b9861fb84ec84b36f8fe8dc8"
+    },
+    {
+      "id": "T09",
+      "title": "Settle a saved result once and explain Premio versus net benefit",
+      "blocked_by": [
+        "T08"
+      ],
+      "source_stories": [
+        37,
+        38,
+        40,
+        41,
+        42,
+        43,
+        49,
+        74
+      ],
+      "body_file": "09-once-only-settlement.md",
+      "issue_number": 10,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/10",
+      "blocked_by_issue_numbers": [
+        9
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149060936,
+      "published_body_sha256": "315dcdc9cbec73bd0953517d6e79ae7174e899d6ce12502d7ab1f78e5fd65db6"
+    },
+    {
+      "id": "T10",
+      "title": "Recover saved results or fully refund interrupted Partidas",
+      "blocked_by": [
+        "T09"
+      ],
+      "source_stories": [
+        38,
+        39,
+        40,
+        49,
+        74
+      ],
+      "body_file": "10-crash-refund-recovery.md",
+      "issue_number": 11,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/11",
+      "blocked_by_issue_numbers": [
+        10
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149061940,
+      "published_body_sha256": "1ec5f85699b4ff532901b3850c2af23335eccbfbd1d69f0a150bae6f1c2357e8"
+    },
+    {
+      "id": "T11",
+      "title": "Complete or definitively fail a simulated withdrawal",
+      "blocked_by": [
+        "T03"
+      ],
+      "source_stories": [
+        43,
+        45,
+        46,
+        47,
+        49
+      ],
+      "body_file": "11-simulated-withdrawal.md",
+      "issue_number": 12,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/12",
+      "blocked_by_issue_numbers": [
+        4
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149062987,
+      "published_body_sha256": "63f9393a1d9c9330e920b7e8061f091218aeb730ecbcb98769ab8685dda99f3c"
+    },
+    {
+      "id": "T12",
+      "title": "Reconcile uncertain simulated payments without duplicate effects",
+      "blocked_by": [
+        "T11",
+        "T07"
+      ],
+      "source_stories": [
+        20,
+        31,
+        46,
+        48,
+        49,
+        74
+      ],
+      "body_file": "12-payment-reconciliation.md",
+      "issue_number": 13,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/13",
+      "blocked_by_issue_numbers": [
+        12,
+        8
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149063841,
+      "published_body_sha256": "cd53ee3a06c097213f668eaec4dbfd5aed0eb4082e3a915029f52d6df8bdcb12"
+    },
+    {
+      "id": "T13",
+      "title": "Exercise local Práctica without competitive or wallet effects",
+      "blocked_by": [
+        "T06"
+      ],
+      "source_stories": [
+        11,
+        12,
+        13,
+        14,
+        36,
+        71,
+        72,
+        73
+      ],
+      "body_file": "13-browser-local-practice.md",
+      "issue_number": 14,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/14",
+      "blocked_by_issue_numbers": [
+        7
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149064786,
+      "published_body_sha256": "5c541c3fcacc501eb9b51f7b9973f50e7f3040a3fe342cfaf504f421f3af4eb2"
+    },
+    {
+      "id": "T14",
+      "title": "Edit capacity and future-Sala settings through the admin panel",
+      "blocked_by": [
+        "T04",
+        "T07"
+      ],
+      "source_stories": [
+        53,
+        54,
+        56,
+        58
+      ],
+      "body_file": "14-admin-future-room-settings.md",
+      "issue_number": 15,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/15",
+      "blocked_by_issue_numbers": [
+        5,
+        8
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149065716,
+      "published_body_sha256": "6b6a9e1654e88881874c872a3f462336fd85ddab67337b64521cc7011b9249e3"
+    },
+    {
+      "id": "T15",
+      "title": "Disable modes or reduce capacity without ejecting active players",
+      "blocked_by": [
+        "T14",
+        "T09",
+        "T13"
+      ],
+      "source_stories": [
+        11,
+        55,
+        56,
+        57,
+        58
+      ],
+      "body_file": "15-admin-mode-draining.md",
+      "issue_number": 16,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/16",
+      "blocked_by_issue_numbers": [
+        15,
+        10,
+        14
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149066864,
+      "published_body_sha256": "a617df45012472b97da828c12c4f38da4f2df22074c0d9618f631af5166d8502"
+    },
+    {
+      "id": "T16",
+      "title": "Deploy a protected immutable release to staging only",
+      "blocked_by": [
+        "T02"
+      ],
+      "source_stories": [
+        59,
+        60,
+        61,
+        63
+      ],
+      "body_file": "16-staging-https-release.md",
+      "issue_number": 17,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/17",
+      "blocked_by_issue_numbers": [
+        3
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149068147,
+      "published_body_sha256": "f5eef51782138044b6985a7bff6feba61035bf8f7b990442aa9b91bd3e586bfb"
+    },
+    {
+      "id": "T17",
+      "title": "Drain, redeploy and roll back staging within storage limits",
+      "blocked_by": [
+        "T15",
+        "T16"
+      ],
+      "source_stories": [
+        61,
+        62,
+        63,
+        64,
+        65,
+        77
+      ],
+      "body_file": "17-staging-release-rollback.md",
+      "issue_number": 18,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/18",
+      "blocked_by_issue_numbers": [
+        16,
+        17
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149069153,
+      "published_body_sha256": "93e546ce31689b9c939b46a05bc573bccf626ca56e3147d124b0ca5a0385b69b"
+    },
+    {
+      "id": "T18",
+      "title": "Verify single-copy local backup rotation and full restoration",
+      "blocked_by": [
+        "T03",
+        "T16"
+      ],
+      "source_stories": [
+        66,
+        67,
+        68,
+        69,
+        70
+      ],
+      "body_file": "18-local-backup-restore.md",
+      "issue_number": 19,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/19",
+      "blocked_by_issue_numbers": [
+        4,
+        17
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149070232,
+      "published_body_sha256": "ca5f09ac840d759073b19d741e73a1c73511554114c0cd3c7815d4347ea10aa9"
+    },
+    {
+      "id": "T19",
+      "title": "Measure the staging workload of 24 competitors and 26 lobby users",
+      "blocked_by": [
+        "T09",
+        "T16"
+      ],
+      "source_stories": [
+        54,
+        75,
+        76
+      ],
+      "body_file": "19-staging-workload-baseline.md",
+      "issue_number": 20,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/20",
+      "blocked_by_issue_numbers": [
+        10,
+        17
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149071302,
+      "published_body_sha256": "e8f4de227b86da8e0b4c67df9fb83ae57cb23ceb873e1d56a03dea66c63bb2a8"
+    },
+    {
+      "id": "T20",
+      "title": "Present a verified staging release for the production approval gate",
+      "blocked_by": [
+        "T05",
+        "T10",
+        "T12",
+        "T17",
+        "T18",
+        "T19"
+      ],
+      "source_stories": [
+        61,
+        70,
+        74,
+        75,
+        76,
+        77
+      ],
+      "body_file": "20-staging-approval-evidence.md",
+      "issue_number": 21,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/21",
+      "blocked_by_issue_numbers": [
+        6,
+        11,
+        13,
+        18,
+        19,
+        20
+      ],
+      "publication_state": "verified",
+      "issue_database_id": 6149072517,
+      "published_body_sha256": "7e02feb6898662378ab8a386a396313105892c8e911e586d690e825decc6b580"
+    }
+  ]
+}
