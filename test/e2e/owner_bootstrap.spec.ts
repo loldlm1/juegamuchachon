@@ -64,9 +64,9 @@ test('the configured password owner genuinely onboards, confirms in its password
     await page.goto('/users/log-in');
     await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
     const login = page.locator('#login_form_password');
-    await login.getByLabel('Correo electrónico', { exact: true }).fill(email);
+    await login.getByLabel('Usuario o correo', { exact: true }).fill(email);
     await login.getByLabel('Contraseña', { exact: true }).fill(password);
-    await login.getByRole('button', { name: 'Iniciar sesión y recordar este dispositivo' }).click();
+    await login.getByRole('button', { name: 'Iniciar sesión' }).click();
     await expect(page).toHaveURL(/\/users\/onboarding$/);
     await expect(page.getByRole('heading', { name: 'Completa tu cuenta' })).toBeVisible();
     await expect(page.getByLabel('Acepto los términos', { exact: true })).not.toBeChecked();
@@ -119,7 +119,7 @@ test.afterEach(async ({}, testInfo) => {
   for (const error of testInfo.errors) {
     for (const key of ['message', 'stack', 'value'] as const) {
       error[key] = error[key]
-        ?.replace(/\/users\/(?:log-in|verify-email)\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
+        ?.replace(/\/users\/(?:log-in|verify-email|reset-password)\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
         .replace(/\b[A-Z2-7]{26,32}\b/g, '[REDACTED MFA MATERIAL]')
         .replace(/\b[0-9]{6}\b/g, '[REDACTED CODE]');
     }

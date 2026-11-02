@@ -38,7 +38,7 @@ defmodule JuegamuchachonWeb.EmailVerificationJourneyTest do
   test "GET is harmless; deliberate verification is single use and creates no login", %{
     conn: conn
   } do
-    user = unconfirmed_user_fixture()
+    user = passwordless_user_fixture()
     authed = log_in_user(conn, user)
     assert get(authed, "/users/verification") |> html_response(200) =~ "Reenviar verificación"
     refute_received {:email, _}
@@ -71,8 +71,8 @@ defmodule JuegamuchachonWeb.EmailVerificationJourneyTest do
   end
 
   test "proof binds account and address and rejects login purpose", %{conn: conn} do
-    user = unconfirmed_user_fixture()
-    other = unconfirmed_user_fixture()
+    user = passwordless_user_fixture()
+    other = passwordless_user_fixture()
     token = verification(user)
 
     assert post(log_in_user(conn, other), "/users/verify-email", %{"token" => token}).status ==
@@ -81,15 +81,15 @@ defmodule JuegamuchachonWeb.EmailVerificationJourneyTest do
     refute User.email_verified?(Accounts.get_user!(other.id))
     {login, _} = generate_user_magic_link_token(user)
     assert post(build_conn(), "/users/verify-email", %{"token" => login}).status == 422
-    assert {:ok, {legacy, _}} = Accounts.login_user_by_magic_link(login)
-    refute User.email_verified?(legacy)
+    assert post(build_conn(), "/users/log-in", %{"user" => %{"token" => login}}).status == 422
+    refute User.email_verified?(Accounts.get_user!(user.id))
     Repo.update!(Ecto.Changeset.change(user, email: unique_user_email()))
     assert post(build_conn(), "/users/verify-email", %{"token" => token}).status == 422
   end
 
   test "seven-day boundary and future credentials are rejected; proof itself persists" do
     now = Clock.utc_now()
-    user = unconfirmed_user_fixture()
+    user = passwordless_user_fixture()
     token = verification(user)
     advance(7 * 86_400 - 1)
     assert {:ok, verified} = Accounts.verify_user_email(token)
@@ -97,7 +97,7 @@ defmodule JuegamuchachonWeb.EmailVerificationJourneyTest do
     assert User.email_verified?(Accounts.get_user!(verified.id))
 
     Application.put_env(:juegamuchachon, :verification_test_now, now)
-    expired = verification(unconfirmed_user_fixture())
+    expired = verification(passwordless_user_fixture())
     advance(7 * 86_400)
     assert {:error, :invalid_token} = Accounts.verify_user_email(expired)
     Application.put_env(:juegamuchachon, :verification_test_now, DateTime.add(now, -1, :second))
@@ -105,7 +105,7 @@ defmodule JuegamuchachonWeb.EmailVerificationJourneyTest do
   end
 
   test "failed resend preserves proof and successful confirmation consumes every outstanding proof" do
-    user = unconfirmed_user_fixture()
+    user = passwordless_user_fixture()
     first = verification(user)
     advance(60)
     second = verification(user)
@@ -124,7 +124,7 @@ defmodule JuegamuchachonWeb.EmailVerificationJourneyTest do
     conn: conn
   } do
     user =
-      unconfirmed_user_fixture(%{email: "pending-owner@real-mail.invalid-domain.org"})
+      passwordless_user_fixture(%{email: "pending-owner@real-mail.invalid-domain.org"})
       |> set_password()
 
     user = Repo.update!(Ecto.Changeset.change(user, confirmed_at: Clock.utc_now()))
@@ -142,7 +142,7 @@ defmodule JuegamuchachonWeb.EmailVerificationJourneyTest do
 
   test "unverified practice has no wallet rewards, and HTTP, LiveView, socket and SQL admission fail",
        %{conn: conn} do
-    user = unconfirmed_user_fixture() |> set_password()
+    user = passwordless_user_fixture() |> set_password()
     authed = log_in_user(conn, user)
     token = get_session(authed, :user_token)
     token_id = Repo.get_by!(UserToken, token: token).id
@@ -168,7 +168,7 @@ defmodule JuegamuchachonWeb.EmailVerificationJourneyTest do
   test "verified password access and recharge survive a mail outage without new mail", %{
     conn: conn
   } do
-    user = unconfirmed_user_fixture()
+    user = passwordless_user_fixture()
     assert {:ok, user} = Accounts.verify_user_email(verification(user))
     user = set_password(user)
     flush_mail()
@@ -225,7 +225,7 @@ defmodule JuegamuchachonWeb.EmailVerificationJourneyTest do
     refute User.mailbox_verified?(changed)
     assert changed.hashed_password == user.hashed_password
     assert {:error, :invalid_token} = Accounts.verify_user_email(old_proof)
-    assert {:error, :not_found} = Accounts.login_user_by_magic_link(old_login)
+    assert post(build_conn(), "/users/log-in", %{"user" => %{"token" => old_login}}).status == 422
 
     assert {:error, _} =
              Accounts.update_user_email(%{changed | authenticated_at: Clock.utc_now()}, token)
@@ -233,7 +233,7 @@ defmodule JuegamuchachonWeb.EmailVerificationJourneyTest do
 
   test "password accounts require their own fresh session; revoked and stale sessions cannot prove ownership",
        %{conn: conn} do
-    user = unconfirmed_user_fixture() |> set_password()
+    user = passwordless_user_fixture() |> set_password()
     token = verification(user)
     assert {:error, :reauthenticate} = Accounts.verify_user_email(token)
     session = log_in_user(conn, user) |> get_session(:user_token)
@@ -265,7 +265,7 @@ defmodule JuegamuchachonWeb.EmailVerificationJourneyTest do
   end
 
   test "synthetic proof is rejected in production and arbitrary staging accounts" do
-    user = unconfirmed_user_fixture()
+    user = passwordless_user_fixture()
     token = verification(user)
     Application.put_env(:juegamuchachon, :environment, :production)
     assert {:error, :unproven_delivery} = Accounts.verify_user_email(token)
@@ -279,23 +279,29 @@ defmodule JuegamuchachonWeb.EmailVerificationJourneyTest do
     refute Repo.exists?(from u in User.verified_users_query(), where: u.id == ^user.id)
   end
 
-  test "transitional registration sends separate verification and access credentials in one deliberate message",
-       %{conn: conn} do
+  test "password registration sends a purpose-only credential consumed in its own login", %{
+    conn: conn
+  } do
     attrs = valid_user_attributes()
     {:ok, view, _} = live(conn, "/users/register")
     view |> form("#registration_form", user: attrs) |> render_submit()
     assert_receive {:email, mail}
     [_, proof] = Regex.run(~r{/users/verify-email/([^\s]+)}, mail.text_body)
-    [_, access] = Regex.run(~r{/users/log-in/([^\s]+)}, mail.text_body)
-    refute proof == access
+    refute mail.text_body =~ "/users/log-in/"
     refute_received {:email, _}
-    assert {:error, :not_found} = Accounts.login_user_by_magic_link(proof)
-    assert {:ok, {pending, _}} = Accounts.login_user_by_magic_link(access)
-    refute User.email_verified?(pending)
-    verified = post(build_conn(), "/users/verify-email", %{"token" => proof})
-    refute get_session(verified, :user_token)
+    assert post(conn, "/users/log-in", %{"user" => %{"token" => proof}}).status == 422
+    assert post(conn, "/users/verify-email", %{"token" => proof}).status == 422
+
+    logged =
+      post(conn, "/users/log-in", %{
+        "user" => %{"identifier" => attrs.username, "password" => attrs.password}
+      })
+
+    session = get_session(logged, :user_token)
+    verified = post(recycle(logged), "/users/verify-email", %{"token" => proof})
+    assert get_session(verified, :user_token) == session
     assert User.email_verified?(Accounts.get_user_by_email(attrs.email))
-    assert {:error, :not_found} = Accounts.login_user_by_magic_link(access)
+    assert post(recycle(verified), "/users/verify-email", %{"token" => proof}).status == 422
   end
 
   test "historical owner keeps MFA and history while requiring dedicated proof", %{conn: conn} do
@@ -319,7 +325,7 @@ defmodule JuegamuchachonWeb.EmailVerificationJourneyTest do
   end
 
   test "verification POST retains the real CSRF guard and page privacy headers", %{conn: conn} do
-    user = unconfirmed_user_fixture()
+    user = passwordless_user_fixture()
     token = verification(user)
     response = get(conn, "/users/verify-email/#{token}")
     assert get_resp_header(response, "cache-control") == ["private, no-store"]

@@ -17,19 +17,19 @@ defmodule Juegamuchachon.Mail.NotifierTest do
     :ok
   end
 
-  test "confirmation, magic-link recovery and email changes use the configured sender" do
+  test "verification, password recovery and email changes use the configured sender" do
     user = %User{email: "owner@realmail.com"}
-    url = "https://staging.invalid/users/log-in/isolated-token"
-    assert {:ok, confirmation} = UserNotifier.deliver_login_instructions(user, url)
-    assert confirmation.subject == "Acceso temporal a tu cuenta"
+    url = "https://staging.invalid/users/verify-email/isolated-token"
+    assert {:ok, confirmation} = UserNotifier.deliver_verification_instructions(user, url)
+    assert confirmation.subject == "Verifica tu correo"
 
     assert {:ok, recovery} =
-             UserNotifier.deliver_login_instructions(
+             UserNotifier.deliver_password_reset_instructions(
                %{user | confirmed_at: DateTime.utc_now()},
                url
              )
 
-    assert recovery.subject == "Accede o recupera tu cuenta"
+    assert recovery.subject == "Restablece tu contraseña"
     assert {:ok, change} = UserNotifier.deliver_update_email_instructions(user, url)
     assert change.subject == "Confirma tu nuevo correo"
 

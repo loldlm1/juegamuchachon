@@ -96,9 +96,9 @@ defmodule JuegamuchachonWeb.OwnerOnboardingTest do
   test "password-owner confirmation explains the same-browser requirement", %{conn: conn} do
     assert {:ok, :created} = Admin.bootstrap_owner(@email, @password)
     user = Accounts.get_user_by_email(@email)
-    link = extract_user_token(&Accounts.deliver_login_instructions(user, &1))
-    {:ok, _view, html} = live(conn, "/users/log-in/#{link}")
-    assert html =~ "Abre este enlace en el navegador donde ingresaste tu contraseña."
+    link = extract_user_token(&Accounts.deliver_verification_instructions(user, &1))
+    html = get(conn, "/users/verify-email/#{link}") |> html_response(200)
+    assert html =~ "Usa el navegador donde acabas de iniciar sesión con tu contraseña."
     refute html =~ "Puedes configurar una contraseña en tu cuenta después"
   end
 

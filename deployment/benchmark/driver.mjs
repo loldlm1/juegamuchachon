@@ -57,7 +57,7 @@ try{
   for(const actor of manifest.actors){
     await delay(Math.max(0,1100-(performance.now()-previous)));previous=performance.now();
     const context=await browser.newContext({baseURL:origin,locale:'es-VE',ignoreHTTPSErrors:false});contexts.push(context);
-    await post(context,'/users/log-in',{'user[email]':actor.email,'user[password]':actor.password});
+    await post(context,'/users/log-in',{'user[identifier]':actor.email,'user[password]':actor.password});
     const check=await html(context,'/salas');if(!check.includes('room-available'))fixedError('ordinary_login_missing');
     report.setup_counts.logged_in++;
     if(report.setup_counts.logged_in%10===0)console.log(JSON.stringify({phase:'setup_progress',step:phase,completed:report.setup_counts.logged_in,at:new Date().toISOString()}));

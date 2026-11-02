@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
-import { registerAndConfirm } from './support/player';
+import { fixturePassword, registerAndConfirm } from './support/player';
 
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
 
@@ -16,6 +16,7 @@ test('registration explains username conflicts and preserves the entered private
     const email = `username-${randomUUID()}@example.test`;
     await form.getByLabel('Nombre de usuario', { exact: true }).fill(name!.toUpperCase());
     await form.getByLabel('Correo electrónico', { exact: true }).fill(email);
+    await form.getByLabel('Contraseña', { exact: true }).fill(fixturePassword);
     await form.getByLabel('Acepto los términos', { exact: true }).check();
     await form.getByRole('button', { name: 'Crear cuenta', exact: true }).click();
     await expect(form.locator('#registration_form')).toContainText('nombre de usuario ya está en uso');

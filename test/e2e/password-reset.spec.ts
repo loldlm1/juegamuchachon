@@ -20,7 +20,8 @@ function legacyAccount(email: string, username: string) {
       Application.ensure_all_started(:ssl)
       Application.ensure_loaded(:juegamuchachon)
       {:ok, _, _} = Ecto.Migrator.with_repo(Juegamuchachon.Repo, fn _ ->
-        {:ok, _} = Juegamuchachon.Accounts.register_user(%{email: System.fetch_env!("RESET_FIXTURE_EMAIL"), username: System.fetch_env!("RESET_FIXTURE_USERNAME"), accept_terms: true, terms_version: Juegamuchachon.Accounts.User.terms_version()})
+        {:ok, user} = Juegamuchachon.Accounts.register_user(%{password: "synthetic migration placeholder", email: System.fetch_env!("RESET_FIXTURE_EMAIL"), username: System.fetch_env!("RESET_FIXTURE_USERNAME"), accept_terms: true, terms_version: Juegamuchachon.Accounts.User.terms_version()})
+        Juegamuchachon.Repo.update!(Ecto.Changeset.change(user, hashed_password: nil))
       end)
     `], {env: {...process.env, E2E_INTERNAL_FIXTURE: '0', RESET_FIXTURE_EMAIL: email, RESET_FIXTURE_USERNAME: username}, stdio: ['ignore', 'pipe', 'pipe'], timeout: 30_000});
   } catch { throw new Error('Unable to prepare the isolated legacy account.'); }
@@ -70,12 +71,12 @@ test('logged-out legacy player verifies, sets a password separately, then logs i
   await expect(page).toHaveURL(/\/users\/log-in$/);
   await expect(page.locator('a[href="/users/settings"]')).toHaveCount(0);
   const login = page.locator('#login_form_password');
-  await login.getByLabel('Correo electrónico', {exact:true}).fill(email);
+  await login.getByLabel('Usuario o correo', {exact:true}).fill(email);
   await login.getByLabel('Contraseña', {exact:true}).fill(password);
   await login.getByRole('button').first().click();
   await expect(page.locator('a[href="/users/settings"]')).toBeVisible();
   await page.goto('/saldo');
-  await expect(page.locator('#available-balance')).toContainText('0,00');
+  await expect(page.locator('#available-balance')).toHaveText('0 chapitas');
   await page.goto(reset);
   await expect(page.getByText('El enlace es inválido, caducó, ya fue usado', {exact:false})).toBeVisible();
 });

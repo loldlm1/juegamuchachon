@@ -129,9 +129,12 @@ defmodule Juegamuchachon.Accounts.User do
       |> username_changeset(attrs)
       |> declarations_changeset(attrs)
 
-    if Map.has_key?(attrs, "role") or Map.has_key?(attrs, :role),
-      do: add_error(changeset, :base, "No puedes elegir un rol"),
-      else: changeset
+    changeset =
+      if Map.has_key?(attrs, "role") or Map.has_key?(attrs, :role),
+        do: add_error(changeset, :base, "No puedes elegir un rol"),
+        else: changeset
+
+    password_changeset(changeset, attrs, opts)
   end
 
   @doc """
@@ -155,7 +158,7 @@ defmodule Juegamuchachon.Accounts.User do
     changeset =
       changeset
       |> validate_required([:email])
-      |> validate_format(:email, ~r/^[^@,;\s]+@[^@,;\s]+$/,
+      |> validate_format(:email, ~r/\A[^@,;\s\x00]+@[^@,;\s\x00]+\z/u,
         message: "must have the @ sign and no spaces"
       )
       |> validate_length(:email, max: 160)
@@ -204,6 +207,10 @@ defmodule Juegamuchachon.Accounts.User do
     changeset
     |> validate_required([:password])
     |> validate_length(:password, min: 12, max: 72)
+    |> validate_length(:password, max: 72, count: :bytes)
+    |> validate_format(:password, ~r/\A[^\x00]*\z/u,
+      message: "No puede contener caracteres nulos"
+    )
     # Examples of additional password validation:
     # |> validate_format(:password, ~r/[a-z]/, message: "at least one lower case character")
     # |> validate_format(:password, ~r/[A-Z]/, message: "at least one upper case character")
@@ -217,8 +224,6 @@ defmodule Juegamuchachon.Accounts.User do
 
     if hash_password? && password && changeset.valid? do
       changeset
-      # If using Bcrypt, then further validate it is at most 72 bytes long
-      |> validate_length(:password, max: 72, count: :bytes)
       # Hashing could be done with `Ecto.Changeset.prepare_changes/2`, but that
       # would keep the database transaction open longer and hurt performance.
       |> put_change(:hashed_password, Bcrypt.hash_pwd_salt(password))
@@ -229,14 +234,6 @@ defmodule Juegamuchachon.Accounts.User do
   end
 
   @doc """
-  Confirms the account by setting `confirmed_at`.
-  """
-  def confirm_changeset(user) do
-    now = DateTime.utc_now(:second)
-    change(user, confirmed_at: now)
-  end
-
-  @doc """
   Verifies the password.
 
   If there is no user or the user doesn't have a password, we call
@@ -244,7 +241,14 @@ defmodule Juegamuchachon.Accounts.User do
   """
   def valid_password?(%Juegamuchachon.Accounts.User{hashed_password: hashed_password}, password)
       when is_binary(hashed_password) and byte_size(password) > 0 do
-    Bcrypt.verify_pass(password, hashed_password)
+    # bcrypt treats NUL as the end of its C string. Never accept a truncated
+    # credential as equivalent to the password the player supplied.
+    if String.contains?(password, <<0>>) do
+      Bcrypt.no_user_verify()
+      false
+    else
+      Bcrypt.verify_pass(password, hashed_password)
+    end
   end
 
   def valid_password?(_, _) do

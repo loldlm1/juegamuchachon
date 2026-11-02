@@ -1,5 +1,5 @@
 import { createHmac, randomUUID } from 'node:crypto';
-import { verifyLatestRegistrationEmail } from './support/player';
+import { passwordLogin, verifyLatestRegistrationEmail } from './support/player';
 import { execFileSync } from 'node:child_process';
 import { expect, test, type Page } from '@playwright/test';
 
@@ -21,40 +21,17 @@ const operator = (args: string[], email?: string) => {
   }
 };
 
-async function emailedLink(page: Page, email: string) {
-  const inbox = await page.context().newPage();
-  try {
-    await inbox.goto('/dev/mailbox');
-    if (!(await inbox.locator('#email-details__to').textContent())?.includes(email)) {
-      throw new Error('The expected isolated MFA account mail was not delivered.');
-    }
-    const link = await inbox.locator('#text-body-content a[href*="/users/log-in/"]').first().getAttribute('href');
-    if (!link) throw new Error('The isolated mail is missing its account-access link.');
-    return new URL(link).pathname;
-  } finally {
-    await inbox.close();
-  }
-}
-
 async function register(page: Page, email: string) {
   await page.goto('/users/register');
   await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
   await page.getByLabel('Nombre de usuario', { exact: true }).fill(`player_${randomUUID().replaceAll('-', '').slice(0, 13)}`);
   await page.getByLabel('Correo electrónico', { exact: true }).fill(email);
+  await page.getByLabel('Contraseña', { exact: true }).fill(password);
   await page.getByLabel('Acepto los términos', { exact: true }).check();
   await page.getByRole('button', { name: 'Crear cuenta', exact: true }).click();
   await expect(page).toHaveURL(/\/users\/log-in$/);
-  await page.goto(await emailedLink(page, email));
-  await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-  await page.locator('#confirmation_form').getByRole('button').last().click();
-  await expect(page.locator('a[href="/users/settings"]')).toBeVisible();
+  await passwordLogin(page, email, password);
   await verifyLatestRegistrationEmail(page, email);
-  await page.goto('/users/settings');
-  await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-  await page.getByLabel('Nueva contraseña', {exact: true}).fill(password);
-  await page.getByLabel('Confirmar nueva contraseña', {exact: true}).fill(password);
-  await page.locator('#password_form').getByRole('button').click();
-  await expect(page.locator('#flash-info')).toContainText('Contraseña actualizada');
 }
 
 function authenticatorCode(key: string) {
@@ -130,7 +107,7 @@ test('the explicitly promoted owner enrolls Authenticator and challenges a new n
 });
 
 const redactMfaFailure = (value?: string) => value
-  ?.replace(/\/users\/(?:log-in|verify-email)\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
+  ?.replace(/\/users\/(?:log-in|verify-email|reset-password)\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
   .replace(/\b[A-Z2-7]{26,32}\b/g, '[REDACTED MFA MATERIAL]')
   .replace(/\b[0-9]{6}\b/g, '[REDACTED CODE]');
 
@@ -146,9 +123,9 @@ async function normalPasswordLogin(page: Page, email: string) {
   await page.goto('/users/log-in');
   await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
   const form = page.locator('#login_form_password');
-  await form.getByLabel('Correo electrónico', {exact: true}).fill(email);
+  await form.getByLabel('Usuario o correo', {exact: true}).fill(email);
   await form.getByLabel('Contraseña', {exact: true}).fill(password);
-  await form.getByRole('button', {name: 'Iniciar sesión solo esta vez', exact: true}).click();
+  await form.getByRole('button', {name: 'Iniciar sesión', exact: true}).click();
   await expect(page.locator('a[href="/users/settings"]')).toBeVisible();
 }
 

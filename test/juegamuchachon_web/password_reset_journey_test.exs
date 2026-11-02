@@ -124,7 +124,7 @@ defmodule JuegamuchachonWeb.PasswordResetJourneyTest do
     assert get(recycle(authed), "/saldo").status == 302
     assert reset(token).status == 422
     assert reset(other).status == 422
-    assert {:error, :not_found} = Accounts.login_user_by_magic_link(login)
+    assert post(build_conn(), "/users/log-in", %{"user" => %{"token" => login}}).status == 422
     refute Repo.exists?(from t in UserToken, where: t.user_id == ^user.id)
 
     logged =
@@ -166,7 +166,7 @@ defmodule JuegamuchachonWeb.PasswordResetJourneyTest do
     assert post(build_conn(), "/users/verify-email", %{"token" => token}).status == 422
     other_conn = log_in_user(build_conn(), user_fixture())
     assert reset(token, other_conn).status == 422
-    assert is_nil(Accounts.get_user!(user.id).hashed_password)
+    assert Accounts.get_user!(user.id).hashed_password == user.hashed_password
     Repo.update!(Ecto.Changeset.change(user, email: unique_user_email()))
     assert reset(token).status == 422
   end

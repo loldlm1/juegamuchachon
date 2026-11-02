@@ -93,10 +93,10 @@ defmodule JuegamuchachonWeb.BoundedAccountMailTest do
 
     view |> form("#registration_form", user: attrs) |> render_submit()
     user = Accounts.get_user_by_email(email)
-    assert token_count(user) == 2
+    assert token_count(user) == 1
     {:ok, other, _} = live(conn, ~p"/users/register")
     other |> form("#registration_form", user: attrs) |> render_submit()
-    assert token_count(user) == 2
+    assert token_count(user) == 1
     assert_receive {:email, _}
     refute_received {:email, _}
   end
@@ -120,18 +120,10 @@ defmodule JuegamuchachonWeb.BoundedAccountMailTest do
   end
 
   defp request_link(conn, email) do
-    {:ok, view, _} = live(conn, ~p"/users/log-in")
-
-    {:ok, next, _} =
-      view
-      |> form("#login_form_magic", user: %{email: email})
-      |> render_submit()
-      |> follow_redirect(conn, ~p"/users/log-in")
-
-    next |> element("#flash-info") |> render() |> strip_html()
+    response = post(conn, "/users/verification", %{"user" => %{"identifier" => email}})
+    assert redirected_to(response) == "/users/verification"
+    Phoenix.Flash.get(response.assigns.flash, :info)
   end
-
-  defp strip_html(html), do: html |> String.replace(~r/<[^>]+>/, "") |> String.trim()
 
   defp token_count(user),
     do: Repo.aggregate(from(t in Accounts.UserToken, where: t.user_id == ^user.id), :count)

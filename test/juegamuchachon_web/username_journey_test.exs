@@ -115,7 +115,7 @@ defmodule JuegamuchachonWeb.UsernameJourneyTest do
     assert redirected_to(post(conn, "/salas/#{room.id}/entrar", attrs)) == "/users/username"
     assert {:error, :username_required} = Rooms.join(scope, room.id, attrs["join"])
     assert html_response(get(conn, "/practica/integracion"), 200) =~ "Práctica"
-    assert html_response(get(conn, "/saldo"), 200) =~ "Saldo"
+    assert html_response(get(conn, "/saldo"), 200) =~ "Chapitas de prueba"
     {:ok, overview} = Wallets.overview(scope)
     assert overview.wallet.reserved_minor == 0
     assert overview.wallet.available_minor == 10_000

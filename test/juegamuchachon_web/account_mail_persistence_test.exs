@@ -2,32 +2,29 @@ defmodule JuegamuchachonWeb.AccountMailPersistenceTest do
   use ExUnit.Case, async: false
 
   import Phoenix.ConnTest
-  import Phoenix.LiveViewTest
   import Ecto.Query
   import Juegamuchachon.AccountsFixtures
   alias Ecto.Adapters.SQL.Sandbox
   alias Juegamuchachon.{Accounts, Repo}
   @endpoint JuegamuchachonWeb.Endpoint
 
-  test "concurrent public requests on separate PostgreSQL connections admit one message" do
+  setup do
+    id = rem(System.unique_integer([:positive, :monotonic]), 65_536)
+    %{request: %{build_conn() | remote_ip: {198, 20, div(id, 256), rem(id, 256)}}}
+  end
+
+  test "concurrent public requests on separate PostgreSQL connections admit one message", %{
+    request: request
+  } do
     user = Sandbox.unboxed_run(Repo, fn -> unconfirmed_user_fixture() end)
     on_exit(fn -> clean_user(user) end)
     parent = self()
 
-    views =
-      Sandbox.unboxed_run(Repo, fn ->
-        for _ <- 1..4 do
-          {:ok, view, _} = live(build_conn(), "/users/log-in")
-          view
-        end
-      end)
-
     tasks =
-      for view <- views do
+      for _ <- 1..4 do
         Task.async(fn ->
           Sandbox.unboxed_run(Repo, fn ->
             [[backend]] = Repo.query!("SELECT pg_backend_pid()").rows
-            Sandbox.allow(Repo, self(), view.pid)
             send(parent, {:ready, self(), backend})
 
             receive do
@@ -36,7 +33,7 @@ defmodule JuegamuchachonWeb.AccountMailPersistenceTest do
               5_000 -> flunk("Concurrent account-mail barrier timed out")
             end
 
-            view |> form("#login_form_magic", user: %{email: user.email}) |> render_submit()
+            post(request, "/users/verification", %{"user" => %{"identifier" => user.email}})
           end)
         end)
       end
@@ -56,10 +53,10 @@ defmodule JuegamuchachonWeb.AccountMailPersistenceTest do
   end
 
   @tag capture_log: true
-  test "a complete application restart preserves duplicate admission" do
+  test "a complete application restart preserves duplicate admission", %{request: request} do
     user = Sandbox.unboxed_run(Repo, fn -> unconfirmed_user_fixture() end)
     on_exit(fn -> clean_user(user) end)
-    request_link(user)
+    request_link(user, request)
     previous_repo = Process.whereis(Repo)
 
     assert :ok = Application.stop(:juegamuchachon)
@@ -67,16 +64,15 @@ defmodule JuegamuchachonWeb.AccountMailPersistenceTest do
     Sandbox.mode(Repo, :manual)
     refute previous_repo == Process.whereis(Repo)
 
-    request_link(user)
+    request_link(user, request)
     assert Sandbox.unboxed_run(Repo, fn -> token_count(user) end) == 1
     assert_receive {:email, _}
     refute_received {:email, _}
   end
 
-  defp request_link(user) do
+  defp request_link(user, request) do
     Sandbox.unboxed_run(Repo, fn ->
-      {:ok, view, _} = live(build_conn(), "/users/log-in")
-      view |> form("#login_form_magic", user: %{email: user.email}) |> render_submit()
+      post(request, "/users/verification", %{"user" => %{"identifier" => user.email}})
     end)
   end
 
