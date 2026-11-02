@@ -200,7 +200,7 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
 
     refute body =~ "Declaro que tengo 18 años o más"
     refute body =~ "no verifican tu edad ni tu identidad"
-    assert body =~ "Saldo de prueba"
+    assert body =~ "chapitas de prueba gratuitas y simuladas"
   end
 
   test "registration rejects missing declarations and client-selected roles", %{conn: conn} do

@@ -67,7 +67,7 @@ defmodule JuegamuchachonWeb.TermsJourneyTest do
       })
 
     assert redirected_to(withdrawal) == "/saldo"
-    assert get(conn, "/saldo") |> html_response(200) =~ "Bs 10,00"
+    assert get(conn, "/saldo") |> html_response(200) =~ "10 chapitas"
 
     assert {:ok, _} =
              Accounts.complete_onboarding(token, %{

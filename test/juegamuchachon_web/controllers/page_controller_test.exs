@@ -8,11 +8,11 @@ defmodule JuegamuchachonWeb.PageControllerTest do
     body = html_response(conn, 200)
     assert body =~ "Catálogo de juegos"
     assert body =~ "Juego personalizado"
-    assert body =~ "Saldo de prueba"
+    assert body =~ "Chapitas de prueba"
     assert body =~ "sin valor monetario"
     assert body =~ "Competición: No disponible"
     assert body =~ "Práctica: No disponible"
-    assert body =~ "Bs 0,00"
+    assert body =~ "0 chapitas"
     assert body =~ ~s(lang="es-VE")
     refute body =~ "Peace of mind"
   end

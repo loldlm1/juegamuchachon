@@ -12,11 +12,14 @@
       <p>Puedes explorar y practicar. Verifica tu correo para competir y usar saldo.</p>
       <.link href={~p"/users/verification"}>Reenviar verificación</.link>
     </aside>
-    <aside class="alert alert-info block" aria-label="Saldo de prueba">
-      <h2 class="font-semibold">Saldo de prueba inicial: Bs 0,00</h2>
+    <aside class="alert alert-info block" aria-label="Chapitas de prueba">
+      <h2 class="font-semibold">
+        Chapitas de prueba: saldo inicial de {Juegamuchachon.Money.format(0)}
+      </h2>
       <p>
-        Es gratuito y sin valor monetario. No puede comprarse, canjearse, retirarse como dinero real ni convertirse posteriormente en bolívares reales.
+        Son gratuitas, simuladas y sin valor monetario. No pueden comprarse, canjearse, retirarse como dinero real ni convertirse posteriormente en chapitas con valor monetario o bolívares reales.
       </p>
+      <p>Referencia simulada: 1 chapita = Bs 1. No se transfiere dinero real.</p>
     </aside>
     <p :if={@games == []}>Estamos preparando el catálogo. Vuelve pronto.</p>
     <article :for={game <- @games} class="card bg-base-200 border border-base-300 p-6 space-y-3">

@@ -81,19 +81,19 @@ try {
   await expect(page).toHaveURL(/\/users\/verification$/);
   await page.goto('/saldo');
   phase = 'normal free recharge';
-  await expect(page.locator('#available-balance')).toHaveText('Bs 0,00');
+  await expect(page.locator('#available-balance')).toHaveText('0 chapitas');
   const operationId = await page.locator('[name="recharge[operation_id]"]').inputValue();
-  await page.getByLabel('Importe en Bs').fill('12,34');
+  await page.locator('#recharge-form').getByLabel('Importe en chapitas').fill('12,34');
   await page.getByRole('button', { name: 'Recarga simulada gratuita', exact: true }).click();
-  await expect(page.locator('#available-balance')).toHaveText('Bs 12,34');
-  await expect(page.locator('#reserved-balance')).toHaveText('Bs 0,00');
+  await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
+  await expect(page.locator('#reserved-balance')).toHaveText('0 chapitas');
 
   await stopBackend();
   phase = 'backend restart and persisted balance';
   const restartedPid = await startBackend();
   expect(restartedPid).not.toBe(originalPid);
   await page.goto('/saldo');
-  await expect(page.locator('#available-balance')).toHaveText('Bs 12,34');
+  await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
   await expect(page.getByText(operationId, { exact: true })).toBeVisible();
 
   const csrf = await page.locator('meta[name="csrf-token"]').getAttribute('content');
@@ -103,12 +103,12 @@ try {
   });
   expect(retry.status()).toBe(200);
   await page.goto('/saldo');
-  await expect(page.locator('#available-balance')).toHaveText('Bs 12,34');
+  await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
   await expect(page.getByText('Recarga simulada', { exact: true })).toHaveCount(1);
-  await page.getByLabel('Importe en Bs').fill('1,001');
+  await page.locator('#recharge-form').getByLabel('Importe en chapitas').fill('1,001');
   await page.getByRole('button', { name: 'Recarga simulada gratuita', exact: true }).click();
   await expect(page.locator('#flash-error')).toContainText('Importe inválido');
-  await expect(page.locator('#available-balance')).toHaveText('Bs 12,34');
+  await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
   console.log(JSON.stringify({ result: 'passed', backend_restarted: true, persisted_minor: 1234, reserved_minor: 0, retry_effects: 1, invalid_amount_rejected: true }));
 } catch (error) {
   // Browser diagnostics can contain emailed token URLs. Keep raw output private.

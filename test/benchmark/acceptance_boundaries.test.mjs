@@ -33,7 +33,7 @@ test('restored normal sessions survive sudo expiry without granting admin access
   const cookies=actors.map((_,i)=>[{name:'__Host-jm_staging_session',value:'dummy'+i}]);
   const client={http:async(path,cookie)=>{
     calls.push(path);const actor=actors[cookie.endsWith('0')?0:1];
-    return{response:path==='/users/settings'?'HTTP/1.1 302 Found\r\nLocation: /users/log-in\r\n\r\n':'HTTP/1.1 200 OK\r\n\r\nSaldo de prueba '+actor.email};
+    return{response:path==='/users/settings'?'HTTP/1.1 302 Found\r\nLocation: /users/log-in\r\n\r\n':'HTTP/1.1 200 OK\r\n\r\nChapitas de prueba '+actor.email};
   }};
   assert.equal(await verifyPriorSessions(client,actors,cookies),2);
   assert.deepEqual(calls,['/saldo','/saldo']);

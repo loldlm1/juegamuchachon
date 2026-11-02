@@ -132,7 +132,7 @@ def main():
     assert health["revision"] == sys.argv[2], "The target is not running the tested source revision."
     code, _, catalog = fetch("/")
     assert code == 200
-    for text in ["Catálogo de juegos", "Juego personalizado", "Saldo de prueba", "No disponible"]:
+    for text in ["Catálogo de juegos", "Juego personalizado", "Chapitas de prueba", "No disponible"]:
         assert text in catalog, "Expected Spanish simulation-only catalog."
     assets = Assets()
     assets.feed(catalog)

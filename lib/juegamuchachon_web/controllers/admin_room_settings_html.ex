@@ -6,7 +6,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <h1 class="text-2xl font-bold">Configuración de futuras salas</h1>
       <p>
-        Solo Saldo de prueba gratuito, sin valor monetario. La entrada, comisión y reglas cambian solo para nuevas ofertas. Reducir el número de salas cancela las salas en espera excedentes y libera sus reservas; las partidas iniciadas conservan sus condiciones.
+        Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje. La entrada, comisión y reglas cambian solo para nuevas ofertas. Reducir el número de salas cancela las salas en espera excedentes y libera sus reservas; las partidas iniciadas conservan sus condiciones.
       </p>
       <p>
         El Juego público sigue no disponible. Guardar esta configuración no publica un juego ni elige premios o ganadores.
@@ -103,7 +103,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
           id="future-entry"
           name="settings[entry_amount]"
           value={@values["entry_amount"]}
-          label="Entrada fija en Bs de prueba"
+          label="Entrada fija en chapitas de prueba"
           inputmode="decimal"
           maxlength="16"
           errors={Map.get(@errors, :entry_amount, [])}

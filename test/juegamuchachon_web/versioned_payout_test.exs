@@ -37,11 +37,14 @@ defmodule JuegamuchachonWeb.VersionedPayoutTest do
     assert_prizes(settled, [1700, 0], 300)
     assert_wallets(fixture, [10700, 9000])
 
-    for {actor, prize, net} <- [{winner, "Bs 17,00", "Bs 7,00"}, {loser, "Bs 0,00", "Bs -10,00"}] do
+    for {actor, prize, net} <- [
+          {winner, "17 chapitas", "7 chapitas"},
+          {loser, "0 chapitas", "-10 chapitas"}
+        ] do
       {:ok, view, _} = live(log_in_user(conn, actor.user), "/partidas/#{settled.id}/resultado")
       assert has_element?(view, "#match-prize", prize)
       assert has_element?(view, "#match-net", net)
-      assert has_element?(view, "#match-fee", "15,00% · Bs 3,00")
+      assert has_element?(view, "#match-fee", "15,00% · 3 chapitas")
       assert has_element?(view, "#payout-rule", "mayor puntuación")
       assert render(view) =~ "fixture-highest-score-v1"
       {:ok, wallet, _} = live(log_in_user(conn, actor.user), "/saldo")
@@ -124,7 +127,7 @@ defmodule JuegamuchachonWeb.VersionedPayoutTest do
     assert {:ok, ^settled} = Recovery.recover(legacy.id)
     assert {:ok, ^settled} = Games.save_outcome(legacy.id, legacy.runtime_instance_id, outcome)
     {:ok, view, _} = live(log_in_user(conn, actor.user), "/partidas/#{legacy.id}/resultado")
-    assert has_element?(view, "#match-prize", "Bs 8,50")
+    assert has_element?(view, "#match-prize", "8,50 chapitas")
     assert has_element?(view, "#payout-rule", "reparto igualitario")
     assert Repo.all(from e in Entry, order_by: e.id) == before
     assert Repo.get!(Rooms.Match, legacy.id).financial_receipt == receipt

@@ -111,7 +111,7 @@ try{
   await sample();
   // Funded extra actor exercises ordinary rejected admission; it stays a lobby.
   const capIndex=manifest.actors.length-2;await joinHTTP(capIndex,rooms[0]);
-  const capHTML=await html(contexts[capIndex],'/saldo');if(!/Bs 100,00/.test(capHTML))fixedError('admission_boundary_balance');
+  const capHTML=await html(contexts[capIndex],'/saldo');if(!/<dd\b[^>]*id="available-balance"[^>]*>\s*100 chapitas\s*<\/dd>/.test(capHTML))fixedError('admission_boundary_balance');
   const mixIndex=manifest.actors.length-1,mixed=manifest.mixed;
   const mixedPost=async()=>{
     await post(contexts[mixIndex],'/saldo/recargas',{'recharge[operation_id]':mixed.credit,'recharge[amount]':'2,34'});

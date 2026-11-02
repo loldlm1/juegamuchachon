@@ -21,7 +21,7 @@ defmodule JuegamuchachonWeb.Layouts do
             href={~p"/users/username"}
           >Elegir nombre de usuario</.link>
           <.link href={~p"/users/settings"}>Mi cuenta</.link>
-          <.link href={~p"/saldo"}>Saldo de prueba</.link>
+          <.link href={~p"/saldo"}>Chapitas de prueba</.link>
           <.link :if={@current_scope.user.role == :admin} href={~p"/admin"}>Administración</.link>
           <.link href={~p"/users/log-out"} method="delete">Cerrar sesión</.link>
         <% else %>

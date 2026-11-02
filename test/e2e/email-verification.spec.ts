@@ -48,7 +48,7 @@ test('pending player practices locally, then explicitly verifies without an extr
   await expect(page).toHaveURL(/\/users\/verification$/);
   await expect(page.getByText('Tu correo está verificado.', {exact:false})).toBeVisible();
   await page.goto('/saldo');
-  await expect(page.locator('#available-balance')).toContainText('0,00');
+  await expect(page.locator('#available-balance')).toHaveText('0 chapitas');
   await page.goto(new URL(proof).pathname);
   await expect(page.getByText('El enlace es inválido, caducó o ya fue usado.', {exact:false})).toBeVisible();
 });

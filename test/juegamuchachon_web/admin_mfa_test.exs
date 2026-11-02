@@ -84,7 +84,7 @@ defmodule JuegamuchachonWeb.AdminMFATest do
     body = get(conn, "/admin") |> html_response(200)
     assert body =~ "Administración"
     assert body =~ "Juego personalizado"
-    assert body =~ "Saldo de prueba"
+    assert body =~ "Chapitas de prueba"
     refute body =~ "mfa-recovery-codes"
     assert {:ok, _view, _} = live(conn, "/admin")
     assert get(conn, "/admin/mfa/enroll") |> redirected_to() == "/admin/mfa/challenge"

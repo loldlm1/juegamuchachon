@@ -34,10 +34,11 @@ defmodule JuegamuchachonWeb.WalletLive do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <section class="space-y-6">
-        <h1 class="text-3xl font-bold">Saldo de prueba</h1>
+        <h1 class="text-3xl font-bold">Chapitas de prueba</h1>
         <p>
-          Gratuito y sin valor monetario. No se compra, canjea, retira como dinero real ni convierte posteriormente.
+          Son gratuitas, simuladas y sin valor monetario. No se compran, canjean, retiran como dinero real ni se convierten posteriormente en chapitas con valor monetario o bolívares reales.
         </p>
+        <p>Referencia simulada: 1 chapita = Bs 1. No se transfiere dinero real.</p>
         <dl class="grid grid-cols-2 gap-4">
           <div>
             <dt>Disponible</dt><dd id="available-balance" class="text-xl font-bold">
@@ -52,7 +53,7 @@ defmodule JuegamuchachonWeb.WalletLive do
         </dl>
         <.form for={%{}} as={:recharge} action={~p"/saldo/recargas"} id="recharge-form">
           <input type="hidden" name="recharge[operation_id]" value={@operation_id} />
-          <label for="recharge-amount">Importe en Bs</label>
+          <label for="recharge-amount">Importe en chapitas</label>
           <input
             id="recharge-amount"
             name="recharge[amount]"
@@ -68,7 +69,7 @@ defmodule JuegamuchachonWeb.WalletLive do
           <h2 class="text-xl font-semibold">Retiro simulado</h2>
           <p>No se transfiere dinero real. El importe queda reservado mientras se procesa.</p>
           <input type="hidden" name="withdrawal[operation_id]" value={@withdrawal_id} />
-          <label for="withdrawal-amount">Importe en Bs</label>
+          <label for="withdrawal-amount">Importe en chapitas</label>
           <input
             id="withdrawal-amount"
             name="withdrawal[amount]"
@@ -82,7 +83,7 @@ defmodule JuegamuchachonWeb.WalletLive do
         </.form>
         <section aria-label="Movimientos de saldo">
           <h2 class="text-xl font-semibold">Movimientos</h2>
-          <p>Últimos 100 movimientos. Nueva cuenta: Bs 0,00 disponibles y reservados.</p>
+          <p>Últimos 100 movimientos. Nueva cuenta: {Money.format(0)} disponibles y reservadas.</p>
           <p :if={@operations == []}>Todavía no hay movimientos.</p>
           <ul class="space-y-3">
             <li :for={operation <- @operations}>
@@ -125,7 +126,7 @@ defmodule JuegamuchachonWeb.WalletLive do
   defp kind_label("room_commit"), do: "Entrada comprometida"
   defp kind_label("room_release"), do: "Liberación de reserva de entrada"
   defp kind_label("room_cancellation"), do: "Cancelación de sala"
-  defp kind_label(_), do: "Movimiento de saldo de prueba"
+  defp kind_label(_), do: "Movimiento de chapitas de prueba"
   defp status_label(%{status: "pending"}), do: "Pendiente"
   defp status_label(%{status: "completed"}), do: "Completada"
   defp status_label(%{status: "failed", kind: "recharge"}), do: "Fallida: sin acreditar saldo"
