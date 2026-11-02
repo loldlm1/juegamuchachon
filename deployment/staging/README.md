@@ -91,3 +91,20 @@ rmdir "$QA_LOCAL_DIR"
 ```
 
 Ordinary confirmed QA accounts can subsequently use their privately chosen passwords while fake mail remains selected. When WasabiHosting approves outbound 587, use the bounded SMTP window above with the same image, prove actual received messages, and return staging to fake. Provider approval does not itself establish SMTP authentication or inbox arrival.
+
+### Finish the owner's browser setup
+
+The owner completes the normal registration declarations, privately consumes the handed-off link, and chooses a fresh password at `/users/settings`. These personal steps are not seeded by deployment. Gateway access is separate from the application account; the existing private `access.json` contains the gateway login.
+
+After the browser confirms the exact account, run the explicit operator promotion on the staging host:
+
+```sh
+docker exec juegamuchachon-staging-app-1 /app/bin/juegamuchachon eval \
+  'IO.inspect(Juegamuchachon.Release.promote_owner("loldlm1@gmail.com"))'
+```
+
+Require `:ok` before continuing. This starts Repo and required dependencies only, promotes the existing confirmed account idempotently and refuses missing, unconfirmed or competing-owner accounts. It creates no password, Authenticator secret, financial operation or game runtime.
+
+In the owner's browser, visit `/admin`, prepare Authenticator, add the displayed key to the owner's Authenticator app, enter its current code and privately save the eight once-shown recovery codes. No Google API key or OAuth setup is needed. Select “Iniciar sesión y recordar este dispositivo” when logging in to keep the normal persistent cookie.
+
+Routine administration remains approved for a fixed fourteen days from successful fresh authentication plus MFA. Automatic day-seven session renewal preserves that original deadline; logout, password/role/MFA changes or recovery can end it sooner. A new explicit login needs a new Authenticator challenge. New grants, enrollment/recovery and sensitive account settings retain their shorter freshness checks. Actual external mailbox ownership remains unverified until the separate real-SMTP acceptance window.

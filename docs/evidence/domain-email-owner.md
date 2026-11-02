@@ -8,8 +8,8 @@ Follow-up review base: `c9e6f69348cfbacba63d3eb9d9d4c73d72b7a673`. Original foun
 
 | Ticket | Guarantee | Local verification | Target acceptance |
 | --- | --- | --- | --- |
-| #23 | Configurable fake/Gmail delivery; private verified TLS credentials; recoverable delivery errors; isolated automated mail; private fake-mail QA handoff; actual received staging account mail | Mail integrated: 418/418 at 85.43%, browser 4/4, ops affected 8/8 for recorded mail source; private handoff in progress | Fake-mail staging acceptance now proceeds independently; real SMTP remains pending provider support and a production-launch gate |
-| #24 | Confirmed owner promotion through a release-safe operation; remembered fixed fourteen-day admin grant; correct renewal/logout/recovery/revocation | TDD in progress on integrated mail implementation; external SMTP dependency removed | Pending new-image normal confirmation/password/MFA staging journey using approved private fake-mail handoff |
+| #23 | Configurable fake/Gmail delivery; protected transport/failures; private fake-mail QA handoff; actual received staging account mail | Integrated; final combined441/441,85.50%; browser6/6; exact-image compatibility6/6 phases | Fake staging operationally accepted on `ca74d411`; real SMTP/inbox acceptance remains open for provider support and gates production launch |
+| #24 | Repo-only confirmed-owner promotion; fixed14day admin grant; safe renewal/logout/recovery/revocation | Implemented; affected88/88, final combined441/441; controlled time/lock-wait tests and browser6/6 | Temporary normal owner/player staging journey passed and cleaned; actual requested owner personal onboarding remains a human step |
 | #25 | Automatic staging after merges and approved production promotion | Excluded | Deferred |
 
 ## TDD record
@@ -32,7 +32,7 @@ Worker reports: `/tmp/juegamuchachon-mail-ops-evidence.md` and its actual RED/GR
 
 Application worker commits `4b86f80` and `70ef871` are integrated as `c1da70e` and `f183f9c`. Detailed actual command logs are indexed by `/tmp/followup-mail-report.md`; sensitive real credentials were never available to the worker. No automatic RED checkpoint commits were created; completed green slices and their preserved RED/GREEN history follow the agreed local workflow.
 
-## Verification and known gaps
+## Mail-only phase verification and gaps — preserved history
 
 Package-manager detector: native installed ECC helper selected npm from `package.json`, consistent with the lockfile. The main application test runner is ExUnit; npm drives Playwright, not the Elixir test suite. PostgreSQL local development service is running on its existing loopback-only port.
 
@@ -44,7 +44,7 @@ The first integrated coverage attempt was **415/418**, with three real-loopback 
 
 Independent security review found one reserved-subdomain exclusion gap; it was reproduced and fixed. No remaining concrete code finding was identified in the reviewed mail scope. Synthetic loopback TLS fixtures are deliberately test-only and excluded from the release build context. Actual new-image staging acceptance remains pending. No production operation, public mailbox, paid service or deployment automation is authorized by this follow-up.
 
-## Prepared release and local immutable-image compatibility
+## Earlier prepared mail-only release and local compatibility — preserved history
 
 [Release receipt](domain-email-owner-release.json) records the complete manifest and actual local rehearsal. The off-host build succeeded from clean committed source `f183f9c2ef3dddd418fb15a464a226160f634453`:
 
@@ -60,7 +60,7 @@ Read-only target release-state inspection confirms current known-good B `22ad261
 
 Completed #23 source/evidence is published in PR #22. [Issue #23](https://github.com/loldlm1/juegamuchachon/issues/23#issuecomment-6578003415) is `needs-info` for provider SMTP approval; its acceptance remains incomplete, #24 remains pending and #25 is deferred. No parent issue or production state was changed by this execution-status update.
 
-## Target and credential preflight
+## Earlier target and credential preflight — preserved history
 
 Executed read-only strict-host-key SSH probes against `82.39.186.45` before deploying changes. Staging directory/private configuration exists; only the healthy staging gateway is running. Host has about 33 GiB free and 2.8 GiB available memory at this check; no capacity claim follows from that inventory.
 
@@ -99,3 +99,24 @@ Worker green commit `0865757` integrated as `3de1191`. No migration/dependency c
 Routine proof lasts14days independently of fresh20minute normal authentication. New grants/enrollment/recovery still require fresh nonfuture authentication; original proof timestamp/version survive day-seven renewal, expired predecessor sessions are deleted, explicit login carries no MFA and postcommit disconnects close old sockets. The failed concurrent request denies authorization and suppresses stale session-cookie writes; no predecessor authentication alias is retained. Five-minute setup/recovery and ordinary account settings freshness remain unchanged. Browser entry points use new rotating grant APIs; trusted existing context APIs retain their return/token shape for the actual-image compatibility checks.
 
 Current phase: both slices integrated; final combined coverage/browser/security checks and new-image build/compatibility/target acceptance are pending. No new image has been deployed yet.
+
+## Final fake-mail staging verification and handoff
+
+Current [structured staging receipt](domain-email-owner-staging.json) supersedes earlier blocking status for staging QA only. Source `ca74d411f8d16f14b8cced8a780350c39f7686b9` is active and explicitly confirmed known-good at **2026-11-02T14:15:32Z**, with fake delivery. Its image/OCI manifest is `sha256:c0c52e99f8cb212082494f6c1ac89061d4c63a878ff9547c1aa39a7a09065c2e`, distinct config `sha256:696fb4c992793b542bd26dd41dba21e15974edb6a0739a62a6a4fdad77c6a6d4`, archive46831648bytes/SHA256 `6b9d09c5cd62a2daad13f18260e29346a0d3ac52f52e9853a2da2a0965fc607b`, and the original sixteen-migration schema. Subsequent changes are documentation/evidence only.
+
+Final local `bin/mix-local test --cover`: **441/441 passed,85.50%**, unchanged80% overall policy,214.3s suite/264.327s including coverage. Admin95.45%, UserAuth97.33%; the private QA operator module measures69.33%, with isolated startup exercised outside coverage and file-failure branches still a measured gap. The initial full run was interrupted at the terminal's300s lifetime (exit143, no completed result); the unchanged suite reran under a monitored900s process budget. This was not behavioral RED and no test was skipped or weakened.
+
+Browser **6/6 passed in3.5min**, using pinned Node24.16.0 and the normal loopback `bin/e2e-server` with isolated fake mail: account confirmation/access/reconnect, owner enrollment/challenge/recovery and Spanish catalog. The initial automatic server startup exceeded120s before executing tests. After the same server initialized its development build/assets, the unchanged browser cases used `BASE_URL=http://127.0.0.1:4003`; retries remained zero and assertions/timeouts were unchanged. The owned local server was stopped afterward. Compile warnings-as-errors, format, Hex audit, npm audit(zero), supplied-secret exclusion, ignore rules and final diff checks pass. Independent combined code/security review has no unresolved concrete finding.
+
+Actual immutable local **B→new→B and A2→new→A2 passed6/6 phases**. Both exercised Repo-only `Release.promote_owner` before context services and proved Supervisor/Endpoint/Repo absent afterward, unchanged auth/financial snapshot and idempotent promotion, actual MIME generation, newest password/MFA/session state and original-ID financial replay through rollback. Internal-only uniquely owned tmpfs Postgres/resources were removed and independently absent; builder stopped. The installed contract admits exactly retainedA2/B/new, hash `371aa0765047fe69d32c117095bf1bcd397f1680420871ff13765ebb892bece4`. Detailed commands: `/tmp/juegamuchachon-owner-artifact-ca74d411-rOKSCW/BUILD-COMPATIBILITY.md`. These are local actual-image checks, not a new VPS rollback drill.
+
+Actual target results:
+
+- Trusted public TLS1.3, independent gateway401, exact-source DB-backed health, Spanish screens/assets, secure host-only cookie, no release mailbox, no app/DB publications/listeners, internal-only DB, original pinned proxy10.250.17.2 and app-only mail-egress172.20.0.0/16 pass. External SYN observations remain inconclusive because the unused control port also connected.
+- Ordinary browser registration/declarations/confirmation/private password, Authenticator enrollment, explicit-login challenge, remembered-cookie browser restart, rejection of original/approved-cookie replay after logout and ordinary-player admin403 pass. No page or unexpected console errors.
+- Replaying the original simulated100.00 recharge ID leaves one operation/two balanced ledger rows and the entire financial projection unchanged. The three exact temporary fake accounts and all fixture financial effects were removed. Before activation, after activation and after QA cleanup, all ten row-table fingerprints match; original baseline remains two users/two tokens, zero admins/wallets/operations/rooms/matches, both modes closed.
+- The new private QA release entrypoint actually starts Repo/dependencies only, returns `registration_required` for the absent requested owner, stops Repo and leaves no Supervisor/Endpoint/private artifact. This expected guard does not create a real account or claim owner confirmation. The normal token issuance/consumption path is covered by9 integration cases.
+- The stopped-app configuration transition preserved every existing private line, appended only explicit fake mode/sender and installed no SMTP credential. Review caught an operator concurrency race before execution; the existing release lock now covers all guards/replacements and the exact admission hash is pinned. Initial snapshot JSON framing and one shell quoting attempt were harness failures, corrected before acceptance; they are not application defects or behavioral RED.
+- The normal release import/activate/confirm tools bound the actual artifact and five executed operational checks. Final phaseactive/known-good, previousB/A2 retained, three scoped images total, no candidate/retired image, incoming empty. App/DB remain running for human QA; gateway remains healthy. Production and its backup jobs remain inactive; no new load/crash/restore drill or paid service occurred.
+
+**Remaining human/SMTP acceptance:** `loldlm1@gmail.com` is intentionally not yet registered, promoted or enrolled. The owner must complete personal terms/adult declarations, use the private standard-link handoff, choose a fresh password, run explicit promotion and enroll their Authenticator while saving recovery codes. Follow [owner setup](../../deployment/staging/README.md#finish-the-owners-browser-setup); no password or MFA material was seeded. #24 stays open for this human step. #23 stays open for actual received Gmail account mail after WasabiHosting approval; it no longer blocks staging QA and remains a production-launch gate. Same-image private SMTP configuration plus the normal drained restart is ready; verify received messages, then return staging to fake. #25 remains deferred.

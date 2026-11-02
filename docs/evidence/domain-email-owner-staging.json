@@ -1,0 +1,747 @@
+{
+  "format": 1,
+  "scope": "owner-approved fake-mail staging continuation; current follow-up acceptance",
+  "recorded_at": "2026-11-02T14:19:43+00:00",
+  "review_bases": {
+    "foundation": "3f3ad7b532522ff11800c28d48037d950c4ed8f6",
+    "followup": "c9e6f69348cfbacba63d3eb9d9d4c73d72b7a673"
+  },
+  "artifact": {
+    "artifact_format": 1,
+    "release_scope": "staging",
+    "source_revision": "ca74d411f8d16f14b8cced8a780350c39f7686b9",
+    "image_reference": "juegamuchachon/staging:ca74d411f8d16f14b8cced8a780350c39f7686b9",
+    "docker_image_id": "sha256:c0c52e99f8cb212082494f6c1ac89061d4c63a878ff9547c1aa39a7a09065c2e",
+    "docker_descriptor": {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:c0c52e99f8cb212082494f6c1ac89061d4c63a878ff9547c1aa39a7a09065c2e",
+      "size": 1241,
+      "annotations": {
+        "io.containerd.image.name": "docker.io/juegamuchachon/staging:ca74d411f8d16f14b8cced8a780350c39f7686b9",
+        "org.opencontainers.image.created": "2026-11-02T13:55:09Z",
+        "org.opencontainers.image.ref.name": "ca74d411f8d16f14b8cced8a780350c39f7686b9"
+      }
+    },
+    "buildkit_export_digest": "sha256:c0c52e99f8cb212082494f6c1ac89061d4c63a878ff9547c1aa39a7a09065c2e",
+    "buildkit_export_descriptor": {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:c0c52e99f8cb212082494f6c1ac89061d4c63a878ff9547c1aa39a7a09065c2e",
+      "size": 1241,
+      "annotations": {
+        "org.opencontainers.image.created": "2026-11-02T13:55:09Z"
+      },
+      "platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      }
+    },
+    "image_config_digest": "sha256:696fb4c992793b542bd26dd41dba21e15974edb6a0739a62a6a4fdad77c6a6d4",
+    "image_config_media_type": "application/vnd.oci.image.config.v1+json",
+    "docker_reported_repo_digests": [
+      "juegamuchachon/staging@sha256:c0c52e99f8cb212082494f6c1ac89061d4c63a878ff9547c1aa39a7a09065c2e"
+    ],
+    "archive_sha256": "6b9d09c5cd62a2daad13f18260e29346a0d3ac52f52e9853a2da2a0965fc607b",
+    "archive_bytes": 46831648,
+    "schema_migrations": {
+      "20261101000001_create_catalog.exs": "48b3872013b2a3920ef1d9f994be7fca765f64b83b83f50b4b78f9cb9cd19b74",
+      "20261101174321_create_users_auth_tables.exs": "ee23a559e0a589e1fa4187d81b1151441cd92f8c3c52381783b7b12a357569d6",
+      "20261101174400_record_registration_declarations.exs": "b284e52e5debd38a58935916cfba7432868145b234037418981ee2954b9c3eaa",
+      "20261101180000_create_exact_wallets.exs": "acac804e35e16e3b65b8e813fb4cf54753a38b8dbf03f238d638fd5011517ed7",
+      "20261101190000_add_admin_mfa.exs": "39b1680f968d14856acf270825c32dccdf35ee1f45358936d3ff875d72b556a6",
+      "20261101200000_add_mfa_recovery_grants.exs": "68e02ecee7a567f0ce5e9ed79495f8ab24ba8e2ea7698ea66321a907e05163d1",
+      "20261101203000_create_waiting_rooms.exs": "00383da620f7b82495a30da92e84469bbe3c4b90f0863fc173580a409e7aa751",
+      "20261101210000_add_simulated_withdrawals.exs": "08bc34a38a64ea57974a6d8404fbb798cb7429ee290fa1993328e3af8dd0cf09",
+      "20261101210100_add_payment_retry_order.exs": "080f2f7df00525febe16d1796e1ff8050431e107095c579d7c1cdb9bb54c9ce5",
+      "20261101220000_add_room_readiness.exs": "30fbaf04edbc0d10a2ab1cf7ac5ac504cf3693bd4b486675d05fe89c5e769802",
+      "20261101230000_add_private_practice_availability.exs": "3b2804da2afcfd202fb58a6192cf5f6041aa755427599af183167eff541b18dc",
+      "20261102000000_add_game_runtime.exs": "6e82090a4c678817d57e1a630121fa0bbf327a28f4cd168ec4cc604bd4aca3e1",
+      "20261102030000_add_private_mock_transfer_receipts.exs": "dd225768a84383ec2d3f70656593be7150de8e77778b19b43ae1b8e2c3c6251c",
+      "20261102040000_add_once_only_settlement.exs": "4db5c1a424a12df3c90199555efac01f5bd78410bd5e3d3c194eeff6a6827c34",
+      "20261102043000_add_match_failure_recovery.exs": "c8f32f24ac448cbebddab7dff6276b58708374fbc9231d0ba353bbff42caba24",
+      "20261102050000_add_competitive_availability.exs": "5fe0771cad0869fe65256da44cb01e34fb461ddb1d0cfad3f006e07a8d129260"
+    },
+    "schema_sha256": "d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd"
+  },
+  "local_verification": {
+    "application_tests": {
+      "passed": 441,
+      "total": 441,
+      "coverage_percent": 85.5,
+      "threshold_percent": 80,
+      "suite_seconds": 214.3,
+      "command_total_seconds": 264.327,
+      "qa_module_coverage_percent": 69.33,
+      "admin_coverage_percent": 95.45,
+      "user_auth_coverage_percent": 97.33
+    },
+    "affected_browser_tests": {
+      "passed": 6,
+      "total": 6,
+      "minutes": 3.5,
+      "mail_mode": "isolated fake",
+      "local_server": "bin/e2e-server, loopback4003",
+      "node": "24.16.0"
+    },
+    "compile_warnings_as_errors": "PASS",
+    "format": "PASS",
+    "hex_audit": "no retired/advisory packages",
+    "npm_vulnerabilities": 0,
+    "supplied_secret_scan": "PASS",
+    "independent_combined_review": "no unresolved concrete finding"
+  },
+  "local_immutable_image_compatibility": {
+    "environment": "staging",
+    "source_revisions": [
+      "c7b6fba30688a69eee1466e30ef5d04381f319c3",
+      "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+      "ca74d411f8d16f14b8cced8a780350c39f7686b9"
+    ],
+    "schema_sha256": "d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd",
+    "checks": {
+      "auth_mfa": true,
+      "financial_replay": true,
+      "schema_data": true
+    },
+    "scope": "composite-local-immutable-images-public-contexts-fake-mail",
+    "composition": "Logical AND of successful direct local A2-to-new-to-A2 and B-to-new-to-B actual-image rehearsals; not a single three-artifact chain or target acceptance.",
+    "accepted_floor": "1849c2d5c05f9e1fa82e2974ec02a5aea7127bd3",
+    "schema_migration_count": 16,
+    "public_https_browser_or_smtp": false,
+    "application_supervisor_started": false,
+    "new_image_mime_encoding_binary": true,
+    "release_promotion_wrapper": {
+      "result": "ok",
+      "called_before_services": true,
+      "existing_owner_idempotent": true,
+      "supervisor_absent_after": true,
+      "endpoint_absent_after": true,
+      "repo_absent_after": true,
+      "post_wrapper_snapshot_unchanged": true
+    },
+    "owned_resources_removed": true,
+    "independent_cleanup_inventory": {
+      "owned_containers_remaining": 0,
+      "owned_networks_remaining": 0
+    },
+    "artifacts": [
+      {
+        "source_revision": "c7b6fba30688a69eee1466e30ef5d04381f319c3",
+        "image_id": "sha256:28aa44c40ffed07c5471d8ac20bdf14dddc5ef8b234e36914c6b853651178c42",
+        "config_digest": "sha256:6add004e15c46eaa962a3dc94e3fd3748e8b733bef3354a6fb5324dfdce86bc0"
+      },
+      {
+        "source_revision": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+        "image_id": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+        "config_digest": "sha256:b73a5579674956a07d416c3d22c0afb57f514806426698686b93a541104dced6"
+      },
+      {
+        "source_revision": "ca74d411f8d16f14b8cced8a780350c39f7686b9",
+        "image_id": "sha256:c0c52e99f8cb212082494f6c1ac89061d4c63a878ff9547c1aa39a7a09065c2e",
+        "config_digest": "sha256:696fb4c992793b542bd26dd41dba21e15974edb6a0739a62a6a4fdad77c6a6d4"
+      }
+    ],
+    "components": [
+      {
+        "evidence_path": "/tmp/juegamuchachon-mail-compat-run-xkelt8zs/compatibility-evidence.json",
+        "evidence_sha256": "694a0e5176d95754a41151861ee46e64f4380876ead3326a0848493a3ed6a3e2",
+        "source_revisions": [
+          "c7b6fba30688a69eee1466e30ef5d04381f319c3",
+          "ca74d411f8d16f14b8cced8a780350c39f7686b9"
+        ],
+        "scope": "local-immutable-images-public-contexts-fake-mail",
+        "checks": {
+          "auth_mfa": true,
+          "financial_replay": true,
+          "schema_data": true
+        },
+        "release_promotion_wrapper": {
+          "called_before_services": true,
+          "endpoint_absent_after": true,
+          "existing_owner_idempotent": true,
+          "post_wrapper_snapshot_unchanged": true,
+          "repo_absent_after": true,
+          "result": "ok",
+          "supervisor_absent_after": true
+        },
+        "phases": [
+          {
+            "action": "seed",
+            "source_revision": "c7b6fba30688a69eee1466e30ef5d04381f319c3",
+            "image_id": "sha256:28aa44c40ffed07c5471d8ac20bdf14dddc5ef8b234e36914c6b853651178c42",
+            "elapsed_seconds": 16.756,
+            "snapshot": {
+              "auth_sha256": "1ca6f37218338a645d4925311887957cb2f9325882cdb83cf133aea3338332d6",
+              "financial_sha256": "90f68e395380e93a7facad3703b18d9c4d9dc7a4a4cee05eeb6e81e8387d70b8",
+              "ledger_count": 2,
+              "operation_count": 1,
+              "user_count": 2,
+              "versions": [
+                "20261101000001",
+                "20261101174321",
+                "20261101174400",
+                "20261101180000",
+                "20261101190000",
+                "20261101200000",
+                "20261101203000",
+                "20261101210000",
+                "20261101210100",
+                "20261101220000",
+                "20261101230000",
+                "20261102000000",
+                "20261102030000",
+                "20261102040000",
+                "20261102043000",
+                "20261102050000"
+              ],
+              "wallet_count": 1
+            }
+          },
+          {
+            "action": "forward",
+            "source_revision": "ca74d411f8d16f14b8cced8a780350c39f7686b9",
+            "image_id": "sha256:c0c52e99f8cb212082494f6c1ac89061d4c63a878ff9547c1aa39a7a09065c2e",
+            "elapsed_seconds": 14.54,
+            "snapshot": {
+              "auth_sha256": "1d0b7cc4a2c3533823b7f24b877b2c2a91a95c752d5f18a88250327d53cc924c",
+              "financial_sha256": "2ba6024106bd72dd45798e1355bfe76360494f09d0dc79dac69f01ea4765fc2d",
+              "ledger_count": 8,
+              "operation_count": 4,
+              "user_count": 2,
+              "versions": [
+                "20261101000001",
+                "20261101174321",
+                "20261101174400",
+                "20261101180000",
+                "20261101190000",
+                "20261101200000",
+                "20261101203000",
+                "20261101210000",
+                "20261101210100",
+                "20261101220000",
+                "20261101230000",
+                "20261102000000",
+                "20261102030000",
+                "20261102040000",
+                "20261102043000",
+                "20261102050000"
+              ],
+              "wallet_count": 1
+            }
+          },
+          {
+            "action": "rollback",
+            "source_revision": "c7b6fba30688a69eee1466e30ef5d04381f319c3",
+            "image_id": "sha256:28aa44c40ffed07c5471d8ac20bdf14dddc5ef8b234e36914c6b853651178c42",
+            "elapsed_seconds": 11.948,
+            "snapshot": {
+              "auth_sha256": "1d0b7cc4a2c3533823b7f24b877b2c2a91a95c752d5f18a88250327d53cc924c",
+              "financial_sha256": "2ba6024106bd72dd45798e1355bfe76360494f09d0dc79dac69f01ea4765fc2d",
+              "ledger_count": 8,
+              "operation_count": 4,
+              "user_count": 2,
+              "versions": [
+                "20261101000001",
+                "20261101174321",
+                "20261101174400",
+                "20261101180000",
+                "20261101190000",
+                "20261101200000",
+                "20261101203000",
+                "20261101210000",
+                "20261101210100",
+                "20261101220000",
+                "20261101230000",
+                "20261102000000",
+                "20261102030000",
+                "20261102040000",
+                "20261102043000",
+                "20261102050000"
+              ],
+              "wallet_count": 1
+            }
+          }
+        ]
+      },
+      {
+        "evidence_path": "/tmp/juegamuchachon-mail-compat-run-_p8786hw/compatibility-evidence.json",
+        "evidence_sha256": "ee40fe02e6358e2ae0343245c96fd42837c48de78e01d0ddea86f8154c69ca64",
+        "source_revisions": [
+          "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+          "ca74d411f8d16f14b8cced8a780350c39f7686b9"
+        ],
+        "scope": "local-immutable-images-public-contexts-fake-mail",
+        "checks": {
+          "auth_mfa": true,
+          "financial_replay": true,
+          "schema_data": true
+        },
+        "release_promotion_wrapper": {
+          "called_before_services": true,
+          "endpoint_absent_after": true,
+          "existing_owner_idempotent": true,
+          "post_wrapper_snapshot_unchanged": true,
+          "repo_absent_after": true,
+          "result": "ok",
+          "supervisor_absent_after": true
+        },
+        "phases": [
+          {
+            "action": "seed",
+            "source_revision": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+            "image_id": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+            "elapsed_seconds": 18.801,
+            "snapshot": {
+              "auth_sha256": "d42f7cbc95b234180ec37ea7391b48febf1c7f4d98fdfc933d8beaa966e2c20e",
+              "financial_sha256": "cba2e663e0554cb4044f51755ff6799e0c97d6e7b20d63221c4c2d73422b99c5",
+              "ledger_count": 2,
+              "operation_count": 1,
+              "user_count": 2,
+              "versions": [
+                "20261101000001",
+                "20261101174321",
+                "20261101174400",
+                "20261101180000",
+                "20261101190000",
+                "20261101200000",
+                "20261101203000",
+                "20261101210000",
+                "20261101210100",
+                "20261101220000",
+                "20261101230000",
+                "20261102000000",
+                "20261102030000",
+                "20261102040000",
+                "20261102043000",
+                "20261102050000"
+              ],
+              "wallet_count": 1
+            }
+          },
+          {
+            "action": "forward",
+            "source_revision": "ca74d411f8d16f14b8cced8a780350c39f7686b9",
+            "image_id": "sha256:c0c52e99f8cb212082494f6c1ac89061d4c63a878ff9547c1aa39a7a09065c2e",
+            "elapsed_seconds": 18.563,
+            "snapshot": {
+              "auth_sha256": "480145b8660f7b75cd565adffc0c039fdf2000843ffa5d0f187aec5d330436c4",
+              "financial_sha256": "07328d243230fc79052f4de5be4f6f23c37db80643c11822a3a4ae5d06ac7cbd",
+              "ledger_count": 8,
+              "operation_count": 4,
+              "user_count": 2,
+              "versions": [
+                "20261101000001",
+                "20261101174321",
+                "20261101174400",
+                "20261101180000",
+                "20261101190000",
+                "20261101200000",
+                "20261101203000",
+                "20261101210000",
+                "20261101210100",
+                "20261101220000",
+                "20261101230000",
+                "20261102000000",
+                "20261102030000",
+                "20261102040000",
+                "20261102043000",
+                "20261102050000"
+              ],
+              "wallet_count": 1
+            }
+          },
+          {
+            "action": "rollback",
+            "source_revision": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+            "image_id": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+            "elapsed_seconds": 11.53,
+            "snapshot": {
+              "auth_sha256": "480145b8660f7b75cd565adffc0c039fdf2000843ffa5d0f187aec5d330436c4",
+              "financial_sha256": "07328d243230fc79052f4de5be4f6f23c37db80643c11822a3a4ae5d06ac7cbd",
+              "ledger_count": 8,
+              "operation_count": 4,
+              "user_count": 2,
+              "versions": [
+                "20261101000001",
+                "20261101174321",
+                "20261101174400",
+                "20261101180000",
+                "20261101190000",
+                "20261101200000",
+                "20261101203000",
+                "20261101210000",
+                "20261101210100",
+                "20261101220000",
+                "20261101230000",
+                "20261102000000",
+                "20261102030000",
+                "20261102040000",
+                "20261102043000",
+                "20261102050000"
+              ],
+              "wallet_count": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "admission": {
+    "sha256": "371aa0765047fe69d32c117095bf1bcd397f1680420871ff13765ebb892bece4",
+    "installed_on_staging": true,
+    "admitted_revisions": [
+      "c7b6fba30688a69eee1466e30ef5d04381f319c3",
+      "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+      "ca74d411f8d16f14b8cced8a780350c39f7686b9"
+    ]
+  },
+  "staging": {
+    "url": "https://juegamuchachon-staging.duckdns.org",
+    "mode": "fake",
+    "real_messages_sent": 0,
+    "https_access_and_isolation": {
+      "host": "juegamuchachon-staging.duckdns.org",
+      "tls_version": "TLSv1.3",
+      "certificate_not_before": "Nov  1 17:48:56 2026 GMT",
+      "certificate_not_after": "Jan 30 17:48:55 2027 GMT",
+      "independent_access_status": 401,
+      "health": {
+        "status": "ok",
+        "revision": "ca74d411f8d16f14b8cced8a780350c39f7686b9",
+        "environment": "staging"
+      },
+      "catalog": "Spanish and simulation-only",
+      "local_assets_checked": 2,
+      "account_screen": "Spanish consent and secure host-only staging session",
+      "private_settings": "anonymous request rejected",
+      "development_mailbox": "not exposed",
+      "private_ports": {
+        "published_ports": {
+          "/juegamuchachon-staging-app-1": {},
+          "/juegamuchachon-staging-db-1": {}
+        },
+        "private_port_host_listeners": false,
+        "database_context": {
+          "internal": true,
+          "networks": [
+            "juegamuchachon-staging_database"
+          ]
+        },
+        "mail_context": {
+          "configured_mode": [
+            "fake"
+          ],
+          "driver": "bridge",
+          "internal": false,
+          "members": [
+            "juegamuchachon-staging-app-1"
+          ],
+          "app_attached": true,
+          "database_attached": false,
+          "gateway_attached": false
+        },
+        "proxy_context": {
+          "configured_gateway": [
+            "10.250.17.2"
+          ],
+          "actual_gateway": "10.250.17.2",
+          "pinned_gateway": "10.250.17.2",
+          "internal": true,
+          "shared_networks": [
+            "juegamuchachon-staging_proxy"
+          ],
+          "database_on_proxy": false
+        }
+      },
+      "external_tcp_handshake_observations": {
+        "4000": "handshake completed",
+        "5432": "handshake completed",
+        "65534": "handshake completed"
+      },
+      "tcp_probe_limit": "A connected unused control port makes handshake-only exposure inference inconclusive.",
+      "configured_mail_mode": "fake",
+      "external_mail_delivery": "not tested by this verifier; requires separate approved-recipient evidence"
+    },
+    "affected_browser_and_replay": {
+      "format": 1,
+      "run_id": "af4f9b50-113a-4c91-9c17-045ce5780d44",
+      "environment": "staging",
+      "source_revision": "ca74d411f8d16f14b8cced8a780350c39f7686b9",
+      "image_id": "sha256:c0c52e99f8cb212082494f6c1ac89061d4c63a878ff9547c1aa39a7a09065c2e",
+      "image_config_digest": "sha256:696fb4c992793b542bd26dd41dba21e15974edb6a0739a62a6a4fdad77c6a6d4",
+      "schema_sha256": "d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd",
+      "mail_mode": "fake",
+      "smtp_messages_sent": 0,
+      "started_at": "2026-11-02T14:11:04.309Z",
+      "checks": {
+        "normal_consent_confirmation_private_password_and_authenticator_enrollment": true,
+        "explicit_login_requires_mfa_and_persistent_cookie_restart_retains_grant": true,
+        "logout_rejects_original_and_remembered_approved_cookie_replay": true,
+        "ordinary_player_denied_admin": true,
+        "same_original_id_recharge_replay_no_duplicate_effect": true,
+        "three_owned_accounts_and_financial_fixture_removed": true
+      },
+      "errors": {
+        "page": 0,
+        "unexpected_console": 0,
+        "expected_auth": 1
+      },
+      "financial": {
+        "operation_count": 1,
+        "ledger_count": 2,
+        "available_minor": 10000,
+        "reserved_minor": 0,
+        "projection_sha256": "1ec1d8803ba23e4876ec619dea325cd1963b0a8fba8ab13e5f78faa5417ff7ba"
+      },
+      "ok": true,
+      "finished_at": "2026-11-02T14:12:33.292Z"
+    },
+    "before": {
+      "ok": true,
+      "selected_revision": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+      "table_sha256": {
+        "users": "143d3d89bf1b8ab8c4cd8a8e458fa29f03c5dce8d5affe5d96350730741ad6cd",
+        "users_tokens": "2d523ff26a103ad136a30077a46bc0c21429e3d0ffefbafe9cee23198c9be02b",
+        "admin_credentials": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "wallets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "wallet_operations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "ledger_entries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "rooms": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matches": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "room_participations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "room_settings": "d75a95c1ebe4470cd0da8d3631c7efdca1c1f0c33b6aa5bb849b5fb805dc3b69"
+      },
+      "counts": {
+        "users": 2,
+        "users_tokens": 2,
+        "admin_credentials": 0,
+        "wallets": 0,
+        "wallet_operations": 0,
+        "ledger_entries": 0,
+        "rooms": 0,
+        "matches": 0,
+        "room_participations": 0,
+        "room_settings": 1
+      },
+      "owner_flags": {
+        "registered": false,
+        "admins": 0
+      },
+      "modes": {
+        "competition_enabled": false,
+        "practice_enabled": false
+      }
+    },
+    "after_activation": {
+      "ok": true,
+      "selected_revision": "ca74d411f8d16f14b8cced8a780350c39f7686b9",
+      "table_sha256": {
+        "users": "143d3d89bf1b8ab8c4cd8a8e458fa29f03c5dce8d5affe5d96350730741ad6cd",
+        "users_tokens": "2d523ff26a103ad136a30077a46bc0c21429e3d0ffefbafe9cee23198c9be02b",
+        "admin_credentials": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "wallets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "wallet_operations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "ledger_entries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "rooms": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matches": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "room_participations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "room_settings": "d75a95c1ebe4470cd0da8d3631c7efdca1c1f0c33b6aa5bb849b5fb805dc3b69"
+      },
+      "counts": {
+        "users": 2,
+        "users_tokens": 2,
+        "admin_credentials": 0,
+        "wallets": 0,
+        "wallet_operations": 0,
+        "ledger_entries": 0,
+        "rooms": 0,
+        "matches": 0,
+        "room_participations": 0,
+        "room_settings": 1
+      },
+      "owner_flags": {
+        "registered": false,
+        "admins": 0
+      },
+      "modes": {
+        "competition_enabled": false,
+        "practice_enabled": false
+      }
+    },
+    "after_scoped_cleanup": {
+      "ok": true,
+      "selected_revision": "ca74d411f8d16f14b8cced8a780350c39f7686b9",
+      "table_sha256": {
+        "users": "143d3d89bf1b8ab8c4cd8a8e458fa29f03c5dce8d5affe5d96350730741ad6cd",
+        "users_tokens": "2d523ff26a103ad136a30077a46bc0c21429e3d0ffefbafe9cee23198c9be02b",
+        "admin_credentials": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "wallets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "wallet_operations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "ledger_entries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "rooms": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "matches": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "room_participations": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "room_settings": "d75a95c1ebe4470cd0da8d3631c7efdca1c1f0c33b6aa5bb849b5fb805dc3b69"
+      },
+      "counts": {
+        "users": 2,
+        "users_tokens": 2,
+        "admin_credentials": 0,
+        "wallets": 0,
+        "wallet_operations": 0,
+        "ledger_entries": 0,
+        "rooms": 0,
+        "matches": 0,
+        "room_participations": 0,
+        "room_settings": 1
+      },
+      "owner_flags": {
+        "registered": false,
+        "admins": 0
+      },
+      "modes": {
+        "competition_enabled": false,
+        "practice_enabled": false
+      }
+    },
+    "private_helper_actual_no_start_preflight": {
+      "ok": true,
+      "result": "registration_required",
+      "full_application_started": false,
+      "repo_stopped": true,
+      "private_artifact_created": false
+    },
+    "configuration_install": {
+      "ok": true,
+      "configuration": "fake",
+      "mail_credentials_installed": false,
+      "prior_private_lines_preserved": true,
+      "selection_changed": false,
+      "admitted_source": "ca74d411f8d16f14b8cced8a780350c39f7686b9"
+    },
+    "import": {
+      "action": "import",
+      "phase": "stopped",
+      "current_revision": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6"
+    },
+    "activation": {
+      "action": "activate",
+      "phase": "awaiting_verification",
+      "current_revision": "ca74d411f8d16f14b8cced8a780350c39f7686b9"
+    },
+    "operational_attestation": {
+      "image_id": "sha256:c0c52e99f8cb212082494f6c1ac89061d4c63a878ff9547c1aa39a7a09065c2e",
+      "revision": "ca74d411f8d16f14b8cced8a780350c39f7686b9",
+      "schema_sha256": "d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd",
+      "checks": {
+        "https": true,
+        "access": true,
+        "accounts_mfa": true,
+        "financial_replay": true,
+        "compatibility": true
+      },
+      "scope": "actual-fake-mail-staging-workflows-and-preserved-baseline-plus-local-immutable-image-compatibility",
+      "supporting_sha256": {
+        "https": "9289a06beb054a188bfbc1eb4753f334c68f7779700e82d75b9fdc5b1c151768",
+        "target_browser": "f53eacfb1684d51e9f88eec6ae6b940d5a98fd66efb774bf2e5bcbc2fb6116e1",
+        "before": "857ae66b3e2feef23827a2b7b1c12421e1be2901080138bae6d0698a2403abcb",
+        "after_qa": "78e1d18eceb0529f91b9208b900267478adf0c081556d08a4344c32653aa1c2d",
+        "qa_operator_preflight": "b96c9919c0ead1e5947021fcc1cd03b3b70bd7d43a38c8eb2966f7d860d38649",
+        "local_immutable_compatibility": "0b31edd6d2c358247c707de24e9849a61ae62cf1747df962bf3292d580a24242"
+      },
+      "real_smtp_or_inbox_verified": false,
+      "real_owner_onboarding": "pending personal browser registration/password/Authenticator steps",
+      "production_accessed": false
+    },
+    "confirmation": {
+      "action": "confirm",
+      "phase": "active",
+      "current_revision": "ca74d411f8d16f14b8cced8a780350c39f7686b9"
+    },
+    "final_state": {
+      "phase": "active",
+      "known_good": true,
+      "verified_at": "2026-11-02T14:15:32+00:00",
+      "evidence_sha256": "f6f373e6c7474c434dc74cefde10ceadce26eeee0667e3e329d41891b39eaeb8",
+      "current_revision": "ca74d411f8d16f14b8cced8a780350c39f7686b9",
+      "retained_previous": [
+        "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+        "c7b6fba30688a69eee1466e30ef5d04381f319c3"
+      ],
+      "candidate": null,
+      "retired": [],
+      "containers": [
+        {
+          "name": "juegamuchachon-staging-app-1",
+          "running": true,
+          "image": "sha256:c0c52e99f8cb212082494f6c1ac89061d4c63a878ff9547c1aa39a7a09065c2e",
+          "published_ports": {},
+          "memory_limit": 536870912,
+          "nano_cpus": 1000000000
+        },
+        {
+          "name": "juegamuchachon-staging-db-1",
+          "running": true,
+          "image": "postgres:18.6-alpine@sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5",
+          "published_ports": {},
+          "memory_limit": 402653184,
+          "nano_cpus": 500000000
+        },
+        {
+          "name": "juegamuchachon-staging-gateway-1",
+          "running": true,
+          "image": "caddy:2.11.7-alpine@sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5",
+          "published_ports": {
+            "443/tcp": [
+              {
+                "HostIp": "",
+                "HostPort": "443"
+              }
+            ],
+            "80/tcp": [
+              {
+                "HostIp": "",
+                "HostPort": "80"
+              }
+            ]
+          },
+          "memory_limit": 100663296,
+          "nano_cpus": 250000000
+        }
+      ],
+      "mail_egress_ipam": [
+        {
+          "Subnet": "172.20.0.0/16",
+          "Gateway": "172.20.0.1"
+        }
+      ],
+      "mail_egress_members": [
+        "juegamuchachon-staging-app-1"
+      ],
+      "configured_mail_mode": "fake",
+      "smtp_credentials_installed": false,
+      "incoming_empty": true,
+      "scoped_image_count": 3
+    }
+  },
+  "operator_source_sha256": {
+    "run.mjs": "b98d2fea359f9a3023742b8b716e795e2b37e602dc72e487a7b485db625a7814",
+    "snapshot.py": "baec8014c3ea6526191267d4f7e06942c49f06fee6df7c6e006714d7bd9c55af",
+    "install.py": "25e6fd11cdf6cfeff25d74895d04934fbc6fd5ea023781aa46441ce1707de6f8",
+    "qa-preflight.py": "3ac1efd565ddd992bfb2523152ac53546be5ba4dc102df1317a93d4d0c213ce2"
+  },
+  "retained_prior_evidence": "domain-email-owner-release.json records the earlier f183 mail-only prepared artifact; it was never deployed and is preserved as history.",
+  "unfinished_acceptance": {
+    "issue23": "Actual Gmail authentication and received confirmation/access/recovery/email-change mail after provider approval; production-launch gate, no longer staging dependency.",
+    "issue24": "Actual requested owner personal registration/terms/adult declaration, private confirmation/password choice, explicit promotion and Authenticator/recovery-code setup. Synthetic normal staging journey passed; real identity remains absent.",
+    "issue25": "Deployment automation/production contracts deferred to a later PR."
+  },
+  "limits": [
+    "Fake mail does not establish external mailbox ownership or real inbox delivery.",
+    "Fourteen-day/day-seven boundaries use controlled local tests; target clock unchanged.",
+    "Immutable old/new/old rehearsals ran locally; no new VPS rollback, load, VM-crash or backup/restore drill in this continuation.",
+    "Overall application coverage85.50% meets the unchanged80% policy; private QA module69.33% and prior broader operations coverage gaps remain explicit.",
+    "External TCP handshakes were inconclusive because the unused control port also connected; actual host listeners, Docker publications and network isolation were checked.",
+    "Personal owner setup requires normal human browser actions; no owner password or MFA material was seeded.",
+    "Production was not accessed or activated; no merge, paid service or provider SMTP bypass."
+  ]
+}
