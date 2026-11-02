@@ -28,8 +28,11 @@ defmodule JuegamuchachonWeb.OwnerOnboardingController do
     case Accounts.complete_onboarding(get_session(conn, :user_token), attrs) do
       {:ok, user} ->
         conn =
-          if is_nil(user.confirmed_at) do
-            case Accounts.deliver_login_instructions(user, &url(~p"/users/log-in/#{&1}")) do
+          if not User.email_verified?(user) do
+            case Accounts.deliver_verification_instructions(
+                   user,
+                   &url(~p"/users/verify-email/#{&1}")
+                 ) do
               {:ok, _} ->
                 put_flash(
                   conn,

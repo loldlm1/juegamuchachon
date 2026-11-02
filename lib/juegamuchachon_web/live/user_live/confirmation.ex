@@ -28,10 +28,10 @@ defmodule JuegamuchachonWeb.UserLive.Confirmation do
             phx-disable-with="Confirmando…"
             class="btn btn-primary w-full"
           >
-            Confirmar correo y recordar este dispositivo
+            Acceder y recordar este dispositivo
           </.button>
           <.button phx-disable-with="Confirmando…" class="btn btn-primary btn-soft w-full mt-2">
-            Confirmar correo e iniciar sesión
+            Acceder a mi cuenta
           </.button>
         </.form>
 
@@ -71,7 +71,7 @@ defmodule JuegamuchachonWeb.UserLive.Confirmation do
           <%= if @user.hashed_password do %>
             Abre este enlace en el navegador donde ingresaste tu contraseña.
           <% else %>
-            Puedes configurar una contraseña en tu cuenta después de confirmar el correo.
+            Este enlace solo permite acceder. Verifica tu correo con el enlace de verificación separado antes de competir o usar saldo.
           <% end %>
         </p>
       </div>

@@ -325,6 +325,9 @@ defmodule JuegamuchachonWeb.AdminModeDrainingTest do
     {:ok, room} = Rooms.open_fixture_room()
     assert join(player, room).status == 302
     before = wallet(user)
+
+    # Simulate the persisted SMTP provenance for this production authorization test; no mail is sent.
+    Repo.update!(Ecto.Changeset.change(owner.user, email_verification_source: "smtp"))
     Application.put_env(:juegamuchachon, :environment, :production)
     assert mode(owner.conn, false, false).status == 302
     assert Repo.get!(Room, room.id).status == "waiting"

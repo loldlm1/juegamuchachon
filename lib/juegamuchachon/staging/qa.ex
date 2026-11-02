@@ -2,7 +2,8 @@ defmodule Juegamuchachon.Staging.QA do
   @moduledoc """
   Private staging-only handoff of an ordinary account link to the approved owner.
 
-  Registration, confirmation, password choice and MFA remain browser actions.
+  This temporary access link never supplies mailbox proof. Genuine verification
+  is required separately before financial/competitive/admin admission.
   This proves the staging workflow, never ownership of the external mailbox.
   """
   alias Juegamuchachon.{Accounts, Mailer, Payments, Repo}
@@ -152,7 +153,7 @@ defmodule Juegamuchachon.Staging.QA do
     data = %{
       schema: "jm-staging-qa-link-v1",
       email: user.email,
-      purpose: if(is_nil(user.confirmed_at), do: "confirmation", else: "access"),
+      purpose: "access",
       url: url,
       expires_in_seconds: 900,
       issued_at: DateTime.utc_now(:second)

@@ -41,12 +41,12 @@ defmodule JuegamuchachonWeb.PracticeJourneyTest do
              "No disponible"
   end
 
-  test "normal confirmation and private mode gates apply, including production admins", %{
+  test "authentication and private mode gates apply, including production admins", %{
     conn: conn
   } do
     assert get(conn, "/practica/integracion") |> redirected_to() == "/users/log-in"
     unconfirmed = log_in_user(build_conn(), unconfirmed_user_fixture())
-    assert get(unconfirmed, "/practica/integracion") |> html_response(403) =~ "Confirma tu correo"
+    assert get(unconfirmed, "/practica/integracion") |> html_response(200) =~ "Práctica local"
     player = user_fixture()
     owner = user_fixture()
 

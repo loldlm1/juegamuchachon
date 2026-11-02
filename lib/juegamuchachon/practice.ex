@@ -9,12 +9,10 @@ defmodule Juegamuchachon.Practice do
   }
 
   def available?(%Scope{user: %{id: id}}) do
-    InternalFixture.enabled?() and confirmed?(Repo.get(User, id)) and mode_enabled?()
+    InternalFixture.enabled?() and match?(%User{}, Repo.get(User, id)) and mode_enabled?()
   end
 
   def available?(_), do: false
-  defp confirmed?(%User{confirmed_at: value}) when not is_nil(value), do: true
-  defp confirmed?(_), do: false
 
   defp mode_enabled? do
     case Repo.get(Settings, 1) do

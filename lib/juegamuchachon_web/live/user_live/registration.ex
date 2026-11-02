@@ -86,9 +86,10 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
     case Accounts.register_user(user_params) do
       {:ok, user} ->
         delivery =
-          Accounts.deliver_login_instructions(
+          Accounts.deliver_registration_instructions(
             user,
-            &url(~p"/users/log-in/#{&1}")
+            &url(~p"/users/log-in/#{&1}"),
+            &url(~p"/users/verify-email/#{&1}")
           )
 
         socket =
@@ -97,7 +98,7 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
               put_flash(
                 socket,
                 :info,
-                "Enviamos un enlace a #{user.email} para confirmar tu cuenta."
+                "Enviamos a #{user.email} un enlace para verificar tu correo y otro para acceder a tu cuenta."
               )
 
             {:error, _} ->

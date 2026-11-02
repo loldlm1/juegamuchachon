@@ -13,6 +13,7 @@ export async function registerAndConfirm(page: Page, prefix = 'fixture') {
   await expect(page).toHaveURL(/\/users\/log-in$/);
   const mailbox = await page.context().newPage();
   let link: string;
+  let verification: string;
   try {
     await mailbox.goto('/dev/mailbox');
     if (!(await mailbox.locator('#email-details__to').textContent())?.includes(email)) {
@@ -21,10 +22,16 @@ export async function registerAndConfirm(page: Page, prefix = 'fixture') {
     const href = await mailbox.locator('#text-body-content a[href*="/users/log-in/"]').first().getAttribute('href');
     if (!href) throw new Error('Expected the isolated confirmation link.');
     link = new URL(href).pathname;
+    const proof = await mailbox.locator('#text-body-content a[href*="/users/verify-email/"]').first().getAttribute('href');
+    if (!proof) throw new Error('Expected the isolated verification-only link.');
+    verification = new URL(proof).pathname;
   } finally { await mailbox.close(); }
   try { await page.goto(link); } catch { throw new Error('Unable to open isolated confirmation.'); }
   await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
   await page.locator('#confirmation_form').getByRole('button').first().click();
   await expect(page.locator('a[href="/users/settings"]')).toBeVisible();
+  try { await page.goto(verification); } catch { throw new Error('Unable to open isolated verification.'); }
+  await page.locator('#email_verification_form').getByRole('button').click();
+  await expect(page).toHaveURL(/\/users\/verification$/);
   return email;
 }

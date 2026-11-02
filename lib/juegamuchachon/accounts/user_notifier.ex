@@ -42,6 +42,35 @@ defmodule Juegamuchachon.Accounts.UserNotifier do
     """)
   end
 
+  def deliver_registration_instructions(user, access_url, verification_url) do
+    deliver(user.email, "Verifica tu correo y accede a tu cuenta", """
+    Hola #{user.email},
+
+    Verifica tu correo con este enlace de un solo uso (caduca en 7 días):
+    #{verification_url}
+
+    La verificación no inicia sesión ni cambia tu contraseña.
+    Mientras completamos el acceso con contraseña, este enlace separado permite acceder a tu cuenta (caduca en 15 minutos):
+    #{access_url}
+
+    El enlace de acceso no verifica tu correo. Si no creaste esta cuenta, ignora este mensaje.
+    """)
+  end
+
+  def deliver_verification_instructions(user, url) do
+    deliver(user.email, "Verifica tu correo", """
+    Hola #{user.email},
+
+    Confirma tu correo con este enlace de un solo uso (caduca en 7 días):
+
+    #{url}
+
+    Abre el enlace y pulsa Confirmar correo. No inicia sesión ni cambia tu contraseña.
+    Si ya tienes contraseña, usa el navegador donde acabas de iniciar sesión.
+    Si no solicitaste esta verificación, ignora este mensaje.
+    """)
+  end
+
   @doc """
   Deliver instructions to log in with a magic link.
   """
@@ -77,14 +106,14 @@ defmodule Juegamuchachon.Accounts.UserNotifier do
   defp deliver_confirmation_instructions(user, url, options) do
     deliver(
       user.email,
-      "Confirma tu cuenta",
+      "Acceso temporal a tu cuenta",
       """
 
       ==============================
 
       Hola #{user.email},
 
-      Para confirmar tu cuenta, abre este enlace (caduca en 15 minutos):
+      Para acceder temporalmente a tu cuenta, abre este enlace (caduca en 15 minutos):
 
       #{url}
 

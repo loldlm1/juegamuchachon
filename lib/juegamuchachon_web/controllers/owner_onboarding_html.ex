@@ -41,8 +41,8 @@ defmodule JuegamuchachonWeb.OwnerOnboardingHTML do
         <p>
           Completa la confirmación del correo para continuar. Abre el enlace en este navegador con tu sesión iniciada.
         </p>
-        <.form for={%{}} action={~p"/users/onboarding"} method="post" id="owner_confirmation_resend">
-          <.button>Solicitar otro enlace</.button>
+        <.form for={%{}} action={~p"/users/verification"} method="post" id="owner_confirmation_resend">
+          <.button>Reenviar verificación</.button>
         </.form>
       </section>
     </Layouts.app>

@@ -37,7 +37,7 @@ defmodule Juegamuchachon.Benchmarks.VerificationSnapshotTest do
           actors = File.read!(path) |> Jason.decode!() |> Map.fetch!("actors")
 
           for actor <- actors,
-              do: {:ok, {_, _}} = Accounts.login_user_by_magic_link(actor["token"])
+              do: {:ok, _} = Accounts.verify_user_email(actor["verification_token"])
 
           {:ok, _} = Verification.run(:verify_owner, id)
           owner = Accounts.get_user!(hd(users).id)

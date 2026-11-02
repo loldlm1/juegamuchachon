@@ -9,6 +9,9 @@ defmodule Juegamuchachon.Accounts.User do
     field :password, :string, virtual: true, redact: true
     field :hashed_password, :string, redact: true
     field :confirmed_at, :utc_datetime
+    field :email_verified_at, :utc_datetime
+    field :email_verified_address, :string
+    field :email_verification_source, :string
     field :authenticated_at, :utc_datetime, virtual: true
     field :terms_version, :string
     field :terms_accepted_at, :utc_datetime
@@ -28,10 +31,47 @@ defmodule Juegamuchachon.Accounts.User do
 
   def declarations_complete?(_), do: false
 
-  def eligible?(%__MODULE__{confirmed_at: confirmed} = user),
-    do: not is_nil(confirmed) and declarations_complete?(user)
+  def eligible?(%__MODULE__{} = user),
+    do: email_verified?(user) and declarations_complete?(user)
 
   def eligible?(_), do: false
+
+  @doc "Genuine mailbox proof only; synthetic protocol evidence must never be described as real delivery."
+  def mailbox_verified?(%__MODULE__{email_verification_source: "smtp"} = user),
+    do: email_verified?(user)
+
+  def mailbox_verified?(_), do: false
+
+  def email_verified?(%__MODULE__{} = user) do
+    not is_nil(user.email_verified_at) and is_binary(user.email_verified_address) and
+      String.downcase(user.email_verified_address) == String.downcase(user.email) and
+      Juegamuchachon.Accounts.EmailProof.valid_source?(user.email_verification_source, user.email)
+  end
+
+  def email_verified?(_), do: false
+
+  @doc "The same proof predicate for database admission and existing connection revocation."
+  def verified_users_query do
+    import Ecto.Query
+    pattern = Juegamuchachon.Accounts.EmailProof.isolated_recipient_pattern() || "a^"
+
+    from u in __MODULE__,
+      where: not is_nil(u.email_verified_at) and u.email_verified_address == u.email,
+      where:
+        u.email_verification_source == "smtp" or
+          (u.email_verification_source == "test_protocol" and
+             fragment("? ~* ?", u.email, ^pattern))
+  end
+
+  def verify_email_changeset(user, source) do
+    now = Juegamuchachon.Clock.utc_now()
+
+    change(user,
+      email_verified_at: now,
+      email_verified_address: user.email,
+      email_verification_source: source
+    )
+  end
 
   def username_complete?(%__MODULE__{username: username}), do: is_binary(username)
   def username_complete?(_), do: false

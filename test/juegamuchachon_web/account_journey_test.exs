@@ -177,6 +177,8 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
       capture_log(fn ->
         get(conn, "/")
         get(conn, "/users/log-in/" <> marker)
+        get(conn, "/users/verify-email/" <> marker)
+        post(conn, "/users/verify-email", %{"token" => marker})
       end)
 
     assert log =~ "GET /"
@@ -227,7 +229,9 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
     end
   end
 
-  test "normal confirmation records declarations and token cannot be reused", %{conn: conn} do
+  test "transitional access preserves declarations but does not create mailbox proof", %{
+    conn: conn
+  } do
     email = unique_user_email()
     {:ok, view, _} = live(conn, "/users/register")
 
@@ -249,11 +253,12 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
     assert user.adult_declared_at
     assert is_nil(user.confirmed_at)
     assert_receive {:email, mail}
-    assert mail.subject =~ "Confirma"
+    assert mail.subject =~ "Verifica"
     [_, token] = Regex.run(~r{/users/log-in/([^\s]+)}, mail.text_body)
     response = post(conn, "/users/log-in", %{"user" => %{"token" => token}})
     assert get_session(response, :user_token)
     assert Repo.get!(Accounts.User, user.id).confirmed_at
+    refute Accounts.User.email_verified?(Repo.get!(Accounts.User, user.id))
     reused = post(build_conn(), "/users/log-in", %{"user" => %{"token" => token}})
     refute get_session(reused, :user_token)
   end

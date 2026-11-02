@@ -186,6 +186,35 @@ defmodule JuegamuchachonWeb.GameTransportTest do
              subscribe_and_join(socket, JuegamuchachonWeb.GameChannel, "game:" <> match.id)
   end
 
+  test "revoked mailbox proof closes an already connected channel before accepting input",
+       %{actors: [actor | _], match: match} do
+    {:ok, socket} =
+      Phoenix.ChannelTest.connect(GameSocket, %{},
+        connect_info: %{session: %{"user_token" => actor.token}}
+      )
+
+    {:ok, _, channel} =
+      subscribe_and_join(socket, JuegamuchachonWeb.GameChannel, "game:" <> match.id)
+
+    Process.unlink(channel.channel_pid)
+    monitor = Process.monitor(channel.channel_pid)
+
+    Repo.query!(
+      "UPDATE users SET email_verified_at = NULL, email_verified_address = NULL, email_verification_source = NULL WHERE id = $1",
+      [actor.user.id]
+    )
+
+    Phoenix.ChannelTest.push(channel, "input", %{"seq" => 1, "action" => "right"})
+    assert_receive {:DOWN, ^monitor, :process, _, _}
+
+    assert :error =
+             Phoenix.ChannelTest.connect(GameSocket, %{},
+               connect_info: %{session: %{"user_token" => actor.token}}
+             )
+
+    refute Games.valid_session?(actor.user.id, actor.identity.session_id)
+  end
+
   test "expired session is rejected on a fresh input and an authenticated reconnect reads durable result",
        %{actors: [actor | _], match: match} do
     {:ok, socket} =

@@ -5,7 +5,7 @@ defmodule JuegamuchachonWeb.UserSessionController do
   alias JuegamuchachonWeb.UserAuth
 
   def create(conn, %{"_action" => "confirmed"} = params) do
-    create(conn, params, "Correo confirmado.")
+    create(conn, params, "Acceso confirmado. La verificación del correo se realiza por separado.")
   end
 
   def create(conn, params) do

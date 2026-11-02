@@ -295,7 +295,9 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
 
   test "generic owner settings do not publish the missing game or expose fixtures in production",
        %{conn: conn} do
-    {owner, _user, _codes} = owner(conn)
+    {owner, user, _codes} = owner(conn)
+    # Persisted SMTP provenance is simulated only in this production-mode test.
+    Repo.update!(Ecto.Changeset.change(user, email_verification_source: "smtp"))
     Application.put_env(:juegamuchachon, :environment, :production)
     assert save(owner, valid()) |> redirected_to() == @path
     assert get(owner, @path).status == 200

@@ -32,7 +32,9 @@ defmodule Juegamuchachon.AccountsFixtures do
     user
   end
 
-  def user_fixture(attrs \\ %{}) do
+  def user_fixture(attrs \\ %{}), do: attrs |> legacy_user_fixture() |> verify_user_fixture()
+
+  def legacy_user_fixture(attrs \\ %{}) do
     user = unconfirmed_user_fixture(attrs)
 
     # Fixture setup uses a local token without consuming a deliberate mail
@@ -43,6 +45,13 @@ defmodule Juegamuchachon.AccountsFixtures do
       Accounts.login_user_by_magic_link(token)
 
     user
+  end
+
+  def verify_user_fixture(user) do
+    {token, row} = Accounts.UserToken.build_email_token(user, "verify_email")
+    Juegamuchachon.Repo.insert!(row)
+    {:ok, verified} = Accounts.verify_user_email(token)
+    verified
   end
 
   def user_scope_fixture do

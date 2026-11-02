@@ -49,18 +49,18 @@ defmodule Juegamuchachon.Benchmarks.Operator do
                 terms_version: User.terms_version()
               })
 
-            # Issue and consume the ordinary local confirmation token. No direct
+            # Issue and consume the dedicated isolated verification protocol. No direct
             # confirmed_at/password SQL, session fabrication or owner promotion.
             ref = make_ref()
 
             {:ok, _} =
-              Accounts.deliver_login_instructions(user, fn token ->
+              Accounts.deliver_verification_instructions(user, fn token ->
                 Process.put(ref, token)
-                "https://example.test/users/log-in/" <> token
+                "https://example.test/users/verify-email/" <> token
               end)
 
             token = Process.delete(ref)
-            {:ok, {user, _}} = Accounts.login_user_by_magic_link(token)
+            {:ok, user} = Accounts.verify_user_email(token)
             {:ok, {user, _}} = Accounts.update_user_password(user, %{password: password})
 
             {:ok, %{operation: %{status: "completed"}}} =

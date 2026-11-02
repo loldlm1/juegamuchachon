@@ -134,7 +134,7 @@ defmodule Juegamuchachon.AccountsTest do
 
   describe "update_user_email/2" do
     setup do
-      user = unconfirmed_user_fixture()
+      user = %{unconfirmed_user_fixture() | authenticated_at: Juegamuchachon.Clock.utc_now()}
       email = unique_user_email()
 
       token =

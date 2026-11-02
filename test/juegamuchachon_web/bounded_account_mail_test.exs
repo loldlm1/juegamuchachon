@@ -93,10 +93,10 @@ defmodule JuegamuchachonWeb.BoundedAccountMailTest do
 
     view |> form("#registration_form", user: attrs) |> render_submit()
     user = Accounts.get_user_by_email(email)
-    assert token_count(user) == 1
+    assert token_count(user) == 2
     {:ok, other, _} = live(conn, ~p"/users/register")
     other |> form("#registration_form", user: attrs) |> render_submit()
-    assert token_count(user) == 1
+    assert token_count(user) == 2
     assert_receive {:email, _}
     refute_received {:email, _}
   end
