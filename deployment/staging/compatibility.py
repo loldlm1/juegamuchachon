@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Off-host admission: exact same migrations, accepted ancestry and supplied test evidence.
+"""Off-host admission: reviewed schema sets, accepted ancestry and supplied test evidence.
 
 This does not execute or manufacture compatibility tests. Supply their actual
 nonsecret result only after testing both final immutable artifacts and data.
