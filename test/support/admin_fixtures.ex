@@ -25,10 +25,10 @@ defmodule Juegamuchachon.AdminFixtures do
       |> List.flatten()
 
     %{
-      conn: conn,
+      conn: init_test_session(recycle(response), Plug.Conn.get_session(response)),
       user: user,
       codes: codes,
-      session: Admin.session_id(Plug.Conn.get_session(conn, :user_token))
+      session: Admin.session_id(Plug.Conn.get_session(response, :user_token))
     }
   end
 end

@@ -261,10 +261,10 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
       set: [mfa_version: credential.version]
     )
 
-    TestClock.advance(1201)
+    TestClock.advance(14 * 86_400 + 1)
 
     Repo.update_all(from(t in UserToken, where: t.id == ^id(owner)),
-      set: [authenticated_at: Clock.utc_now()]
+      set: [authenticated_at: Clock.utc_now(), inserted_at: Clock.utc_now()]
     )
 
     assert save(owner, valid()) |> redirected_to() == "/admin/mfa/challenge"
@@ -342,7 +342,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
       )
       |> List.flatten()
 
-    {conn, user, codes}
+    {init_test_session(recycle(response), get_session(response)), user, codes}
   end
 
   defp funded_player(conn) do

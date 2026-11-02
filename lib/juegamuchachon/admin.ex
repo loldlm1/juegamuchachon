@@ -6,7 +6,7 @@ defmodule Juegamuchachon.Admin do
   alias Juegamuchachon.Admin.{Credential, Secret}
 
   @enrollment_seconds 300
-  @proof_seconds 1_200
+  @proof_seconds 14 * 86_400
   @recovery_seconds 300
 
   @doc "Operator-only setup operation. It is never routed through the web application."
@@ -49,13 +49,16 @@ defmodule Juegamuchachon.Admin do
 
   @doc "Fresh role, normal-session and MFA checks for each protected boundary."
   def session_status(id) when is_integer(id) do
+    now = Clock.utc_now()
+    cutoff = DateTime.add(now, -@proof_seconds, :second)
+
     query =
       from t in UserToken,
         join: u in assoc(t, :user),
         left_join: c in Credential,
         on: c.user_id == u.id,
         where: t.id == ^id and t.context == "session",
-        where: t.inserted_at > ago(14, "day"),
+        where: t.inserted_at > ^cutoff and t.inserted_at <= ^now,
         select: {u, t, c}
 
     case Repo.one(query) do
@@ -72,25 +75,31 @@ defmodule Juegamuchachon.Admin do
         user = %{user | authenticated_at: token.authenticated_at}
         session = %{id: token.id, user: user, credential: credential}
 
-        if Accounts.sudo_mode?(user) do
-          state =
-            cond do
-              credential && credential.recovery_required ->
-                if valid_recovery_grant?(token, credential), do: :reenroll, else: :recover
+        cond do
+          not normal_auth_not_future?(user) ->
+            {:error, :reauthenticate}
 
-              is_nil(credential) or is_nil(credential.activated_at) ->
-                :enroll
-
+          credential && credential.activated_at && not credential.recovery_required &&
               valid_proof?(token, credential) ->
-                :verified
+            {:ok, session, :verified}
 
-              true ->
-                :challenge
-            end
+          fresh_auth?(user) ->
+            state =
+              cond do
+                credential && credential.recovery_required ->
+                  if valid_recovery_grant?(token, credential), do: :reenroll, else: :recover
 
-          {:ok, session, state}
-        else
-          {:error, :reauthenticate}
+                is_nil(credential) or is_nil(credential.activated_at) ->
+                  :enroll
+
+                true ->
+                  :challenge
+              end
+
+            {:ok, session, state}
+
+          true ->
+            {:error, :reauthenticate}
         end
     end
   end
@@ -117,6 +126,13 @@ defmodule Juegamuchachon.Admin do
   end
 
   def with_verified_session(_id, _fun), do: {:error, :unauthenticated}
+
+  defp normal_auth_not_future?(%User{authenticated_at: %DateTime{} = time}),
+    do: DateTime.compare(time, Clock.utc_now()) != :gt
+
+  defp normal_auth_not_future?(_user), do: false
+
+  defp fresh_auth?(user), do: normal_auth_not_future?(user) and Accounts.sudo_mode?(user)
 
   defp valid_recovery_grant?(token, credential) do
     token.mfa_recovery_version == credential.version and
@@ -178,7 +194,12 @@ defmodule Juegamuchachon.Admin do
   end
 
   @doc "Activates the authenticator once and reveals newly generated recovery codes once."
-  def confirm_enrollment(session_id, code) do
+  def confirm_enrollment(session_id, code), do: confirm_enrollment(session_id, code, false)
+
+  @doc "Browser grant issuance: rotate the raw token and return its private installation data."
+  def confirm_enrollment_session(session_id, code), do: confirm_enrollment(session_id, code, true)
+
+  defp confirm_enrollment(session_id, code, rotate?) do
     locked_session(session_id, fn session, state ->
       credential = session.credential
 
@@ -204,8 +225,8 @@ defmodule Juegamuchachon.Admin do
                  enrollment_expires_at: nil
                )
                |> Repo.update(),
-             :ok <- record_proof(session_id, version, now) do
-          {:ok, codes}
+             {:ok, grant} <- record_proof(session, version, now, rotate?) do
+          if rotate?, do: {:ok, Map.put(grant, :codes, codes)}, else: {:ok, codes}
         end
       else
         {:error, reason} -> {:error, reason}
@@ -280,7 +301,12 @@ defmodule Juegamuchachon.Admin do
   defp unused_recovery_code(_credential, _code), do: {:error, :invalid_recovery_code}
 
   @doc "Consumes an unused TOTP period and grants this existing login session MFA access."
-  def verify_code(session_id, code) do
+  def verify_code(session_id, code), do: verify_code(session_id, code, false)
+
+  @doc "Browser MFA challenge issuance with an atomically replaced raw login token."
+  def verify_code_session(session_id, code), do: verify_code(session_id, code, true)
+
+  defp verify_code(session_id, code, rotate?) do
     locked_session(session_id, fn session, state ->
       credential = session.credential
 
@@ -289,8 +315,8 @@ defmodule Juegamuchachon.Admin do
            {:ok, step} <- valid_step(secret, code, credential.last_totp_step),
            {:ok, _credential} <-
              credential |> Ecto.Changeset.change(last_totp_step: step) |> Repo.update(),
-           :ok <- record_proof(session_id, credential.version, Clock.utc_now()) do
-        {:ok, :verified}
+           {:ok, grant} <- record_proof(session, credential.version, Clock.utc_now(), rotate?) do
+        if rotate?, do: {:ok, grant}, else: {:ok, :verified}
       else
         {:error, reason} -> {:error, reason}
         _ -> {:error, :not_enrolled}
@@ -298,17 +324,32 @@ defmodule Juegamuchachon.Admin do
     end)
   end
 
-  defp record_proof(session_id, version, now) do
-    case Repo.update_all(from(t in UserToken, where: t.id == ^session_id),
-           set: [
+  # A successful fresh normal-auth + MFA step establishes the full fixed window.
+  # The context API keeps its token usable; browser entry points additionally
+  # replace the bearer token and install it in the response before redirecting.
+  defp record_proof(session, version, now, rotate?) do
+    previous = Repo.get!(UserToken, session.id)
+
+    {token, target} =
+      if rotate?,
+        do: UserToken.build_session_token(session.user),
+        else: {previous.token, previous}
+
+    with {:ok, _} <-
+           target
+           |> Ecto.Changeset.change(
+             token: token,
+             inserted_at: now,
              mfa_verified_at: now,
              mfa_version: version,
              mfa_recovery_version: nil,
              mfa_recovery_expires_at: nil
-           ]
-         ) do
-      {1, _} -> :ok
-      _ -> {:error, :unauthenticated}
+           )
+           |> Repo.insert_or_update() do
+      if rotate?, do: Repo.delete!(previous)
+
+      {:ok,
+       %{user: session.user, token: token, expired_tokens: if(rotate?, do: [previous], else: [])}}
     end
   end
 
@@ -341,10 +382,12 @@ defmodule Juegamuchachon.Admin do
       with %UserToken{user_id: user_id} <- Repo.get(UserToken, id),
            %User{} <- Repo.one(from u in User, where: u.id == ^user_id, lock: "FOR UPDATE"),
            %UserToken{} <- Repo.one(from t in UserToken, where: t.id == ^id, lock: "FOR UPDATE"),
-           {:ok, session, state} <- session_status(id) do
+           {:ok, session, state} <- session_status(id),
+           true <- fresh_auth?(session.user) do
         fun.(session, state)
       else
         {:error, reason} -> {:error, reason}
+        false -> {:error, :reauthenticate}
         _ -> {:error, :unauthenticated}
       end
     end)

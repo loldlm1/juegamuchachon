@@ -309,10 +309,10 @@ defmodule JuegamuchachonWeb.AdminModeDrainingTest do
     Repo.update_all(from(u in Accounts.User, where: u.id == ^owner.user.id), set: [role: :player])
     assert mode(owner.conn, false, false).status == 403
     Repo.update_all(from(u in Accounts.User, where: u.id == ^owner.user.id), set: [role: :admin])
-    TestClock.advance(1201)
+    TestClock.advance(14 * 86_400 + 1)
 
     Repo.update_all(from(t in UserToken, where: t.id == ^owner.session),
-      set: [authenticated_at: Clock.utc_now()]
+      set: [authenticated_at: Clock.utc_now(), inserted_at: Clock.utc_now()]
     )
 
     assert mode(owner.conn, false, false) |> redirected_to() == "/admin/mfa/challenge"

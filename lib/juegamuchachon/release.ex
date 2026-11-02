@@ -27,6 +27,21 @@ defmodule Juegamuchachon.Release do
       end)
   end
 
+  @doc "Promotes one existing confirmed owner using only the repository, without game/payment startup."
+  def promote_owner(email) do
+    load_app()
+
+    {:ok, result, _} =
+      Ecto.Migrator.with_repo(Juegamuchachon.Repo, fn _repo ->
+        case Juegamuchachon.Admin.promote_owner(email) do
+          {:ok, _owner} -> :ok
+          {:error, reason} -> {:error, reason}
+        end
+      end)
+
+    result
+  end
+
   defp repos do
     Application.fetch_env!(@app, :ecto_repos)
   end

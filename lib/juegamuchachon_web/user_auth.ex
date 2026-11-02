@@ -96,11 +96,31 @@ defmodule JuegamuchachonWeb.UserAuth do
   end
 
   # Reissue the session token if it is older than the configured reissue age.
-  defp maybe_reissue_user_session_token(conn, user, token_inserted_at) do
-    token_age = DateTime.diff(DateTime.utc_now(:second), token_inserted_at, :day)
+  defp maybe_reissue_user_session_token(conn, _user, token_inserted_at) do
+    token_age = DateTime.diff(Juegamuchachon.Clock.utc_now(), token_inserted_at, :day)
 
     if token_age >= @session_reissue_age_in_days do
-      create_or_extend_session(conn, user, %{})
+      case Accounts.renew_user_session_token(get_session(conn, :user_token)) do
+        {:ok, renewed} ->
+          disconnect_sessions(renewed.expired_tokens)
+
+          conn
+          |> assign(:current_scope, Scope.for_user(renewed.user))
+          |> put_token_in_session(renewed.token)
+          |> maybe_write_remember_me_cookie(
+            renewed.token,
+            %{},
+            get_session(conn, :user_remember_me)
+          )
+
+        {:error, _} ->
+          # A competing request may have already rotated this token. Deny this
+          # stale request without overwriting the winner's newly issued cookies.
+          # Ignore also suppresses writes made by remember-only restoration.
+          conn
+          |> assign(:current_scope, Scope.for_user(nil))
+          |> configure_session(ignore: true)
+      end
     else
       conn
     end
@@ -115,6 +135,13 @@ defmodule JuegamuchachonWeb.UserAuth do
   # function will clear the session to avoid fixation attacks. See the
   # renew_session function to customize this behaviour.
   defp create_or_extend_session(conn, user, params) do
+    # Explicit authentication replaces this browser's predecessor, never its MFA.
+    if previous = get_session(conn, :user_token) do
+      Juegamuchachon.Games.disconnect_token(previous)
+      Accounts.delete_user_session_token(previous)
+      JuegamuchachonWeb.Endpoint.broadcast(user_session_topic(previous), "disconnect", %{})
+    end
+
     token = Accounts.generate_user_session_token(user)
     remember_me = get_session(conn, :user_remember_me)
 

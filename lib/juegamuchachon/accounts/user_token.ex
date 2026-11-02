@@ -47,8 +47,17 @@ defmodule Juegamuchachon.Accounts.UserToken do
   """
   def build_session_token(user) do
     token = :crypto.strong_rand_bytes(@rand_size)
-    dt = user.authenticated_at || DateTime.utc_now(:second)
-    {token, %UserToken{token: token, context: "session", user_id: user.id, authenticated_at: dt}}
+    now = Juegamuchachon.Clock.utc_now()
+    dt = user.authenticated_at || now
+
+    {token,
+     %UserToken{
+       token: token,
+       context: "session",
+       user_id: user.id,
+       authenticated_at: dt,
+       inserted_at: now
+     }}
   end
 
   @doc """
@@ -60,10 +69,13 @@ defmodule Juegamuchachon.Accounts.UserToken do
   not expired (after @session_validity_in_days).
   """
   def verify_session_token_query(token) do
+    now = Juegamuchachon.Clock.utc_now()
+    cutoff = DateTime.add(now, -@session_validity_in_days, :day)
+
     query =
       from token in by_token_and_context_query(token, "session"),
         join: user in assoc(token, :user),
-        where: token.inserted_at > ago(@session_validity_in_days, "day"),
+        where: token.inserted_at > ^cutoff and token.inserted_at <= ^now,
         select: {%{user | authenticated_at: token.authenticated_at}, token.inserted_at}
 
     {:ok, query}

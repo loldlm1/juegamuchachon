@@ -241,7 +241,7 @@ defmodule JuegamuchachonWeb.AdminRecoveryTest do
     conn = log_in_user(conn, user)
     secret = prepare(conn)
     response = post(conn, "/admin/mfa/enroll", %{"mfa" => %{"code" => totp(secret)}})
-    {conn, user, secret, response |> html_response(200) |> recovery_codes()}
+    {response, user, secret, response |> html_response(200) |> recovery_codes()}
   end
 
   defp prepare(conn) do

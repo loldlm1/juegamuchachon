@@ -70,6 +70,7 @@ defmodule JuegamuchachonWeb.AdminMFATest do
     assert get(conn, "/admin") |> redirected_to() == "/admin/mfa/enroll"
     refute get(conn, "/admin/mfa/enroll") |> html_response(200) =~ "mfa-setup-key"
     {secret, response, codes} = enroll(conn)
+    conn = response
     assert get_resp_header(response, "cache-control") == ["private, no-store"]
     assert length(codes) == 8
     assert length(Enum.uniq(codes)) == 8
@@ -106,10 +107,10 @@ defmodule JuegamuchachonWeb.AdminMFATest do
 
     advance(30)
 
-    assert post(second, "/admin/mfa/challenge", %{"mfa" => %{"code" => totp(secret)}})
-           |> redirected_to() == "/admin"
+    verified = post(second, "/admin/mfa/challenge", %{"mfa" => %{"code" => totp(secret)}})
+    assert redirected_to(verified) == "/admin"
 
-    assert get(second, "/admin") |> html_response(200) =~ "Estado del catálogo"
+    assert get(recycle(verified), "/admin") |> html_response(200) =~ "Estado del catálogo"
   end
 
   test "pending enrollment is session-bound and expires without granting admin access", %{
@@ -173,7 +174,8 @@ defmodule JuegamuchachonWeb.AdminMFATest do
 
   test "already connected admin events recheck role and current credential version", %{conn: conn} do
     {conn, user} = owner_session(conn)
-    {_secret, _, _} = enroll(conn)
+    {_secret, response, _} = enroll(conn)
+    conn = response
     {:ok, view, _} = live(conn, "/admin")
     Repo.update_all(from(c in Credential, where: c.user_id == ^user.id), inc: [version: 1])
     assert {:error, {:redirect, %{to: "/admin/mfa/challenge"}}} = render_click(view, "refresh")
@@ -182,13 +184,14 @@ defmodule JuegamuchachonWeb.AdminMFATest do
 
   test "removed role, revoked normal login and stale authentication fail closed", %{conn: conn} do
     {conn, user} = owner_session(conn)
-    {_secret, _, _} = enroll(conn)
+    {_secret, response, _} = enroll(conn)
+    conn = response
     {:ok, view, _} = live(conn, "/admin")
     Repo.update_all(from(u in Accounts.User, where: u.id == ^user.id), set: [role: :player])
     assert {:error, {:redirect, %{to: "/"}}} = render_click(view, "refresh")
     assert get(conn, "/admin").status == 403
     Repo.update_all(from(u in Accounts.User, where: u.id == ^user.id), set: [role: :admin])
-    advance(1_201)
+    advance(14 * 86_400 + 1)
     assert get(conn, "/admin") |> redirected_to() == "/users/log-in"
     Accounts.delete_user_session_token(get_session(conn, :user_token))
     assert {:error, :unauthenticated} = Admin.session_status(session_id(conn))

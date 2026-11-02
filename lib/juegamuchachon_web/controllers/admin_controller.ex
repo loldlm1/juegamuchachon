@@ -23,8 +23,12 @@ defmodule JuegamuchachonWeb.AdminController do
 
   def confirm_enrollment(conn, params) do
     with {:ok, code} <- code(params),
-         {:ok, codes} <- Admin.confirm_enrollment(conn.assigns.admin_session_id, code) do
-      render(conn, :recovery_codes, codes: codes)
+         {:ok, grant} <- Admin.confirm_enrollment_session(conn.assigns.admin_session_id, code) do
+      UserAuth.disconnect_sessions(grant.expired_tokens)
+
+      conn
+      |> UserAuth.install_recovery_session(grant.user, grant.token)
+      |> render(:recovery_codes, codes: grant.codes)
     else
       {:error, reason} -> failure(conn, reason, :enrollment)
     end
@@ -62,6 +66,9 @@ defmodule JuegamuchachonWeb.AdminController do
         |> put_flash(:info, "Configura un nuevo Authenticator para recuperar la administración.")
         |> redirect(to: "/admin/mfa/enroll")
 
+      {:error, :reauthenticate} ->
+        failure(conn, :reauthenticate, :recovery)
+
       {:error, _reason} ->
         conn
         |> put_status(:unprocessable_entity)
@@ -72,8 +79,12 @@ defmodule JuegamuchachonWeb.AdminController do
 
   def verify(conn, params) do
     with {:ok, value} <- code(params),
-         {:ok, :verified} <- Admin.verify_code(conn.assigns.admin_session_id, value) do
-      redirect(conn, to: "/admin")
+         {:ok, grant} <- Admin.verify_code_session(conn.assigns.admin_session_id, value) do
+      UserAuth.disconnect_sessions(grant.expired_tokens)
+
+      conn
+      |> UserAuth.install_recovery_session(grant.user, grant.token)
+      |> redirect(to: "/admin")
     else
       {:error, reason} -> failure(conn, reason, :challenge)
     end
@@ -103,6 +114,13 @@ defmodule JuegamuchachonWeb.AdminController do
       end
 
     render(conn, :enroll, setup: setup)
+  end
+
+  defp failure(conn, :reauthenticate, _page) do
+    conn
+    |> put_session(:user_return_to, "/admin")
+    |> put_flash(:error, "Inicia sesión para confirmar tu acceso de administración.")
+    |> redirect(to: "/users/log-in")
   end
 
   defp failure(conn, :secret_unavailable, _page),

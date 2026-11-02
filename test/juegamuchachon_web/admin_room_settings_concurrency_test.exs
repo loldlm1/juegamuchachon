@@ -72,10 +72,10 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsConcurrencyTest do
 
   test "MFA expiration while a rendered form waits for the gate rejects its write", context do
     assert blocked_write(context, fn ->
-             Agent.update(TestClock, &DateTime.add(&1, 1201, :second))
+             Agent.update(TestClock, &DateTime.add(&1, 14 * 86_400 + 1, :second))
 
              Repo.update_all(from(t in UserToken, where: t.id == ^context.session),
-               set: [authenticated_at: Clock.utc_now()]
+               set: [authenticated_at: Clock.utc_now(), inserted_at: Clock.utc_now()]
              )
            end) == {302, ["/admin/mfa/challenge"]}
   end
@@ -104,10 +104,10 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsConcurrencyTest do
     assert blocked_write(
              context,
              fn ->
-               Agent.update(TestClock, &DateTime.add(&1, 1201, :second))
+               Agent.update(TestClock, &DateTime.add(&1, 14 * 86_400 + 1, :second))
 
                Repo.update_all(from(t in UserToken, where: t.id == ^context.session),
-                 set: [authenticated_at: Clock.utc_now()]
+                 set: [authenticated_at: Clock.utc_now(), inserted_at: Clock.utc_now()]
                )
              end,
              "/admin/salas/disponibilidad"

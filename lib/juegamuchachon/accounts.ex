@@ -178,6 +178,48 @@ defmodule Juegamuchachon.Accounts do
     token
   end
 
+  @doc "Rotates an existing normal session once; only a still-valid MFA deadline can be carried."
+  def renew_user_session_token(token) when is_binary(token) do
+    Repo.transact(fn ->
+      with %UserToken{user_id: id} <- Repo.get_by(UserToken, token: token, context: "session"),
+           %User{} = user <- Repo.one(from u in User, where: u.id == ^id, lock: "FOR UPDATE"),
+           %UserToken{} = previous <-
+             Repo.one(
+               from t in UserToken,
+                 where: t.token == ^token and t.context == "session",
+                 lock: "FOR UPDATE"
+             ),
+           {_user, _inserted_at} <- get_user_by_session_token(token) do
+        # Match administrator authorization's user -> token -> credential order.
+        Repo.one(
+          from c in Juegamuchachon.Admin.Credential, where: c.user_id == ^id, lock: "FOR SHARE"
+        )
+
+        current_user = %{user | authenticated_at: previous.authenticated_at}
+        {next_token, next_record} = UserToken.build_session_token(current_user)
+
+        next_record =
+          case Juegamuchachon.Admin.session_status(previous.id) do
+            {:ok, _, :verified} ->
+              %{
+                next_record
+                | mfa_verified_at: previous.mfa_verified_at,
+                  mfa_version: previous.mfa_version
+              }
+
+            _ ->
+              next_record
+          end
+
+        Repo.insert!(next_record)
+        Repo.delete!(previous)
+        {:ok, %{user: current_user, token: next_token, expired_tokens: [previous]}}
+      else
+        _ -> {:error, :unauthenticated}
+      end
+    end)
+  end
+
   @doc """
   Gets the user with the given signed token.
 
