@@ -56,6 +56,10 @@ Independent security review found one reserved-subdomain exclusion gap; it was r
 
 The prepared image has not been installed or activated on the VPS. Its receipt is not staging acceptance and does not authorize production promotion.
 
+Read-only target release-state inspection confirms current known-good B `22ad261` and retained known-good A2 `c7b6fba`, stopped with no candidate or retired image. Because the release operator validates all retained identities, a new two-artifact contract would omit A2. An additional actual local A2→new→A2 rehearsal passed with the same public-context/data invariants and full scoped cleanup. The existing admission tool then generated a three-artifact contract from the explicit AND of both successful local component runs, preserving all sixteen migration hashes and the accepted floor. The receipt records the composite evidence, source scopes and contract hash. No contract was installed remotely.
+
+Completed #23 source/evidence is published in PR #22. [Issue #23](https://github.com/loldlm1/juegamuchachon/issues/23#issuecomment-6578003415) is `needs-info` for provider SMTP approval; its acceptance remains incomplete, #24 remains pending and #25 is deferred. No parent issue or production state was changed by this execution-status update.
+
 ## Target and credential preflight
 
 Executed read-only strict-host-key SSH probes against `82.39.186.45` before deploying changes. Staging directory/private configuration exists; only the healthy staging gateway is running. Host has about 33 GiB free and 2.8 GiB available memory at this check; no capacity claim follows from that inventory.
