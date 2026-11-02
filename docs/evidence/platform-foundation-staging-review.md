@@ -1,6 +1,6 @@
 # Platform foundation staging review
 
-This packet covers specification #1 and its twenty child tickets. Acceptance is still in progress: the final workload and assembled workflow/restore checks below must pass before the packet is complete. Production approval has not been granted, and production is not deployed.
+This packet covers specification #1 and its twenty child tickets. The final fixture workload is accepted; the assembled workflow and full restore remain in progress. Production approval has not been granted, and production is not deployed.
 
 The [execution record](../plans/platform-architecture-discussion.md#execution-record) preserves the dependency graph, authorization and immutable review base `3f3ad7b532522ff11800c28d48037d950c4ed8f6`. Finished work is collected on `spec/1-platform-foundation`. The [acceptance ledger](platform-foundation.md#acceptance-ledger) records each ticket's checks; GitHub issues remain open.
 
