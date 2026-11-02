@@ -133,7 +133,10 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
               {:noreply,
                socket
                |> clear_flash(:info)
-               |> put_flash(:error, "No pudimos enviar el correo. Vuelve a intentarlo más tarde.")}
+               |> put_flash(
+                 :error,
+                 "No pudimos confirmar el envío del correo. Vuelve a intentarlo más tarde. Espera al menos un minuto antes de solicitar otro enlace."
+               )}
           end
 
         changeset ->

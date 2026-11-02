@@ -41,7 +41,7 @@ defmodule JuegamuchachonWeb.OwnerOnboardingController do
                 put_flash(
                   conn,
                   :error,
-                  "No pudimos enviar el enlace. Puedes solicitarlo de nuevo."
+                  "No pudimos confirmar el envío del enlace. Espera al menos un minuto antes de solicitarlo de nuevo."
                 )
             end
           else

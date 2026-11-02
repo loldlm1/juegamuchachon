@@ -395,17 +395,20 @@ defmodule Juegamuchachon.Accounts do
   end
 
   defp deliver_email_token(user_token, deliver) do
-    token = Repo.insert!(user_token)
+    Juegamuchachon.Mail.AccountDelivery.deliver(user_token.sent_to, fn ->
+      Repo.delete_all(UserToken.expired_email_tokens_query())
+      token = Repo.insert!(user_token)
 
-    case deliver.() do
-      {:ok, _email} = result ->
-        result
+      case deliver.() do
+        {:ok, _email} = result ->
+          result
 
-      {:error, _reason} = error ->
-        # Confirmation/recovery can consume the token while SMTP is pending.
-        Repo.delete_all(from(user_token in UserToken, where: user_token.id == ^token.id))
-        error
-    end
+        {:error, _reason} = error ->
+          # Confirmation/recovery can consume the token while SMTP is pending.
+          Repo.delete_all(from(user_token in UserToken, where: user_token.id == ^token.id))
+          error
+      end
+    end)
   end
 
   @doc """

@@ -91,7 +91,7 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
               put_flash(
                 socket,
                 :error,
-                "Creamos tu cuenta, pero no pudimos enviar el correo. Solicita un nuevo enlace de acceso."
+                "Creamos tu cuenta, pero no pudimos confirmar el envío del correo. Espera al menos un minuto antes de solicitar un nuevo enlace de acceso."
               )
           end
 
