@@ -120,9 +120,9 @@ def app(scope, expected=None, allow_candidate=False):
     project = {"source": "juegamuchachon-staging", "clone": "juegamuchachon-staging-restore"}[scope]
     name = project + "-app-1"
     # Do not return/print Config.Env or unrelated container metadata.
-    template = '{"labels":{{json .Config.Labels}},"image":{{json .Config.Image}},"running":{{.State.Running}},"started":{{json .State.StartedAt}}}'
+    template = '{"id":{{json .Id}},"labels":{{json .Config.Labels}},"image":{{json .Config.Image}},"running":{{.State.Running}},"started":{{json .State.StartedAt}}}'
     info = json.loads(call(["docker", "inspect", "--format", template, name]))
-    if info["labels"].get("com.docker.compose.project") != project or info["labels"].get("com.docker.compose.service") != "app" or not info["running"]:
+    if not isinstance(info.get("id"), str) or not re.fullmatch(r"[a-f0-9]{64}", info["id"]) or info["labels"].get("com.docker.compose.project") != project or info["labels"].get("com.docker.compose.service") != "app" or not info["running"]:
         raise ValueError("application_scope")
     identity = clone_image() if scope == "clone" else None
     if scope == "clone" and identity != expectation(expected)["docker_image_id"]:
@@ -147,6 +147,7 @@ def app(scope, expected=None, allow_candidate=False):
         health = json.loads(call(["docker", "exec", name, "curl", "--fail", "--silent", "--max-time", "5", "http://127.0.0.1:4000/health"]))
         if health != {"status": "ok", "environment": "staging", "revision": expected["source_revision"]}:
             raise ValueError("expected_artifact_health")
+        info["health_revision"] = health["revision"]
     if info["image"] != identity:
         raise ValueError("running_image")
     return name, info
@@ -234,18 +235,24 @@ def action(request):
         foreign = postgres(f"SELECT count(*) FROM room_participations p JOIN users u ON u.id=p.user_id WHERE p.status='waiting' AND u.email NOT IN ({literals})")
         if foreign != "0":
             raise ValueError("unowned_waiting_participation")
-        name, before = app("source", expected)
-        call(["docker", "kill", "--signal=KILL", name])
+        _, before = app("source", expected)
+        container_id = before["id"]
+        call(["docker", "kill", "--signal=KILL", container_id])
+        # Docker's manual kill suppresses restart: unless-stopped. Start only
+        # the immutable container ID whose ownership/artifact guards just passed.
+        call(["docker", "start", container_id])
         deadline = time.monotonic() + 90
         while time.monotonic() < deadline:
             time.sleep(1)
             try:
                 _, after = app("source", expected)
-                health = json.loads(call(["docker", "exec", name, "curl", "--fail", "--silent", "http://127.0.0.1:4000/health"]))
-                if after["started"] != before["started"] and health.get("environment") == "staging" and health.get("status") == "ok":
-                    return {"ok": True, "before_started": before["started"], "after_started": after["started"], "health_revision": health.get("revision")}
             except Exception:
-                pass
+                continue
+            if after["id"] != container_id:
+                raise ValueError("owned_restart_container_changed")
+            # app() has rechecked the selected image and exact staging health.
+            if after["started"] != before["started"] and after["health_revision"] == expected["source_revision"]:
+                return {"ok": True, "before_started": before["started"], "after_started": after["started"], "health_revision": after["health_revision"]}
         raise ValueError("owned_restart_not_healthy")
     if kind == "release":
         if request["command"] not in ["start", "stop", "status", "image"]:
