@@ -1,0 +1,12 @@
+{
+  "target": "staging_vps",
+  "host": "smtp.gmail.com",
+  "port": 587,
+  "messages_sent": 0,
+  "at": "2026-11-02T21:21:54.404796+00:00",
+  "ehlo_code": 250,
+  "starttls_code": 220,
+  "tls_version": "TLSv1.3",
+  "authentication_code": 235,
+  "seconds": 0.32
+}
