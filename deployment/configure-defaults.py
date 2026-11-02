@@ -27,6 +27,9 @@ def private_read(path, optional=False):
     except FileNotFoundError:
         if optional: return None
         raise PreparationError('private_input_required')
+    except PermissionError:
+        if optional: return None
+        raise PreparationError('private_input_unreadable') from None
     if not stat.S_ISREG(details.st_mode) or details.st_uid != os.geteuid() or details.st_size > 65536:
         raise PreparationError('unsafe_private_input')
     if not details.st_mode & 0o400 or not os.access(path, os.R_OK):

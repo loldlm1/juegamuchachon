@@ -111,6 +111,29 @@ class LocalDefaultsTest(unittest.TestCase):
         self.write(self.existing, self.base)
         self.assertFalse(self.run_tool()['owner_payload_prepared'])
 
+    def unsearchable_defaults(self):
+        parent = self.directory / 'unsearchable'
+        parent.mkdir(mode=0o700)
+        moved = parent / 'local.envrc'
+        self.defaults.rename(moved)
+        self.defaults = moved
+        self.addCleanup(parent.chmod, 0o700)
+        parent.chmod(0)
+
+    @unittest.skipIf(os.geteuid() == 0, 'Requires unprivileged directory search permission checks.')
+    def test_unsearchable_optional_defaults_parent_preserves_deployed_configuration(self):
+        self.unsearchable_defaults()
+        self.assertFalse(self.run_tool()['owner_payload_prepared'])
+        self.assertEqual((self.output / 'app.env').read_text(), self.base)
+        self.assertFalse((self.output / 'bootstrap.json').exists())
+
+    @unittest.skipIf(os.geteuid() == 0, 'Requires unprivileged directory search permission checks.')
+    def test_unsearchable_required_input_parent_returns_fixed_unreadable_error(self):
+        self.unsearchable_defaults()
+        response = self.run_tool('--existing', str(self.defaults), success=False)
+        self.assertEqual(response['error'], 'private_input_unreadable')
+        self.assertFalse(self.output.exists())
+
     def test_new_setup_without_inputs_stays_unconfigured(self):
         self.defaults.unlink()
         result = self.run_tool('--initial-setup', success=False)
