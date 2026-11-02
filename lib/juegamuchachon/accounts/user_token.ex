@@ -11,6 +11,7 @@ defmodule Juegamuchachon.Accounts.UserToken do
   @magic_link_validity_in_minutes 15
   @change_email_validity_in_days 7
   @verification_validity_in_days 7
+  @password_reset_validity_in_minutes 15
   @session_validity_in_days 14
 
   schema "users_tokens" do
@@ -193,14 +194,37 @@ defmodule Juegamuchachon.Accounts.UserToken do
 
   def verify_email_token_query(_), do: :error
 
+  def verify_password_reset_token_query(token)
+      when is_binary(token) and byte_size(token) <= 512 do
+    with {:ok, decoded} <- Base.url_decode64(token, padding: false),
+         true <- byte_size(decoded) == @rand_size do
+      now = Juegamuchachon.Clock.utc_now()
+      cutoff = DateTime.add(now, -@password_reset_validity_in_minutes, :minute)
+      hash = :crypto.hash(@hash_algorithm, decoded)
+
+      {:ok,
+       from(t in by_token_and_context_query(hash, "reset_password"),
+         join: user in assoc(t, :user),
+         where: t.inserted_at > ^cutoff and t.inserted_at <= ^now and t.sent_to == user.email,
+         select: {user, t}
+       )}
+    else
+      _ -> :error
+    end
+  end
+
+  def verify_password_reset_token_query(_), do: :error
+
   @doc "Expired account email credentials only; sessions and unrelated purposes are preserved."
   def expired_email_tokens_query do
     now = Juegamuchachon.Clock.utc_now()
     verification_cutoff = DateTime.add(now, -@verification_validity_in_days, :day)
+    reset_cutoff = DateTime.add(now, -@password_reset_validity_in_minutes, :minute)
 
     from token in UserToken,
       where:
-        (token.context == "verify_email" and token.inserted_at <= ^verification_cutoff) or
+        (token.context == "reset_password" and token.inserted_at <= ^reset_cutoff) or
+          (token.context == "verify_email" and token.inserted_at <= ^verification_cutoff) or
           (token.context == "login" and
              token.inserted_at <= ago(^@magic_link_validity_in_minutes, "minute")) or
           (like(token.context, "change:%") and

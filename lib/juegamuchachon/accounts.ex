@@ -44,6 +44,15 @@ defmodule Juegamuchachon.Accounts do
     if User.valid_password?(user, password), do: user
   end
 
+  @doc "Find an account by its normalized email or public username. Does not grant authority."
+  def get_user_by_identifier(identifier)
+      when is_binary(identifier) and byte_size(identifier) <= 160 do
+    normalized = identifier |> String.trim() |> String.downcase()
+    Repo.one(from u in User, where: u.email == ^normalized or u.username == ^normalized)
+  end
+
+  def get_user_by_identifier(_), do: nil
+
   @doc """
   Gets a single user.
 
@@ -234,20 +243,44 @@ defmodule Juegamuchachon.Accounts do
 
   """
   def update_user_password(user, attrs) do
-    user
-    |> User.password_changeset(attrs)
-    |> update_user_and_delete_all_tokens()
+    Repo.transact(fn ->
+      current = Repo.one!(from u in User, where: u.id == ^user.id, lock: "FOR UPDATE")
+
+      if current.hashed_password == user.hashed_password do
+        current |> User.password_changeset(attrs) |> update_user_and_delete_all_tokens()
+      else
+        {:error, :reauthenticate}
+      end
+    end)
   end
 
   ## Session
 
   @doc """
-  Generates a session token.
+  Generates a session token under the account lock.
+
+  Returns nil when authentication used credentials replaced by a concurrent
+  password change/reset; callers must require a fresh normal login.
   """
   def generate_user_session_token(user) do
-    {token, user_token} = UserToken.build_session_token(user)
-    Repo.insert!(user_token)
-    token
+    # Fence authentication that checked the old password before a concurrent
+    # reset. All password writes and token issuance serialize on this account.
+    case Repo.transact(fn ->
+           current = Repo.one(from u in User, where: u.id == ^user.id, lock: "FOR UPDATE")
+
+           if current && current.hashed_password == user.hashed_password do
+             {token, row} =
+               UserToken.build_session_token(%{current | authenticated_at: user.authenticated_at})
+
+             Repo.insert!(row)
+             {:ok, token}
+           else
+             {:error, :reauthenticate}
+           end
+         end) do
+      {:ok, token} -> token
+      {:error, _} -> nil
+    end
   end
 
   @doc "Rotates an existing normal session once; only a still-valid MFA deadline can be carried."
@@ -447,7 +480,8 @@ defmodule Juegamuchachon.Accounts do
   end
 
   @doc "Issues a dedicated seven-day verification credential through the durable deliberate-mail budget."
-  def deliver_verification_instructions(%User{} = user, url_fun) when is_function(url_fun, 1) do
+  def deliver_verification_instructions(%User{} = user, url_fun, options \\ [])
+      when is_function(url_fun, 1) do
     current = get_user!(user.id)
 
     if User.email_verified?(current) do
@@ -456,8 +490,56 @@ defmodule Juegamuchachon.Accounts do
       {encoded, token} = UserToken.build_email_token(current, "verify_email")
 
       deliver_email_token(token, fn ->
-        UserNotifier.deliver_verification_instructions(current, url_fun.(encoded))
+        UserNotifier.deliver_verification_instructions(current, url_fun.(encoded), options)
       end)
+    end
+  end
+
+  @doc "Deliberate reset to previously verified address; never treats a claimed email as proof."
+  def deliver_password_reset_instructions(%User{} = user, url_fun, options \\ [])
+      when is_function(url_fun, 1) do
+    current = get_user!(user.id)
+
+    if User.email_verified?(current) do
+      {encoded, token} = UserToken.build_email_token(current, "reset_password")
+
+      deliver_email_token(token, fn ->
+        UserNotifier.deliver_password_reset_instructions(current, url_fun.(encoded), options)
+      end)
+    else
+      {:error, :unverified}
+    end
+  end
+
+  @doc "Read-only reset lookup; address and current proof must still match."
+  def get_user_by_password_reset_token(token) do
+    with {:ok, query} <- UserToken.verify_password_reset_token_query(token),
+         {user, credential} <- Repo.one(query),
+         true <- User.email_verified?(user),
+         true <-
+           Juegamuchachon.Accounts.EmailProof.valid_source?(
+             credential.delivery_source,
+             user.email
+           ),
+         do: user,
+         else: (_ -> nil)
+  end
+
+  @doc "Consumes a dedicated reset once, revoking sessions/email credentials without altering MFA or proof."
+  def reset_user_password(token, attrs, signed_in_user_id \\ nil) do
+    with %User{id: id} <- get_user_by_password_reset_token(token) do
+      Repo.transact(fn ->
+        Repo.one!(from u in User, where: u.id == ^id, lock: "FOR UPDATE")
+
+        with %User{} = current <- get_user_by_password_reset_token(token),
+             true <- is_nil(signed_in_user_id) or signed_in_user_id == current.id do
+          current |> User.password_changeset(attrs) |> update_user_and_delete_all_tokens()
+        else
+          _ -> {:error, :invalid_token}
+        end
+      end)
+    else
+      _ -> {:error, :invalid_token}
     end
   end
 
@@ -542,11 +624,18 @@ defmodule Juegamuchachon.Accounts do
           user = Repo.one!(from u in User, where: u.id == ^first.user_id, lock: "FOR UPDATE")
           verification? = Enum.any?(pending, &(&1.context == "verify_email"))
 
-          if verification? and (User.email_verified?(user) or user.email != first.sent_to) do
-            {:error, :already_verified}
-          else
-            Repo.delete_all(UserToken.expired_email_tokens_query())
-            {:ok, Enum.map(pending, &Repo.insert!/1)}
+          recovery? = Enum.any?(pending, &(&1.context == "reset_password"))
+
+          cond do
+            verification? and (User.email_verified?(user) or user.email != first.sent_to) ->
+              {:error, :already_verified}
+
+            recovery? and (not User.email_verified?(user) or user.email != first.sent_to) ->
+              {:error, :unverified}
+
+            true ->
+              Repo.delete_all(UserToken.expired_email_tokens_query())
+              {:ok, Enum.map(pending, &Repo.insert!/1)}
           end
         end)
 

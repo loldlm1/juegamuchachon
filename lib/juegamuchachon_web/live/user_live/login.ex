@@ -80,6 +80,7 @@ defmodule JuegamuchachonWeb.UserLive.Login do
             Iniciar sesión solo esta vez
           </.button>
         </.form>
+        <.link href={~p"/users/forgot-password"}>Olvidé mi contraseña</.link>
       </div>
     </Layouts.app>
     """

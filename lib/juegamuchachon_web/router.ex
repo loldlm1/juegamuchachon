@@ -123,7 +123,6 @@ defmodule JuegamuchachonWeb.Router do
 
   scope "/", JuegamuchachonWeb do
     pipe_through [:browser, :require_authenticated_user]
-    post "/users/verification", EmailVerificationController, :resend
     get "/users/username", UsernameController, :new
     post "/users/username", UsernameController, :update
     get "/users/onboarding", OwnerOnboardingController, :new
@@ -152,6 +151,11 @@ defmodule JuegamuchachonWeb.Router do
       live "/users/log-in/:token", UserLive.Confirmation, :new
     end
 
+    get "/users/forgot-password", PasswordResetController, :new
+    post "/users/forgot-password", PasswordResetController, :request
+    get "/users/reset-password/:token", PasswordResetController, :show
+    post "/users/reset-password", PasswordResetController, :update
+    post "/users/verification", EmailVerificationController, :resend
     get "/users/verification", EmailVerificationController, :status
     get "/users/verify-email/:token", EmailVerificationController, :show
     post "/users/verify-email", EmailVerificationController, :confirm
