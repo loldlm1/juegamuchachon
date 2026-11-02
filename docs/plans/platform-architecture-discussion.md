@@ -1,6 +1,6 @@
 # Platform architecture discussion
 
-Status: all 20 children (#2–#21) are implemented and accepted within the authorized staging scope of [specification #1](https://github.com/loldlm1/juegamuchachon/issues/1). Live bodies, comments and all 31 native blocking edges rechecked on 2026-11-01; bodies match the published manifest and there are no comments. Initial operational acceptance remains staging-only.
+Status: all 20 children (#2–#21) are implemented and accepted within the authorized staging scope of [specification #1](https://github.com/loldlm1/juegamuchachon/issues/1). [PR #22](https://github.com/loldlm1/juegamuchachon/pull/22) is open, and the parent/all children have acceptance-evidence updates. Approved bodies and all 31 native blocking edges remain unchanged. Operational acceptance remains staging-only.
 Last updated: 2026-11-01.
 
 ## Authorization and phase
