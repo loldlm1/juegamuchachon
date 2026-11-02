@@ -5,8 +5,9 @@ defmodule Juegamuchachon.AdminFixtures do
   alias Juegamuchachon.{Admin, Clock}
   @endpoint JuegamuchachonWeb.Endpoint
 
-  def mfa_owner(conn) do
+  def mfa_owner(conn, opts \\ []) do
     user = user_fixture()
+    user = if Keyword.get(opts, :password, false), do: set_password(user), else: user
     {:ok, user} = Admin.promote_owner(user.email)
     conn = JuegamuchachonWeb.ConnCase.log_in_user(conn, user)
     prepared = post(conn, "/admin/mfa/start") |> html_response(200)

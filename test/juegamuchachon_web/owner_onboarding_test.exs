@@ -38,6 +38,11 @@ defmodule JuegamuchachonWeb.OwnerOnboardingTest do
     assert html =~ "Completa tu cuenta"
     dom = LazyHTML.from_document(html)
 
+    assert dom |> LazyHTML.query("#owner_onboarding_form input[type=checkbox]") |> Enum.count() ==
+             1
+
+    refute html =~ "Declaro que tengo 18 años o más"
+
     assert dom
            |> LazyHTML.query("input[type=checkbox][name='user[accept_terms]']")
            |> LazyHTML.attribute("checked") == []
@@ -55,15 +60,27 @@ defmodule JuegamuchachonWeb.OwnerOnboardingTest do
       post(recycle(response), "/users/onboarding", %{
         "user" => %{
           "accept_terms" => "true",
-          "adult_declaration" => "true",
           "terms_version" => User.terms_version()
         }
       })
 
     assert redirected_to(valid) == "/users/onboarding"
     declared = Accounts.get_user_by_email(@email)
-    assert declared.terms_accepted_at && declared.adult_declared_at
+    assert declared.terms_accepted_at
+    refute declared.adult_declared_at
     refute declared.confirmed_at
+
+    repeated =
+      post(recycle(valid), "/users/onboarding", %{
+        "user" => %{
+          "accept_terms" => "false",
+          "terms_version" => "2099-01-01",
+          "adult_declared_at" => "2000-01-01T00:00:00Z"
+        }
+      })
+
+    assert redirected_to(repeated) == "/users/onboarding"
+    assert Accounts.get_user_by_email(@email) == declared
     assert redirected_to(get(recycle(valid), "/users/settings")) == "/users/onboarding"
     {:error, {:redirect, %{to: "/users/onboarding"}}} = live(recycle(valid), "/users/settings")
     assert_receive {:email, confirmation}
@@ -101,7 +118,6 @@ defmodule JuegamuchachonWeb.OwnerOnboardingTest do
       post(recycle(signed_in), "/users/onboarding", %{
         "user" => %{
           "accept_terms" => "true",
-          "adult_declaration" => "true",
           "terms_version" => User.terms_version()
         }
       })
@@ -123,7 +139,6 @@ defmodule JuegamuchachonWeb.OwnerOnboardingTest do
       post(conn, "/users/onboarding", %{
         "user" => %{
           "accept_terms" => "true",
-          "adult_declaration" => "true",
           "terms_version" => User.terms_version()
         }
       })

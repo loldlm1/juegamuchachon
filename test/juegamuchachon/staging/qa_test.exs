@@ -130,15 +130,15 @@ defmodule Juegamuchachon.Staging.QATest do
     refute Repo.exists?(Accounts.UserToken)
   end
 
-  test "stale or missing declarations require ordinary registration consent", %{id: id} do
+  test "historical terms remain accepted for the approved private handoff", %{id: id} do
     user = unconfirmed_user_fixture(email: @recipient)
 
     Repo.update_all(from(u in Accounts.User, where: u.id == ^user.id),
       set: [terms_version: "old"]
     )
 
-    assert {:error, :registration_consent_required} = QA.handoff(@recipient, id)
-    refute Repo.exists?(Accounts.UserToken)
+    assert {:ok, %{path: _path}} = QA.handoff(@recipient, id)
+    assert Repo.get!(Accounts.User, user.id).terms_version == "old"
   end
 
   test "production, test delivery, SMTP and nonmock payment configurations fail closed", %{

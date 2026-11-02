@@ -87,7 +87,8 @@ defmodule Juegamuchachon.OwnerBootstrapTest do
     assert {:error, :onboarding_required} = Accounts.login_user_by_magic_link(link, raw)
     assert {:error, _} = Accounts.complete_onboarding(raw, %{"accept_terms" => "true"})
     assert {:ok, declared} = Accounts.complete_onboarding(raw, declarations())
-    assert declared.terms_accepted_at && declared.adult_declared_at
+    assert declared.terms_accepted_at
+    refute declared.adult_declared_at
     assert {:error, :reauthenticate} = Accounts.login_user_by_magic_link(link, nil)
 
     assert {:error, :reauthenticate} =
@@ -201,7 +202,6 @@ defmodule Juegamuchachon.OwnerBootstrapTest do
   defp declarations,
     do: %{
       "accept_terms" => "true",
-      "adult_declaration" => "true",
       "terms_version" => User.terms_version()
     }
 end

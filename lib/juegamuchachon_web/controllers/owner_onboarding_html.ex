@@ -6,7 +6,7 @@ defmodule JuegamuchachonWeb.OwnerOnboardingHTML do
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <section class="mx-auto max-w-sm space-y-5">
         <h1 class="text-3xl font-bold">Completa tu cuenta</h1>
-        <p>Lee los términos y confirma estas declaraciones para continuar.</p>
+        <p>Lee y acepta los términos para continuar.</p>
         <a href={~p"/terminos"}>Leer los términos</a>
         <.form
           :let={f}
@@ -21,12 +21,7 @@ defmodule JuegamuchachonWeb.OwnerOnboardingHTML do
             value={Juegamuchachon.Accounts.User.terms_version()}
           />
           <.input field={f[:accept_terms]} type="checkbox" label="Acepto los términos" />
-          <.input
-            field={f[:adult_declaration]}
-            type="checkbox"
-            label="Declaro que tengo 18 años o más"
-          />
-          <.button>Guardar declaraciones</.button>
+          <.button>Aceptar términos</.button>
         </.form>
       </section>
     </Layouts.app>

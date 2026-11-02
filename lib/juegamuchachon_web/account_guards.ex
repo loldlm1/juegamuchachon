@@ -32,7 +32,7 @@ defmodule JuegamuchachonWeb.AccountGuards do
         Enum.all?(attrs, fn {k, v} ->
           is_binary(k) and byte_size(k) <= 64 and
             ((is_binary(v) and byte_size(v) <= 512) or
-               (k in ["accept_terms", "adult_declaration", "remember_me"] and is_boolean(v)))
+               (k in ["accept_terms", "remember_me"] and is_boolean(v)))
         end)
 
     shape? = event != "submit_magic" or is_binary(Map.get(attrs, "email"))

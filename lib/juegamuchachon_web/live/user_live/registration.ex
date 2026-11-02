@@ -53,12 +53,6 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
 
           <.input field={@form[:accept_terms]} type="checkbox" label="Acepto los términos" />
           <.link href="/terminos" target="_blank">Leer términos de uso</.link>
-          <.input
-            field={@form[:adult_declaration]}
-            type="checkbox"
-            label="Declaro que tengo 18 años o más"
-          />
-          <p>Estas declaraciones no verifican tu edad ni tu identidad.</p>
 
           <.button phx-disable-with="Creando cuenta…" class="btn btn-primary w-full">
             Crear cuenta

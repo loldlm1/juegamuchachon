@@ -41,7 +41,6 @@ defmodule Juegamuchachon.Games do
 
   def valid_session?(user, session) do
     cutoff = DateTime.add(Clock.utc_now(), -14, :day)
-    terms = Accounts.User.terms_version()
 
     Repo.exists?(
       from t in Accounts.UserToken,
@@ -50,8 +49,9 @@ defmodule Juegamuchachon.Games do
         where:
           t.id == ^session and t.user_id == ^user and t.context == "session" and
             t.inserted_at > ^cutoff and
-            u.terms_version == ^terms and not is_nil(u.terms_accepted_at) and
-            not is_nil(u.adult_declared_at) and not is_nil(u.username)
+            not is_nil(u.terms_version) and u.terms_version != "" and
+            not is_nil(u.terms_accepted_at) and
+            not is_nil(u.username)
     )
   end
 

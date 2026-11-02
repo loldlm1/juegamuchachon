@@ -17,8 +17,7 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
             "email" => email,
             "username" => unique_username(),
             "accept_terms" => "true",
-            "adult_declaration" => "true",
-            "terms_version" => "2026-11-01"
+            "terms_version" => Accounts.User.terms_version()
           },
           extra
         )
@@ -149,8 +148,9 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
 
   test "current terms are readable without an account", %{conn: conn} do
     body = get(conn, "/terminos") |> html_response(200)
-    assert body =~ "2026-11-01"
+    assert body =~ Accounts.User.terms_version()
     assert body =~ "sin valor monetario"
+    refute body =~ "declaras que tienes 18"
   end
 
   test "password login is rate limited", %{conn: conn} do
@@ -185,13 +185,21 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
     refute log =~ marker
   end
 
-  test "registration asks for current terms and an explicit adult declaration in Spanish", %{
+  test "registration asks only for unchecked terms in Spanish", %{
     conn: conn
   } do
     {:ok, _view, body} = live(conn, "/users/register")
     assert body =~ "Crear cuenta"
     assert body =~ "Acepto los términos"
-    assert body =~ "Declaro que tengo 18 años o más"
+    dom = LazyHTML.from_document(body)
+    assert dom |> LazyHTML.query("#registration_form input[type=checkbox]") |> Enum.count() == 1
+
+    assert dom
+           |> LazyHTML.query("input[name='user[accept_terms]']")
+           |> LazyHTML.attribute("checked") == []
+
+    refute body =~ "Declaro que tengo 18 años o más"
+    refute body =~ "no verifican tu edad ni tu identidad"
     assert body =~ "Saldo de prueba"
   end
 
@@ -204,7 +212,7 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
       })
 
     assert body =~ "Debes aceptar los términos"
-    assert body =~ "Debes declarar que tienes 18 años o más"
+    refute body =~ "Debes declarar que tienes 18 años o más"
     assert body =~ "No puedes elegir un rol"
   end
 
@@ -241,16 +249,15 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
           "email" => email,
           "username" => unique_username(),
           "accept_terms" => "true",
-          "adult_declaration" => "true",
-          "terms_version" => "2026-11-01"
+          "terms_version" => Accounts.User.terms_version()
         }
       })
 
     assert {:error, {:live_redirect, %{to: "/users/log-in"}}} = result
     user = Accounts.get_user_by_email(email)
-    assert user.terms_version == "2026-11-01"
+    assert user.terms_version == Accounts.User.terms_version()
     assert user.terms_accepted_at
-    assert user.adult_declared_at
+    refute user.adult_declared_at
     assert is_nil(user.confirmed_at)
     assert_receive {:email, mail}
     assert mail.subject =~ "Verifica"

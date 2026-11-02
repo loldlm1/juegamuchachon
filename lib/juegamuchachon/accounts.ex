@@ -102,7 +102,7 @@ defmodule Juegamuchachon.Accounts do
 
   def choose_username(_, _), do: {:error, :reauthenticate}
 
-  @doc "Save genuine declarations under the current fresh normal session and account lock."
+  @doc "Save the first terms acceptance under the current fresh normal session and account lock."
   def complete_onboarding(token, attrs)
       when is_binary(token) and byte_size(token) == 32 and is_map(attrs) do
     Repo.transact(fn ->

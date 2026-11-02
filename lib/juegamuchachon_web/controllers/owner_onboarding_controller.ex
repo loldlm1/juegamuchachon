@@ -37,7 +37,7 @@ defmodule JuegamuchachonWeb.OwnerOnboardingController do
                 put_flash(
                   conn,
                   :info,
-                  "Declaraciones guardadas. Confirma tu correo para continuar."
+                  "Términos aceptados. Confirma tu correo para continuar."
                 )
 
               {:error, _} ->

@@ -45,7 +45,6 @@ defmodule Juegamuchachon.Benchmarks.Operator do
                       14
                     ),
                 accept_terms: true,
-                adult_declaration: true,
                 terms_version: User.terms_version()
               })
 
