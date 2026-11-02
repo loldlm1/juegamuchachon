@@ -12,6 +12,25 @@ defmodule JuegamuchachonWeb.EmailVerificationController do
     )
   end
 
+  def resend(%{assigns: %{current_scope: nil}} = conn, %{"user" => %{"identifier" => identifier}}) do
+    JuegamuchachonWeb.AccountMailRequest.run(fn options ->
+      if user = Accounts.get_user_by_identifier(identifier) do
+        Accounts.deliver_verification_instructions(
+          user,
+          &url(~p"/users/verify-email/#{&1}"),
+          options
+        )
+      end
+    end)
+
+    conn
+    |> put_flash(
+      :info,
+      "Si la cuenta necesita verificación, puedes recibir un enlace de 7 días. Si no llega, intenta más tarde. Espera al menos un minuto antes de reenviar; también hay límites por hora y por día. Tu enlace anterior sigue vigente hasta caducar."
+    )
+    |> redirect(to: ~p"/users/verification")
+  end
+
   def resend(conn, _) do
     result =
       Accounts.deliver_verification_instructions(

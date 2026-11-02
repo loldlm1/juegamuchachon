@@ -9,7 +9,9 @@ defmodule JuegamuchachonWeb.AccountLimits do
     "/users/onboarding",
     "/users/username",
     "/users/verification",
-    "/users/verify-email"
+    "/users/verify-email",
+    "/users/forgot-password",
+    "/users/reset-password"
   ]
   @max_body_bytes 8_192
 
@@ -34,9 +36,27 @@ defmodule JuegamuchachonWeb.AccountLimits do
     if :erlang.external_size(params) <= @max_body_bytes, do: :ok, else: :invalid
   end
 
-  defp subject(%{request_path: "/users/verification"} = conn) do
-    {:ok,
-     {:verification, get_in(conn.assigns, [:current_scope, Access.key(:user), Access.key(:id)])}}
+  defp subject(%{request_path: "/users/verification", assigns: %{current_scope: %{user: user}}}) do
+    {:ok, {:verification, user.id}}
+  end
+
+  defp subject(%{request_path: path, body_params: %{"user" => %{"identifier" => identifier}}})
+       when path in ["/users/forgot-password", "/users/verification"] do
+    if bounded_string?(identifier, 160) and byte_size(String.trim(identifier)) > 0,
+      do: {:ok, {:identifier, String.downcase(String.trim(identifier))}},
+      else: :invalid
+  end
+
+  defp subject(%{
+         request_path: "/users/reset-password",
+         body_params: %{"token" => token, "user" => params}
+       })
+       when is_map(params) do
+    if bounded_string?(token, 512) and byte_size(token) > 0 and
+         bounded_string?(params["password"], 72) and
+         bounded_string?(Map.get(params, "password_confirmation", ""), 72),
+       do: {:ok, {:reset_token, token}},
+       else: :invalid
   end
 
   defp subject(%{request_path: "/users/verify-email", body_params: %{"token" => token}}) do
@@ -68,7 +88,8 @@ defmodule JuegamuchachonWeb.AccountLimits do
       else: :invalid
   end
 
-  defp subject(%{body_params: %{"user" => %{"password" => password} = params}} = conn) do
+  defp subject(%{body_params: %{"user" => %{"password" => password} = params}} = conn)
+       when conn.request_path in ["/users/log-in", "/users/update-password"] do
     email =
       if conn.request_path == "/users/update-password" do
         get_in(conn.assigns, [:current_scope, Access.key(:user), Access.key(:email)]) ||
