@@ -1,9 +1,11 @@
 import { createHmac, randomUUID } from 'node:crypto';
+import { verifyLatestRegistrationEmail } from './support/player';
 import { execFileSync } from 'node:child_process';
 import { expect, test, type Page } from '@playwright/test';
 
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
 test.setTimeout(120_000);
+const password = 'synthetic browser admin password';
 
 // Normal browser mail delivery plus the real operator CLI; no public fixture or
 // promotion endpoint exists. Only the isolated browser database is eligible.
@@ -46,6 +48,13 @@ async function register(page: Page, email: string) {
   await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
   await page.locator('#confirmation_form').getByRole('button').last().click();
   await expect(page.locator('a[href="/users/settings"]')).toBeVisible();
+  await verifyLatestRegistrationEmail(page, email);
+  await page.goto('/users/settings');
+  await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
+  await page.getByLabel('Nueva contraseña', {exact: true}).fill(password);
+  await page.getByLabel('Confirmar nueva contraseña', {exact: true}).fill(password);
+  await page.locator('#password_form').getByRole('button').click();
+  await expect(page.locator('#flash-info')).toContainText('Contraseña actualizada');
 }
 
 function authenticatorCode(key: string) {
@@ -88,14 +97,7 @@ test('the explicitly promoted owner enrolls Authenticator and challenges a new n
     await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
 
     await page.locator('a[href="/users/log-out"]').click();
-    await page.goto('/users/log-in');
-    await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-    await page.locator('#login_form_magic').getByLabel('Correo electrónico', { exact: true }).fill(email);
-    await page.locator('#login_form_magic').getByRole('button').click();
-    await expect(page.locator('#flash-info')).toContainText('recuperar');
-    await page.goto(await emailedLink(page, email));
-    await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-    await page.locator('#login_form').getByRole('button').last().click();
+    await normalPasswordLogin(page, email);
     await page.goto('/admin');
     await expect(page.getByRole('heading', { name: 'Verificación de administración' })).toBeVisible();
     await page.getByLabel('Código de Authenticator', { exact: true }).fill(code);
@@ -128,7 +130,7 @@ test('the explicitly promoted owner enrolls Authenticator and challenges a new n
 });
 
 const redactMfaFailure = (value?: string) => value
-  ?.replace(/\/users\/log-in\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
+  ?.replace(/\/users\/(?:log-in|verify-email)\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
   .replace(/\b[A-Z2-7]{26,32}\b/g, '[REDACTED MFA MATERIAL]')
   .replace(/\b[0-9]{6}\b/g, '[REDACTED CODE]');
 
@@ -140,15 +142,14 @@ test.afterEach(async ({}, testInfo) => {
   }
 });
 
-async function normalEmailLogin(page: Page, email: string) {
+async function normalPasswordLogin(page: Page, email: string) {
   await page.goto('/users/log-in');
   await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-  await page.locator('#login_form_magic').getByLabel('Correo electrónico', { exact: true }).fill(email);
-  await page.locator('#login_form_magic').getByRole('button').click();
-  await expect(page.locator('#flash-info')).toContainText('recuperar');
-  await page.goto(await emailedLink(page, email));
-  await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-  await page.locator('#login_form').getByRole('button').last().click();
+  const form = page.locator('#login_form_password');
+  await form.getByLabel('Correo electrónico', {exact: true}).fill(email);
+  await form.getByLabel('Contraseña', {exact: true}).fill(password);
+  await form.getByRole('button', {name: 'Iniciar sesión solo esta vez', exact: true}).click();
+  await expect(page.locator('a[href="/users/settings"]')).toBeVisible();
 }
 
 async function enrollAuthenticator(page: Page) {
@@ -176,7 +177,7 @@ test('the owner recovers once, reenrolls and must challenge a subsequent normal 
     await page.goto('/admin');
     const old = await enrollAuthenticator(page);
     await page.locator('a[href="/users/log-out"]').click();
-    await normalEmailLogin(page, email);
+    await normalPasswordLogin(page, email);
     await page.goto('/admin');
     await expect(page.getByRole('heading', { name: 'Verificación de administración' })).toBeVisible();
     await page.getByRole('link', { name: 'Usar un código de recuperación' }).click();
@@ -190,7 +191,7 @@ test('the owner recovers once, reenrolls and must challenge a subsequent normal 
     await expect(page.getByRole('heading', { name: 'Administración', exact: true })).toBeVisible();
     await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
     await page.locator('a[href="/users/log-out"]').click();
-    await normalEmailLogin(page, email);
+    await normalPasswordLogin(page, email);
     await page.goto('/admin');
     await expect(page.getByRole('heading', { name: 'Verificación de administración' })).toBeVisible();
     await page.getByRole('link', { name: 'Usar un código de recuperación' }).click();

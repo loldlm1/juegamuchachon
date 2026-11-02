@@ -22,7 +22,8 @@ defmodule Juegamuchachon.Benchmarks.OperatorTest do
 
     for actor <- manifest.actors do
       user = Accounts.get_user_by_email(actor.email)
-      assert user.confirmed_at && user.terms_accepted_at
+      assert Accounts.User.email_verified?(user) && user.terms_accepted_at
+      refute Accounts.User.mailbox_verified?(user)
       refute user.adult_declared_at
       assert user.role == :player
       assert Accounts.get_user_by_email_and_password(actor.email, actor.password).id == actor.id

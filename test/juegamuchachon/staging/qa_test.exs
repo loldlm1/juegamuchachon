@@ -55,7 +55,7 @@ defmodule Juegamuchachon.Staging.QATest do
     assert Bitwise.band(File.stat!(path).mode, 0o777) == 0o600
     data = File.read!(path) |> Jason.decode!()
     assert data["schema"] == "jm-staging-qa-link-v1"
-    assert data["purpose"] == "confirmation"
+    assert data["purpose"] == "access"
     assert data["email"] == @recipient
     assert data["expires_in_seconds"] == 900
     assert data["url"] =~ "https://juegamuchachon-staging.duckdns.org/users/log-in/"
@@ -79,12 +79,12 @@ defmodule Juegamuchachon.Staging.QATest do
     refute confirmed.hashed_password
     assert {:error, :not_found} = Accounts.login_user_by_magic_link(token)
 
-    assert get(recycle(response), ~p"/users/settings") |> html_response(200) =~
-             ~s(id="password_form")
+    refute Accounts.User.email_verified?(confirmed)
+    assert get(recycle(response), ~p"/users/settings") |> redirected_to() == "/users/onboarding"
   end
 
   test "confirmed accounts get ordinary access links with unchanged credentials", %{id: id} do
-    user = user_fixture(email: @recipient) |> set_password()
+    user = legacy_user_fixture(email: @recipient) |> set_password()
     assert {:ok, %{path: path}} = QA.handoff(@recipient, id)
     data = File.read!(path) |> Jason.decode!()
     assert data["purpose"] == "access"

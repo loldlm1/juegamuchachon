@@ -8,7 +8,7 @@ defmodule JuegamuchachonWeb.AccountGuards do
     JuegamuchachonWeb.UserLive.Confirmation,
     JuegamuchachonWeb.UserLive.Settings
   ]
-  @events ~w(save validate submit_magic submit_password submit update_email validate_email update_password validate_password)
+  @events ~w(save validate submit_magic submit_password submit confirm_email update_email validate_email update_password validate_password)
 
   def attach(socket) do
     if socket.view in @views and not Map.get(socket.assigns, :account_guards_attached, false) do

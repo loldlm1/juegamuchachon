@@ -284,8 +284,8 @@ defmodule Juegamuchachon.Settlements do
   def result(%Scope{user: %{id: user_id}}, id) do
     with true <- enabled?(),
          {:ok, id} <- Ecto.UUID.cast(id),
-         %Accounts.User{confirmed_at: confirmed} when not is_nil(confirmed) <-
-           Repo.get(Accounts.User, user_id),
+         %Accounts.User{} = user <- Repo.get(Accounts.User, user_id),
+         true <- Accounts.User.email_verified?(user),
          %Match{} = match <- Repo.get(Match, id),
          %Participation{} = p <- Repo.get_by(Participation, match_id: id, user_id: user_id),
          room <- Repo.get!(Room, match.room_id),

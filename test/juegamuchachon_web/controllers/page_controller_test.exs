@@ -24,6 +24,21 @@ defmodule JuegamuchachonWeb.PageControllerTest do
     end
   end
 
+  test "launch guidance follows explicit proof rather than historical confirmation", %{conn: conn} do
+    pending = Juegamuchachon.AccountsFixtures.legacy_user_fixture()
+    response = conn |> log_in_user(pending) |> post("/juegos/personalizado/competicion")
+    assert html_response(response, 403) =~ "Verifica tu correo"
+
+    verified =
+      Juegamuchachon.AccountsFixtures.user_fixture()
+      |> Ecto.Changeset.change(confirmed_at: nil)
+      |> Juegamuchachon.Repo.update!()
+
+    response = build_conn() |> log_in_user(verified) |> post("/juegos/personalizado/competicion")
+    assert html_response(response, 403) =~ "todavía no permite iniciar"
+    refute html_response(response, 403) =~ "correo"
+  end
+
   test "catalog defaults are durable, idempotent and read from PostgreSQL", %{conn: conn} do
     Juegamuchachon.Catalog.seed_defaults!()
     Juegamuchachon.Catalog.seed_defaults!()

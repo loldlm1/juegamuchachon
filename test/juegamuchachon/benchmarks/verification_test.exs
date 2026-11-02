@@ -51,6 +51,9 @@ defmodule Juegamuchachon.Benchmarks.VerificationTest do
     for actor <- data["actors"] do
       assert {:ok, {confirmed, _}} = Accounts.login_user_by_magic_link(actor["token"])
       assert confirmed.confirmed_at
+      refute Accounts.User.email_verified?(confirmed)
+      assert {:ok, verified} = Accounts.verify_user_email(actor["verification_token"])
+      assert Accounts.User.email_verified?(verified)
     end
 
     assert {:ok, %{owner_id: owner}} = Verification.run(:verify_owner, id)
@@ -88,7 +91,8 @@ defmodule Juegamuchachon.Benchmarks.VerificationTest do
 
     users =
       for actor <- actors do
-        {:ok, {user, _}} = Accounts.login_user_by_magic_link(actor["token"])
+        {:ok, {_user, _}} = Accounts.login_user_by_magic_link(actor["token"])
+        {:ok, user} = Accounts.verify_user_email(actor["verification_token"])
         user
       end
 

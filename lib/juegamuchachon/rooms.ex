@@ -601,12 +601,12 @@ defmodule Juegamuchachon.Rooms do
         on: p.id == c.participation_id,
         left_join: t in Accounts.UserToken,
         on: t.id == c.session_token_id,
-        left_join: u in Accounts.User,
+        left_join: u in subquery(Accounts.User.verified_users_query()),
         on: u.id == t.user_id,
         where:
           p.room_id == ^room.id and
             (c.expires_at <= ^now or is_nil(t.id) or t.context != "session" or
-               t.inserted_at <= ^DateTime.add(now, -14 * 86400, :second) or is_nil(u.confirmed_at) or
+               t.inserted_at <= ^DateTime.add(now, -14 * 86400, :second) or is_nil(u.id) or
                is_nil(u.terms_accepted_at) or is_nil(u.username) or
                is_nil(u.terms_version) or u.terms_version == "" or u.id != p.user_id),
         select: c.id

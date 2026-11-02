@@ -66,6 +66,8 @@ export async function bootstrap({browser,access,runId,operator,readManifest,stat
       await expect(page.locator('a[href="/users/settings"]')).toHaveCount(0);
     }
     phase='confirmation';
+    // Public signup and this deliberate private resend share the real recipient cooldown.
+    await delay(60_000);
     const issued=await operator('verify_links',runId);
     if(issued.path!==`/tmp/jm-verification-${runId}.json`)throw new Error('private_manifest_scope');
     const manifest=await readManifest(issued.path);
@@ -78,6 +80,10 @@ export async function bootstrap({browser,access,runId,operator,readManifest,stat
       await page.goto('/users/log-in/'+entry.token);await waitConnected(page);
       await page.locator('#confirmation_form').getByRole('button').first().click();
       await expect(page.locator('a[href="/users/settings"]')).toBeVisible();
+      if(!/^[a-zA-Z0-9_-]{20,512}$/.test(entry.verification_token))throw new Error('private_verification_scope');
+      await page.goto('/users/verify-email/'+entry.verification_token);
+      await page.locator('#email_verification_form').getByRole('button').click();
+      await expect(page).toHaveURL(/\/users\/verification$/);
       phase='password';await page.goto('/users/settings');await waitConnected(page);
       await page.getByLabel('Nueva contraseña',{exact:true}).fill(actor.password);
       await page.getByLabel('Confirmar nueva contraseña',{exact:true}).fill(actor.password);

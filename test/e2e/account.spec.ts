@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { verifyLatestRegistrationEmail } from './support/player';
 import { expect, test, type Page, type WebSocketRoute } from '@playwright/test';
 
 // Email links and authenticated state must not be retained in browser artifacts.
@@ -14,7 +15,7 @@ test.setTimeout(60_000);
 const newEmail = () => `browser-${randomUUID()}@example.test`;
 const redactTokens = (text: string) =>
   text
-    .replace(/(\/users\/log-in\/)[A-Za-z0-9_-]{20,}/g, '$1[redacted]')
+    .replace(/(\/users\/(?:log-in|verify-email)\/)[A-Za-z0-9_-]{20,}/g, '$1[redacted]')
     .replace(/(data-csrf=")[^"]+/g, '$1[redacted]');
 
 test.afterEach(async ({}, testInfo) => {
@@ -89,7 +90,7 @@ async function registerAndConfirm(page: Page, email: string) {
   await page.goto('/users/settings');
   await expect(page).toHaveURL(/\/users\/log-in$/);
 
-  const confirmationLink = await latestEmailLink(page, email, /Confirma/i);
+  const confirmationLink = await latestEmailLink(page, email, /Verifica/i);
   await visitEmailLink(page, confirmationLink);
   await waitForLiveView(page);
   await page.locator('#confirmation_form').getByRole('button').first().click();
@@ -99,6 +100,7 @@ async function registerAndConfirm(page: Page, email: string) {
   await confirmationMessage.getByRole('button', { name: 'Cerrar', exact: true }).click();
   await expect(confirmationMessage).toBeHidden();
 
+  await verifyLatestRegistrationEmail(page, email);
   return confirmationLink;
 }
 
@@ -123,7 +125,7 @@ test('a player confirms once and repeated account mail is suppressed with retry 
     await emailLogin.getByRole('button').click();
     await expect(page.locator('#flash-info')).toContainText(/Espera al menos un minuto/i);
 
-    const retainedLink = await latestEmailLink(page, email, /Confirma/i);
+    const retainedLink = await latestEmailLink(page, email, /Verifica/i);
     if (retainedLink !== usedConfirmation) {
       throw new Error('An immediate duplicate request unexpectedly replaced the account email.');
     }

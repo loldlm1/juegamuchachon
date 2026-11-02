@@ -37,7 +37,7 @@ async function confirmationLink(page: Page) {
     if (!(await inbox.locator('#email-details__to').textContent())?.includes(email)) {
       throw new Error('The configured owner mail was not delivered in the isolated mailbox.');
     }
-    const href = await inbox.locator('#text-body-content a[href*="/users/log-in/"]').first().getAttribute('href');
+    const href = await inbox.locator('#text-body-content a[href*="/users/verify-email/"]').first().getAttribute('href');
     if (!href) throw new Error('The isolated mailbox is missing its confirmation link.');
     return new URL(href).pathname;
   } finally {
@@ -86,16 +86,17 @@ test('the configured password owner genuinely onboards, confirms in its password
     try {
       const outsider = await anonymous.newPage();
       await outsider.goto(link);
-      await expect(outsider.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-      await outsider.locator('#confirmation_form').getByRole('button').last().click();
-      await expect(outsider).toHaveURL(/\/users\/log-in$/);
+      await outsider.locator('#email_verification_form').getByRole('button').click();
+      await expect(outsider).toHaveURL(/\/users\/verify-email$/);
+      await expect(outsider.locator('a[href="/users/settings"]')).toHaveCount(0);
       await expect(outsider.locator('#flash-error')).toBeVisible();
     } finally {
       await anonymous.close();
     }
     await page.goto(link);
-    await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-    await page.locator('#confirmation_form').getByRole('button').last().click();
+    await page.locator('#email_verification_form').getByRole('button').click();
+    await expect(page).toHaveURL(/\/users\/verification$/);
+    await page.goto('/admin');
     await expect(page).toHaveURL(/\/admin\/mfa\/enroll$/);
     await expect(page.getByRole('heading', { name: 'Configurar Authenticator' })).toBeVisible();
     await page.getByRole('button', { name: 'Preparar Authenticator' }).click();
@@ -118,7 +119,7 @@ test.afterEach(async ({}, testInfo) => {
   for (const error of testInfo.errors) {
     for (const key of ['message', 'stack', 'value'] as const) {
       error[key] = error[key]
-        ?.replace(/\/users\/log-in\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
+        ?.replace(/\/users\/(?:log-in|verify-email)\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
         .replace(/\b[A-Z2-7]{26,32}\b/g, '[REDACTED MFA MATERIAL]')
         .replace(/\b[0-9]{6}\b/g, '[REDACTED CODE]');
     }

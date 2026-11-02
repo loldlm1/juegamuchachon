@@ -367,6 +367,8 @@ defmodule JuegamuchachonWeb.UserAuth do
   end
 
   def require_completed_onboarding(conn, _opts) do
+    conn = JuegamuchachonWeb.AdminAuth.no_store(conn)
+
     if Accounts.User.eligible?(conn.assigns.current_scope.user),
       do: conn,
       else: conn |> redirect(to: ~p"/users/onboarding") |> halt()

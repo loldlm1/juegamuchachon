@@ -47,13 +47,13 @@ defmodule JuegamuchachonWeb.UserLive.RegistrationTest do
         |> follow_redirect(conn, ~p"/users/log-in")
 
       assert html =~
-               ~r/Enviamos un enlace a .* para confirmar tu cuenta/
+               ~r/Enviamos a .* un enlace para verificar tu correo/
     end
 
     test "renders errors for duplicated email", %{conn: conn} do
       {:ok, lv, _html} = live(conn, ~p"/users/register")
 
-      user = user_fixture(%{email: "test@email.com"})
+      user = unconfirmed_user_fixture(%{email: "test@email.com"})
 
       result =
         lv

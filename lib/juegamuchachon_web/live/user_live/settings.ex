@@ -16,6 +16,17 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
         </.header>
       </div>
 
+      <.form
+        :if={@email_change_token}
+        for={%{}}
+        id="email_change_confirmation"
+        phx-submit="confirm_email"
+      >
+        <p>Confirma el cambio a la nueva dirección. Abrir este enlace no cambia tu correo.</p>
+        <input type="hidden" name="user[token]" value={@email_change_token} />
+        <.button>Confirmar nuevo correo</.button>
+      </.form>
+
       <.form for={@email_form} id="email_form" phx-submit="update_email" phx-change="validate_email">
         <.input
           field={@email_form[:email]}
@@ -70,20 +81,7 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
   end
 
   @impl true
-  def mount(%{"token" => token}, _session, socket) do
-    socket =
-      case Accounts.update_user_email(socket.assigns.current_scope.user, token) do
-        {:ok, _user} ->
-          put_flash(socket, :info, "Correo actualizado.")
-
-        {:error, _} ->
-          put_flash(socket, :error, "El enlace de cambio de correo es inválido o ha caducado.")
-      end
-
-    {:ok, push_navigate(socket, to: ~p"/users/settings")}
-  end
-
-  def mount(_params, _session, socket) do
+  def mount(params, session, socket) do
     user = socket.assigns.current_scope.user
     email_changeset = Accounts.change_user_email(user, %{}, validate_unique: false)
     password_changeset = Accounts.change_user_password(user, %{}, hash_password: false)
@@ -91,11 +89,41 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
     socket =
       socket
       |> assign(:current_email, user.email)
+      |> assign(:account_session, session["user_token"])
+      |> assign(:email_change_token, params["token"])
       |> assign(:email_form, to_form(email_changeset))
       |> assign(:password_form, to_form(password_changeset))
       |> assign(:trigger_submit, false)
 
     {:ok, socket}
+  end
+
+  @impl true
+  def handle_event("confirm_email", %{"user" => %{"token" => token}}, socket) do
+    case Accounts.get_user_by_session_token(socket.assigns.account_session) do
+      {user, _} ->
+        if Accounts.sudo_mode?(user) do
+          socket =
+            case Accounts.update_user_email(user, token) do
+              {:ok, _} ->
+                put_flash(socket, :info, "Correo actualizado.")
+
+              {:error, _} ->
+                put_flash(
+                  socket,
+                  :error,
+                  "El enlace de cambio de correo es inválido o ha caducado."
+                )
+            end
+
+          {:noreply, push_navigate(socket, to: ~p"/users/settings")}
+        else
+          reauthenticate(socket)
+        end
+
+      _ ->
+        reauthenticate(socket)
+    end
   end
 
   @impl true
@@ -113,9 +141,14 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
 
   def handle_event("update_email", params, socket) do
     %{"user" => user_params} = params
-    user = socket.assigns.current_scope.user
 
-    if Accounts.sudo_mode?(user) do
+    user =
+      case Accounts.get_user_by_session_token(socket.assigns.account_session) do
+        {user, _} -> user
+        _ -> nil
+      end
+
+    if user && Accounts.sudo_mode?(user) do
       case Accounts.change_user_email(user, user_params) do
         %{valid?: true} = changeset ->
           case Accounts.deliver_user_update_email_instructions(
@@ -161,9 +194,14 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
 
   def handle_event("update_password", params, socket) do
     %{"user" => user_params} = params
-    user = socket.assigns.current_scope.user
 
-    if Accounts.sudo_mode?(user) do
+    user =
+      case Accounts.get_user_by_session_token(socket.assigns.account_session) do
+        {user, _} -> user
+        _ -> nil
+      end
+
+    if user && Accounts.sudo_mode?(user) do
       case Accounts.change_user_password(user, user_params) do
         %{valid?: true} = changeset ->
           {:noreply, assign(socket, trigger_submit: true, password_form: to_form(changeset))}

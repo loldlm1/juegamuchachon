@@ -18,7 +18,7 @@ defmodule JuegamuchachonWeb.UserLive.ConfirmationTest do
         end)
 
       {:ok, _lv, html} = live(conn, ~p"/users/log-in/#{token}")
-      assert html =~ "Confirmar correo y recordar este dispositivo"
+      assert html =~ "Acceder y recordar este dispositivo"
     end
 
     test "renders login page for confirmed user", %{conn: conn, confirmed_user: user} do
@@ -59,7 +59,7 @@ defmodule JuegamuchachonWeb.UserLive.ConfirmationTest do
       conn = follow_trigger_action(form, conn)
 
       assert Phoenix.Flash.get(conn.assigns.flash, :info) =~
-               "Correo confirmado"
+               "Acceso confirmado"
 
       assert Accounts.get_user!(user.id).confirmed_at
       # we are logged in now

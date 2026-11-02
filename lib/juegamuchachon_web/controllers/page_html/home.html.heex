@@ -5,6 +5,13 @@
       <h1 id="catalog-title" class="text-3xl font-bold">Catálogo de juegos</h1>
       <p>Descubre nuestros juegos y sus modalidades.</p>
     </div>
+    <aside
+      :if={@current_scope && !Juegamuchachon.Accounts.User.email_verified?(@current_scope.user)}
+      class="alert block"
+    >
+      <p>Puedes explorar y practicar. Verifica tu correo para competir y usar saldo.</p>
+      <.link href={~p"/users/verification"}>Reenviar verificación</.link>
+    </aside>
     <aside class="alert alert-info block" aria-label="Saldo de prueba">
       <h2 class="font-semibold">Saldo de prueba inicial: Bs 0,00</h2>
       <p>

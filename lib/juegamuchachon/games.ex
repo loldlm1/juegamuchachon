@@ -44,11 +44,11 @@ defmodule Juegamuchachon.Games do
 
     Repo.exists?(
       from t in Accounts.UserToken,
-        join: u in Accounts.User,
+        join: u in subquery(Accounts.User.verified_users_query()),
         on: u.id == t.user_id,
         where:
           t.id == ^session and t.user_id == ^user and t.context == "session" and
-            t.inserted_at > ^cutoff and not is_nil(u.confirmed_at) and
+            t.inserted_at > ^cutoff and
             not is_nil(u.terms_version) and u.terms_version != "" and
             not is_nil(u.terms_accepted_at) and
             not is_nil(u.username)

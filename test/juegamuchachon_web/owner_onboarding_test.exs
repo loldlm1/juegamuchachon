@@ -84,12 +84,12 @@ defmodule JuegamuchachonWeb.OwnerOnboardingTest do
     assert redirected_to(get(recycle(valid), "/users/settings")) == "/users/onboarding"
     {:error, {:redirect, %{to: "/users/onboarding"}}} = live(recycle(valid), "/users/settings")
     assert_receive {:email, confirmation}
-    [_, link] = Regex.run(~r{/users/log-in/([^\s]+)}, confirmation.text_body)
-    anonymous = post(build_conn(), "/users/log-in", %{"user" => %{"token" => link}})
-    assert redirected_to(anonymous) == "/users/log-in"
+    [_, link] = Regex.run(~r{/users/verify-email/([^\s]+)}, confirmation.text_body)
+    anonymous = post(build_conn(), "/users/verify-email", %{"token" => link})
+    assert anonymous.status == 422
     refute Repo.get!(User, declared.id).confirmed_at
-    confirmed = post(recycle(valid), "/users/log-in", %{"user" => %{"token" => link}})
-    assert Repo.get!(User, declared.id).confirmed_at
+    confirmed = post(recycle(valid), "/users/verify-email", %{"token" => link})
+    assert User.email_verified?(Repo.get!(User, declared.id))
     assert redirected_to(get(recycle(confirmed), "/admin")) == "/admin/mfa/enroll"
   end
 

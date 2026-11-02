@@ -99,6 +99,10 @@ defmodule JuegamuchachonWeb.Router do
     post "/salas/:id/entrar", RoomController, :join
     post "/salas/:id/salir", RoomController, :leave
     get "/partidas/:id", GameController, :show
+  end
+
+  scope "/", JuegamuchachonWeb do
+    pipe_through [:browser, :rooms_integration, :require_authenticated_user]
     get "/practica/integracion", PracticeController, :show
     get "/practica/integracion/worker.js", PracticeController, :worker
   end
@@ -119,6 +123,7 @@ defmodule JuegamuchachonWeb.Router do
 
   scope "/", JuegamuchachonWeb do
     pipe_through [:browser, :require_authenticated_user]
+    post "/users/verification", EmailVerificationController, :resend
     get "/users/username", UsernameController, :new
     post "/users/username", UsernameController, :update
     get "/users/onboarding", OwnerOnboardingController, :new
@@ -147,6 +152,9 @@ defmodule JuegamuchachonWeb.Router do
       live "/users/log-in/:token", UserLive.Confirmation, :new
     end
 
+    get "/users/verification", EmailVerificationController, :status
+    get "/users/verify-email/:token", EmailVerificationController, :show
+    post "/users/verify-email", EmailVerificationController, :confirm
     post "/users/log-in", UserSessionController, :create
     delete "/users/log-out", UserSessionController, :delete
   end

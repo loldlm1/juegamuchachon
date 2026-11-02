@@ -170,21 +170,39 @@ defmodule Juegamuchachon.Accounts do
 
   If the token matches, the user email is updated and the token is deleted.
   """
-  def update_user_email(user, token) do
-    context = "change:#{user.email}"
-
+  def update_user_email(user, token) when is_binary(token) and byte_size(token) <= 512 do
     Repo.transact(fn ->
-      with {:ok, query} <- UserToken.verify_change_email_token_query(token, context),
-           %UserToken{sent_to: email} <- Repo.one(query),
-           {:ok, user} <- Repo.update(User.email_changeset(user, %{email: email})),
-           {_count, _result} <-
-             Repo.delete_all(from(UserToken, where: [user_id: ^user.id, context: ^context])) do
-        {:ok, user}
+      current = Repo.one!(from u in User, where: u.id == ^user.id, lock: "FOR UPDATE")
+      context = "change:#{current.email}"
+
+      with true <- sudo_mode?(user) and user.email == current.email,
+           {:ok, query} <- UserToken.verify_change_email_token_query(token, context),
+           %UserToken{sent_to: email, delivery_source: source} <-
+             Repo.one(from t in query, where: t.user_id == ^current.id, lock: "FOR UPDATE"),
+           true <- Juegamuchachon.Accounts.EmailProof.valid_source?(source, email),
+           changeset <- User.email_changeset(current, %{email: email}),
+           changeset <- Ecto.Changeset.put_change(changeset, :email_verified_address, email),
+           changeset <-
+             Ecto.Changeset.put_change(
+               changeset,
+               :email_verified_at,
+               Juegamuchachon.Clock.utc_now()
+             ),
+           changeset <- Ecto.Changeset.put_change(changeset, :email_verification_source, source),
+           {:ok, updated} <- Repo.update(changeset) do
+        # Invalidates all old-address verification, recovery, login and change credentials.
+        Repo.delete_all(
+          from t in UserToken, where: t.user_id == ^current.id and t.context != "session"
+        )
+
+        {:ok, updated}
       else
         _ -> {:error, :transaction_aborted}
       end
     end)
   end
+
+  def update_user_email(_, _), do: {:error, :transaction_aborted}
 
   @doc """
   Returns an `%Ecto.Changeset{}` for changing the user password.
@@ -350,9 +368,7 @@ defmodule Juegamuchachon.Accounts do
         end
 
       {%User{confirmed_at: nil} = user, _token} ->
-        user
-        |> User.confirm_changeset()
-        |> update_user_and_delete_all_tokens()
+        legacy_confirm_and_expire_access(user)
 
       {user, token} ->
         Repo.delete!(token)
@@ -377,7 +393,7 @@ defmodule Juegamuchachon.Accounts do
          true <- id == user.id and fresh_normal_auth?(row.authenticated_at),
          {_, _} <- get_user_by_session_token(normal_session) do
       if User.declarations_complete?(user),
-        do: user |> User.confirm_changeset() |> update_user_and_delete_all_tokens(),
+        do: legacy_confirm_and_expire_access(user),
         else: {:error, :onboarding_required}
     else
       _ -> {:error, :reauthenticate}
@@ -385,6 +401,18 @@ defmodule Juegamuchachon.Accounts do
   end
 
   defp confirm_password_owner(_user, _normal_session), do: {:error, :reauthenticate}
+
+  defp legacy_confirm_and_expire_access(user) do
+    with {:ok, updated} <- user |> User.confirm_changeset() |> Repo.update() do
+      expired =
+        Repo.all(
+          from t in UserToken, where: t.user_id == ^user.id and t.context != "verify_email"
+        )
+
+      Repo.delete_all(from t in UserToken, where: t.id in ^Enum.map(expired, & &1.id))
+      {:ok, {updated, expired}}
+    end
+  end
 
   @doc ~S"""
   Delivers the update email instructions to the given user.
@@ -404,6 +432,93 @@ defmodule Juegamuchachon.Accounts do
     end)
   end
 
+  @doc "Temporary registration compatibility: two purpose-separated credentials in one deliberate message. Retired by the password signup cutover."
+  def deliver_registration_instructions(%User{} = user, login_url, verification_url) do
+    {access, access_row} = UserToken.build_email_token(user, "login")
+    {proof, proof_row} = UserToken.build_email_token(user, "verify_email")
+
+    deliver_email_tokens([access_row, proof_row], fn ->
+      UserNotifier.deliver_registration_instructions(
+        user,
+        login_url.(access),
+        verification_url.(proof)
+      )
+    end)
+  end
+
+  @doc "Issues a dedicated seven-day verification credential through the durable deliberate-mail budget."
+  def deliver_verification_instructions(%User{} = user, url_fun) when is_function(url_fun, 1) do
+    current = get_user!(user.id)
+
+    if User.email_verified?(current) do
+      {:error, :already_verified}
+    else
+      {encoded, token} = UserToken.build_email_token(current, "verify_email")
+
+      deliver_email_token(token, fn ->
+        UserNotifier.deliver_verification_instructions(current, url_fun.(encoded))
+      end)
+    end
+  end
+
+  @doc "Read-only inspection. GET/prefetch must never consume proof."
+  def get_user_by_verification_token(token) do
+    with {:ok, query} <- UserToken.verify_email_token_query(token),
+         {user, _} <- Repo.one(query),
+         do: user,
+         else: (_ -> nil)
+  end
+
+  @doc "Consumes address-bound proof without granting a login, resetting a password or altering MFA."
+  def verify_user_email(token, normal_session \\ nil) do
+    with {:ok, query} <- UserToken.verify_email_token_query(token),
+         {%User{id: id}, _} <- Repo.one(query) do
+      Repo.transact(fn ->
+        Repo.one!(from u in User, where: u.id == ^id, lock: "FOR UPDATE")
+
+        with {:ok, current_query} <- UserToken.verify_email_token_query(token),
+             {user, credential} <- Repo.one(current_query),
+             :ok <- if(User.email_verified?(user), do: {:error, :invalid_token}, else: :ok),
+             true <-
+               Juegamuchachon.Accounts.EmailProof.valid_source?(
+                 credential.delivery_source,
+                 user.email
+               ),
+             :ok <- verification_account_access(user, normal_session),
+             {:ok, updated} <-
+               user |> User.verify_email_changeset(credential.delivery_source) |> Repo.update() do
+          Repo.delete_all(
+            from t in UserToken, where: t.user_id == ^id and t.context == "verify_email"
+          )
+
+          {:ok, updated}
+        else
+          false -> {:error, :unproven_delivery}
+          {:error, reason} -> {:error, reason}
+          _ -> {:error, :invalid_token}
+        end
+      end)
+    else
+      _ -> {:error, :invalid_token}
+    end
+  end
+
+  defp verification_account_access(%User{hashed_password: nil}, nil), do: :ok
+
+  defp verification_account_access(user, session) when is_binary(session) do
+    case get_user_by_session_token(session) do
+      {%User{id: id, authenticated_at: at}, _} when id == user.id ->
+        if is_nil(user.hashed_password) or fresh_normal_auth?(at),
+          do: :ok,
+          else: {:error, :reauthenticate}
+
+      _ ->
+        {:error, :reauthenticate}
+    end
+  end
+
+  defp verification_account_access(_, _), do: {:error, :reauthenticate}
+
   @doc """
   Delivers the magic link login instructions to the given user.
   """
@@ -416,19 +531,36 @@ defmodule Juegamuchachon.Accounts do
     end)
   end
 
-  defp deliver_email_token(user_token, deliver) do
-    Juegamuchachon.Mail.AccountDelivery.deliver(user_token.sent_to, fn ->
-      Repo.delete_all(UserToken.expired_email_tokens_query())
-      token = Repo.insert!(user_token)
+  defp deliver_email_token(user_token, deliver), do: deliver_email_tokens([user_token], deliver)
 
-      case deliver.() do
-        {:ok, _email} = result ->
-          result
+  defp deliver_email_tokens([first | _] = pending, deliver) do
+    Juegamuchachon.Mail.AccountDelivery.deliver(first.sent_to, fn ->
+      # A short account lock orders issuance against confirmation/email changes.
+      # The durable budget has committed already; transport never holds this lock.
+      inserted =
+        Repo.transact(fn ->
+          user = Repo.one!(from u in User, where: u.id == ^first.user_id, lock: "FOR UPDATE")
+          verification? = Enum.any?(pending, &(&1.context == "verify_email"))
 
-        {:error, _reason} = error ->
-          # Confirmation/recovery can consume the token while SMTP is pending.
-          Repo.delete_all(from(user_token in UserToken, where: user_token.id == ^token.id))
-          error
+          if verification? and (User.email_verified?(user) or user.email != first.sent_to) do
+            {:error, :already_verified}
+          else
+            Repo.delete_all(UserToken.expired_email_tokens_query())
+            {:ok, Enum.map(pending, &Repo.insert!/1)}
+          end
+        end)
+
+      with {:ok, tokens} <- inserted do
+        case deliver.() do
+          {:ok, _email} = result ->
+            result
+
+          {:error, _reason} = error ->
+            ids = Enum.map(tokens, & &1.id)
+            # Clean only this attempt, atomically; earlier usable proof survives.
+            Repo.delete_all(from t in UserToken, where: t.id in ^ids)
+            error
+        end
       end
     end)
   end

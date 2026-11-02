@@ -65,13 +65,27 @@ defmodule Juegamuchachon.Benchmarks.Verification do
       for user <- users do
         ref = make_ref()
 
-        {:ok, _} =
-          Accounts.deliver_login_instructions(user, fn token ->
-            Process.put(ref, token)
-            "https://example.test/users/log-in/" <> token
-          end)
+        verification_ref = make_ref()
 
-        %{id: user.id, email: user.email, token: Process.delete(ref)}
+        {:ok, _} =
+          Accounts.deliver_registration_instructions(
+            user,
+            fn token ->
+              Process.put(ref, token)
+              "https://example.test/users/log-in/" <> token
+            end,
+            fn token ->
+              Process.put(verification_ref, token)
+              "https://example.test/users/verify-email/" <> token
+            end
+          )
+
+        %{
+          id: user.id,
+          email: user.email,
+          token: Process.delete(ref),
+          verification_token: Process.delete(verification_ref)
+        }
       end
 
     m =
@@ -169,6 +183,8 @@ defmodule Juegamuchachon.Benchmarks.Verification do
             id: user.id,
             role: user.role,
             confirmed_at: user.confirmed_at,
+            email_verified_at: user.email_verified_at,
+            email_verification_source: user.email_verification_source,
             terms_version: user.terms_version,
             terms_accepted_at: user.terms_accepted_at,
             adult_declared_at: user.adult_declared_at,

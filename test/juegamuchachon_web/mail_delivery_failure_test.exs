@@ -109,8 +109,8 @@ defmodule JuegamuchachonWeb.MailDeliveryFailureTest do
 
   test "SMTP login uses the same bounded response window for success, failure and unknown users",
        %{conn: conn} do
-    user = user_fixture(email: "timing-owner@realmail.com")
-    failed_user = user_fixture(email: "timing-failure@realmail.com")
+    user = unconfirmed_user_fixture(email: "timing-owner@realmail.com")
+    failed_user = unconfirmed_user_fixture(email: "timing-failure@realmail.com")
 
     for {email, result} <- [
           {user.email, {:ok, "accepted"}},

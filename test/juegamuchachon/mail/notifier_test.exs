@@ -21,7 +21,7 @@ defmodule Juegamuchachon.Mail.NotifierTest do
     user = %User{email: "owner@realmail.com"}
     url = "https://staging.invalid/users/log-in/isolated-token"
     assert {:ok, confirmation} = UserNotifier.deliver_login_instructions(user, url)
-    assert confirmation.subject == "Confirma tu cuenta"
+    assert confirmation.subject == "Acceso temporal a tu cuenta"
 
     assert {:ok, recovery} =
              UserNotifier.deliver_login_instructions(
