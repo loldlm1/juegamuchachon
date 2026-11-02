@@ -8,8 +8,8 @@ Follow-up review base: `c9e6f69348cfbacba63d3eb9d9d4c73d72b7a673`. Original foun
 
 | Ticket | Guarantee | Local verification | Target acceptance |
 | --- | --- | --- | --- |
-| #23 | Configurable fake/Gmail delivery; private verified TLS credentials; recoverable delivery errors; isolated automated mail; actual received staging account mail | Integrated; 418/418 at 85.43%, browser 4/4, ops affected 8/8, immutable local compatibility passed | Blocked by provider SMTP access; new image prepared, not deployed |
-| #24 | Confirmed owner promotion through a release-safe operation; remembered fixed fourteen-day admin grant; correct renewal/logout/recovery/revocation | Pending #23 and TDD | Pending real confirmed-owner/MFA journey |
+| #23 | Configurable fake/Gmail delivery; private verified TLS credentials; recoverable delivery errors; isolated automated mail; private fake-mail QA handoff; actual received staging account mail | Mail integrated: 418/418 at 85.43%, browser 4/4, ops affected 8/8 for recorded mail source; private handoff in progress | Fake-mail staging acceptance now proceeds independently; real SMTP remains pending provider support and a production-launch gate |
+| #24 | Confirmed owner promotion through a release-safe operation; remembered fixed fourteen-day admin grant; correct renewal/logout/recovery/revocation | TDD in progress on integrated mail implementation; external SMTP dependency removed | Pending new-image normal confirmation/password/MFA staging journey using approved private fake-mail handoff |
 | #25 | Automatic staging after merges and approved production promotion | Excluded | Deferred |
 
 ## TDD record
@@ -76,3 +76,5 @@ Next target action: provider enables outbound 587, then repeat reachability from
 ## Fake-mail staging continuation — approved 2026-11-02
 
 The owner approved the amendment in the canonical plan. SMTP delivery remains NOT VERIFIED and #23 remains open, but no longer blocks #24 or fake-mail staging QA. This continuation starts at `a94b259d398c82230865d0614f3d077915435e0f` with a clean integration tree. Prior bases and executed results are preserved. New RED/GREEN, coverage, security and exact-image target results will be recorded here as executed; no new check is claimed yet.
+
+Tracker amendment executed: #23 and #24 bodies now distinguish fake staging QA from unfinished real-inbox acceptance; #24 native open-blocker count verified zero. PR22 status preserves original twenty child closing references and no parent-closing claim. [Parent amendment comment](https://github.com/loldlm1/juegamuchachon/issues/1#issuecomment-6578580826) records the changed graph; #25 remains deferred with its existing dependencies. Target read-only inventory found only the gateway running, about33GiB free, existing exact internal proxy `10.250.17.0/28`, internal DB bridge and web bridge; no network/configuration has been changed yet.
