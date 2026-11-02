@@ -188,7 +188,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
           Prueba interna de admisión e inicio. El Juego público continúa no disponible.
         </p>
         <p>
-          Solo Saldo de prueba gratuito y sin valor monetario. Sin espectadores, cola automática ni bots de plataforma.
+          Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje. Sin espectadores, cola automática ni bots de plataforma.
         </p>
         <p id="competition-status" role="status">
           {if @availability.competition_enabled,

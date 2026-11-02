@@ -78,11 +78,11 @@ test('the MFA owner changes only future quotes while a connected player retains 
     await player.goto('/saldo');
     await player.locator('#recharge-amount').fill('100,00');
     await player.getByRole('button', { name: 'Recarga simulada gratuita', exact: true }).click();
-    await expect(player.locator('#available-balance')).toContainText('Bs 100,00');
+    await expect(player.locator('#available-balance')).toHaveText('100 chapitas');
     await player.goto(`/salas/${firstId}`);
     await player.getByRole('button', { name: 'Reservar entrada y plaza', exact: true }).click();
     await expect(player.locator('#room-ready')).toBeVisible();
-    await expect(player.locator('#room-reserved')).toContainText('Bs 10,00');
+    await expect(player.locator('#room-reserved')).toHaveText('10 chapitas');
 
     await page.locator('#maximum-players').fill('4');
     await page.locator('#future-entry').fill('25,50');
@@ -93,7 +93,7 @@ test('the MFA owner changes only future quotes while a connected player retains 
     await expect(page.locator('#future-fee')).toHaveValue('20,00');
     await expect(player.getByRole('main')).toContainText('Comisión de prueba: 15,00%');
     await expect(player.getByRole('main')).toContainText('Reglas: fixture-rules-v1.');
-    await expect(player.locator('#room-reserved')).toContainText('Bs 10,00');
+    await expect(player.locator('#room-reserved')).toHaveText('10 chapitas');
     await expect(player.locator('#match-started')).toHaveCount(0);
 
     const secondOutput = operator('{:ok, room} = Juegamuchachon.Rooms.open_fixture_room(); IO.puts("FUTURE_ROOM:" <> room.id)');
@@ -102,11 +102,11 @@ test('the MFA owner changes only future quotes while a connected player retains 
     roomIds.push(secondId);
     const quote = await playerContext.newPage();
     await quote.goto(`/salas/${secondId}`);
-    await expect(quote.getByRole('main')).toContainText('Bs 25,50');
+    await expect(quote.getByRole('main')).toContainText('25,50 chapitas');
     await expect(quote.getByRole('main')).toContainText('Comisión de prueba: 20,00%');
     await expect(quote.getByRole('main')).toContainText('mínimo 2, máximo 4');
     await expect(quote.getByRole('main')).toContainText('Reglas: fixture-rules-short-v1.');
-    await expect(player.locator('#room-reserved')).toContainText('Bs 10,00');
+    await expect(player.locator('#room-reserved')).toHaveText('10 chapitas');
 
     const csrf = await page.locator('meta[name="csrf-token"]').getAttribute('content');
     const invalid = await page.request.post('/admin/salas/configuracion', { form: {
@@ -126,7 +126,7 @@ test('the MFA owner changes only future quotes while a connected player retains 
     await expect(page.locator('#room-count')).toHaveValue('2');
     await expect(page.locator('#future-entry')).toHaveValue('25,50');
     expect((await quote.request.get('/admin/salas/configuracion')).status()).toBe(403);
-    await expect(player.locator('#room-reserved')).toContainText('Bs 10,00');
+    await expect(player.locator('#room-reserved')).toHaveText('10 chapitas');
   } finally {
     await playerContext.close();
     operator(`

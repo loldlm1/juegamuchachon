@@ -36,14 +36,14 @@ defmodule JuegamuchachonWeb.WalletIntegrityTest do
   } do
     id = Ecto.UUID.generate()
     assert concurrent_requests(conn, fn -> id end) == [302, 302, 302, 302]
-    assert get(conn, "/saldo") |> html_response(200) =~ "Bs 9,99"
+    assert get(conn, "/saldo") |> html_response(200) =~ "9,99 chapitas"
   end
 
   test "distinct concurrent HTTP recharges conserve all credits without lost updates", %{
     conn: conn
   } do
     assert concurrent_requests(conn, &Ecto.UUID.generate/0) == [302, 302, 302, 302]
-    assert get(conn, "/saldo") |> html_response(200) =~ "Bs 39,96"
+    assert get(conn, "/saldo") |> html_response(200) =~ "39,96 chapitas"
   end
 
   test "database rejects a change that balances a new operation but corrupts its previous one", %{

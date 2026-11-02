@@ -56,6 +56,8 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
     assert body =~ "Comisión provisional de prueba"
     assert body =~ "Guardar para nuevas ofertas"
     assert body =~ "fixture-rules-v1"
+    assert body =~ "Entrada fija en chapitas de prueba"
+    assert body =~ ~s(value="10,00")
     assert get_resp_header(response, "cache-control") == ["private, no-store"]
     assert get(owner, "/admin") |> html_response(200) =~ @path
   end
@@ -99,7 +101,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
     assert Repo.get!(Room, first.id) == first
     assert Repo.get!(Wallet, scope.user.id) == wallet
     old = get(player, "/salas/#{first.id}") |> html_response(200)
-    assert old =~ "Bs 10,00"
+    assert old =~ "10 chapitas"
     assert old =~ "15,00%"
     assert old =~ "fixture-rules-v1"
     {:ok, second} = Rooms.open_fixture_room()
@@ -108,7 +110,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
              {2550, 2000, 4, "fixture-rules-short-v1"}
 
     new = get(player, "/salas/#{second.id}") |> html_response(200)
-    assert new =~ "Bs 25,50"
+    assert new =~ "25,50 chapitas"
     assert new =~ "20,00%"
     assert new =~ "fixture-rules-short-v1"
   end

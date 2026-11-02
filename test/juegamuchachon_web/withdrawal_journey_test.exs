@@ -50,7 +50,9 @@ defmodule JuegamuchachonWeb.WithdrawalJourneyTest do
     id = Ecto.UUID.generate()
     assert request(conn, id) |> redirected_to() == "/saldo"
     assert %{available_minor: 400, reserved_minor: 600} = Repo.get!(Wallet, user.id)
-    {:ok, _view, body} = live(conn, "/saldo")
+    {:ok, view, body} = live(conn, "/saldo")
+    assert has_element?(view, "#available-balance", "4 chapitas")
+    assert has_element?(view, "#reserved-balance", "6 chapitas")
     assert body =~ "Retiro simulado"
     assert body =~ "Pendiente"
     assert body =~ id
@@ -59,6 +61,8 @@ defmodule JuegamuchachonWeb.WithdrawalJourneyTest do
     assert {:ok, %{status: "completed"}} = Payments.process(id)
     assert request(conn, id) |> redirected_to() == "/saldo"
     assert %{available_minor: 400, reserved_minor: 0} = Repo.get!(Wallet, user.id)
+    assert has_element?(view, "#available-balance", "4 chapitas")
+    assert has_element?(view, "#reserved-balance", "0 chapitas")
     assert Repo.aggregate(from(op in Operation, where: op.parent_id == ^id), :count) == 1
 
     assert [[true]] =

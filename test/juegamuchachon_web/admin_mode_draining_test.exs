@@ -117,7 +117,7 @@ defmodule JuegamuchachonWeb.AdminModeDrainingTest do
 
     assert has_element?(view, "#competition-status", "deshabilitada")
     assert has_element?(view, "#room-cancelled")
-    assert has_element?(view, "#room-reserved", "Bs 20,00")
+    assert has_element?(view, "#room-reserved", "20 chapitas")
     assert mode(owner.conn, false, true).status == 302
 
     assert Repo.aggregate(
@@ -167,8 +167,8 @@ defmodule JuegamuchachonWeb.AdminModeDrainingTest do
       |> get("/partidas/#{fixture.match.id}/resultado")
       |> html_response(200)
 
-    assert result =~ "Bs 8,50"
-    assert result =~ "Bs -1,50"
+    assert result =~ "8,50 chapitas"
+    assert result =~ "-1,50 chapitas"
     assert wallet(actor.user).available_minor == 9850
     assert {:error, :competition_disabled} = Rooms.open_fixture_room()
     assert mode(owner.conn, true, true).status == 302

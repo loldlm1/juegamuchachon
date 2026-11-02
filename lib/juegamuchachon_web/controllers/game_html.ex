@@ -13,7 +13,9 @@ defmodule JuegamuchachonWeb.GameHTML do
         class="space-y-5"
       >
         <h1 class="text-3xl font-bold">Partida de integración</h1>
-        <p>Prueba competitiva privada de simulación. El juego público sigue no disponible.</p>
+        <p>
+          Prueba competitiva privada con chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje. El juego público sigue no disponible.
+        </p>
         <p>
           El servidor fija el tiempo, el plantel y el resultado. Desconectarte no pausa la Partida ni devuelve la entrada. No hay reemplazos ni bots de plataforma.
         </p>

@@ -32,19 +32,19 @@ defmodule JuegamuchachonWeb.RecoveryTest do
     GameFixtures.restart()
     {:ok, view, _} = live(conn, "/partidas/#{match.id}/resultado")
     assert has_element?(view, "#result-status", "Anulada")
-    assert has_element?(view, "#match-refund", "Bs 10,00")
-    assert has_element?(view, "#match-net", "Bs 0,00")
-    assert has_element?(view, "#match-fee", "0,00% · Bs 0,00")
+    assert has_element?(view, "#match-refund", "10 chapitas")
+    assert has_element?(view, "#match-net", "0 chapitas")
+    assert has_element?(view, "#match-fee", "0,00% · 0 chapitas")
 
     other_receipt =
       Juegamuchachon.Settlements.owner_receipt(Repo.get!(Rooms.Match, match.id), other.user.id)
 
     refute render(view) =~ other_receipt["operation_id"]
     {:ok, wallet, _} = live(conn, "/saldo")
-    assert has_element?(wallet, "#available-balance", "Bs 100,00")
+    assert has_element?(wallet, "#available-balance", "100 chapitas")
     assert render(wallet) =~ "Reembolso de entrada"
-    assert render(wallet) =~ "Reembolso Bs 10,00"
-    assert render(wallet) =~ "Beneficio neto de una partida Bs 0,00"
+    assert render(wallet) =~ "Reembolso 10 chapitas"
+    assert render(wallet) =~ "Beneficio neto de una partida 0 chapitas"
     assert post(conn, "/partidas/#{match.id}/reembolsar", %{"refund" => 999_999}) |> response(404)
   end
 
@@ -73,7 +73,7 @@ defmodule JuegamuchachonWeb.RecoveryTest do
       live(log_in_user(conn, actor.user), "/partidas/#{fixture.match.id}/resultado")
 
     assert has_element?(view, "#result-status", "Anulada")
-    assert has_element?(view, "#match-refund", "Bs 10,00")
+    assert has_element?(view, "#match-refund", "10 chapitas")
   end
 
   @tag :stale_terminal

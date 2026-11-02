@@ -32,7 +32,7 @@ async function funded(page:Page,prefix:string) {
   await page.goto('/saldo');
   await page.locator('#recharge-amount').fill('100,00');
   await page.getByRole('button',{name:'Recarga simulada gratuita',exact:true}).click();
-  await expect(page.locator('#available-balance')).toContainText('Bs 100,00');
+  await expect(page.locator('#available-balance')).toHaveText('100 chapitas');
 }
 async function enter(page:Page,id:string) {
   await page.goto(`/salas/${id}`);
@@ -55,30 +55,30 @@ test('normal finite play settles automatically once and shows owner Premio Entra
     await page.locator('#game-right').click();await expect(page.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
     await page.locator('#view-match-result').click();
     await expect(page.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:20000});
-    await expect(page.locator('#match-entry')).toHaveText('Bs 10,00');
-    await expect(page.locator('#match-prize')).toHaveText('Bs 17,00');
-    await expect(page.locator('#match-net')).toHaveText('Bs 7,00');
-    await expect(page.locator('#match-pot')).toHaveText('Bs 20,00');
-    await expect(page.locator('#match-fee')).toHaveText('15,00% · Bs 3,00');
+    await expect(page.locator('#match-entry')).toHaveText('10 chapitas');
+    await expect(page.locator('#match-prize')).toHaveText('17 chapitas');
+    await expect(page.locator('#match-net')).toHaveText('7 chapitas');
+    await expect(page.locator('#match-pot')).toHaveText('20 chapitas');
+    await expect(page.locator('#match-fee')).toHaveText('15,00% · 3 chapitas');
     await expect(page.locator('#payout-rule')).toContainText('mayor puntuación');
     const resultURL=page.url();const ownOperation=await page.locator('#settlement-operation').textContent();
     await page.reload();await expect(page.locator('#match-result')).toHaveAttribute('data-status','settled');
     await expect(page.locator('#settlement-operation')).toHaveText(ownOperation!);
     await expect(second.locator('#match-finished')).toBeVisible();
     await second.locator('#match-finished a').click();
-    await expect(second.locator('#match-prize')).toHaveText('Bs 0,00');
-    await expect(second.locator('#match-net')).toHaveText('Bs -10,00');
+    await expect(second.locator('#match-prize')).toHaveText('0 chapitas');
+    await expect(second.locator('#match-net')).toHaveText('-10 chapitas');
     await expect(second.locator('#settlement-operation')).not.toHaveText(ownOperation!);
-    for(const [player, balance, prize, net] of [[page, 'Bs 107,00', 'Bs 17,00', 'Bs 7,00'], [second, 'Bs 90,00', 'Bs 0,00', 'Bs -10,00']] as const) {
+    for(const [player, balance, prize, net] of [[page, '107 chapitas', '17 chapitas', '7 chapitas'], [second, '90 chapitas', '0 chapitas', '-10 chapitas']] as const) {
       await player.getByRole('link',{name:'Ver saldo y movimientos',exact:true}).click();
-      await expect(player.locator('#available-balance')).toContainText(balance);
-      await expect(player.locator('#reserved-balance')).toContainText('Bs 0,00');
+      await expect(player.locator('#available-balance')).toHaveText(balance);
+      await expect(player.locator('#reserved-balance')).toHaveText('0 chapitas');
       const movement=player.locator('li').filter({hasText:'Liquidación de entrada'});
       await expect(movement).toHaveCount(1);
-      await expect(movement).toContainText('Entrada ya comprometida Bs 10,00');
+      await expect(movement).toContainText('Entrada ya comprometida 10 chapitas');
       await expect(movement).toContainText(`Premio ${prize}`);
       await expect(movement).toContainText(`Beneficio neto de una partida ${net}`);
-      await player.reload();await expect(player.locator('#available-balance')).toContainText(balance);
+      await player.reload();await expect(player.locator('#available-balance')).toHaveText(balance);
       await expect(player.locator('li').filter({hasText:'Liquidación de entrada'})).toHaveCount(1);
     }
     await page.goto(resultURL);await expect(page.locator('#settlement-operation')).toHaveText(ownOperation!);

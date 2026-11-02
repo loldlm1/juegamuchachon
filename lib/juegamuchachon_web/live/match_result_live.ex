@@ -34,7 +34,7 @@ defmodule JuegamuchachonWeb.MatchResultLive do
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <section id="match-result" data-status={@match.status} class="space-y-5">
         <h1 class="text-3xl font-bold">Resultado de la partida</h1>
-        <p>Simulación privada sin valor monetario.</p>
+        <p>Chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.</p>
         <p id="payout-rule">
           {payout_rule(@match.contract["payout_version"])}
         </p>
@@ -81,7 +81,7 @@ defmodule JuegamuchachonWeb.MatchResultLive do
           </div>
         </dl>
         <p :if={@match.status != "refunded"}>
-          La comisión se calcula una vez sobre el Bote con redondeo hacia abajo al céntimo. El premio disponible se distribuye según el contrato indicado; las centésimas restantes siguen el orden ascendente del identificador de las cuentas elegibles para ese reparto.
+          La comisión se calcula una vez sobre el Bote con redondeo hacia abajo a la centésima de chapita. El premio disponible se distribuye según el contrato indicado; las centésimas restantes siguen el orden ascendente del identificador de las cuentas elegibles para ese reparto.
         </p>
         <p :if={@match.status != "refunded"}>
           Premio no significa beneficio neto: se resta la Entrada ya comprometida. No se promete rentabilidad ni se vuelve a cobrar la Entrada al consultar este resultado.
@@ -119,7 +119,7 @@ defmodule JuegamuchachonWeb.MatchResultLive do
   defp payout_rule(_), do: "Se conservan las condiciones originales de la partida."
 
   defp status(%{status: "settled"}),
-    do: "Partida liquidada una vez. Resultado reflejado en el saldo de prueba."
+    do: "Partida liquidada una vez. Resultado reflejado en las chapitas de prueba."
 
   defp status(%{status: "refunded"}),
     do: "Anulada por interrupción de la plataforma. Reembolso completo acreditado una vez."

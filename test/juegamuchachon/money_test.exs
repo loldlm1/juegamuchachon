@@ -32,10 +32,16 @@ defmodule Juegamuchachon.MoneyTest do
     end
   end
 
-  test "Spanish Bs presentation preserves cents and signed movement amounts" do
-    assert Money.format(0) == "Bs 0,00"
-    assert Money.format(1) == "Bs 0,01"
-    assert Money.format(125_055) == "Bs 1.250,55"
-    assert Money.format(-9_999) == "Bs -99,99"
+  test "Spanish chapita presentation preserves hundredths and compacts only whole amounts" do
+    assert Money.format(0) == "0 chapitas"
+    assert Money.format(1) == "0,01 chapitas"
+    assert Money.format(100) == "1 chapita"
+    assert Money.format(-100) == "-1 chapita"
+    assert Money.format(110) == "1,10 chapitas"
+    assert Money.format(1000) == "10 chapitas"
+    assert Money.format(125_055) == "1.250,55 chapitas"
+    assert Money.format(-9_999) == "-99,99 chapitas"
+    assert Money.format(Money.max_minor()) == "90.000.000.000 chapitas"
+    assert Money.format(-Money.max_minor()) == "-90.000.000.000 chapitas"
   end
 end

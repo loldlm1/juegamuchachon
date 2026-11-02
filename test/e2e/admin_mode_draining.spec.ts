@@ -42,7 +42,7 @@ async function funded(page: Page, prefix: string) {
   await page.goto('/saldo');
   await page.locator('#recharge-amount').fill('100,00');
   await page.getByRole('button', {name: 'Recarga simulada gratuita', exact: true}).click();
-  await expect(page.locator('#available-balance')).toContainText('Bs 100,00');
+  await expect(page.locator('#available-balance')).toHaveText('100 chapitas');
   return email;
 }
 
@@ -109,7 +109,7 @@ test('the MFA owner drains competition, independently closes practice and preser
     await expect(page.locator('#admin-mode-status')).toContainText('partidas en curso continúan');
     await expect(page.locator('#practice-enabled')).toBeChecked();
     await expect(players[2].locator('#room-cancelled')).toBeVisible();
-    await expect(players[2].locator('#room-reserved')).toContainText('Bs 0,00');
+    await expect(players[2].locator('#room-reserved')).toHaveText('0 chapitas');
     await expect(players[2].locator('#competition-status')).toContainText('deshabilitada');
     await expect(players[0].locator('#authoritative-game')).toHaveAttribute('data-status', 'running');
     expect(operator('{:error, :competition_disabled} = Juegamuchachon.Rooms.open_fixture_room(); IO.puts("DRAIN_DENIED")')).toContain('DRAIN_DENIED');
@@ -131,19 +131,26 @@ test('the MFA owner drains competition, independently closes practice and preser
 
     await players[0].locator('#view-match-result').click();
     await expect(players[0].locator('#match-result')).toHaveAttribute('data-status', 'settled', {timeout: 105_000});
-    await expect(players[0].locator('#match-entry')).toHaveText('Bs 10,00');
-    await expect(players[0].locator('#match-prize')).toHaveText('Bs 8,50');
-    await expect(players[0].locator('#match-net')).toHaveText('Bs -1,50');
-    await expect(players[0].locator('#match-fee')).toHaveText('15,00% · Bs 3,00');
-    for (const player of players.slice(0, 2)) {
+    await expect(players[0].locator('#match-entry')).toHaveText('10 chapitas');
+    await expect(players[0].locator('#match-prize')).toHaveText('17 chapitas');
+    await expect(players[0].locator('#match-net')).toHaveText('7 chapitas');
+    await expect(players[0].locator('#match-fee')).toHaveText('15,00% · 3 chapitas');
+    await expect(players[0].locator('#payout-rule')).toContainText('mayor puntuación');
+    await players[1].goto(players[0].url());
+    await expect(players[1].locator('#match-prize')).toHaveText('0 chapitas');
+    await expect(players[1].locator('#match-net')).toHaveText('-10 chapitas');
+    for (const [player, balance, prize, net] of [[players[0], '107 chapitas', '17 chapitas', '7 chapitas'], [players[1], '90 chapitas', '0 chapitas', '-10 chapitas']] as const) {
       await player.goto('/saldo');
-      await expect(player.locator('#available-balance')).toContainText('Bs 98,50');
-      await expect(player.locator('#reserved-balance')).toContainText('Bs 0,00');
-      await expect(player.locator('li').filter({hasText: 'Liquidación de entrada'})).toHaveCount(1);
+      await expect(player.locator('#available-balance')).toHaveText(balance);
+      await expect(player.locator('#reserved-balance')).toHaveText('0 chapitas');
+      const settlement = player.locator('li').filter({hasText: 'Liquidación de entrada'});
+      await expect(settlement).toHaveCount(1);
+      await expect(settlement).toContainText(`Premio ${prize}`);
+      await expect(settlement).toContainText(`Beneficio neto de una partida ${net}`);
     }
     await players[2].goto('/saldo');
-    await expect(players[2].locator('#available-balance')).toContainText('Bs 100,00');
-    await expect(players[2].locator('#reserved-balance')).toContainText('Bs 0,00');
+    await expect(players[2].locator('#available-balance')).toHaveText('100 chapitas');
+    await expect(players[2].locator('#reserved-balance')).toHaveText('0 chapitas');
     await page.reload();
     await expect(page.locator('#admin-mode-status')).toContainText('Partidas en curso: 0. Salas en espera: 0.');
     await page.locator('#competition-enabled').check();

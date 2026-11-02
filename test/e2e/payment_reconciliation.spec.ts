@@ -61,12 +61,12 @@ test('pending recharge and withdrawal resolve once through durable private provi
   receipt(recharge, 'recharge', 1234);
   await page.locator('#recharge-amount').fill('12,34');
   await page.getByRole('button', { name: 'Recarga simulada gratuita', exact: true }).click();
-  await expect(page.locator('#available-balance')).toContainText('Bs 0,00');
+  await expect(page.locator('#available-balance')).toHaveText('0 chapitas');
   await expect(page.locator('li').filter({ hasText: recharge })).toContainText('Pendiente');
   await page.reload();
-  await expect(page.locator('#available-balance')).toContainText('Bs 0,00');
+  await expect(page.locator('#available-balance')).toHaveText('0 chapitas');
   outcome(recharge, 'completed');
-  await expect(page.locator('#available-balance')).toContainText('Bs 12,34', { timeout: 15_000 });
+  await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas', { timeout: 15_000 });
   await expect(page.locator('li').filter({ hasText: recharge })).toHaveCount(1);
   await expect(page.locator('li').filter({ hasText: recharge })).toContainText('Completada');
 
@@ -74,14 +74,14 @@ test('pending recharge and withdrawal resolve once through durable private provi
   receipt(withdrawal, 'withdrawal', 234);
   await page.locator('#withdrawal-amount').fill('2,34');
   await page.getByRole('button', { name: 'Solicitar retiro simulado', exact: true }).click();
-  await expect(page.locator('#available-balance')).toContainText('Bs 10,00');
-  await expect(page.locator('#reserved-balance')).toContainText('Bs 2,34');
+  await expect(page.locator('#available-balance')).toHaveText('10 chapitas');
+  await expect(page.locator('#reserved-balance')).toHaveText('2,34 chapitas');
   await expect(page.locator('li').filter({ hasText: withdrawal })).toContainText('Pendiente');
   await page.reload();
-  await expect(page.locator('#reserved-balance')).toContainText('Bs 2,34');
+  await expect(page.locator('#reserved-balance')).toHaveText('2,34 chapitas');
   outcome(withdrawal, 'failed');
-  await expect(page.locator('#available-balance')).toContainText('Bs 12,34', { timeout: 15_000 });
-  await expect(page.locator('#reserved-balance')).toContainText('Bs 0,00');
+  await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas', { timeout: 15_000 });
+  await expect(page.locator('#reserved-balance')).toHaveText('0 chapitas');
   await expect(page.locator('li').filter({ hasText: withdrawal })).toContainText('Fallida');
 
   // Contradictory late provider results and retries cannot reverse either terminal effect.
@@ -96,8 +96,8 @@ test('pending recharge and withdrawal resolve once through durable private provi
     [] = Repo.all(from e in Juegamuchachon.Wallets.Entry, join: op in Juegamuchachon.Wallets.Operation, on: op.id == e.operation_id, where: op.user_id == ^user.id, group_by: e.operation_id, having: sum(e.delta_minor) != 0, select: e.operation_id)
   `, { PAYMENT_RECHARGE_ID: recharge, PAYMENT_WITHDRAWAL_ID: withdrawal });
   await page.reload();
-  await expect(page.locator('#available-balance')).toContainText('Bs 12,34');
-  await expect(page.locator('#reserved-balance')).toContainText('Bs 0,00');
+  await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
+  await expect(page.locator('#reserved-balance')).toHaveText('0 chapitas');
   await expect(page.locator('li').filter({ hasText: recharge })).toHaveCount(1);
   await expect(page.locator('li').filter({ hasText: withdrawal })).toHaveCount(1);
 });

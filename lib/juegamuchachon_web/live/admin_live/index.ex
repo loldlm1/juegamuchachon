@@ -22,7 +22,9 @@ defmodule JuegamuchachonWeb.AdminLive.Index do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <h1 class="text-2xl font-bold">Administración</h1>
-      <p>Acceso protegido con Authenticator. Esta plataforma solo usa Saldo de prueba.</p>
+      <p>
+        Acceso protegido con Authenticator. Esta plataforma solo usa chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.
+      </p>
       <.link href={~p"/admin/salas/configuracion"}>Configurar futuras salas</.link>
       <h2 class="text-xl font-semibold mt-4">Estado del catálogo</h2>
       <ul>

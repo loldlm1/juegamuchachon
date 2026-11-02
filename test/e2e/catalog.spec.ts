@@ -22,9 +22,9 @@ test('a visitor sees the Spanish catalog with unavailable modes and test-balance
   await expect(page.getByRole('button', { name: /práctica/i })).toBeDisabled();
 
   const content = page.getByRole('main');
-  await expect(content).toContainText('Saldo de prueba');
+  await expect(content).toContainText('Chapitas de prueba');
   await expect(content).toContainText('sin valor monetario');
-  await expect(content).toContainText('Bs 0,00');
+  await expect(content).toContainText('0 chapitas');
   await expect(content).toContainText(/no (?:se )?puede(?:n)? .*compra.*canjea.*retira.*convert/is);
 
   for (const asset of ['/assets/js/app.js', '/assets/css/app.css']) {

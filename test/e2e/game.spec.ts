@@ -43,7 +43,7 @@ async function player(page:Page,prefix:string) {
   await page.goto('/saldo');
   await page.locator('#recharge-amount').fill('100,00');
   await page.getByRole('button',{name:'Recarga simulada gratuita',exact:true}).click();
-  await expect(page.locator('#available-balance')).toContainText('Bs 100,00');
+  await expect(page.locator('#available-balance')).toHaveText('100 chapitas');
 }
 async function enter(page:Page,room:string) {
   await page.goto(`/salas/${room}`);
@@ -161,8 +161,8 @@ test('authoritative WS rejects replay and reconnects without seat or charge',asy
       previous=Number(await page.locator('#authoritative-game').getAttribute('data-elapsed'));
     }
     const balance=await page.context().newPage();await balance.goto('/saldo');
-    await expect(balance.locator('#available-balance')).toContainText('Bs 90,00');
-    await expect(balance.locator('#reserved-balance')).toContainText('Bs 0,00');await balance.close();
+    await expect(balance.locator('#available-balance')).toHaveText('90 chapitas');
+    await expect(balance.locator('#reserved-balance')).toHaveText('0 chapitas');await balance.close();
     const denied=await page.request.get(`/partidas/${crypto.randomUUID()}`);expect(denied.status()).toBe(404);
     const validCsrf=await page.locator('meta[name="csrf-token"]').getAttribute('content');
     const wrongOrigin=await page.request.get(`/game/websocket?vsn=2.0.0&_csrf_token=${encodeURIComponent(validCsrf!)}`,{headers:{origin:'https://attacker.example',connection:'upgrade',upgrade:'websocket','sec-websocket-version':'13','sec-websocket-key':'dGhlIHNhbXBsZSBub25jZQ=='}});

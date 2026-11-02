@@ -23,7 +23,7 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
         </div>
 
         <.form for={@form} id="registration_form" phx-submit="save" phx-change="validate">
-          <p>Solo Saldo de prueba gratuito, sin valor monetario ni canje.</p>
+          <p>Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.</p>
           <input type="hidden" name="user[terms_version]" value={User.terms_version()} />
           <ul :if={@form.source.action} role="alert">
             <li :for={{_field, error} <- @form.source.errors}>{translate_error(error)}</li>
