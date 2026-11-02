@@ -1,6 +1,6 @@
 # Platform foundation staging review
 
-This packet covers specification #1 and its twenty child tickets. The final fixture workload is accepted; the assembled workflow and full restore remain in progress. Production approval has not been granted, and production is not deployed.
+All twenty child tickets of specification #1 are implemented and accepted within the agreed scope, including the exact-artifact staging workload, assembled workflow and full isolated restore. External staging email delivery is deferred by the user's explicit amendment. Production approval has not been granted, and production is not deployed.
 
 The [execution record](../plans/platform-architecture-discussion.md#execution-record) preserves the dependency graph, authorization and immutable review base `3f3ad7b532522ff11800c28d48037d950c4ed8f6`. Finished work is collected on `spec/1-platform-foundation`. The [acceptance ledger](platform-foundation.md#acceptance-ledger) records each ticket's checks; GitHub issues remain open.
 
@@ -29,19 +29,25 @@ Balances are non-purchasable and nonredeemable test units. Real money, external 
 | Boundary | Actual evidence |
 | --- | --- |
 | Local application | 396/396 tests; 85.14% coverage against the unchanged 80% overall gate; compile warnings-as-errors and formatting pass |
-| Local operations and acceptance tools | 68/68 operations, 35/35 native JavaScript and 16/16 Python harness checks; corrected 45-case release/compatibility coverage is 88% |
+| Local operations and acceptance tools | 68/68 operations, 38/38 native JavaScript and 25/25 Python harness checks; corrected 45-case release/compatibility coverage is 88% |
 | Dependency checks | Hex reports no advisory/retired dependency; npm audit reports zero vulnerabilities in 70 dependencies |
 | Staging HTTPS/isolation | Trusted public TLS, protected staging, secure host-only sessions, exact proxy trust, forged-header quotas and gateway error-log privacy pass |
 | Release/drain/rollback | Actual A2→B→A2→B, canonical 90-second drain, newest account/MFA/payment data, original-identity replay, bounded image retention and scoped cleanup pass; [durable release receipt](platform-foundation-staging-release.json) |
 | Final fixture workload | Accepted on exact B:40 sampled24+26 overlaps over82.394s, full host capture, two normal settlements and scoped cleanup; [numeric receipt](platform-foundation-staging-workload.json) and [compressed host capture](platform-foundation-staging-workload-host.jsonl.gz) |
-| Assembled workflow and final artifact restore | Pending actual T20 acceptance |
+| Assembled workflow and final artifact restore | Accepted across the preserved workflow and guarded continuation: accounts/MFA/recovery, room policy, original-session VM-crash recovery, payments, full pinned-B restore, source isolation and cleanup; [durable workflow receipt](platform-foundation-staging-workflow.json) |
 
-Focused source, real PostgreSQL contention, browser and failure tests remain in the [detailed evidence](platform-foundation.md). Coverage percentages for the application and native operation/harness tools are recorded separately; an actual staging drill does not silently raise measured source coverage.
+Focused source, real PostgreSQL contention, browser and failure tests remain in the [detailed evidence](platform-foundation.md). Coverage percentages for the application and native operation/harness tools are recorded separately; an actual staging drill does not silently raise measured source coverage. Tool coverage gaps remain explicit, including the browser/SSH harness; the application meets its 80% overall gate.
+
+The original T20 process retains its diagnosed premature GET-logout/console-error failure. Normal MFA and logout probes, a Chromium regression, pinned checkpoint hashes and a separate successful continuation complete the acceptance evidence; the original report was not relabeled successful. The app image and schema did not change. Host/container checks prove no app/DB publication or host listener; external TCP handshakes, including an unused control port, were inconclusive and do not establish external port closure.
 
 ## Operating assumptions and decision
 
 The initial operator budget remains two rooms of up to twelve participants. The staging app, database and gateway use CPU/memory caps of 1 CPU/512 MiB, 0.5 CPU/384 MiB and 0.25 CPU/96 MiB respectively. The fixture uses a 100 ms tick, 200 ms snapshot interval, offered 5 Hz inputs, finite 90-second games and a 5-second inactivity policy. Those settings do not establish FPS, future real-game capacity or capacity for fifty simultaneous competitors.
 
+Actual T19 evidence includes 40 sampled populations of 24 competitors plus 26 lobby connections over 82.394 seconds, with 3.130 input acknowledgements per player per second. App CPU averaged 35.37% of its one-CPU quota and sampled memory peaked at 170.16 MiB in the reviewed inner interval. These observations retain the current budget; they do not authorize higher capacity. Population observation spans, coalescing, WAN latency and incomplete generator-host monitoring are documented in the receipt.
+
 Staging is normally stopped. Source app/database must be stopped while the isolated full restore uses this small host's budget. Backups retain one checked compressed database snapshot on the same VPS, with a bounded candidate and atomic replacement. Failures before replacement preserve the prior copy; a failure after rename reports durability uncertainty and may leave the new validated copy in place. This cannot recover complete host/storage loss or an older state overwritten by a later bad snapshot. Production's daily backup job remains dormant.
 
 The owner's approval of this exact tested staging version and applicable promotion authorization are required before production. This packet grants neither. No push, main merge, GitHub issue update, registry publication or production activation is included in this implementation run.
+
+Final staging state: both modes closed, app/database stopped with exit code zero, gateway healthy, clone containers/storage removed, all six T20 accounts removed and original two users preserved. The retained private 57,563-byte backup is the exact restored B drill point, including the scoped dummy MFA/session/pending rows; later source cleanup is not in that snapshot. Its last attempted replacement intentionally failed with the DB stopped, while its last-success copy was preserved and restored successfully. Production's daily backup job remains dormant.

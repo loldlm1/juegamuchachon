@@ -1,0 +1,612 @@
+{
+  "schema": "jm-t20-composed-staging-acceptance-v1",
+  "run_id": "a452318c-ee65-4fa2-b8bf-5f37aef87e74",
+  "kind": "simulation-only-private-fixture",
+  "application_security_floor": "1849c2d5c05f9e1fa82e2974ec02a5aea7127bd3",
+  "source_revision": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+  "image_id": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+  "image_config_digest": "sha256:b73a5579674956a07d416c3d22c0afb57f514806426698686b93a541104dced6",
+  "schema_sha256": "d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd",
+  "archive_sha256": "0d4e379752419a8fb98b0355f5b77ff712574faf3351c83f7121f2279a670f8b",
+  "original_workflow": {
+    "schema": "jm-staging-acceptance-v1",
+    "run_id": "a452318c-ee65-4fa2-b8bf-5f37aef87e74",
+    "aux_run_id": "c6ffc578-ca5e-4ace-8f73-e3fb32c61b40",
+    "source_revision": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+    "image_id": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+    "image_config_digest": "sha256:b73a5579674956a07d416c3d22c0afb57f514806426698686b93a541104dced6",
+    "schema_sha256": "d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd",
+    "archive_sha256": "0d4e379752419a8fb98b0355f5b77ff712574faf3351c83f7121f2279a670f8b",
+    "kind": "simulation-only-private-fixture",
+    "external_mail_delivery": "deferred",
+    "production": "inactive",
+    "started_at": "2026-11-02T00:33:55.682Z",
+    "checks": {
+      "normal_registration_terms_confirmation_password_mfa": true,
+      "local_practice_error_reset_no_financial_effect": true,
+      "future_quotes_modes_ready_multitab": true,
+      "normal_settlement_reconnect_once": true,
+      "actual_owned_vm_crash_refund_waiting_release_no_conflict": true,
+      "payment_pending_late_failure_duplicate_once": true
+    },
+    "phase_history": [
+      {
+        "phase": "bootstrap",
+        "at": "2026-11-02T00:33:55.683Z"
+      },
+      {
+        "phase": "practice",
+        "at": "2026-11-02T00:35:57.276Z"
+      },
+      {
+        "phase": "future_policy_and_readiness",
+        "at": "2026-11-02T00:36:03.081Z"
+      },
+      {
+        "phase": "normal_settlement",
+        "at": "2026-11-02T00:36:24.492Z"
+      },
+      {
+        "phase": "owned_vm_crash",
+        "at": "2026-11-02T00:38:14.664Z"
+      },
+      {
+        "phase": "normal_pending_late_payments",
+        "at": "2026-11-02T00:39:03.243Z"
+      },
+      {
+        "phase": "backup_a",
+        "at": "2026-11-02T00:39:50.629Z"
+      },
+      {
+        "phase": "backup_b",
+        "at": "2026-11-02T00:40:08.955Z"
+      },
+      {
+        "phase": "post_backup_mfa_recovery",
+        "at": "2026-11-02T00:40:23.179Z"
+      }
+    ],
+    "errors": {
+      "page": 0,
+      "console": 1,
+      "expected_auth_rejection": 0,
+      "expected_network_during_owned_crash": 37
+    },
+    "crash": {
+      "ok": true,
+      "before_started": "2026-11-02T00:33:16.385337996Z",
+      "after_started": "2026-11-02T00:38:42.801866405Z",
+      "health_revision": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6"
+    },
+    "backup_a_snapshot_sha256": "37453a68f95360a505b55d5206aabb17892d0b2007137100ad345c5fac0580ed",
+    "backup_a": {
+      "ok": true,
+      "sha256": "1e96c7e080cbd1b621c32c974e9f91a81fd4cdd64f29df47fe996c58a2a20f29",
+      "bytes": 57468,
+      "status": {
+        "attempt_at": "2026-11-02T00:39:57+00:00",
+        "result": "ok",
+        "reason": null,
+        "last_success": {
+          "at": "2026-11-02T00:39:57+00:00",
+          "dump_sha256": "f68c3d9babb5b7c6167d3053b2d9262390147086ac3301855422ef2d4ec996ca",
+          "bytes": 57468
+        }
+      }
+    },
+    "backup_b_snapshot_sha256": "b302520fb1821a088457a24244b7611c72ee27d6e36ee2d8591d0bacb20c1b64",
+    "backup_b_financial": {
+      "available_minor": 30701,
+      "reserved_minor": 234,
+      "incoming_capacity_minor": 1234,
+      "house_minor": 300,
+      "conserved_minor": 31235,
+      "operations": 25,
+      "terminal_matches": 2,
+      "pot_minor": 0
+    },
+    "backup_b": {
+      "ok": true,
+      "sha256": "cbb862b6477e5c7ebbed7d768513b18c91f16d49394e7c5f86ed92b57e436afc",
+      "bytes": 57563,
+      "status": {
+        "attempt_at": "2026-11-02T00:40:20+00:00",
+        "result": "ok",
+        "reason": null,
+        "last_success": {
+          "at": "2026-11-02T00:40:19+00:00",
+          "dump_sha256": "73ad7e90a49dc1a0d4eab8ca034a8c429c1a9f481d1720fb4ef0a3f290f79c68",
+          "bytes": 57563
+        }
+      }
+    },
+    "ok": false,
+    "failed_phase": "post_backup_mfa_recovery",
+    "failure_code": "assembled_workflow_failed",
+    "finished_at": "2026-11-02T00:41:10.865Z",
+    "source_stopped": false
+  },
+  "continuation": {
+    "schema": "jm-staging-acceptance-continuation-v1",
+    "run_id": "a452318c-ee65-4fa2-b8bf-5f37aef87e74",
+    "kind": "same-run-continuation-after-proven-client-readiness-error",
+    "source_revision": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+    "image_id": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+    "image_config_digest": "sha256:b73a5579674956a07d416c3d22c0afb57f514806426698686b93a541104dced6",
+    "schema_sha256": "d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd",
+    "phase_history": [
+      {
+        "phase": "source_post_recovery_close",
+        "at": "2026-11-02T01:02:01.784Z"
+      },
+      {
+        "phase": "failed_backup_preserves_B",
+        "at": "2026-11-02T01:02:28.233Z"
+      },
+      {
+        "phase": "exact_image_restore",
+        "at": "2026-11-02T01:02:33.681Z"
+      },
+      {
+        "phase": "source_isolation_cleanup",
+        "at": "2026-11-02T01:05:01.778Z"
+      }
+    ],
+    "checks": {
+      "genuine_mfa_recovery_reenroll_old_material_denied": true,
+      "failed_backup_preserved_latest": true,
+      "source_isolation_and_exact_scoped_cleanup": true
+    },
+    "source_owner_browser_errors": {
+      "page": 0,
+      "console": 0
+    },
+    "original_execution_remains_failed": true,
+    "original_console_error_count": 1,
+    "started_at": "2026-11-02T01:01:49.930Z",
+    "source_stopped": true,
+    "checkpoint": {
+      "original_report_sha256": "20b77ecdad260179f9750311ecce75bcefb30412f354cdca70a4c590e63537cd",
+      "private_B_state_sha256": "8731e454050e0c477a822aa9792ed7479c6335aa4260da82a24b2019d9ceace1",
+      "normal_mfa_proof_sha256": "4a6caee1bbce959c7b08420f708b2fbfa791a4d368943f4ce4924582f38d944c",
+      "connected_logout_proof_sha256": "bdf57dd7034676ae792bb3dd4389da196d5bfea0672b7f08e3c22d342fd915e5",
+      "archive_sha256": "cbb862b6477e5c7ebbed7d768513b18c91f16d49394e7c5f86ed92b57e436afc",
+      "archive_bytes": 57563,
+      "source_mfa_version": 3,
+      "backup_mfa_version": 1,
+      "source_financial": {
+        "available_minor": 32169,
+        "reserved_minor": 0,
+        "incoming_capacity_minor": 0,
+        "house_minor": 300,
+        "conserved_minor": 32469,
+        "operations": 26,
+        "terminal_matches": 2,
+        "pot_minor": 0
+      },
+      "backup_financial": {
+        "available_minor": 30701,
+        "reserved_minor": 234,
+        "incoming_capacity_minor": 1234,
+        "house_minor": 300,
+        "conserved_minor": 31235,
+        "operations": 25,
+        "terminal_matches": 2,
+        "pot_minor": 0
+      }
+    },
+    "verified_prior_checks": {
+      "normal_registration_terms_confirmation_password_mfa": true,
+      "local_practice_error_reset_no_financial_effect": true,
+      "future_quotes_modes_ready_multitab": true,
+      "normal_settlement_reconnect_once": true,
+      "actual_owned_vm_crash_refund_waiting_release_no_conflict": true,
+      "payment_pending_late_failure_duplicate_once": true
+    },
+    "source_post_financial": {
+      "available_minor": 32169,
+      "reserved_minor": 0,
+      "incoming_capacity_minor": 0,
+      "house_minor": 300,
+      "conserved_minor": 32469,
+      "operations": 26,
+      "terminal_matches": 2,
+      "pot_minor": 0
+    },
+    "source_post_snapshot_sha256": "9987496f3c3e58f8477ef861f2fa9947136b4628e031491f2d7a352508269c99",
+    "source_post_aux_sha256": "a0c4991c946949e5688b0fa37e0401de3ba618d1d640caac8e0b47eb9f879ae7",
+    "failed_backup": {
+      "ok": true,
+      "sha256": "cbb862b6477e5c7ebbed7d768513b18c91f16d49394e7c5f86ed92b57e436afc",
+      "bytes": 57563,
+      "status": {
+        "attempt_at": "2026-11-02T01:02:30+00:00",
+        "result": "failed",
+        "reason": "database_scope_mismatch",
+        "last_success": {
+          "at": "2026-11-02T00:40:19+00:00",
+          "dump_sha256": "73ad7e90a49dc1a0d4eab8ca034a8c429c1a9f481d1720fb4ef0a3f290f79c68",
+          "bytes": 57563
+        }
+      }
+    },
+    "restore": {
+      "kind": "isolated-full-staging-restore",
+      "public_tls_browser": false,
+      "image_id": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+      "image_config_digest": "sha256:b73a5579674956a07d416c3d22c0afb57f514806426698686b93a541104dced6",
+      "preboot_snapshot_sha256": "b302520fb1821a088457a24244b7611c72ee27d6e36ee2d8591d0bacb20c1b64",
+      "preboot_aux_snapshot_sha256": "9608a8418caf1cc31c7adaea9962c474bc8be1975e8036e238a74e48254a2586",
+      "mfa_secret_roundtrip": true,
+      "pending_preserved": 2,
+      "backup": {
+        "ok": true,
+        "sha256": "cbb862b6477e5c7ebbed7d768513b18c91f16d49394e7c5f86ed92b57e436afc",
+        "bytes": 57563,
+        "status": {
+          "attempt_at": "2026-11-02T00:40:20+00:00",
+          "result": "ok",
+          "reason": null,
+          "last_success": {
+            "at": "2026-11-02T00:40:19+00:00",
+            "dump_sha256": "73ad7e90a49dc1a0d4eab8ca034a8c429c1a9f481d1720fb4ef0a3f290f79c68",
+            "bytes": 57563
+          }
+        }
+      },
+      "boot_preserved_terminal_and_pending_state": true,
+      "prior_sessions_valid": 3,
+      "fresh_password_and_authenticator": true,
+      "player_admin_denied": true,
+      "after_normal_reconciliation": {
+        "available_minor": 32169,
+        "reserved_minor": 0,
+        "incoming_capacity_minor": 0,
+        "house_minor": 300,
+        "conserved_minor": 32469,
+        "operations": 26,
+        "terminal_matches": 2,
+        "pot_minor": 0
+      },
+      "after_original_http_replays": {
+        "available_minor": 32169,
+        "reserved_minor": 0,
+        "incoming_capacity_minor": 0,
+        "house_minor": 300,
+        "conserved_minor": 32469,
+        "operations": 26,
+        "terminal_matches": 2,
+        "pot_minor": 0
+      },
+      "original_funding_credit_debit_replays": 3,
+      "normal_reconciliation_once": true,
+      "scoped_clone_cleanup": true
+    },
+    "removed_accounts": 6,
+    "retained_backup": "Exact tested B drill point with scoped dummy MFA/session/pending rows; later source cleanup is not in this older snapshot.",
+    "ok": true,
+    "finished_at": "2026-11-02T01:05:47.693Z"
+  },
+  "final_target": {
+    "schema": "jm-staging-final-acceptance-inventory-v1",
+    "at_epoch": 1793581560.1086621,
+    "counts": {
+      "users": 2,
+      "owners": 0,
+      "credentials": 0,
+      "wallets": 0,
+      "operations": 0,
+      "ledger": 0,
+      "mock_receipts": 0,
+      "rooms": 0,
+      "matches": 0,
+      "participations": 0,
+      "policy": {
+        "rooms": 2,
+        "min": 2,
+        "max": 12,
+        "entry_minor": 1000,
+        "fee_bps": 1500,
+        "rules": "fixture-rules-v1",
+        "competition": false,
+        "practice": false
+      }
+    },
+    "containers": {
+      "app": {
+        "id": "9334bca9708476b6f24d6be1a6ff60d06c4c9abefb9f4d1814a8b27c6d5f8c40",
+        "running": false,
+        "exit_code": 0,
+        "health": "unhealthy",
+        "loaded_image_id": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+        "selected_image": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+        "memory": 536870912,
+        "nano_cpus": 1000000000
+      },
+      "db": {
+        "id": "ceba4c0c90f59e910f9c4716f79b198365788d7c9b926fef8db38fbc8c3cea30",
+        "running": false,
+        "exit_code": 0,
+        "health": "unhealthy",
+        "loaded_image_id": "sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5",
+        "selected_image": "postgres:18.6-alpine@sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5",
+        "memory": 402653184,
+        "nano_cpus": 500000000
+      },
+      "gateway": {
+        "id": "e1b7edb3a91e2d458621f9df17c489a1870b156c5a9b035c4325d3b9554355d1",
+        "running": true,
+        "exit_code": 0,
+        "health": "healthy",
+        "loaded_image_id": "sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5",
+        "selected_image": "caddy:2.11.7-alpine@sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5",
+        "memory": 100663296,
+        "nano_cpus": 250000000
+      }
+    },
+    "backup": {
+      "bytes": 57563,
+      "sha256": "cbb862b6477e5c7ebbed7d768513b18c91f16d49394e7c5f86ed92b57e436afc",
+      "mode": "0o600"
+    },
+    "desktop_pids": {
+      "xrdp": "41177",
+      "xrdp-sesman": "41165",
+      "rustdesk": "38146"
+    },
+    "staging_flags": {
+      "ROOMS_FIXTURE_ENABLED": "true",
+      "GAME_RUNTIME_ENABLED": "true",
+      "BENCHMARK_ENABLED": "false",
+      "BENCHMARK_FIXTURES_ENABLED": "true"
+    },
+    "release_phase": "stopped",
+    "current_known_good": true,
+    "current_manifest": {
+      "archive_bytes": 46716992,
+      "archive_sha256": "0d4e379752419a8fb98b0355f5b77ff712574faf3351c83f7121f2279a670f8b",
+      "artifact_format": 1,
+      "buildkit_export_descriptor": {
+        "annotations": {
+          "org.opencontainers.image.created": "2026-11-01T22:28:56Z"
+        },
+        "digest": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "platform": {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        "size": 1241
+      },
+      "buildkit_export_digest": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+      "docker_descriptor": {
+        "annotations": {
+          "io.containerd.image.name": "docker.io/juegamuchachon/staging:22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+          "org.opencontainers.image.created": "2026-11-01T22:28:56Z",
+          "org.opencontainers.image.ref.name": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6"
+        },
+        "digest": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+        "mediaType": "application/vnd.oci.image.manifest.v1+json",
+        "size": 1241
+      },
+      "docker_image_id": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+      "docker_reported_repo_digests": [
+        "juegamuchachon/staging@sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09"
+      ],
+      "image_config_digest": "sha256:b73a5579674956a07d416c3d22c0afb57f514806426698686b93a541104dced6",
+      "image_config_media_type": "application/vnd.oci.image.config.v1+json",
+      "image_reference": "juegamuchachon/staging:22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+      "release_scope": "staging",
+      "schema_migrations": {
+        "20261101000001_create_catalog.exs": "48b3872013b2a3920ef1d9f994be7fca765f64b83b83f50b4b78f9cb9cd19b74",
+        "20261101174321_create_users_auth_tables.exs": "ee23a559e0a589e1fa4187d81b1151441cd92f8c3c52381783b7b12a357569d6",
+        "20261101174400_record_registration_declarations.exs": "b284e52e5debd38a58935916cfba7432868145b234037418981ee2954b9c3eaa",
+        "20261101180000_create_exact_wallets.exs": "acac804e35e16e3b65b8e813fb4cf54753a38b8dbf03f238d638fd5011517ed7",
+        "20261101190000_add_admin_mfa.exs": "39b1680f968d14856acf270825c32dccdf35ee1f45358936d3ff875d72b556a6",
+        "20261101200000_add_mfa_recovery_grants.exs": "68e02ecee7a567f0ce5e9ed79495f8ab24ba8e2ea7698ea66321a907e05163d1",
+        "20261101203000_create_waiting_rooms.exs": "00383da620f7b82495a30da92e84469bbe3c4b90f0863fc173580a409e7aa751",
+        "20261101210000_add_simulated_withdrawals.exs": "08bc34a38a64ea57974a6d8404fbb798cb7429ee290fa1993328e3af8dd0cf09",
+        "20261101210100_add_payment_retry_order.exs": "080f2f7df00525febe16d1796e1ff8050431e107095c579d7c1cdb9bb54c9ce5",
+        "20261101220000_add_room_readiness.exs": "30fbaf04edbc0d10a2ab1cf7ac5ac504cf3693bd4b486675d05fe89c5e769802",
+        "20261101230000_add_private_practice_availability.exs": "3b2804da2afcfd202fb58a6192cf5f6041aa755427599af183167eff541b18dc",
+        "20261102000000_add_game_runtime.exs": "6e82090a4c678817d57e1a630121fa0bbf327a28f4cd168ec4cc604bd4aca3e1",
+        "20261102030000_add_private_mock_transfer_receipts.exs": "dd225768a84383ec2d3f70656593be7150de8e77778b19b43ae1b8e2c3c6251c",
+        "20261102040000_add_once_only_settlement.exs": "4db5c1a424a12df3c90199555efac01f5bd78410bd5e3d3c194eeff6a6827c34",
+        "20261102043000_add_match_failure_recovery.exs": "c8f32f24ac448cbebddab7dff6276b58708374fbc9231d0ba353bbff42caba24",
+        "20261102050000_add_competitive_availability.exs": "5fe0771cad0869fe65256da44cb01e34fb461ddb1d0cfad3f006e07a8d129260"
+      },
+      "schema_sha256": "d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd",
+      "source_revision": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6"
+    },
+    "installed_config_sha256": {
+      "release.py": "bc3e25f3fe90e01cc7410d75bf49473306f45249eb5fa5c421be135187e7d084",
+      "Caddyfile": "9c619756df450938f3513fd4a56d863858b6429cc412fea181172a29f1a9518b"
+    },
+    "clone_containers_removed": true,
+    "clone_storage_removed": true,
+    "repo_only_read_only_database_inspection": true,
+    "full_second_application_started": false,
+    "exact_six_account_cleanup": true,
+    "baseline_preservation_passed": true,
+    "retained_backup_scope": "Tested B drill point including six dummy accounts/MFA/sessions and two pending payments; source cleanup occurred later.",
+    "run_id": "a452318c-ee65-4fa2-b8bf-5f37aef87e74",
+    "continuation_report_sha256": "5f8f12dfc57c7bfbc26bbfca94093bf98cea87a9cc68a04ebe8afa3cb3989df4"
+  },
+  "public_https_preflight": {
+    "host": "juegamuchachon-staging.duckdns.org",
+    "tls_version": "TLSv1.3",
+    "certificate_not_before": "Nov  1 17:48:56 2026 GMT",
+    "certificate_not_after": "Jan 30 17:48:55 2027 GMT",
+    "independent_access_status": 401,
+    "health": {
+      "status": "ok",
+      "revision": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+      "environment": "staging"
+    },
+    "catalog": "Spanish and simulation-only",
+    "local_assets_checked": 2,
+    "account_screen": "Spanish consent and secure host-only staging session",
+    "private_settings": "anonymous request rejected",
+    "development_mailbox": "not exposed",
+    "private_ports": {
+      "published_ports": {
+        "/juegamuchachon-staging-app-1": {},
+        "/juegamuchachon-staging-db-1": {}
+      },
+      "private_port_host_listeners": false,
+      "proxy_context": {
+        "configured_gateway": [
+          "10.250.17.2"
+        ],
+        "actual_gateway": "10.250.17.2",
+        "pinned_gateway": "10.250.17.2",
+        "internal": true,
+        "shared_networks": [
+          "juegamuchachon-staging_proxy"
+        ],
+        "database_on_proxy": false
+      }
+    },
+    "external_tcp_handshake_observations": {
+      "4000": "handshake completed",
+      "5432": "handshake completed",
+      "65534": "handshake completed"
+    },
+    "tcp_probe_limit": "A connected unused control port makes handshake-only exposure inference inconclusive.",
+    "external_mail_delivery": "deferred; not tested"
+  },
+  "normal_mfa_proof": {
+    "kind": "normal-MFA-current-state-and-logout-boundary-probe",
+    "run_id": "a452318c-ee65-4fa2-b8bf-5f37aef87e74",
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/users/log-in",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/users/log-in",
+        "status": 302
+      },
+      {
+        "method": "GET",
+        "path": "/admin",
+        "status": 302
+      },
+      {
+        "method": "GET",
+        "path": "/admin/mfa/challenge",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/admin/mfa/recovery",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/admin/mfa/recovery",
+        "status": 422
+      },
+      {
+        "method": "GET",
+        "path": "/admin",
+        "status": 302
+      },
+      {
+        "method": "GET",
+        "path": "/admin/mfa/challenge",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/admin/mfa/challenge",
+        "status": 422
+      },
+      {
+        "method": "POST",
+        "path": "/admin/mfa/challenge",
+        "status": 302
+      },
+      {
+        "method": "GET",
+        "path": "/admin",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/users/log-out",
+        "status": 404
+      },
+      {
+        "method": "GET",
+        "path": "/users/log-in",
+        "status": 200
+      }
+    ],
+    "failed_requests": [],
+    "console_statuses": [
+      422,
+      422,
+      404
+    ],
+    "old_recovery_code_denied": true,
+    "old_authenticator_denied": true,
+    "new_authenticator_accepted": true,
+    "logout_data_method": "delete",
+    "logout_csrf_present": true,
+    "after_exact_logout_email_readonly": true,
+    "after_exact_logout_signed_in_nav": 1,
+    "ok": true,
+    "finished_at": "2026-11-02T00:46:36.212Z"
+  },
+  "connected_logout_contrast": {
+    "kind": "connected-admin-logout-contrast",
+    "run_id": "a452318c-ee65-4fa2-b8bf-5f37aef87e74",
+    "logout_requests": [
+      {
+        "method": "POST",
+        "status": 302
+      }
+    ],
+    "admin_connected_before_logout": true,
+    "email_readonly": false,
+    "signed_in_nav": 0,
+    "ok": true,
+    "finished_at": "2026-11-02T00:49:41.748Z"
+  },
+  "approved_immutable_file_sha256": {
+    "report.json": "20b77ecdad260179f9750311ecce75bcefb30412f354cdca70a4c590e63537cd",
+    "backup-private.json": "8731e454050e0c477a822aa9792ed7479c6335aa4260da82a24b2019d9ceace1",
+    "mfa-normal-probe.json": "4a6caee1bbce959c7b08420f708b2fbfa791a4d368943f4ce4924582f38d944c",
+    "logout-ready-contrast.json": "bdf57dd7034676ae792bb3dd4389da196d5bfea0672b7f08e3c22d342fd915e5"
+  },
+  "source_ops_revision": "f84f0e4d16d170f882b4e36becc305fadbe5ce2c",
+  "source_ops_sha256": {
+    "deployment/acceptance/workflow.mjs": "eb471d6f37e30ff1d6c792bf97fcc9534c9c8358f9d7f7d12c076615a86ae357",
+    "deployment/acceptance/continue-after-mfa.mjs": "f42b69916fc8f50721299151e5b7c1c0ca09926f6d43263627485af46a101c94",
+    "deployment/acceptance/restore.mjs": "63a19d0cababe8a9502b88b2fe97dc6010ae000b919dff218e26ea1c035030aa",
+    "deployment/acceptance/bootstrap.mjs": "e1cf2f9b06d6fb6ac6859c235c8b591cb06327c2dca94a1061bacdb72ddc720f",
+    "deployment/acceptance/client.mjs": "1f3c33f31d7da0424e3b03c061f4cf1d1e43b4a2b5d00eeb5bd76dedebc76308",
+    "deployment/acceptance/remote.py": "75f46d41063dc21288760956642529bfa2323381f3c0e2ee1b6bece8ef37acaf",
+    "deployment/staging/verify.py": "d57fe4025dcb09f31cff511a30e7da964254c5cca2c7e130115d8693d7a54371"
+  },
+  "evidence_sha256": {
+    "report.json": "20b77ecdad260179f9750311ecce75bcefb30412f354cdca70a4c590e63537cd",
+    "continuation-report.json": "5f8f12dfc57c7bfbc26bbfca94093bf98cea87a9cc68a04ebe8afa3cb3989df4",
+    "mfa-normal-probe.json": "4a6caee1bbce959c7b08420f708b2fbfa791a4d368943f4ce4924582f38d944c",
+    "logout-ready-contrast.json": "bdf57dd7034676ae792bb3dd4389da196d5bfea0672b7f08e3c22d342fd915e5",
+    "final-target-receipt.json": "cdb0e5cb5deeccb83b41a2ba8d1b54842bae4bf8731b38822a08f1efe9bcd43c"
+  },
+  "acceptance_composed_after_diagnosed_harness_correction": true,
+  "original_execution_remains_failed": true,
+  "external_mail_delivery": "deferred",
+  "production": "inactive",
+  "limitations": [
+    "Private clone uses loopback HTTP, not public TLS browser.",
+    "Retained tested B contains six scoped dummy accounts/MFA/sessions and two pending payments; later source cleanup is not in that backup.",
+    "Original process keeps its diagnosed client GET404/console1 failure; separately guarded continuation passed without recreating games/funding/recovery."
+  ]
+}
