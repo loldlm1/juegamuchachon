@@ -6,7 +6,7 @@ Status: approved by the user for specification synthesis on 2026-11-01. The spec
 
 - A Spanish-language web platform for Venezuelan users, displaying bolívares only. The initial public production release and staging both use free, non-purchasable, nonredeemable **saldo de prueba**, with no cash-equivalent prizes and no later conversion to real money.
 - One custom-game catalog card initially; the game itself and its prize distribution are a subsequent design effort. Future original/licensed games can use the same platform contracts. Commercial N64/PS1 rights have not been established.
-- Email-confirmed accounts, versioned terms acceptance and an adult declaration, without collecting identity documents in this simulation release.
+- Email-confirmed accounts with one-time terms acceptance, retaining the actual version and timestamp without requiring a separate adult declaration.
 - Human-only competitive rooms. Platform bots exist only in browser-local practice, with no wallet, ranking or competitive-result effects.
 - Two competitive rooms by default, each supporting 2–12 participants. The admin can edit the room-count setting for later expansion; greater capacity must be validated before enabling it.
 - The first load-test workload is 24 active competitors plus 26 lobby users. This is a validation target, not measured capacity or a hardcoded global connection limit.
@@ -34,7 +34,7 @@ flowchart TB
 
 | Boundary | Responsibility |
 | --- | --- |
-| Accounts | Registration, confirmation, sessions, terms/adult declarations, roles and admin MFA |
+| Accounts | Registration, confirmation, sessions, one-time terms acceptance, roles and admin MFA |
 | Catalog | Game listing, categories, published game versions and mode availability |
 | Admission | Room slots, participant eligibility, one competitive participation per account and entry reservations |
 | Game execution | Authoritative state, validated inputs, bounded simulation and a terminal result |

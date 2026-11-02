@@ -18,7 +18,6 @@ defmodule Juegamuchachon.AccountsFixtures do
       email: unique_user_email(),
       username: unique_username(),
       accept_terms: true,
-      adult_declaration: true,
       terms_version: Accounts.User.terms_version()
     })
   end

@@ -70,15 +70,14 @@ test('the configured password owner genuinely onboards, confirms in its password
     await expect(page).toHaveURL(/\/users\/onboarding$/);
     await expect(page.getByRole('heading', { name: 'Completa tu cuenta' })).toBeVisible();
     await expect(page.getByLabel('Acepto los términos', { exact: true })).not.toBeChecked();
-    await expect(page.getByLabel('Declaro que tengo 18 años o más', { exact: true })).not.toBeChecked();
+    await expect(page.locator('#owner_onboarding_form input[type=checkbox]')).toHaveCount(1);
     const denied = await page.goto('/saldo');
     expect(denied?.status()).toBe(403);
     await page.goto('/users/onboarding');
     await page.getByLabel('Acepto los términos', { exact: true }).check();
-    await page.getByLabel('Declaro que tengo 18 años o más', { exact: true }).check();
     const [declarations] = await Promise.all([
       page.waitForResponse(response => response.url().endsWith('/users/onboarding') && response.request().method() === 'POST'),
-      page.getByRole('button', { name: 'Guardar declaraciones' }).click(),
+      page.getByRole('button', { name: 'Aceptar términos' }).click(),
     ]);
     expect(declarations.headers()['cache-control']).toContain('no-store');
     await expect(page.getByRole('heading', { name: 'Confirma tu correo' })).toBeVisible();

@@ -17,7 +17,6 @@ test('registration explains username conflicts and preserves the entered private
     await form.getByLabel('Nombre de usuario', { exact: true }).fill(name!.toUpperCase());
     await form.getByLabel('Correo electrónico', { exact: true }).fill(email);
     await form.getByLabel('Acepto los términos', { exact: true }).check();
-    await form.getByLabel('Declaro que tengo 18 años o más', { exact: true }).check();
     await form.getByRole('button', { name: 'Crear cuenta', exact: true }).click();
     await expect(form.locator('#registration_form')).toContainText('nombre de usuario ya está en uso');
     await expect(form.getByLabel('Correo electrónico', { exact: true })).toHaveValue(email);

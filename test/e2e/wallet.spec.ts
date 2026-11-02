@@ -17,7 +17,6 @@ test('a confirmed player recharges and sees a simulated withdrawal finish throug
   await page.getByLabel('Nombre de usuario', { exact: true }).fill(`player_${randomUUID().replaceAll('-', '').slice(0, 13)}`);
   await page.getByLabel('Correo electrónico', { exact: true }).fill(email);
   await page.getByLabel('Acepto los términos', { exact: true }).check();
-  await page.getByLabel('Declaro que tengo 18 años o más', { exact: true }).check();
   await page.getByRole('button', { name: 'Crear cuenta', exact: true }).click();
   await expect(page).toHaveURL(/\/users\/log-in$/);
   const mailbox = await page.context().newPage();

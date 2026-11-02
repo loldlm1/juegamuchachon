@@ -55,13 +55,12 @@ export async function bootstrap({browser,access,runId,operator,readManifest,stat
       const context=await actorContext(browser,access,{localFixture});contexts.push(context);
       const page=await context.newPage();pages.push(page);onPage(page);
       await page.goto('/users/register');await waitConnected(page);
-      await expect(page.locator('input[name="user[terms_version]"]')).toHaveValue('2026-11-01');
+      await expect(page.locator('input[name="user[terms_version]"]')).toHaveValue('2026-11-02');
       await expect(page.getByLabel('Acepto los términos',{exact:true})).not.toBeChecked();
-      await expect(page.getByLabel('Declaro que tengo 18 años o más',{exact:true})).not.toBeChecked();
+      await expect(page.locator('#registration_form input[type=checkbox]')).toHaveCount(1);
       await page.getByLabel('Nombre de usuario',{exact:true}).fill(`${actor.name}_${runId.replaceAll('-', '').slice(0,12)}`);
       await page.getByLabel('Correo electrónico',{exact:true}).fill(actor.email);
       await page.getByLabel('Acepto los términos',{exact:true}).check();
-      await page.getByLabel('Declaro que tengo 18 años o más',{exact:true}).check();
       await page.getByRole('button',{name:'Crear cuenta',exact:true}).click();
       await expect(page).toHaveURL(/\/users\/log-in$/);
       await expect(page.locator('a[href="/users/settings"]')).toHaveCount(0);

@@ -55,17 +55,9 @@ defmodule Juegamuchachon.Benchmarks.Verification do
       for name <- ~w(owner one two),
           do: Accounts.get_user_by_email("acceptance-#{name}-#{id}@example.test")
 
-    if Enum.all?(users, fn
-         %Accounts.User{
-           terms_version: version,
-           terms_accepted_at: accepted,
-           adult_declared_at: adult
-         } ->
-           version == Accounts.User.terms_version() and not is_nil(accepted) and not is_nil(adult)
-
-         _ ->
-           false
-       end), do: {:ok, users}, else: {:error, :missing_scoped_accounts}
+    if Enum.all?(users, &Accounts.User.declarations_complete?/1),
+      do: {:ok, users},
+      else: {:error, :missing_scoped_accounts}
   end
 
   defp perform(:verify_links, id, users) do

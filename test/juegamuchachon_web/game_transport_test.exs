@@ -22,6 +22,31 @@ defmodule JuegamuchachonWeb.GameTransportTest do
     assert html_response(response, 200) =~ "Partida de integración"
   end
 
+  test "an older terms version keeps frozen-roster HTTP and channel access", %{
+    conn: conn,
+    actors: [actor | _],
+    match: match
+  } do
+    user = Repo.update!(Ecto.Changeset.change(actor.user, terms_version: "2026-10-01"))
+
+    assert conn |> log_in_user(user) |> get("/partidas/#{match.id}") |> html_response(200) =~
+             "Partida"
+
+    {:ok, socket} =
+      Phoenix.ChannelTest.connect(GameSocket, %{},
+        connect_info: %{session: %{"user_token" => actor.token}}
+      )
+
+    assert {:ok, _, channel} =
+             subscribe_and_join(socket, JuegamuchachonWeb.GameChannel, "game:" <> match.id)
+
+    assert_reply Phoenix.ChannelTest.push(channel, "input", %{"seq" => 1, "action" => "right"}),
+                 :ok,
+                 %{"seq" => 1}
+
+    assert Repo.get!(Accounts.User, user.id).terms_version == "2026-10-01"
+  end
+
   test "public game and result labels expose usernames without private email fallbacks", %{
     conn: conn,
     actors: actors,
