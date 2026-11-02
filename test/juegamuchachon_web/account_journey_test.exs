@@ -15,6 +15,7 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
         Map.merge(
           %{
             "email" => email,
+            "username" => unique_username(),
             "accept_terms" => "true",
             "adult_declaration" => "true",
             "terms_version" => "2026-11-01"
@@ -235,6 +236,7 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
       render_submit(view, "save", %{
         "user" => %{
           "email" => email,
+          "username" => unique_username(),
           "accept_terms" => "true",
           "adult_declaration" => "true",
           "terms_version" => "2026-11-01"

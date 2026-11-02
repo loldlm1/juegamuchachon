@@ -1,6 +1,7 @@
 defmodule JuegamuchachonWeb.GameTransportTest do
   use JuegamuchachonWeb.ConnCase, async: false
   require Phoenix.ChannelTest
+  require Phoenix.LiveViewTest
   import Juegamuchachon.AccountsFixtures
   import Phoenix.ChannelTest, except: [connect: 2, connect: 3, push: 3]
   alias Juegamuchachon.{Accounts, Rooms, Repo, Games, GameRuntime}
@@ -19,6 +20,51 @@ defmodule JuegamuchachonWeb.GameTransportTest do
   } do
     response = conn |> log_in_user(actor.user) |> get("/partidas/#{match.id}")
     assert html_response(response, 200) =~ "Partida de integración"
+  end
+
+  test "public game and result labels expose usernames without private email fallbacks", %{
+    conn: conn,
+    actors: actors,
+    match: match
+  } do
+    [actor | _] = actors
+    response = conn |> log_in_user(actor.user) |> get("/partidas/#{match.id}")
+    html = html_response(response, 200)
+
+    for player <- actors do
+      assert html =~ player.user.username
+      refute html =~ player.user.email
+    end
+
+    {:ok, socket} =
+      Phoenix.ChannelTest.connect(GameSocket, %{},
+        connect_info: %{session: %{"user_token" => actor.token}}
+      )
+
+    {:ok, snapshot, _channel} =
+      subscribe_and_join(socket, JuegamuchachonWeb.GameChannel, "game:" <> match.id)
+
+    for player <- actors, do: refute(inspect(snapshot) =~ player.user.email)
+    Juegamuchachon.GameFixtures.Clock.advance(10_000)
+    {:ok, _} = GameRuntime.advance(match.id)
+
+    {:ok, _view, result} =
+      Phoenix.LiveViewTest.live(log_in_user(conn, actor.user), "/partidas/#{match.id}/resultado")
+
+    for player <- actors do
+      assert result =~ player.user.username
+      refute result =~ player.user.email
+    end
+
+    other = List.last(actors).user
+    Repo.update!(Ecto.Changeset.change(other, username: nil))
+
+    {:ok, _view, legacy_result} =
+      Phoenix.LiveViewTest.live(log_in_user(conn, actor.user), "/partidas/#{match.id}/resultado")
+
+    assert legacy_result =~ "Jugador"
+    refute legacy_result =~ other.email
+    refute legacy_result =~ "Participante #{other.id}"
   end
 
   test "game socket authenticates the existing cookie session without retaining credentials", %{
@@ -50,6 +96,14 @@ defmodule JuegamuchachonWeb.GameTransportTest do
     assert :error =
              Phoenix.ChannelTest.connect(GameSocket, %{},
                connect_info: %{session: %{"user_token" => token}}
+             )
+
+    legacy = user_fixture() |> then(&Repo.update!(Ecto.Changeset.change(&1, username: nil)))
+    legacy_token = Accounts.generate_user_session_token(legacy)
+
+    assert :error =
+             Phoenix.ChannelTest.connect(GameSocket, %{},
+               connect_info: %{session: %{"user_token" => legacy_token}}
              )
 
     assert :error =

@@ -4,6 +4,7 @@ defmodule Juegamuchachon.Accounts.User do
 
   schema "users" do
     field :email, :string
+    field :username, :string
     field :role, Ecto.Enum, values: [:player, :admin], default: :player
     field :password, :string, virtual: true, redact: true
     field :hashed_password, :string, redact: true
@@ -32,6 +33,35 @@ defmodule Juegamuchachon.Accounts.User do
 
   def eligible?(_), do: false
 
+  def username_complete?(%__MODULE__{username: username}), do: is_binary(username)
+  def username_complete?(_), do: false
+
+  def public_name(%__MODULE__{username: username}) when is_binary(username), do: username
+  def public_name(_), do: "Jugador"
+
+  def username_changeset(user, attrs) do
+    changeset =
+      user
+      |> cast(attrs, [:username])
+      |> validate_required([:username], message: "Elige un nombre de usuario")
+      |> validate_format(:username, ~r/\A[A-Za-z0-9_]{3,20}\z/,
+        message:
+          "El nombre de usuario debe tener entre 3 y 20 letras de la A a la Z, números o guiones bajos"
+      )
+      |> unique_constraint(:username, message: "Este nombre de usuario ya está en uso")
+      |> check_constraint(:username,
+        name: :users_username_format,
+        message:
+          "El nombre de usuario debe tener entre 3 y 20 letras de la A a la Z, números o guiones bajos"
+      )
+
+    if username_complete?(changeset.data) and get_change(changeset, :username) do
+      add_error(changeset, :username, "El nombre de usuario no se puede cambiar")
+    else
+      changeset
+    end
+  end
+
   def declarations_changeset(user, attrs) do
     changeset =
       user
@@ -57,6 +87,7 @@ defmodule Juegamuchachon.Accounts.User do
     changeset =
       user
       |> email_changeset(attrs, opts)
+      |> username_changeset(attrs)
       |> cast(attrs, [:accept_terms, :adult_declaration, :terms_version])
       |> validate_acceptance(:accept_terms, message: "Debes aceptar los términos")
       |> validate_acceptance(:adult_declaration,

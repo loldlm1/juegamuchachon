@@ -37,6 +37,11 @@ defmodule JuegamuchachonWeb.RoomController do
           |> put_flash(:info, message)
           |> redirect(to: if(action == :join, do: ~p"/salas/#{id}", else: ~p"/salas"))
 
+        {:error, :username_required} ->
+          conn
+          |> put_flash(:error, "Elige tu nombre de usuario para competir.")
+          |> redirect(to: ~p"/users/username")
+
         {:error, reason} ->
           conn |> put_flash(:error, error_message(reason)) |> redirect(to: ~p"/salas")
       end

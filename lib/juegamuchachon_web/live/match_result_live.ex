@@ -1,6 +1,6 @@
 defmodule JuegamuchachonWeb.MatchResultLive do
   use JuegamuchachonWeb, :live_view
-  alias Juegamuchachon.{Settlements, Money}
+  alias Juegamuchachon.{Settlements, Money, Games}
 
   def mount(%{"id" => id}, _session, socket) do
     case Settlements.result(socket.assigns.current_scope, id) do
@@ -8,7 +8,11 @@ defmodule JuegamuchachonWeb.MatchResultLive do
         if connected?(socket),
           do: Phoenix.PubSub.subscribe(Juegamuchachon.PubSub, "match:#{data.match.id}")
 
-        {:ok, socket |> assign(:match_id, data.match.id) |> assign(data)}
+        {:ok,
+         socket
+         |> assign(:match_id, data.match.id)
+         |> assign(data)
+         |> assign(:player_names, Games.public_roster(data.match.id))}
 
       _ ->
         {:ok, socket |> put_flash(:error, "Resultado no disponible.") |> redirect(to: ~p"/")}
@@ -33,6 +37,13 @@ defmodule JuegamuchachonWeb.MatchResultLive do
         <p>
           Simulación privada sin valor monetario. El reparto fixture-equal-v1 es una prueba de integración; no selecciona los premios del Juego público.
         </p>
+        <ul id="result-players" aria-label="Jugadores">
+          <li :for={player <- (@match.outcome || %{})["players"] || []}>
+            {@player_names[player["user_id"]] || "Jugador"}: puesto {player["rank"]}, puntos {player[
+              "score"
+            ]}
+          </li>
+        </ul>
         <p id="result-status" role="status">{status(@match)}</p>
         <dl class="grid grid-cols-2 gap-4">
           <div>

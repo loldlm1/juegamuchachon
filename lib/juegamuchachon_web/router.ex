@@ -119,6 +119,8 @@ defmodule JuegamuchachonWeb.Router do
 
   scope "/", JuegamuchachonWeb do
     pipe_through [:browser, :require_authenticated_user]
+    get "/users/username", UsernameController, :new
+    post "/users/username", UsernameController, :update
     get "/users/onboarding", OwnerOnboardingController, :new
     post "/users/onboarding", OwnerOnboardingController, :update
   end
