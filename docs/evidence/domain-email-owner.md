@@ -71,3 +71,8 @@ Executed read-only strict-host-key SSH probes against `82.39.186.45` before depl
 - The advertised Gmail connector returns an unknown-tool error at runtime. No inbox was searched or read through it. A later approved-inbox receipt check must use an available authorized path and keep message tokens/links private.
 
 Next target action: provider enables outbound 587, then repeat reachability from the VPS/new app network, verify Gmail authentication and actual received staging account mail on the new identifiable image. #24 acceptance remains gated by #23; production is unchanged.
+
+
+## Fake-mail staging continuation — approved 2026-11-02
+
+The owner approved the amendment in the canonical plan. SMTP delivery remains NOT VERIFIED and #23 remains open, but no longer blocks #24 or fake-mail staging QA. This continuation starts at `a94b259d398c82230865d0614f3d077915435e0f` with a clean integration tree. Prior bases and executed results are preserved. New RED/GREEN, coverage, security and exact-image target results will be recorded here as executed; no new check is claimed yet.
