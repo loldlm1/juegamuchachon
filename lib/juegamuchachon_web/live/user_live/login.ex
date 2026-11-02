@@ -132,7 +132,8 @@ defmodule JuegamuchachonWeb.UserLive.Login do
 
     info =
       "Si tu correo está registrado, puedes recibir un enlace para acceder o recuperar tu cuenta. " <>
-        "Si no llega, vuelve a intentarlo más tarde."
+        "Si no llega, vuelve a intentarlo más tarde. " <>
+        "Espera al menos un minuto antes de solicitar otro enlace; también hay límites por hora y por día."
 
     {:noreply,
      socket

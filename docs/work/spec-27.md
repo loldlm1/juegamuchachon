@@ -4,14 +4,14 @@
 | --- | --- |
 | Objective and selected scope | Implement [spec #27](https://github.com/loldlm1/juegamuchachon/issues/27) and all [17 tickets #28–#44](../tickets/manual-qa-improvements/README.md) on one integration branch. Real cash integration, production activation and final branding remain excluded. |
 | Approved decisions | Owner-approved [specification](../specs/manual-qa-improvements.md), [discussion](../plans/manual-qa-improvements-discussion.md), glossary and ADRs 0007/0008; public HTTP/LiveView/Channel journeys with PostgreSQL, browser behavior tests and separate bounded staging mail receipt evidence. |
-| Authorization | Owner explicitly invoked `mattpocock-skills:implement-spec` on 2026-11-02. The installed `/home/loldlm/.codex/workflow/execute.md` hybrid contract authorizes routine task commits, integration merges, task pushes, issue progress and one draft PR in `loldlm1/juegamuchachon`. Owner subsequently explicitly requested a quick standalone SMTP check via VPS/SSH; connection/authentication completed and one test-message recipient selection is pending. This does not enable application-wide SMTP or authorize deployment, final main merge, release or production activation. No extra ECC checkpoint commits selected. |
+| Authorization | Owner explicitly invoked `mattpocock-skills:implement-spec` on 2026-11-02. The installed `/home/loldlm/.codex/workflow/execute.md` hybrid contract authorizes routine task commits, integration merges, task pushes, issue progress and one draft PR in `loldlm1/juegamuchachon`. Owner subsequently authorized a standalone VPS SMTP check and one message to the selected owner mailbox, then confirmed Inbox receipt and instructed continuing the existing plan. No application-wide SMTP, deployment, final main merge, release or production activation grant follows. No extra ECC checkpoint commits selected. |
 | Review baseline | `main` at immutable `b5bc1a71aa07b14b25e27c3c21aa9a723c643c8c`; local and remote main matched at startup. |
-| Working pointers | Integration `spec/27-manual-qa-improvements` in the main checkout. Active workers `worker/spec27-issue28` and `worker/spec27-issue31` in corresponding `/tmp/jm-spec27-issue<N>` worktrees. No PR yet; open one after first ticket integration. Historical unrelated worktrees are preserved. [Startup issue progress](https://github.com/loldlm1/juegamuchachon/issues/27#issuecomment-6588502374). |
+| Working pointers | Integration `spec/27-manual-qa-improvements` in the main checkout; [draft PR #45](https://github.com/loldlm1/juegamuchachon/pull/45). Active #30 worker and next #29 worker use `worker/spec27-issue<N>` in `/tmp/jm-spec27-issue<N>`; #28/#31 worktrees retained pending safe cleanup. Historical unrelated worktrees preserved. [Startup issue progress](https://github.com/loldlm1/juegamuchachon/issues/27#issuecomment-6588502374). |
 | Phase | Implementation under the installed hybrid execution contract. |
 | Integration and validation evidence | Startup reconciliation verified all 17 live ticket body hashes/titles and 19 blocker edges against the approved manifest; no pre-existing ticket comments or open PR. Planning committed at `2cb33d4`. At that unchanged application baseline, `MIX_TEST_PARTITION=spec27_base ERL_FLAGS='+S 4:4' bin/mix-local test --cover` passed: 458 tests, 0 failures, 85.13% total coverage (80% gate). Worker evidence will be linked below; no target receipt or deployment evidence yet. |
 | Blockers | No initial local implementation blocker. #44 requires actual bounded staging receipt evidence on the final artifact under separately applicable operational authorization; fake/local tests cannot replace it. |
 | Amendment | None. |
-| Next action | Implement #28 durable account-mail control and #31 public usernames in isolated worktrees, using ECC TDD and focused security checks. |
+| Next action | Implement #29 dedicated email verification on the integrated durable-mail path, while #30 completes one-time terms. |
 
 ## Ticket state
 
@@ -19,10 +19,10 @@ Dependencies are satisfied for execution only after prerequisite code is integra
 
 | Ticket | State | Integration and evidence |
 | --- | --- | --- |
-| #28 | Implementing | Durable account mail |
-| #29 | Pending #28 | Verification and unverified practice |
-| #30 | Pending | One-time terms |
-| #31 | Implementing | Public usernames |
+| #28 | Integrated and locally verified | `70ebc5d`; [worker evidence](spec27/issue-28.md), [independent merge review](spec27/merge-28.md). Merged 161 tests, compiler/formatter pass; worker browser 4/4 and admission coverage 100%. |
+| #29 | Unblocked; selected next | Verification and unverified practice |
+| #30 | Implementing | One-time terms |
+| #31 | Integrated and locally verified | `d68fd80`; [worker evidence](spec27/issue-31.md), [independent merge review](spec27/merge-31.md). Merged 157 tests, compile/format pass; worker 7 browser tests pass. Stale login email-label assertions corrected and passing in #28's merged 161-test run. |
 | #32 | Pending #29, #31 | Password reset and legacy setup |
 | #33 | Pending #30, #32 | Registration and login cutover |
 | #34 | Pending | Spanish mobile interface |
@@ -43,4 +43,6 @@ Workers record concise actual RED/GREEN, commands, outcomes, coverage/gaps and s
 
 ## Standalone SMTP preflight
 
-At the owner's explicit request, a strict-host-key SSH probe from the staging VPS on 2026-11-02 reached `smtp.gmail.com:587`, negotiated certificate/hostname-verified TLS 1.3 and authenticated successfully (SMTP 235). [Redacted receipt](spec27/smtp-preflight.json). Zero messages were sent by this probe; the staging app remains in fake mode, with no configuration/deployment changes. A single test message awaits an explicit recipient because the configured allowlist is empty. The Gmail connector was unavailable (unknown tool). This proves current host connectivity and staging credentials, not final-build account mail, production activation, inbox placement or permanent delivery reliability. #44 retains its separate required target evidence.
+At the owner's explicit request, a strict-host-key SSH probe from the staging VPS on 2026-11-02 reached `smtp.gmail.com:587`, negotiated certificate/hostname-verified TLS 1.3 and authenticated successfully (SMTP 235). [Authentication receipt](spec27/smtp-preflight.json). After the owner selected the receiver, exactly one plain-text message was submitted (SMTP 250) and the owner confirmed it arrived in Inbox. [Message receipt](spec27/smtp-message-preflight.json). An initial command source-quoting failure was reconciled as a parse error before SMTP execution, then corrected; it did not cause a duplicate message.
+
+Live read-only inspection confirmed the staging app is running source `1c2fb9cb1205faafeb9d2952ce34906c2ff7228d`, with both configured/runtime fake mail and its mail-egress network present. No app configuration/deployment changed. The Gmail connector was unavailable, so receipt placement is explicitly owner-reported; authentication headers were not inspected. This establishes current host connectivity, staging credentials and this bounded delivery, not final-build account mail, production activation or permanent delivery reliability. #44 retains its separate required final-artifact evidence. The approved one-time verification policy is unchanged.

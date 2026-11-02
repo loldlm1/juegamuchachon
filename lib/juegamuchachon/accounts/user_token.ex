@@ -166,6 +166,16 @@ defmodule Juegamuchachon.Accounts.UserToken do
     end
   end
 
+  @doc "Expired legacy email credentials only; session and unrelated purposes are preserved."
+  def expired_email_tokens_query do
+    from token in UserToken,
+      where:
+        (token.context == "login" and
+           token.inserted_at <= ago(^@magic_link_validity_in_minutes, "minute")) or
+          (like(token.context, "change:%") and
+             token.inserted_at <= ago(^@change_email_validity_in_days, "day"))
+  end
+
   defp by_token_and_context_query(token, context) do
     from UserToken, where: [token: ^token, context: ^context]
   end
