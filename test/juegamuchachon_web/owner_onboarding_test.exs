@@ -118,7 +118,6 @@ defmodule JuegamuchachonWeb.OwnerOnboardingTest do
       post(recycle(signed_in), "/users/onboarding", %{
         "user" => %{
           "accept_terms" => "true",
-          "adult_declaration" => "true",
           "terms_version" => User.terms_version()
         }
       })
