@@ -76,4 +76,17 @@ defmodule Juegamuchachon.Mail.ConfigurationTest do
 
     assert_raise ArgumentError, fn -> build(:dev, @smtp) end
   end
+
+  test "reserved example domains and every subdomain cannot be real recipients" do
+    for domain <- ~w(example.com example.net example.org), prefix <- ["", "sub.", "deep.sub."] do
+      address = "fixture@#{prefix}#{domain}"
+      refute Configuration.real_recipient?(address)
+
+      assert_raise ArgumentError, fn ->
+        build(:staging, Map.put(@smtp, "SMTP_RECIPIENT_ALLOWLIST", address))
+      end
+    end
+
+    assert Configuration.real_recipient?("owner@examplemail.com")
+  end
 end

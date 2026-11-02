@@ -28,7 +28,8 @@ defmodule Juegamuchachon.Mail.Configuration do
     if address?(address) do
       [_, domain] = String.split(String.downcase(address), "@", parts: 2)
 
-      domain not in @reserved_domains and String.contains?(domain, ".") and
+      not Enum.any?(@reserved_domains, &(domain == &1 or String.ends_with?(domain, "." <> &1))) and
+        String.contains?(domain, ".") and
         not Enum.any?(~w(.test .invalid .example .localhost), &String.ends_with?(domain, &1))
     else
       false
