@@ -8,7 +8,7 @@ Follow-up review base: `c9e6f69348cfbacba63d3eb9d9d4c73d72b7a673`. Original foun
 
 | Ticket | Guarantee | Local verification | Target acceptance |
 | --- | --- | --- | --- |
-| #23 | Configurable fake/Gmail delivery; private verified TLS credentials; recoverable delivery errors; isolated automated mail; actual received staging account mail | Ops slice integrated; application TDD in progress | Blocked by provider SMTP access before new-image inbox checks |
+| #23 | Configurable fake/Gmail delivery; private verified TLS credentials; recoverable delivery errors; isolated automated mail; actual received staging account mail | Integrated; 418/418 at 85.43%, browser 4/4, ops affected 8/8, immutable local compatibility passed | Blocked by provider SMTP access; new image prepared, not deployed |
 | #24 | Confirmed owner promotion through a release-safe operation; remembered fixed fourteen-day admin grant; correct renewal/logout/recovery/revocation | Pending #23 and TDD | Pending real confirmed-owner/MFA journey |
 | #25 | Automatic staging after merges and approved production promotion | Excluded | Deferred |
 
@@ -20,10 +20,17 @@ Checkpoint commits are completed green slices under the existing local workflow;
 | --- | --- | --- | --- |
 | Explicit fake defaults, restore-fixture isolation and app-only outbound mail topology | `python3 -m unittest discover -s test/operations -p test_staging_mail.py -v`: 6 tests failed for missing behavior, including `AssertionError: None != 'fake'`; an earlier module-import error is excluded from RED | Initial 6/6, refined 8/8 in worker; 8/8 rerun on integration in 1.682s | Worker `cdbda503381ae4718170bdaaec94fb5e559a4d5c`, integrated `f695fe1`; unchanged private app/DB ports and exact proxy trust |
 | Reject database external-network leakage in target verifier | Same focused command: 8 tests, 2 failures because invalid database topology was accepted | Same command: 8/8 passed after validation fix | Negative network/privacy regressions are exercised; no firewall policy was changed |
+| Runtime mail modes, staging recipient policy, secure transport and configured sender | Configuration/SMTP target 0/12 before implementation; notifier target 0/1 ignored configured sender | Matching targets green, then all 418 integrated tests pass | `test/juegamuchachon/mail/` includes actual loopback protocol checks; fake/Test isolation and fixed configuration errors retained |
+| Account delivery failures remain recoverable and truthful | Registration MatchError on failed send, settings success claim and guaranteed public-login receipt text; UI target 0/3 | Final affected target 67/67; integrated full suite includes final refinements | `test/juegamuchachon_web/mail_delivery_failure_test.exs`; existing register/login/settings tests retained |
+| Blocked transport and abandoned callers cannot leave unbounded workers | Caller-exit test received no worker DOWN within its controlled deadline | Focused SMTP target 9/9 after integration | Independent timer, monitored sensitive worker, bounded cleanup, no automatic retry; SMTP without STARTTLS and invalid/untrusted TLS cannot send AUTH |
+| Public login does not disclose existence through new SMTP latency | Controlled 100 ms case returned in 61 ms, below the 90 ms lower assertion; expired absolute deadline still attempted delivery | Same timing/deadline targets pass | One shared deadline covers lookup, delivery and response padding; fake/Test paths stay fast; no background queue added |
+| Failed-send cleanup tolerates a concurrently consumed token | `token_failure_test.exs`: Ecto.StaleEntryError when freshly inserted row disappeared before failed delivery returned | Same test green; root full suite passes | Delete only the inserted ID, tolerate zero rows, retain older successful links |
+| A failed email-change resend does not retain an earlier success flash | Repeated settings submission left old success text; UI target 4/5 passed | Final affected target 67/67 passes | Clear opposing flash while preserving the account and normal retry behavior |
+| Reserved fixture descendants cannot enter real transport | `fixture@sub.example.com` incorrectly passed the real-recipient policy | Configuration plus SMTP targets 15/15, then root full suite 418/418 | Exact reserved domains and their descendants rejected in configuration/transport policy |
 
 Worker reports: `/tmp/juegamuchachon-mail-ops-evidence.md` and its actual RED/GREEN logs. Broader native operations: `python3 -m unittest discover -s test/operations -v` — 76/76 in 140.106s, including isolated real PostgreSQL/backup/proxy/release checks; the final narrow DB-verifier refinement was subsequently rerun in the focused 8/8 target. Syntax and diff checks passed. Operations coverage is reported separately: generator 97%, new isolation validator 14/14 executable lines, entire existing external verifier 30%, combined selected tools 45%. This does not meet an 80% whole-tools claim and is not substituted for measured application coverage.
 
-Application worker has executed intended RED targets for missing runtime/transport behavior, registration delivery failure, settings false success, public-login wording and configured sender. Same-target GREEN and full integration evidence will be recorded after its code is committed and integrated.
+Application worker commits `4b86f80` and `70ef871` are integrated as `c1da70e` and `f183f9c`. Detailed actual command logs are indexed by `/tmp/followup-mail-report.md`; sensitive real credentials were never available to the worker. No automatic RED checkpoint commits were created; completed green slices and their preserved RED/GREEN history follow the agreed local workflow.
 
 ## Verification and known gaps
 
@@ -31,7 +38,23 @@ Package-manager detector: native installed ECC helper selected npm from `package
 
 Baseline command: `bin/mix-local test test/juegamuchachon_web/live/user_live/registration_test.exs test/juegamuchachon_web/deployment_configuration_test.exs` — 16 passed in 2.1 seconds before production changes. This is environment/regression preflight, not RED evidence for the new mail behavior.
 
-Application coverage, dependency/security checks, independent diff review and new-image target acceptance remain pending. Private credentials are present in ignored local configuration; availability and shape do not establish Gmail authentication or receipt. No production operation, public mailbox, paid service or deployment automation is authorized by this follow-up.
+Final integrated command `bin/mix-local test --cover` passed 418/418 at **85.43%** overall coverage, against the unchanged 80% application gate, in 227.2 seconds. Mail configuration is 100%, SMTP 88.89%, Accounts 98.21% and the affected UserLive views 100%. Browser command `npm run test:e2e -- test/e2e/account.spec.ts test/e2e/catalog.spec.ts` passed 4/4 in 2.7 minutes using isolated fake mail. Application compile with warnings-as-errors, format check, Hex advisory audit and diff checks passed; npm audit reports zero vulnerabilities. No separate project type-checker is configured. Supplied private values were checked against the committed diff without displaying them.
+
+The first integrated coverage attempt was **415/418**, with three real-loopback tests failing before connecting. This was diagnosed as a stale local Swoosh MIME helper compiled before optional `gen_smtp` existed, yielding `BadMapError` with the newer MIME parameter shape. It is an environment-cache failure, not new behavioral RED evidence. `MIX_ENV=test bin/mix-local deps.compile swoosh --force` repaired that cache; the unchanged SMTP tests passed 9/9 and the unchanged full suite passed 418/418. No test was skipped, weakened or relabeled to hide the original failure.
+
+Independent security review found one reserved-subdomain exclusion gap; it was reproduced and fixed. No remaining concrete code finding was identified in the reviewed mail scope. Synthetic loopback TLS fixtures are deliberately test-only and excluded from the release build context. Actual new-image staging acceptance remains pending. No production operation, public mailbox, paid service or deployment automation is authorized by this follow-up.
+
+## Prepared release and local immutable-image compatibility
+
+[Release receipt](domain-email-owner-release.json) records the complete manifest and actual local rehearsal. The off-host build succeeded from clean committed source `f183f9c2ef3dddd418fb15a464a226160f634453`:
+
+- Image/manifest identity `sha256:c941983f35c08570fe18d624c4a216229b5c856e1b96d4ce513f7717695c4f59`; distinct OCI configuration digest `sha256:cad1bfb389c1ab359f204a0059153b4be512218f16a51f4e1face7afb757ccb5`.
+- Compressed archive 46,821,067 bytes, SHA256 `f0bea39ee4192e57e0b881080fadeec4a249599fab8ba4eaeaf86d17f75e675c`. Sixteen unchanged migrations, schema fingerprint `d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd`.
+- Actual local old `22ad261` → new `f183f9c` → old `22ad261` checks passed on one uniquely owned, internal-only, temporary PostgreSQL database. They used public contexts, fake mail and synthetic private accounts, without starting the application supervisor or exposing ports.
+- Old passwords/MFA/session state remained valid in the new image. New password/session revocation, fresh MFA and original-ID recharge/withdrawal replay remained correct after rollback. New-era auth/financial fingerprints matched rollback exactly; the final fixture had two users, one wallet, four operations and eight balanced ledger rows. No fixture resources remain running.
+- The actual new image's SMTP MIME helper encoded synthetic text successfully, independently of the repaired host cache. This was encoding only; no SMTP message was sent. Public HTTPS/browser, real Gmail inbox receipt and staging installation are not proved by this local rehearsal.
+
+The prepared image has not been installed or activated on the VPS. Its receipt is not staging acceptance and does not authorize production promotion.
 
 ## Target and credential preflight
 

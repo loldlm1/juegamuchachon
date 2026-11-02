@@ -1,0 +1,270 @@
+{
+  "schema": "jm-email-owner-release-v1",
+  "recorded_at": "2026-11-02T13:08:18.839461+00:00",
+  "scope": "issue-23-local-build-and-compatibility; target SMTP pending; issue24 not started",
+  "build": {
+    "artifact_format": 1,
+    "release_scope": "staging",
+    "source_revision": "f183f9c2ef3dddd418fb15a464a226160f634453",
+    "image_reference": "juegamuchachon/staging:f183f9c2ef3dddd418fb15a464a226160f634453",
+    "docker_image_id": "sha256:c941983f35c08570fe18d624c4a216229b5c856e1b96d4ce513f7717695c4f59",
+    "docker_descriptor": {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:c941983f35c08570fe18d624c4a216229b5c856e1b96d4ce513f7717695c4f59",
+      "size": 1241,
+      "annotations": {
+        "io.containerd.image.name": "docker.io/juegamuchachon/staging:f183f9c2ef3dddd418fb15a464a226160f634453",
+        "org.opencontainers.image.created": "2026-11-02T13:02:03Z",
+        "org.opencontainers.image.ref.name": "f183f9c2ef3dddd418fb15a464a226160f634453"
+      }
+    },
+    "buildkit_export_digest": "sha256:c941983f35c08570fe18d624c4a216229b5c856e1b96d4ce513f7717695c4f59",
+    "buildkit_export_descriptor": {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:c941983f35c08570fe18d624c4a216229b5c856e1b96d4ce513f7717695c4f59",
+      "size": 1241,
+      "annotations": {
+        "org.opencontainers.image.created": "2026-11-02T13:02:03Z"
+      },
+      "platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      }
+    },
+    "image_config_digest": "sha256:cad1bfb389c1ab359f204a0059153b4be512218f16a51f4e1face7afb757ccb5",
+    "image_config_media_type": "application/vnd.oci.image.config.v1+json",
+    "docker_reported_repo_digests": [
+      "juegamuchachon/staging@sha256:c941983f35c08570fe18d624c4a216229b5c856e1b96d4ce513f7717695c4f59"
+    ],
+    "archive_sha256": "f0bea39ee4192e57e0b881080fadeec4a249599fab8ba4eaeaf86d17f75e675c",
+    "archive_bytes": 46821067,
+    "schema_migrations": {
+      "20261101000001_create_catalog.exs": "48b3872013b2a3920ef1d9f994be7fca765f64b83b83f50b4b78f9cb9cd19b74",
+      "20261101174321_create_users_auth_tables.exs": "ee23a559e0a589e1fa4187d81b1151441cd92f8c3c52381783b7b12a357569d6",
+      "20261101174400_record_registration_declarations.exs": "b284e52e5debd38a58935916cfba7432868145b234037418981ee2954b9c3eaa",
+      "20261101180000_create_exact_wallets.exs": "acac804e35e16e3b65b8e813fb4cf54753a38b8dbf03f238d638fd5011517ed7",
+      "20261101190000_add_admin_mfa.exs": "39b1680f968d14856acf270825c32dccdf35ee1f45358936d3ff875d72b556a6",
+      "20261101200000_add_mfa_recovery_grants.exs": "68e02ecee7a567f0ce5e9ed79495f8ab24ba8e2ea7698ea66321a907e05163d1",
+      "20261101203000_create_waiting_rooms.exs": "00383da620f7b82495a30da92e84469bbe3c4b90f0863fc173580a409e7aa751",
+      "20261101210000_add_simulated_withdrawals.exs": "08bc34a38a64ea57974a6d8404fbb798cb7429ee290fa1993328e3af8dd0cf09",
+      "20261101210100_add_payment_retry_order.exs": "080f2f7df00525febe16d1796e1ff8050431e107095c579d7c1cdb9bb54c9ce5",
+      "20261101220000_add_room_readiness.exs": "30fbaf04edbc0d10a2ab1cf7ac5ac504cf3693bd4b486675d05fe89c5e769802",
+      "20261101230000_add_private_practice_availability.exs": "3b2804da2afcfd202fb58a6192cf5f6041aa755427599af183167eff541b18dc",
+      "20261102000000_add_game_runtime.exs": "6e82090a4c678817d57e1a630121fa0bbf327a28f4cd168ec4cc604bd4aca3e1",
+      "20261102030000_add_private_mock_transfer_receipts.exs": "dd225768a84383ec2d3f70656593be7150de8e77778b19b43ae1b8e2c3c6251c",
+      "20261102040000_add_once_only_settlement.exs": "4db5c1a424a12df3c90199555efac01f5bd78410bd5e3d3c194eeff6a6827c34",
+      "20261102043000_add_match_failure_recovery.exs": "c8f32f24ac448cbebddab7dff6276b58708374fbc9231d0ba353bbff42caba24",
+      "20261102050000_add_competitive_availability.exs": "5fe0771cad0869fe65256da44cb01e34fb461ddb1d0cfad3f006e07a8d129260"
+    },
+    "schema_sha256": "d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd"
+  },
+  "local_compatibility": {
+    "environment": "staging",
+    "source_revisions": [
+      "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+      "f183f9c2ef3dddd418fb15a464a226160f634453"
+    ],
+    "schema_sha256": "d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd",
+    "checks": {
+      "auth_mfa": true,
+      "financial_replay": true,
+      "schema_data": true
+    },
+    "scope": "local-immutable-images-public-contexts-fake-mail",
+    "public_https_browser_or_smtp": false,
+    "application_supervisor_started": false,
+    "accepted_floor": "1849c2d5c05f9e1fa82e2974ec02a5aea7127bd3",
+    "phases": [
+      {
+        "action": "seed",
+        "source_revision": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+        "image_id": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+        "elapsed_seconds": 14.552,
+        "snapshot": {
+          "auth_sha256": "86e57fe222a74ea7f8de3d7016b31b2e62887cc80b53b70f8a653f14f349e96e",
+          "financial_sha256": "04cdef32a4703db41f509c113131ec09ea649c3f7d011f2d3b03685df5a4468b",
+          "ledger_count": 2,
+          "operation_count": 1,
+          "user_count": 2,
+          "versions": [
+            "20261101000001",
+            "20261101174321",
+            "20261101174400",
+            "20261101180000",
+            "20261101190000",
+            "20261101200000",
+            "20261101203000",
+            "20261101210000",
+            "20261101210100",
+            "20261101220000",
+            "20261101230000",
+            "20261102000000",
+            "20261102030000",
+            "20261102040000",
+            "20261102043000",
+            "20261102050000"
+          ],
+          "wallet_count": 1
+        }
+      },
+      {
+        "action": "forward",
+        "source_revision": "f183f9c2ef3dddd418fb15a464a226160f634453",
+        "image_id": "sha256:c941983f35c08570fe18d624c4a216229b5c856e1b96d4ce513f7717695c4f59",
+        "elapsed_seconds": 26.948,
+        "snapshot": {
+          "auth_sha256": "b10ae7a19873e719ef09a635991e66ec3c4a0883e474042a200bae366d514d27",
+          "financial_sha256": "b9a2c348d7ceb01887aef726218c605ea86ccc49d8b498efce82e475c9eeee44",
+          "ledger_count": 8,
+          "operation_count": 4,
+          "user_count": 2,
+          "versions": [
+            "20261101000001",
+            "20261101174321",
+            "20261101174400",
+            "20261101180000",
+            "20261101190000",
+            "20261101200000",
+            "20261101203000",
+            "20261101210000",
+            "20261101210100",
+            "20261101220000",
+            "20261101230000",
+            "20261102000000",
+            "20261102030000",
+            "20261102040000",
+            "20261102043000",
+            "20261102050000"
+          ],
+          "wallet_count": 1
+        }
+      },
+      {
+        "action": "rollback",
+        "source_revision": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+        "image_id": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+        "elapsed_seconds": 8.488,
+        "snapshot": {
+          "auth_sha256": "b10ae7a19873e719ef09a635991e66ec3c4a0883e474042a200bae366d514d27",
+          "financial_sha256": "b9a2c348d7ceb01887aef726218c605ea86ccc49d8b498efce82e475c9eeee44",
+          "ledger_count": 8,
+          "operation_count": 4,
+          "user_count": 2,
+          "versions": [
+            "20261101000001",
+            "20261101174321",
+            "20261101174400",
+            "20261101180000",
+            "20261101190000",
+            "20261101200000",
+            "20261101203000",
+            "20261101210000",
+            "20261101210100",
+            "20261101220000",
+            "20261101230000",
+            "20261102000000",
+            "20261102030000",
+            "20261102040000",
+            "20261102043000",
+            "20261102050000"
+          ],
+          "wallet_count": 1
+        }
+      }
+    ],
+    "loaded_metadata": [
+      {
+        "id": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+        "descriptor": {
+          "annotations": {
+            "io.containerd.image.name": "docker.io/juegamuchachon/staging:22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+            "org.opencontainers.image.created": "2026-11-01T22:28:56Z",
+            "org.opencontainers.image.ref.name": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6"
+          },
+          "digest": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+          "mediaType": "application/vnd.oci.image.manifest.v1+json",
+          "size": 1241
+        },
+        "labels": {
+          "io.juegamuchachon.release-scope": "staging",
+          "org.opencontainers.image.revision": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+          "org.opencontainers.image.source": "https://github.com/loldlm1/juegamuchachon"
+        }
+      },
+      {
+        "id": "sha256:c941983f35c08570fe18d624c4a216229b5c856e1b96d4ce513f7717695c4f59",
+        "descriptor": {
+          "annotations": {
+            "io.containerd.image.name": "docker.io/juegamuchachon/staging:f183f9c2ef3dddd418fb15a464a226160f634453",
+            "org.opencontainers.image.created": "2026-11-02T13:02:03Z",
+            "org.opencontainers.image.ref.name": "f183f9c2ef3dddd418fb15a464a226160f634453"
+          },
+          "digest": "sha256:c941983f35c08570fe18d624c4a216229b5c856e1b96d4ce513f7717695c4f59",
+          "mediaType": "application/vnd.oci.image.manifest.v1+json",
+          "size": 1241
+        },
+        "labels": {
+          "io.juegamuchachon.release-scope": "staging",
+          "org.opencontainers.image.revision": "f183f9c2ef3dddd418fb15a464a226160f634453",
+          "org.opencontainers.image.source": "https://github.com/loldlm1/juegamuchachon"
+        }
+      }
+    ],
+    "owned_resources_removed": true,
+    "new_image_mime_encoding_binary": true
+  },
+  "rehearsal_source_sha256": {
+    "run.py": "798e4fc00dce11a29195fc57a33874e6cf5c6b659c5242cfb27c510798dc9078",
+    "stage.exs": "61674e607ed288fbda369e88a5f8dc0356cb66805b58204715cc2b2487e2e45c"
+  },
+  "local_verification": {
+    "application_tests": {
+      "passed": 418,
+      "total": 418,
+      "coverage_percent": 85.43
+    },
+    "browser_tests": {
+      "passed": 4,
+      "total": 4,
+      "mail_mode": "isolated fake"
+    },
+    "operations_worker_tests": {
+      "passed": 76,
+      "total": 76
+    },
+    "operations_integrated_affected_tests": {
+      "passed": 8,
+      "total": 8
+    },
+    "compile_warnings_as_errors": "PASS",
+    "format": "PASS",
+    "hex_advisories": "none reported",
+    "npm_vulnerabilities": 0,
+    "supplied_secret_exclusion": "PASS"
+  },
+  "target": {
+    "deployment_performed": false,
+    "new_image_installed": false,
+    "smtp_connectivity": "FAILED before authentication; TCP587/465 timeout",
+    "provider": "WasabiHosting",
+    "provider_action": "Support approval to enable outbound TCP587 to smtp.gmail.com and replies",
+    "mail_messages_sent": 0,
+    "inbox_receipt": "NOT PERFORMED",
+    "production_accessed": false
+  },
+  "prior_failed_verification": {
+    "result": "415/418 passed",
+    "classification": "stale optional-dependency build cache, not behavioral TDD RED",
+    "cause": "Swoosh SMTP MIME helper compiled before gen_smtp was present; BadMapError before socket creation",
+    "repair": "MIX_ENV=test bin/mix-local deps.compile swoosh --force",
+    "source_or_test_relaxed": false,
+    "matching_protocol_rerun": "9/9 passed",
+    "serial_full_rerun": "418/418 passed,85.43%"
+  },
+  "known_gaps": [
+    "Real new-image staging mail delivery and inbox acceptance await provider SMTP approval.",
+    "Issue24 remains gated by issue23 acceptance; fourteen-day admin changes and owner setup not implemented yet.",
+    "Broader operations-tool coverage45% is reported separately; new isolation validator100%, generator97%.",
+    "The local immutable-image rehearsal is not a public HTTPS/browser or real-SMTP acceptance test."
+  ]
+}
