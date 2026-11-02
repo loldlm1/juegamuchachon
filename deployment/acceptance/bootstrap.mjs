@@ -39,6 +39,7 @@ export async function enroll(page){
   const recoveryCodes=await page.locator('#mfa-recovery-codes li').allTextContents();
   await page.getByRole('link',{name:'Continuar a administración',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Administración',exact:true})).toBeVisible();
+  await waitConnected(page);
   return {secret,lastStep:step,recoveryCodes};
 }
 
