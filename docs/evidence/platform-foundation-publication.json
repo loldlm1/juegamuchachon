@@ -1,0 +1,584 @@
+{
+  "schema": "jm-github-publication-v1",
+  "verified_at": "2026-11-02T01:27:53.210143+00:00",
+  "repository": "loldlm1/juegamuchachon",
+  "base_commit": "3f3ad7b532522ff11800c28d48037d950c4ed8f6",
+  "implementation_review_commit": "fb295db46f105477691653cc7fccdc079c97de6d",
+  "initial_published_commit": "2285e4e6e7960db6f6ac920ae89856e999bbaca0",
+  "pull_request": {
+    "baseRefName": "main",
+    "closingIssuesReferences": [
+      {
+        "id": "I_kwDOVe7cx88AAAABbn9VBQ",
+        "number": 1,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/1"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboMbDg",
+        "number": 2,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/2"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboMehA",
+        "number": 3,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/3"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboMipA",
+        "number": 4,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/4"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboMmRQ",
+        "number": 5,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/5"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboMpwQ",
+        "number": 6,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/6"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboMuNw",
+        "number": 7,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/7"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboMxxA",
+        "number": 8,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/8"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboM1SA",
+        "number": 9,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/9"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboM5SA",
+        "number": 10,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/10"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboM9NA",
+        "number": 11,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/11"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboNBSw",
+        "number": 12,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/12"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboNEoQ",
+        "number": 13,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/13"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboNIUg",
+        "number": 14,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/14"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboNL9A",
+        "number": 15,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/15"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboNQcA",
+        "number": 16,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/16"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboNVcw",
+        "number": 17,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/17"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboNZYQ",
+        "number": 18,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/18"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboNdmA",
+        "number": 19,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/19"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboNhxg",
+        "number": 20,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/20"
+      },
+      {
+        "id": "I_kwDOVe7cx88AAAABboNmhQ",
+        "number": 21,
+        "repository": {
+          "id": "R_kgDOVe7cxw",
+          "name": "juegamuchachon",
+          "owner": {
+            "id": "MDQ6VXNlcjE5MTcyMTI5",
+            "login": "loldlm1"
+          }
+        },
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/21"
+      }
+    ],
+    "headRefName": "spec/1-platform-foundation",
+    "headRefOid": "2285e4e6e7960db6f6ac920ae89856e999bbaca0",
+    "isDraft": false,
+    "mergeStateStatus": "CLEAN",
+    "mergeable": "MERGEABLE",
+    "number": 22,
+    "state": "OPEN",
+    "statusCheckRollup": [],
+    "title": "Build the simulation-only Phoenix platform foundation",
+    "url": "https://github.com/loldlm1/juegamuchachon/pull/22"
+  },
+  "issues": [
+    {
+      "issue": 1,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/1",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "f6756a5d2ecdf0161255c638264419dc0bb69f6ba702e64d62f08d5202a9b664",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/1#issuecomment-6566882219",
+      "comment_sha256": "d19dc41fc0da4d805352992b5b5d59ae5c61655ff3cfc35b914ab51697fc1cdc",
+      "agent_ready_label_removed": true,
+      "blocked_by": []
+    },
+    {
+      "issue": 2,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/2",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "ef57afddbe7d19d98c4b24521d19ad7c0c214962702b9fdc5444358824c0223e",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/2#issuecomment-6566856533",
+      "comment_sha256": "0824601fd30aea041301d5ad74642138724663e30b123693284bb95f3d863db4",
+      "agent_ready_label_removed": true,
+      "blocked_by": []
+    },
+    {
+      "issue": 3,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/3",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "4a334068cc5e93ce7415cc442f8088ae744676463d6170184704c01745288a8c",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/3#issuecomment-6566857891",
+      "comment_sha256": "0b836a849ee29b753cda2b15c01b0750e1bdc35f55915e2c0a35c7790f79bd91",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        2
+      ]
+    },
+    {
+      "issue": 4,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/4",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "576e5d1d4a8624dbf6ec9ea71ee9218ea8fa78a4b6899fda8d750daea90462d0",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/4#issuecomment-6566859252",
+      "comment_sha256": "e988ba8a862260bcc7469c1ffa37d2883a5e3db384978b29bfb285a3111e4ac3",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        3
+      ]
+    },
+    {
+      "issue": 5,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/5",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "f2fe0a8d61637a390b1297063ddb97ed3719e5654ea5e6ceebee0869db9dcee9",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/5#issuecomment-6566860500",
+      "comment_sha256": "03de4171df9a7c2f6a3931017b496a5787da5dcd55dee2f0d330234add5645ac",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        3
+      ]
+    },
+    {
+      "issue": 6,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/6",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "eeb643b3eee25fa78f6c80ef44729ad65174fbed2f262517a2b8f9c9275b141a",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/6#issuecomment-6566861701",
+      "comment_sha256": "df7f9ec2d50d45619ad112cc18b38744f00091d54df0ba826e9731de1c82317d",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        5
+      ]
+    },
+    {
+      "issue": 7,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/7",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "1f3b3be8d6be2be99ac9ca7892fe242a864b50f5c5b35b3146046714315678c5",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/7#issuecomment-6566862947",
+      "comment_sha256": "452f79fea5e82100b306d75322a595766d35180e966006f209e50a03f606173b",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        4
+      ]
+    },
+    {
+      "issue": 8,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/8",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "0c50da64c535718e535ff8c12c9df711cb457d0063ffe383441d5f1cafbccae2",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/8#issuecomment-6566864272",
+      "comment_sha256": "c29a48e164c8f56fd7f6c3c5896a4b4f5df6f07392504b8906a2e92e9fc52832",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        7
+      ]
+    },
+    {
+      "issue": 9,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/9",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "b0c4922bb9d8752f26216f60c98ec21cca93c589b9861fb84ec84b36f8fe8dc8",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/9#issuecomment-6566865643",
+      "comment_sha256": "849457683fac86999cca20539d3408f994ec782d53fdc7d19261ceeacaca90d2",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        8
+      ]
+    },
+    {
+      "issue": 10,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/10",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "315dcdc9cbec73bd0953517d6e79ae7174e899d6ce12502d7ab1f78e5fd65db6",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/10#issuecomment-6566866987",
+      "comment_sha256": "a72662403074ea4aa5b984c3a95737a6a93129787136e35def63dad39dcbcfef",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        9
+      ]
+    },
+    {
+      "issue": 11,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/11",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "1ec5f85699b4ff532901b3850c2af23335eccbfbd1d69f0a150bae6f1c2357e8",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/11#issuecomment-6566868265",
+      "comment_sha256": "e520922cb86ae7f485da5f6777f7e0037c6a02800dc018c26bdc311a7331d374",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        10
+      ]
+    },
+    {
+      "issue": 12,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/12",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "63f9393a1d9c9330e920b7e8061f091218aeb730ecbcb98769ab8685dda99f3c",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/12#issuecomment-6566869482",
+      "comment_sha256": "7aff2eddf775917053b60e39474b816594dccfca6d066b3c6b224d527a70814e",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        4
+      ]
+    },
+    {
+      "issue": 13,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/13",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "cd53ee3a06c097213f668eaec4dbfd5aed0eb4082e3a915029f52d6df8bdcb12",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/13#issuecomment-6566870830",
+      "comment_sha256": "97fba786a48ec0a1e85a48c288a10b6cd05e79be5873d1e8f2b10568a4338861",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        8,
+        12
+      ]
+    },
+    {
+      "issue": 14,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/14",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "5c541c3fcacc501eb9b51f7b9973f50e7f3040a3fe342cfaf504f421f3af4eb2",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/14#issuecomment-6566872138",
+      "comment_sha256": "1a303cc0ac061ee1c5bf17681a8d75947ef26685da84258bbbe181f1622608cf",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        7
+      ]
+    },
+    {
+      "issue": 15,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/15",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "6b6a9e1654e88881874c872a3f462336fd85ddab67337b64521cc7011b9249e3",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/15#issuecomment-6566873313",
+      "comment_sha256": "64a47cc8bb9ee17db284f35d1324c5ed27e0cb78f7dc87d7c58f61f0d48633e4",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        5,
+        8
+      ]
+    },
+    {
+      "issue": 16,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/16",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "a617df45012472b97da828c12c4f38da4f2df22074c0d9618f631af5166d8502",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/16#issuecomment-6566874572",
+      "comment_sha256": "93b35e3f918240e01c6d91261682742e5686f4622c736a0764205ba4bcce49a1",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        10,
+        14,
+        15
+      ]
+    },
+    {
+      "issue": 17,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/17",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "f5eef51782138044b6985a7bff6feba61035bf8f7b990442aa9b91bd3e586bfb",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/17#issuecomment-6566875840",
+      "comment_sha256": "01a0416250a87f4b59fb86aade85f9065f496df0caa316c4897a7b8ec6287e53",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        3
+      ]
+    },
+    {
+      "issue": 18,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/18",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "93e546ce31689b9c939b46a05bc573bccf626ca56e3147d124b0ca5a0385b69b",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/18#issuecomment-6566877076",
+      "comment_sha256": "85392dcb5769bd98f57864d0e71df4ee2ed0ea3697b5d2c0144d82414270a8a7",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        16,
+        17
+      ]
+    },
+    {
+      "issue": 19,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/19",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "ca5f09ac840d759073b19d741e73a1c73511554114c0cd3c7815d4347ea10aa9",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/19#issuecomment-6566878373",
+      "comment_sha256": "45f530d3ea1a9d96c3c3b4d2ba248efce29412ec2a4e93d0a9dcf955314a6a0d",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        4,
+        17
+      ]
+    },
+    {
+      "issue": 20,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/20",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "e8f4de227b86da8e0b4c67df9fb83ae57cb23ceb873e1d56a03dea66c63bb2a8",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/20#issuecomment-6566879662",
+      "comment_sha256": "f7dcdd630ad29b8f9ca465b6681acf94fbd08249b03bb966e575ade521e71bd4",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        10,
+        17
+      ]
+    },
+    {
+      "issue": 21,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/21",
+      "state": "open",
+      "original_body_preserved": true,
+      "original_body_sha256": "7e02feb6898662378ab8a386a396313105892c8e911e586d690e825decc6b580",
+      "comment_url": "https://github.com/loldlm1/juegamuchachon/issues/21#issuecomment-6566880969",
+      "comment_sha256": "e15436a38201d9d9d72036108a8d21cd04e3aa4ad0962295a440341ec6045d42",
+      "agent_ready_label_removed": true,
+      "blocked_by": [
+        6,
+        11,
+        13,
+        18,
+        19,
+        20
+      ]
+    }
+  ],
+  "native_child_relationships_preserved": 20,
+  "native_blocker_edges_preserved": 31,
+  "main_merge_performed": false,
+  "production_deployment_performed": false,
+  "authorization": "User explicitly requested pushing the integration branch, opening its PR and updating the parent and all child tickets."
+}
