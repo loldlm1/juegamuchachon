@@ -29,6 +29,7 @@ Balances are non-purchasable and nonredeemable test units. Real money, external 
 | Boundary | Actual evidence |
 | --- | --- |
 | Local application | 396/396 tests; 85.14% coverage against the unchanged 80% overall gate; compile warnings-as-errors and formatting pass |
+| Local operations and acceptance tools | 68/68 operations, 35/35 native JavaScript and 16/16 Python harness checks; corrected 45-case release/compatibility coverage is 88% |
 | Dependency checks | Hex reports no advisory/retired dependency; npm audit reports zero vulnerabilities in 70 dependencies |
 | Staging HTTPS/isolation | Trusted public TLS, protected staging, secure host-only sessions, exact proxy trust, forged-header quotas and gateway error-log privacy pass |
 | Release/drain/rollback | Actual A2→B→A2→B, canonical 90-second drain, newest account/MFA/payment data, original-identity replay, bounded image retention and scoped cleanup pass; [durable release receipt](platform-foundation-staging-release.json) |
