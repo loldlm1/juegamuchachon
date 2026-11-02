@@ -349,8 +349,27 @@
     "main": "not merged",
     "new_target_load_crash_restore_or_rollback_drill": "not performed; historical foundation receipts retained"
   },
-  "transient_private_cleanup": "completed separately; original .envrc and protected deployed config remain",
+  "transient_private_cleanup": {
+    "local_private_candidates_and_bootstrap_payload_removed": true,
+    "remote_scoped_bundle_removed": true,
+    "raw_envrc_deployed": false,
+    "protected_staging_config_retained": true
+  },
   "publication": {
-    "status": "pending"
+    "status": "published",
+    "published_at": "2026-11-02T16:37:48+00:00",
+    "integration_source_and_evidence_pushed_through": "d924fabc9478c079a3587fb2bf1b503f6dbe22f2",
+    "pull_request": "https://github.com/loldlm1/juegamuchachon/pull/22",
+    "issue26_comment": "https://github.com/loldlm1/juegamuchachon/issues/26#issuecomment-6582582102",
+    "parent_comment": "https://github.com/loldlm1/juegamuchachon/issues/1#issuecomment-6582583933",
+    "issue24_body_amended_to_approved_pending_owner_setup": true,
+    "issue26_state": "open; ready-for-human; closes with PR22 merge",
+    "retained_open_acceptance": [
+      23,
+      24
+    ],
+    "issue25": "deferred; authorized manual not-planned closure only after merge",
+    "main_merged": false,
+    "production_activated": false
   }
 }
