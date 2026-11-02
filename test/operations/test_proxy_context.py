@@ -98,9 +98,6 @@ class GatewayWireTest(unittest.TestCase):
         cls.addClassCleanup(cls.temp.cleanup)
         cls.name = 'juegamuchachon-proxy-wire-' + uuid.uuid4().hex[:12]
         cls.password = secrets.token_urlsafe(24)
-        # Only this disposable loopback header fixture uses a cheap hash. The
-        # production/staging credential generator retains its reviewed cost12.
-        hashed = docker('run', '--rm', '-i', '--memory=96m', '--cpus=.25', CADDY, 'caddy', 'hash-password', '--algorithm', 'bcrypt', '--bcrypt-cost', '4', input=(cls.password + '\n').encode()).decode().strip()
         cls.seen = queue.Queue()
 
         class Echo(BaseHTTPRequestHandler):
@@ -128,12 +125,12 @@ class GatewayWireTest(unittest.TestCase):
         configuration = (ROOT / 'deployment/staging/Caddyfile').read_text().replace('juegamuchachon-staging.duckdns.org {', f'http://127.0.0.1:{cls.port} {{').replace('app:4000', f'127.0.0.1:{cls.echo.server_port}')
         path = Path(cls.temp.name) / 'Caddyfile'; path.write_text(configuration); path.chmod(0o644)
         cls.addClassCleanup(lambda: subprocess.run(['docker', 'rm', '-f', cls.name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10))
-        docker('run', '-d', '--name', cls.name, '--network=host', '--user=10001:10001', '--read-only', '--cap-drop=ALL', '--cap-add=NET_BIND_SERVICE', '--security-opt=no-new-privileges:true', '--memory=96m', '--cpus=.25', '--tmpfs=/tmp', '-e', 'XDG_CONFIG_HOME=/tmp/config', '-e', 'XDG_DATA_HOME=/tmp/data', '-e', 'STAGING_BASIC_USER=probe', '-e', 'STAGING_BASIC_HASH=' + hashed, '-v', str(path) + ':/etc/caddy/Caddyfile:ro', CADDY)
+        docker('run', '-d', '--name', cls.name, '--network=host', '--user=10001:10001', '--read-only', '--cap-drop=ALL', '--cap-add=NET_BIND_SERVICE', '--security-opt=no-new-privileges:true', '--memory=96m', '--cpus=.25', '--tmpfs=/tmp', '-e', 'XDG_CONFIG_HOME=/tmp/config', '-e', 'XDG_DATA_HOME=/tmp/data', '-v', str(path) + ':/etc/caddy/Caddyfile:ro', CADDY)
         deadline = time.monotonic() + 10
         while True:
             try:
                 connection = http.client.HTTPConnection('127.0.0.1', cls.port, timeout=1); connection.request('GET', '/'); response = connection.getresponse(); response.read(); connection.close()
-                if response.status == 401: break
+                if response.status == 200: break
             except OSError: pass
             if time.monotonic() > deadline: raise RuntimeError('Isolated Caddy did not start.')
             time.sleep(.1)
@@ -180,6 +177,16 @@ class GatewayWireTest(unittest.TestCase):
             time.sleep(.05)
         self.assertNotIn(marker, logs)
         self.assertTrue(all('request' not in row and row.get('msg') for row in rows))
+
+    def test_public_request_needs_no_gateway_credential(self):
+        connection = http.client.HTTPConnection('127.0.0.1', self.port, timeout=10)
+        connection.request('GET', '/')
+        response = connection.getresponse()
+        self.assertEqual(response.status, 200)
+        self.assertIsNone(response.getheader('WWW-Authenticate'))
+        payload = json.loads(response.read())
+        self.assertEqual(payload['x-real-ip'], ['127.0.0.1'])
+        connection.close()
 
     def test_actual_gateway_overwrites_forged_duplicate_http_identity(self): self.request('/')
     def test_actual_gateway_overwrites_on_longpoll_requests(self): self.request('/live/longpoll')

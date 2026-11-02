@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Verify the real staging TLS/access boundary without printing credentials."""
-import base64
 from http.cookies import SimpleCookie
 from html.parser import HTMLParser
 import json
@@ -94,6 +93,14 @@ class Assets(HTMLParser):
             self.paths.append(path)
 
 
+def public_origin(access):
+    # Legacy access files may still contain retired gateway credentials. Never
+    # forward or otherwise use them after public staging has been selected.
+    if not isinstance(access, dict) or access.get("url") != "https://juegamuchachon-staging.duckdns.org":
+        raise ValueError("This verifier supports only the approved staging hostname.")
+    return access["url"]
+
+
 def main():
     if not __debug__:
         raise SystemExit("Run staging verification without Python optimization.")
@@ -103,27 +110,21 @@ def main():
     if access_path.stat().st_mode & 0o077:
         raise SystemExit("Access credentials must be private (mode0600).")
     access = json.loads(access_path.read_text())
-    base = access["url"]
-    if base != "https://juegamuchachon-staging.duckdns.org":
-        raise SystemExit("This verifier supports only the approved staging hostname.")
-
-    authorization = "Basic " + base64.b64encode(
-        (access["username"] + ":" + access["password"]).encode()
-    ).decode()
+    base = public_origin(access)
     context = ssl.create_default_context()
     opener = urllib.request.build_opener(NoRedirect(), urllib.request.HTTPSHandler(context=context))
 
-    def fetch(path, authenticated=True):
-        headers = {"Authorization": authorization} if authenticated else {}
-        request = urllib.request.Request(base + path, headers=headers)
+    def fetch(path):
+        request = urllib.request.Request(base + path)
         try:
             response = opener.open(request, timeout=20)
         except urllib.error.HTTPError as error:
             response = error
         return response.code, response.headers, response.read().decode(errors="replace")
 
-    unauthenticated, _, _ = fetch("/", False)
-    assert unauthenticated == 401, "Staging must require independent access authentication."
+    unauthenticated, public_headers, _ = fetch("/")
+    assert unauthenticated == 200, "Public staging must be reachable without gateway credentials."
+    assert public_headers.get("WWW-Authenticate") is None, "The retired gateway prompt must be absent."
     health_code, _, health_body = fetch("/health")
     health = json.loads(health_body)
     assert health_code == 200 and health["status"] == "ok"
@@ -152,6 +153,8 @@ def main():
     assert session["path"] == "/" and not session["domain"] and session["samesite"] == "Lax"
     settings_code, settings_headers, _ = fetch("/users/settings")
     assert settings_code == 302 and settings_headers["Location"] == "/users/log-in"
+    admin_code, admin_headers, _ = fetch("/admin")
+    assert admin_code == 302 and admin_headers["Location"] == "/users/log-in"
     assert fetch("/users/log-in/enlace-invalido")[0] == 302
     assert fetch("/dev/mailbox")[0] == 404, "Development mailbox must be absent from releases."
 
@@ -185,7 +188,7 @@ def main():
         "host": host, "tls_version": tls_version,
         "certificate_not_before": certificate["notBefore"],
         "certificate_not_after": certificate["notAfter"],
-        "independent_access_status": unauthenticated,
+        "public_access_status": unauthenticated,
         "health": health, "catalog": "Spanish and simulation-only",
         "local_assets_checked": len(assets.paths),
         "account_screen": "Spanish consent and secure host-only staging session",

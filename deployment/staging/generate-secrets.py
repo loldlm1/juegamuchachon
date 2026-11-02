@@ -5,11 +5,7 @@ import json
 import os
 from pathlib import Path
 import secrets
-import subprocess
 import sys
-
-CADDY = "caddy:2.11.7-alpine@sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5"
-
 
 def write_private(path, content):
     descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
@@ -26,16 +22,6 @@ def main():
 
     database_password = secrets.token_hex(32)
     admin_password = secrets.token_hex(32)
-    gateway_password = secrets.token_urlsafe(32)
-    result = subprocess.run(
-        ["docker", "run", "--rm", "-i", "--network", "none", CADDY,
-         "caddy", "hash-password", "--algorithm", "bcrypt", "--bcrypt-cost", "12"],
-        input=gateway_password + "\n", text=True, capture_output=True,
-    )
-    password_hash = result.stdout.strip()
-    if result.returncode or not password_hash.startswith("$2"):
-        raise SystemExit("Unable to generate the private gateway password hash.")
-
     destination.mkdir(mode=0o700, parents=False)
     write_private(destination / "app.env", "\n".join([
         "APP_ENV=staging", "PHX_HOST=juegamuchachon-staging.duckdns.org",
@@ -50,11 +36,8 @@ def main():
         f"POSTGRES_PASSWORD={admin_password}",
         f"STAGING_DATABASE_PASSWORD={database_password}",
     ]) + "\n")
-    write_private(destination / "gateway.env",
-                  f"STAGING_BASIC_USER=operator\nSTAGING_BASIC_HASH={password_hash}\n")
     write_private(destination / "access.json", json.dumps({
         "url": "https://juegamuchachon-staging.duckdns.org",
-        "username": "operator", "password": gateway_password,
     }, indent=2) + "\n")
     print(f"Created private staging files in {destination}; values were not printed.")
 

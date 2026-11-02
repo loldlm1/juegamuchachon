@@ -57,9 +57,6 @@ services:
   gateway:
     image: caddy:2.11.7-alpine@sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5
     user: 10001:10001
-    env_file:
-      - path: ${STAGING_CONFIG_DIR:-/etc/juegamuchachon/staging}/gateway.env
-        format: raw
     ports: ['80:80', '443:443']
     sysctls:
       net.ipv4.ip_unprivileged_port_start: '0'

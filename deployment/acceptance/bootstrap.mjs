@@ -20,12 +20,12 @@ export function savePrivate(path,value){
 }
 export async function waitConnected(page){await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/,{timeout:20000});}
 function validate({access,runId,localFixture}){
-  if(!/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(runId)||access.url!=='https://juegamuchachon-staging.duckdns.org'||!access.username||!access.password||process.env.NODE_TLS_REJECT_UNAUTHORIZED==='0')throw new Error('invalid_acceptance_scope');
+  if(!/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(runId)||access.url!=='https://juegamuchachon-staging.duckdns.org'||process.env.NODE_TLS_REJECT_UNAUTHORIZED==='0')throw new Error('invalid_acceptance_scope');
   if(localFixture&&process.env.ACCEPTANCE_LOCAL_FIXTURE!=='1')throw new Error('explicit_local_fixture_required');
 }
 export async function actorContext(browser,access,{localFixture=false}={}){
   if(access.url!=='https://juegamuchachon-staging.duckdns.org'||process.env.NODE_TLS_REJECT_UNAUTHORIZED==='0'||(localFixture&&process.env.ACCEPTANCE_LOCAL_FIXTURE!=='1'))throw new Error('invalid_acceptance_origin');
-  return browser.newContext({baseURL:access.url,locale:'es-VE',httpCredentials:{username:access.username,password:access.password},ignoreHTTPSErrors:localFixture});
+  return browser.newContext({baseURL:access.url,locale:'es-VE',ignoreHTTPSErrors:localFixture});
 }
 export async function enroll(page){
   await expect(page.getByRole('heading',{name:'Configurar Authenticator',exact:true})).toBeVisible();

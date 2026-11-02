@@ -33,7 +33,7 @@ class MailDeploymentTest(unittest.TestCase):
         self.configuration = self.root / 'private'
         result = subprocess.CompletedProcess([], 0, '$2b$12$synthetic-gateway-hash', '')
         self.output = io.StringIO()
-        with patch.object(generate.sys, 'argv', ['generate-secrets.py', str(self.configuration)]), patch.object(generate.subprocess, 'run', return_value=result), contextlib.redirect_stdout(self.output):
+        with patch.object(generate.sys, 'argv', ['generate-secrets.py', str(self.configuration)]), patch('subprocess.run', return_value=result), contextlib.redirect_stdout(self.output):
             generate.main()
         self.proxy = self.root / 'proxy.env'
         self.proxy.write_text('STAGING_PROXY_SUBNET=172.30.77.0/29\nSTAGING_GATEWAY_IP=172.30.77.2\n')
@@ -57,27 +57,20 @@ class MailDeploymentTest(unittest.TestCase):
         self.assertEqual(configuration.get('MAIL_FROM'), 'juegamuchachon@gmail.com')
         self.assertFalse(any(key.startswith('SMTP_') for key in configuration))
         self.assertEqual(self.configuration.stat().st_mode & 0o777, 0o700)
-        for filename in ['app.env', 'database.env', 'gateway.env', 'access.json']:
+        for filename in ['app.env', 'database.env', 'access.json']:
             path = self.configuration / filename
             self.assertEqual(path.stat().st_mode & 0o777, 0o600)
             for line in path.read_text().splitlines():
                 if '=' in line and line.split('=', 1)[0] in ['SECRET_KEY_BASE', 'MFA_ENCRYPTION_KEY', 'POSTGRES_PASSWORD']:
                     self.assertNotIn(line.split('=', 1)[1], self.output.getvalue())
 
-    def test_generation_preserves_existing_credentials_and_reports_hash_failure_safely(self):
+    def test_generation_preserves_existing_credentials_and_reports_usage_safely(self):
         before = {path.name: path.read_bytes() for path in self.configuration.iterdir()}
-        with patch.object(generate.sys, 'argv', ['generate-secrets.py', str(self.configuration)]), patch.object(generate.subprocess, 'run') as docker:
+        with patch.object(generate.sys, 'argv', ['generate-secrets.py', str(self.configuration)]), patch('subprocess.run') as docker:
             with self.assertRaisesRegex(SystemExit, 'preserved'):
                 generate.main()
             docker.assert_not_called()
         self.assertEqual(before, {path.name: path.read_bytes() for path in self.configuration.iterdir()})
-        output = self.root / 'hash-failed'
-        for code, content in [(1, 'private-error-do-not-print'), (0, 'not-a-password-hash')]:
-            result = subprocess.CompletedProcess([], code, content, content)
-            with patch.object(generate.sys, 'argv', ['generate-secrets.py', str(output)]), patch.object(generate.subprocess, 'run', return_value=result):
-                with self.assertRaisesRegex(SystemExit, '^Unable to generate the private gateway password hash'):
-                    generate.main()
-            self.assertFalse(output.exists())
         with patch.object(generate.sys, 'argv', ['generate-secrets.py']):
             with self.assertRaisesRegex(SystemExit, '^Usage:'):
                 generate.main()

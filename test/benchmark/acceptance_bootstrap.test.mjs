@@ -17,3 +17,10 @@ test('browser context rejects production and unsafe TLS before opening a browser
   await assert.rejects(()=>actorContext(browser,{url:'https://juegamuchachon.duckdns.org'}),/invalid_acceptance_origin/);
   await assert.rejects(()=>actorContext(browser,{url:'https://juegamuchachon-staging.duckdns.org'},{localFixture:true}),/invalid_acceptance_origin/);
 });
+test('public staging browser ignores retired gateway credentials',async()=>{
+  const browser={async newContext(options){return options;}};
+  const options=await actorContext(browser,{url:'https://juegamuchachon-staging.duckdns.org',username:'old-operator',password:'synthetic-old-secret'});
+  assert.equal(options.baseURL,'https://juegamuchachon-staging.duckdns.org');
+  assert.equal('httpCredentials' in options,false);
+  assert.equal(options.ignoreHTTPSErrors,false);
+});

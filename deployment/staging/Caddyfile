@@ -15,9 +15,6 @@
 }
 
 juegamuchachon-staging.duckdns.org {
-	basic_auth {
-		{$STAGING_BASIC_USER} {$STAGING_BASIC_HASH}
-	}
 	header {
 		X-Robots-Tag "noindex, nofollow, noarchive"
 		Strict-Transport-Security "max-age=15552000"

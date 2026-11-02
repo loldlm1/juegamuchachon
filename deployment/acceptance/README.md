@@ -10,7 +10,7 @@ Keep `RELEASE_DISTRIBUTION=none`. `client.mjs` sends bounded private JSON on SSH
 
 Run from an off-host checkout using pinned Node 24.16.0, the locked Playwright package and its matching Chromium. The target must have completed T17 cleanup, with no unrelated live fixture players or matches. Start the exact selected B through the ordinary release tool in the authorized staging window; normal room/game/recovery/settlement/payment workers remain enabled. Staging internal fixture and benchmark fixture gates must be enabled for the private helper, while modes may start closed. No production access is required.
 
-The gateway access JSON is a mode-600 regular file with `url`, `username`, `password`; the only accepted URL is `https://juegamuchachon-staging.duckdns.org`. The explicit immutable manifest supplies `docker_image_id`, `image_config_digest`, `source_revision`, `schema_sha256` and archive identity. A Docker image ID/config digest is not a registry RepoDigest. Target browser contexts require trusted public TLS; the separately guarded local compatibility option is only for Chromium loopback mapping.
+The access JSON is a mode-600 regular file with `url`; legacy gateway `username`/`password` fields are ignored and browser contexts send no Basic credentials; the only accepted URL is `https://juegamuchachon-staging.duckdns.org`. The explicit immutable manifest supplies `docker_image_id`, `image_config_digest`, `source_revision`, `schema_sha256` and archive identity. A Docker image ID/config digest is not a registry RepoDigest. Target browser contexts require trusted public TLS; the separately guarded local compatibility option is only for Chromium loopback mapping.
 
 ```sh
 umask 077

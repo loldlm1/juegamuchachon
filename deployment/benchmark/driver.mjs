@@ -18,8 +18,7 @@ const expected=local?{competitors:4,lobbies:2,seats:2,duration_ms:10000,rules:'f
 if(!['local-smoke','staging50'].includes(manifest.profile.name)||manifest.actors.length!==(local?6:50)||Object.entries(expected).some(([k,v])=>manifest.profile[k]!==v)||!/^[-a-f0-9]{36}$/.test(manifest.run_id)||new Set(manifest.actors.map(a=>a.id)).size!==manifest.actors.length||manifest.actors.some((a,i)=>!Number.isSafeInteger(a.id)||a.id<=0||a.index!==i||a.email!==`bench-${manifest.run_id}-${i}@example.test`||typeof a.password!=='string'||a.password.length<12||a.password.length>72))throw new Error('invalid_profile');
 const access=local?null:privateJSON(process.env.BENCHMARK_ACCESS);
 if(!local&&process.env.BENCHMARK_MODE!=='staging')throw new Error('explicit_staging_operator_required');
-if(access&&(!access.username||!access.password))throw new Error('gateway_credentials_required');
-const authorization=access?'Basic '+Buffer.from(`${access.username}:${access.password}`).toString('base64'):null;
+if(access&&access.url!==origin)throw new Error('staging_access_origin_mismatch');
 const operator=process.env.BENCHMARK_OPERATOR||new URL('./operator.sh',import.meta.url).pathname;
 const output=process.env.BENCHMARK_REPORT||`/tmp/jm-benchmark-driver-${manifest.run_id}.json`;
 const contexts=[],lobbies=[],roomPages=[],clients=[],errors={page:0,console:0,http:0,console_kinds:{dev_live_reload:0,websocket:0,other:0}};
@@ -52,7 +51,7 @@ try{
   let previous=0;
   for(const actor of manifest.actors){
     await delay(Math.max(0,1100-(performance.now()-previous)));previous=performance.now();
-    const context=await browser.newContext({baseURL:origin,locale:'es-VE',httpCredentials:access||undefined,ignoreHTTPSErrors:false});contexts.push(context);
+    const context=await browser.newContext({baseURL:origin,locale:'es-VE',ignoreHTTPSErrors:false});contexts.push(context);
     await post(context,'/users/log-in',{'user[email]':actor.email,'user[password]':actor.password});
     const check=await html(context,'/salas');if(!check.includes('room-available'))fixedError('ordinary_login_missing');
     report.setup_counts.logged_in++;
@@ -89,7 +88,7 @@ try{
     const token=csrf(await html(context,`/partidas/${match}`),true);
     const cookies=await context.cookies(origin);const cookie=cookies.map(c=>`${c.name}=${c.value}`).join('; ');
     const url=new URL('/game/websocket',origin);url.protocol=url.protocol==='https:'?'wss:':'ws:';url.searchParams.set('vsn','2.0.0');url.searchParams.set('_csrf_token',token);
-    const headers={Cookie:cookie,Origin:origin,...authorization?{Authorization:authorization}:{}};
+    const headers={Cookie:cookie,Origin:origin};
     const client=new GameClient({url:url.href,headers,match,user:actor.id});clients[index]=client;await client.connect();
   }));
   await Promise.all(roomPages.map(page=>page.close()));roomPages.length=0;
