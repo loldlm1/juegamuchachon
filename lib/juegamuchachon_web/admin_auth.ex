@@ -25,6 +25,9 @@ defmodule JuegamuchachonWeb.AdminAuth do
         |> redirect(to: "/users/log-in")
         |> halt()
 
+      {:error, :onboarding_required} ->
+        conn |> redirect(to: "/users/onboarding") |> halt()
+
       _ ->
         conn |> put_status(:forbidden) |> html("No tienes acceso a la administración.") |> halt()
     end
@@ -101,6 +104,7 @@ defmodule JuegamuchachonWeb.AdminAuth do
         {:ok, _, :recover} -> "/admin/mfa/recovery"
         {:ok, _, :challenge} -> "/admin/mfa/challenge"
         {:error, reason} when reason in [:unauthenticated, :reauthenticate] -> "/users/log-in"
+        {:error, :onboarding_required} -> "/users/onboarding"
         _ -> "/"
       end
 

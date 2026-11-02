@@ -7,7 +7,6 @@ defmodule Juegamuchachon.Staging.QA do
   """
   alias Juegamuchachon.{Accounts, Mailer, Payments, Repo}
 
-  @recipient "loldlm1@gmail.com"
   @origin "https://juegamuchachon-staging.duckdns.org"
 
   @doc "Release eval entrypoint. Prints only a redacted result and a nonsecret artifact path."
@@ -77,8 +76,13 @@ defmodule Juegamuchachon.Staging.QA do
        else: {:error, :handoff_disabled}
   end
 
-  defp recipient(@recipient), do: :ok
-  defp recipient(_), do: {:error, :recipient_not_approved}
+  defp recipient(email) do
+    configured = Application.get_env(:juegamuchachon, :owner_email)
+
+    if is_binary(configured) and is_binary(email) and email == configured,
+      do: :ok,
+      else: {:error, :recipient_not_approved}
+  end
 
   defp uuid(id) do
     case Ecto.UUID.cast(id) do

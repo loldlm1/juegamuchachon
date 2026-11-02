@@ -591,6 +591,7 @@ defmodule Juegamuchachon.Rooms do
 
   defp reconcile_locked(room, extra_users) do
     now = Clock.utc_now()
+    terms = Accounts.User.terms_version()
 
     stale =
       from c in Connection,
@@ -604,7 +605,9 @@ defmodule Juegamuchachon.Rooms do
           p.room_id == ^room.id and
             (c.expires_at <= ^now or is_nil(t.id) or t.context != "session" or
                t.inserted_at <= ^DateTime.add(now, -14 * 86400, :second) or is_nil(u.confirmed_at) or
-               u.id != p.user_id),
+               is_nil(u.terms_accepted_at) or is_nil(u.adult_declared_at) or
+               is_nil(u.terms_version) or
+               u.terms_version != ^terms or u.id != p.user_id),
         select: c.id
 
     Repo.delete_all(from c in Connection, where: c.id in subquery(stale))
@@ -758,7 +761,7 @@ defmodule Juegamuchachon.Rooms do
 
   defp session(token) when is_binary(token) and byte_size(token) == 32 do
     with {user, _} <- Accounts.get_user_by_session_token(token),
-         true <- not is_nil(user.confirmed_at),
+         true <- Accounts.User.eligible?(user),
          %Accounts.UserToken{} = row <-
            Repo.get_by(Accounts.UserToken, token: token, context: "session") do
       {:ok, %{id: row.id, user: user}}

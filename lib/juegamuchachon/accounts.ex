@@ -80,6 +80,38 @@ defmodule Juegamuchachon.Accounts do
     |> Repo.insert()
   end
 
+  @doc "Save genuine declarations under the current fresh normal session and account lock."
+  def complete_onboarding(token, attrs)
+      when is_binary(token) and byte_size(token) == 32 and is_map(attrs) do
+    Repo.transact(fn ->
+      with %UserToken{user_id: id} <- Repo.get_by(UserToken, token: token, context: "session"),
+           %User{} = user <- Repo.one(from u in User, where: u.id == ^id, lock: "FOR UPDATE"),
+           %UserToken{} = row <-
+             Repo.one(
+               from t in UserToken,
+                 where: t.token == ^token and t.context == "session",
+                 lock: "FOR UPDATE"
+             ),
+           {_, _} <- get_user_by_session_token(token),
+           true <- fresh_normal_auth?(row.authenticated_at) do
+        if User.declarations_complete?(user),
+          do: {:ok, user},
+          else: user |> User.declarations_changeset(attrs) |> Repo.update()
+      else
+        _ -> {:error, :reauthenticate}
+      end
+    end)
+  end
+
+  def complete_onboarding(_, _), do: {:error, :reauthenticate}
+
+  defp fresh_normal_auth?(%DateTime{} = at) do
+    now = Juegamuchachon.Clock.utc_now()
+    DateTime.compare(at, now) != :gt and DateTime.after?(at, DateTime.add(now, -1200, :second))
+  end
+
+  defp fresh_normal_auth?(_), do: false
+
   ## Settings
 
   @doc """
@@ -260,31 +292,40 @@ defmodule Juegamuchachon.Accounts do
      source of security pitfalls. See the "Mixing magic link and password registration" section of
      `mix help phx.gen.auth`.
   """
-  def login_user_by_magic_link(token) do
+  def login_user_by_magic_link(token), do: magic_link_login(token, :strict)
+
+  @doc "Browser confirmation may confirm the configured password owner only in its own fresh login."
+  def login_user_by_magic_link(token, normal_session), do: magic_link_login(token, normal_session)
+
+  defp magic_link_login(token, normal_session) do
     with {:ok, query} <- UserToken.verify_magic_link_token_query(token),
          {%User{id: id}, _} <- Repo.one(query) do
       Repo.transact(fn ->
         # Lock the account before consuming its token, consistently with password
         # changes. Re-read after locking so concurrent deliveries cannot reuse it.
         Repo.one!(from user in User, where: user.id == ^id, lock: "FOR UPDATE")
-        consume_magic_link(query)
+        consume_magic_link(query, normal_session)
       end)
     else
       _ -> {:error, :not_found}
     end
   end
 
-  defp consume_magic_link(query) do
+  defp consume_magic_link(query, normal_session) do
     case Repo.one(query) do
       # Prevent session fixation attacks by disallowing magic links for unconfirmed users with password
-      {%User{confirmed_at: nil, hashed_password: hash}, _token} when not is_nil(hash) ->
-        raise """
-        magic link log in is not allowed for unconfirmed users with a password set!
+      {%User{confirmed_at: nil, hashed_password: hash} = user, _token} when not is_nil(hash) ->
+        if normal_session == :strict do
+          raise """
+          magic link log in is not allowed for unconfirmed users with a password set!
 
-        This cannot happen with the default implementation, which indicates that you
-        might have adapted the code to a different use case. Please make sure to read the
-        "Mixing magic link and password registration" section of `mix help phx.gen.auth`.
-        """
+          This cannot happen with the default implementation, which indicates that you
+          might have adapted the code to a different use case. Please make sure to read the
+          "Mixing magic link and password registration" section of `mix help phx.gen.auth`.
+          """
+        else
+          confirm_password_owner(user, normal_session)
+        end
 
       {%User{confirmed_at: nil} = user, _token} ->
         user
@@ -299,6 +340,29 @@ defmodule Juegamuchachon.Accounts do
         {:error, :not_found}
     end
   end
+
+  defp confirm_password_owner(user, normal_session)
+       when is_binary(normal_session) and byte_size(normal_session) == 32 do
+    with true <-
+           user.role == :admin and
+             user.email == Application.get_env(:juegamuchachon, :owner_email),
+         %UserToken{user_id: id} = row <-
+           Repo.one(
+             from t in UserToken,
+               where: t.token == ^normal_session and t.context == "session",
+               lock: "FOR UPDATE"
+           ),
+         true <- id == user.id and fresh_normal_auth?(row.authenticated_at),
+         {_, _} <- get_user_by_session_token(normal_session) do
+      if User.declarations_complete?(user),
+        do: user |> User.confirm_changeset() |> update_user_and_delete_all_tokens(),
+        else: {:error, :onboarding_required}
+    else
+      _ -> {:error, :reauthenticate}
+    end
+  end
+
+  defp confirm_password_owner(_user, _normal_session), do: {:error, :reauthenticate}
 
   @doc ~S"""
   Delivers the update email instructions to the given user.

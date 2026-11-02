@@ -8,7 +8,7 @@ defmodule Juegamuchachon.Games do
   def authenticate(token) when is_binary(token) and byte_size(token) == 32 do
     with true <- InternalFixture.enabled?(),
          {user, _} <- Accounts.get_user_by_session_token(token),
-         true <- not is_nil(user.confirmed_at),
+         true <- Accounts.User.eligible?(user),
          %Accounts.UserToken{id: id} <-
            Repo.get_by(Accounts.UserToken, token: token, context: "session") do
       {:ok, %{user_id: user.id, session_id: id}}
@@ -40,6 +40,7 @@ defmodule Juegamuchachon.Games do
 
   def valid_session?(user, session) do
     cutoff = DateTime.add(Clock.utc_now(), -14, :day)
+    terms = Accounts.User.terms_version()
 
     Repo.exists?(
       from t in Accounts.UserToken,
@@ -47,7 +48,9 @@ defmodule Juegamuchachon.Games do
         on: u.id == t.user_id,
         where:
           t.id == ^session and t.user_id == ^user and t.context == "session" and
-            t.inserted_at > ^cutoff and not is_nil(u.confirmed_at)
+            t.inserted_at > ^cutoff and not is_nil(u.confirmed_at) and
+            u.terms_version == ^terms and not is_nil(u.terms_accepted_at) and
+            not is_nil(u.adult_declared_at)
     )
   end
 

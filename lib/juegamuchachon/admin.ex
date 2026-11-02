@@ -9,6 +9,59 @@ defmodule Juegamuchachon.Admin do
   @proof_seconds 14 * 86_400
   @recovery_seconds 300
 
+  @doc "Explicit operator bootstrap. Reserve the sole owner without inventing onboarding facts."
+  def bootstrap_owner(email, password) when is_binary(email) and is_binary(password) do
+    configured = Application.get_env(:juegamuchachon, :owner_email)
+
+    with true <- is_binary(configured) and email == configured,
+         changeset <-
+           User.email_changeset(%User{}, %{email: email}, validate_unique: false)
+           |> User.password_changeset(%{password: password}, hash_password: false),
+         true <- changeset.valid? do
+      Repo.transact(fn ->
+        # Setup is rare and the unique role index also arbitrates races with the
+        # older explicit promotion API. Never select the first public registrant.
+        Repo.query!("SELECT pg_advisory_xact_lock($1::bigint)", [26_001])
+        owner = Repo.one(from u in User, where: u.role == :admin, lock: "FOR UPDATE")
+
+        cond do
+          owner && owner.email == email ->
+            {:ok, :unchanged}
+
+          owner ->
+            {:error, :owner_already_assigned}
+
+          Repo.exists?(from u in User, where: u.email == ^email) ->
+            {:error, :account_conflict}
+
+          true ->
+            changeset =
+              changeset
+              |> User.password_changeset(%{password: password})
+              |> Ecto.Changeset.put_change(:role, :admin)
+              |> Ecto.Changeset.unique_constraint(:email)
+              |> Ecto.Changeset.unique_constraint(:role, name: :users_single_admin)
+              |> Ecto.Changeset.check_constraint(:terms_version,
+                name: :users_declarations_or_pending_owner
+              )
+
+            case Repo.insert(changeset) do
+              {:ok, _} -> {:ok, :created}
+              {:error, _} -> {:error, :account_conflict}
+            end
+        end
+      end)
+    else
+      false ->
+        if(is_binary(configured) and email == configured,
+          do: {:error, :invalid_credentials},
+          else: {:error, :owner_not_configured}
+        )
+    end
+  end
+
+  def bootstrap_owner(_, _), do: {:error, :invalid_credentials}
+
   @doc "Operator-only setup operation. It is never routed through the web application."
   def promote_owner(email) when is_binary(email) and byte_size(email) in 1..160 do
     Repo.transact(fn ->
@@ -76,6 +129,9 @@ defmodule Juegamuchachon.Admin do
         session = %{id: token.id, user: user, credential: credential}
 
         cond do
+          not User.declarations_complete?(user) ->
+            {:error, :onboarding_required}
+
           not normal_auth_not_future?(user) ->
             {:error, :reauthenticate}
 

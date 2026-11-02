@@ -25,10 +25,15 @@ defmodule JuegamuchachonWeb.UserAuth do
   def log_in_user(conn, user, params \\ %{}) do
     user_return_to = get_session(conn, :user_return_to)
 
+    destination =
+      if Accounts.User.declarations_complete?(user),
+        do: user_return_to || signed_in_path(conn),
+        else: ~p"/users/onboarding"
+
     conn
     |> create_or_extend_session(user, params)
     |> delete_session(:user_return_to)
-    |> redirect(to: user_return_to || signed_in_path(conn))
+    |> redirect(to: destination)
   end
 
   @doc "Installs an already rotated database token without creating an unbound login session."
@@ -272,8 +277,18 @@ defmodule JuegamuchachonWeb.UserAuth do
     socket = mount_current_scope(socket, session)
 
     case socket.assigns.current_scope do
-      %{user: %{confirmed_at: confirmed}} when not is_nil(confirmed) ->
-        {:cont, socket}
+      %{user: %Accounts.User{} = user} ->
+        if Accounts.User.eligible?(user) do
+          {:cont, socket}
+        else
+          {:halt,
+           socket
+           |> Phoenix.LiveView.put_flash(
+             :error,
+             "Completa y confirma tu cuenta antes de continuar."
+           )
+           |> Phoenix.LiveView.redirect(to: ~p"/users/onboarding")}
+        end
 
       _ ->
         {:halt,
@@ -286,18 +301,23 @@ defmodule JuegamuchachonWeb.UserAuth do
   def on_mount(:require_sudo_mode, _params, session, socket) do
     socket = mount_current_scope(socket, session)
 
-    if Accounts.sudo_mode?(socket.assigns.current_scope.user, -10) do
-      {:cont, socket}
-    else
-      socket =
-        socket
-        |> Phoenix.LiveView.put_flash(
-          :error,
-          "Debes confirmar tu acceso para entrar a esta página."
-        )
-        |> Phoenix.LiveView.redirect(to: ~p"/users/log-in")
+    cond do
+      not Accounts.User.eligible?(socket.assigns.current_scope.user) ->
+        {:halt, Phoenix.LiveView.redirect(socket, to: ~p"/users/onboarding")}
 
-      {:halt, socket}
+      Accounts.sudo_mode?(socket.assigns.current_scope.user, -10) ->
+        {:cont, socket}
+
+      true ->
+        socket =
+          socket
+          |> Phoenix.LiveView.put_flash(
+            :error,
+            "Debes confirmar tu acceso para entrar a esta página."
+          )
+          |> Phoenix.LiveView.redirect(to: ~p"/users/log-in")
+
+        {:halt, socket}
     end
   end
 
@@ -338,16 +358,26 @@ defmodule JuegamuchachonWeb.UserAuth do
 
   def require_confirmed_user(conn, _opts) do
     case conn.assigns.current_scope do
-      %{user: %{confirmed_at: confirmed}} when not is_nil(confirmed) ->
-        conn
+      %{user: %Accounts.User{} = user} ->
+        if Accounts.User.eligible?(user), do: conn, else: deny_unconfirmed(conn)
 
       _ ->
-        conn
-        |> put_resp_content_type("text/html")
-        |> send_resp(403, "Confirma tu correo antes de continuar.")
-        |> halt()
+        deny_unconfirmed(conn)
     end
   end
+
+  def require_completed_onboarding(conn, _opts) do
+    if Accounts.User.eligible?(conn.assigns.current_scope.user),
+      do: conn,
+      else: conn |> redirect(to: ~p"/users/onboarding") |> halt()
+  end
+
+  defp deny_unconfirmed(conn),
+    do:
+      conn
+      |> put_resp_content_type("text/html")
+      |> send_resp(403, "Completa y confirma tu cuenta antes de continuar.")
+      |> halt()
 
   defp maybe_store_return_to(%{method: "GET"} = conn) do
     put_session(conn, :user_return_to, current_path(conn))

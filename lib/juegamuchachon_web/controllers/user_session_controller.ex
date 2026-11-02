@@ -15,7 +15,7 @@ defmodule JuegamuchachonWeb.UserSessionController do
   # magic link login
   defp create(conn, %{"user" => %{"token" => token} = user_params}, info)
        when is_binary(token) and byte_size(token) <= 512 do
-    case Accounts.login_user_by_magic_link(token) do
+    case Accounts.login_user_by_magic_link(token, get_session(conn, :user_token)) do
       {:ok, {user, tokens_to_disconnect}} ->
         UserAuth.disconnect_sessions(tokens_to_disconnect)
 

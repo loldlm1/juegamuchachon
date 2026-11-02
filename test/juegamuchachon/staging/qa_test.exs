@@ -6,7 +6,7 @@ defmodule Juegamuchachon.Staging.QATest do
   import Juegamuchachon.AccountsFixtures
   alias Juegamuchachon.{Accounts, Mailer, Repo, Staging.QA}
 
-  @recipient "loldlm1@gmail.com"
+  @recipient "configured-qa-owner@example.test"
 
   defmodule FailingStorage do
     def push(_email), do: raise("synthetic-sensitive-delivery-detail")
@@ -14,10 +14,11 @@ defmodule Juegamuchachon.Staging.QATest do
 
   setup do
     previous =
-      for key <- [:environment, :payment_adapter, Mailer],
+      for key <- [:environment, :payment_adapter, :owner_email, Mailer],
           into: %{},
           do: {key, Application.fetch_env(:juegamuchachon, key)}
 
+    Application.put_env(:juegamuchachon, :owner_email, @recipient)
     Application.put_env(:juegamuchachon, :environment, :staging)
     Application.put_env(:juegamuchachon, :payment_adapter, Juegamuchachon.Payments.Mock)
     Application.put_env(:juegamuchachon, Mailer, adapter: Swoosh.Adapters.Local)
@@ -114,10 +115,18 @@ defmodule Juegamuchachon.Staging.QATest do
     directory: directory
   } do
     assert {:error, :recipient_not_approved} = QA.handoff("other@gmail.com", id)
+    assert {:error, :recipient_not_approved} = QA.handoff("loldlm1@gmail.com", id)
     assert {:error, :recipient_not_approved} = QA.handoff("", id)
     assert {:error, :registration_required} = QA.handoff(@recipient, id)
     refute File.exists?(directory)
     refute Repo.exists?(Accounts.User)
+    refute Repo.exists?(Accounts.UserToken)
+  end
+
+  test "missing configured identity denies even an existing matching legacy account", %{id: id} do
+    unconfirmed_user_fixture(email: @recipient)
+    Application.delete_env(:juegamuchachon, :owner_email)
+    assert {:error, :recipient_not_approved} = QA.handoff(@recipient, id)
     refute Repo.exists?(Accounts.UserToken)
   end
 

@@ -3,7 +3,7 @@ defmodule JuegamuchachonWeb.AccountLimits do
   import Plug.Conn
   alias Juegamuchachon.RateLimit
 
-  @paths ["/users/log-in", "/users/update-password"]
+  @paths ["/users/log-in", "/users/update-password", "/users/onboarding"]
   @max_body_bytes 8_192
 
   def init(opts), do: opts
@@ -25,6 +25,13 @@ defmodule JuegamuchachonWeb.AccountLimits do
 
   defp bounded_body(params) do
     if :erlang.external_size(params) <= @max_body_bytes, do: :ok, else: :invalid
+  end
+
+  defp subject(%{request_path: "/users/onboarding"} = conn) do
+    case conn.assigns[:current_scope] do
+      %{user: %{id: id}} -> {:ok, {:onboarding, id}}
+      _ -> {:ok, {:onboarding, :anonymous}}
+    end
   end
 
   defp subject(%{

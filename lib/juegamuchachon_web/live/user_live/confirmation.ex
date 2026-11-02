@@ -68,7 +68,11 @@ defmodule JuegamuchachonWeb.UserLive.Confirmation do
         </.form>
 
         <p :if={!@user.confirmed_at} class="alert alert-outline mt-8">
-          Puedes configurar una contraseña en tu cuenta después de confirmar el correo.
+          <%= if @user.hashed_password do %>
+            Abre este enlace en el navegador donde ingresaste tu contraseña.
+          <% else %>
+            Puedes configurar una contraseña en tu cuenta después de confirmar el correo.
+          <% end %>
         </p>
       </div>
     </Layouts.app>

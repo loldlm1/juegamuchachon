@@ -6,8 +6,8 @@ defmodule Juegamuchachon.Wallets do
   alias Juegamuchachon.Wallets.{Wallet, Operation}
 
   def overview(%Scope{user: %{id: id}}) do
-    with %Accounts.User{confirmed_at: confirmed} when not is_nil(confirmed) <-
-           Repo.get(Accounts.User, id) do
+    with %Accounts.User{} = user <- Repo.get(Accounts.User, id),
+         true <- Accounts.User.eligible?(user) do
       wallet = ensure_wallet!(id)
 
       operations =

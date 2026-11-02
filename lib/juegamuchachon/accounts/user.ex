@@ -20,6 +20,39 @@ defmodule Juegamuchachon.Accounts.User do
 
   def terms_version, do: "2026-11-01"
 
+  def declarations_complete?(%__MODULE__{} = user) do
+    user.terms_version == terms_version() and not is_nil(user.terms_accepted_at) and
+      not is_nil(user.adult_declared_at)
+  end
+
+  def declarations_complete?(_), do: false
+
+  def eligible?(%__MODULE__{confirmed_at: confirmed} = user),
+    do: not is_nil(confirmed) and declarations_complete?(user)
+
+  def eligible?(_), do: false
+
+  def declarations_changeset(user, attrs) do
+    changeset =
+      user
+      |> cast(attrs, [:accept_terms, :adult_declaration, :terms_version])
+      |> validate_acceptance(:accept_terms, message: "Debes aceptar los términos")
+      |> validate_acceptance(:adult_declaration,
+        message: "Debes declarar que tienes 18 años o más"
+      )
+      |> validate_inclusion(:terms_version, [terms_version()],
+        message: "Acepta la versión actual de los términos"
+      )
+      |> validate_required([:terms_version])
+
+    if changeset.valid? do
+      now = Juegamuchachon.Clock.utc_now()
+      changeset |> put_change(:terms_accepted_at, now) |> put_change(:adult_declared_at, now)
+    else
+      changeset
+    end
+  end
+
   def registration_changeset(user, attrs, opts \\ []) do
     changeset =
       user

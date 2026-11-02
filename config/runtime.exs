@@ -15,6 +15,19 @@ environment =
 config :juegamuchachon, :environment, environment
 config :juegamuchachon, :release_revision, System.get_env("SOURCE_REVISION", "development")
 
+# Public identity only; plaintext bootstrap passwords are transient operator stdin.
+case System.get_env("OWNER_EMAIL") do
+  nil ->
+    :ok
+
+  value when is_binary(value) ->
+    if byte_size(value) in 3..160 and value =~ ~r/^[^@,;\s]+@[^@,;\s]+$/ do
+      config :juegamuchachon, :owner_email, value
+    else
+      raise ArgumentError, "OWNER_EMAIL must be a valid account email"
+    end
+end
+
 # Only a pinned gateway address grants forwarding authority. Direct/local
 # execution defaults to no trusted proxies; never trust a private range.
 trusted_proxy_ips =

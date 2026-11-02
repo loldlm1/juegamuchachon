@@ -119,6 +119,12 @@ defmodule JuegamuchachonWeb.Router do
 
   scope "/", JuegamuchachonWeb do
     pipe_through [:browser, :require_authenticated_user]
+    get "/users/onboarding", OwnerOnboardingController, :new
+    post "/users/onboarding", OwnerOnboardingController, :update
+  end
+
+  scope "/", JuegamuchachonWeb do
+    pipe_through [:browser, :require_authenticated_user, :require_completed_onboarding]
 
     live_session :require_authenticated_user,
       on_mount: [{JuegamuchachonWeb.UserAuth, :require_authenticated}] do

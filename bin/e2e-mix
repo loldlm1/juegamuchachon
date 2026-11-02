@@ -10,6 +10,8 @@ export MIX_ENV=dev
 export PGDATABASE="${E2E_DATABASE:-juegamuchachon_e2e}"
 export PORT="${E2E_PORT:-4003}"
 [[ $PGDATABASE =~ ^juegamuchachon_e2e[A-Za-z0-9_]*$ ]] || { echo "E2E requires an owned juegamuchachon_e2e database." >&2; exit 1; }
+# Never inherit the operator's real owner identity into the owned browser DB.
+export OWNER_EMAIL="${E2E_OWNER_EMAIL:-browser-configured-owner@example.test}"
 case "${E2E_INTERNAL_FIXTURE:-0}" in
   0) exec mix "$@" ;;
   1)
