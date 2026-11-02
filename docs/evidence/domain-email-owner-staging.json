@@ -743,5 +743,23 @@
     "External TCP handshakes were inconclusive because the unused control port also connected; actual host listeners, Docker publications and network isolation were checked.",
     "Personal owner setup requires normal human browser actions; no owner password or MFA material was seeded.",
     "Production was not accessed or activated; no merge, paid service or provider SMTP bypass."
-  ]
+  ],
+  "publication": {
+    "pr": "https://github.com/loldlm1/juegamuchachon/pull/22",
+    "published_implementation_head": "96c4268",
+    "issue23": {
+      "state": "OPEN",
+      "label": "needs-info",
+      "comment": "https://github.com/loldlm1/juegamuchachon/issues/23#issuecomment-6579527098"
+    },
+    "issue24": {
+      "state": "OPEN",
+      "label": "ready-for-human",
+      "open_native_blockers": 0,
+      "comment": "https://github.com/loldlm1/juegamuchachon/issues/24#issuecomment-6579528123"
+    },
+    "parent_comment": "https://github.com/loldlm1/juegamuchachon/issues/1#issuecomment-6579529415",
+    "issue25": "OPEN/deferred",
+    "main_merged": false
+  }
 }
