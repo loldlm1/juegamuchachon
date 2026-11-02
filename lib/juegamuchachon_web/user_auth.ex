@@ -376,7 +376,7 @@ defmodule JuegamuchachonWeb.UserAuth do
     do:
       conn
       |> put_resp_content_type("text/html")
-      |> send_resp(403, "Completa y confirma tu cuenta antes de continuar.")
+      |> send_resp(403, "Confirma tu correo y completa tu cuenta antes de continuar.")
       |> halt()
 
   defp maybe_store_return_to(%{method: "GET"} = conn) do
