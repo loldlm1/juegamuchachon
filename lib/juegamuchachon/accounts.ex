@@ -44,11 +44,20 @@ defmodule Juegamuchachon.Accounts do
     if User.valid_password?(user, password), do: user
   end
 
+  @doc "Authenticates either public username or private email using the same password policy."
+  def get_user_by_identifier_and_password(identifier, password)
+      when is_binary(identifier) and is_binary(password) do
+    user = get_user_by_identifier(identifier)
+    if User.valid_password?(user, password), do: user
+  end
+
   @doc "Find an account by its normalized email or public username. Does not grant authority."
   def get_user_by_identifier(identifier)
       when is_binary(identifier) and byte_size(identifier) <= 160 do
-    normalized = identifier |> String.trim() |> String.downcase()
-    Repo.one(from u in User, where: u.email == ^normalized or u.username == ^normalized)
+    if String.valid?(identifier) and not String.contains?(identifier, <<0>>) do
+      normalized = identifier |> String.trim() |> String.downcase()
+      Repo.one(from u in User, where: u.email == ^normalized or u.username == ^normalized)
+    end
   end
 
   def get_user_by_identifier(_), do: nil
@@ -335,118 +344,6 @@ defmodule Juegamuchachon.Accounts do
     Repo.one(query)
   end
 
-  @doc """
-  Gets the user with the given magic link token.
-  """
-  def get_user_by_magic_link_token(token) do
-    with {:ok, query} <- UserToken.verify_magic_link_token_query(token),
-         {user, _token} <- Repo.one(query) do
-      user
-    else
-      _ -> nil
-    end
-  end
-
-  @doc """
-  Logs the user in by magic link.
-
-  There are three cases to consider:
-
-  1. The user has already confirmed their email. They are logged in
-     and the magic link is expired.
-
-  2. The user has not confirmed their email and no password is set.
-     In this case, the user gets confirmed, logged in, and all tokens -
-     including session ones - are expired. In theory, no other tokens
-     exist but we delete all of them for best security practices.
-
-  3. The user has not confirmed their email but a password is set.
-     This cannot happen in the default implementation but may be the
-     source of security pitfalls. See the "Mixing magic link and password registration" section of
-     `mix help phx.gen.auth`.
-  """
-  def login_user_by_magic_link(token), do: magic_link_login(token, :strict)
-
-  @doc "Browser confirmation may confirm the configured password owner only in its own fresh login."
-  def login_user_by_magic_link(token, normal_session), do: magic_link_login(token, normal_session)
-
-  defp magic_link_login(token, normal_session) do
-    with {:ok, query} <- UserToken.verify_magic_link_token_query(token),
-         {%User{id: id}, _} <- Repo.one(query) do
-      Repo.transact(fn ->
-        # Lock the account before consuming its token, consistently with password
-        # changes. Re-read after locking so concurrent deliveries cannot reuse it.
-        Repo.one!(from user in User, where: user.id == ^id, lock: "FOR UPDATE")
-        consume_magic_link(query, normal_session)
-      end)
-    else
-      _ -> {:error, :not_found}
-    end
-  end
-
-  defp consume_magic_link(query, normal_session) do
-    case Repo.one(query) do
-      # Prevent session fixation attacks by disallowing magic links for unconfirmed users with password
-      {%User{confirmed_at: nil, hashed_password: hash} = user, _token} when not is_nil(hash) ->
-        if normal_session == :strict do
-          raise """
-          magic link log in is not allowed for unconfirmed users with a password set!
-
-          This cannot happen with the default implementation, which indicates that you
-          might have adapted the code to a different use case. Please make sure to read the
-          "Mixing magic link and password registration" section of `mix help phx.gen.auth`.
-          """
-        else
-          confirm_password_owner(user, normal_session)
-        end
-
-      {%User{confirmed_at: nil} = user, _token} ->
-        legacy_confirm_and_expire_access(user)
-
-      {user, token} ->
-        Repo.delete!(token)
-        {:ok, {user, []}}
-
-      nil ->
-        {:error, :not_found}
-    end
-  end
-
-  defp confirm_password_owner(user, normal_session)
-       when is_binary(normal_session) and byte_size(normal_session) == 32 do
-    with true <-
-           user.role == :admin and
-             user.email == Application.get_env(:juegamuchachon, :owner_email),
-         %UserToken{user_id: id} = row <-
-           Repo.one(
-             from t in UserToken,
-               where: t.token == ^normal_session and t.context == "session",
-               lock: "FOR UPDATE"
-           ),
-         true <- id == user.id and fresh_normal_auth?(row.authenticated_at),
-         {_, _} <- get_user_by_session_token(normal_session) do
-      if User.declarations_complete?(user),
-        do: legacy_confirm_and_expire_access(user),
-        else: {:error, :onboarding_required}
-    else
-      _ -> {:error, :reauthenticate}
-    end
-  end
-
-  defp confirm_password_owner(_user, _normal_session), do: {:error, :reauthenticate}
-
-  defp legacy_confirm_and_expire_access(user) do
-    with {:ok, updated} <- user |> User.confirm_changeset() |> Repo.update() do
-      expired =
-        Repo.all(
-          from t in UserToken, where: t.user_id == ^user.id and t.context != "verify_email"
-        )
-
-      Repo.delete_all(from t in UserToken, where: t.id in ^Enum.map(expired, & &1.id))
-      {:ok, {updated, expired}}
-    end
-  end
-
   @doc ~S"""
   Delivers the update email instructions to the given user.
 
@@ -462,20 +359,6 @@ defmodule Juegamuchachon.Accounts do
 
     deliver_email_token(user_token, fn ->
       UserNotifier.deliver_update_email_instructions(user, update_email_url_fun.(encoded_token))
-    end)
-  end
-
-  @doc "Temporary registration compatibility: two purpose-separated credentials in one deliberate message. Retired by the password signup cutover."
-  def deliver_registration_instructions(%User{} = user, login_url, verification_url) do
-    {access, access_row} = UserToken.build_email_token(user, "login")
-    {proof, proof_row} = UserToken.build_email_token(user, "verify_email")
-
-    deliver_email_tokens([access_row, proof_row], fn ->
-      UserNotifier.deliver_registration_instructions(
-        user,
-        login_url.(access),
-        verification_url.(proof)
-      )
     end)
   end
 
@@ -600,18 +483,6 @@ defmodule Juegamuchachon.Accounts do
   end
 
   defp verification_account_access(_, _), do: {:error, :reauthenticate}
-
-  @doc """
-  Delivers the magic link login instructions to the given user.
-  """
-  def deliver_login_instructions(%User{} = user, magic_link_url_fun, options \\ [])
-      when is_function(magic_link_url_fun, 1) do
-    {encoded_token, user_token} = UserToken.build_email_token(user, "login")
-
-    deliver_email_token(user_token, fn ->
-      UserNotifier.deliver_login_instructions(user, magic_link_url_fun.(encoded_token), options)
-    end)
-  end
 
   defp deliver_email_token(user_token, deliver), do: deliver_email_tokens([user_token], deliver)
 

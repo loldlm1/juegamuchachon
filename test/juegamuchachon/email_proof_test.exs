@@ -50,7 +50,7 @@ defmodule Juegamuchachon.EmailProofTest do
     run = Ecto.UUID.generate()
 
     for email <- ["bench-#{run}-1@example.test", "acceptance-owner-#{run}@example.test"] do
-      user = unconfirmed_user_fixture(email: email)
+      user = passwordless_user_fixture(email: email)
       proof = extract_user_token(&Accounts.deliver_verification_instructions(user, &1))
       assert {:ok, verified} = Accounts.verify_user_email(proof)
       assert verified.email_verification_source == "test_protocol"
@@ -72,7 +72,7 @@ defmodule Juegamuchachon.EmailProofTest do
           "acceptance-owner-not-a-run@example.test",
           "owner@realmail.com"
         ] do
-      user = unconfirmed_user_fixture(email: email)
+      user = passwordless_user_fixture(email: email)
       proof = extract_user_token(&Accounts.deliver_verification_instructions(user, &1))
       assert {:error, :unproven_delivery} = Accounts.verify_user_email(proof)
     end
@@ -80,7 +80,7 @@ defmodule Juegamuchachon.EmailProofTest do
 
   test "controlled SMTP transport records separate provenance that survives later fake delivery" do
     # This controlled adapter never reaches a network or an actual recipient.
-    user = unconfirmed_user_fixture(email: "isolated-proof@realmail.com")
+    user = passwordless_user_fixture(email: "isolated-proof@realmail.com")
 
     Application.put_env(:juegamuchachon, Mailer,
       adapter: Juegamuchachon.Mail.SMTP,
@@ -99,14 +99,14 @@ defmodule Juegamuchachon.EmailProofTest do
     assert Repo.exists?(from u in User.verified_users_query(), where: u.id == ^user.id)
   end
 
-  test "failed bundled registration cleans both new credentials but preserves older valid verification" do
-    user = unconfirmed_user_fixture()
+  test "failed verification delivery cleans the new credential but preserves older valid verification" do
+    user = passwordless_user_fixture()
     old = extract_user_token(&Accounts.deliver_verification_instructions(user, &1))
     advance(60)
     Application.put_env(:juegamuchachon, Mailer, adapter: FailingAdapter)
 
     assert {:error, :delivery_failed} =
-             Accounts.deliver_registration_instructions(user, & &1, & &1)
+             Accounts.deliver_verification_instructions(user, & &1)
 
     assert Repo.aggregate(from(t in Accounts.UserToken, where: t.user_id == ^user.id), :count) ==
              1
@@ -115,7 +115,7 @@ defmodule Juegamuchachon.EmailProofTest do
   end
 
   test "deliberate issuance prunes expired verification and preserves live session credentials" do
-    user = unconfirmed_user_fixture()
+    user = passwordless_user_fixture()
     expired = extract_user_token(&Accounts.deliver_verification_instructions(user, &1))
     session = Accounts.generate_user_session_token(user)
     advance(7 * 86_400)

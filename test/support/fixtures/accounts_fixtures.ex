@@ -17,6 +17,7 @@ defmodule Juegamuchachon.AccountsFixtures do
     Enum.into(attrs, %{
       email: unique_user_email(),
       username: unique_username(),
+      password: valid_user_password(),
       accept_terms: true,
       terms_version: Accounts.User.terms_version()
     })
@@ -31,25 +32,31 @@ defmodule Juegamuchachon.AccountsFixtures do
     user
   end
 
-  def user_fixture(attrs \\ %{}), do: attrs |> legacy_user_fixture() |> verify_user_fixture()
+  def user_fixture(attrs \\ %{}), do: attrs |> unconfirmed_user_fixture() |> verify_user_fixture()
+
+  # Explicit persisted migration fixtures; ordinary accounts use password signup above.
+  def passwordless_user_fixture(attrs \\ %{}) do
+    attrs
+    |> unconfirmed_user_fixture()
+    |> Ecto.Changeset.change(hashed_password: nil)
+    |> Juegamuchachon.Repo.update!()
+    |> Juegamuchachon.Repo.reload!()
+  end
 
   def legacy_user_fixture(attrs \\ %{}) do
-    user = unconfirmed_user_fixture(attrs)
-
-    # Fixture setup uses a local token without consuming a deliberate mail
-    # action's budget. Mail journeys issue their own messages through Accounts.
-    {token, _hashed_token} = generate_user_magic_link_token(user)
-
-    {:ok, {user, _expired_tokens}} =
-      Accounts.login_user_by_magic_link(token)
-
-    user
+    attrs
+    |> passwordless_user_fixture()
+    |> Ecto.Changeset.change(confirmed_at: Juegamuchachon.Clock.utc_now())
+    |> Juegamuchachon.Repo.update!()
+    |> Juegamuchachon.Repo.reload!()
   end
 
   def verify_user_fixture(user) do
     {token, row} = Accounts.UserToken.build_email_token(user, "verify_email")
     Juegamuchachon.Repo.insert!(row)
-    {:ok, verified} = Accounts.verify_user_email(token)
+    session = Accounts.generate_user_session_token(user)
+    {:ok, verified} = Accounts.verify_user_email(token, session)
+    Accounts.delete_user_session_token(session)
     verified
   end
 

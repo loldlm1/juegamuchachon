@@ -4,51 +4,30 @@ defmodule JuegamuchachonWeb.UserSessionController do
   alias Juegamuchachon.Accounts
   alias JuegamuchachonWeb.UserAuth
 
-  def create(conn, %{"_action" => "confirmed"} = params) do
-    create(conn, params, "Acceso confirmado. La verificación del correo se realiza por separado.")
-  end
+  def create(conn, %{"user" => %{"password" => password} = params})
+      when is_binary(password) and byte_size(password) in 1..72 do
+    # Retain ordinary email/password API clients while the public form uses one identifier.
+    identifier = Map.get(params, "identifier", params["email"])
 
-  def create(conn, params) do
-    create(conn, params, "Te damos la bienvenida.")
-  end
-
-  # magic link login
-  defp create(conn, %{"user" => %{"token" => token} = user_params}, info)
-       when is_binary(token) and byte_size(token) <= 512 do
-    case Accounts.login_user_by_magic_link(token, get_session(conn, :user_token)) do
-      {:ok, {user, tokens_to_disconnect}} ->
-        UserAuth.disconnect_sessions(tokens_to_disconnect)
-
+    if is_binary(identifier) and byte_size(identifier) in 1..160 and String.valid?(identifier) do
+      if user = Accounts.get_user_by_identifier_and_password(identifier, password) do
         conn
-        |> put_flash(:info, info)
-        |> UserAuth.log_in_user(user, user_params)
-
-      _ ->
+        |> put_flash(:info, "Te damos la bienvenida.")
+        |> UserAuth.log_in_user(user, %{"remember_me" => "true"})
+      else
         conn
-        |> put_flash(:error, "El enlace es inválido o ha caducado.")
+        |> put_flash(:error, "Usuario o contraseña inválidos")
+        |> put_flash(:identifier, String.slice(identifier, 0, 160))
         |> redirect(to: ~p"/users/log-in")
-    end
-  end
-
-  # email + password login
-  defp create(conn, %{"user" => %{"email" => email, "password" => password} = user_params}, info)
-       when is_binary(email) and byte_size(email) in 1..160 and is_binary(password) and
-              byte_size(password) in 1..72 do
-    if user = Accounts.get_user_by_email_and_password(email, password) do
-      conn
-      |> put_flash(:info, info)
-      |> UserAuth.log_in_user(user, user_params)
+      end
     else
-      # In order to prevent user enumeration attacks, don't disclose whether the email is registered.
-      conn
-      |> put_flash(:error, "Correo o contraseña inválidos")
-      |> put_flash(:email, String.slice(email, 0, 160))
-      |> redirect(to: ~p"/users/log-in")
+      invalid(conn)
     end
   end
 
-  defp create(conn, _params, _info),
-    do: conn |> put_status(:unprocessable_entity) |> html("Solicitud inválida.")
+  def create(conn, _params), do: invalid(conn)
+
+  defp invalid(conn), do: conn |> put_status(:unprocessable_entity) |> html("Solicitud inválida.")
 
   def update_password(conn, %{"user" => user_params}) when is_map(user_params) do
     user = conn.assigns.current_scope.user

@@ -16,6 +16,7 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
           %{
             "email" => email,
             "username" => unique_username(),
+            "password" => valid_user_password(),
             "accept_terms" => "true",
             "terms_version" => Accounts.User.terms_version()
           },
@@ -38,18 +39,21 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
 
     assert get_session(old_session, :user_token)
 
-    {:ok, recovery, _} = live(build_conn(), "/users/log-in")
-    render_submit(recovery, "submit_magic", %{"user" => %{"email" => user.email}})
+    requested =
+      post(build_conn(), "/users/forgot-password", %{"user" => %{"identifier" => user.email}})
+
+    assert redirected_to(requested) == "/users/forgot-password"
     assert_receive {:email, mail}
-    [_, token] = Regex.run(~r{/users/log-in/([^\s]+)}, mail.text_body)
-    recovered = post(build_conn(), "/users/log-in", %{"user" => %{"token" => token}})
+    [_, token] = Regex.run(~r{/users/reset-password/([^\s]+)}, mail.text_body)
 
     updated =
-      post(recycle(recovered), "/users/update-password", %{
+      post(build_conn(), "/users/reset-password", %{
+        "token" => token,
         "user" => %{"password" => "a replacement password"}
       })
 
-    assert redirected_to(updated) == "/users/settings"
+    assert redirected_to(updated) == "/users/log-in"
+    refute get_session(updated, :user_token)
     rejected = get(recycle(old_session), "/users/settings")
     assert redirected_to(rejected) == "/users/log-in"
   end
@@ -113,13 +117,16 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
     refute log =~ inspect(session_token)
   end
 
-  test "email-link requests are limited through connected LiveView events", %{conn: conn} do
+  test "password submissions are limited through connected LiveView events", %{conn: conn} do
     email = unique_user_email()
 
     results =
       for _ <- 1..11 do
         {:ok, view, _} = live(conn, "/users/log-in")
-        render_submit(view, "submit_magic", %{"user" => %{"email" => email}})
+
+        render_submit(view, "submit_password", %{
+          "user" => %{"identifier" => email, "password" => "invalid-password"}
+        })
       end
 
     assert is_binary(List.last(results))
@@ -176,7 +183,7 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
     log =
       capture_log(fn ->
         get(conn, "/")
-        get(conn, "/users/log-in/" <> marker)
+        assert get(conn, "/users/log-in/" <> marker).status == 404
         get(conn, "/users/verify-email/" <> marker)
         post(conn, "/users/verify-email", %{"token" => marker})
       end)
@@ -219,8 +226,8 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
   test "invalid and malformed login requests fail safely", %{conn: conn} do
     for token <- ["invalid", "***"] do
       bad_link = post(conn, "/users/log-in", %{"user" => %{"token" => token}})
-      assert redirected_to(bad_link) == "/users/log-in"
-      assert Phoenix.Flash.get(bad_link.assigns.flash, :error) =~ "inválido"
+      assert html_response(bad_link, 422) =~ "Solicitud inválida"
+      refute get_session(bad_link, :user_token)
     end
 
     malformed = post(build_conn(), "/users/log-in", %{"user" => %{}})
@@ -237,7 +244,7 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
     end
   end
 
-  test "transitional access preserves declarations but does not create mailbox proof", %{
+  test "password signup preserves declarations without creating mailbox proof", %{
     conn: conn
   } do
     email = unique_user_email()
@@ -248,6 +255,7 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
         "user" => %{
           "email" => email,
           "username" => unique_username(),
+          "password" => valid_user_password(),
           "accept_terms" => "true",
           "terms_version" => Accounts.User.terms_version()
         }
@@ -261,12 +269,15 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
     assert is_nil(user.confirmed_at)
     assert_receive {:email, mail}
     assert mail.subject =~ "Verifica"
-    [_, token] = Regex.run(~r{/users/log-in/([^\s]+)}, mail.text_body)
-    response = post(conn, "/users/log-in", %{"user" => %{"token" => token}})
+    refute mail.text_body =~ "/users/log-in/"
+
+    response =
+      post(conn, "/users/log-in", %{
+        "user" => %{"identifier" => user.username, "password" => valid_user_password()}
+      })
+
     assert get_session(response, :user_token)
-    assert Repo.get!(Accounts.User, user.id).confirmed_at
+    refute Repo.get!(Accounts.User, user.id).confirmed_at
     refute Accounts.User.email_verified?(Repo.get!(Accounts.User, user.id))
-    reused = post(build_conn(), "/users/log-in", %{"user" => %{"token" => token}})
-    refute get_session(reused, :user_token)
   end
 end

@@ -44,6 +44,7 @@ defmodule Juegamuchachon.Benchmarks.Operator do
                       0,
                       14
                     ),
+                password: password,
                 accept_terms: true,
                 terms_version: User.terms_version()
               })
@@ -59,8 +60,10 @@ defmodule Juegamuchachon.Benchmarks.Operator do
               end)
 
             token = Process.delete(ref)
-            {:ok, user} = Accounts.verify_user_email(token)
-            {:ok, {user, _}} = Accounts.update_user_password(user, %{password: password})
+            authenticated = Accounts.get_user_by_identifier_and_password(user.email, password)
+            session = Accounts.generate_user_session_token(authenticated)
+            {:ok, user} = Accounts.verify_user_email(token, session)
+            Accounts.delete_user_session_token(session)
 
             {:ok, %{operation: %{status: "completed"}}} =
               Wallets.recharge(Scope.for_user(user), %{

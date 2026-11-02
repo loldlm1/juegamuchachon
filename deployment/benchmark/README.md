@@ -35,7 +35,7 @@ export BENCHMARK_RUN_ID=<same UUID>
 deployment/benchmark/operator.sh prepare "$BENCHMARK_RUN_ID"
 ```
 
-The operator prints only a count/path. Its private `/tmp/jm-benchmark-<UUID>.json` contains fifty scoped `example.test` players with consent, normal local confirmation-token consumption, ordinary password setup and simulated funding. No owner is promoted and no external mail is sent. Copy that exact file off-host with `docker exec ... cat ...` through strict-host SSH, redirecting directly to a mode-600 file under a mode-700 directory. Never print it, place it in argv, commit it or enable traces/screenshots. Use the existing private staging `access.json` with the exact staging `url`. Retired `username`/`password` fields are ignored; browser and game socket traffic sends no Basic credentials. Do not disable TLS verification, invent proxy headers or raise account/IP quotas.
+The operator prints only a count/path. Its private `/tmp/jm-benchmark-<UUID>.json` contains fifty scoped `example.test` players with consent, normal password registration and authentication with dedicated isolated verification and simulated funding. No owner is promoted and no external mail is sent. Copy that exact file off-host with `docker exec ... cat ...` through strict-host SSH, redirecting directly to a mode-600 file under a mode-700 directory. Never print it, place it in argv, commit it or enable traces/screenshots. Use the existing private staging `access.json` with the exact staging `url`. Retired `username`/`password` fields are ignored; browser and game socket traffic sends no Basic credentials. Do not disable TLS verification, invent proxy headers or raise account/IP quotas.
 
 ```sh
 export BENCHMARK_ORIGIN=https://juegamuchachon-staging.duckdns.org

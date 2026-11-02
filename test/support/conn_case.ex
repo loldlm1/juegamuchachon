@@ -26,14 +26,31 @@ defmodule JuegamuchachonWeb.ConnCase do
 
       # Import conveniences for testing with connections
       import Plug.Conn
-      import Phoenix.ConnTest
+      import Phoenix.ConnTest, except: [build_conn: 0]
       import JuegamuchachonWeb.ConnCase
     end
   end
 
   setup tags do
     Juegamuchachon.DataCase.setup_sandbox(tags)
-    {:ok, conn: Phoenix.ConnTest.build_conn()}
+    Process.put(:account_test_client_ip, unique_client_ip())
+    {:ok, conn: build_conn()}
+  end
+
+  # A test owns one client IP across all of its requests. This isolates real
+  # HTTP budgets between tests without disabling them within a journey.
+  def build_conn do
+    ip = Process.get(:account_test_client_ip) || unique_client_ip()
+    Process.put(:account_test_client_ip, ip)
+
+    Phoenix.ConnTest.build_conn()
+    |> Map.put(:remote_ip, ip)
+    |> Plug.Test.put_peer_data(%{address: ip, port: 40_000, ssl_cert: nil})
+  end
+
+  defp unique_client_ip do
+    id = rem(System.unique_integer([:positive, :monotonic]), 65_536)
+    {198, 18, div(id, 256), rem(id, 256)}
   end
 
   @doc """

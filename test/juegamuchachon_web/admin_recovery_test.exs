@@ -110,14 +110,14 @@ defmodule JuegamuchachonWeb.AdminRecoveryTest do
 
   test "fresh email recovery cannot bypass active or recovery-required MFA", %{conn: conn} do
     {original, user, old_secret, codes} = enrolled_owner(conn)
-    first_login = email_login(conn, user)
+    first_login = password_login(conn, user)
     assert get(recycle(first_login), "/admin") |> redirected_to() == "/admin/mfa/challenge"
     assert post(recycle(first_login), "/admin/mfa/start").status == 422
     grant = recover(recycle(first_login), hd(codes))
     assert redirected_to(grant) == "/admin/mfa/enroll"
     # A deliberate second message obeys the shared recipient cooldown.
     advance(60)
-    second_login = email_login(conn, user)
+    second_login = password_login(conn, user)
     assert {:ok, _, :recover} = Admin.session_status(id(second_login))
     assert get(recycle(second_login), "/admin") |> redirected_to() == "/admin/mfa/recovery"
 
@@ -158,7 +158,7 @@ defmodule JuegamuchachonWeb.AdminRecoveryTest do
     refute :crypto.hash(:sha256, Enum.at(old_codes, 1)) in credential(user).recovery_code_hashes
     assert get(old_session, "/admin") |> redirected_to() == "/users/log-in"
 
-    fresh_login = email_login(conn, user)
+    fresh_login = password_login(conn, user)
     assert get(recycle(fresh_login), "/admin") |> redirected_to() == "/admin/mfa/challenge"
     assert recover(recycle(fresh_login), Enum.at(old_codes, 1)).status == 422
     advance(30)
@@ -198,10 +198,11 @@ defmodule JuegamuchachonWeb.AdminRecoveryTest do
        %{conn: conn} do
     import ExUnit.CaptureLog
     {_owner, user, secret, codes} = enrolled_owner(conn)
-    token = extract_user_token(&Accounts.deliver_login_instructions(user, &1))
 
     remembered =
-      post(conn, "/users/log-in", %{"user" => %{"token" => token, "remember_me" => "true"}})
+      post(conn, "/users/log-in", %{
+        "user" => %{"identifier" => user.email, "password" => valid_user_password()}
+      })
 
     caller = recycle(remembered)
     old_token = get_session(remembered, :user_token)
@@ -255,9 +256,10 @@ defmodule JuegamuchachonWeb.AdminRecoveryTest do
   defp recovery_codes(body),
     do: Regex.scan(~r/<li>([A-Z2-7]{26})<\/li>/, body, capture: :all_but_first) |> List.flatten()
 
-  defp email_login(conn, user) do
-    token = extract_user_token(&Accounts.deliver_login_instructions(user, &1))
-    post(conn, "/users/log-in", %{"user" => %{"token" => token}})
+  defp password_login(conn, user) do
+    post(conn, "/users/log-in", %{
+      "user" => %{"identifier" => user.email, "password" => valid_user_password()}
+    })
   end
 
   defp credential(user), do: Repo.get_by!(Credential, user_id: user.id)
