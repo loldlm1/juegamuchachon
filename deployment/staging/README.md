@@ -45,4 +45,49 @@ Gmail uses its full sender address, an app password, required authentication and
 
 Synthetic benchmark, acceptance and restore fixtures require fake delivery. Keep their existing fake-adapter guards; never relax them to exercise real SMTP or add fixture/stress addresses to the allowlist. The isolated restore Compose app additionally forces fake mode and remains on its internal-only database network even if source staging is temporarily configured for SMTP. Run those fixture journeys in a separate fake-mail configuration window. Tests and the generic staging verifier never contact real inboxes.
 
-Initial release acceptance deliberately uses real staging email. Production remains dormant until the owner approves the exact tested artifact and authorizes promotion. At that later promotion, privately provision a separately named production Gmail app password. Then staging defaults to fake with confirmed QA accounts: atomically restore `MAIL_DELIVERY_MODE=fake`, remove its unneeded SMTP password/allowlist/username, restart through the normal drained operator procedure, and remove/revoke unneeded staging app passwords. Later staging SMTP canaries require an explicit bounded window, private staging credentials and approved recipients, then return to fake. The dormant production environment example is preparation only; this work adds no production deployer, workflow, activation or live production mail.
+The owner's approved staging-unblock amendment permits initial staging deployment and human QA with fake mail and the private handoff below. Keep real Gmail inbox acceptance pending in #23 and required before production launch. The generic verifier and operational release confirmation do not prove SMTP delivery. Production remains dormant until the owner approves the exact tested artifact and separately authorizes promotion. At that later promotion, privately provision a separately named production Gmail app password. Staging defaults to fake with confirmed QA accounts: atomically restore `MAIL_DELIVERY_MODE=fake`, remove its unneeded SMTP password/allowlist/username, restart through the normal drained operator procedure, and remove/revoke unneeded staging app passwords. Later staging SMTP canaries require an explicit bounded window, private staging credentials and approved recipients, then return to fake. The dormant production environment example is preparation only; this work adds no production deployer, workflow, activation or live production mail.
+
+## Private fake-mail owner QA
+
+The only approved private QA recipient is initially `loldlm1@gmail.com`. First register that identity through the normal HTTPS browser registration, including current terms and the adult declaration. Registration creates an unconfirmed account; this helper never registers, confirms, promotes, seeds a password or enrolls MFA. It issues a new ordinary confirmation/access link, which retains its normal fifteen-minute expiry and once-only browser consumption. A later handoff for the same confirmed account supports ordinary access/recovery. This establishes the staging workflow, not ownership of the real mailbox. Additional QA recipients need an explicit approval and a reviewed allowlist change.
+
+After verifying the selected staging image and fake runtime configuration, run this on the staging host as its normal operator. The release `eval` starts dependency applications and Repo only; it does not start another Endpoint, recovery worker, room manager or full application VM. `STAGING_QA_EMAIL` and `STAGING_QA_RUN_ID` are per-command nonsecret inputs; no new credential or permanent configuration is required.
+
+```sh
+set -euo pipefail
+STAGING_QA_RUN_ID=$(cat /proc/sys/kernel/random/uuid)
+docker exec -e STAGING_QA_EMAIL=loldlm1@gmail.com -e STAGING_QA_RUN_ID="$STAGING_QA_RUN_ID" \
+  juegamuchachon-staging-app-1 /app/bin/juegamuchachon eval 'Juegamuchachon.Staging.QA.run()'
+```
+
+Success prints only a redacted status and `/tmp/jm-staging-qa-<UUID>/link.json`. The newly created directory is mode0700 and the artifact mode0600, with the normal link contained only in that artifact and the isolated process's fake mail. Production, SMTP/Test delivery, nonmock payments, other recipients, missing registration/consent, invalid run IDs and existing output paths are refused. A failed issuance rolls back its new token without deleting prior valid tokens. Use a new UUID for each request.
+
+Copy the artifact directly to private local storage over strict-host-key SSH, without printing its contents. On the trusted off-host machine, set `STAGING_QA_RUN_ID` to the same nonsecret UUID reported above, validate it, then:
+
+```sh
+set -euo pipefail
+[[ $STAGING_QA_RUN_ID =~ ^[a-f0-9-]{36}$ ]] || exit 1
+umask 077
+QA_LOCAL_DIR="/tmp/jm-private-qa-$STAGING_QA_RUN_ID"
+mkdir "$QA_LOCAL_DIR"
+chmod 0700 "$QA_LOCAL_DIR"
+ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ForwardAgent=no root@82.39.186.45 \
+  "docker exec juegamuchachon-staging-app-1 cat /tmp/jm-staging-qa-$STAGING_QA_RUN_ID/link.json" \
+  > "$QA_LOCAL_DIR/link.json"
+chmod 0600 "$QA_LOCAL_DIR/link.json"
+```
+
+The local `mkdir` must succeed; stop on any failed command rather than reusing an existing path. Open the artifact in a trusted private editor and follow its `url` in the staging browser, then submit the normal confirmation/access form. Choose a fresh unique password privately in account settings; never reuse the password exposed in chat. The owner promotion operation and normal Authenticator enrollment remain separate steps. Do not paste the artifact, link, password, setup key or recovery codes into chat, logs, issues, screenshots or shell history. Disable browser tracing/screenshots during these private steps. Fake mail alone does not give testers an inbox UI.
+
+After normal consumption or expiry, remove the exact container artifact and its now-empty directory and the exact off-host copy. Do not remove the account or unrelated staging files:
+
+```sh
+ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ForwardAgent=no root@82.39.186.45 \
+  "docker exec juegamuchachon-staging-app-1 rm /tmp/jm-staging-qa-$STAGING_QA_RUN_ID/link.json"
+ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o ForwardAgent=no root@82.39.186.45 \
+  "docker exec juegamuchachon-staging-app-1 rmdir /tmp/jm-staging-qa-$STAGING_QA_RUN_ID"
+rm "$QA_LOCAL_DIR/link.json"
+rmdir "$QA_LOCAL_DIR"
+```
+
+Ordinary confirmed QA accounts can subsequently use their privately chosen passwords while fake mail remains selected. When WasabiHosting approves outbound 587, use the bounded SMTP window above with the same image, prove actual received messages, and return staging to fake. Provider approval does not itself establish SMTP authentication or inbox arrival.
