@@ -57,6 +57,10 @@ defmodule JuegamuchachonWeb.GameComponents do
           "boost_cost_mass"
         ]} punto de masa ganada, pagado antes de acelerar. El tiempo pagado se conserva al soltar; los toques cortos no evitan el coste. Sin masa ni tiempo pagado, vuelves a la velocidad normal. La masa gastada desaparece y acorta el cuerpo.
       </p>
+      <p :if={@contract["collision_version"]} id="snake-comeback-rules">
+        Cruzar el borde causa pérdida de masa y Reaparición sin otra Entrada. Conservas 0% hasta el primer 20% del tiempo; después aumenta de forma lineal hasta 20%, 40%, 60% y 70% al 40%, 60%, 80% y 100% del tiempo. Se redondea hacia abajo sobre tu masa actual. La mitad entera de la pérdida queda como comida de colisión con su valor visible; el resto desaparece.
+        Regresas con el cuerpo correspondiente a tu masa y dos segundos de protección: puedes dirigir, sin recoger comida, dañar ni bloquear. El reloj continúa.
+      </p>
       <p>{payout_rule(@contract["payout_version"])}</p>
       <div id="adaptive-prize-schedules">
         <p :if={is_nil(@roster_count)}>
@@ -107,6 +111,10 @@ defmodule JuegamuchachonWeb.GameComponents do
       </p>
       <p>
         Tras {div(@contract["inactivity_ms"], 1000)} segundos sin pulsar un control, te detienes. Pulsa de nuevo para continuar.
+      </p>
+      <p :if={@contract["collision_version"]} id="snake-comeback-rules">
+        Cruzar el borde causa pérdida de masa y Reaparición sin otra Entrada. Conservas 0% hasta el primer 20% del tiempo; después aumenta de forma lineal hasta 20%, 40%, 60% y 70% al 40%, 60%, 80% y 100% del tiempo. Se redondea hacia abajo sobre tu masa actual. La mitad entera de la pérdida queda como comida de colisión con su valor visible; el resto desaparece.
+        Regresas con el cuerpo correspondiente a tu masa y dos segundos de protección: puedes dirigir, sin recoger comida, dañar ni bloquear. El reloj continúa.
       </p>
       <p>{payout_rule(@contract["payout_version"])}</p>
     </div>
