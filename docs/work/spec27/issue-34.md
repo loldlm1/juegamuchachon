@@ -49,16 +49,16 @@ The final four-case browser run briefly overlapped the separately granted #40 me
 
 ## Coverage and final reconciliation
 
-Imported `cover/issue34.coverdata` using Erlang `:cover.analyse(module, :coverage, :line)`. Source-line counts exclude generated line 0; raw counts include it. The import command required the same `Mix.ensure_application!(:tools)` used by the installed Mix coverage task; its initial missing-tools attempt was an analysis setup failure, subsequently resolved.
+Imported `cover/issue34.coverdata` using Erlang `:cover.analyse(module, :coverage, :line)`. Source-line counts exclude generated line 0 and deduplicate source lines. The independent merger confirmed those counts and corrected the raw-module column using `:cover.analyse(module, :coverage, :module)`: the original column counted line-analysis rows including generated line 0, which is a different measure. The import command required the same `Mix.ensure_application!(:tools)` used by the installed Mix coverage task; its initial missing-tools attempt was an analysis setup failure, subsequently resolved. See [independent reconciliation](merge-34.md).
 
 | Module | Source coverage | Raw module coverage |
 | --- | --- | --- |
-| `CoreComponents` | 101/144 (70.14%) | 101/145 (69.66%) |
-| `Layouts` | 22/22 (100%) | 22/23 (95.65%) |
-| `UserLive.Registration` | 35/36 (97.22%) | 35/37 (94.59%) |
-| `UserLive.Login` | 22/22 (100%) | 22/23 (95.65%) |
-| `UserLive.Settings` | 64/72 (88.89%) | 64/73 (87.67%) |
-| `WalletLive` | 31/55 (56.36%) | 31/56 (55.36%) |
+| `CoreComponents` | 101/144 (70.14%) | 105/171 (61.40%) |
+| `Layouts` | 22/22 (100%) | 23/37 (62.16%) |
+| `UserLive.Registration` | 35/36 (97.22%) | 35/49 (71.43%) |
+| `UserLive.Login` | 22/22 (100%) | 22/34 (64.71%) |
+| `UserLive.Settings` | 64/72 (88.89%) | 64/85 (75.29%) |
+| `WalletLive` | 31/55 (56.36%) | 31/68 (45.59%) |
 
 Core gaps are unused generic textarea/table/list/hidden-input/navigation-button and animation/translation helpers. Account gaps are failed delivery and defensive/revoked credential branches not selected by this focused suite. Wallet gaps are settlement/refund display and operation/status-label branches outside the selected UI journeys. Browser coverage is behavioral and is not added to these Erlang counters. The imported source modules are unchanged after the measured 90-test run; #40's postmerge 23-test check verifies the combined shared settings presentation. This is not an overall-application coverage result or a claim that every module reaches 80%; the unchanged assembled 80% application gate remains #44's responsibility.
 
