@@ -148,8 +148,15 @@ case System.get_env("MFA_ENCRYPTION_KEY") do
     end
 end
 
-# Explicit server-only opt-in; the private fixture environment gate still applies.
+# Explicit server-only runtime opt-in; each game retains its environment gate.
 config :juegamuchachon, :game_runtime_enabled, System.get_env("GAME_RUNTIME_ENABLED") == "true"
+
+# Fixed assembled snake capability for isolated staging rehearsal. Ordinary
+# admission still requires the existing master and selected-game mode decisions.
+# Development test controls and production remain separate from this opt-in.
+config :juegamuchachon,
+       :snake_staging_enabled,
+       environment == :staging and System.get_env("SNAKE_STAGING_ENABLED") == "true"
 
 # Private bounded capture and offline fixture preparation are independent opt-ins.
 # Production cannot enable either, even if copied environment flags are present.

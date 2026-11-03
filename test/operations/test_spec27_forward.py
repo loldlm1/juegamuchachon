@@ -255,11 +255,12 @@ class ForwardReleaseTests(unittest.TestCase):
 
 
 class ForwardAdmissionTests(unittest.TestCase):
+    source_revision = '59023d521c9e7320362565dcd49b3bac8c5878c5'
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup); self.root = Path(self.temp.name)
         self.repo = self.root / 'repo'
         subprocess.run(['git', 'clone', '-q', '--shared', '--no-checkout', str(ROOT), str(self.repo)], check=True, stderr=subprocess.DEVNULL)
-        subprocess.run(['git', '-C', str(self.repo), '-c', 'core.hooksPath=/dev/null', 'checkout', '-q', '--detach', 'HEAD'], check=True)
+        subprocess.run(['git', '-C', str(self.repo), '-c', 'core.hooksPath=/dev/null', 'checkout', '-q', '--detach', self.source_revision], check=True)
         revision = subprocess.check_output(['git', '-C', str(self.repo), 'rev-parse', 'HEAD']).decode().strip()
         self.new, _ = artifact(self.root, 'n', revision)
         schema = compatibility.migration_schema(self.repo, revision)

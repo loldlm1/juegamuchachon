@@ -1,9 +1,17 @@
 defmodule Juegamuchachon.Games.SnakePreview do
-  @moduledoc "Immutable, explicitly incomplete two-player development candidate; never ordinary publication."
+  @moduledoc "Fixed snake execution capability: isolated development preview or explicit staging opt-in."
 
   def enabled? do
-    Application.get_env(:juegamuchachon, :environment) in [:dev, :test] and
-      Application.get_env(:juegamuchachon, :snake_preview_enabled, false)
+    case Application.get_env(:juegamuchachon, :environment) do
+      environment when environment in [:dev, :test] ->
+        Application.get_env(:juegamuchachon, :snake_preview_enabled, false)
+
+      :staging ->
+        Application.get_env(:juegamuchachon, :snake_staging_enabled, false)
+
+      _ ->
+        false
+    end
   end
 
   def quote do

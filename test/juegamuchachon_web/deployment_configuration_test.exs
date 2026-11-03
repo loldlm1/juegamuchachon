@@ -1,7 +1,7 @@
 defmodule JuegamuchachonWeb.DeploymentConfigurationTest do
   use ExUnit.Case, async: false
 
-  @keys ~w(APP_ENV PHX_HOST DATABASE_URL SECRET_KEY_BASE PHX_SERVER POOL_SIZE PORT MFA_ENCRYPTION_KEY TRUSTED_PROXY_IP)
+  @keys ~w(APP_ENV PHX_HOST DATABASE_URL SECRET_KEY_BASE PHX_SERVER POOL_SIZE PORT MFA_ENCRYPTION_KEY TRUSTED_PROXY_IP SNAKE_STAGING_ENABLED)
 
   setup do
     previous = Map.new(@keys, &{&1, System.get_env(&1)})
@@ -59,6 +59,21 @@ defmodule JuegamuchachonWeb.DeploymentConfigurationTest do
     assert app[:environment] == :production
     assert endpoint[:check_origin] == ["https://juegamuchachon.duckdns.org"]
     assert app[Juegamuchachon.Repo][:url] =~ "/juegamuchachon_production"
+  end
+
+  test "snake staging capability is a separate default-off opt-in and production remains dormant" do
+    System.delete_env("SNAKE_STAGING_ENABLED")
+    assert release_configuration()[:juegamuchachon][:snake_staging_enabled] == false
+    System.put_env("SNAKE_STAGING_ENABLED", "true")
+    assert release_configuration()[:juegamuchachon][:snake_staging_enabled] == true
+
+    System.put_env(%{
+      "APP_ENV" => "production",
+      "PHX_HOST" => "juegamuchachon.duckdns.org",
+      "DATABASE_URL" => "ecto://juegamuchachon_production:fixture@db/juegamuchachon_production"
+    })
+
+    assert release_configuration()[:juegamuchachon][:snake_staging_enabled] == false
   end
 
   test "a release fails closed without an explicit deployment environment" do

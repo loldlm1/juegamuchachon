@@ -106,3 +106,41 @@ Retain current plus at most two actual known-good previous images and one pendin
 Any running/foreign reference blocks image deletion. Only stopped app containers in this exact staging project without persistent mounts can be removed. Database/gateway containers and volumes/data/certificates/backups are excluded. There is no blanket prune, force-delete, recursive filesystem cleanup or VPS build cache. Existing rotating logs and CPU/RAM limits stay unchanged. Operator interruption can leave one bounded unrecorded loaded candidate or stale atomic metadata candidate; re-inventory exact IDs before retry/explicit cleanup. Never infer successful activation from incomplete state.
 
 Leave app/DB stopped when unused; keep protected gateway and latest backup. Before T19 restore normal owner-MFA policy to 2 rooms × 12 players, entry 1000, provisional fee 1500 bps, canonical rules. After T17 fixtures are terminal/clean, start a fresh VM with fresh benchmark run UUID on the same final image and verify its active collector window/two empty match slots before admissions. Do not consume/reset T19's bounded cohort during T17 or change production-equivalent caps.
+
+## Snake forward expansion (spec46)
+
+Format four admits only `spec46_snake_forward_v1`. It retains the spec27 policy
+boundary and strengthens the source floor to accepted main
+`fca48744c6aab723843178d94300b40856eb6285`. The base is the exact final spec27
+22-migration schema; additions010000–050000 are filename/content pinned in
+`SPEC46_FORWARD`, producing the exact27-migration schema. Changed old migrations,
+unrelated additions, prefix holes and unknown versions remain inadmissible.
+
+The sole cutover predecessor is final spec27 source59023d5, with the exact
+source/image/config/schema/archive tuple pinned in the operator. The earlier
+three spec27 historical tuples remain retention-only. Installing this contract
+immediately denies all predecessor start/image/rollback/restore execution. An
+already-running exact predecessor can still be inspected and stopped under the
+original closed row1 admission gate; it is never restarted after expansion.
+Preserve state.json, known-good history, all keys and owner/MFA facts.
+
+Use `compatibility.py --spec46-forward --floor
+fca48744c6aab723843178d94300b40856eb6285` with the same complete actual-image
+report shape and checks as format three, with the exact `SPEC46_FORWARD`
+transition and artifact identities. Every new/repair image needs its own
+predecessor→target rehearsal. The two-to-four artifact bound, archive validation,
+restricted database role, held drain gate, partial-forward retry, guarded abort
+and explicit stopped/unknown failure phases are unchanged. A known-good target
+requires the full27 versions before restart; only an unconfirmed selected target
+may resume the exact22 base plus an ordered prefix of the five additions.
+
+`SNAKE_STAGING_ENABLED=true` is a separate default-off staging-only capability
+for the fixed assembled snake. It does not enable the runtime, master gate,
+selected child competition mode or Práctica. Production stays dormant even if the
+flag is copied. Development food/clock initializers remain test-only; use real
+clock/input for immutable staging-image evidence. Complete local rehearsal with
+`SPEC46_LOCAL_REHEARSAL=1 node deployment/acceptance/spec46-local.mjs
+ACTUAL_TARGET_MANIFEST.json PRIVATE_REDACTED_REPORT.json`; it creates only owned
+synthetic fake-mail containers, loopback HTTPS and an ephemeral database, and
+cleans only its labelled resources. This local operation is not target admission,
+release/deployment permission,12-player capacity evidence or cash activation.
