@@ -91,4 +91,11 @@ try{
   const result=operator(`import Ecto.Query; alias Juegamuchachon.{Repo,Wallets}; emails=Jason.decode!(System.fetch_env!("PROBE_EMAILS")); ids=Repo.all(from u in Juegamuchachon.Accounts.User,where: u.email in ^emails,select: u.id); ws=Repo.all(from w in Wallets.Wallet,where: w.user_id in ^ids); ops=Repo.all(from o in Wallets.Operation,where: o.user_id in ^ids); es=Repo.all(from e in Wallets.Entry,where: e.operation_id in ^Enum.map(ops,& &1.id)); true=Enum.all?(Enum.group_by(es,& &1.operation_id),fn {_,xs}->Enum.sum(Enum.map(xs,& &1.delta_minor))==0 end); true=Enum.all?(ws,&(&1.reserved_minor==0 and &1.incoming_capacity_minor==0)); house=Enum.sum(for e<-es,e.account=="system:test_house_fee",do: e.delta_minor); true=house==300; true=Enum.sum(Enum.map(ws,& &1.available_minor))+house==30000; true=Enum.count(ops,&(&1.kind=="match_refund"))==2; true=Enum.count(ops,&(&1.kind=="match_settlement"))==2; IO.puts("RECOVERY_JSON:"<>Jason.encode!(%{ok: true,refunded_entries: 2,settled_entries: 2,house_minor: house,pot_minor: Enum.sum(for e<-es,String.ends_with?(e.account,":pot"),do: e.delta_minor),reserved_minor: 0,incoming_minor: 0}))`);
   expect(result.pot_minor).toBe(0);console.log(JSON.stringify({...result,actual_vm_crashes:3,waiting_reservation_released:true,saved_outcome_preserved:true,terminal_decisions_unchanged:true}));
 }catch(error){writeFileSync(join(directory,'failure.txt'),`Probe phase: ${phase}\nFailure details withheld because browser errors may contain credentials or private DOM.`,{mode:0o600});console.error(`Match restart probe failed during ${phase}. Private diagnostics: ${directory}`);process.exitCode=1;}
-finally{await browser?.close();await stop();closeSync(log);try{execFileSync('bin/e2e-mix',['ecto.drop','--force'],{env,stdio:['ignore','pipe','pipe'],timeout:60000});}catch{console.error('Owned disposable recovery database cleanup failed.');process.exitCode=1;}}
+finally{
+  let cleanupFailed=false;
+  try{await browser?.close();}catch{cleanupFailed=true;}
+  try{await stop();}catch{cleanupFailed=true;}
+  try{closeSync(log);}catch{cleanupFailed=true;}
+  try{execFileSync('bin/e2e-mix',['ecto.drop','--force'],{env,stdio:['ignore','pipe','pipe'],timeout:60000});}catch{cleanupFailed=true;}
+  if(cleanupFailed){console.error('Owned disposable recovery probe cleanup failed.');process.exitCode=1;}
+}
