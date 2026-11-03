@@ -1,7 +1,7 @@
 defmodule Juegamuchachon.Catalog do
   @moduledoc "Catalog discovery; publishing requires a separately validated game integration."
   import Ecto.Query
-  alias Juegamuchachon.{Repo, Catalog.Game, Games.InternalFixture, Rooms.Settings, GameRuntime}
+  alias Juegamuchachon.{Repo, Catalog.Game, Games.Integration, Rooms.Settings, GameRuntime}
 
   def list_public_games do
     games = Repo.all(from g in Game, where: g.public, order_by: g.id)
@@ -10,7 +10,7 @@ defmodule Juegamuchachon.Catalog do
 
   # Virtual discovery only: no row, publication switch or executable game code.
   def staging_example do
-    if InternalFixture.enabled?() do
+    if Integration.enabled?("internal-integration") do
       %Game{slug: "ejemplo-staging", title: "Ejemplo de staging", category: "Prueba temporal"}
     end
   end
@@ -28,7 +28,7 @@ defmodule Juegamuchachon.Catalog do
 
   # Persisted catalog flags never publish the future custom game or enable this fixture.
   def available?(game, mode) when mode in [:competition, :practice] do
-    if staging_example?(game) and InternalFixture.enabled?() do
+    with {:ok, key} <- Integration.catalog_key(game), true <- Integration.enabled?(key) do
       settings = Repo.get(Settings, 1) || %Settings{}
 
       case mode do
@@ -36,7 +36,7 @@ defmodule Juegamuchachon.Catalog do
         :practice -> settings.practice_enabled
       end
     else
-      false
+      _ -> false
     end
   end
 end

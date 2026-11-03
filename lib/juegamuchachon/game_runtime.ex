@@ -1,16 +1,17 @@
 defmodule Juegamuchachon.GameRuntime do
-  @moduledoc "Opt-in private authoritative runtime. Clients never create or resume a Partida."
+  @moduledoc "Opt-in authoritative runtime for allowlisted games. Clients never create or resume a Partida."
   alias Juegamuchachon.{Games, GameRuntime}
 
   def enabled?,
     do:
-      Juegamuchachon.Games.InternalFixture.enabled?() and
+      Games.Integration.enabled?() and
         Application.get_env(:juegamuchachon, :game_runtime_enabled, false)
 
   def boot_id, do: if(enabled?(), do: :persistent_term.get({__MODULE__, :boot}, nil))
 
   def birth(room) do
     with boot when not is_nil(boot) <- boot_id(),
+         true <- Games.Integration.enabled?(room),
          {:ok, contract} <- Games.Contracts.freeze(room) do
       %{runtime_boot_id: boot, contract: contract}
     else

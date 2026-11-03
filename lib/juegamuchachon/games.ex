@@ -2,11 +2,11 @@ defmodule Juegamuchachon.Games do
   @moduledoc "Authenticated frozen-roster access and durable validated outcomes; never financial settlement."
   import Ecto.Query
   alias Juegamuchachon.{Accounts, Clock, Repo, Rooms}
-  alias Juegamuchachon.Games.{Contracts, InternalFixture}
+  alias Juegamuchachon.Games.{Contracts, Integration}
   alias Rooms.{Match, Participation, Room}
 
   def authenticate(token) when is_binary(token) and byte_size(token) == 32 do
-    with true <- InternalFixture.enabled?(),
+    with true <- Integration.enabled?(),
          {user, _} <- Accounts.get_user_by_session_token(token),
          true <- Accounts.User.eligible?(user),
          true <- Accounts.User.username_complete?(user),
@@ -21,7 +21,7 @@ defmodule Juegamuchachon.Games do
   def authenticate(_), do: {:error, :unauthorized}
 
   def authorize(%{user_id: user_id, session_id: session_id}, match_id) do
-    with true <- InternalFixture.enabled?(),
+    with true <- Integration.enabled?(),
          {:ok, _} <- Ecto.UUID.cast(match_id),
          true <- valid_session?(user_id, session_id),
          %Match{} = match <- Repo.get(Match, match_id),
@@ -30,6 +30,7 @@ defmodule Juegamuchachon.Games do
              from p in Participation, where: p.match_id == ^match.id and p.user_id == ^user_id
            ),
          %Room{} = room <- Repo.get(Room, match.room_id),
+         true <- Integration.enabled?(room),
          true <- Contracts.valid?(match.contract, room) do
       {:ok, match}
     else
@@ -85,6 +86,7 @@ defmodule Juegamuchachon.Games do
       with %Match{status: "running", runtime_boot_id: ^boot, runtime_instance_id: nil} <- match,
            true <- not is_nil(boot),
            room <- Repo.get!(Room, match.room_id),
+           true <- Integration.enabled?(room),
            true <- Contracts.valid?(match.contract, room),
            roster = roster(match.id),
            true <- length(roster) in 2..12 do
@@ -124,6 +126,7 @@ defmodule Juegamuchachon.Games do
       with %Match{runtime_instance_id: ^instance} <- match,
            true <- not is_nil(instance),
            room <- Repo.get!(Room, match.room_id),
+           true <- Integration.enabled?(room),
            true <- Contracts.valid?(match.contract, room),
            :ok <- Contracts.validate_outcome(outcome, match.contract, roster(match.id)) do
         case match.status do
