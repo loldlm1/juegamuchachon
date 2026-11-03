@@ -26,7 +26,7 @@ defmodule Juegamuchachon.Games.SnakeAdaptiveProfile do
       {:ok,
        %{
          game_key: "snake-primitive",
-         game_release: "0.2.0",
+         game_release: "0.1.0",
          min_players: 2,
          max_players: max_players,
          entry_minor: entry,
@@ -51,7 +51,7 @@ defmodule Juegamuchachon.Games.SnakeAdaptiveProfile do
 
       {:ok,
        Map.merge(legacy, %{
-         "game_release" => "0.2.0",
+         "game_release" => "0.1.0",
          "adapter" => "snake-adaptive-boost-v1",
          "rules_version" => @rules,
          "payout_version" => @payout,
