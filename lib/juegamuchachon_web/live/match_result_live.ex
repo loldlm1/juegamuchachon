@@ -95,7 +95,7 @@ defmodule JuegamuchachonWeb.MatchResultLive do
           }
           id="adaptive-result-explanation"
         >
-          Los puntos son masa ganada, no chapitas. Las puntuaciones iguales comparten puesto y solo los premios de los puestos ocupados; el siguiente puesto salta ese bloque. Las centésimas ordinarias se asignan por mayor resto y luego por mejor puesto. Las centésimas del empate siguen el orden guardado de participantes, por identificador ascendente, sin cambiar su puesto. La Comisión de la casa se calcula y cobra una sola vez sobre el Bote real; las plazas ausentes no aportan entradas.
+          Los puntos son masa ganada, no chapitas. Las puntuaciones iguales comparten puesto y solo los premios de los puestos ocupados; el siguiente puesto salta ese bloque. Los premios ordinarios usan la precisión guardada: las unidades restantes se asignan por mayor resto y luego por mejor puesto. Las centésimas del empate siguen el orden guardado de participantes, por identificador ascendente, sin cambiar su puesto. La Comisión de la casa se calcula y cobra una sola vez sobre el Bote real; las plazas ausentes no aportan entradas.
         </p>
         <p :if={@match.status != "refunded"}>
           Premio no significa beneficio neto: se resta la Entrada ya comprometida. No se promete rentabilidad ni se vuelve a cobrar la Entrada al consultar este resultado.
