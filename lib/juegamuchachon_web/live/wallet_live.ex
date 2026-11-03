@@ -1,6 +1,7 @@
 defmodule JuegamuchachonWeb.WalletLive do
   use JuegamuchachonWeb, :live_view
   alias Juegamuchachon.{Wallets, Money}
+  alias JuegamuchachonWeb.WalletForm
 
   def mount(_params, _session, socket) do
     if connected?(socket),
@@ -10,13 +11,51 @@ defmodule JuegamuchachonWeb.WalletLive do
           "wallet:#{socket.assigns.current_scope.user.id}"
         )
 
-    {:ok,
-     load(socket)
-     |> assign(:operation_id, Ecto.UUID.generate())
-     |> assign(:withdrawal_id, Ecto.UUID.generate())}
+    rejected = Phoenix.Flash.get(socket.assigns.flash, :wallet_amount_error)
+
+    socket =
+      load(socket)
+      |> assign(:recharge, amount_form("recharge", rejected))
+      |> assign(:withdrawal, amount_form("withdrawal", rejected))
+
+    {:ok, if(connected?(socket), do: clear_flash(socket, :wallet_amount_error), else: socket)}
   end
 
   def handle_info(:wallet_updated, socket), do: {:noreply, load(socket)}
+
+  def handle_event("validate_" <> kind, params, socket)
+      when kind in ["recharge", "withdrawal"] and is_map(params) do
+    key = if kind == "recharge", do: :recharge, else: :withdrawal
+    attrs = params[kind]
+    amount = if is_map(attrs), do: attrs["amount"]
+    state = socket.assigns[key]
+    errors = if match?({:ok, _}, Money.parse(amount)), do: [], else: state.errors
+
+    socket =
+      assign(socket, key, %{state | amount: WalletForm.amount_value(amount), errors: errors})
+
+    socket =
+      if state.errors != [] and errors == [] and
+           Phoenix.Flash.get(socket.assigns.flash, :error) == WalletForm.amount_error(),
+         do: clear_flash(socket, :error),
+         else: socket
+
+    {:noreply, socket}
+  end
+
+  def handle_event("validate_" <> kind, _params, socket)
+      when kind in ["recharge", "withdrawal"],
+      do: {:noreply, socket}
+
+  defp amount_form(kind, %{"kind" => kind} = rejected) do
+    %{
+      amount: WalletForm.amount_value(rejected["amount"]),
+      operation_id: WalletForm.operation_id(rejected["operation_id"]),
+      errors: [WalletForm.amount_error()]
+    }
+  end
+
+  defp amount_form(_, _), do: %{amount: "", operation_id: Ecto.UUID.generate(), errors: []}
 
   defp load(socket) do
     case Wallets.overview(socket.assigns.current_scope) do
@@ -56,15 +95,17 @@ defmodule JuegamuchachonWeb.WalletLive do
           as={:recharge}
           action={~p"/saldo/recargas"}
           id="recharge-form"
+          phx-change="validate_recharge"
           aria-labelledby="recharge-heading"
           class="space-y-4 rounded-lg border border-base-300 p-4 sm:p-6"
         >
           <h2 id="recharge-heading" class="text-xl font-semibold">Recarga simulada</h2>
-          <input type="hidden" name="recharge[operation_id]" value={@operation_id} />
+          <input type="hidden" name="recharge[operation_id]" value={@recharge.operation_id} />
           <.input
             id="recharge-amount"
             name="recharge[amount]"
-            value=""
+            value={@recharge.amount}
+            errors={@recharge.errors}
             label="Importe en chapitas"
             inputmode="decimal"
             maxlength="16"
@@ -78,16 +119,18 @@ defmodule JuegamuchachonWeb.WalletLive do
           as={:withdrawal}
           action={~p"/saldo/retiros"}
           id="withdrawal-form"
+          phx-change="validate_withdrawal"
           aria-labelledby="withdrawal-heading"
           class="space-y-4 rounded-lg border border-base-300 p-4 sm:p-6"
         >
           <h2 id="withdrawal-heading" class="text-xl font-semibold">Retiro simulado</h2>
           <p>No se transfiere dinero real. El importe queda reservado mientras se procesa.</p>
-          <input type="hidden" name="withdrawal[operation_id]" value={@withdrawal_id} />
+          <input type="hidden" name="withdrawal[operation_id]" value={@withdrawal.operation_id} />
           <.input
             id="withdrawal-amount"
             name="withdrawal[amount]"
-            value=""
+            value={@withdrawal.amount}
+            errors={@withdrawal.errors}
             label="Importe en chapitas"
             inputmode="decimal"
             maxlength="16"

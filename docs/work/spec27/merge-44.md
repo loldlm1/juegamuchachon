@@ -55,11 +55,13 @@ npm run test:e2e -- --list
 git diff --check aed70f7..HEAD
 ```
 
+**Command-scope correction from the final review:** the nonexistent operand `test/juegamuchachon_web/shared_interface_test.exs` above was actually passed, not merely transcribed incorrectly. Installed Mix 1.20.5 silently omitted it. The preserved 36-pass log therefore covers only `account_journey_test.exs` (16), `registration_test.exs` (8), and `admin_mfa_test.exs` (12). No separate shared-interface ExUnit suite ran; `test/e2e/shared_interface.spec.ts` has separate browser evidence. See the [exact invocation and source-based clarification](merge-44-command-clarification.md). The original command and observed count are retained unchanged.
+
 Results:
 
 | Check | Actual result |
 | --- | --- |
-| Focused PostgreSQL account/UI/MFA tests at `f95db58` | **36/36 passed**, 9.5 seconds |
+| Effective PostgreSQL account/registration/MFA tests at `f95db58` | **36/36 passed**, 9.5 seconds; nonexistent fourth operand ignored as explained above |
 | Development/test compiler and formatter at `f95db58` | Passed; warnings-as-errors enabled |
 | Node suite before review correction | **39/40**, expected stale-heading fixture failure recorded above |
 | Corrected readiness fixture / full Node suite | **2/2** / **40/40 passed**, then committed unchanged as `66501f9` |

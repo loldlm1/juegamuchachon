@@ -1,6 +1,7 @@
 defmodule JuegamuchachonWeb.WalletController do
   use JuegamuchachonWeb, :controller
   alias Juegamuchachon.{Wallets, RateLimit}
+  alias JuegamuchachonWeb.WalletForm
 
   def withdraw(conn, %{"withdrawal" => attrs}) when is_map(attrs) do
     scope = conn.assigns.current_scope
@@ -19,9 +20,7 @@ defmodule JuegamuchachonWeb.WalletController do
           conn |> put_flash(:error, "Saldo disponible insuficiente.") |> redirect(to: ~p"/saldo")
 
         {:error, :invalid_amount} ->
-          conn
-          |> put_flash(:error, "Importe inválido. Usa hasta dos decimales.")
-          |> redirect(to: ~p"/saldo")
+          invalid_amount(conn, "withdrawal", attrs)
 
         {:error, _} ->
           conn
@@ -60,12 +59,7 @@ defmodule JuegamuchachonWeb.WalletController do
           |> redirect(to: ~p"/saldo")
 
         {:error, :invalid_amount} ->
-          conn
-          |> put_flash(
-            :error,
-            "Importe inválido. Usa un importe positivo con hasta dos decimales."
-          )
-          |> redirect(to: ~p"/saldo")
+          invalid_amount(conn, "recharge", attrs)
 
         {:error, _} ->
           conn
@@ -79,4 +73,15 @@ defmodule JuegamuchachonWeb.WalletController do
 
   def recharge(conn, _params),
     do: conn |> put_status(:unprocessable_entity) |> text("Solicitud inválida.")
+
+  defp invalid_amount(conn, kind, attrs) do
+    conn
+    |> put_flash(:error, WalletForm.amount_error())
+    |> put_flash(:wallet_amount_error, %{
+      "kind" => kind,
+      "amount" => WalletForm.amount_value(attrs["amount"]),
+      "operation_id" => WalletForm.operation_id(attrs["operation_id"])
+    })
+    |> redirect(to: ~p"/saldo")
+  end
 end

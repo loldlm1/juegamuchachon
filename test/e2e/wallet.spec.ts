@@ -1,3 +1,4 @@
+import { amountMatches } from '../../deployment/benchmark/amounts.mjs';
 import { registerAndConfirm } from './support/player';
 import { expect, test } from './support/private';
 
@@ -27,6 +28,8 @@ test('a confirmed player recharges and sees a simulated withdrawal finish throug
   await page.getByRole('button', { name: 'Solicitar retiro simulado', exact: true }).click();
   await expect(page.locator('#available-balance')).toHaveText('10 chapitas');
   await expect(page.locator('#reserved-balance')).toHaveText('0 chapitas');
+  expect(amountMatches(await page.content(), 'available-balance', 1000)).toBe(true);
+  expect(amountMatches(await page.content(), 'reserved-balance', 0)).toBe(true);
   const request = page.locator('li').filter({ hasText: id });
   await expect(request).toContainText('Retiro simulado');
   await expect(request).toContainText('2,34 chapitas');
