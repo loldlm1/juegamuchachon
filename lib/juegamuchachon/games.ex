@@ -96,6 +96,26 @@ defmodule Juegamuchachon.Games do
     end)
   end
 
+  @doc false
+  def start_runtime(match_id, instance, %DateTime{} = started_at) do
+    # The ordinary wall clock has second precision; normalize storage precision
+    # without sampling a later time or changing the captured instant.
+    started_at = DateTime.from_unix!(DateTime.to_unix(started_at, :microsecond), :microsecond)
+
+    Repo.transact(fn ->
+      match = Repo.one(from m in Match, where: m.id == ^match_id, lock: "FOR UPDATE")
+
+      case match do
+        %Match{status: "running", runtime_instance_id: ^instance, runtime_started_at: nil}
+        when not is_nil(instance) ->
+          {:ok, Repo.update!(Ecto.Changeset.change(match, runtime_started_at: started_at))}
+
+        _ ->
+          {:error, :not_launchable}
+      end
+    end)
+  end
+
   @doc "Only the claimed server instance may freeze a terminal result. Replays return the saved result."
   def save_outcome(match_id, instance, outcome) do
     Repo.transact(fn ->
@@ -113,6 +133,7 @@ defmodule Juegamuchachon.Games do
                Ecto.Changeset.change(match,
                  status: "pending_settlement",
                  outcome: outcome,
+                 finished_at: finite_finish(match),
                  outcome_saved_at: Clock.utc_now()
                )
              )}
@@ -128,6 +149,14 @@ defmodule Juegamuchachon.Games do
       end
     end)
   end
+
+  # This becomes a finish fact only alongside a validated terminal outcome.
+  # Ordinary ticks clamp to this exact finite duration, even when persistence or
+  # the scheduler runs late. A pre-upgrade runtime has no trustworthy wall pair.
+  defp finite_finish(%Match{runtime_started_at: nil}), do: nil
+
+  defp finite_finish(match),
+    do: DateTime.add(match.runtime_started_at, match.contract["duration_ms"], :millisecond)
 
   @doc false
   def interrupted(match_id, instance) do

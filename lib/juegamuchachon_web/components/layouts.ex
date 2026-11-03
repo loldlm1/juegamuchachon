@@ -12,6 +12,7 @@ defmodule JuegamuchachonWeb.Layouts do
       <a href="/" class="font-bold">Juegamuchachon</a>
       <nav aria-label="Navegación principal" class="ml-auto">
         <a href="/">Catálogo</a>
+        <.link href={~p"/ranking"}>Ranking de ganancias</.link>
         <%= if @current_scope do %>
           <span id="public-username" class="text-sm">{Juegamuchachon.Accounts.User.public_name(
             @current_scope.user

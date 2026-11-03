@@ -46,7 +46,10 @@ defmodule Juegamuchachon.GameFixtures do
   end
 
   def game_fixture(opts \\ []) do
-    users = for _ <- 1..Keyword.get(opts, :count, 2), do: user_fixture()
+    users =
+      Keyword.get_lazy(opts, :users, fn ->
+        for _ <- 1..Keyword.get(opts, :count, 2), do: user_fixture()
+      end)
 
     {:ok, _} =
       Rooms.configure_fixture(%{
