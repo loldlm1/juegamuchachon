@@ -124,12 +124,36 @@ for (const width of [320, 375, 1280]) {
     await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
     await expect(page.getByRole('region', { name: 'Movimientos de saldo', exact: true })).toContainText('12,34 chapitas');
     await fitsViewport(page);
-    await amount.fill('0,001');
-    await page.getByRole('button', { name: 'Recarga simulada gratuita', exact: true }).click();
-    await expect(page.locator('#flash-error')).toContainText('Importe inválido');
-    await readableThemes(page, page.locator('#flash-error .alert'), 'error notice');
-    await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
-    await fitsViewport(page);
+    for (const [kind, button, balance] of [
+      ['recharge', 'Recarga simulada gratuita', '12,35 chapitas'],
+      ['withdrawal', 'Solicitar retiro simulado', '12,34 chapitas'],
+    ]) {
+      const input = page.locator(`#${kind}-amount`);
+      const identity = page.locator(`input[name="${kind}[operation_id]"]`);
+      const id = await identity.inputValue();
+      await input.fill('0,001');
+      await page.getByRole('button', { name: button, exact: true }).click();
+      await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
+      await expect(input).toHaveAttribute('aria-invalid', 'true');
+      await expect(input).toHaveAccessibleDescription(/Importe inválido/);
+      await expect(input).toHaveValue('0,001');
+      await expect(identity).toHaveValue(id);
+      await readableThemes(page, page.locator(`#${kind}-amount-errors p`), `${kind} inline error`);
+      await expect(page.locator('#flash-error')).toContainText('Importe inválido');
+      await readableThemes(page, page.locator('#flash-error .alert'), 'error notice');
+      await page.clock.fastForward(6_000);
+      await expect(input).toHaveAccessibleDescription(/Importe inválido/);
+      await page.clock.resume();
+      await fitsViewport(page);
+      await input.fill('0,01');
+      await expect(input).not.toHaveAttribute('aria-invalid', 'true');
+      await expect(identity).toHaveValue(id);
+      await page.getByRole('button', { name: button, exact: true }).click();
+      await expect(page.locator('#available-balance')).toHaveText(balance);
+      await expect(page.locator('#reserved-balance')).toHaveText('0 chapitas');
+      await expect(input).toHaveValue('');
+      await expect(page.locator(`#${kind}-amount-errors`)).toHaveCount(0);
+    }
     await nav.getByRole('link', { name: 'Catálogo', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Catálogo de juegos', exact: true })).toBeVisible();
     const example = page.locator('#game-ejemplo-staging');

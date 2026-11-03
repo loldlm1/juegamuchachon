@@ -61,12 +61,12 @@
       "archive_bytes": 46716992
     },
     {
-      "source_revision": "56e55c4659d27d564f9d8cd576d3ffcacdcd21fd",
-      "docker_image_id": "sha256:38a2e3caeac733f1d50f9abcb523bb7301f118fb083d2bfe017957becb3b50c4",
-      "image_config_digest": "sha256:b5f13b04d90d5a285fda4194a4bba974be01714150dc17e83ff16719eb83f485",
+      "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+      "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+      "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
       "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0",
-      "archive_sha256": "0fcea61abf26dc2e45257132b354f4704cec67625648d97a40dcddcae50c5c4f",
-      "archive_bytes": 46984627
+      "archive_sha256": "92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a",
+      "archive_bytes": 46989225
     }
   ],
   "rehearsals": [
@@ -80,12 +80,12 @@
         "archive_bytes": 46835948
       },
       "target": {
-        "source_revision": "56e55c4659d27d564f9d8cd576d3ffcacdcd21fd",
-        "docker_image_id": "sha256:38a2e3caeac733f1d50f9abcb523bb7301f118fb083d2bfe017957becb3b50c4",
-        "image_config_digest": "sha256:b5f13b04d90d5a285fda4194a4bba974be01714150dc17e83ff16719eb83f485",
+        "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+        "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+        "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
         "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0",
-        "archive_sha256": "0fcea61abf26dc2e45257132b354f4704cec67625648d97a40dcddcae50c5c4f",
-        "archive_bytes": 46984627
+        "archive_sha256": "92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a",
+        "archive_bytes": 46989225
       },
       "checks": {
         "financial_replay": true,
@@ -98,43 +98,43 @@
       "measurements": {
         "actual_images": {
           "kind": "local-actual-images-spec27-forward",
-          "run_id": "8b1937fe-c12e-4fe3-959c-e4cbc49d50d1",
+          "run_id": "36e4a406-caf7-458c-ad04-b387db09c391",
           "old_revision": "1c2fb9cb1205faafeb9d2952ce34906c2ff7228d",
-          "target_revision": "56e55c4659d27d564f9d8cd576d3ffcacdcd21fd",
+          "target_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
           "external_mail": false,
           "production": false,
           "phases": [
             {
               "phase": "old_public_accounts_mfa_and_finance",
-              "at": "2026-11-03T02:58:11.366Z"
+              "at": "2026-11-03T03:42:46.253Z"
             },
             {
               "phase": "old_normal_recovery_and_reenrollment",
-              "at": "2026-11-03T02:58:46.102Z"
+              "at": "2026-11-03T03:43:30.650Z"
             },
             {
               "phase": "old_financial_seed",
-              "at": "2026-11-03T02:58:51.256Z"
+              "at": "2026-11-03T03:43:36.490Z"
             },
             {
               "phase": "new_repo_only_migration",
-              "at": "2026-11-03T03:00:43.448Z"
+              "at": "2026-11-03T03:45:29.010Z"
             },
             {
               "phase": "new_public_preserved_sessions_and_completion",
-              "at": "2026-11-03T03:00:51.710Z"
+              "at": "2026-11-03T03:45:37.777Z"
             },
             {
               "phase": "original_financial_replay_and_versioned_results",
-              "at": "2026-11-03T03:02:33.055Z"
+              "at": "2026-11-03T03:47:19.100Z"
             },
             {
               "phase": "actual_new_artifact_restart",
-              "at": "2026-11-03T03:04:28.725Z"
+              "at": "2026-11-03T03:49:14.494Z"
             },
             {
               "phase": "separate_pending_owner_preservation",
-              "at": "2026-11-03T03:04:44.447Z"
+              "at": "2026-11-03T03:49:30.010Z"
             }
           ],
           "measurements": {
@@ -152,9 +152,9 @@
             "old": {
               "users": 4,
               "schema_versions": 17,
-              "financial_sha256": "cabb94cfdf7636e4e1aea1a9bbfe06d039689a6d4c3e830e1b46e67a8bf43f0d",
-              "account_sha256": "4c1e8e58c907a8c33163f3001443239a2fd0528f563e2f711b7fdc69d87569e6",
-              "settled_equal_match": "3d35e1b7-2157-4181-8db4-57fc37a17d64",
+              "financial_sha256": "26c6cee46326881ce0c3336257a8b8980b1954bae0cf9d0ca7154d8872aafd88",
+              "account_sha256": "bbaadaa66da0a5a2a64d3dda12cb5113c132b400023bcfe06dec6d90e26c7fc2",
+              "settled_equal_match": "da721e7e-504d-472d-89af-b68407d122ba",
               "pending_operations": 2,
               "public_password_accounts": 3,
               "authenticator_enrolled": true
@@ -164,8 +164,8 @@
               "original_columns_exact": true,
               "username_and_email_proof_not_fabricated": true,
               "historic_finish_not_fabricated": true,
-              "accounts_sha256": "4c1e8e58c907a8c33163f3001443239a2fd0528f563e2f711b7fdc69d87569e6",
-              "finances_sha256": "cabb94cfdf7636e4e1aea1a9bbfe06d039689a6d4c3e830e1b46e67a8bf43f0d"
+              "accounts_sha256": "bbaadaa66da0a5a2a64d3dda12cb5113c132b400023bcfe06dec6d90e26c7fc2",
+              "finances_sha256": "26c6cee46326881ce0c3336257a8b8980b1954bae0cf9d0ca7154d8872aafd88"
             },
             "auth": {
               "retained_signed_sessions": 3,
@@ -189,15 +189,15 @@
                 "pot_minor": 0
               },
               "original_accepted_http_replays": 4,
-              "replay_sha256": "d93bbbcc1abb5acffddabf4b9eb7d32b339f6b3d8bebe2d0cc319d94e7ef514f",
+              "replay_sha256": "22b94f4b7dccfe5cd729580f670ec28b9c1e87168eb14b98c801cac5cf7116ec",
               "legacy_equal_receipt_unchanged": true,
-              "new_highest_score_match": "bef9f6fb-7467-424c-8f05-d35dd9770315",
+              "new_highest_score_match": "1cd91c46-33cf-4d1d-8e28-cbe39c4fdd32",
               "balanced_operations": true,
               "pending_reconciled_once": true
             },
             "restart": {
               "same_artifact": true,
-              "financial_sha256": "c8d1d8f6662f87242f0fe19410b5921a8865e0cbe47935a88298d3a76118b3be",
+              "financial_sha256": "765724aa1fee9dd6d98ba99ca558cbd6002c642b1e3fa23ea1909bcb373c6b8e",
               "old_session_mfa_authority": true
             },
             "pending_owner": {
@@ -217,12 +217,12 @@
             "archive_bytes": 46835948
           },
           "target": {
-            "source_revision": "56e55c4659d27d564f9d8cd576d3ffcacdcd21fd",
-            "docker_image_id": "sha256:38a2e3caeac733f1d50f9abcb523bb7301f118fb083d2bfe017957becb3b50c4",
-            "image_config_digest": "sha256:b5f13b04d90d5a285fda4194a4bba974be01714150dc17e83ff16719eb83f485",
+            "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+            "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+            "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
             "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0",
-            "archive_sha256": "0fcea61abf26dc2e45257132b354f4704cec67625648d97a40dcddcae50c5c4f",
-            "archive_bytes": 46984627
+            "archive_sha256": "92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a",
+            "archive_bytes": 46989225
           },
           "scoped_cleanup": true
         },
@@ -269,12 +269,12 @@
               "source_revision": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6"
             },
             {
-              "archive_bytes": 46984627,
-              "archive_sha256": "0fcea61abf26dc2e45257132b354f4704cec67625648d97a40dcddcae50c5c4f",
-              "docker_image_id": "sha256:38a2e3caeac733f1d50f9abcb523bb7301f118fb083d2bfe017957becb3b50c4",
-              "image_config_digest": "sha256:b5f13b04d90d5a285fda4194a4bba974be01714150dc17e83ff16719eb83f485",
+              "archive_bytes": 46989225,
+              "archive_sha256": "92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a",
+              "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+              "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
               "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0",
-              "source_revision": "56e55c4659d27d564f9d8cd576d3ffcacdcd21fd"
+              "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5"
             }
           ],
           "discard_removal_intercepted": true,
@@ -347,6 +347,6 @@
       }
     }
   ],
-  "target_deployment": false,
-  "real_mail_acceptance": false
+  "target_deployment": "not_performed",
+  "real_mail_acceptance": "not_performed"
 }

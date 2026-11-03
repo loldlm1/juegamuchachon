@@ -8,13 +8,9 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {GameClient,Histogram,assertOrigin,verifyNativeHeaders} from './protocol.mjs';
 import {primeRoomAdmissions} from './admissions.mjs';
 import {getResponse,readHTML,postForm,requestDiagnostic,requestPolicy} from './requests.mjs';
+import {amountMatches} from './amounts.mjs';
 
 if(process.version!=='v24.16.0')throw new Error('Use pinned Node v24.16.0');
-function amountMatches(source,id,expected){
-  const element=source.match(new RegExp(`<([a-z][a-z0-9]*)\\b[^>]*\\sid="${id}"[^>]*>([\\s\\S]*?)</\\1>`,'i'));
-  const amounts=element?.[2].replace(/<[^>]*>/g,' ').match(/-?[0-9][0-9.]*,[0-9]{2}/g);
-  return amounts?.length===1&&Number(amounts[0].replaceAll('.','').replace(',',''))===expected;
-}
 function privateJSON(path,max=65536){const s=lstatSync(path);if(!s.isFile()||s.size>max||(s.mode&0o077)!==0)throw new Error('private_input_required');return JSON.parse(readFileSync(path,'utf8'));}
 const manifest=privateJSON(process.env.BENCHMARK_MANIFEST);
 const local=manifest.profile.name==='local-smoke';

@@ -87,7 +87,7 @@ try{
   setPhase('future_policy_and_readiness');
   const waiting=await open(primary),one=primary.pages[1],two=primary.pages[2],owner=primary.pages[0];await enter(one,waiting);await one.locator('#room-ready').click();await expect(one.locator('#room-ready-status')).toContainText('Listo');await expect(one.locator('#match-started')).toHaveCount(0);
   const tab=await primary.contexts[1].newPage();observe(tab);await tab.goto(`/salas/${waiting}`);await waitConnected(tab);await expect(tab.locator('#room-ready-status')).toContainText('Listo');await tab.close();await expect(one.locator('#room-reserved')).toHaveText('10 chapitas');
-  await configure(owner,{seats:4,rules:'fixture-rules-v1'});await expect(one.getByRole('main')).toContainText('mínimo 2, máximo 2');await expect(one.getByRole('main')).toContainText('fixture-rules-short-v1');
+  await configure(owner,{seats:4,rules:'fixture-rules-v1'});await expect(one.getByRole('main')).toContainText('mínimo 2, máximo 2');await expect(one.getByRole('main')).toContainText('Duración: 10 segundos');
   await configure(owner,{competition:false,practice:false});await expect(one.locator('#room-reserved')).toHaveText('0 chapitas');
   await configure(owner);report.checks.future_quotes_modes_ready_multitab=true;
 
