@@ -206,7 +206,11 @@ defmodule JuegamuchachonWeb.RoomsLive do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <section class="space-y-5">
-        <h1 class="text-3xl font-bold">Salas del ejemplo de staging</h1>
+        <h1 class="text-3xl font-bold">
+          {if @room_id && @room.game_key == "snake-primitive",
+            do: "Serpientes · vista previa incompleta 0.1.0",
+            else: "Salas del ejemplo de staging"}
+        </h1>
         <p>
           Juego temporal para probar partidas con otros jugadores. Elige una sala y revisa sus condiciones antes de entrar.
         </p>

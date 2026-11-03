@@ -1,23 +1,41 @@
 defmodule Juegamuchachon.Games.Integration do
   @moduledoc "Explicit supported game/profile decisions. No runtime registration or uploaded code."
   alias Juegamuchachon.Catalog.Game
-  alias Juegamuchachon.Games.{FiniteFixture, FixtureProfile, InternalFixture}
 
-  def enabled?, do: enabled?("internal-integration")
+  alias Juegamuchachon.Games.{
+    FiniteFixture,
+    FixtureProfile,
+    InternalFixture,
+    Snake,
+    SnakePreview,
+    SnakeProfile
+  }
+
+  def enabled?, do: enabled?("internal-integration") or enabled?("snake-primitive")
   def enabled?(%{game_key: key}), do: enabled?(key)
   def enabled?("internal-integration"), do: InternalFixture.enabled?()
+  def enabled?("snake-primitive"), do: SnakePreview.enabled?()
   def enabled?(_), do: false
 
   def catalog_key(%Game{id: nil, slug: "ejemplo-staging"}), do: {:ok, "internal-integration"}
+  def catalog_key(%Game{id: nil, slug: "serpientes-preview"}), do: {:ok, "snake-primitive"}
   def catalog_key(_), do: {:error, :unsupported_game}
 
   # Static readers remain available for supported saved contracts even when
   # execution is disabled. Callers separately enforce the game's environment.
   def profile(%{game_key: "internal-integration"}), do: {:ok, FixtureProfile}
+  def profile(%{game_key: "snake-primitive"}), do: {:ok, SnakeProfile}
   def profile(_), do: {:error, :unsupported_contract}
 
   def contract_profile(%{"adapter" => "finite-fixture-v1"}), do: {:ok, FixtureProfile}
+  def contract_profile(%{"adapter" => "snake-preview-v1"}), do: {:ok, SnakeProfile}
   def contract_profile(_), do: {:error, :unsupported_contract}
+
+  def adapter(%{"adapter" => "snake-preview-v1"} = contract) do
+    if SnakeProfile.valid_contract?(contract),
+      do: {:ok, Snake},
+      else: {:error, :unsupported_contract}
+  end
 
   def adapter(contract) do
     with {:ok, FixtureProfile} <- contract_profile(contract),

@@ -3,6 +3,26 @@ defmodule JuegamuchachonWeb.GameComponents do
 
   attr :contract, :map, required: true
 
+  def instructions(%{contract: %{"adapter" => "snake-preview-v1"}} = assigns) do
+    ~H"""
+    <div class="space-y-2" id="game-instructions" data-payout-version={@contract["payout_version"]}>
+      <p>Serpientes · candidata 0.1.0 · vista previa incompleta.</p>
+      <p>
+        Duración: {div(@contract["duration_ms"], 1000)} segundos. Entrada: 100 chapitas. Comisión: 15%.
+      </p>
+      <p>
+        Dirige la cabeza para recoger comida de un punto. Todas las serpientes avanzan a la misma velocidad; la masa ganada alarga el cuerpo y determina tu puntuación final. El cuerpo inicial vale cero puntos.
+      </p>
+      <p>
+        Premios: 120 y 50 chapitas; con puntuaciones iguales, incluidas dos puntuaciones cero, 85 chapitas para cada jugador. Comisión de la casa: 30 chapitas por partida.
+      </p>
+      <p>
+        Faltan impulso, colisiones con cuerpos y borde, reaparición, controles avanzados, otros tamaños de sala y Práctica. Cruzar el borde aún no tiene consecuencia. Esta vista previa está confinada al desarrollo aislado.
+      </p>
+    </div>
+    """
+  end
+
   def instructions(assigns) do
     ~H"""
     <div class="space-y-2" id="game-instructions" data-payout-version={@contract["payout_version"]}>

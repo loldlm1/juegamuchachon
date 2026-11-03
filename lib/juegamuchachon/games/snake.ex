@@ -1,0 +1,261 @@
+defmodule Juegamuchachon.Games.Snake do
+  @moduledoc "Authoritative bounded two-player snake preview. Collision/comeback and boost are later slices."
+  @behaviour Juegamuchachon.Games.Adapter
+  alias Juegamuchachon.Games.SnakeProfile
+  @pi :math.pi()
+
+  @impl true
+  def validate_input(attrs) when is_map(attrs) and not is_struct(attrs) do
+    angle = attrs["angle"]
+
+    if Enum.sort(Map.keys(attrs)) == ~w(angle seq) and is_number(angle) and angle >= -@pi and
+         angle <= @pi, do: {:ok, angle * 1.0}, else: {:error, :invalid_input}
+  end
+
+  def validate_input(_), do: {:error, :invalid_input}
+
+  @impl true
+  def init(roster, contract, now) do
+    [a, b] = Enum.sort(roster)
+    <<one::unsigned-64, two::unsigned-64, three::unsigned-64>> = :crypto.strong_rand_bytes(24)
+    rng = :rand.seed_s(:exsss, {one, two, three})
+
+    state = %{
+      contract: contract,
+      started: now,
+      elapsed_ms: 0,
+      tick: 0,
+      players: %{
+        a => player(-contract["spawn_radius"] * 1.0, 0.0, 0.0, contract),
+        b => player(contract["spawn_radius"] * 1.0, 0.0, @pi, contract)
+      },
+      food: [],
+      next_food: 1,
+      natural_introduced: 0,
+      rng: rng
+    }
+
+    {food, rng} = initial_food(contract, rng)
+    Enum.reduce(food, %{state | rng: rng}, &add_food(&2, &1))
+  end
+
+  defp player(x, y, angle, contract) do
+    # Initial body follows the same distance-spaced geometry as later movement.
+    step = contract["speed_per_second"] * contract["tick_ms"] / 1000
+
+    body =
+      for i <- 0..ceil(contract["starter_length"] / step),
+          do: {x - :math.cos(angle) * step * i, y - :math.sin(angle) * step * i}
+
+    %{
+      x: x,
+      y: y,
+      angle: angle,
+      target: angle,
+      score: 0,
+      body: trim(body, contract["starter_length"])
+    }
+  end
+
+  defp initial_food(contract, rng) do
+    # This local test-only seam controls geometry, never mass, time or outcomes.
+    initializer = Application.get_env(:juegamuchachon, :snake_initializer)
+
+    layout =
+      if Application.get_env(:juegamuchachon, :environment) == :test and is_atom(initializer) and
+           not is_nil(initializer),
+         do: initializer.initialize([], contract["arena_radius"]),
+         else: nil
+
+    count = contract["natural_per_player"] * 2
+
+    case layout do
+      %{food: food} when is_list(food) and length(food) == count ->
+        if Enum.all?(food, &valid_point?(&1, contract)) and length(Enum.uniq(food)) == count,
+          do: {food, test_seed(layout, rng)},
+          else: raise("Invalid private snake initialization geometry")
+
+      nil ->
+        Enum.map_reduce(1..count, rng, fn _, rng -> random_point(contract, rng) end)
+
+      _ ->
+        raise "Invalid private snake initialization geometry"
+    end
+  end
+
+  defp test_seed(%{seed: {a, b, c}}, _rng) when is_integer(a) and is_integer(b) and is_integer(c),
+    do: :rand.seed_s(:exsss, {a, b, c})
+
+  defp test_seed(_, rng), do: rng
+
+  defp valid_point?({x, y}, contract) when is_number(x) and is_number(y),
+    do: x * x + y * y <= :math.pow(contract["arena_radius"] - contract["food_radius"], 2)
+
+  defp valid_point?(_, _), do: false
+
+  defp random_point(contract, rng) do
+    {u, rng} = :rand.uniform_s(rng)
+    {v, rng} = :rand.uniform_s(rng)
+    radius = :math.sqrt(u) * (contract["arena_radius"] - contract["food_radius"])
+    {{radius * :math.cos(2 * @pi * v), radius * :math.sin(2 * @pi * v)}, rng}
+  end
+
+  defp add_food(state, {x, y}) do
+    item = %{id: state.next_food, x: x, y: y}
+
+    %{
+      state
+      | food: [item | state.food],
+        next_food: state.next_food + 1,
+        natural_introduced: state.natural_introduced + 1
+    }
+  end
+
+  @impl true
+  def input(state, user, angle, _now), do: put_in(state.players[user].target, angle)
+
+  @impl true
+  def tick(state, now) do
+    elapsed = min(max(now - state.started, 0), state.contract["duration_ms"])
+    target = div(elapsed, state.contract["tick_ms"])
+
+    state =
+      if target > state.tick,
+        do: Enum.reduce((state.tick + 1)..target, state, &step(&2, &1)),
+        else: state
+
+    %{state | elapsed_ms: elapsed}
+  end
+
+  defp step(state, tick) do
+    c = state.contract
+    distance = c["speed_per_second"] * c["tick_ms"] / 1000
+    turn = c["turn_milliradians_per_second"] * c["tick_ms"] / 1_000_000
+
+    moved =
+      Map.new(state.players, fn {id, p} ->
+        diff = :math.atan2(:math.sin(p.target - p.angle), :math.cos(p.target - p.angle))
+        angle = p.angle + min(turn, max(-turn, diff))
+        angle = :math.atan2(:math.sin(angle), :math.cos(angle))
+        x = p.x + :math.cos(angle) * distance
+        y = p.y + :math.sin(angle) * distance
+        {id, %{p | x: x, y: y, angle: angle, body: [{x, y} | p.body]}}
+      end)
+
+    pickup = c["head_radius"] + c["food_radius"]
+
+    {food, scores} =
+      Enum.reduce(state.food, {[], %{}}, fn f, {remaining, scores} ->
+        contact =
+          moved
+          |> Enum.map(fn {id, p} ->
+            old = state.players[id]
+            {segment_distance({f.x, f.y}, {old.x, old.y}, {p.x, p.y}), id}
+          end)
+          |> Enum.filter(fn {d, _} -> d <= pickup end)
+          |> Enum.min(fn -> nil end)
+
+        case contact do
+          nil -> {[f | remaining], scores}
+          {_, id} -> {remaining, Map.update(scores, id, 1, &(&1 + 1))}
+        end
+      end)
+
+    players =
+      Map.new(moved, fn {id, p} ->
+        score = p.score + Map.get(scores, id, 0)
+
+        {id,
+         %{
+           p
+           | score: score,
+             body: trim(p.body, c["starter_length"] + score * c["length_per_point"])
+         }}
+      end)
+
+    state = %{state | players: players, food: food, tick: tick}
+    # Zero initial credit; each authoritative whole second issues at most N
+    # replacements. Unused issuance is discarded, so reconnect/input cannot bank bursts.
+    previous_second = div((tick - 1) * c["tick_ms"], 1000)
+    second = div(tick * c["tick_ms"], 1000)
+    count = if second > previous_second, do: min(2, 40 - length(food)), else: 0
+
+    if count > 0 do
+      Enum.reduce(1..count, state, fn _, state ->
+        {point, rng} = random_point(c, state.rng)
+        add_food(%{state | rng: rng}, point)
+      end)
+    else
+      state
+    end
+  end
+
+  defp trim([head | rest], length), do: [head | trim_tail(head, rest, length)]
+  defp trim_tail(_, [], _), do: []
+
+  defp trim_tail({x, y} = head, [{a, b} = next | rest], remaining) do
+    distance = :math.sqrt((x - a) * (x - a) + (y - b) * (y - b))
+
+    cond do
+      distance == 0 -> trim_tail(head, rest, remaining)
+      distance < remaining -> [next | trim_tail(next, rest, remaining - distance)]
+      true -> [{x + (a - x) * remaining / distance, y + (b - y) * remaining / distance}]
+    end
+  end
+
+  defp segment_distance({x, y}, {a, b}, {c, d}) do
+    dx = c - a
+    dy = d - b
+
+    t =
+      if dx * dx + dy * dy == 0,
+        do: 0,
+        else: min(1.0, max(0.0, ((x - a) * dx + (y - b) * dy) / (dx * dx + dy * dy)))
+
+    :math.sqrt(:math.pow(x - a - t * dx, 2) + :math.pow(y - b - t * dy, 2))
+  end
+
+  @impl true
+  def finished?(state), do: state.elapsed_ms >= state.contract["duration_ms"]
+
+  @impl true
+  def snapshot(state) do
+    %{
+      "elapsed_ms" => state.elapsed_ms,
+      "duration_ms" => state.contract["duration_ms"],
+      "arena_radius" => state.contract["arena_radius"],
+      "natural_introduced" => state.natural_introduced,
+      "food" =>
+        Enum.map(
+          state.food,
+          &%{"id" => &1.id, "x" => rounded(&1.x), "y" => rounded(&1.y), "value" => 1}
+        ),
+      "players" =>
+        state.players
+        |> Enum.sort()
+        |> Enum.map(fn {id, p} ->
+          %{
+            "user_id" => id,
+            "x" => rounded(p.x),
+            "y" => rounded(p.y),
+            "angle" => rounded(p.angle),
+            "score" => p.score,
+            "body" => Enum.map(p.body, fn {x, y} -> %{"x" => rounded(x), "y" => rounded(y)} end)
+          }
+        end)
+    }
+  end
+
+  defp rounded(number), do: Float.round(number * 1.0, 3)
+
+  @impl true
+  def outcome(state) do
+    %{
+      "version" => 1,
+      "rules_version" => state.contract["rules_version"],
+      "payout_version" => state.contract["payout_version"],
+      "elapsed_ms" => state.contract["duration_ms"],
+      "players" => SnakeProfile.ranked(Enum.map(state.players, fn {id, p} -> {id, p.score} end))
+    }
+  end
+end
