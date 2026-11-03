@@ -18,8 +18,9 @@ test('a visitor sees the Spanish catalog with unavailable modes and test-balance
   await expect(page.getByRole('heading', { name: 'Juego personalizado', exact: true })).toBeVisible();
   await expect(page.getByText('Competición: No disponible', { exact: true })).toBeVisible();
   await expect(page.getByText('Práctica: No disponible', { exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: /competición/i })).toBeDisabled();
-  await expect(page.getByRole('button', { name: /práctica/i })).toBeDisabled();
+  const custom = page.locator('article').filter({has: page.getByRole('heading', {name: 'Juego personalizado', exact: true})});
+  await expect(custom.getByRole('button', { name: /competición/i })).toBeDisabled();
+  await expect(custom.getByRole('button', { name: /práctica/i })).toBeDisabled();
 
   const content = page.getByRole('main');
   await expect(content).toContainText('Chapitas de prueba');

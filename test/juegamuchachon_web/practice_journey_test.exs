@@ -25,7 +25,7 @@ defmodule JuegamuchachonWeb.PracticeJourneyTest do
   test "confirmed player can launch the local Spanish integration contract", %{conn: conn} do
     conn = log_in_user(conn, user_fixture())
     body = get(conn, "/practica/integracion") |> html_response(200)
-    assert body =~ "Práctica local de integración"
+    assert body =~ "Práctica local del ejemplo"
     assert body =~ "Iniciar práctica"
     assert body =~ "Reiniciar"
     assert body =~ "Salir de práctica"

@@ -9,6 +9,10 @@ defmodule Juegamuchachon.Rooms do
 
   def enabled?, do: InternalFixture.enabled?()
 
+  @doc "Read the signed-in player's active participation without opening a wallet or room."
+  def current_participation(%Scope{user: %{id: id}}), do: if(enabled?(), do: active(id))
+  def current_participation(_), do: nil
+
   def availability do
     settings = Repo.get(Settings, 1) || %Settings{id: 1}
 
@@ -185,6 +189,9 @@ defmodule Juegamuchachon.Rooms do
 
         op = Repo.get(Operation, operation_id) ->
           replay(op, wallet, room, "room_reservation", :join_operation_id)
+
+        not match?({:ok, _}, Juegamuchachon.Games.Contracts.freeze(room)) ->
+          {:error, :unsupported_contract}
 
         not Repo.get!(Settings, 1).competition_enabled ->
           {:error, :competition_disabled}

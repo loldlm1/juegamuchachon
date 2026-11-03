@@ -1,6 +1,8 @@
 defmodule JuegamuchachonWeb.RoomsLive do
   use JuegamuchachonWeb, :live_view
   alias Juegamuchachon.{Rooms, Money, Accounts}
+  alias Juegamuchachon.Games.Contracts
+  alias JuegamuchachonWeb.GameComponents
 
   def mount(params, session, socket) do
     socket = %{
@@ -110,9 +112,30 @@ defmodule JuegamuchachonWeb.RoomsLive do
         else: Rooms.lobby(socket.assigns.current_scope)
 
     case result do
-      {:ok, data} -> socket |> assign(data) |> attach_connection() |> update_clock()
-      {:error, _} -> socket |> put_flash(:error, "Sala no disponible.") |> redirect(to: ~p"/")
+      {:ok, data} ->
+        socket |> assign(data) |> attach_connection() |> assign_contract() |> update_clock()
+
+      {:error, _} ->
+        socket |> put_flash(:error, "Sala no disponible.") |> redirect(to: ~p"/")
     end
+  end
+
+  defp assign_contract(%{assigns: %{room_id: nil}} = socket), do: socket
+
+  defp assign_contract(socket) do
+    contract =
+      case socket.assigns.match do
+        %{contract: contract} when is_map(contract) ->
+          if Contracts.valid?(contract, socket.assigns.room), do: contract
+
+        _ ->
+          case Contracts.freeze(socket.assigns.room) do
+            {:ok, contract} -> contract
+            _ -> nil
+          end
+      end
+
+    assign(socket, :game_contract, contract)
   end
 
   defp attach_connection(socket) do
@@ -183,12 +206,12 @@ defmodule JuegamuchachonWeb.RoomsLive do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <section class="space-y-5">
-        <h1 class="text-3xl font-bold">Salas de integración</h1>
+        <h1 class="text-3xl font-bold">Salas del ejemplo de staging</h1>
         <p>
-          Prueba interna de admisión e inicio. El Juego público continúa no disponible.
+          Juego temporal para probar partidas con otros jugadores. Elige una sala y revisa sus condiciones antes de entrar.
         </p>
         <p>
-          Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje. Sin espectadores, cola automática ni bots de plataforma.
+          Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje. Compites con otros jugadores, sin bots.
         </p>
         <p id="competition-status" role="status">
           {if @availability.competition_enabled,
@@ -224,7 +247,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
         </p>
         <div :if={!@room_id}>
           <p :if={@rooms == []}>
-            No hay salas disponibles. Elige manualmente cuando se publique una oferta de prueba.
+            No hay salas disponibles ahora. Vuelve al catálogo o consulta más tarde.
           </p>
           <article :for={item <- @rooms} id={"room-#{item.room.id}"} class="card bg-base-200 p-5 mb-4">
             <h2 class="font-bold">Sala · {item.room.id}</h2>
@@ -235,28 +258,36 @@ defmodule JuegamuchachonWeb.RoomsLive do
           </article>
         </div>
         <div :if={@room_id} class="space-y-4">
-          <h2 class="text-xl font-bold">Condiciones de la sala</h2>
-          <p>Ocupación: {@occupancy}/{@room.max_players} · {phase(@room.status)}</p>
-          <p>
-            Entrada: <strong>{Money.format(@room.entry_minor)}</strong>. Se reserva junto con tu plaza.
-          </p>
-          <p>Participantes: mínimo {@room.min_players}, máximo {@room.max_players}.</p>
-          <p>
-            Comisión de prueba: {fee(@room.fee_basis_points)}% del bote si se liquida; versión {@room.fee_version}. La reserva se libera sin comisión antes del inicio.
-          </p>
-          <p>Reglas: {@room.rules_version}. Oferta fija para esta sala.</p>
-          <p>
-            La primera conexión debe llegar en 30 segundos; si no llega, se liberan plaza y saldo. Antes del inicio, perder la última conexión de tu cuenta libera la reserva. Cerrar una pestaña no la libera si otra sigue conectada.
-          </p>
-          <p>
-            Después del inicio, desconectarte no libera una entrada ya comprometida ni abre una plaza de reemplazo.
-          </p>
-          <p>
-            Inicio autorizado: 180 segundos desde al menos dos conectados; antes si todos están listos o se llena la sala. Nuevas entradas no extienden el plazo; bajar de dos lo reinicia. Estar listo no es necesario al vencer el plazo.
-          </p>
-          <p>
-            Reservar autoriza el compromiso posterior de la entrada bajo estas condiciones. Esta prueba permite reservar, marcar Listo e iniciar la Partida; el juego público sigue no disponible.
-          </p>
+          <div id="room-conditions" class="space-y-3">
+            <h2 class="text-xl font-bold">Condiciones de la sala</h2>
+            <p>Ocupación: {@occupancy}/{@room.max_players} · {phase(@room.status)}</p>
+            <p>
+              Entrada: <strong>{Money.format(@room.entry_minor)}</strong>. Se reserva junto con tu plaza.
+            </p>
+            <p>Participantes: mínimo {@room.min_players}, máximo {@room.max_players}.</p>
+            <p>
+              Comisión de prueba: {fee(@room.fee_basis_points)}% del bote al repartir los premios. La reserva se libera sin comisión antes del inicio. Una partida anulada devuelve la entrada completa, sin comisión.
+            </p>
+            <GameComponents.instructions :if={@game_contract} contract={@game_contract} />
+            <p :if={!@game_contract}>
+              Estas condiciones no permiten iniciar el ejemplo. No se admiten nuevas entradas.
+            </p>
+            <p :if={@game_contract}>
+              La comisión se calcula una vez sobre el bote, redondeada hacia abajo a la centésima de chapita. Las centésimas restantes del premio se asignan entre quienes reciben el reparto por número de cuenta, de menor a mayor.
+            </p>
+            <p>
+              La primera conexión debe llegar en 30 segundos; si no llega, se liberan plaza y saldo. Antes del inicio, perder la última conexión de tu cuenta libera la reserva. Cerrar una pestaña no la libera si otra sigue conectada.
+            </p>
+            <p>
+              Después del inicio, desconectarte no libera una entrada ya comprometida ni abre una plaza de reemplazo.
+            </p>
+            <p>
+              La partida comienza en {@room.start_after_seconds} segundos desde que hay al menos {@room.min_players} participantes conectados; antes si todos están listos o se llena la sala. Nuevas entradas no extienden el plazo; bajar del mínimo lo reinicia. Estar listo no es necesario al vencer el plazo.
+            </p>
+            <p>
+              Reservar autoriza el cobro de la entrada al comenzar bajo estas condiciones. Se cobran chapitas de prueba una sola vez; recibir un premio no significa obtener beneficio neto.
+            </p>
+          </div>
           <p>Participantes conectados: {@connected_count}. Listos: {@ready_count}.</p>
           <p
             :if={@room.status == "waiting" and @room.countdown_deadline}
@@ -290,7 +321,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
               :if={@participation && @participation.match_id}
               id="open-game"
               href={~p"/partidas/#{@participation.match_id}"}
-            >Abrir Partida de integración</.link>
+            >Abrir partida</.link>
           </div>
           <div
             :if={@room.status == "finished" && @participation && @participation.match_id}
@@ -315,7 +346,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
             <button
               class="btn btn-primary"
               disabled={
-                @room.status != "waiting" or @occupancy >= @room.max_players or
+                is_nil(@game_contract) or @room.status != "waiting" or @occupancy >= @room.max_players or
                   @current_participation != nil
               }
             >Reservar entrada y plaza</button>
@@ -330,8 +361,9 @@ defmodule JuegamuchachonWeb.RoomsLive do
             <input type="hidden" name="leave[operation_id]" value={@operation_id} />
             <button class="btn">Salir y liberar reserva</button>
           </.form>
-          <.link navigate={~p"/salas"}>Volver al lobby</.link>
+          <.link navigate={~p"/salas"}>Volver a las salas</.link>
         </div>
+        <.link href={~p"/"}>Volver al catálogo</.link>
       </section>
     </Layouts.app>
     """

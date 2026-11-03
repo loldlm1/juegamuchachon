@@ -1,11 +1,44 @@
 defmodule JuegamuchachonWeb.PageController do
   use JuegamuchachonWeb, :controller
+  alias Juegamuchachon.{Accounts.User, Catalog, Rooms}
 
   def home(conn, _params) do
-    render(conn, :home, games: Juegamuchachon.Catalog.list_public_games())
+    render(conn, :home,
+      games: Catalog.list_public_games(),
+      participation: Rooms.current_participation(conn.assigns.current_scope)
+    )
   end
 
   def terms(conn, _params), do: render(conn, :terms)
+
+  def launch(conn, %{"slug" => "ejemplo-staging", "mode" => mode})
+      when mode in ["competicion", "practica"] do
+    selected = if mode == "competicion", do: :competition, else: :practice
+    scope = conn.assigns.current_scope
+
+    cond do
+      not Catalog.available?(Catalog.staging_example(), selected) ->
+        conn |> put_status(:forbidden) |> html("No disponible para nuevos accesos.")
+
+      is_nil(scope) ->
+        conn |> put_flash(:info, "Inicia sesión para jugar.") |> redirect(to: ~p"/users/log-in")
+
+      selected == :practice ->
+        redirect(conn, to: ~p"/practica/integracion")
+
+      not User.email_verified?(scope.user) ->
+        conn |> put_status(:forbidden) |> html("Verifica tu correo antes de competir.")
+
+      not User.eligible?(scope.user) ->
+        redirect(conn, to: ~p"/users/onboarding")
+
+      not User.username_complete?(scope.user) ->
+        redirect(conn, to: ~p"/users/username")
+
+      true ->
+        redirect(conn, to: ~p"/salas")
+    end
+  end
 
   def launch(conn, _params) do
     scope = conn.assigns.current_scope

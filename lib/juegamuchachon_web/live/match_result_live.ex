@@ -1,6 +1,7 @@
 defmodule JuegamuchachonWeb.MatchResultLive do
   use JuegamuchachonWeb, :live_view
   alias Juegamuchachon.{Settlements, Money, Games}
+  alias JuegamuchachonWeb.GameComponents
 
   def mount(%{"id" => id}, _session, socket) do
     case Settlements.result(socket.assigns.current_scope, id) do
@@ -36,7 +37,7 @@ defmodule JuegamuchachonWeb.MatchResultLive do
         <h1 class="text-3xl font-bold">Resultado de la partida</h1>
         <p>Chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.</p>
         <p id="payout-rule">
-          {payout_rule(@match.contract["payout_version"])}
+          {GameComponents.payout_rule(@match.contract["payout_version"])}
         </p>
         <ul id="result-players" aria-label="Jugadores">
           <li :for={player <- (@match.outcome || %{})["players"] || []}>
@@ -107,16 +108,6 @@ defmodule JuegamuchachonWeb.MatchResultLive do
     </Layouts.app>
     """
   end
-
-  defp payout_rule("fixture-highest-score-v1"),
-    do:
-      "fixture-highest-score-v1: la mayor puntuación gana el bote tras la comisión de la casa. Si hay empate en esa puntuación, se comparte el premio entre quienes la alcanzaron."
-
-  defp payout_rule("fixture-equal-v1"),
-    do:
-      "fixture-equal-v1: reparto igualitario de prueba entre todos los participantes, según el contrato conservado."
-
-  defp payout_rule(_), do: "Se conservan las condiciones originales de la partida."
 
   defp status(%{status: "settled"}),
     do: "Partida liquidada una vez. Resultado reflejado en las chapitas de prueba."

@@ -1,5 +1,6 @@
 defmodule JuegamuchachonWeb.GameHTML do
   use JuegamuchachonWeb, :html
+  alias JuegamuchachonWeb.GameComponents
 
   def show(assigns) do
     ~H"""
@@ -12,30 +13,28 @@ defmodule JuegamuchachonWeb.GameHTML do
         data-status="connecting"
         class="space-y-5"
       >
-        <h1 class="text-3xl font-bold">Partida de integración</h1>
+        <h1 class="text-3xl font-bold">Partida de ejemplo</h1>
         <p>
-          Prueba competitiva privada con chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje. El juego público sigue no disponible.
+          Ejemplo temporal de staging con chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.
         </p>
         <p>
-          El servidor fija el tiempo, el plantel y el resultado. Desconectarte no pausa la Partida ni devuelve la entrada. No hay reemplazos ni bots de plataforma.
+          Desconectarte no pausa la partida ni devuelve la entrada. Vuelve para continuar. No hay reemplazos ni bots en competición.
         </p>
-        <p>
-          Las reglas de prueba duran 90 segundos (10 segundos para la versión corta). Tras 5 segundos sin entrada, el movimiento se detiene. El reparto de prueba se identifica como {@payout_version}; la liquidación automática usa las condiciones conservadas de la Entrada.
-        </p>
-        <p id="game-status" role="status" aria-live="polite">Conectando con el servidor…</p>
+        <GameComponents.instructions contract={@contract} />
+        <p id="game-status" role="status" aria-live="polite">Conectando con la partida…</p>
         <p id="game-time"></p>
         <canvas
           id="game-canvas"
           width="1000"
           height="240"
-          aria-label="Posiciones confirmadas por el servidor"
+          aria-label="Posiciones de los jugadores; tu marcador es verde"
           class="w-full border rounded"
         />
         <ul id="game-roster" aria-label="Jugadores">
           <li :for={{_id, name} <- Enum.sort(@player_names)}>{name}</li>
         </ul>
         <p id="game-state" aria-live="polite"></p>
-        <div class="flex gap-3">
+        <div class="flex flex-wrap gap-3">
           <button id="game-left" class="btn" disabled>Izquierda</button>
           <button id="game-stop" class="btn" disabled>Detener</button>
           <button id="game-right" class="btn" disabled>Derecha</button>

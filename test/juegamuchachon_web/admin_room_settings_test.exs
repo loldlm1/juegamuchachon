@@ -103,7 +103,8 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
     old = get(player, "/salas/#{first.id}") |> html_response(200)
     assert old =~ "10 chapitas"
     assert old =~ "15,00%"
-    assert old =~ "fixture-rules-v1"
+    assert old =~ "Duración: 90 segundos"
+    assert old =~ "mayor puntuación"
     {:ok, second} = Rooms.open_fixture_room()
 
     assert {second.entry_minor, second.fee_basis_points, second.max_players, second.rules_version} ==
@@ -112,7 +113,8 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
     new = get(player, "/salas/#{second.id}") |> html_response(200)
     assert new =~ "25,50 chapitas"
     assert new =~ "20,00%"
-    assert new =~ "fixture-rules-short-v1"
+    assert new =~ "Duración: 10 segundos"
+    assert new =~ "mayor puntuación"
   end
 
   test "a started match survives lower capacity while the excess waiting offer is cancelled", %{
