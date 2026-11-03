@@ -49,6 +49,10 @@ async function enter(page: Page, id: string) {
 }
 
 test('isolated Canvas steering and earned food reach the saved five-minute result and wallet once', async ({page, browser, baseURL}) => {
+  const ownedDatabase = process.env.E2E_DATABASE!;
+  if (!/^juegamuchachon_e2e_spec46_(?:49(?:_client)?|50|51)$/.test(ownedDatabase)) throw new Error('Expected an owned snake browser database');
+  const beginClock = `/tmp/${ownedDatabase}_snake_clock`, beginNext = `${beginClock}.begin-${process.pid}`;
+  writeFileSync(beginNext, '0', {mode: 0o600, flag: 'wx'}); renameSync(beginNext, beginClock);
   const output = execFileSync('bin/e2e-mix', ['run', '-e', '{:ok,r}=Juegamuchachon.Rooms.open_snake_preview_room(); IO.puts("SNAKE_ROOM:"<>r.id)'], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
   roomId = output.match(/SNAKE_ROOM:([a-f0-9-]{36})/)?.[1];
   if (!roomId) throw new Error('Isolated snake room unavailable');
@@ -122,7 +126,7 @@ test('isolated Canvas steering and earned food reach the saved five-minute resul
     await expect.poll(async () => Number(await root.getAttribute('data-sequence'))).toBeGreaterThan(previous);
     // Private owned harness advances authoritative time; saved duration stays 300000.
     const database = process.env.E2E_DATABASE!;
-    if (!/^juegamuchachon_e2e_spec46_49(?:_client)?$/.test(database)) throw new Error('Expected the owned snake browser database');
+    if (!/^juegamuchachon_e2e_spec46_(?:49(?:_client)?|50|51)$/.test(database)) throw new Error('Expected the owned snake browser database');
     const clock = `/tmp/${database}_snake_clock`, nextClock = `${clock}.next-${process.pid}`;
     writeFileSync(nextClock, '300000', {mode: 0o600, flag: 'wx'});
     renameSync(nextClock, clock);
