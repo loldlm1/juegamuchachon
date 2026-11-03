@@ -2,30 +2,68 @@ defmodule JuegamuchachonWeb.AdminLive.UserDetail do
   use JuegamuchachonWeb, :live_view
   on_mount {JuegamuchachonWeb.AdminAuth, :require_mfa}
   alias Juegamuchachon.Admin.Inspection
+  alias Juegamuchachon.Admin.Movements
   alias Juegamuchachon.{Accounts.User, Money}
   alias JuegamuchachonWeb.AdminComponents
+  alias JuegamuchachonWeb.AdminMovementComponents
 
   @impl true
   def mount(_params, _session, socket), do: {:ok, socket}
 
   @impl true
-  def handle_params(%{"id" => id}, _uri, socket),
-    do: {:noreply, load(assign(socket, :user_id, id))}
+  def handle_params(%{"id" => id} = params, _uri, socket),
+    do: {:noreply, load(assign(socket, user_id: id, movement_params: params))}
 
   @impl true
   def handle_event("refresh", params, socket) when params == %{} or params == %{"value" => ""},
     do: {:noreply, load(socket)}
+
+  def handle_event("filter", params, socket) do
+    case Movements.list(socket.assigns.admin_session_id, socket.assigns.user_id, params) do
+      {:ok, page} ->
+        {:noreply,
+         push_patch(socket,
+           to:
+             ~p"/admin/usuarios/#{socket.assigns.user_id}?#{%{kind: page.kind, status: page.status}}"
+         )}
+
+      {:error, :invalid_filters} ->
+        {:noreply, assign(socket, movement_page: empty_page(), movement_error: true)}
+
+      {:error, _} ->
+        {:noreply, redirect(socket, to: ~p"/admin")}
+    end
+  end
 
   def handle_event(_event, _params, socket),
     do: {:noreply, put_flash(socket, :error, "Solicitud inválida.")}
 
   defp load(socket) do
     case Inspection.user(socket.assigns.admin_session_id, socket.assigns.user_id) do
-      {:ok, account} -> assign(socket, :account, account)
+      {:ok, account} -> load_movements(assign(socket, :account, account))
       {:error, :not_found} -> assign(socket, :account, nil)
       {:error, _} -> redirect(socket, to: ~p"/admin")
     end
   end
+
+  defp load_movements(socket) do
+    case Movements.list(
+           socket.assigns.admin_session_id,
+           socket.assigns.user_id,
+           socket.assigns.movement_params
+         ) do
+      {:ok, page} ->
+        assign(socket, movement_page: page, movement_error: false)
+
+      {:error, :invalid_filters} ->
+        assign(socket, movement_page: empty_page(), movement_error: true)
+
+      {:error, _} ->
+        redirect(socket, to: ~p"/admin")
+    end
+  end
+
+  defp empty_page, do: %{movements: [], kind: "", status: "", before: nil, next: nil}
 
   @impl true
   def render(assigns) do
@@ -93,6 +131,11 @@ defmodule JuegamuchachonWeb.AdminLive.UserDetail do
             Créditos gratuitos y simulados, sin valor monetario ni canje. Consultar esta cuenta no cambia su saldo.
           </p>
         </section>
+        <AdminMovementComponents.history
+          user_id={@account.user.id}
+          page={@movement_page}
+          error={@movement_error}
+        />
         <.button phx-click="refresh">Actualizar estado</.button>
       </section>
       <.link href={~p"/admin/usuarios"} class="link inline-block mt-5">Volver a Usuarios</.link>
