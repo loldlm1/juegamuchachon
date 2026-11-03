@@ -41,7 +41,9 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
               <h3 class="font-semibold">{game.title}</h3>
               <%= if Catalog.staging_example?(game) or Catalog.snake_preview?(game) do %>
                 <p>
-                  Prueba temporal de staging. Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.
+                  {if Catalog.snake_preview?(game),
+                    do: "Vista previa incompleta · candidata 0.1.0 en desarrollo aislado.",
+                    else: "Prueba temporal de staging."} Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.
                 </p>
                 <p>
                   {if Catalog.available?(game, :competition),
@@ -353,6 +355,9 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
     </Layouts.app>
     """
   end
+
+  defp rule_label("snake-configured-comeback-rules-v1"),
+    do: "Serpientes · premios adaptativos, impulso y reaparición · duración configurable"
 
   defp rule_label("snake-configured-rules-v1"),
     do: "Serpientes · premios adaptativos e impulso · duración configurable"

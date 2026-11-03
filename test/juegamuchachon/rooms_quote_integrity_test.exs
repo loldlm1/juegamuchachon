@@ -5,7 +5,9 @@ defmodule Juegamuchachon.RoomsQuoteIntegrityTest do
   for {label, rules, release, duration} <- [
         {"configured null release", "snake-configured-rules-v1", nil, 60},
         {"configured null duration", "snake-configured-rules-v1", "0.1.0", nil},
-        {"adaptive null release", "snake-adaptive-boost-rules-v1", nil, nil}
+        {"adaptive null release", "snake-adaptive-boost-rules-v1", nil, nil},
+        {"configured comeback null release", "snake-configured-comeback-rules-v1", nil, 60},
+        {"configured comeback null duration", "snake-configured-comeback-rules-v1", "0.1.0", nil}
       ] do
     @rules rules
     @release release

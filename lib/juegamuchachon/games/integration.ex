@@ -32,8 +32,9 @@ defmodule Juegamuchachon.Games.Integration do
   def profile(%{game_key: "snake-primitive", rules_version: "snake-comeback-rules-v1"}),
     do: {:ok, SnakeComebackProfile}
 
-  def profile(%{game_key: "snake-primitive", rules_version: "snake-configured-rules-v1"}),
-    do: {:ok, SnakeConfiguredProfile}
+  def profile(%{game_key: "snake-primitive", rules_version: rules})
+      when rules in ["snake-configured-rules-v1", "snake-configured-comeback-rules-v1"],
+      do: {:ok, SnakeConfiguredProfile}
 
   def profile(%{game_key: "snake-primitive", rules_version: "snake-adaptive-boost-rules-v1"}),
     do: {:ok, SnakeAdaptiveProfile}
@@ -44,7 +45,11 @@ defmodule Juegamuchachon.Games.Integration do
   def contract_profile(%{"adapter" => "finite-fixture-v1"}), do: {:ok, FixtureProfile}
   def contract_profile(%{"adapter" => "snake-preview-v1"}), do: {:ok, SnakeProfile}
   def contract_profile(%{"adapter" => "snake-adaptive-boost-v1"}), do: {:ok, SnakeAdaptiveProfile}
-  def contract_profile(%{"adapter" => "snake-configured-v1"}), do: {:ok, SnakeConfiguredProfile}
+
+  def contract_profile(%{"adapter" => adapter})
+      when adapter in ["snake-configured-v1", "snake-configured-comeback-v1"],
+      do: {:ok, SnakeConfiguredProfile}
+
   def contract_profile(%{"adapter" => "snake-comeback-v1"}), do: {:ok, SnakeComebackProfile}
   def contract_profile(_), do: {:error, :unsupported_contract}
 
@@ -60,14 +65,17 @@ defmodule Juegamuchachon.Games.Integration do
       else: {:error, :unsupported_contract}
   end
 
-  def adapter(%{"adapter" => "snake-configured-v1"} = contract) do
+  def adapter(%{"adapter" => adapter} = contract)
+      when adapter in ["snake-configured-v1", "snake-configured-comeback-v1"] do
     if SnakeConfiguredProfile.valid_contract?(contract),
       do: {:ok, SnakeBoost},
       else: {:error, :unsupported_contract}
   end
 
   def adapter(%{"adapter" => "snake-comeback-v1"} = contract) do
-    if SnakeComebackProfile.valid_contract?(contract), do: {:ok, SnakeBoost}, else: {:error, :unsupported_contract}
+    if SnakeComebackProfile.valid_contract?(contract),
+      do: {:ok, SnakeBoost},
+      else: {:error, :unsupported_contract}
   end
 
   def adapter(contract) do

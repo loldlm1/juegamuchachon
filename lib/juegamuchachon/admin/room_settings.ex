@@ -117,7 +117,11 @@ defmodule Juegamuchachon.Admin.RoomSettings do
       "fee_percent" => decimal(settings.fee_basis_points),
       "fee_version" => settings.fee_version,
       "duration_seconds" => Integer.to_string(settings.duration_seconds),
-      "rules_version" => settings.rules_version
+      "rules_version" =>
+        if(settings.game_key == "snake-primitive",
+          do: hd(GameSettings.rules("snake-primitive")),
+          else: settings.rules_version
+        )
     }
 
     if is_map(attrs) do

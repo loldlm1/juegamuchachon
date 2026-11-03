@@ -18,9 +18,9 @@ function roster(players: unknown, ids: string[]): players is Record<string, any>
 
 export function parseRunning(value: unknown, ids: string[]): Running | null {
   if (!object(value)) return null
-  const configured = value.rules_version === 'snake-configured-rules-v1'
+  const configured = ['snake-configured-rules-v1', 'snake-configured-comeback-rules-v1'].includes(value.rules_version)
   const duration = configured && integer(value.duration_ms, 30000, 300000) && value.duration_ms % 1000 === 0 ? value.duration_ms : 300000
-  const n = ids.length, comeback = value.rules_version === 'snake-comeback-rules-v1', adaptive = configured || comeback || value.rules_version === 'snake-adaptive-boost-rules-v1'
+  const n = ids.length, comeback = ['snake-comeback-rules-v1', 'snake-configured-comeback-rules-v1'].includes(value.rules_version), adaptive = configured || comeback || value.rules_version === 'snake-adaptive-boost-rules-v1'
   const radius = adaptive ? Math.round(400 * Math.sqrt(n / 2) * 1000) / 1000 : 400
   const supply = (20 + duration / 1000) * n, initial = 20 * n
   const boundedPoint = (v: unknown) => comeback ? object(v) && finite(v.x, radius) && finite(v.y, radius) && v.x ** 2 + v.y ** 2 <= (radius - 7.99) ** 2 : adaptive ? object(v) && finite(v.x, 50000) && finite(v.y, 50000) : point(v)
@@ -45,7 +45,7 @@ export function parseRunning(value: unknown, ids: string[]): Running | null {
 export function parseTerminal(value: unknown, ids: string[]): Terminal | null {
   if (!object(value) || !['pending_settlement', 'settled'].includes(value.status) || !object(value.outcome)) return null
   const outcome = value.outcome
-  const configured = outcome.rules_version === 'snake-configured-rules-v1'
+  const configured = ['snake-configured-rules-v1', 'snake-configured-comeback-rules-v1'].includes(outcome.rules_version)
   const duration = configured && integer(outcome.elapsed_ms, 30000, 300000) && outcome.elapsed_ms % 1000 === 0 ? outcome.elapsed_ms : 300000
   const adaptive = configured || ['snake-adaptive-boost-rules-v1', 'snake-comeback-rules-v1'].includes(outcome.rules_version), supply = (20 + duration / 1000) * ids.length
   if (outcome.version !== 1 || outcome.elapsed_ms !== duration || (!adaptive && (outcome.rules_version !== 'snake-preview-rules-v1' || ids.length !== 2)) ||

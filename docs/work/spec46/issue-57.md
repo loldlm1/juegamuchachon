@@ -125,3 +125,37 @@ comeback variant. The earlier configured boost reader will remain immutable.
 No contact mechanics (#53), generic runtime discovery or image admission is
 implemented here. Next: finish configured browser, merge accepted integration,
 compose the narrow current offer seam and run fresh final coverage/checks.
+
+## Accepted comeback composition and current offer seam
+
+Accepted integration04a321264b586733092ca9cd2435b6cc1b6bdcfe (independent #52
+acceptance118 ExUnit) was merged in de31539. Resolved the actual shared-file
+conflicts by retaining the per-game/master admission implementation, restoring
+all accepted comeback parser/render/profile cases, and routing the private
+`open_snake_comeback_room` through the same guarded offer helper.
+
+Composition TDD: seed764146 RED2/3 (current quote still selected configured
+boost); native configured tests RED3/6 (new configured comeback snapshot absent).
+Fresh assembled seed652157 GREEN13/13, native24/24. Current offers now save
+`snake-configured-comeback-rules-v1` / `snake-configured-comeback-v1`, exact
+#52 boundary-retention/protection/return constants and their own30–300s duration.
+`snake-configured-rules-v1` / `snake-configured-v1` continues to reconstruct the
+original configured boost-only map, without collision keys. Old duel, adaptive
+boost and fixed comeback readers also remain available.
+
+The sole current-offer entry point is `Rooms.open_game_room/1`; its fixed
+`current_quote/1` selects the supported game profile from this game's settings.
+`SnakeConfiguredProfile.quote/1` selects the current explicit case;
+`legacy_quote/1` supplies the earlier immutable configured boost variant for
+compatibility checks. `freeze/1` and `valid_contract?/1` select only the two
+literal saved rule cases. Owner values expose the current code-selected snake
+rule, while preserving existing fee/Entrada/duration/allocation/mode values.
+The child and room database constraints retain both saved configured labels.
+A later accepted mechanics slice must extend this narrow fixed selection and
+constraints, preserve every saved reader and follow ordinary draining. It must
+not add mutable configuration, runtime discovery or a generic engine. #53 owns
+contact mechanics; no contact rule is added here.
+
+Final fresh full coverage is running on `spec46_57_assembled_full`, seed660278.
+Fresh owned Chromium server/database verification and the reverse40000→30000
+migration probe are running. These remain pending until their actual results.

@@ -24,7 +24,7 @@ defmodule Juegamuchachon.Rooms.GameSettings do
   def title("internal-integration"), do: "Ejemplo de staging"
   def title("snake-primitive"), do: "Serpientes · candidata 0.1.0"
   def rules("internal-integration"), do: Juegamuchachon.Games.InternalFixture.supported_rules()
-  def rules("snake-primitive"), do: ["snake-configured-rules-v1"]
+  def rules("snake-primitive"), do: ["snake-configured-comeback-rules-v1"]
   def fee_version("internal-integration"), do: "fixture-fee-v1"
   def fee_version("snake-primitive"), do: "snake-adaptive-fee-v1"
 
@@ -61,7 +61,7 @@ defmodule Juegamuchachon.Rooms.GameSettings do
       game_key: "snake-primitive",
       entry_minor: 10_000,
       fee_version: "snake-adaptive-fee-v1",
-      rules_version: "snake-configured-rules-v1",
+      rules_version: "snake-configured-comeback-rules-v1",
       duration_seconds: 300
     }
 

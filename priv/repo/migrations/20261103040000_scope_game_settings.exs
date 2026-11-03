@@ -20,7 +20,7 @@ defmodule Juegamuchachon.Repo.Migrations.ScopeGameSettings do
 
     create constraint(:game_room_settings, :game_room_settings_bounds,
              check:
-               "gate_id = 1 AND game_key IN ('internal-integration','snake-primitive') AND max_active_rooms BETWEEN 1 AND 100 AND min_players = 2 AND max_players BETWEEN 2 AND 12 AND entry_minor > 0 AND entry_minor::numeric * max_players <= 9000000000000 AND fee_basis_points BETWEEN 0 AND 10000 AND ((game_key = 'internal-integration' AND duration_seconds IN (10,90)) OR (game_key = 'snake-primitive' AND duration_seconds BETWEEN 30 AND 300 AND entry_minor % 100 = 0 AND rules_version = 'snake-configured-rules-v1' AND fee_version = 'snake-adaptive-fee-v1'))"
+               "gate_id = 1 AND game_key IN ('internal-integration','snake-primitive') AND max_active_rooms BETWEEN 1 AND 100 AND min_players = 2 AND max_players BETWEEN 2 AND 12 AND entry_minor > 0 AND entry_minor::numeric * max_players <= 9000000000000 AND fee_basis_points BETWEEN 0 AND 10000 AND ((game_key = 'internal-integration' AND duration_seconds IN (10,90)) OR (game_key = 'snake-primitive' AND duration_seconds BETWEEN 30 AND 300 AND entry_minor % 100 = 0 AND rules_version IN ('snake-configured-rules-v1','snake-configured-comeback-rules-v1') AND fee_version = 'snake-adaptive-fee-v1'))"
            )
 
     # Copy only future fixture defaults. Never rewrite a room, contract or receipt.
@@ -36,7 +36,7 @@ defmodule Juegamuchachon.Repo.Migrations.ScopeGameSettings do
     DO $$ DECLARE old_check text; BEGIN
       SELECT pg_get_expr(conbin, conrelid) INTO old_check FROM pg_constraint WHERE conrelid='rooms'::regclass AND conname='room_quote_bounds';
       ALTER TABLE rooms DROP CONSTRAINT room_quote_bounds;
-      EXECUTE 'ALTER TABLE rooms ADD CONSTRAINT room_quote_bounds CHECK ((game_key <> ''snake-primitive'' OR game_release IS NOT NULL) AND ((duration_seconds IS NULL AND (' || old_check || ')) OR (game_key = ''snake-primitive'' AND game_release = ''0.1.0'' AND status IN (''waiting'',''running'',''cancelled'',''finished'') AND min_players = 2 AND max_players BETWEEN 2 AND 12 AND entry_minor > 0 AND entry_minor % 100 = 0 AND entry_minor::numeric * max_players <= 9000000000000 AND fee_basis_points BETWEEN 0 AND 10000 AND start_after_seconds = 180 AND duration_seconds IS NOT NULL AND duration_seconds BETWEEN 30 AND 300 AND rules_version = ''snake-configured-rules-v1'' AND fee_version = ''snake-adaptive-fee-v1'')))';
+      EXECUTE 'ALTER TABLE rooms ADD CONSTRAINT room_quote_bounds CHECK ((game_key <> ''snake-primitive'' OR game_release IS NOT NULL) AND ((duration_seconds IS NULL AND (' || old_check || ')) OR (game_key = ''snake-primitive'' AND game_release = ''0.1.0'' AND status IN (''waiting'',''running'',''cancelled'',''finished'') AND min_players = 2 AND max_players BETWEEN 2 AND 12 AND entry_minor > 0 AND entry_minor % 100 = 0 AND entry_minor::numeric * max_players <= 9000000000000 AND fee_basis_points BETWEEN 0 AND 10000 AND start_after_seconds = 180 AND duration_seconds IS NOT NULL AND duration_seconds BETWEEN 30 AND 300 AND rules_version IN (''snake-configured-rules-v1'',''snake-configured-comeback-rules-v1'') AND fee_version = ''snake-adaptive-fee-v1'')))';
     END $$;
     """
   end

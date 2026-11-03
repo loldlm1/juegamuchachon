@@ -15,6 +15,12 @@ defmodule JuegamuchachonWeb.PerGameSettingsConcurrencyTest do
     Application.put_env(:juegamuchachon, :snake_preview_enabled, true)
     {:ok, _} = Rooms.configure_fixture(%{"max_active_rooms" => 2})
     Repo.delete_all(from s in GameSettings, where: s.game_key == "snake-primitive")
+    Repo.update_all(Settings, set: [competition_enabled: true, practice_enabled: true])
+
+    Repo.update_all(from(s in GameSettings, where: s.game_key == "internal-integration"),
+      set: [competition_enabled: true, practice_enabled: true]
+    )
+
     user = user_fixture()
     {:ok, user} = Admin.promote_owner(user.email)
     conn = JuegamuchachonWeb.ConnCase.log_in_user(build_conn(), user)
@@ -74,7 +80,7 @@ defmodule JuegamuchachonWeb.PerGameSettingsConcurrencyTest do
                 "fee_percent" => "20",
                 "duration_seconds" => "60",
                 "fee_version" => "snake-adaptive-fee-v1",
-                "rules_version" => "snake-configured-rules-v1"
+                "rules_version" => "snake-configured-comeback-rules-v1"
               }
             })
 
