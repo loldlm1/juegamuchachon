@@ -3,6 +3,8 @@ import { execFileSync } from 'node:child_process';
 import { expect, test } from '@playwright/test';
 import { registerAndConfirm } from './support/player';
 
+// The pinned runner otherwise retains a page snapshot on failure, including MFA setup pages.
+process.env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
 test.setTimeout(120_000);
 
@@ -81,7 +83,7 @@ test('the MFA administrator searches a private account and follows its read-only
     await expect(player.locator('#reserved-balance')).toHaveText('0 chapitas');
     await page.getByRole('button', { name: 'Actualizar estado', exact: true }).click();
     await expect(page.locator('#user-available')).toContainText('10 chapitas');
-    await page.getByLabel('Tipo de movimiento', { exact: true }).selectOption('withdrawal_completion');
+    await page.getByRole('combobox', { name: 'Tipo de movimiento', exact: true }).selectOption('withdrawal_completion');
     await page.getByRole('button', { name: 'Filtrar movimientos', exact: true }).click();
     await expect(page.locator('#admin-movements tbody tr')).toHaveCount(1);
     await expect(page.locator('#admin-movements')).toContainText('Retiro completado');
@@ -121,5 +123,6 @@ test.afterEach(async ({}, testInfo) => {
     error.message = redact(error.message);
     error.stack = redact(error.stack);
     error.value = redact(error.value);
+    error.errorContext = undefined;
   }
 });
