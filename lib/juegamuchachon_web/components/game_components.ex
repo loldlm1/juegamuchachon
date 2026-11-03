@@ -3,6 +3,8 @@ defmodule JuegamuchachonWeb.GameComponents do
 
   attr :contract, :map, required: true
 
+  attr :roster_count, :integer, default: nil
+
   def instructions(%{contract: %{"adapter" => "snake-preview-v1"}} = assigns) do
     ~H"""
     <div class="space-y-2" id="game-instructions" data-payout-version={@contract["payout_version"]}>
@@ -23,6 +25,79 @@ defmodule JuegamuchachonWeb.GameComponents do
     """
   end
 
+  def instructions(%{contract: %{"payout_version" => "snake-adaptive-v1"}} = assigns) do
+    assigns =
+      assign(
+        assigns,
+        :counts,
+        if(assigns.roster_count in 2..12,
+          do: [assigns.roster_count],
+          else: Enum.to_list(2..assigns.contract["max_players"])
+        )
+      )
+
+    ~H"""
+    <div class="space-y-2" id="game-instructions" data-payout-version={@contract["payout_version"]}>
+      <p>Serpientes · candidata 0.1.0 · vista previa incompleta.</p>
+      <p>
+        Duración: {div(@contract["duration_ms"], 1000)} segundos. Entrada: {Juegamuchachon.Money.format(
+          @contract["entry_minor"]
+        )}.
+      </p>
+      <p>
+        Mueve el puntero o toca una dirección para dirigir la cabeza. Las flechas izquierda y derecha permiten girar. Todas las serpientes avanzan a igual velocidad ordinaria; recoger comida de un punto alarga el cuerpo y suma masa ganada. El cuerpo inicial vale cero puntos.
+      </p>
+      <p>
+        La Arena conserva un área proporcional al plantel inicial. La cámara sigue tu cabeza y mantiene legibles la serpiente y la comida.
+      </p>
+      <p>
+        Mantén Espacio o el botón Impulso para acelerar de {@contract["speed_per_second"]} a {@contract[
+          "boost_speed_per_second"
+        ]} unidades por segundo. Cada {@contract["boost_quantum_ms"]} ms de impulso cuestan {@contract[
+          "boost_cost_mass"
+        ]} punto de masa ganada, pagado antes de acelerar. El tiempo pagado se conserva al soltar; los toques cortos no evitan el coste. Sin masa ni tiempo pagado, vuelves a la velocidad normal. La masa gastada desaparece y acorta el cuerpo.
+      </p>
+      <p>{payout_rule(@contract["payout_version"])}</p>
+      <div id="adaptive-prize-schedules">
+        <p :if={is_nil(@roster_count)}>
+          Antes de comprometer tu Entrada: se aplica únicamente la fila del número real de participantes al inicio. Las plazas vacías no financian premios.
+        </p>
+        <p :if={@roster_count}>
+          Plantel fijado: {@roster_count} participantes. Premios ordinarios según sus puestos:
+        </p>
+        <table class="table">
+          <caption>
+            Premios según el plantel real; precisión ordinaria {if @contract["precision_minor"] == 100,
+              do: "en chapitas enteras",
+              else: "en centésimas"}
+          </caption>
+          <thead>
+            <tr>
+              <th>Participantes</th><th>Premios del primero al último</th><th>Comisión única</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr :for={n <- @counts} id={"prize-schedule-#{n}"}>
+              <th>{n} participantes</th><td>{schedule_text(@contract, n)}</td>
+              <td>
+                {Juegamuchachon.Money.format(
+                  div(n * @contract["entry_minor"] * @contract["fee_basis_points"], 10_000)
+                )}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        En un empate se comparten solo los premios de los puestos ocupados; el siguiente puesto salta ese bloque. Las centésimas del empate siguen el orden guardado de participantes. Recibir Premio no garantiza recuperar la Entrada ni obtener beneficio neto.
+      </p>
+      <p>
+        Esta vista previa sigue confinada al desarrollo aislado; colisiones, reaparición, controles avanzados y Práctica siguen pendientes de sus respectivas entregas.
+      </p>
+    </div>
+    """
+  end
+
   def instructions(assigns) do
     ~H"""
     <div class="space-y-2" id="game-instructions" data-payout-version={@contract["payout_version"]}>
@@ -37,6 +112,16 @@ defmodule JuegamuchachonWeb.GameComponents do
     </div>
     """
   end
+
+  defp schedule_text(c, n),
+    do:
+      Juegamuchachon.Games.SnakeAdaptiveProfile.schedule(c, n)
+      |> Enum.map(&Juegamuchachon.Money.format/1)
+      |> Enum.join(" / ")
+
+  def payout_rule("snake-adaptive-v1"),
+    do:
+      "La masa ganada decide la clasificación. Cada participante recibe un Premio positivo según el plantel real y los puestos ocupados; los empates comparten solo sus premios. La comisión se cobra una sola vez sobre el Bote."
 
   def payout_rule("snake-duel-v1"),
     do:

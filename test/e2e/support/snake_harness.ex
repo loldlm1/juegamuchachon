@@ -1,7 +1,25 @@
 # Loaded only by bin/e2e-mix's explicitly selected, isolated local snake harness.
 defmodule Juegamuchachon.SnakeBrowserHarness do
-  def initialize(_roster, _radius) do
-    %{seed: {49, 49, 49}, food: [{-100.0, 0.0} | for(i <- 1..39, do: {i * 2.0 - 40, -300.0})]}
+  def initialize(roster, radius) do
+    n = length(roster)
+
+    if n == 2 do
+      %{seed: {49, 49, 49}, food: [{-100.0, 0.0} | for(i <- 1..39, do: {i * 2.0 - 40, -300.0})]}
+    else
+      phi = :math.pi() / (2 * n)
+
+      food = [
+        {-150 * :math.sqrt(n / 2) + 50, 0.0}
+        | for(
+            i <- 1..(20 * n - 1),
+            do:
+              {(radius - 40 - i / 1000) * :math.cos(phi),
+               (radius - 40 - i / 1000) * :math.sin(phi)}
+          )
+      ]
+
+      %{seed: {50, 50, 50}, food: food}
+    end
   end
 
   defmodule Clock do

@@ -12,14 +12,16 @@ type Hooks = {running: (value: Running) => void, terminal: (value: Terminal | {s
 export function createTransport(channel: Channel, socket: Socket, ids: string[], ownId: string, hooks: Hooks) {
   let disposed = false, ended = false, running = false, inFlight = false, epoch = 0
   let sequence = 0, lastSent = -Infinity, desired: number | null = null, acknowledged: number | null = null
+  let boostEnabled = false, boost = false, acknowledgedBoost = false
   function disconnected() {
     if (disposed || ended) return
-    epoch++; running = false; inFlight = false; acknowledged = null; hooks.connection('connecting')
+    epoch++; running = false; inFlight = false; acknowledged = null; boost = false; hooks.connection('connecting')
   }
   function render(value: unknown) {
     if (disposed || ended) return
     const state = parseRunning(value, ids)
     if (state) {
+      boostEnabled = state.boost_enabled === true
       sequence = Math.max(sequence, state.sequences[ownId]); hooks.sequence(sequence)
       running = true; hooks.running(state); return
     }
@@ -41,16 +43,19 @@ export function createTransport(channel: Channel, socket: Socket, ids: string[],
   }).receive('timeout', disconnected)
   socket.connect()
   return {
-    queue(angle: number) {if (!disposed && Number.isFinite(angle) && Math.abs(angle) <= Math.PI) desired = angle},
+    queue(angle: number, held = false) {
+      if (!disposed && Number.isFinite(angle) && Math.abs(angle) <= Math.PI) {desired = angle; boost = boostEnabled && held}
+    },
     flush(now: number) {
-      if (disposed || ended || !running || inFlight || desired === null || desired === acknowledged || now - lastSent < 100 || sequence >= 1000000) return
-      const angle = desired, next = sequence + 1, generation = epoch
+      if (disposed || ended || !running || inFlight || desired === null ||
+          (desired === acknowledged && boost === acknowledgedBoost && !boost) || now - lastSent < 100 || sequence >= 1000000) return
+      const angle = desired, held = boost, next = sequence + 1, generation = epoch
       inFlight = true; lastSent = now
-      channel.push('input', {seq: next, angle}).receive('ok', reply => {
+      channel.push('input', boostEnabled ? {seq: next, angle, boost: held} : {seq: next, angle}).receive('ok', reply => {
         if (disposed || ended || generation !== epoch) return
         inFlight = false
         if (!reply || reply.seq !== next) {resync(); return}
-        sequence = Math.max(sequence, next); acknowledged = angle; hooks.sequence(sequence)
+        sequence = Math.max(sequence, next); acknowledged = angle; acknowledgedBoost = held; hooks.sequence(sequence)
       }).receive('error', () => {
         if (disposed || ended || generation !== epoch) return
         inFlight = false; acknowledged = null; resync()

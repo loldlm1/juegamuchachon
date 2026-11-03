@@ -68,3 +68,22 @@ test('a delayed acknowledgement cannot roll sequence behind a newer authoritativ
   h.transport.queue(1); h.transport.flush(100)
   assert.deepEqual(h.sent.at(-1), {event: 'input', payload: {seq: 3, angle: 1}})
 })
+
+test('boost held action sends bounded heartbeats and releases through reconnect', () => {
+  const h = harness()
+  const boosted = {...state(), boost_enabled: true, players: state().players.map(p => ({...p, boosting: false}))}
+  h.replies[0].ok(boosted)
+  h.transport.queue(0, true); h.transport.flush(0)
+  assert.deepEqual(h.sent.at(-1)?.payload, {seq: 1, angle: 0, boost: true})
+  h.replies[1].ok({seq: 1}); h.transport.flush(99)
+  assert.equal(h.sent.length, 1)
+  h.transport.flush(100)
+  assert.deepEqual(h.sent.at(-1)?.payload, {seq: 2, angle: 0, boost: true})
+  h.replies[2].ok({seq: 2}); h.transport.queue(0, false); h.transport.flush(200)
+  assert.deepEqual(h.sent.at(-1)?.payload, {seq: 3, angle: 0, boost: false})
+  h.replies[3].ok({seq: 3}); h.transport.flush(300)
+  assert.equal(h.sent.length, 3)
+  h.transport.queue(0, true); h.handlers.error(); h.replies[0].ok(boosted)
+  h.transport.flush(400)
+  assert.equal(h.sent.at(-1)?.payload.boost, false)
+})

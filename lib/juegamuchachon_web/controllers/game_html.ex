@@ -3,7 +3,7 @@ defmodule JuegamuchachonWeb.GameHTML do
   alias JuegamuchachonWeb.GameComponents
 
   def show(assigns) do
-    assigns = Map.put(assigns, :snake?, assigns.contract["adapter"] == "snake-preview-v1")
+    assigns = Map.put(assigns, :snake?, assigns.contract["game_key"] == "snake-primitive")
 
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
@@ -29,7 +29,7 @@ defmodule JuegamuchachonWeb.GameHTML do
         <p>
           Desconectarte no pausa la partida ni devuelve la entrada. Vuelve para continuar. No hay reemplazos ni bots en competición.
         </p>
-        <GameComponents.instructions contract={@contract} />
+        <GameComponents.instructions contract={@contract} roster_count={map_size(@player_names)} />
         <p id="game-status" role="status" aria-live="polite">Conectando con la partida…</p>
         <p id="game-time"></p>
         <canvas
@@ -68,6 +68,14 @@ defmodule JuegamuchachonWeb.GameHTML do
           <button id="game-left" class="btn" disabled>Izquierda</button>
           <button id="game-stop" class="btn" disabled>Detener</button>
           <button id="game-right" class="btn" disabled>Derecha</button>
+        </div>
+        <div :if={@snake? && @contract["boost_quantum_ms"]}>
+          <button id="snake-boost" class="btn min-h-12 touch-none" disabled>
+            Mantener impulso (Espacio)
+          </button>
+          <p>
+            El impulso gasta masa ganada. Suelta el botón o Espacio para volver a la velocidad normal.
+          </p>
         </div>
         <.link id="view-match-result" href={~p"/partidas/#{@match_id}/resultado"}>Ver Premio, Entrada y beneficio neto</.link>
         <.link href={~p"/salas"}>Volver a las salas</.link>

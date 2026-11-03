@@ -43,7 +43,10 @@ defmodule JuegamuchachonWeb.MatchResultLive do
           <li :for={player <- (@match.outcome || %{})["players"] || []}>
             {@player_names[player["user_id"]] || "Jugador"}: puesto {player["rank"]}, puntos {player[
               "score"
-            ]}
+            ]} {if Enum.count(
+                     (@match.outcome || %{})["players"] || [],
+                     &(&1["rank"] == player["rank"])
+                   ) > 1, do: "· puesto compartido", else: ""}
           </li>
         </ul>
         <p id="result-status" role="status">{status(@match)}</p>
@@ -81,8 +84,18 @@ defmodule JuegamuchachonWeb.MatchResultLive do
             </dd>
           </div>
         </dl>
-        <p :if={@match.status != "refunded"}>
+        <p :if={
+          @match.status != "refunded" && @match.contract["payout_version"] != "snake-adaptive-v1"
+        }>
           La comisión se calcula una vez sobre el Bote con redondeo hacia abajo a la centésima de chapita. El premio disponible se distribuye según el contrato indicado; las centésimas restantes siguen el orden ascendente del identificador de las cuentas elegibles para ese reparto.
+        </p>
+        <p
+          :if={
+            @match.status != "refunded" && @match.contract["payout_version"] == "snake-adaptive-v1"
+          }
+          id="adaptive-result-explanation"
+        >
+          Los puntos son masa ganada, no chapitas. Las puntuaciones iguales comparten puesto y solo los premios de los puestos ocupados; el siguiente puesto salta ese bloque. Las centésimas ordinarias se asignan por mayor resto y luego por mejor puesto. Las centésimas del empate siguen el orden guardado de participantes, por identificador ascendente, sin cambiar su puesto. La Comisión de la casa se calcula y cobra una sola vez sobre el Bote real; las plazas ausentes no aportan entradas.
         </p>
         <p :if={@match.status != "refunded"}>
           Premio no significa beneficio neto: se resta la Entrada ya comprometida. No se promete rentabilidad ni se vuelve a cobrar la Entrada al consultar este resultado.

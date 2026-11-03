@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {parseRunning, parseTerminal} from './protocol.ts'
-import {interpolate, remainingTime} from './render.ts'
+import {draw, interpolate, remainingTime} from './render.ts'
 import {normalizeAngle, pointerAngle, turnAngle} from './controls.ts'
 
 export function snapshot() {
@@ -58,6 +58,24 @@ test('pointer and keyboard steering use head-relative angles and elapsed seconds
   assert.equal(normalizeAngle(3 * Math.PI), Math.PI)
 })
 
+test('Canvas shows authoritative boost activity at the followed head without changing mass', () => {
+  const arcs: {x: number, y: number, radius: number}[] = []
+  const context = Object.fromEntries(['clearRect', 'save', 'fillRect', 'translate', 'scale', 'beginPath',
+    'fill', 'stroke', 'moveTo', 'lineTo', 'fillText', 'restore'].map(name => [name, () => {}]))
+  context.arc = (x: number, y: number, radius: number) => {arcs.push({x, y, radius})}
+  const canvas = {width: 880, dataset: {}, getContext: () => context}
+  const ordinary = snapshot()
+  draw(canvas as any, ordinary as any, '1', {'1': 'Uno', '2': 'Dos'})
+  assert.equal(arcs.some(arc => arc.radius > 8 && arc.radius < 20), false)
+  const active = {...ordinary, rules_version: 'snake-adaptive-boost-rules-v1',
+    players: ordinary.players.map(player => ({...player, boosting: player.user_id === 1}))}
+  arcs.length = 0
+  draw(canvas as any, active as any, '1', {'1': 'Uno', '2': 'Dos'})
+  assert.ok(arcs.some(arc => arc.x === 10 && arc.y === 0 && arc.radius > 8 && arc.radius < 20))
+  assert.deepEqual(canvas.dataset, {cameraX: '10', cameraY: '0'})
+  assert.equal(active.players[0].score, 0)
+})
+
 test('basic desktop and touch controls steer from the current head and remove listeners on cleanup', async () => {
   const {controls} = await import('./controls.ts')
   class Element extends EventTarget {
@@ -92,6 +110,44 @@ test('basic desktop and touch controls steer from the current head and remove li
     control.step(0.1); assert.equal(sent.at(-1), 0)
     head = undefined; const count = sent.length; control.step(0.1); assert.equal(sent.length, count)
     control.dispose(); fire(north, 'click'); assert.equal(sent.length, count)
+  } finally {
+    control.dispose()
+    for (const [i, key] of ['document', 'window', 'HTMLElement'].entries()) {
+      if (original[i]) Object.defineProperty(globalThis, key, original[i]!); else delete globalThis[key]
+    }
+  }
+})
+
+test('space and touch boost release on keyup, pointer cancellation, blur and cleanup', async () => {
+  const {controls} = await import('./controls.ts')
+  class Element extends EventTarget {
+    closest() {return null}
+    setPointerCapture() {}
+  }
+  const document = new Element(), window = new Element(), canvas = new Element(), boost = new Element()
+  const root = {querySelectorAll: () => [], querySelector: () => boost}
+  const original = ['document', 'window', 'HTMLElement'].map(key => Object.getOwnPropertyDescriptor(globalThis, key))
+  Object.assign(globalThis, {document, window, HTMLElement: Element})
+  const fire = (element: EventTarget, name: string, fields = {}) => element.dispatchEvent(Object.assign(new Event(name, {cancelable: true}), fields))
+  const sent: {angle: number, boost: boolean}[] = []
+  // Snapshots round pi to 3.142; held input must normalize it before transport.
+  const control = controls(root as any, canvas as any, () => ({x: 0, y: 0, angle: 3.142}) as any,
+    (angle, boost = false) => sent.push({angle, boost}))
+  try {
+    fire(document, 'keydown', {key: ' '}); control.step(0.016)
+    assert.equal(sent.at(-1)?.boost, true)
+    assert.ok(Math.abs(sent.at(-1)!.angle) <= Math.PI)
+    fire(document, 'keyup', {key: ' '}); assert.equal(sent.at(-1)?.boost, false)
+    fire(boost, 'pointerdown', {pointerId: 1}); control.step(0.016)
+    assert.equal(sent.at(-1)?.boost, true)
+    fire(boost, 'pointercancel'); assert.equal(sent.at(-1)?.boost, false)
+    fire(boost, 'pointerdown', {pointerId: 2}); fire(window, 'blur')
+    assert.equal(sent.at(-1)?.boost, false)
+    fire(document, 'keydown', {key: ' '}); control.step(0.016); control.reset()
+    assert.equal(sent.at(-1)?.boost, false)
+    control.dispose(); const count = sent.length
+    fire(boost, 'pointerdown', {pointerId: 3}); control.step(0.016)
+    assert.equal(sent.length, count)
   } finally {
     control.dispose()
     for (const [i, key] of ['document', 'window', 'HTMLElement'].entries()) {
