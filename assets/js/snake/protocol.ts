@@ -1,7 +1,7 @@
 export type Point = {x: number, y: number}
 export type Player = Point & {user_id: number, angle: number, score: number, body: Point[]}
 export type Running = {status: 'running', elapsed_ms: number, duration_ms: number,
-  arena_radius: number, natural_introduced: number, sequences: Record<string, number>,
+  arena_radius: number, rules_version?: string, natural_introduced: number, sequences: Record<string, number>,
   players: Player[], food: (Point & {id: number, value: 1})[]}
 export type Terminal = {status: 'pending_settlement' | 'settled', outcome: {
   players: {user_id: number, score: number, rank: number}[]}}
@@ -11,22 +11,27 @@ const integer = (value: unknown, min: number, max: number) => Number.isInteger(v
 const finite = (value: unknown, max: number) => typeof value === 'number' && Number.isFinite(value) && Math.abs(value) <= max
 const point = (value: unknown): value is Point => object(value) && finite(value.x, 30000) && finite(value.y, 30000)
 function roster(players: unknown, ids: string[]): players is Record<string, any>[] {
-  return Array.isArray(players) && players.length === 2 && ids.length === 2 &&
+  return Array.isArray(players) && players.length === ids.length && ids.length >= 2 && ids.length <= 12 && new Set(ids).size === ids.length &&
     players.every(p => object(p) && integer(p.user_id, 1, Number.MAX_SAFE_INTEGER)) &&
     players.map(p => String(p.user_id)).sort().join(',') === [...ids].sort().join(',')
 }
 
 export function parseRunning(value: unknown, ids: string[]): Running | null {
-  if (!object(value) || value.status !== 'running' || value.duration_ms !== 300000 || value.arena_radius !== 400 ||
-      !integer(value.elapsed_ms, 0, 300000) || !integer(value.natural_introduced, 40, 640) ||
+  if (!object(value)) return null
+  const n = ids.length, adaptive = value.rules_version === 'snake-adaptive-boost-rules-v1'
+  const radius = adaptive ? Math.round(400 * Math.sqrt(n / 2) * 1000) / 1000 : 400
+  const supply = 320 * n, initial = 20 * n
+  const boundedPoint = (v: unknown) => adaptive ? object(v) && finite(v.x, 50000) && finite(v.y, 50000) : point(v)
+  if ((!adaptive && (value.rules_version !== undefined || n !== 2)) || value.status !== 'running' || value.duration_ms !== 300000 || value.arena_radius !== radius ||
+      !integer(value.elapsed_ms, 0, 300000) || !integer(value.natural_introduced, initial, initial + Math.floor(n * value.elapsed_ms / 1000)) ||
       !roster(value.players, ids) || !object(value.sequences) ||
       Object.keys(value.sequences).sort().join(',') !== [...ids].sort().join(',') ||
       !Object.values(value.sequences).every(seq => integer(seq, 0, 1000000)) ||
-      !value.players.every(p => point(p) && finite(p.angle, Math.PI + 0.001) && integer(p.score, 0, 640) &&
-        Array.isArray(p.body) && p.body.length > 0 && p.body.length <= 640 && p.body.every(point)) ||
+      !value.players.every(p => boundedPoint(p) && finite(p.angle, Math.PI + 0.001) && integer(p.score, 0, supply) &&
+        Array.isArray(p.body) && p.body.length > 0 && p.body.length <= (adaptive ? Math.ceil((48 + 4 * p.score) / 4.5) + 2 : 640) && p.body.every(boundedPoint)) ||
       value.players.reduce((total, p) => total + p.score, 0) > value.natural_introduced ||
-      !Array.isArray(value.food) || value.food.length > 40 ||
-      !value.food.every(f => point(f) && integer(f.id, 1, 640) && f.value === 1 && f.x ** 2 + f.y ** 2 <= 400 ** 2) ||
+      !Array.isArray(value.food) || value.food.length > initial ||
+      !value.food.every(f => point(f) && integer(f.id, 1, supply) && f.value === 1 && f.x ** 2 + f.y ** 2 <= radius ** 2) ||
       new Set(value.food.map(f => f.id)).size !== value.food.length) return null
   return value as Running
 }
@@ -34,9 +39,10 @@ export function parseRunning(value: unknown, ids: string[]): Running | null {
 export function parseTerminal(value: unknown, ids: string[]): Terminal | null {
   if (!object(value) || !['pending_settlement', 'settled'].includes(value.status) || !object(value.outcome)) return null
   const outcome = value.outcome
-  if (outcome.version !== 1 || outcome.elapsed_ms !== 300000 || outcome.rules_version !== 'snake-preview-rules-v1' ||
-      outcome.payout_version !== 'snake-duel-v1' || !roster(outcome.players, ids) ||
-      !outcome.players.every(p => integer(p.score, 0, 640) && p.rank === 1 + outcome.players.filter(other => other.score > p.score).length) ||
-      outcome.players.reduce((total, p) => total + p.score, 0) > 640) return null
+  const adaptive = outcome.rules_version === 'snake-adaptive-boost-rules-v1', supply = 320 * ids.length
+  if (outcome.version !== 1 || outcome.elapsed_ms !== 300000 || (!adaptive && (outcome.rules_version !== 'snake-preview-rules-v1' || ids.length !== 2)) ||
+      outcome.payout_version !== (adaptive ? 'snake-adaptive-v1' : 'snake-duel-v1') || !roster(outcome.players, ids) ||
+      !outcome.players.every(p => integer(p.score, 0, supply) && p.rank === 1 + outcome.players.filter(other => other.score > p.score).length) ||
+      outcome.players.reduce((total, p) => total + p.score, 0) > supply) return null
   return value as Terminal
 }

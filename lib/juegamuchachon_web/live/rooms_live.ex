@@ -232,7 +232,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
         <p>
           {if @snake_preview_view,
             do:
-              "Vista previa incompleta para dos jugadores. Elige una sala y revisa sus condiciones antes de entrar.",
+              "Vista previa incompleta para 2–12 jugadores. Elige una sala y revisa sus condiciones antes de entrar.",
             else:
               "Juego temporal para probar partidas con otros jugadores. Elige una sala y revisa sus condiciones antes de entrar."}
         </p>
@@ -245,7 +245,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
               "Vista previa temporalmente no disponible para nuevas entradas."
 
             @snake_preview_view ->
-              "Vista previa habilitada para nuevas entradas de dos jugadores."
+              "Vista previa habilitada; revisa el plantel y las condiciones de cada sala."
 
             @availability.competition_enabled ->
               "Competición habilitada para nuevas entradas."
@@ -312,11 +312,15 @@ defmodule JuegamuchachonWeb.RoomsLive do
             <p>
               Comisión de prueba: {fee(@room.fee_basis_points)}% del bote al repartir los premios. La reserva se libera sin comisión antes del inicio. Una partida anulada devuelve la entrada completa, sin comisión.
             </p>
-            <GameComponents.instructions :if={@game_contract} contract={@game_contract} />
+            <GameComponents.instructions
+              :if={@game_contract}
+              contract={@game_contract}
+              roster_count={if @room.status == "running", do: @roster_size, else: nil}
+            />
             <p :if={!@game_contract}>
               Estas condiciones no permiten iniciar el ejemplo. No se admiten nuevas entradas.
             </p>
-            <p :if={@game_contract}>
+            <p :if={@game_contract && @game_contract["payout_version"] != "snake-adaptive-v1"}>
               La comisión se calcula una vez sobre el bote, redondeada hacia abajo a la centésima de chapita. Las centésimas restantes del premio se asignan entre quienes reciben el reparto por número de cuenta, de menor a mayor.
             </p>
             <p>
