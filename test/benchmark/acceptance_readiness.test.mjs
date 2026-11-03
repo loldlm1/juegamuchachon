@@ -16,7 +16,7 @@ function deferred(){let resolve;const promise=new Promise(ok=>{resolve=ok;});ret
 
 async function fixture(t){
   const ready=deferred(),requested=deferred(),requests=[];
-  const admin=`<main data-phx-main class="phx-loading"><h1>Administración</h1><a href="/users/log-out" data-to="/users/log-out" data-method="delete" data-csrf="dummy-csrf">Cerrar sesión</a></main>
+  const admin=`<main data-phx-main class="phx-loading"><h1>Resumen</h1><a href="/users/log-out" data-to="/users/log-out" data-method="delete" data-csrf="dummy-csrf">Cerrar sesión</a></main>
     <script>fetch('/ready').then(()=>{${phoenixHTML}\ndocument.querySelector('[data-phx-main]').className='phx-connected';});</script>`;
   const server=createServer(async(req,res)=>{
     try{
@@ -44,7 +44,7 @@ async function fixture(t){
 
 test('SSR heading and delete attributes alone still allow native GET404 before JavaScript is ready',{timeout:15000},async t=>{
   const f=await fixture(t);await f.page.goto('/admin');await f.requested.promise;
-  await expect(f.page.getByRole('heading',{name:'Administración',exact:true})).toBeVisible();
+  await expect(f.page.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();
   await expect(f.page.locator('[data-phx-main]')).toHaveClass('phx-loading');
   await expect(f.page.locator('a[href="/users/log-out"]')).toHaveAttribute('data-method','delete');
   const [response]=await Promise.all([f.page.waitForResponse(r=>new URL(r.url()).pathname==='/users/log-out'),f.page.locator('a[href="/users/log-out"]').click()]);
@@ -56,7 +56,7 @@ test('enrollment holds at the rendered admin heading until method JavaScript and
   let returned=false;const operation=enroll(f.page).then(value=>{returned=true;return value;});
   try{
     await f.requested.promise;
-    await expect(f.page.getByRole('heading',{name:'Administración',exact:true})).toBeVisible();
+    await expect(f.page.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();
     await delay(200);
     assert.equal(returned,false,'enrollment returned before the connected readiness boundary');
     f.ready.resolve();await operation;
