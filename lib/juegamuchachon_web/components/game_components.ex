@@ -50,6 +50,13 @@ defmodule JuegamuchachonWeb.GameComponents do
       <p>
         La Arena conserva un área proporcional al plantel inicial. La cámara sigue tu cabeza y mantiene legibles la serpiente y la comida.
       </p>
+      <p>
+        Mantén Espacio o el botón Impulso para acelerar de {@contract["speed_per_second"]} a {@contract[
+          "boost_speed_per_second"
+        ]} unidades por segundo. Cada {@contract["boost_quantum_ms"]} ms de impulso cuestan {@contract[
+          "boost_cost_mass"
+        ]} punto de masa ganada, pagado antes de acelerar. El tiempo pagado se conserva al soltar; los toques cortos no evitan el coste. Sin masa ni tiempo pagado, vuelves a la velocidad normal. La masa gastada desaparece y acorta el cuerpo.
+      </p>
       <p>{payout_rule(@contract["payout_version"])}</p>
       <div id="adaptive-prize-schedules">
         <p :if={is_nil(@roster_count)}>

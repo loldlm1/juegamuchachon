@@ -17,7 +17,7 @@ export function mountSnake(root: Root, Socket: any) {
   if (!csrf || !matchId || !userId || !canvas || !status || !time || !stateText || !roster ||
       !names || typeof names !== 'object' || Array.isArray(names) || (Object.keys(names).length < 2 || Object.keys(names).length > 12) ||
       !Object.values(names).every(name => typeof name === 'string' && name.length <= 100) || !Object.hasOwn(names, userId)) return
-  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-snake-angle]')]
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-snake-angle], #snake-boost')]
   const disable = (value: boolean) => buttons.forEach(button => {button.disabled = value})
   const name = (id: number) => names[id] || 'Jugador'
   const socket = new Socket('/game', {params: {_csrf_token: csrf}, reconnectAfterMs: (tries: number) => Math.min(tries * 1000, 5000)})
@@ -27,6 +27,7 @@ export function mountSnake(root: Root, Socket: any) {
   const transport = createTransport(channel, socket, Object.keys(names), userId, {
     sequence(value) {root.dataset.sequence = String(value)},
     connection(value) {
+      steering.reset()
       active = false; disable(true); root.dataset.status = value
       status.textContent = value === 'denied' ? 'Acceso no disponible. Confirma tu sesión y tu participación.' : 'Conexión interrumpida. Recuperando tu partida…'
     },
@@ -36,7 +37,7 @@ export function mountSnake(root: Root, Socket: any) {
       root.dataset.status = 'running'; root.dataset.elapsed = String(state.elapsed_ms)
       status.textContent = 'Partida en curso. Conectado al servidor.'; time.textContent = remainingTime(state.elapsed_ms)
       const own = state.players.find(player => String(player.user_id) === userId)!
-      stateText.textContent = `${name(own.user_id)} · Masa ganada: ${own.score} puntos · Jugadores: ${state.players.length}`
+      stateText.textContent = `${name(own.user_id)} · Masa ganada: ${own.score} puntos · Jugadores: ${state.players.length}${state.boost_enabled ? own.boosting ? ' · Impulso activo: gasta masa ganada' : ' · Impulso detenido' : ''}`
       roster.replaceChildren(...state.players.map(player => {
         const row = document.createElement('li')
         row.textContent = `${name(player.user_id)}: ${player.score} puntos${String(player.user_id) === userId ? ' (tú)' : ''}`
@@ -55,7 +56,7 @@ export function mountSnake(root: Root, Socket: any) {
       }
     },
   })
-  const steering = controls(root, canvas, () => current?.players.find(player => String(player.user_id) === userId), angle => transport.queue(angle))
+  const steering = controls(root, canvas, () => current?.players.find(player => String(player.user_id) === userId), (angle, boost) => transport.queue(angle, boost))
   function animate(now: number) {
     if (disposed) return
     if (current && previous) {

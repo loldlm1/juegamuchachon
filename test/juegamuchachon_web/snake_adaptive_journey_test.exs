@@ -75,7 +75,7 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
                Map.put(outcome, "players", [])
              ) == {:error, :invalid_outcome}
 
-      assert_reply Phoenix.ChannelTest.push(hd(channels), "input", %{"seq" => 2, "angle" => 0.0}),
+      assert_reply Phoenix.ChannelTest.push(hd(channels), "input", %{"seq" => 2, "angle" => 0.0, "boost" => false}),
                    :error,
                    %{reason: "finished"}
 
@@ -277,7 +277,7 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
         angle = 2 * :math.pi() * i / n
         angle = :math.atan2(:math.sin(angle), :math.cos(angle))
 
-        assert_reply Phoenix.ChannelTest.push(channel, "input", %{"seq" => 1, "angle" => angle}),
+        assert_reply Phoenix.ChannelTest.push(channel, "input", %{"seq" => 1, "angle" => angle, "boost" => false}),
                      :ok,
                      %{"seq" => 1}
 

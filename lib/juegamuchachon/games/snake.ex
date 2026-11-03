@@ -1,5 +1,5 @@
 defmodule Juegamuchachon.Games.Snake do
-  @moduledoc "Authoritative bounded snake preview. Collision/comeback and boost are later slices."
+  @moduledoc "Authoritative bounded snake motion and prepaid earned-mass boost under saved rules."
   @behaviour Juegamuchachon.Games.Adapter
   alias Juegamuchachon.Games.SnakeProfile
   @pi :math.pi()
@@ -38,19 +38,7 @@ defmodule Juegamuchachon.Games.Snake do
       started: now,
       elapsed_ms: 0,
       tick: 0,
-      players:
-        Map.new(Enum.with_index(roster), fn {id, i} ->
-          phi = @pi + 2 * @pi * i / n
-          angle = :math.atan2(:math.sin(phi + @pi), :math.cos(phi + @pi))
-
-          {id,
-           player(
-             contract["spawn_radius"] * :math.cos(phi),
-             contract["spawn_radius"] * :math.sin(phi),
-             angle,
-             contract
-           )}
-        end),
+      players: initial_players(roster, contract),
       food: [],
       next_food: 1,
       natural_introduced: 0,
@@ -59,6 +47,36 @@ defmodule Juegamuchachon.Games.Snake do
 
     {food, rng} = initial_food(roster, contract, rng)
     Enum.reduce(food, %{state | rng: rng}, &add_food(&2, &1))
+  end
+
+  # Preserve the exact legacy headings: a tiny trigonometric residue at zero
+  # changes which way the shortest-turn rule resolves an exact half-turn.
+  defp initial_players([a, b], %{"arena_scale" => nil} = contract) do
+    %{
+      a => player(-contract["spawn_radius"] * 1.0, 0.0, 0.0, contract),
+      b => player(contract["spawn_radius"] * 1.0, 0.0, @pi, contract)
+    }
+  end
+
+  defp initial_players(roster, contract) do
+    if Map.has_key?(contract, "arena_scale") do
+      n = length(roster)
+
+      Map.new(Enum.with_index(roster), fn {id, i} ->
+        phi = @pi + 2 * @pi * i / n
+        angle = :math.atan2(:math.sin(phi + @pi), :math.cos(phi + @pi))
+
+        {id,
+         player(
+           contract["spawn_radius"] * :math.cos(phi),
+           contract["spawn_radius"] * :math.sin(phi),
+           angle,
+           contract
+         )}
+      end)
+    else
+      initial_players(roster, Map.put(contract, "arena_scale", nil))
+    end
   end
 
   defp player(x, y, angle, contract) do
@@ -75,6 +93,10 @@ defmodule Juegamuchachon.Games.Snake do
       angle: angle,
       target: angle,
       score: 0,
+      boost: false,
+      boosting: false,
+      boost_until_ms: 0,
+      boost_credit_ms: 0,
       body: trim(body, contract["starter_length"])
     }
   end
@@ -134,6 +156,18 @@ defmodule Juegamuchachon.Games.Snake do
   end
 
   @impl true
+  def input(state, user, %{angle: angle, boost: held}, now) do
+    update_in(state.players[user], fn player ->
+      %{
+        player
+        | target: angle,
+          boost: held,
+          boost_until_ms: now + 300,
+          boosting: held and player.boosting
+      }
+    end)
+  end
+
   def input(state, user, angle, _now), do: put_in(state.players[user].target, angle)
 
   @impl true
@@ -151,11 +185,13 @@ defmodule Juegamuchachon.Games.Snake do
 
   defp step(state, tick) do
     c = state.contract
-    distance = c["speed_per_second"] * c["tick_ms"] / 1000
     turn = c["turn_milliradians_per_second"] * c["tick_ms"] / 1_000_000
 
     moved =
       Map.new(state.players, fn {id, p} ->
+        p = boost_step(p, c, state.started + tick * c["tick_ms"])
+        speed = if p.boosting, do: c["boost_speed_per_second"], else: c["speed_per_second"]
+        distance = speed * c["tick_ms"] / 1000
         diff = :math.atan2(:math.sin(p.target - p.angle), :math.cos(p.target - p.angle))
         angle = p.angle + min(turn, max(-turn, diff))
         angle = :math.atan2(:math.sin(angle), :math.cos(angle))
@@ -230,6 +266,30 @@ defmodule Juegamuchachon.Games.Snake do
     end
   end
 
+  # Pay before motion. Credit is retained across releases/reconnects and consumed
+  # only by actual accelerated ticks, never reset by an input sampling boundary.
+  defp boost_step(p, c, now) do
+    if c["boost_quantum_ms"] && p.boost && now <= p.boost_until_ms do
+      cond do
+        p.boost_credit_ms >= c["tick_ms"] ->
+          %{p | boosting: true, boost_credit_ms: p.boost_credit_ms - c["tick_ms"]}
+
+        p.score >= c["boost_cost_mass"] ->
+          %{
+            p
+            | boosting: true,
+              score: p.score - c["boost_cost_mass"],
+              boost_credit_ms: p.boost_credit_ms + c["boost_quantum_ms"] - c["tick_ms"]
+          }
+
+        true ->
+          %{p | boosting: false}
+      end
+    else
+      %{p | boosting: false}
+    end
+  end
+
   defp trim([head | rest], length), do: [head | trim_tail(head, rest, length)]
   defp trim_tail(_, [], _), do: []
 
@@ -274,7 +334,7 @@ defmodule Juegamuchachon.Games.Snake do
         state.players
         |> Enum.sort()
         |> Enum.map(fn {id, p} ->
-          %{
+          player = %{
             "user_id" => id,
             "x" => rounded(p.x),
             "y" => rounded(p.y),
@@ -282,8 +342,17 @@ defmodule Juegamuchachon.Games.Snake do
             "score" => p.score,
             "body" => Enum.map(p.body, fn {x, y} -> %{"x" => rounded(x), "y" => rounded(y)} end)
           }
+
+          if state.contract["boost_quantum_ms"],
+            do: Map.put(player, "boosting", p.boosting),
+            else: player
         end)
     }
+
+    snapshot =
+      if state.contract["boost_quantum_ms"],
+        do: Map.put(snapshot, "boost_enabled", true),
+        else: snapshot
 
     if state.contract["arena_scale"],
       do: Map.put(snapshot, "rules_version", state.contract["rules_version"]),
