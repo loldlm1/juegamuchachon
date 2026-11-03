@@ -1,39 +1,39 @@
 {
   "artifact_format": 1,
   "release_scope": "staging",
-  "source_revision": "56e55c4659d27d564f9d8cd576d3ffcacdcd21fd",
-  "image_reference": "juegamuchachon/staging:56e55c4659d27d564f9d8cd576d3ffcacdcd21fd",
-  "docker_image_id": "sha256:38a2e3caeac733f1d50f9abcb523bb7301f118fb083d2bfe017957becb3b50c4",
+  "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+  "image_reference": "juegamuchachon/staging:59023d521c9e7320362565dcd49b3bac8c5878c5",
+  "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
   "docker_descriptor": {
     "mediaType": "application/vnd.oci.image.manifest.v1+json",
-    "digest": "sha256:38a2e3caeac733f1d50f9abcb523bb7301f118fb083d2bfe017957becb3b50c4",
+    "digest": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
     "size": 1241,
     "annotations": {
-      "io.containerd.image.name": "docker.io/juegamuchachon/staging:56e55c4659d27d564f9d8cd576d3ffcacdcd21fd",
-      "org.opencontainers.image.created": "2026-11-03T02:57:38Z",
-      "org.opencontainers.image.ref.name": "56e55c4659d27d564f9d8cd576d3ffcacdcd21fd"
+      "io.containerd.image.name": "docker.io/juegamuchachon/staging:59023d521c9e7320362565dcd49b3bac8c5878c5",
+      "org.opencontainers.image.created": "2026-11-03T03:42:11Z",
+      "org.opencontainers.image.ref.name": "59023d521c9e7320362565dcd49b3bac8c5878c5"
     }
   },
-  "buildkit_export_digest": "sha256:38a2e3caeac733f1d50f9abcb523bb7301f118fb083d2bfe017957becb3b50c4",
+  "buildkit_export_digest": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
   "buildkit_export_descriptor": {
     "mediaType": "application/vnd.oci.image.manifest.v1+json",
-    "digest": "sha256:38a2e3caeac733f1d50f9abcb523bb7301f118fb083d2bfe017957becb3b50c4",
+    "digest": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
     "size": 1241,
     "annotations": {
-      "org.opencontainers.image.created": "2026-11-03T02:57:38Z"
+      "org.opencontainers.image.created": "2026-11-03T03:42:11Z"
     },
     "platform": {
       "architecture": "amd64",
       "os": "linux"
     }
   },
-  "image_config_digest": "sha256:b5f13b04d90d5a285fda4194a4bba974be01714150dc17e83ff16719eb83f485",
+  "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
   "image_config_media_type": "application/vnd.oci.image.config.v1+json",
   "docker_reported_repo_digests": [
-    "juegamuchachon/staging@sha256:38a2e3caeac733f1d50f9abcb523bb7301f118fb083d2bfe017957becb3b50c4"
+    "juegamuchachon/staging@sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67"
   ],
-  "archive_sha256": "0fcea61abf26dc2e45257132b354f4704cec67625648d97a40dcddcae50c5c4f",
-  "archive_bytes": 46984627,
+  "archive_sha256": "92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a",
+  "archive_bytes": 46989225,
   "schema_migrations": {
     "20261101000001_create_catalog.exs": "48b3872013b2a3920ef1d9f994be7fca765f64b83b83f50b4b78f9cb9cd19b74",
     "20261101174321_create_users_auth_tables.exs": "ee23a559e0a589e1fa4187d81b1151441cd92f8c3c52381783b7b12a357569d6",

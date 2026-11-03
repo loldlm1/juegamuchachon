@@ -1,31 +1,33 @@
 # Issue 44 — exact local artifact and proposed target handoff
 
-**Local evidence complete; target deployment/mail acceptance not performed or authorized.** The coordinator must finish the combined review and obtain a separate approval for this exact artifact, recipient ledger, message cap, QA financial action and safe return to fake mail. The previous one-message SMTP preflight is not that approval.
+**Local evidence complete; target deployment/mail acceptance not performed or authorized.** The coordinator must verify the final combined-review corrections and obtain a separate approval for this exact artifact, recipient ledger, message cap, QA financial action and safe return to fake mail. The previous one-message SMTP preflight is not that approval.
+
+This replacement supersedes the earlier `56e55c4` packet because the final review changed wallet production code. It includes the final-review corrections and a fresh actual predecessor → `59023d5` rehearsal; the earlier report remains historical. See [correction/verification evidence](final-review-fixes.md) and the independent [wallet review](final-wallet-security-review.md). The prepared SMTP/fake proposals remain unexecuted and must be reconciled to this artifact and fresh target state by the coordinator before any separate approval.
 
 ## Immutable packet
 
 | Item | Exact value |
 |---|---|
-| Artifact source | `56e55c4659d27d564f9d8cd576d3ffcacdcd21fd` |
-| Docker image | `sha256:38a2e3caeac733f1d50f9abcb523bb7301f118fb083d2bfe017957becb3b50c4` |
-| Image config | `sha256:b5f13b04d90d5a285fda4194a4bba974be01714150dc17e83ff16719eb83f485` |
-| Archive SHA256 | `0fcea61abf26dc2e45257132b354f4704cec67625648d97a40dcddcae50c5c4f` |
-| Archive bytes | `46984627` |
+| Artifact source | `59023d521c9e7320362565dcd49b3bac8c5878c5` |
+| Docker image | `sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67` |
+| Image config | `sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b` |
+| Archive SHA256 | `92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a` |
+| Archive bytes | `46989225` |
 | Exact 22-migration schema | `86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0` |
-| Actual local forward report SHA256 | `3e81a355b5a4645ee386df68c4428e1f1c54c9d52d405ce4f26ec26f0fc49574` |
-| Format-3 compatibility SHA256 | `f95187b89fe99f542fac2d4dc0ff11fbf07721032384a91932479d30a5dfeb34` |
-| Target packet SHA256SUMS SHA256 | `d3a2a4e9e91a6e60cb971bab0e6c4bed92cd7d4f80103aadfb332dc5abbd94f4` |
+| Actual local forward report SHA256 | `c057ec46ec466c771e2984dbcd9f7ef20bc93f2459bb98437691bc2c617a173d` |
+| Format-3 compatibility SHA256 | `30fda66dfd4f23ab753f945eecc966d130b4f589650ed96233e1f2c6fad2deac` |
+| Target packet SHA256SUMS SHA256 | `8c1f7e604f77779c3258afbf76c6b5fcb76a04fcf7cc610257dbc8eb37038dde` |
 
-The build is `/tmp/jm-spec27-artifact-56e55c4`. The prepared, untransferred packet is `/tmp/jm-spec27-final-packet/target`: six reviewed operator/support files, `manifest.json`, `compatibility.json`, `image.tar.gz` and `SHA256SUMS`. Its individual hashes and preserved source boundary are in [checksums](issue-44-checksums.json). The [manifest](issue-44-artifact.json), [actual report](issue-44-forward-report.json) and [contract](issue-44-compatibility.json) are committed for review. Later evidence-only commits do not change the artifact's source revision.
+The build is `/tmp/jm-spec27-artifact-59023d5`. The prepared, untransferred packet is `/tmp/jm-spec27-review-packet/target`: six reviewed operator/support files, `manifest.json`, `compatibility.json`, `image.tar.gz` and `SHA256SUMS`. Its individual hashes and preserved source boundary are in [checksums](issue-44-checksums.json). The [manifest](issue-44-artifact.json), [actual report](issue-44-forward-report.json) and [contract](issue-44-compatibility.json) are committed for review. Later evidence-only commits do not change the artifact's source revision.
 
 Local copy validation, already run:
 
 ```bash
-cd /tmp/jm-spec27-final-packet/target
+cd /tmp/jm-spec27-review-packet/target
 sha256sum -c SHA256SUMS
 ```
 
-The contract admits only the retained historical tuples `1c2fb9c`, `ca74d41`, `22ad261` and this candidate. Historical entries cannot execute, roll back or supply a restore image. The original review floor stays `b5bc1a71aa07b14b25e27c3c21aa9a723c643c8c`. Initial preparer refusal of non-private extracted JSON was resolved by mode0600, retaining its strict file check.
+The contract admits only the retained historical tuples `1c2fb9c`, `ca74d41`, `22ad261` and this candidate. Historical entries cannot execute, roll back or supply a restore image. The original review floor stays `b5bc1a71aa07b14b25e27c3c21aa9a723c643c8c`. The replacement packet passed the strict clean-source preparer using private inputs and the freshly completed actual report. The earlier non-private JSON refusal remains historical evidence; no check was weakened.
 
 ## Proposed operational sequence — requires separate approval
 
