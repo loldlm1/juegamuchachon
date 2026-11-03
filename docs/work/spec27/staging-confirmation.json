@@ -1,0 +1,14 @@
+{
+  "phase": "active",
+  "known_good": true,
+  "verified_at": "2026-11-03T11:47:48+00:00",
+  "evidence_sha256": "bbb67eda61269de9ec52445d8d344e9f27dc4100afbeb51cf069b33b58fefa56",
+  "installed_evidence_sha256": "bbb67eda61269de9ec52445d8d344e9f27dc4100afbeb51cf069b33b58fefa56",
+  "revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+  "image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+  "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0",
+  "candidate_absent": true,
+  "observed_at": "2026-11-03T11:48:41.164236+00:00",
+  "environment": "staging",
+  "confirmation_command_succeeded": true
+}

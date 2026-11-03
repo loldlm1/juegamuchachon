@@ -16,9 +16,12 @@
     "forward_migration_exact_22": true,
     "return_to_fake_at": "2026-11-03T11:03:16.280132+00:00",
     "same_unconfirmed_artifact_resumed_with_activate": true,
-    "current_phase": "awaiting_verification",
-    "known_good": false,
-    "confirm_not_run": true
+    "current_phase": "active",
+    "known_good": true,
+    "confirm_not_run": false,
+    "confirmed_at": "2026-11-03T11:47:48+00:00",
+    "confirmation_receipt": "staging-confirmation.json",
+    "second_return_to_fake_observed_at": "2026-11-03T11:43:43.031132+00:00"
   },
   "checks": {
     "https_smtp": true,
@@ -47,12 +50,21 @@
     "qa_admin_status": 403,
     "modes_closed": true,
     "smtp_keys_removed_from_installed_config_and_runtime": true,
-    "transient_target_config_copies_removed": 3
+    "transient_target_config_copies_removed": 3,
+    "qa_genuine_proof": true,
+    "qa_verification_get_safe_and_both_links_once_only": true,
+    "received_qa_authentication_and_inbox": true,
+    "reset_natural_expiry": true,
+    "reset_once_only_and_sessions_revoked": true,
+    "single_qa_recharge_and_same_id_replay": true,
+    "financial_projection_preserved_after_restart": true,
+    "original_financial_history_preserved_after_qa": true,
+    "final_https_fake": true
   },
   "mail": {
     "attempt_cap": 5,
-    "attempts_used": 3,
-    "durable_staging_attempts_observed": 3,
+    "attempts_used": 5,
+    "durable_staging_attempts_observed": 5,
     "attempts": [
       {
         "number": 1,
@@ -77,28 +89,64 @@
         "started_at": "2026-11-03T10:58:40.057Z",
         "status": "application_reported_sent",
         "completed_at": "2026-11-03T10:58:41.877Z"
+      },
+      {
+        "number": 4,
+        "account": "qa",
+        "purpose": "expiring_reset",
+        "started_at": "2026-11-03T11:25:18.200Z",
+        "status": "application_generic_response_delivery_unconfirmed",
+        "completed_at": "2026-11-03T11:25:28.981Z"
+      },
+      {
+        "number": 5,
+        "account": "qa",
+        "purpose": "final_reset",
+        "started_at": "2026-11-03T11:42:12.539Z",
+        "status": "application_generic_response_delivery_unconfirmed",
+        "completed_at": "2026-11-03T11:42:23.111Z"
       }
     ],
     "owner_received_email": "recipient supplied received link; ordinary confirmation succeeded",
-    "qa_received_emails": "recipient reports receipt; MIME/individual links not inspected yet",
-    "inbox_spam_placement": "not yet established for these application messages",
-    "spf_dkim_dmarc_headers": "not yet inspected",
+    "qa_received_emails": "Four original .eml files supplied by recipient and privately parsed; initial/resend verification and expiring/consumed reset.",
+    "inbox_spam_placement": "All four QA messages: Inbox, recipient reported. Owner message folder was not separately established.",
+    "spf_dkim_dmarc_headers": "All four QA messages: mx.google.com reports SPF/DKIM/DMARC pass with gmail.com alignment.",
     "current_mode": "fake",
-    "remaining_approved_reset_attempts": 2,
-    "no_additional_owner_verification_needed": true
+    "remaining_approved_reset_attempts": 0,
+    "no_additional_owner_verification_needed": true,
+    "received_evidence": "staging-account-mail.json"
   },
   "pending": [
-    "Received QA initial/resend link checks and redacted received authentication-header/placement evidence",
-    "Two already-approved reset attempts with natural 15-minute expiry, once-use and session revocation checks",
-    "One already-approved simulated 1-chapita QA recharge and same-ID replay",
-    "Actual financial evidence before artifact-bound operator confirmation and overall acceptance"
+    "Owner next manual QA round; final main merge requires separate authorization."
   ],
-  "human_handoff": "At the user request, replace private file editing/header interpretation with attaching the two original QA verification emails (.eml); coordinator extracts links/headers privately. Owner MFA/dashboard already confirmed. Do not ask for owner passwords/MFA codes.",
+  "human_handoff": "No more mail, tokens or header inspection needed. Review normal account, chapita, ranking and administration screens. Both game modes remain closed for the completed release procedure; a two-person match still requires reopening modes and a prepared finite room.",
   "limitations": [
     "Initial owner browser helper submitted before LiveView connected; target showed zero login POSTs and mail attempts. Awaiting phx-connected corrected the helper, with no application change.",
     "The first QA helper expected a verification redirect; source correctly returns403. Corrected assertion passed without registration or email retry.",
     "Owner initially received reauthentication-required error; fresh ordinary password login plus the same received link succeeded. The brief502 coincided with approved return-to-fake restart.",
-    "Prepared remaining QA mail helper has syntax validation only; no reset, expiry, financial replay or final confirmation is claimed."
+    "A new read-only runtime helper initially had a source-substitution error and then incorrectly expected Docker29 container .Image to equal the config digest. Both setup assertions were corrected against actual Config.Image/.Image manifest identity before the fifth request; no extra mail or target mutation occurred.",
+    "Target receipt checks do not guarantee future Inbox placement or establish production delivery.",
+    "External handshake-only private-port probes were inconclusive because the unused control port also connected; actual Docker bindings, host listeners and network topology passed separately."
   ],
-  "last_target_observation_at": "2026-11-03T11:11:06.515286+00:00"
+  "last_target_observation_at": "2026-11-03T11:48:41.164236+00:00",
+  "second_bounded_window": {
+    "same_existing_approval": true,
+    "owner_closed_both_modes_via_admin": true,
+    "same_immutable_artifact_resumed": true,
+    "actual_sender_allowlist_and_installed_config_checked": true,
+    "attempts": [
+      4,
+      5
+    ],
+    "natural_expiry_checked_at": "2026-11-03T11:41:09.808Z",
+    "final_reset_completed_at": "2026-11-03T11:45:10.111Z",
+    "fake_runtime_observed_at": "2026-11-03T11:43:43.031132+00:00",
+    "scoped_configuration_cleanup": {
+      "exact_transient_configuration_copies_removed": 3,
+      "installed_fake_preserved": true,
+      "at": "2026-11-03T11:44:50.006188+00:00"
+    },
+    "final_https_receipt": "staging-https-fake-final.json",
+    "financial_receipt": "staging-financial-replay.json"
+  }
 }

@@ -1,0 +1,26 @@
+{
+  "image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+  "revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+  "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0",
+  "checks": {
+    "https": true,
+    "access": true,
+    "accounts_mfa": true,
+    "financial_replay": true,
+    "compatibility": true
+  },
+  "observed_at": "2026-11-03T11:47:06.096705+00:00",
+  "evidence": {
+    "https_and_access": "staging-https-fake-final.json",
+    "accounts_and_mail": "staging-account-mail.json; staging-deployment.json",
+    "financial_replay": "staging-financial-replay.json",
+    "compatibility": "issue-44-forward-report.json; issue-44-compatibility.json; final exact22 target inspection"
+  },
+  "mail_window": {
+    "attempts": 5,
+    "restored_fake": true,
+    "smtp_keys_absent": true,
+    "transient_configuration_copies_removed": 3
+  },
+  "limits": "Operator attestation backed by actual recorded checks; not final main merge or production authorization."
+}
