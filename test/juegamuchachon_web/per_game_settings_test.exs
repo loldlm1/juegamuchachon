@@ -165,6 +165,19 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
     assert Repo.get!(Juegamuchachon.Wallets.Wallet, waiter.user.id).reserved_minor == 0
     assert post(owner, @path, %{"game" => "snake-primitive", "settings" => snake()}).status == 302
 
+    assert post(owner, "/admin/salas/mantenimiento", %{
+             "game" => "snake-primitive",
+             "admission" => %{"competition_enabled" => "false", "practice_enabled" => "false"}
+           }).status == 302
+
+    assert_reply Phoenix.ChannelTest.push(channel, "input", %{
+                   "seq" => 2,
+                   "angle" => 0.1,
+                   "boost" => false
+                 }),
+                 :ok,
+                 %{"seq" => 2}
+
     for _ <- 1..30 do
       GameFixtures.Clock.advance(1000)
       assert {:ok, _} = GameRuntime.advance(match.id)
@@ -202,6 +215,12 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
              refund_minor: 0
            }
 
+    assert post(owner, "/admin/salas/mantenimiento", %{
+             "game" => "snake-primitive",
+             "admission" => %{"competition_enabled" => "true", "practice_enabled" => "true"}
+           }).status == 302
+
+    assert {:error, :competition_disabled} = Rooms.open_game_room("snake-primitive")
     {:ok, fixture} = Rooms.open_fixture_room()
     {_fixture_players, fixture_match} = start_public(conn, fixture)
     Application.put_env(:juegamuchachon, :game_recovery_enabled, true)

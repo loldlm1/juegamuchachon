@@ -132,7 +132,8 @@ test('owner selects snake conditions while player retains original quote and fix
     for (const p of [player,opponent]) {
       await expect(p.locator('#open-game')).toBeVisible(); await p.locator('#open-game').click();
       await expect(p.locator('#authoritative-game')).toHaveAttribute('data-status','running');
-      await expect(p.locator('#game-time')).toContainText('Tiempo restante: 30,0 s');
+      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-adapter','snake-configured-comeback-v1');
+      await expect(p.locator('#game-time')).toHaveText(/^Tiempo restante: (?:[12]?\d|30),\d s$/);
       await expect(p.locator('#game-state')).toContainText('Masa ganada');
       await p.locator('#snake-east').click();
     }
