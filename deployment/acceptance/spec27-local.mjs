@@ -19,11 +19,11 @@ const next=JSON.parse(readFileSync(process.argv[2]));
 const output=resolve(process.argv[3]);
 const runId=randomUUID(),task='jm-spec27-'+runId.slice(0,8),label='io.juegamuchachon.rehearsal='+task;
 const directory=mkdtempSync(join(tmpdir(),task+'-'));chmodSync(directory,0o700);
-const network=task+'-net',db=task+'-db',app=task+'-app',gateway=task+'-gateway';
+const network=task+'-net',gatewayNetwork=task+'-edge',db=task+'-db',app=task+'-app',gateway=task+'-gateway';
 const host='juegamuchachon-staging.duckdns.org',origin='https://'+host;
 const localEnv=Object.fromEntries(Object.entries(process.env).filter(([key])=>!key.startsWith('DOCKER_')&&!key.startsWith('COMPOSE_')&&key!=='APP_IMAGE'));localEnv.DOCKER_HOST='unix:///var/run/docker.sock';
-const names=[],report={kind:'local-actual-images-spec27-forward',run_id:runId,old_revision:oldRevision,target_revision:next.source_revision,external_mail:false,production:false,phases:[],measurements:{}};
-let browser,bundle,current,ownedManifest,phase='identity',networkCreated=false;
+const names=[],createdNetworks=[],report={kind:'local-actual-images-spec27-forward',run_id:runId,old_revision:oldRevision,target_revision:next.source_revision,external_mail:false,production:false,phases:[],measurements:{}};
+let browser,bundle,current,ownedManifest,phase='identity';
 function command(args,input,timeout=180000){return execFileSync(args[0],args.slice(1),{input,env:localEnv,encoding:'utf8',stdio:['pipe','pipe','pipe'],timeout,maxBuffer:4*1024*1024});}
 const docker=(args,input,timeout)=>command(['docker',...args],input,timeout);
 function must(value,code){if(!value)throw new Error(code);}
@@ -78,14 +78,20 @@ try{
   must(old.source_revision===oldRevision&&Object.keys(next.schema_migrations).length===22,'exact_transition_images');
   const password=randomBytes(24).toString('hex');
   const dbEnv=privateFile('db.env',`POSTGRES_USER=postgres\nPOSTGRES_PASSWORD=${randomBytes(24).toString('hex')}\nSTAGING_DATABASE_PASSWORD=${password}\n`);
-  docker(['network','create','--internal','--label',label,network]);networkCreated=true;
+  docker(['network','create','--internal','--label',label,network]);createdNetworks.push(network);
+  // Docker does not publish ports for an internal-only endpoint. Only the TLS
+  // gateway also joins this owned bridge; the app and DB remain internal-only.
+  docker(['network','create','--label',label,gatewayNetwork]);createdNetworks.push(gatewayNetwork);
   docker(['run','-d','--name',db,'--label',label,'--network',network,'--memory','384m','--cpus','0.5','--env-file',dbEnv,'--tmpfs','/var/lib/postgresql:rw,noexec,nosuid,size=256m','--mount',`type=bind,src=${root}/deployment/staging/init-db.sh,dst=/docker-entrypoint-initdb.d/01-init.sh,readonly`,'postgres:18.6-alpine@sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5']);names.push(db);
   for(let i=0;i<60;i++){try{if(sql('SELECT 1')===1)break;}catch{}await delay(1000);}
   const caddy=privateFile('Caddyfile',`{\n admin off\n auto_https disable_redirects\n}\n${host} {\n tls internal\n reverse_proxy app:4000 {\n header_up -Authorization\n header_up X-Real-IP {remote_host}\n }\n}\n`);chmodSync(caddy,0o644);
-  docker(['run','-d','--name',gateway,'--label',label,'--network',network,'--memory','96m','--cpus','0.25','--publish','127.0.0.1::443','--mount',`type=bind,src=${caddy},dst=/etc/caddy/Caddyfile,readonly`,'caddy:2.11.7-alpine@sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5']);names.push(gateway);
-  const gatewayInfo=JSON.parse(docker(['inspect','--format','{{json .NetworkSettings}}',gateway]));const proxyIP=gatewayInfo.Networks[network].IPAddress,port=gatewayInfo.Ports['443/tcp'][0].HostPort;
+  docker(['run','-d','--name',gateway,'--label',label,'--network',gatewayNetwork,'--network',network,'--memory','96m','--cpus','0.25','--publish','127.0.0.1::443','--mount',`type=bind,src=${caddy},dst=/etc/caddy/Caddyfile,readonly`,'caddy:2.11.7-alpine@sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5']);names.push(gateway);
+  const gatewayInfo=JSON.parse(docker(['inspect','--format','{{json .NetworkSettings}}',gateway]));const binding=gatewayInfo.Ports['443/tcp']?.[0];must(binding?.HostIp==='127.0.0.1'&&/^\d+$/.test(binding.HostPort),'gateway_loopback_binding');const proxyIP=gatewayInfo.Networks[network].IPAddress,port=binding.HostPort;
   privateFile('app.env',`APP_ENV=staging\nPHX_HOST=${host}\nPHX_SERVER=true\nMAIL_DELIVERY_MODE=fake\nMAIL_RECIPIENT_ALLOWLIST=\nDATABASE_URL=ecto://juegamuchachon_staging:${password}@${db}/juegamuchachon_staging\nSECRET_KEY_BASE=${randomBytes(64).toString('hex')}\nMFA_ENCRYPTION_KEY=${randomBytes(32).toString('base64')}\nPOOL_SIZE=2\nRELEASE_DISTRIBUTION=none\nTRUSTED_PROXY_IP=${proxyIP}\nROOMS_FIXTURE_ENABLED=true\nBENCHMARK_FIXTURES_ENABLED=true\nGAME_RUNTIME_ENABLED=true\n`);
   mark('old_public_accounts_mfa_and_finance');migrate(old);await start(old);must(versions().length===17,'old_schema');
+  must(docker(['network','inspect','--format','{{.Internal}}',network]).trim()==='true','internal_fixture_network');
+  for(const resource of [app,db]){const settings=JSON.parse(docker(['inspect','--format','{{json .NetworkSettings}}',resource]));must(JSON.stringify(Object.keys(settings.Networks))===JSON.stringify([network])&&Object.values(settings.Ports||{}).every(value=>value===null),'private_fixture_endpoint');}
+  report.measurements.isolation={app_and_database_internal_only:true,gateway_only_external_bridge:true,published_gateway_host:'127.0.0.1',docker_local_unix_socket:true};
   process.env.ACCEPTANCE_LOCAL_FIXTURE='1';
   browser=await chromium.launch({headless:true,args:[`--host-resolver-rules=MAP ${host} 127.0.0.1:${port}`,'--no-proxy-server']});
   const probeContext=await browser.newContext({ignoreHTTPSErrors:true});const probe=await probeContext.newPage();const probeResponse=await probe.goto(origin+'/health');const address=await probeResponse.serverAddr();must(address?.ipAddress==='127.0.0.1'&&String(address.port)===port&&(await probeResponse.json()).revision===oldRevision,'loopback_fixture_identity');await probeContext.close();
@@ -166,7 +172,7 @@ try{
 finally{
   let cleaned=true;try{await browser?.close();}catch{cleaned=false;}
   for(const name of [app,gateway,db]){try{const actual=docker(['inspect','--format','{{index .Config.Labels "io.juegamuchachon.rehearsal"}}',name]).trim();must(actual===task,'cleanup_ownership');docker(['rm','-fv',name]);}catch{try{docker(['inspect',name]);cleaned=false;}catch{}}}
-  if(networkCreated){try{must(docker(['network','inspect','--format','{{index .Labels "io.juegamuchachon.rehearsal"}}',network]).trim()===task,'cleanup_network');docker(['network','rm',network]);}catch{cleaned=false;}}
+  for(const ownedNetwork of createdNetworks.reverse()){try{must(docker(['network','inspect','--format','{{index .Labels "io.juegamuchachon.rehearsal"}}',ownedNetwork]).trim()===task,'cleanup_network');docker(['network','rm',ownedNetwork]);}catch{cleaned=false;}}
   report.scoped_cleanup=cleaned;report.ok=report.ok===true&&cleaned;if(!report.ok)process.exitCode=1;writeFileSync(output,JSON.stringify(report,null,2)+'\n',{mode:0o600});if(cleaned)rmSync(directory,{recursive:true,force:true});
   console.log(JSON.stringify({ok:report.ok,phase,scoped_cleanup:cleaned,receipt:output}));
 }
