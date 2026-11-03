@@ -42,6 +42,7 @@ defmodule Juegamuchachon.MixProject do
   defp deps do
     [
       {:nimble_totp, "~> 1.0.0"},
+      {:eqrcode, "~> 0.2.1"},
       {:bcrypt_elixir, "~> 3.0"},
       {:phoenix, "~> 1.8.16"},
       {:phoenix_ecto, "~> 4.5"},

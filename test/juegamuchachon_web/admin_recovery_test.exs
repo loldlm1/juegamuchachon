@@ -141,6 +141,7 @@ defmodule JuegamuchachonWeb.AdminRecoveryTest do
     current = recycle(grant)
     new_secret = prepare(current)
     activated = post(current, "/admin/mfa/enroll", %{"mfa" => %{"code" => totp(new_secret)}})
+    assert activated.status == 200
     body = html_response(activated, 200)
     new_codes = recovery_codes(body)
     assert length(new_codes) == 8
@@ -221,21 +222,37 @@ defmodule JuegamuchachonWeb.AdminRecoveryTest do
     assert_receive {:recovered, response}
     assert redirected_to(response) == "/admin/mfa/enroll"
     assert get_session(response, :user_remember_me)
-    assert response.resp_cookies[cookie_name].value != old_cookie
-    assert response.cookies[cookie_name] == get_session(response, :user_token)
-    refute Accounts.get_user_by_session_token(old_token)
+    rotated? = response.resp_cookies[cookie_name].value != old_cookie
+    installed? = response.cookies[cookie_name] == get_session(response, :user_token)
+    revoked? = is_nil(Accounts.get_user_by_session_token(old_token))
+    assert rotated?
+    assert installed?
+    assert revoked?
     assert log =~ "POST /admin/mfa/recovery"
     sensitive = [Base.encode32(secret, padding: false), inspect(old_token) | codes]
 
     for material <- sensitive do
-      refute String.contains?(log, material)
-      refute String.contains?(inspect(get_session(response)), material)
-      refute String.contains?(inspect(response.resp_cookies), material)
-      refute String.contains?(inspect(response.assigns.flash), material)
+      leaked? =
+        Enum.any?(
+          [
+            log,
+            inspect(get_session(response)),
+            inspect(response.resp_cookies),
+            inspect(response.assigns.flash)
+          ],
+          &String.contains?(&1, material)
+        )
+
+      refute leaked?
     end
 
-    refute inspect(Repo.get!(UserToken, id(response))) =~
-             inspect(get_session(response, :user_token))
+    hidden? =
+      not String.contains?(
+        inspect(Repo.get!(UserToken, id(response))),
+        inspect(get_session(response, :user_token))
+      )
+
+    assert hidden?
   end
 
   defp enrolled_owner(conn) do
@@ -244,11 +261,14 @@ defmodule JuegamuchachonWeb.AdminRecoveryTest do
     conn = log_in_user(conn, user)
     secret = prepare(conn)
     response = post(conn, "/admin/mfa/enroll", %{"mfa" => %{"code" => totp(secret)}})
+    assert response.status == 200
     {response, user, secret, response |> html_response(200) |> recovery_codes()}
   end
 
   defp prepare(conn) do
-    body = post(conn, "/admin/mfa/start") |> html_response(200)
+    response = post(conn, "/admin/mfa/start")
+    assert response.status == 200
+    body = html_response(response, 200)
     [_, key] = Regex.run(~r/id="mfa-setup-key"[^>]*>([^<]+)</, body)
     Base.decode32!(String.trim(key), padding: false)
   end
