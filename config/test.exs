@@ -18,6 +18,11 @@ config :juegamuchachon, Juegamuchachon.Repo,
   hostname: System.get_env("PGHOST", "127.0.0.1"),
   port: String.to_integer(System.get_env("PGPORT", "55476")),
   database: "juegamuchachon_test#{System.get_env("MIX_TEST_PARTITION")}",
+  # Shared sandbox clients serialize on one connection. Real twelve-player
+  # admission locks twelve wallets while LiveView observers also read; allow
+  # that finite transaction to finish under coverage/concurrent local builds.
+  queue_target: 1000,
+  queue_interval: 1000,
   pool: Ecto.Adapters.SQL.Sandbox,
   pool_size: System.schedulers_online() * 2
 
