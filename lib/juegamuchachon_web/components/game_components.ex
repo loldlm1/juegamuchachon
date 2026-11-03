@@ -11,7 +11,7 @@ defmodule JuegamuchachonWeb.GameComponents do
         Duración: {div(@contract["duration_ms"], 1000)} segundos. Entrada: 100 chapitas. Comisión: 15%.
       </p>
       <p>
-        Dirige la cabeza para recoger comida de un punto. Todas las serpientes avanzan a la misma velocidad; la masa ganada alarga el cuerpo y determina tu puntuación final. El cuerpo inicial vale cero puntos.
+        Mueve el puntero sobre la Arena o toca una dirección para dirigir la cabeza; mantén las flechas izquierda o derecha para girar. La serpiente avanza sin detenerse. Dirige la cabeza para recoger comida de un punto. Todas las serpientes avanzan a la misma velocidad; la masa ganada alarga el cuerpo y determina tu puntuación final. El cuerpo inicial vale cero puntos.
       </p>
       <p>
         Premios: 120 y 50 chapitas; con puntuaciones iguales, incluidas dos puntuaciones cero, 85 chapitas para cada jugador. Comisión de la casa: 30 chapitas por partida.
@@ -37,6 +37,10 @@ defmodule JuegamuchachonWeb.GameComponents do
     </div>
     """
   end
+
+  def payout_rule("snake-duel-v1"),
+    do:
+      "La masa ganada decide el puesto: premios de 120 y 50 chapitas. Con masa igual, incluso cero, cada jugador recibe 85 chapitas. Comisión de la casa: 30 chapitas una sola vez."
 
   def payout_rule("fixture-highest-score-v1"),
     do:
