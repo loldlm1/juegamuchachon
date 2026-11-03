@@ -256,6 +256,10 @@ defmodule Juegamuchachon.Rooms do
     gate.competition_enabled and GameSettings.get(key, gate).competition_enabled
   end
 
+  @doc false
+  def open_snake_contact_room(attrs \\ %{}),
+    do: open_snake_quote(fn -> Juegamuchachon.Games.SnakeContactProfile.quote(attrs) end)
+
   def lobby(scope) do
     with :ok <- enabled(), {:ok, overview} <- eligible(scope) do
       rows =

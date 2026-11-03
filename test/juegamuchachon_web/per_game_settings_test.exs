@@ -57,6 +57,8 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
     assert {:ok, c} = Juegamuchachon.Games.Contracts.freeze(fresh)
     assert c["duration_ms"] == 60_000
     assert c["payout_version"] == "snake-adaptive-v1"
+    assert c["contact_version"] == "swept-head-body-v1"
+    assert fresh.rules_version == "snake-configured-contact-rules-v1"
     assert {:ok, _} = Juegamuchachon.Games.Contracts.freeze(old)
     body = get(owner, @path <> "?game=snake-primitive") |> html_response(200)
     assert body =~ "Actividad de este juego"
@@ -129,6 +131,8 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
     {:ok, room} = Rooms.open_game_room("snake-primitive")
     {players, match} = start_public(conn, room)
     assert match.contract["duration_ms"] == 30_000
+    assert match.contract["adapter"] == "snake-configured-contact-v1"
+    assert match.contract["contact_version"] == "swept-head-body-v1"
 
     assert get(hd(players).conn, "/salas/#{room.id}") |> html_response(200) =~
              "Duración: 30 segundos"
@@ -180,7 +184,12 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
 
     for _ <- 1..30 do
       GameFixtures.Clock.advance(1000)
-      assert {:ok, _} = GameRuntime.advance(match.id)
+      assert {:ok, state} = GameRuntime.advance(match.id)
+
+      if state["elapsed_ms"] == 2000 do
+        assert state["rules_version"] == "snake-configured-contact-rules-v1"
+        assert Enum.all?(state["players"], &(&1["deaths"] == 1))
+      end
     end
 
     {:ok, settled} = Settlements.settle(match.id)
@@ -373,6 +382,6 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
       "fee_percent" => "20",
       "duration_seconds" => "60",
       "fee_version" => "snake-adaptive-fee-v1",
-      "rules_version" => "snake-configured-comeback-rules-v1"
+      "rules_version" => "snake-configured-contact-rules-v1"
     }
 end

@@ -1,15 +1,16 @@
 defmodule Juegamuchachon.Games.SnakeConfiguredProfile do
-  @moduledoc "Fixed configured boost/comeback readers and current offers; earlier saved conditions stay immutable."
+  @moduledoc "Fixed configured boost/comeback/contact readers and current offers; earlier saved conditions stay immutable."
   alias Juegamuchachon.Games.SnakeAdaptiveProfile, as: Adaptive
-  alias Juegamuchachon.Games.SnakeComebackProfile
-  @rules "snake-configured-comeback-rules-v1"
+  alias Juegamuchachon.Games.{SnakeComebackProfile, SnakeContactProfile}
+  @rules "snake-configured-contact-rules-v1"
+  @comeback "snake-configured-comeback-rules-v1"
   @legacy "snake-configured-rules-v1"
 
   def quote(attrs \\ %{}), do: quote_for(attrs, @rules)
   def legacy_quote(attrs \\ %{}), do: quote_for(attrs, @legacy)
 
   defp quote_for(attrs, rules)
-       when rules in [@rules, @legacy] and is_map(attrs) and not is_struct(attrs) do
+       when rules in [@rules, @comeback, @legacy] and is_map(attrs) and not is_struct(attrs) do
     duration = Map.get(attrs, :duration_seconds, 300)
 
     with true <-
@@ -40,8 +41,7 @@ defmodule Juegamuchachon.Games.SnakeConfiguredProfile do
       {:ok,
        Map.merge(c, %{
          "rules_version" => rules,
-         "adapter" =>
-           if(rules == @legacy, do: "snake-configured-v1", else: "snake-configured-comeback-v1"),
+         "adapter" => adapter_for(rules),
          "duration_ms" => q.duration_seconds * 1000
        })}
     else
@@ -54,8 +54,15 @@ defmodule Juegamuchachon.Games.SnakeConfiguredProfile do
   defp base_freeze(q, @legacy),
     do: Adaptive.freeze(%{q | rules_version: "snake-adaptive-boost-rules-v1"})
 
-  defp base_freeze(q, @rules),
+  defp base_freeze(q, @comeback),
     do: SnakeComebackProfile.freeze(%{q | rules_version: "snake-comeback-rules-v1"})
+
+  defp base_freeze(q, @rules),
+    do: SnakeContactProfile.freeze(%{q | rules_version: "snake-contact-rules-v1"})
+
+  defp adapter_for(@legacy), do: "snake-configured-v1"
+  defp adapter_for(@comeback), do: "snake-configured-comeback-v1"
+  defp adapter_for(@rules), do: "snake-configured-contact-v1"
 
   def valid?(c, room), do: freeze(room) == {:ok, c}
 
@@ -79,14 +86,15 @@ defmodule Juegamuchachon.Games.SnakeConfiguredProfile do
   defdelegate schedule(c, n), to: Adaptive
 
   def validate_outcome(outcome, c, roster) when is_map(outcome) and not is_struct(outcome) do
-    if outcome["rules_version"] == c["rules_version"] and c["rules_version"] in [@rules, @legacy],
-      do:
-        Adaptive.validate_outcome(
-          Map.put(outcome, "rules_version", "snake-adaptive-boost-rules-v1"),
-          c,
-          roster
-        ),
-      else: {:error, :invalid_outcome}
+    if outcome["rules_version"] == c["rules_version"] and
+         c["rules_version"] in [@rules, @comeback, @legacy],
+       do:
+         Adaptive.validate_outcome(
+           Map.put(outcome, "rules_version", "snake-adaptive-boost-rules-v1"),
+           c,
+           roster
+         ),
+       else: {:error, :invalid_outcome}
   end
 
   def validate_outcome(_, _, _), do: {:error, :invalid_outcome}

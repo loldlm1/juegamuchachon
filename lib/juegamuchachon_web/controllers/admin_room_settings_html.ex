@@ -356,6 +356,10 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
     """
   end
 
+  defp rule_label("snake-configured-contact-rules-v1"),
+    do:
+      "Serpientes · premios adaptativos, impulso, colisiones y reaparición · duración configurable"
+
   defp rule_label("snake-configured-comeback-rules-v1"),
     do: "Serpientes · premios adaptativos, impulso y reaparición · duración configurable"
 

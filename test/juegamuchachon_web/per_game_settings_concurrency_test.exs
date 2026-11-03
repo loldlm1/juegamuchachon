@@ -80,7 +80,7 @@ defmodule JuegamuchachonWeb.PerGameSettingsConcurrencyTest do
                 "fee_percent" => "20",
                 "duration_seconds" => "60",
                 "fee_version" => "snake-adaptive-fee-v1",
-                "rules_version" => "snake-configured-comeback-rules-v1"
+                "rules_version" => "snake-configured-contact-rules-v1"
               }
             })
 

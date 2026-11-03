@@ -3,7 +3,11 @@ defmodule Juegamuchachon.SnakeBrowserHarness do
   def initialize(roster, radius) do
     n = length(roster)
 
-    if n == 2 and System.get_env("PGDATABASE") == "juegamuchachon_e2e_spec46_52" do
+    if n == 2 and
+         System.get_env("PGDATABASE") in [
+           "juegamuchachon_e2e_spec46_52",
+           "juegamuchachon_e2e_spec46_53"
+         ] do
       %{
         seed: {52, 52, 52},
         food:

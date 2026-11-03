@@ -49,13 +49,30 @@ defmodule Juegamuchachon.Games.SnakeConfiguredProfileTest do
     end
   end
 
-  test "new current configured offers compose protected comeback while retaining the saved configured boost reader" do
+  test "new current configured contact offers preserve saved configured comeback and boost readers" do
     assert {:ok, current} = SnakeConfiguredProfile.quote(%{duration_seconds: 30})
-    assert current.rules_version == "snake-configured-comeback-rules-v1"
+    assert current.rules_version == "snake-configured-contact-rules-v1"
     assert {:ok, c} = Contracts.freeze(current)
 
     assert {c["adapter"], c["duration_ms"], c["collision_version"], c["protection_ms"]} ==
-             {"snake-configured-comeback-v1", 30_000, "boundary-retention-v1", 2000}
+             {"snake-configured-contact-v1", 30_000, "boundary-retention-v1", 2000}
+
+    assert {c["contact_version"], c["contact_radius"], c["head_contact_radius"]} ==
+             {"swept-head-body-v1", 14, 16}
+
+    boundary = %{current | rules_version: "snake-configured-comeback-rules-v1"}
+    assert {:ok, saved_boundary} = Contracts.freeze(boundary)
+    assert saved_boundary["adapter"] == "snake-configured-comeback-v1"
+    refute saved_boundary["contact_version"]
+    assert saved_boundary["collision_version"] == "boundary-retention-v1"
+    assert SnakeConfiguredProfile.valid_contract?(saved_boundary)
+
+    for {saved, expected} <- [{c, 1}, {saved_boundary, 0}] do
+      state =
+        Juegamuchachon.Games.Snake.init([1, 2], saved, 0) |> Juegamuchachon.Games.Snake.tick(1600)
+
+      assert Enum.all?(state.players, fn {_, p} -> p.deaths == expected end)
+    end
 
     old = %{current | rules_version: "snake-configured-rules-v1"}
     assert {:ok, legacy} = Contracts.freeze(old)
