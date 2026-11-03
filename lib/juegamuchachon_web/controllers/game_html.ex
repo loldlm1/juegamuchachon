@@ -3,7 +3,7 @@ defmodule JuegamuchachonWeb.GameHTML do
   alias JuegamuchachonWeb.GameComponents
 
   def show(assigns) do
-    assigns = Map.put(assigns, :snake?, assigns.contract["adapter"] == "snake-preview-v1")
+    assigns = Map.put(assigns, :snake?, assigns.contract["game_key"] == "snake-primitive")
 
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
@@ -29,7 +29,7 @@ defmodule JuegamuchachonWeb.GameHTML do
         <p>
           Desconectarte no pausa la partida ni devuelve la entrada. Vuelve para continuar. No hay reemplazos ni bots en competición.
         </p>
-        <GameComponents.instructions contract={@contract} />
+        <GameComponents.instructions contract={@contract} roster_count={map_size(@player_names)} />
         <p id="game-status" role="status" aria-live="polite">Conectando con la partida…</p>
         <p id="game-time"></p>
         <canvas

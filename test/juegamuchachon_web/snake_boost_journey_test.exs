@@ -62,6 +62,10 @@ defmodule JuegamuchachonWeb.SnakeBoostJourneyTest do
     assert length(paid["food"]) == 38
     assert paid["natural_introduced"] == 40
 
+    Process.unlink(a.channel_pid)
+    Phoenix.ChannelTest.close(a)
+    a = channel(first, match.id)
+
     for i <- 1..9 do
       input(a, i * 2 + 1, false)
       GameFixtures.Clock.advance(50)
@@ -161,9 +165,7 @@ defmodule JuegamuchachonWeb.SnakeBoostJourneyTest do
 
     [first, second] = players
 
-    for player <- players do
-      assert {:ok, _} = Rooms.connect(get_session(player.conn, :user_token), room.id)
-    end
+    for player <- players, do: assert({:ok, _, _} = live(player.conn, "/salas/#{room.id}"))
 
     match = Repo.get_by!(Rooms.Match, room_id: room.id)
     {match, first, second, channel(first, match.id), channel(second, match.id)}

@@ -15,7 +15,7 @@ export function mountSnake(root: Root, Socket: any) {
   let names: Record<string, string>
   try {names = JSON.parse(root.dataset.playerNames || '{}')} catch {return}
   if (!csrf || !matchId || !userId || !canvas || !status || !time || !stateText || !roster ||
-      !names || typeof names !== 'object' || Array.isArray(names) || Object.keys(names).length !== 2 ||
+      !names || typeof names !== 'object' || Array.isArray(names) || (Object.keys(names).length < 2 || Object.keys(names).length > 12) ||
       !Object.values(names).every(name => typeof name === 'string' && name.length <= 100) || !Object.hasOwn(names, userId)) return
   const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-snake-angle], #snake-boost')]
   const disable = (value: boolean) => buttons.forEach(button => {button.disabled = value})

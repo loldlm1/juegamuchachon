@@ -19,7 +19,7 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
   function listen(element: EventTarget, type: string, callback: EventListener) {
     element.addEventListener(type, callback); listeners.push(() => element.removeEventListener(type, callback))
   }
-  function emit() {const head = own(); if (!disposed && head) send(desired ?? head.angle, keyBoost || touchBoost)}
+  function emit() {const head = own(); if (!disposed && head) send(normalizeAngle(desired ?? head.angle), keyBoost || touchBoost)}
   function reset() {keys.clear(); target = null; keyBoost = false; touchBoost = false; emit()}
   listen(canvas, 'pointermove', ((event: PointerEvent) => {
     if (event.pointerType === 'mouse' || event.buttons) target = worldPoint(canvas, event.clientX, event.clientY)
