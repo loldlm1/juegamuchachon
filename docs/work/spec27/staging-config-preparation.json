@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-03T03:13:41.237237+00:00",
+  "ok": true,
+  "private_local_preparation_only": true,
+  "target_mutations": false,
+  "messages_sent": 0,
+  "proposal_requires_approval": true,
+  "unrelated_configuration_exact": true,
+  "database_signing_mfa_keys_preserved": true,
+  "owner_identity_matches": true,
+  "owner_bootstrap_executed": false,
+  "unused_bootstrap_payloads_removed": true,
+  "fake_has_no_smtp_secret_or_allowlist": true,
+  "changed_key_names": {
+    "smtp": [
+      "MAIL_DELIVERY_MODE",
+      "SMTP_PASSWORD",
+      "SMTP_RECIPIENT_ALLOWLIST",
+      "SMTP_USERNAME"
+    ],
+    "fake": []
+  },
+  "fake_candidate_identical_to_original_bytes": true
+}
