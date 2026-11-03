@@ -13,7 +13,26 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
     def initialize(roster, radius) do
       %{
         food: Application.fetch_env!(:juegamuchachon, :adaptive_test_food),
-        seed: {50, 50, 50},
+        # Choose only private RNG seeds: replacements avoid the controlled straight
+        # input paths, so initial natural-food pickups remain identifiable.
+        seed:
+          {50, length(roster),
+           Map.fetch!(
+             %{
+               2 => 2,
+               3 => 1,
+               4 => 1,
+               5 => 5,
+               6 => 2,
+               7 => 37,
+               8 => 10,
+               9 => 391,
+               10 => 13,
+               11 => 12215,
+               12 => 142
+             },
+             length(roster)
+           )},
         roster: roster,
         radius: radius
       }
@@ -75,7 +94,11 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
                Map.put(outcome, "players", [])
              ) == {:error, :invalid_outcome}
 
-      assert_reply Phoenix.ChannelTest.push(hd(channels), "input", %{"seq" => 2, "angle" => 0.0, "boost" => false}),
+      assert_reply Phoenix.ChannelTest.push(hd(channels), "input", %{
+                     "seq" => 2,
+                     "angle" => 0.0,
+                     "boost" => false
+                   }),
                    :error,
                    %{reason: "finished"}
 
@@ -277,7 +300,11 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
         angle = 2 * :math.pi() * i / n
         angle = :math.atan2(:math.sin(angle), :math.cos(angle))
 
-        assert_reply Phoenix.ChannelTest.push(channel, "input", %{"seq" => 1, "angle" => angle, "boost" => false}),
+        assert_reply Phoenix.ChannelTest.push(channel, "input", %{
+                       "seq" => 1,
+                       "angle" => angle,
+                       "boost" => false
+                     }),
                      :ok,
                      %{"seq" => 1}
 
