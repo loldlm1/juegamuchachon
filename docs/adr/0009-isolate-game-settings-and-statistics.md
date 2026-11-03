@@ -1,0 +1,3 @@
+# Isolate settings and statistics by game
+
+The owner selected independent game settings and game-specific statistics so adding a new game does not change the snake game's commission, room allocation or match conditions. Replace the current singleton settings boundary when implementing this feature, while retaining the platform's validated aggregate capacity limit and preserving conditions already offered by existing rooms. Five minutes is the snake game's initial configurable playing duration; commission starts at 15%, and subsequent settings or rule changes apply to future room offers rather than rewriting saved matches or historical statistics.

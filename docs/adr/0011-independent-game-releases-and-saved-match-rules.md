@@ -1,0 +1,3 @@
+# Version game releases independently and preserve match conditions
+
+The owner selected independent `MAJOR.MINOR.PATCH` release identities for every Juego, with new development games starting at `0.1.0`, so changes to one game do not force another game's version to change. Associate new room offers and their partidas with the game release and the saved gameplay, payout and financial conditions; existing offers, running matches and historical results retain their original interpretation. Runtime/reader compatibility and ordinary draining must support actual updates, while historical versions remain identifiable without requiring every old game release to be hosted indefinitely; follow the reusable [game integration standard](../agents/games.md) when adding games.

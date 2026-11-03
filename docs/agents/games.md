@@ -1,0 +1,44 @@
+# Game integration standard
+
+Apply this standard when designing, implementing or updating any Juego. It records selected project conventions; it does not authorize implementation or deployment by itself. Read the root [glossary](../../GLOSSARY.md) and relevant [ADRs](../adr/) first.
+
+## Independent releases
+
+- Give each game a stable identity and independent `MAJOR.MINOR.PATCH` release numbers. The first development release of a new game starts at `0.1.0`.
+- Keep released contents immutable: ship code or asset changes under a new release identity. Another game's version and the platform deployment version advance independently.
+- Use patch releases for compatible fixes and minor releases for development iterations; assess actual contract compatibility rather than inferring it from the number. Record meaningful behavior and compatibility changes in the existing specification/PR/release evidence.
+- Keep a game's release identity separate from gameplay/payout contracts and concrete room settings. An admin fee or entrada change creates new offered conditions; it does not necessarily change the game code release.
+
+See [ADR 0011](../adr/0011-independent-game-releases-and-saved-match-rules.md).
+
+## Preserve the offered match
+
+- Associate each room offer and its partida with the game release, versioned rules/payout policy and concrete offered conditions, including entry, fee and duration.
+- Apply new settings/releases to new offers. Existing offers and running partidas keep their saved conditions; completed outcomes, receipts and balances retain their original interpretation.
+- Use compatible runtime/readers and normal admission draining for actual updates. Historical results must remain readable, without requiring permanent hosting of every past game runtime.
+- Test the compatibility and recovery behavior actually claimed. Version labels alone do not prove safe rollout or rollback.
+
+## Reuse platform boundaries
+
+- Reuse accounts, catalog, admission, rooms, entry reservations/commitment, balances, settlement, rankings and recovery. A game supplies its mechanics and authoritative results; it does not maintain a second wallet or directly award client-reported winnings.
+- Preserve browser rendering with server authority for competitive play. Separate drawing/input from transport and authoritative simulation so presentation can improve without replacing financial rules.
+- Start from the existing adapter seams for initialization, validated input, simulation updates, snapshots and terminal outcomes. Bound commands, state and work; validate outcomes before settlement.
+- Preserve finite partidas with a locked starting roster, bounded inactivity/reconnect behavior and a terminal result. Saved valid results settle once; platform-interrupted matches without a valid saved result follow the existing full-refund/no-fee policy.
+- Keep Práctica browser-local and separate from competitive admission, balances and rankings. Platform-owned bots remain confined to Práctica.
+
+These boundaries follow [ADR 0001](../adr/0001-browser-rendered-games.md), [ADR 0002](../adr/0002-finite-match-lifecycle.md), [ADR 0004](../adr/0004-browser-local-practice.md) and [ADR 0005](../adr/0005-recover-results-and-void-unfinished-matches.md).
+
+## Independent configuration and evidence
+
+- Scope settings and statistics to the game, while respecting the platform's validated aggregate resource/capacity limits. See [ADR 0009](../adr/0009-isolate-game-settings-and-statistics.md).
+- Apply the platform's exact financial precision and whole funding/entry input rules. Each game still needs its own agreed payout policy and feasible configuration/rounding checks. See [ADR 0010](../adr/0010-whole-top-ups-and-fractional-balances.md).
+- Identify the game release, actual workload and environment in gameplay/performance evidence. Test the real game and supported participant range; private fixture results do not prove a new game's performance.
+- Choose mechanics, duration, commission, supported capacity, assets and performance targets in that game's approved scope. The snake's five-minute duration, 15% commission, prize curve and twelve-player performance target are not automatic defaults for every future game.
+
+## Incremental shared implementation
+
+The current runtime and contract selection support private fixtures; they are not already a general multi-game implementation. The catalog has no game-release field yet, and room settings still use the existing shared schema. Extend these narrow seams during authorized game implementation to meet the selected standard.
+
+Reuse concrete code where the platform already owns the behavior; extract additional shared helpers when actual game requirements justify them. Do not build a generic plugin engine, independent game services, a new monitoring platform or permanent hosting of all old versions solely to satisfy this document.
+
+The first snake primitive supplies the first real-game integration and measurements. Its later art/performance refinement will be discussed in a new thread after primitive approval and merge; that deferred story is not created by this standard.
