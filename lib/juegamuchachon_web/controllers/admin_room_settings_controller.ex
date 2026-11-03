@@ -1,6 +1,6 @@
 defmodule JuegamuchachonWeb.AdminRoomSettingsController do
   use JuegamuchachonWeb, :controller
-  alias Juegamuchachon.{Games.InternalFixture, RateLimit}
+  alias Juegamuchachon.{Catalog, Games.InternalFixture, RateLimit}
   alias Juegamuchachon.Admin.RoomSettings
   alias JuegamuchachonWeb.AdminAuth
   plug :limit_write when action in [:update, :modes]
@@ -77,6 +77,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsController do
           values: RoomSettings.values(settings, attrs),
           errors: errors,
           capacity_limit: RoomSettings.capacity_limit(),
+          games: Catalog.list_public_games(),
           availability: Juegamuchachon.Rooms.availability(),
           rules: InternalFixture.supported_rules()
         )
