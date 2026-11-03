@@ -94,7 +94,7 @@ async function probe(page: Page, match: string, mode: 'hostile' | 'oversized' | 
 
 test('real snake websocket close/rejoin and reload release hold without replacing participation', async ({page, browser, baseURL}) => {
   const database = process.env.E2E_DATABASE!;
-  if (database !== 'juegamuchachon_e2e_spec46_55') throw new Error('Expected owned reconnect browser database');
+  if (!['juegamuchachon_e2e_spec46_55','juegamuchachon_e2e_spec46_53'].includes(database)) throw new Error('Expected owned reconnect browser database');
   // Capture only this page's native transport to close the real connection. No production fixture API exists.
   await page.addInitScript(() => {
     const Native = window.WebSocket;
@@ -117,12 +117,16 @@ test('real snake websocket close/rejoin and reload release hold without replacin
     await enter(page, 'snake-one', roomId); await enter(second, 'snake-two', roomId);
     await page.locator('#room-ready').click(); await second.locator('#room-ready').click();
     await page.locator('#open-game').click(); await second.locator('#open-game').click();
+    // Current contact rules allow a real opponent to steer away while the
+    // first player earns food and exercises connection/input continuity.
+    await second.locator('#snake-north').click();
     const root = page.locator('#authoritative-game');
     await expect(root).toHaveAttribute('data-status', 'running');
     await expect(page.locator('#game-state')).toContainText(/Masa ganada: [1-9]\d* puntos/);
     const match = (await root.getAttribute('data-match-id'))!, ownId = (await root.getAttribute('data-user-id'))!;
     await page.keyboard.down('Space');
     await expect.poll(() => observed.inputs.some(input => input.boost)).toBe(true);
+    await expect.poll(() => observed.states.at(-1)?.players?.find((p: any) => String(p.user_id) === ownId)?.boosting).toBe(true);
     await page.evaluate(() => (window as any).__gameSockets.at(-1).close());
     await expect(root).toHaveAttribute('data-status', 'connecting');
     await expect(page.locator('#game-status')).toContainText('Conexión interrumpida');

@@ -167,8 +167,38 @@ Final assembled backend verification on production commit `83f1425`:
   and connection diagnostics plus the private harness-loader warning remain
   distinct from failures.
 
-Next: merge independently accepted #55's client-only transport change when
-available, repeat combined native/client browsers and final static checks, and
-return a clean task branch for independent review. Backend full attribution
-remains83f1425 unless later backend changes require another run. Real twelve-player
-staging and complete primitive acceptance remain #59 and final coordinator work.
+Accepted #55 at `a6e8a09dce6c428a26b9a80650a0c20e142f934e` is merged at
+`d800341`. Its sole production change is client transport; the backend source
+diff from83f1425 is empty. Backend full attribution therefore remains83f1425.
+Postintegration checks are:
+
+- Combined native Node **42 passed**, **93.06% lines /93.18% branches /90.12%
+  functions** (`/tmp/jm53-node-integrated.log`), with the same mount67.57% line
+  gap; benchmark protocol **6 passed** (`/tmp/jm53-protocol-integrated.log`).
+- All **5 public reconnect tests passed**, 8.7s against the current contact
+  factory (`/tmp/jm53-reconnect-integrated.log`).
+- Three focused Chromium invocations pass on owned DB53/port4153/fake mail,
+  each using the real server/Channels and restarting its controlled clock:
+  mutual-contact desktop/mobile feedback39.4s test/1.3m harness
+  (`/tmp/jm53-browser-contact-integrated.log`); current-contact reconnect48.8s/
+  1.4m (`/tmp/jm53-browser-reconnect-integrated.log`); owner-selected30-second
+  current-contact offer, retained quote, master drain, settlement and actual
+  receipt statistics1.0m/1.7m (`/tmp/jm53-browser-configured-integrated.log`).
+  The reconnect route uses a genuine opponent north command and observes the
+  owning authoritative snapshot's `boosting=true` before closing its real
+  WebSocket, then verifies release/reload, hostile-input/session rejection and
+  the ordinary saved result. Only test DB allowlisting/valid steering and that
+  stronger observation changed from #55's accepted browser.
+- Development/test warnings-as-errors compilation, explicit assets build,
+  formatter check, Node syntax, shell syntax and Git whitespace pass. Assets
+  use pinned Node24.16.0; `/tmp/jm53-assets-integrated.log`. No separate semantic
+  TypeScript checker/linter is configured. Scoped security/diff review found no
+  new unsafe command dispatch, credential exposure, private snapshot data,
+  direct financial path or mutable configuration store.
+
+Local work is complete for a fresh independent #53 integration review. Next:
+the coordinator's merger repeats the retained normal public12-player catch-up
+and relevant acceptance checks, preserving the22ms under-coverage margin as a
+limitation. Real twelve-player staging, final combined review and complete
+primitive acceptance remain #59 and coordinator work; this is not a release,
+deployment, main merge or target-readiness claim.
