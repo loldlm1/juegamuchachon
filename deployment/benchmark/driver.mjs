@@ -110,7 +110,7 @@ try{
   const capHTML=await html(contexts[capIndex],'/saldo');if(!/<dd\b[^>]*id="available-balance"[^>]*>\s*100 chapitas\s*<\/dd>/.test(capHTML))fixedError('admission_boundary_balance');
   const mixIndex=manifest.actors.length-1,mixed=manifest.mixed;
   const mixedPost=async()=>{
-    await post(contexts[mixIndex],'/saldo/recargas',{'recharge[operation_id]':mixed.credit,'recharge[amount]':'2,34'});
+    await post(contexts[mixIndex],'/saldo/recargas',{'recharge[operation_id]':mixed.credit,'recharge[amount]':'2'});
     await post(contexts[mixIndex],'/saldo/retiros',{'withdrawal[operation_id]':mixed.debit,'withdrawal[amount]':'1,00'});
   };
   await mixedPost();report.mixed_pending_verified=/pendiente/i.test(await html(contexts[mixIndex],'/saldo'));if(!report.mixed_pending_verified)fixedError('mixed_pending_missing');

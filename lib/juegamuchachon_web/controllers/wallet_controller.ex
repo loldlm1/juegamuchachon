@@ -76,7 +76,7 @@ defmodule JuegamuchachonWeb.WalletController do
 
   defp invalid_amount(conn, kind, attrs) do
     conn
-    |> put_flash(:error, WalletForm.amount_error())
+    |> put_flash(:error, WalletForm.amount_error(kind))
     |> put_flash(:wallet_amount_error, %{
       "kind" => kind,
       "amount" => WalletForm.amount_value(attrs["amount"]),

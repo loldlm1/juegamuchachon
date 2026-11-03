@@ -119,15 +119,16 @@ for (const width of [320, 375, 1280]) {
     await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
     const amount = page.locator('#recharge-form').getByLabel('Importe en chapitas', { exact: true });
     await usableTarget(amount, width);
-    await amount.fill('12,34');
+    await amount.fill('12');
     await page.getByRole('button', { name: 'Recarga simulada gratuita', exact: true }).click();
-    await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
-    await expect(page.getByRole('region', { name: 'Movimientos de saldo', exact: true })).toContainText('12,34 chapitas');
+    await expect(page.locator('#available-balance')).toHaveText('12 chapitas');
+    await expect(page.getByRole('region', { name: 'Movimientos de saldo', exact: true })).toContainText('12 chapitas');
     await fitsViewport(page);
     for (const [kind, button, balance] of [
-      ['recharge', 'Recarga simulada gratuita', '12,35 chapitas'],
-      ['withdrawal', 'Solicitar retiro simulado', '12,34 chapitas'],
+      ['recharge', 'Recarga simulada gratuita', '13 chapitas'],
+      ['withdrawal', 'Solicitar retiro simulado', '12,99 chapitas'],
     ]) {
+      await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
       const input = page.locator(`#${kind}-amount`);
       const identity = page.locator(`input[name="${kind}[operation_id]"]`);
       const id = await identity.inputValue();
@@ -145,7 +146,7 @@ for (const width of [320, 375, 1280]) {
       await expect(input).toHaveAccessibleDescription(/Importe inválido/);
       await page.clock.resume();
       await fitsViewport(page);
-      await input.fill('0,01');
+      await input.fill(kind === 'recharge' ? '1' : '0,01');
       await expect(input).not.toHaveAttribute('aria-invalid', 'true');
       await expect(identity).toHaveValue(id);
       await page.getByRole('button', { name: button, exact: true }).click();

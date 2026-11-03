@@ -168,6 +168,9 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
               <p class="text-sm">
                 Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje. La comisión se descuenta del bote antes de repartir el premio.
               </p>
+              <p class="text-sm">
+                La nueva entrada debe ser un importe positivo de chapitas enteras, sin fracciones.
+              </p>
               <div class="grid gap-4 sm:grid-cols-2">
                 <.input
                   type="text"

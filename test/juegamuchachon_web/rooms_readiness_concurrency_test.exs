@@ -267,7 +267,7 @@ defmodule JuegamuchachonWeb.RoomsReadinessConcurrencyTest do
       race([
         fn -> Rooms.ready(a.token, ca.id, %{"ready" => "true"}) end,
         fn -> Rooms.tick(room.id) end,
-        fn -> Wallets.recharge(a.scope, %{"amount" => "0,01", "operation_id" => rejected_id}) end
+        fn -> Wallets.recharge(a.scope, %{"amount" => "1", "operation_id" => rejected_id}) end
       ])
 
     assert_handled(results)

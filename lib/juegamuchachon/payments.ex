@@ -43,6 +43,11 @@ defmodule Juegamuchachon.Payments do
 
   defp reserve(wallet, id, amount, kind) do
     cond do
+      # Existing identities are checked before this new-operation policy. Saved
+      # fractional payments keep their exact amount through retries/reconciliation.
+      kind == "recharge" and not Money.whole?(amount) ->
+        {:error, :invalid_amount}
+
       kind == "withdrawal" and wallet.available_minor < amount ->
         {:error, :insufficient_funds}
 

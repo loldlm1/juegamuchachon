@@ -139,6 +139,7 @@ defmodule Juegamuchachon.RecoveryConcurrencyTest do
         outcome: "pending"
       })
 
+    Juegamuchachon.WalletsFixtures.historical_recharge_fixture(scope, 1234, credit)
     {:ok, _} = Wallets.recharge(scope, %{"amount" => "12,34", "operation_id" => credit})
     debit = Ecto.UUID.generate()
 

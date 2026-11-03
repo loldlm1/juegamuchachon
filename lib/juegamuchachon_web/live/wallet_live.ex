@@ -29,14 +29,16 @@ defmodule JuegamuchachonWeb.WalletLive do
     attrs = params[kind]
     amount = if is_map(attrs), do: attrs["amount"]
     state = socket.assigns[key]
-    errors = if match?({:ok, _}, Money.parse(amount)), do: [], else: state.errors
+
+    errors =
+      if match?({:ok, _}, WalletForm.parse_amount(kind, amount)), do: [], else: state.errors
 
     socket =
       assign(socket, key, %{state | amount: WalletForm.amount_value(amount), errors: errors})
 
     socket =
       if state.errors != [] and errors == [] and
-           Phoenix.Flash.get(socket.assigns.flash, :error) == WalletForm.amount_error(),
+           Phoenix.Flash.get(socket.assigns.flash, :error) == WalletForm.amount_error(kind),
          do: clear_flash(socket, :error),
          else: socket
 
@@ -51,7 +53,7 @@ defmodule JuegamuchachonWeb.WalletLive do
     %{
       amount: WalletForm.amount_value(rejected["amount"]),
       operation_id: WalletForm.operation_id(rejected["operation_id"]),
-      errors: [WalletForm.amount_error()]
+      errors: [WalletForm.amount_error(kind)]
     }
   end
 
@@ -100,6 +102,7 @@ defmodule JuegamuchachonWeb.WalletLive do
           class="space-y-4 rounded-lg border border-base-300 p-4 sm:p-6"
         >
           <h2 id="recharge-heading" class="text-xl font-semibold">Recarga simulada</h2>
+          <p>Usa un importe positivo de chapitas enteras, sin fracciones.</p>
           <input type="hidden" name="recharge[operation_id]" value={@recharge.operation_id} />
           <.input
             id="recharge-amount"
@@ -109,7 +112,7 @@ defmodule JuegamuchachonWeb.WalletLive do
             label="Importe en chapitas"
             inputmode="decimal"
             maxlength="16"
-            placeholder="0,00"
+            placeholder="10"
             required
           />
           <button class="btn btn-primary mt-3">Recarga simulada gratuita</button>
@@ -125,6 +128,7 @@ defmodule JuegamuchachonWeb.WalletLive do
         >
           <h2 id="withdrawal-heading" class="text-xl font-semibold">Retiro simulado</h2>
           <p>No se transfiere dinero real. El importe queda reservado mientras se procesa.</p>
+          <p>Usa un importe positivo, entero o con hasta dos decimales.</p>
           <input type="hidden" name="withdrawal[operation_id]" value={@withdrawal.operation_id} />
           <.input
             id="withdrawal-amount"

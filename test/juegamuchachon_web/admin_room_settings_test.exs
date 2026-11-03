@@ -139,6 +139,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
        %{conn: conn} do
     {owner, _user, _codes} = owner(conn)
     {player, scope} = funded_player(conn)
+    {:ok, _} = Rooms.configure_fixture(%{"entry_minor" => 1034})
     {:ok, first} = Rooms.open_fixture_room()
 
     assert post(player, "/salas/#{first.id}/entrar", %{
@@ -150,7 +151,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
     assert save(owner, valid()) |> redirected_to() == @path
 
     assert %{
-             entry_minor: 2550,
+             entry_minor: 2500,
              fee_basis_points: 2000,
              max_players: 4,
              rules_version: "fixture-rules-short-v1"
@@ -159,17 +160,17 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
     assert Repo.get!(Room, first.id) == first
     assert Repo.get!(Wallet, scope.user.id) == wallet
     old = get(player, "/salas/#{first.id}") |> html_response(200)
-    assert old =~ "10 chapitas"
+    assert old =~ "10,34 chapitas"
     assert old =~ "15,00%"
     assert old =~ "Duración: 90 segundos"
     assert old =~ "mayor puntuación"
     {:ok, second} = Rooms.open_fixture_room()
 
     assert {second.entry_minor, second.fee_basis_points, second.max_players, second.rules_version} ==
-             {2550, 2000, 4, "fixture-rules-short-v1"}
+             {2500, 2000, 4, "fixture-rules-short-v1"}
 
     new = get(player, "/salas/#{second.id}") |> html_response(200)
-    assert new =~ "25,50 chapitas"
+    assert new =~ "25 chapitas"
     assert new =~ "20,00%"
     assert new =~ "Duración: 10 segundos"
     assert new =~ "mayor puntuación"
@@ -223,6 +224,8 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
       {"max_players", "1"},
       {"max_players", "13"},
       {"entry_amount", "0"},
+      {"entry_amount", "25,50"},
+      {"entry_amount", "0.01"},
       {"entry_amount", "1,001"},
       {"entry_amount", "1e2"},
       {"entry_amount", "90000000000,00"},
@@ -282,7 +285,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
     assert get(owner, @path) |> html_response(200) =~ "autorizado: 3 salas"
 
     for _ <- 1..3 do
-      assert {:ok, %{entry_minor: 2550, fee_basis_points: 2000}} = Rooms.open_fixture_room()
+      assert {:ok, %{entry_minor: 2500, fee_basis_points: 2000}} = Rooms.open_fixture_room()
     end
 
     assert {:error, :room_capacity} = Rooms.open_fixture_room()
@@ -378,7 +381,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
       "max_active_rooms" => "2",
       "min_players" => "2",
       "max_players" => "4",
-      "entry_amount" => "25,50",
+      "entry_amount" => "25",
       "fee_percent" => "20,00",
       "fee_version" => "fixture-fee-v1",
       "rules_version" => "fixture-rules-short-v1"
