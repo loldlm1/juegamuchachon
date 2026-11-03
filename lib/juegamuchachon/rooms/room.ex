@@ -4,6 +4,7 @@ defmodule Juegamuchachon.Rooms.Room do
   schema "rooms" do
     field :game_key, :string
     field :game_release, :string
+    field :duration_seconds, :integer
     field :status, :string, default: "waiting"
     field :countdown_deadline, :utc_datetime
     field :started_at, :utc_datetime

@@ -1,7 +1,15 @@
 defmodule Juegamuchachon.Catalog do
   @moduledoc "Catalog discovery; publishing requires a separately validated game integration."
   import Ecto.Query
-  alias Juegamuchachon.{Repo, Catalog.Game, Games.Integration, Rooms.Settings, GameRuntime}
+
+  alias Juegamuchachon.{
+    Repo,
+    Catalog.Game,
+    Games.Integration,
+    Rooms.Settings,
+    Rooms.GameSettings,
+    GameRuntime
+  }
 
   def list_public_games do
     games = Repo.all(from g in Game, where: g.public, order_by: g.id)
@@ -40,19 +48,18 @@ defmodule Juegamuchachon.Catalog do
   end
 
   # Persisted catalog flags never publish the future custom game or enable this fixture.
-  def available?(%Game{id: nil, slug: "serpientes-preview"}, mode)
-      when mode in [:competition, :practice],
-      do:
-        mode == :competition and Integration.enabled?("snake-primitive") and
-          not is_nil(GameRuntime.boot_id())
 
   def available?(game, mode) when mode in [:competition, :practice] do
     with {:ok, key} <- Integration.catalog_key(game), true <- Integration.enabled?(key) do
-      settings = Repo.get(Settings, 1) || %Settings{}
+      gate = Repo.get(Settings, 1) || %Settings{}
+      settings = GameSettings.get(key, gate)
 
       case mode do
-        :competition -> settings.competition_enabled and GameRuntime.enabled?()
-        :practice -> settings.practice_enabled
+        :competition ->
+          gate.competition_enabled and settings.competition_enabled and GameRuntime.enabled?()
+
+        :practice ->
+          key != "snake-primitive" and gate.practice_enabled and settings.practice_enabled
       end
     else
       _ -> false

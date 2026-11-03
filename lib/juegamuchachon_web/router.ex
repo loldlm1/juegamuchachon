@@ -52,6 +52,7 @@ defmodule JuegamuchachonWeb.Router do
     get "/salas/configuracion", AdminRoomSettingsController, :edit
     post "/salas/configuracion", AdminRoomSettingsController, :update
     post "/salas/disponibilidad", AdminRoomSettingsController, :modes
+    post "/salas/mantenimiento", AdminRoomSettingsController, :admission
   end
 
   scope "/", JuegamuchachonWeb do

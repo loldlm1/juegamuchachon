@@ -10,8 +10,8 @@ export function interpolate(previous: Running, current: Running, progress: numbe
     return {...player, ...blend(before, player), body: player.body.map((point, i) => blend(before.body[i] || point, point))}
   })}
 }
-export function remainingTime(elapsed: number) {
-  return `Tiempo restante: ${((300000 - elapsed) / 1000).toFixed(1).replace('.', ',')} s`
+export function remainingTime(elapsed: number, duration = 300000) {
+  return `Tiempo restante: ${((duration - elapsed) / 1000).toFixed(1).replace('.', ',')} s`
 }
 export function worldPoint(canvas: HTMLCanvasElement, clientX: number, clientY: number, center?: Point): Point {
   const rect = canvas.getBoundingClientRect()

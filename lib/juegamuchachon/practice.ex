@@ -5,6 +5,7 @@ defmodule Juegamuchachon.Practice do
     Accounts.User,
     Accounts.Scope,
     Rooms.Settings,
+    Rooms.GameSettings,
     Games.InternalFixture
   }
 
@@ -15,9 +16,7 @@ defmodule Juegamuchachon.Practice do
   def available?(_), do: false
 
   defp mode_enabled? do
-    case Repo.get(Settings, 1) do
-      nil -> true
-      settings -> settings.practice_enabled
-    end
+    gate = Repo.get(Settings, 1) || %Settings{}
+    gate.practice_enabled and GameSettings.get("internal-integration", gate).practice_enabled
   end
 end

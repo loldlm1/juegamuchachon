@@ -95,14 +95,16 @@ defmodule Juegamuchachon.Benchmarks.Verification do
 
   defp perform(:verify_open, id, _users) do
     Rooms.lock_gate!()
-    settings = Repo.get!(Settings, 1)
+    gate = Repo.get!(Settings, 1)
+    settings = Rooms.GameSettings.get("internal-integration", gate)
 
-    if {settings.max_active_rooms, settings.max_players, settings.min_players,
-        settings.entry_minor, settings.fee_basis_points, settings.fee_version,
-        settings.rules_version, settings.competition_enabled} in [
-         {2, 2, 2, 1000, 1500, "fixture-fee-v1", "fixture-rules-short-v1", true},
-         {2, 2, 2, 1000, 1500, "fixture-fee-v1", "fixture-rules-v1", true}
-       ] do
+    if gate.competition_enabled and gate.max_active_rooms == 2 and
+         {settings.max_active_rooms, settings.max_players, settings.min_players,
+          settings.entry_minor, settings.fee_basis_points, settings.fee_version,
+          settings.rules_version, settings.competition_enabled} in [
+           {2, 2, 2, 1000, 1500, "fixture-fee-v1", "fixture-rules-short-v1", true},
+           {2, 2, 2, 1000, 1500, "fixture-fee-v1", "fixture-rules-v1", true}
+         ] do
       m = read(id)
       owned = m["rooms"] || []
 
@@ -244,9 +246,13 @@ defmodule Juegamuchachon.Benchmarks.Verification do
             ])
         ),
       policy:
+        Rooms.GameSettings.get("internal-integration")
+        |> Map.from_struct()
+        |> Map.drop([:__meta__, :inserted_at, :updated_at]),
+      aggregate_admission:
         case Repo.get(Settings, 1) do
           nil -> nil
-          row -> row |> Map.from_struct() |> Map.drop([:__meta__, :inserted_at, :updated_at])
+          row -> Map.take(row, [:max_active_rooms, :competition_enabled, :practice_enabled])
         end
     }
 

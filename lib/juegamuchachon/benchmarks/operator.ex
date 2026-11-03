@@ -3,7 +3,7 @@ defmodule Juegamuchachon.Benchmarks.Operator do
   import Ecto.Query
   alias Juegamuchachon.{Accounts, Benchmarks, Payments, Repo, Rooms, Wallets}
   alias Accounts.{Scope, User}
-  alias Rooms.{Match, Participation, Room, Settings}
+  alias Rooms.{Match, Participation, Room}
   alias Wallets.{Entry, Operation, Wallet}
   @mixed_credit_minor 200
 
@@ -476,7 +476,7 @@ defmodule Juegamuchachon.Benchmarks.Operator do
         })
     end
 
-    settings = Repo.get(Settings, 1) || %Settings{}
+    settings = Rooms.GameSettings.get("internal-integration")
 
     if {settings.max_active_rooms, settings.min_players, settings.max_players,
         settings.entry_minor, settings.fee_basis_points, settings.fee_version,

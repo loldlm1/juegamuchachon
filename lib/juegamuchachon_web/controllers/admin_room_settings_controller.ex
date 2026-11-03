@@ -1,17 +1,20 @@
 defmodule JuegamuchachonWeb.AdminRoomSettingsController do
   use JuegamuchachonWeb, :controller
-  alias Juegamuchachon.{Catalog, Games.InternalFixture, RateLimit}
+  alias Juegamuchachon.{Catalog, RateLimit, Rooms.GameSettings, Admin.Inspection}
   alias Juegamuchachon.Admin.RoomSettings
   alias JuegamuchachonWeb.AdminAuth
-  plug :limit_write when action in [:update, :modes]
+  plug :limit_write when action in [:update, :modes, :admission]
 
-  def edit(conn, _params), do: render_current(conn)
+  def edit(conn, params),
+    do: render_current(assign(conn, :selected_game, params["game"] || "internal-integration"))
 
   def update(conn, params) do
+    conn = assign(conn, :selected_game, params["game"] || "internal-integration")
+
     attrs =
       case params do
         %{"settings" => values} ->
-          if Enum.all?(Map.keys(params), &(&1 in ["settings", "_csrf_token"])),
+          if Enum.all?(Map.keys(params), &(&1 in ["settings", "_csrf_token", "game"])),
             do: values,
             else: nil
 
@@ -19,20 +22,51 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsController do
           nil
       end
 
-    updated(conn, RoomSettings.update(conn.assigns.admin_session_id, attrs), attrs)
+    updated(
+      conn,
+      RoomSettings.update(conn.assigns.admin_session_id, attrs, conn.assigns.selected_game),
+      attrs
+    )
   end
 
   def modes(conn, params) do
+    conn = assign(conn, :selected_game, params["game"] || "internal-integration")
+
     attrs =
       case params do
         %{"modes" => values} ->
-          if Enum.all?(Map.keys(params), &(&1 in ["modes", "_csrf_token"])), do: values
+          if Enum.all?(Map.keys(params), &(&1 in ["modes", "_csrf_token", "game"])), do: values
 
         _ ->
           nil
       end
 
-    updated(conn, RoomSettings.update_modes(conn.assigns.admin_session_id, attrs), %{})
+    updated(
+      conn,
+      RoomSettings.update_modes(conn.assigns.admin_session_id, attrs, conn.assigns.selected_game),
+      %{}
+    )
+  end
+
+  def admission(conn, params) do
+    conn = assign(conn, :selected_game, params["game"] || "internal-integration")
+
+    attrs =
+      case params do
+        %{"admission" => values} ->
+          if Enum.all?(Map.keys(params), &(&1 in ["admission", "_csrf_token", "game"])),
+            do: values
+
+        _ ->
+          nil
+      end
+
+    result =
+      if GameSettings.supported?(conn.assigns.selected_game),
+        do: RoomSettings.update_admission(conn.assigns.admin_session_id, attrs),
+        else: {:error, :invalid_request}
+
+    updated(conn, result, %{})
   end
 
   defp updated(conn, result, attrs) do
@@ -43,7 +77,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsController do
           :info,
           "Configuración guardada. Las salas en espera afectadas se cancelan y liberan sus reservas; las partidas en curso continúan. Entrada, comisión y reglas cambian solo para nuevas ofertas."
         )
-        |> redirect(to: ~p"/admin/salas/configuracion")
+        |> redirect(to: settings_path(conn))
 
       {:error, %Ecto.Changeset{} = changeset} ->
         errors =
@@ -71,20 +105,38 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsController do
   end
 
   defp render_current(conn, attrs \\ %{}, errors \\ %{}) do
-    case RoomSettings.fetch(conn.assigns.admin_session_id) do
-      {:ok, settings} ->
-        render(conn, :edit,
-          values: RoomSettings.values(settings, attrs),
-          errors: errors,
-          capacity_limit: RoomSettings.capacity_limit(),
-          games: Catalog.list_public_games(),
-          availability: Juegamuchachon.Rooms.availability(),
-          rules: InternalFixture.supported_rules()
-        )
+    key = conn.assigns[:selected_game] || "internal-integration"
+
+    with {:ok, settings} <- RoomSettings.fetch(conn.assigns.admin_session_id, key),
+         {:ok, statistics} <- Inspection.game_summary(conn.assigns.admin_session_id, key),
+         {:ok, admission} <- RoomSettings.fetch_admission(conn.assigns.admin_session_id) do
+      render(conn, :edit,
+        values: RoomSettings.values(settings, attrs),
+        errors: errors,
+        capacity_limit: RoomSettings.capacity_limit(),
+        games: Catalog.list_public_games(),
+        availability: Juegamuchachon.Rooms.availability(key),
+        game_modes: settings,
+        rules: GameSettings.rules(key),
+        selected_game: key,
+        selected_title: GameSettings.title(key),
+        configured_games: Enum.map(GameSettings.keys(), &{GameSettings.title(&1), &1}),
+        statistics: statistics,
+        admission: admission
+      )
+    else
+      {:error, :invalid_request} ->
+        conn |> put_status(:unprocessable_entity) |> html("Juego no compatible.")
 
       {:error, _reason} ->
         reauthorize(conn)
     end
+  end
+
+  defp settings_path(conn) do
+    if conn.params["game"],
+      do: ~p"/admin/salas/configuracion?game=#{conn.assigns.selected_game}",
+      else: ~p"/admin/salas/configuracion"
   end
 
   defp reauthorize(conn) do
