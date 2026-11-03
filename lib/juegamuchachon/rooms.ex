@@ -4,7 +4,7 @@ defmodule Juegamuchachon.Rooms do
   alias Juegamuchachon.{Repo, Wallets, Money, Accounts, Clock, RateLimit}
   alias Juegamuchachon.Accounts.Scope
   alias Juegamuchachon.Games.{Integration, InternalFixture, SnakePreview}
-  alias Juegamuchachon.Rooms.{Settings, Room, Participation, Connection, Match}
+  alias Juegamuchachon.Rooms.{Settings, GameSettings, Room, Participation, Connection, Match}
   alias Juegamuchachon.Wallets.{Wallet, Operation, Entry}
 
   def enabled?, do: Integration.enabled?()
@@ -13,13 +13,17 @@ defmodule Juegamuchachon.Rooms do
   def current_participation(%Scope{user: %{id: id}}), do: if(enabled?(), do: active(id))
   def current_participation(_), do: nil
 
-  def availability do
-    settings = Repo.get(Settings, 1) || %Settings{id: 1}
+  def availability(game_key \\ nil) do
+    gate = Repo.get(Settings, 1) || %Settings{id: 1}
+    settings = if game_key, do: GameSettings.get(game_key, gate), else: gate
+    limit = min(settings.max_active_rooms, aggregate_limit(gate))
 
     counts =
       Repo.all(
         from r in Room,
-          where: r.status in ["waiting", "running"],
+          where:
+            r.status in ["waiting", "running"] and
+              (^is_nil(game_key) or r.game_key == ^(game_key || "")),
           group_by: r.status,
           select: {r.status, count(r.id)}
       )
@@ -27,40 +31,84 @@ defmodule Juegamuchachon.Rooms do
 
     running = Map.get(counts, "running", 0)
 
+    modes =
+      if game_key,
+        do: [settings],
+        else:
+          GameSettings.keys()
+          |> Enum.filter(&Integration.enabled?/1)
+          |> Enum.map(&GameSettings.get(&1, gate))
+
+    competition = gate.competition_enabled and Enum.any?(modes, & &1.competition_enabled)
+    practice = gate.practice_enabled and Enum.any?(modes, & &1.practice_enabled)
+
     %{
-      competition_enabled: settings.competition_enabled,
-      practice_enabled: settings.practice_enabled,
-      max_active_rooms: settings.max_active_rooms,
+      competition_enabled: competition,
+      practice_enabled: practice,
+      max_active_rooms: limit,
       running_count: running,
       waiting_count: Map.get(counts, "waiting", 0),
       draining:
-        running > settings.max_active_rooms or (not settings.competition_enabled and running > 0)
+        running > limit or
+          ((not gate.competition_enabled or not settings.competition_enabled) and running > 0) or
+          (is_nil(game_key) and
+             Enum.any?(
+               Repo.all(
+                 from r in Room,
+                   where: r.status == "running",
+                   group_by: r.game_key,
+                   select: {r.game_key, count(r.id)}
+               ),
+               fn {key, count} ->
+                 policy = GameSettings.get(key, gate)
+
+                 count > min(policy.max_active_rooms, aggregate_limit(gate)) or
+                   (not policy.competition_enabled and count > 0)
+               end
+             ))
     }
   end
 
   @doc false
-  def enforce_policy!(settings) do
+  def enforce_policy!(gate, game_settings \\ nil) do
     unless Repo.in_transaction?(), do: raise("Room policy requires the settings transaction")
 
     if enabled?() do
-      # The caller already owns the singleton gate. Do not reconcile waiting
-      # rooms here: an edit winning that gate must cancel before a pending start.
       running = Repo.aggregate(from(r in Room, where: r.status == "running"), :count)
 
-      keep = max(settings.max_active_rooms - running, 0)
-
-      {closed_fixture, eligible} =
+      waiting =
         Repo.all(
           from r in Room, where: r.status == "waiting", order_by: [asc: r.inserted_at, asc: r.id]
         )
-        |> Enum.split_with(
-          &(&1.game_key == "internal-integration" and not settings.competition_enabled)
-        )
 
-      # The singleton still owns aggregate capacity. Its fixture availability
-      # cannot change the independent immutable candidate's offered conditions.
-      cancelled = closed_fixture ++ Enum.drop(eligible, keep)
+      # All game policy edits and starts serialize through row 1, then users in
+      # ascending order, wallets and rooms. Never take a per-game correctness lock.
+      {kept, cancelled, _counts} =
+        Enum.reduce(waiting, {[], [], %{}}, fn room, {kept, cancelled, counts} ->
+          policy =
+            if game_settings && game_settings.game_key == room.game_key,
+              do: game_settings,
+              else: GameSettings.get(room.game_key, gate)
 
+          active_for_game =
+            Map.get_lazy(counts, room.game_key, fn ->
+              Repo.aggregate(
+                from(r in Room, where: r.status == "running" and r.game_key == ^room.game_key),
+                :count
+              )
+            end)
+
+          allowed =
+            gate.competition_enabled and policy.competition_enabled and
+              active_for_game < policy.max_active_rooms and
+              length(kept) + running < aggregate_limit(gate)
+
+          if allowed,
+            do: {[room | kept], cancelled, Map.put(counts, room.game_key, active_for_game + 1)},
+            else: {kept, [room | cancelled], counts}
+        end)
+
+      _ = kept
       ids = Enum.map(cancelled, & &1.id)
 
       users =
@@ -80,7 +128,6 @@ defmodule Juegamuchachon.Rooms do
       Enum.each(cancelled, fn room -> {:ok, _} = cancel_waiting_locked(room) end)
       users
     else
-      # Generic owner configuration never executes a private fixture in production.
       []
     end
   end
@@ -99,61 +146,110 @@ defmodule Juegamuchachon.Rooms do
   def configure_fixture(attrs) when is_map(attrs) do
     gated_fixture(fn ->
       Repo.transact(fn ->
-        settings = lock_settings!()
-        settings |> Settings.changeset(attrs) |> Repo.update()
-      end)
-    end)
-  end
+        gate = lock_settings!()
 
-  def open_fixture_room do
-    gated_fixture(fn ->
-      Repo.transact(fn ->
-        settings = lock_settings!()
-        count = Repo.aggregate(from(r in Room, where: r.status in ["waiting", "running"]), :count)
+        with {:ok, gate} <- gate |> Settings.changeset(attrs) |> Repo.update() do
+          settings = GameSettings.ensure!("internal-integration", gate)
+          # Compatibility operator seam, not a second effective fixture store.
+          changeset = Settings.changeset(settings, attrs)
 
-        cond do
-          not settings.competition_enabled -> {:error, :competition_disabled}
-          count >= settings.max_active_rooms -> {:error, :room_capacity}
-          true -> Repo.insert(struct(Room, InternalFixture.quote(settings)))
+          changeset =
+            Ecto.Changeset.put_change(
+              changeset,
+              :duration_seconds,
+              GameSettings.fixture_duration(Ecto.Changeset.get_field(changeset, :rules_version))
+            )
+
+          with {:ok, _} <- Repo.update(changeset), do: {:ok, gate}
         end
       end)
     end)
   end
 
+  def open_fixture_room, do: open_game_room("internal-integration")
+
+  @doc "Open one future offer using this game's current validated conditions."
+  def open_game_room(key) when key in ["internal-integration", "snake-primitive"] do
+    if Integration.enabled?(key) do
+      Repo.transact(fn ->
+        gate = lock_settings!()
+        settings = GameSettings.get(key, gate)
+
+        with :ok <- admission_capacity(gate, settings),
+             {:ok, quote} <- current_quote(settings) do
+          Repo.insert(struct(Room, quote))
+        end
+      end)
+    else
+      if key == "internal-integration",
+        do: {:error, :fixture_disabled},
+        else: {:error, :preview_disabled}
+    end
+  end
+
+  def open_game_room(_), do: {:error, :unsupported_game}
+
+  defp current_quote(%{game_key: "internal-integration"} = settings),
+    do: {:ok, InternalFixture.quote(settings)}
+
+  defp current_quote(%{game_key: "snake-primitive"} = settings),
+    do:
+      Juegamuchachon.Games.SnakeConfiguredProfile.quote(
+        Map.take(settings, [:entry_minor, :fee_basis_points, :max_players, :duration_seconds])
+      )
+
+  # Existing operator seams retain their immutable saved variants. All still
+  # obey the same aggregate and per-game mode/allocation admission limits.
   @doc false
-  def open_snake_preview_room do
+  def open_snake_preview_room, do: open_snake_quote(fn -> {:ok, SnakePreview.quote()} end)
+  @doc false
+  def open_snake_adaptive_room(attrs \\ %{}),
+    do: open_snake_quote(fn -> Juegamuchachon.Games.SnakeAdaptiveProfile.quote(attrs) end)
+
+  defp open_snake_quote(quote_fun) do
     if SnakePreview.enabled?() do
       Repo.transact(fn ->
-        settings = lock_settings!()
-        count = Repo.aggregate(from(r in Room, where: r.status in ["waiting", "running"]), :count)
+        gate = lock_settings!()
 
-        if count < settings.max_active_rooms,
-          do: Repo.insert(struct(Room, SnakePreview.quote())),
-          else: {:error, :room_capacity}
+        with :ok <- admission_capacity(gate, GameSettings.get("snake-primitive", gate)),
+             {:ok, quote} <- quote_fun.(),
+             do: Repo.insert(struct(Room, quote))
       end)
     else
       {:error, :preview_disabled}
     end
   end
 
-  @doc false
-  def open_snake_adaptive_room(attrs \\ %{}) do
-    if SnakePreview.enabled?() do
-      with {:ok, quote} <- Juegamuchachon.Games.SnakeAdaptiveProfile.quote(attrs) do
-        Repo.transact(fn ->
-          settings = lock_settings!()
+  defp admission_capacity(gate, settings) do
+    total = Repo.aggregate(from(r in Room, where: r.status in ["waiting", "running"]), :count)
 
-          count =
-            Repo.aggregate(from(r in Room, where: r.status in ["waiting", "running"]), :count)
+    own =
+      Repo.aggregate(
+        from(r in Room,
+          where: r.game_key == ^settings.game_key and r.status in ["waiting", "running"]
+        ),
+        :count
+      )
 
-          if count < settings.max_active_rooms,
-            do: Repo.insert(struct(Room, quote)),
-            else: {:error, :room_capacity}
-        end)
-      end
-    else
-      {:error, :preview_disabled}
+    cond do
+      not gate.competition_enabled or not settings.competition_enabled ->
+        {:error, :competition_disabled}
+
+      total >= aggregate_limit(gate) or
+          own >= settings.max_active_rooms ->
+        {:error, :room_capacity}
+
+      true ->
+        :ok
     end
+  end
+
+  defp aggregate_limit(gate),
+    do: min(gate.max_active_rooms, Juegamuchachon.Admin.RoomSettings.capacity_limit())
+
+  def admission_enabled?(key) do
+    gate = Repo.get(Settings, 1) || %Settings{id: 1}
+    gate.competition_enabled and GameSettings.get(key, gate).competition_enabled
   end
 
   def lobby(scope) do
@@ -214,7 +310,7 @@ defmodule Juegamuchachon.Rooms do
              from(p in Participation, where: p.room_id == ^room.id and p.status == "running"),
              :count
            ),
-         availability: availability()
+         availability: availability(room.game_key)
        }}
     else
       nil -> {:error, :not_found}
@@ -240,7 +336,7 @@ defmodule Juegamuchachon.Rooms do
         room.game_key == "snake-primitive" and is_nil(Juegamuchachon.GameRuntime.boot_id()) ->
           {:error, :competition_disabled}
 
-        room.game_key == "internal-integration" and not Repo.get!(Settings, 1).competition_enabled ->
+        not admission_enabled?(room.game_key) ->
           {:error, :competition_disabled}
 
         room.status != "waiting" ->
@@ -646,7 +742,18 @@ defmodule Juegamuchachon.Rooms do
     }
   end
 
-  defp reconcile_locked(room, extra_users) do
+  defp reconcile_locked(%{status: "waiting"} = room, extra_users) do
+    if admission_enabled?(room.game_key) do
+      reconcile_active_locked(room, extra_users)
+    else
+      {:ok, cancelled} = cancel_waiting_locked(room)
+      cancelled
+    end
+  end
+
+  defp reconcile_locked(room, extra_users), do: reconcile_active_locked(room, extra_users)
+
+  defp reconcile_active_locked(room, extra_users) do
     now = Clock.utc_now()
 
     stale =

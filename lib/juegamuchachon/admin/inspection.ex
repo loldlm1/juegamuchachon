@@ -34,6 +34,72 @@ defmodule Juegamuchachon.Admin.Inspection do
     end)
   end
 
+  def game_summary(session_id, key) do
+    authorized(session_id, fn ->
+      if Juegamuchachon.Rooms.GameSettings.supported?(key) do
+        alias Juegamuchachon.Rooms.{Room, Participation}
+
+        matches =
+          from m in Match, join: r in Room, on: r.id == m.room_id, where: r.game_key == ^key
+
+        money =
+          Repo.one(
+            from [m, _r] in matches,
+              where:
+                m.status in ["settled", "refunded"] and
+                  fragment("?->>'decision'", m.financial_receipt) == m.status,
+              select: %{
+                fee_minor:
+                  type(
+                    fragment("COALESCE(SUM((?->>'fee_minor')::numeric),0)", m.financial_receipt),
+                    :integer
+                  ),
+                prize_minor:
+                  type(
+                    fragment("COALESCE(SUM((?->>'pool_minor')::numeric),0)", m.financial_receipt),
+                    :integer
+                  ),
+                refund_minor:
+                  type(
+                    fragment(
+                      "COALESCE(SUM((?->>'refund_minor')::numeric),0)",
+                      m.financial_receipt
+                    ),
+                    :integer
+                  )
+              }
+          )
+
+        {:ok,
+         Map.merge(money, %{
+           rooms: Repo.aggregate(from(r in Room, where: r.game_key == ^key), :count),
+           participations:
+             Repo.aggregate(
+               from(p in Participation,
+                 join: r in Room,
+                 on: r.id == p.room_id,
+                 where: r.game_key == ^key
+               ),
+               :count
+             ),
+           results: Repo.aggregate(where(matches, [m, _r], not is_nil(m.outcome)), :count),
+           settled: Repo.aggregate(where(matches, [m, _r], m.status == "settled"), :count),
+           voided: Repo.aggregate(where(matches, [m, _r], m.status == "refunded"), :count),
+           committed_minor:
+             Repo.one(
+               from p in Participation,
+                 join: r in Room,
+                 on: r.id == p.room_id,
+                 where: r.game_key == ^key and not is_nil(p.commit_operation_id),
+                 select: type(coalesce(sum(r.entry_minor), 0), :integer)
+             )
+         })}
+      else
+        {:error, :invalid_request}
+      end
+    end)
+  end
+
   def users(session_id, params) do
     authorized(session_id, fn ->
       with {:ok, q, after_id} <- search_params(params) do

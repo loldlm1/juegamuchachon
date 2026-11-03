@@ -35,7 +35,7 @@ export function mountSnake(root: Root, Socket: any) {
       if (current && state.elapsed_ms < current.elapsed_ms) return
       previous = current || state; current = state; receivedAt = performance.now(); active = true
       root.dataset.status = 'running'; root.dataset.elapsed = String(state.elapsed_ms)
-      status.textContent = 'Partida en curso. Conectado al servidor.'; time.textContent = remainingTime(state.elapsed_ms)
+      status.textContent = 'Partida en curso. Conectado al servidor.'; time.textContent = remainingTime(state.elapsed_ms, state.duration_ms)
       const own = state.players.find(player => String(player.user_id) === userId)!
       stateText.textContent = `${name(own.user_id)} · Masa ganada: ${own.score} puntos · Jugadores: ${state.players.length}${state.boost_enabled ? own.boosting ? ' · Impulso activo: gasta masa ganada' : ' · Impulso detenido' : ''}`
       roster.replaceChildren(...state.players.map(player => {

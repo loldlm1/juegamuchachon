@@ -10,8 +10,8 @@ export function interpolate(previous: Running, current: Running, progress: numbe
     return {...player, ...blend(before, player), body: player.body.map((point, i) => blend(before.body[i] || point, point))}
   })}
 }
-export function remainingTime(elapsed: number) {
-  return `Tiempo restante: ${((300000 - elapsed) / 1000).toFixed(1).replace('.', ',')} s`
+export function remainingTime(elapsed: number, duration = 300000) {
+  return `Tiempo restante: ${((duration - elapsed) / 1000).toFixed(1).replace('.', ',')} s`
 }
 export function worldPoint(canvas: HTMLCanvasElement, clientX: number, clientY: number, center?: Point): Point {
   const rect = canvas.getBoundingClientRect()
@@ -23,7 +23,7 @@ export function draw(canvas: HTMLCanvasElement, state: Running, ownId: string, n
   const context = canvas.getContext('2d')
   if (!context) return
   const own = state.players.find(player => String(player.user_id) === ownId)
-  const center = state.rules_version === 'snake-adaptive-boost-rules-v1' && own ? own : {x: 0, y: 0}
+  const center = state.rules_version !== undefined && own ? own : {x: 0, y: 0}
   canvas.dataset.cameraX = String(center.x); canvas.dataset.cameraY = String(center.y)
   const size = canvas.width
   context.clearRect(0, 0, size, size)
