@@ -8,7 +8,7 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
   def render(assigns) do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <div class="mx-auto max-w-sm">
+      <div class="mx-auto max-w-md space-y-5">
         <div class="text-center">
           <.header>
             Crear cuenta
@@ -22,26 +22,41 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
           </.header>
         </div>
 
-        <.form for={@form} id="registration_form" phx-submit="save" phx-change="validate">
-          <p>Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.</p>
+        <p class="rounded-lg bg-base-200 p-4 text-sm leading-6">
+          Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.
+        </p>
+        <.form
+          for={@form}
+          id="registration_form"
+          phx-submit="save"
+          phx-change="validate"
+          class="space-y-5"
+        >
           <input type="hidden" name="user[terms_version]" value={User.terms_version()} />
-          <ul :if={@form.source.action} role="alert">
-            <li :for={{_field, error} <- @form.source.errors}>{translate_error(error)}</li>
-          </ul>
-          <.input
-            field={@form[:username]}
-            type="text"
-            label="Nombre de usuario"
-            autocomplete="username"
-            minlength="3"
-            maxlength="20"
-            spellcheck="false"
-            required
-            phx-mounted={JS.focus()}
-          />
-          <p>
-            Entre 3 y 20 letras de la A a la Z, números o guiones bajos. Será público y no se podrá cambiar.
+          <p
+            :if={@form.source.action == :insert && @form.source.errors != []}
+            role="alert"
+            class="text-sm text-error"
+          >
+            Revisa los campos indicados para continuar.
           </p>
+          <div>
+            <.input
+              field={@form[:username]}
+              type="text"
+              label="Nombre de usuario"
+              aria-describedby="username-help"
+              autocomplete="username"
+              minlength="3"
+              maxlength="20"
+              spellcheck="false"
+              required
+              phx-mounted={JS.focus()}
+            />
+            <p id="username-help" class="text-sm leading-6 text-base-content/80">
+              Entre 3 y 20 letras de la A a la Z, números o guiones bajos. Será público y no se podrá cambiar.
+            </p>
+          </div>
           <.input
             field={@form[:email]}
             type="email"
@@ -51,19 +66,26 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
             required
           />
 
-          <.input
-            field={@form[:password]}
-            type="password"
-            label="Contraseña"
-            autocomplete="new-password"
-            minlength="12"
-            maxlength="72"
-            required
-          />
-          <p>Usa entre 12 y 72 caracteres.</p>
+          <div>
+            <.input
+              field={@form[:password]}
+              type="password"
+              label="Contraseña"
+              aria-describedby="password-help"
+              autocomplete="new-password"
+              minlength="12"
+              maxlength="72"
+              required
+            />
+            <p id="password-help" class="text-sm text-base-content/80">
+              Usa entre 12 y 72 caracteres.
+            </p>
+          </div>
 
-          <.input field={@form[:accept_terms]} type="checkbox" label="Acepto los términos" />
-          <.link href="/terminos" target="_blank">Leer términos de uso</.link>
+          <div class="rounded-lg border border-base-300 p-4">
+            <.input field={@form[:accept_terms]} type="checkbox" label="Acepto los términos" />
+            <.link href="/terminos" target="_blank" class="inline-flex min-h-11 items-center text-sm">Leer términos de uso</.link>
+          </div>
 
           <.button phx-disable-with="Creando cuenta…" class="btn btn-primary w-full">
             Crear cuenta

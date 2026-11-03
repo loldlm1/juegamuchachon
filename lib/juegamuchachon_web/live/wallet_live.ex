@@ -39,7 +39,7 @@ defmodule JuegamuchachonWeb.WalletLive do
           Son gratuitas, simuladas y sin valor monetario. No se compran, canjean, retiran como dinero real ni se convierten posteriormente en chapitas con valor monetario o bolívares reales.
         </p>
         <p>Referencia simulada: 1 chapita = Bs 1. No se transfiere dinero real.</p>
-        <dl class="grid grid-cols-2 gap-4">
+        <dl class="grid gap-4 rounded-lg bg-base-200 p-4 sm:grid-cols-2 sm:p-6">
           <div>
             <dt>Disponible</dt><dd id="available-balance" class="text-xl font-bold">
               {Money.format(@wallet.available_minor)}
@@ -51,13 +51,21 @@ defmodule JuegamuchachonWeb.WalletLive do
             </dd>
           </div>
         </dl>
-        <.form for={%{}} as={:recharge} action={~p"/saldo/recargas"} id="recharge-form">
+        <.form
+          for={%{}}
+          as={:recharge}
+          action={~p"/saldo/recargas"}
+          id="recharge-form"
+          aria-labelledby="recharge-heading"
+          class="space-y-4 rounded-lg border border-base-300 p-4 sm:p-6"
+        >
+          <h2 id="recharge-heading" class="text-xl font-semibold">Recarga simulada</h2>
           <input type="hidden" name="recharge[operation_id]" value={@operation_id} />
-          <label for="recharge-amount">Importe en chapitas</label>
-          <input
+          <.input
             id="recharge-amount"
             name="recharge[amount]"
-            class="input block"
+            value=""
+            label="Importe en chapitas"
             inputmode="decimal"
             maxlength="16"
             placeholder="0,00"
@@ -65,15 +73,22 @@ defmodule JuegamuchachonWeb.WalletLive do
           />
           <button class="btn btn-primary mt-3">Recarga simulada gratuita</button>
         </.form>
-        <.form for={%{}} as={:withdrawal} action={~p"/saldo/retiros"} id="withdrawal-form">
-          <h2 class="text-xl font-semibold">Retiro simulado</h2>
+        <.form
+          for={%{}}
+          as={:withdrawal}
+          action={~p"/saldo/retiros"}
+          id="withdrawal-form"
+          aria-labelledby="withdrawal-heading"
+          class="space-y-4 rounded-lg border border-base-300 p-4 sm:p-6"
+        >
+          <h2 id="withdrawal-heading" class="text-xl font-semibold">Retiro simulado</h2>
           <p>No se transfiere dinero real. El importe queda reservado mientras se procesa.</p>
           <input type="hidden" name="withdrawal[operation_id]" value={@withdrawal_id} />
-          <label for="withdrawal-amount">Importe en chapitas</label>
-          <input
+          <.input
             id="withdrawal-amount"
             name="withdrawal[amount]"
-            class="input block"
+            value=""
+            label="Importe en chapitas"
             inputmode="decimal"
             maxlength="16"
             placeholder="0,00"
@@ -99,7 +114,7 @@ defmodule JuegamuchachonWeb.WalletLive do
                 )}
                 <.link href={~p"/partidas/#{@settlements[operation.id]["match_id"]}/resultado"}>Ver resultado y comisión</.link>
               </span>
-              <small class="block">{operation.id}</small>
+              <small class="block break-all text-base-content/80">{operation.id}</small>
               <span :if={operation.kind == "match_refund" && @settlements[operation.id]}>
                 · Entrada ya comprometida {Money.format(operation.amount_minor)} · Reembolso {Money.format(
                   @settlements[operation.id]["refund_minor"]

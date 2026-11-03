@@ -5,7 +5,7 @@ defmodule JuegamuchachonWeb.UserLive.Login do
   def render(assigns) do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <div class="mx-auto max-w-sm space-y-4">
+      <div class="mx-auto max-w-md space-y-5">
         <div class="text-center">
           <.header>
             <p>Iniciar sesión</p>
@@ -30,6 +30,7 @@ defmodule JuegamuchachonWeb.UserLive.Login do
           action={~p"/users/log-in"}
           phx-submit="submit_password"
           phx-trigger-action={@trigger_submit}
+          class="space-y-5"
         >
           <.input
             readonly={!!@current_scope}
@@ -52,7 +53,7 @@ defmodule JuegamuchachonWeb.UserLive.Login do
             Iniciar sesión
           </.button>
         </.form>
-        <.link href={~p"/users/forgot-password"}>Olvidé mi contraseña</.link>
+        <.link href={~p"/users/forgot-password"} class="inline-flex min-h-11 items-center">Olvidé mi contraseña</.link>
       </div>
     </Layouts.app>
     """

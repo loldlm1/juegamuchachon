@@ -76,29 +76,28 @@ defmodule JuegamuchachonWeb.CoreComponents do
       }
       role={if @kind == :info, do: "status", else: "alert"}
       aria-atomic="true"
-      class="toast toast-top toast-end z-50"
+      class="mb-6"
       {@rest}
     >
       <div class={[
-        "alert w-80 sm:w-96 max-w-80 sm:max-w-96 text-wrap",
+        "alert grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 text-left text-wrap",
         @kind == :info && "alert-info",
         @kind == :error && "alert-error"
       ]}>
         <.icon :if={@kind == :info} name="hero-information-circle" class="size-5 shrink-0" />
         <.icon :if={@kind == :error} name="hero-exclamation-circle" class="size-5 shrink-0" />
-        <div>
+        <div class="min-w-0 break-words">
           <p :if={@title} class="font-semibold">{@title}</p>
           <p>{msg}</p>
         </div>
-        <div class="flex-1" />
         <button
           :if={@dismissible}
           type="button"
           data-notice-close
-          class="group self-start cursor-pointer"
+          class="group inline-flex min-h-8 min-w-8 items-center justify-center self-start rounded cursor-pointer"
           aria-label={gettext("Cerrar")}
         >
-          <.icon name="hero-x-mark" class="size-5 opacity-40 group-hover:opacity-70" />
+          <.icon name="hero-x-mark" class="size-5" />
         </button>
       </div>
     </div>
@@ -226,13 +225,15 @@ defmodule JuegamuchachonWeb.CoreComponents do
 
   def input(%{type: "checkbox"} = assigns) do
     assigns =
-      assign_new(assigns, :checked, fn ->
+      assigns
+      |> input_accessibility()
+      |> assign_new(:checked, fn ->
         Phoenix.HTML.Form.normalize_value("checkbox", assigns[:value])
       end)
 
     ~H"""
-    <div class="fieldset mb-2">
-      <label for={@id}>
+    <div class="fieldset mb-4 min-w-0">
+      <label for={@id} class="block">
         <input
           type="hidden"
           name={@name}
@@ -240,32 +241,37 @@ defmodule JuegamuchachonWeb.CoreComponents do
           disabled={@rest[:disabled]}
           form={@rest[:form]}
         />
-        <span class="label">
+        <span class="label min-h-11 items-center gap-3 whitespace-normal leading-6">
           <input
             type="checkbox"
             id={@id}
             name={@name}
             value="true"
             checked={@checked}
-            class={@class || "checkbox checkbox-sm"}
+            class={@class || "checkbox shrink-0"}
             {@rest}
           />{@label}
         </span>
       </label>
-      <.error :for={msg <- @errors}>{msg}</.error>
+      <.input_errors id={@error_id} errors={@errors} />
     </div>
     """
   end
 
   def input(%{type: "select"} = assigns) do
+    assigns = input_accessibility(assigns)
+
     ~H"""
-    <div class="fieldset mb-2">
-      <label for={@id}>
-        <span :if={@label} class="label mb-1">{@label}</span>
+    <div class="fieldset mb-4 min-w-0">
+      <label for={@id} class="block">
+        <span :if={@label} class="label mb-1 whitespace-normal leading-6">{@label}</span>
         <select
           id={@id}
           name={@name}
-          class={[@class || "w-full select", @errors != [] && (@error_class || "select-error")]}
+          class={[
+            @class || "w-full min-w-0 select",
+            @errors != [] && (@error_class || "select-error")
+          ]}
           multiple={@multiple}
           {@rest}
         >
@@ -273,61 +279,82 @@ defmodule JuegamuchachonWeb.CoreComponents do
           {Phoenix.HTML.Form.options_for_select(@options, @value)}
         </select>
       </label>
-      <.error :for={msg <- @errors}>{msg}</.error>
+      <.input_errors id={@error_id} errors={@errors} />
     </div>
     """
   end
 
   def input(%{type: "textarea"} = assigns) do
+    assigns = input_accessibility(assigns)
+
     ~H"""
-    <div class="fieldset mb-2">
-      <label for={@id}>
-        <span :if={@label} class="label mb-1">{@label}</span>
+    <div class="fieldset mb-4 min-w-0">
+      <label for={@id} class="block">
+        <span :if={@label} class="label mb-1 whitespace-normal leading-6">{@label}</span>
         <textarea
           id={@id}
           name={@name}
           class={[
-            @class || "w-full textarea",
+            @class || "w-full min-w-0 textarea",
             @errors != [] && (@error_class || "textarea-error")
           ]}
           {@rest}
         >{Phoenix.HTML.Form.normalize_value("textarea", @value)}</textarea>
       </label>
-      <.error :for={msg <- @errors}>{msg}</.error>
+      <.input_errors id={@error_id} errors={@errors} />
     </div>
     """
   end
 
   # All other inputs text, datetime-local, url, password, etc. are handled here...
   def input(assigns) do
+    assigns = input_accessibility(assigns)
+
     ~H"""
-    <div class="fieldset mb-2">
-      <label for={@id}>
-        <span :if={@label} class="label mb-1">{@label}</span>
+    <div class="fieldset mb-4 min-w-0">
+      <label for={@id} class="block">
+        <span :if={@label} class="label mb-1 whitespace-normal leading-6">{@label}</span>
         <input
           type={@type}
           name={@name}
           id={@id}
           value={Phoenix.HTML.Form.normalize_value(@type, @value)}
           class={[
-            @class || "w-full input",
+            @class || "w-full min-w-0 input",
             @errors != [] && (@error_class || "input-error")
           ]}
           {@rest}
         />
       </label>
-      <.error :for={msg <- @errors}>{msg}</.error>
+      <.input_errors id={@error_id} errors={@errors} />
     </div>
     """
   end
 
-  # Helper used by inputs to generate form errors
-  defp error(assigns) do
+  defp input_accessibility(assigns) do
+    error_id = if assigns.id && assigns.errors != [], do: "#{assigns.id}-errors"
+
+    described_by =
+      [assigns.rest[:"aria-describedby"], error_id]
+      |> Enum.reject(&is_nil/1)
+      |> Enum.join(" ")
+
+    rest =
+      assigns.rest
+      |> Map.put(:"aria-invalid", if(assigns.errors != [], do: "true"))
+      |> Map.put(:"aria-describedby", if(described_by != "", do: described_by))
+
+    assign(assigns, error_id: error_id, rest: rest)
+  end
+
+  defp input_errors(assigns) do
     ~H"""
-    <p class="mt-1.5 flex gap-2 items-center text-sm text-error">
-      <.icon name="hero-exclamation-circle" class="size-5" />
-      {render_slot(@inner_block)}
-    </p>
+    <div :if={@errors != []} id={@id}>
+      <p :for={msg <- @errors} class="mt-1.5 flex items-start gap-2 text-sm text-error">
+        <.icon name="hero-exclamation-circle" class="size-5 shrink-0" />
+        {msg}
+      </p>
+    </div>
     """
   end
 
