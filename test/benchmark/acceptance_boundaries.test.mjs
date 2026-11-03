@@ -29,11 +29,11 @@ test('admin navigation waits for delayed login POST and signed-in document',asyn
 });
 
 test('restored normal sessions survive sudo expiry without granting admin access',async()=>{
-  const actors=[{email:'one@example.test'},{email:'two@example.test'}],calls=[];
+  const actors=[{email:'one@example.test',username:'one'},{email:'two@example.test',username:'two'}],calls=[];
   const cookies=actors.map((_,i)=>[{name:'__Host-jm_staging_session',value:'dummy'+i}]);
   const client={http:async(path,cookie)=>{
     calls.push(path);const actor=actors[cookie.endsWith('0')?0:1];
-    return{response:path==='/users/settings'?'HTTP/1.1 302 Found\r\nLocation: /users/log-in\r\n\r\n':'HTTP/1.1 200 OK\r\n\r\nChapitas de prueba '+actor.email};
+    return{response:path==='/users/settings'?'HTTP/1.1 302 Found\r\nLocation: /users/log-in\r\n\r\n':'HTTP/1.1 200 OK\r\n\r\n<span id="public-username">'+actor.username+'</span>'};
   }};
   assert.equal(await verifyPriorSessions(client,actors,cookies),2);
   assert.deepEqual(calls,['/saldo','/saldo']);
@@ -60,8 +60,8 @@ test('login redirect without authenticated document does not grant the next step
 });
 
 test('ordinary session proof still rejects invalid or foreign cookies',async()=>{
-  const actor=[{email:'owner@example.test'}],cookie=[[{name:'__Host-jm_staging_session',value:'dummy'}]];
-  for(const response of ['HTTP/1.1 302 Found\r\nLocation: /users/log-in\r\n\r\n','HTTP/1.1 200 OK\r\n\r\nother@example.test']){
+  const actor=[{email:'owner@example.test',username:'owner'}],cookie=[[{name:'__Host-jm_staging_session',value:'dummy'}]];
+  for(const response of ['HTTP/1.1 302 Found\r\nLocation: /users/log-in\r\n\r\n','HTTP/1.1 200 OK\r\n\r\n<span id="public-username">other</span>']){
     await assert.rejects(()=>verifyPriorSessions({http:async()=>({response})},actor,cookie),/restore_prior_session_invalid/);
   }
   await assert.rejects(()=>verifyPriorSessions({},actor,[[]]),/restore_cookie_missing/);

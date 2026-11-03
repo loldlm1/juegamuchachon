@@ -1,5 +1,5 @@
 import {execFileSync} from 'node:child_process';
-import {expect, test, type Page} from '@playwright/test';
+import {expect, test, type Page} from './support/private';
 import {registerAndConfirm} from './support/player';
 
 test.use({trace: 'off',screenshot: 'off',video: 'off'});

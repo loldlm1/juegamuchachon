@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './support/private';
 import { randomUUID } from 'node:crypto';
 import { fixturePassword, registerAndConfirm } from './support/player';
 

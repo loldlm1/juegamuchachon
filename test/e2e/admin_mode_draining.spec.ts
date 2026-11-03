@@ -1,11 +1,11 @@
 import {createHmac} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {expect, test, type Page} from '@playwright/test';
+import {expect, test, type Page} from './support/private';
 import {registerAndConfirm} from './support/player';
 
 // Keep automatic ARIA failure snapshots from retaining MFA enrollment material.
 process.env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
-test.use({trace: 'off', screenshot: 'off', video: 'off'});
+test.use({trace: 'off', screenshot: 'off', video: 'off', actionTimeout: 10_000, navigationTimeout: 15_000});
 test.setTimeout(240_000);
 test.skip(process.env.E2E_INTERNAL_FIXTURE !== '1', 'Requires the isolated private fixture server.');
 
@@ -63,6 +63,8 @@ test('the MFA owner drains competition, independently closes practice and preser
   const rooms: string[] = [];
   const contexts = await Promise.all([1, 2, 3].map(() => browser.newContext({baseURL, locale: 'es-VE'})));
   const errors: string[] = [];
+  let practice: Page | undefined;
+  let releaseSource: (() => void) | undefined;
   page.on('pageerror', error => errors.push(error.name));
   try {
     const owner = await registerAndConfirm(page, 'drain-owner');
@@ -122,17 +124,34 @@ test('the MFA owner drains competition, independently closes practice and preser
     await expect(players[0].locator('#authoritative-game')).toHaveAttribute('data-status', 'running');
     expect(operator('{:error, :competition_disabled} = Juegamuchachon.Rooms.open_fixture_room(); IO.puts("DRAIN_DENIED")')).toContain('DRAIN_DENIED');
 
-    // Start the actual downloaded Worker immediately before the second mode write.
-    const practice = await page.context().newPage();
+    // Hold only the delivery of an actual authorized Worker response. The
+    // user's start and server authorization happen while practice is enabled;
+    // the same downloaded bytes complete locally after the normal mode close.
+    // This avoids racing the real two-second simulation; its timers and the
+    // existing eight-second download bound remain unchanged.
+    practice = await page.context().newPage();
+    let sourceReady: () => void;
+    const sourceReceived = new Promise<void>(resolve => { sourceReady = resolve; });
+    const sourceReleased = new Promise<void>(resolve => { releaseSource = resolve; });
+    await practice.route('**/practica/integracion/worker.js', async route => {
+      const response = await route.fetch();
+      expect(response.status()).toBe(200);
+      sourceReady();
+      await sourceReleased;
+      await route.fulfill({response});
+    }, {times: 1});
     await practice.goto('/practica/integracion');
-    await practice.locator('#practice-start').click();
-    await expect(practice.locator('#local-practice')).toHaveAttribute('data-status', 'running');
     await page.locator('#practice-enabled').uncheck();
+    await practice.locator('#practice-start').click();
+    await sourceReceived;
+    await expect(practice.locator('#local-practice')).toHaveAttribute('data-status', 'loading');
     await page.getByRole('button', {name: 'Guardar disponibilidad', exact: true}).click();
     await expect(page.locator('#admin-mode-status')).toContainText('Práctica deshabilitada');
-    await expect(page.locator('#admin-game-ejemplo-staging')).toContainText('Práctica no disponible');
+    releaseSource();
+    await expect(practice.locator('#local-practice')).toHaveAttribute('data-status', 'running');
     await practice.locator('#practice-input').click();
     await expect(practice.locator('#practice-state')).toContainText('Jugador: 1');
+    await expect(page.locator('#admin-game-ejemplo-staging')).toContainText('Práctica no disponible');
     expect((await practice.request.get('/practica/integracion')).status()).toBe(404);
     expect((await practice.request.get('/practica/integracion/worker.js', {headers: {'x-requested-with': 'XMLHttpRequest'}})).status()).toBe(404);
     await expect(practice.locator('#local-practice')).toHaveAttribute('data-status', 'completed');
@@ -176,7 +195,8 @@ test('the MFA owner drains competition, independently closes practice and preser
     expect((await page.request.get('/practica/integracion/worker.js', {headers: {'x-requested-with': 'XMLHttpRequest'}})).status()).toBe(200);
     expect(errors).toEqual([]);
   } finally {
-    await Promise.all(contexts.map(context => context.close()));
+    releaseSource?.();
+    await Promise.allSettled([...contexts.map(context => context.close()), ...(practice ? [practice.close()] : [])]);
     operator(`
       import Ecto.Query
       alias Juegamuchachon.{Repo, Rooms}

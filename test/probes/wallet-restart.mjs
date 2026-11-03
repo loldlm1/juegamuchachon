@@ -114,8 +114,8 @@ try {
   await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
   console.log(JSON.stringify({ result: 'passed', backend_restarted: true, persisted_minor: 1234, reserved_minor: 0, retry_effects: 1, invalid_amount_rejected: true }));
 } catch (error) {
-  // Browser diagnostics can contain emailed token URLs. Keep raw output private.
-  writeFileSync(join(directory, 'failure.txt'), String(error.stack || error), { mode: 0o600 });
+  // Keep the phase and exit status without retaining credential-bearing browser errors.
+  writeFileSync(join(directory, 'failure.txt'), `Probe phase: ${phase}\nFailure details withheld because browser errors may contain credentials or private DOM.`, { mode: 0o600 });
   console.error(`Wallet restart probe failed during ${phase}. Private diagnostics: ${directory}`);
   process.exitCode = 1;
 } finally {

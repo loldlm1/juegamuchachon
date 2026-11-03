@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './support/private';
 import { registerAndConfirm } from './support/player';
 
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });

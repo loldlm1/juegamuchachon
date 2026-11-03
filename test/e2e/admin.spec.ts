@@ -1,7 +1,7 @@
 import { createHmac, randomUUID } from 'node:crypto';
 import { passwordLogin, verifyLatestRegistrationEmail } from './support/player';
 import { execFileSync } from 'node:child_process';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './support/private';
 import jsQR from 'jsqr';
 
 // The pinned runner otherwise retains page/ARIA snapshots of MFA material on failure.

@@ -50,7 +50,8 @@ export async function verifyPriorSessions(client,actors,cookies){
     const cookie=sessionCookie(cookies[index]);must(Boolean(cookie),'restore_cookie_missing');
     // Ordinary session validity is independent of the settings sudo timer.
     const response=await http(client,'/saldo',cookie);
-    must(response.status===200&&response.body.includes(actors[index].email),'restore_prior_session_invalid');
+    const username=response.body.match(/<span\b[^>]*\bid="public-username"[^>]*>([^<]*)<\/span>/)?.[1].trim();
+    must(response.status===200&&typeof actors[index].username==='string'&&username===actors[index].username,'restore_prior_session_invalid');
   }
   return actors.length;
 }

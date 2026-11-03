@@ -36,3 +36,11 @@ test('replay proof rejects a balanced transfer even when total issuance remains 
   assert.equal(financialSummary(changed,{issued:200,house:0}).conserved_minor,200);
   assert.throws(()=>restore.financialReplayProof(before,changed,{issued:200,house:0}),/restore_replay_changed_finances/);
 });
+test('retained sessions identify their exact public username without exposing the private email', async()=>{
+  const actor={email:'private@example.test',username:'known_player'},cookies=[[{name:'__Host-jm_staging_session',value:'synthetic-cookie'}]];
+  const client=body=>({http:async()=>({response:`HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n${body}`})});
+  assert.equal(await restore.verifyPriorSessions(client('<span id="public-username" class="label">known_player</span>'),[actor],cookies),1);
+  await assert.rejects(restore.verifyPriorSessions(client('<span id="public-username">wrong_player</span><p>known_player</p>'),[actor],cookies),/restore_prior_session_invalid/);
+  await assert.rejects(restore.verifyPriorSessions(client('<p>private@example.test</p>'),[actor],cookies),/restore_prior_session_invalid/);
+  await assert.rejects(restore.verifyPriorSessions(client('<span id="public-username">known_player</span>'),[{email:actor.email}],cookies),/restore_prior_session_invalid/);
+});

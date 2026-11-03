@@ -40,6 +40,14 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
           >
             Revisa los campos indicados para continuar.
           </p>
+          <p
+            :for={{field, error} <- @form.source.errors}
+            :if={@form.source.action == :insert && field in [:base, :terms_version]}
+            role="alert"
+            class="text-sm text-error"
+          >
+            {translate_error(error)}
+          </p>
           <div>
             <.input
               field={@form[:username]}

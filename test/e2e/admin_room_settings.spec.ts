@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './support/private';
 import { registerAndConfirm } from './support/player';
 
 // Pinned Playwright can retain automatic ARIA error snapshots even with traces off.

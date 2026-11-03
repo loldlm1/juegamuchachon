@@ -1,6 +1,6 @@
 # Administración y Authenticator
 
-La administración requiere una cuenta con correo confirmado, una promoción explícita del operador, un inicio de sesión normal reciente y Authenticator. La primera cuenta registrada no recibe permisos especiales. Solo puede existir una cuenta administradora; el índice de PostgreSQL aplica también a promociones simultáneas.
+La administración requiere una cuenta con prueba genuina del correo, una promoción explícita del operador, un inicio de sesión normal reciente y Authenticator. La primera cuenta registrada no recibe permisos especiales. Solo puede existir una cuenta administradora; el índice de PostgreSQL aplica también a promociones simultáneas.
 
 ## Clave privada del entorno
 
@@ -29,13 +29,13 @@ La operación es idempotente para la misma cuenta y rechaza cuentas sin confirma
 
 ## Configuración y acceso
 
-El propietario inicia sesión normalmente y abre `/admin`. La configuración inicial necesita autenticación normal de los últimos 20 minutos. `Preparar Authenticator` entrega una clave manual y un enlace `otpauth:` compatibles con aplicaciones Authenticator; la preparación caduca en cinco minutos y pertenece a ese inicio de sesión.
+El propietario inicia sesión normalmente y abre `/admin`. La configuración inicial necesita autenticación normal de los últimos 20 minutos. `Preparar Authenticator` entrega un código QR generado localmente, una clave manual y un enlace `otpauth:` compatibles con aplicaciones Authenticator; la preparación caduca en cinco minutos y pertenece a ese inicio de sesión.
 
 La confirmación correcta habilita el autenticador y muestra ocho códigos de recuperación una sola vez, en una respuesta privada sin almacenamiento en caché. Cada código contiene 128 bits aleatorios; solo se conservan sus hashes. Guárdelos antes de salir. Cada nueva configuración confirmada reemplaza todos los códigos anteriores.
 
 Cada inicio de sesión nuevo debe superar el desafío de Authenticator. Se acepta el período actual de 30 segundos o el inmediatamente anterior, y un período consumido no puede reutilizarse, tampoco el empleado al configurar el autenticador. Los intentos se limitan por cuenta e IP; estos contadores corresponden a una instancia y se reinician si su proceso se reinicia.
 
-La aprobación de MFA vive en la sesión de base de datos, vinculada a la versión del autenticador, y caduca a los 20 minutos. Los accesos HTTP y los eventos/navegaciones LiveView vuelven a comprobar sesión, rol y versión. Recuperar el acceso por correo o cambiar la contraseña no elimina MFA ni autoriza reemplazar un autenticador ya activo.
+La aprobación de MFA vive en la sesión de base de datos, vinculada a la versión del autenticador, y tiene un plazo fijo de 14 días desde la aprobación; las visitas, reconexiones y actividades no lo renuevan. La preparación inicial y las acciones sensibles conservan sus comprobaciones más cortas de autenticación reciente. Los accesos HTTP y los eventos/navegaciones LiveView vuelven a comprobar sesión, rol y versión. Recuperar el acceso por correo o cambiar la contraseña no elimina MFA ni autoriza reemplazar un autenticador ya activo.
 
 ## Recuperar un Authenticator perdido
 

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { fixturePassword, passwordLogin, verifyLatestRegistrationEmail } from './support/player';
-import { expect, test, type Page, type WebSocketRoute } from '@playwright/test';
+import { expect, test, type Page, type WebSocketRoute } from './support/private';
 
 // Email links and authenticated state must not be retained in browser artifacts.
 test.use({
