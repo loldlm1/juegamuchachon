@@ -206,6 +206,9 @@ defmodule Juegamuchachon.Rooms do
   def open_snake_adaptive_room(attrs \\ %{}),
     do: open_snake_quote(fn -> Juegamuchachon.Games.SnakeAdaptiveProfile.quote(attrs) end)
 
+  @doc false
+  def open_snake_comeback_room(attrs \\ %{}), do: open_snake_quote(fn -> Juegamuchachon.Games.SnakeComebackProfile.quote(attrs) end)
+
   defp open_snake_quote(quote_fun) do
     if SnakePreview.enabled?() do
       Repo.transact(fn ->

@@ -6,7 +6,7 @@ export function interpolate(previous: Running, current: Running, progress: numbe
   const blend = (a: Point, b: Point): Point => ({x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t})
   return {...current, players: current.players.map(player => {
     const before = previous.players.find(p => p.user_id === player.user_id)
-    if (!before) return player
+    if (!before || before.deaths !== player.deaths || (before.protected_ms && player.protected_ms === 0)) return player
     return {...player, ...blend(before, player), body: player.body.map((point, i) => blend(before.body[i] || point, point))}
   })}
 }
@@ -23,7 +23,7 @@ export function draw(canvas: HTMLCanvasElement, state: Running, ownId: string, n
   const context = canvas.getContext('2d')
   if (!context) return
   const own = state.players.find(player => String(player.user_id) === ownId)
-  const center = state.rules_version !== undefined && own ? own : {x: 0, y: 0}
+  const center = state.rules_version && own ? own : {x: 0, y: 0}
   canvas.dataset.cameraX = String(center.x); canvas.dataset.cameraY = String(center.y)
   const size = canvas.width
   context.clearRect(0, 0, size, size)
@@ -34,9 +34,17 @@ export function draw(canvas: HTMLCanvasElement, state: Running, ownId: string, n
   context.beginPath(); context.arc(0, 0, state.arena_radius, 0, Math.PI * 2); context.fill(); context.stroke()
   state.food.forEach(food => {
     context.fillStyle = ['#ffd761', '#ffa071', '#a7ec87', '#e5a5ff'][food.id % 4]
-    context.beginPath(); context.arc(food.x, food.y, 3, 0, Math.PI * 2); context.fill()
+    if (food.kind === 'collision') {
+      context.fillStyle = '#ff8d61'; context.beginPath(); context.arc(food.x, food.y, 7, 0, Math.PI * 2); context.fill()
+      context.font = '12px sans-serif'; context.textAlign = 'center'; context.fillStyle = '#fff'; context.fillText(String(food.value), food.x, food.y - 11)
+    } else {context.beginPath(); context.arc(food.x, food.y, 3, 0, Math.PI * 2); context.fill()}
   })
   state.players.forEach((player, index) => {
+    if (player.protected_ms) {
+      context.strokeStyle = '#e5efff'; context.lineWidth = 3
+      context.beginPath(); context.arc(player.x, player.y, 17, 0, Math.PI * 2); context.stroke()
+    }
+    context.globalAlpha = player.protected_ms ? 0.5 : 1
     if (player.boosting) {
       context.strokeStyle = '#fff5a6'; context.lineWidth = 3
       context.beginPath(); context.arc(player.x, player.y, 13, 0, Math.PI * 2); context.stroke()
@@ -57,6 +65,7 @@ export function draw(canvas: HTMLCanvasElement, state: Running, ownId: string, n
     }
     context.font = '14px sans-serif'; context.textAlign = 'center'; context.fillStyle = '#fff'
     context.fillText(`${names[player.user_id] || 'Jugador'}${String(player.user_id) === ownId ? ' (tú)' : ''}`, player.x, player.y - 18, 180)
+    context.globalAlpha = 1
   })
   context.restore()
 }
