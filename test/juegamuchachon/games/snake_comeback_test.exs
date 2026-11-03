@@ -26,6 +26,21 @@ defmodule Juegamuchachon.Games.SnakeComebackTest do
       assert SnakeComeback.retained(2, div(duration, 2), duration) == 0
       assert SnakeComeback.retained(0, duration, duration) == 0
       assert SnakeComeback.retained(9, duration, duration) == 6
+
+      for {percent, base, left, right} <- [
+            {20, 0, 0, 10},
+            {40, 2, 10, 10},
+            {60, 4, 10, 10},
+            {80, 6, 10, 5}
+          ] do
+        time = div(duration * percent, 100)
+        assert SnakeComeback.retained(10 * duration, time - 1, duration) == base * duration - left
+
+        assert SnakeComeback.retained(10 * duration, time + 1, duration) ==
+                 base * duration + right
+      end
+
+      assert SnakeComeback.retained(10 * duration, duration - 1, duration) == 7 * duration - 5
     end
   end
 
@@ -77,7 +92,13 @@ defmodule Juegamuchachon.Games.SnakeComebackTest do
           phi = 2 * :math.pi() * i / (n - 1)
           x = 120 * :math.cos(phi)
           y = 120 * :math.sin(phi)
-          %{state.players[i + 1] | x: x, y: y, body: [{x, y}, {x - 4.5, y}]}
+
+          %{
+            state.players[i + 1]
+            | x: x,
+              y: y,
+              body: for(j <- 0..11, do: {x - min(j * 4.5, 48), y})
+          }
         end
 
       returned = SnakeComeback.place(p, others, state.contract)
@@ -93,6 +114,26 @@ defmodule Juegamuchachon.Games.SnakeComebackTest do
              end)
 
       assert returned.score == mass
+    end
+  end
+
+  test "supply and grid geometry guarantee a head-clear main component with enough exact body route" do
+    for n <- 2..12 do
+      radius = 400 * :math.sqrt(n / 2)
+      width = 2 * floor((radius / :math.sqrt(2) - 9) / 18) + 1
+      cells = width * width
+      body_radius = 18 + 18 / :math.sqrt(2)
+      head_radius = 34 + 18 / :math.sqrt(2)
+      other_length = 48 * (n - 1) + 4 * 320 * n
+
+      body_excluded =
+        ceil((2 * body_radius * other_length + :math.pi() * body_radius ** 2 * (n - 1)) / 324)
+
+      cluster_boxes = ceil(2 * head_radius ** 2 * n ** 2 / 324)
+      assert 2 * head_radius * (n - 1) < width * 18
+      assert cells - body_excluded - cluster_boxes > 0
+      max_length = 48 + 4 * SnakeComeback.retained(320 * n, 300_000, 300_000)
+      assert 2 * (cells - cluster_boxes - 1) * 18 >= max_length
     end
   end
 
@@ -193,8 +234,9 @@ defmodule Juegamuchachon.Games.SnakeComebackTest do
 
   test "natural target ignores exact collision bundles and supply/state/messages remain bounded" do
     {state, _} = state(12)
-    # Full current supply represented as collision bundles is legal. There is no
-    # expiry, arbitrary item cap, score clamp or replacement of collision value.
+    # Deliberately conservative stress above the reachable collision budget.
+    # It checks no expiry/erasure, not attainability. The separate workload below
+    # conserves natural + held + 2*collision <= introduced.
     food = for id <- 1..3600, do: %{id: id, x: 900.0, y: 0.0, kind: :collision, value: 1}
 
     state = %{
@@ -213,6 +255,32 @@ defmodule Juegamuchachon.Games.SnakeComebackTest do
     assert length(final.food) <= 3840
     assert byte_size(Jason.encode!(Snake.snapshot(final))) < 600_000
     assert Enum.sum(Enum.map(final.food, & &1.value)) <= final.natural_introduced
+  end
+
+  test "a combined twelve-player workload preserves the exact collision and natural budgets" do
+    {state, _} = state(12)
+    collision = for id <- 1..1800, do: %{id: id, x: 900.0, y: 0.0, kind: :collision, value: 1}
+    natural = for id <- 1801..2028, do: %{id: id, x: 901.0, y: 0.0, kind: :natural, value: 1}
+
+    state = %{
+      state
+      | food: collision ++ natural,
+        next_food: 2029,
+        tick: 5999,
+        elapsed_ms: 299_950,
+        natural_introduced: 3828
+    }
+
+    final = Snake.tick(state, 300_000)
+    assert Enum.count(final.food, &(&1.kind == :collision)) == 1800
+    assert Enum.count(final.food, &(&1.kind == :natural)) == 240
+    assert final.natural_introduced == 3840
+
+    assert Enum.sum(
+             Enum.map(final.food, fn f -> f.value * if(f.kind == :collision, do: 2, else: 1) end)
+           ) == 3840
+
+    assert byte_size(Jason.encode!(Snake.snapshot(final))) < 400_000
   end
 
   defp state(n \\ 2) do

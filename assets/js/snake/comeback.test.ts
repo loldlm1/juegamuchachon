@@ -19,6 +19,7 @@ test('exact collision values and protected return validate within supply bounds'
     {food: [{id: 61, x: 0, y: 0, value: 2, kind: 'natural'}]},
     {food: [{id: 61, x: 398, y: 0, value: 4, kind: 'collision'}]},
     {food: [{id: 61, x: 0, y: 0, value: 61, kind: 'collision'}]},
+    {food: [{id: 61, x: 0, y: 0, value: 29, kind: 'collision'}, {id: 2, x: 0, y: 50, value: 1, kind: 'natural'}]},
     {players: state().players.map(p => ({...p, protected_ms: 2001}))},
     {players: state().players.map(p => ({...p, last_drop: 4}))},
   ]) assert.equal(parseRunning({...state(), ...change}, ['1', '2']), null)

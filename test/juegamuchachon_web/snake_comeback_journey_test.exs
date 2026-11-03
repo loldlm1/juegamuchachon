@@ -73,6 +73,13 @@ defmodule JuegamuchachonWeb.SnakeComebackJourneyTest do
     refute own(steered, first)["angle"] == own["angle"]
     assert own(steered, first)["protected_ms"] == 1900
     assert own(steered, first)["score"] == 0
+    Process.unlink(a.channel_pid)
+    Phoenix.ChannelTest.close(a)
+    _reconnected = channel(first, match.id)
+    {:ok, resumed} = GameRuntime.advance(match.id)
+    assert own(resumed, first) == own(steered, first)
+    assert resumed["natural_introduced"] == steered["natural_introduced"]
+    assert resumed["sequences"] == steered["sequences"]
     {collected, _} = seek(match.id, second, b, 1, drop, 200)
     refute Enum.any?(collected["food"], &(&1["id"] == drop["id"]))
     assert own(collected, second)["score"] >= 4
@@ -199,11 +206,36 @@ defmodule JuegamuchachonWeb.SnakeComebackJourneyTest do
       angle = :math.atan2(p["y"], p["x"])
       input(channel, seq, false, angle)
       GameFixtures.Clock.advance(50)
-      {:ok, next} = GameRuntime.advance(id)
+      {cost, {:ok, next}} = :timer.tc(fn -> GameRuntime.advance(id) end)
 
-      if own(next, player)["deaths"] > deaths,
-        do: {:halt, {next, seq + 1}},
-        else: {:cont, {next, seq + 1}}
+      if own(next, player)["deaths"] > deaths do
+        food_value =
+          Enum.sum(
+            Enum.map(next["food"], fn f ->
+              f["value"] * if(f["kind"] == "collision", do: 2, else: 1)
+            end)
+          )
+
+        assert food_value + Enum.sum(Enum.map(next["players"], & &1["score"])) <=
+                 next["natural_introduced"]
+
+        IO.puts(
+          "COMEBACK_PUBLIC_UPDATE:" <>
+            Jason.encode!(%{
+              players: length(next["players"]),
+              food_items: length(next["food"]),
+              collision_value:
+                Enum.sum(for f <- next["food"], f["kind"] == "collision", do: f["value"]),
+              body_points: Enum.sum(Enum.map(next["players"], &length(&1["body"]))),
+              snapshot_bytes: byte_size(Jason.encode!(next)),
+              update_us: cost
+            })
+        )
+
+        {:halt, {next, seq + 1}}
+      else
+        {:cont, {next, seq + 1}}
+      end
     end)
   end
 

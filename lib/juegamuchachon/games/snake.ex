@@ -230,7 +230,9 @@ defmodule Juegamuchachon.Games.Snake do
           not MapSet.member?(skipped, id),
           min(old.x, p.x) <= radius and max(old.x, p.x) >= -radius and
             min(old.y, p.y) <= radius and max(old.y, p.y) >= -radius,
-          do: {id, old, p}
+          do:
+            {id, old, p, min(old.x, p.x) - pickup, max(old.x, p.x) + pickup,
+             min(old.y, p.y) - pickup, max(old.y, p.y) + pickup}
 
     {food, scores} =
       if candidates == [] do
@@ -238,10 +240,14 @@ defmodule Juegamuchachon.Games.Snake do
       else
         Enum.reduce(state.food, {[], %{}}, fn f, {remaining, scores} ->
           contact =
-            Enum.reduce(candidates, nil, fn {id, old, p}, best ->
-              d = segment_distance({f.x, f.y}, {old.x, old.y}, {p.x, p.y})
-              candidate = {d, id}
-              if d <= pickup and (is_nil(best) or candidate < best), do: candidate, else: best
+            Enum.reduce(candidates, nil, fn {id, old, p, left, right, bottom, top}, best ->
+              if f.x >= left and f.x <= right and f.y >= bottom and f.y <= top do
+                d = segment_distance({f.x, f.y}, {old.x, old.y}, {p.x, p.y})
+                candidate = {d, id}
+                if d <= pickup and (is_nil(best) or candidate < best), do: candidate, else: best
+              else
+                best
+              end
             end)
 
           case contact do

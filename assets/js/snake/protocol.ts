@@ -33,9 +33,9 @@ export function parseRunning(value: unknown, ids: string[]): Running | null {
         (!comeback || (integer(p.protected_ms, 0, 2000) && integer(p.deaths, 0, 6000) && integer(p.last_loss, 0, supply) && p.last_drop === Math.floor(p.last_loss / 2) && integer(p.last_collision_ms, 0, value.elapsed_ms))) &&
         Array.isArray(p.body) && p.body.length > 0 && p.body.length <= (adaptive ? Math.ceil((48 + 4 * p.score) / 4.5) + 2 : 640) && p.body.every(boundedPoint)) ||
       value.players.reduce((total, p) => total + p.score, 0) > value.natural_introduced ||
-      !Array.isArray(value.food) || value.food.length > (comeback ? supply : initial) ||
+      !Array.isArray(value.food) || value.food.length > (comeback ? Math.floor((supply + initial) / 2) : initial) ||
       !value.food.every(f => point(f) && integer(f.id, 1, comeback ? 2 * supply : supply) && (comeback ? ((f.kind === 'natural' && f.value === 1) || (f.kind === 'collision' && integer(f.value, 1, supply))) : f.value === 1) && f.x ** 2 + f.y ** 2 <= (comeback ? radius - 2.99 : radius) ** 2) ||
-      (comeback && (value.food.filter(f => f.kind === 'natural').length > initial || value.food.reduce((sum, f) => sum + f.value, 0) + value.players.reduce((sum, p) => sum + p.score, 0) > value.natural_introduced)) ||
+      (comeback && (value.food.filter(f => f.kind === 'natural').length > initial || value.food.reduce((sum, f) => sum + f.value * (f.kind === 'collision' ? 2 : 1), 0) + value.players.reduce((sum, p) => sum + p.score, 0) > value.natural_introduced)) ||
       new Set(value.food.map(f => f.id)).size !== value.food.length) return null
   return value as Running
 }
