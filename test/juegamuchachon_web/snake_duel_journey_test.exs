@@ -259,6 +259,29 @@ defmodule JuegamuchachonWeb.SnakeDuelJourneyTest do
     assert Repo.get_by(Rooms.Participation, room_id: room.id, user_id: player.user.id) == nil
   end
 
+  test "scheduled server ticks publish and save the real five-minute deadline", %{conn: conn} do
+    Application.put_env(:juegamuchachon, :game_runtime_auto_tick, true)
+    {:ok, room} = Rooms.open_snake_preview_room()
+    [first, second] = players = for _ <- 1..2, do: funded_player(conn)
+    for player <- players, do: reserve(player.conn, room.id)
+    {:ok, _, _} = live(first.conn, "/salas/#{room.id}")
+    {:ok, _, _} = live(second.conn, "/salas/#{room.id}")
+    match = Repo.get_by!(Rooms.Match, room_id: room.id)
+    steer(channel(first, match.id), 1, 0.0)
+    steer(channel(second, match.id), 1, :math.pi() / 2)
+    runtime = GameRuntime.pid(match.id)
+    monitor = Process.monitor(runtime)
+    GameFixtures.Clock.advance(300_000)
+    assert_receive {:DOWN, ^monitor, :process, ^runtime, :normal}, 5000
+    saved = Repo.get!(Rooms.Match, match.id)
+    assert saved.status == "pending_settlement"
+    assert_push "state", %{"status" => "pending_settlement", "outcome" => outcome}, 1000
+    assert [%{"score" => 1}, %{"score" => 0}] = outcome["players"]
+    assert Repo.get!(Rooms.Match, match.id).outcome == outcome
+    {:ok, settled} = Settlements.settle(match.id)
+    assert settled.financial_receipt["fee_minor"] == 3000
+  end
+
   test "candidate stays unavailable in production and staging despite persisted flags", %{
     conn: conn
   } do

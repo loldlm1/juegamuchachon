@@ -59,38 +59,58 @@ defmodule Juegamuchachon.GameRuntime do
   def view(identity, id) do
     with {:ok, match} <- Games.authorize(identity, id) do
       case {match.status, pid(id)} do
-        {"running", pid} when is_pid(pid) ->
-          call(pid, :snapshot)
-
-        {"pending_settlement", _} ->
-          {:ok, %{"status" => "pending_settlement", "outcome" => match.outcome}}
-
-        {"settled", _} ->
-          {:ok,
-           %{
-             "status" => "settled",
-             "outcome" => match.outcome,
-             "receipt" => Juegamuchachon.Settlements.owner_receipt(match, identity.user_id)
-           }}
-
-        {"refunded", _} ->
-          {:ok,
-           %{
-             "status" => "refunded",
-             "receipt" => Juegamuchachon.Settlements.owner_receipt(match, identity.user_id)
-           }}
-
-        _ ->
-          {:ok, %{"status" => "interrupted"}}
+        {"running", pid} when is_pid(pid) -> runtime_read(identity, id, pid, :snapshot)
+        _ -> saved_view(match, identity)
       end
     end
   end
+
+  # A finite tick can save its outcome and stop while an authorized read waits
+  # behind it. Reauthorize once and read the durable decision; never relaunch or
+  # reinterpret a still-running match as a valid outcome.
+  defp runtime_read(identity, id, pid, message) do
+    case call(pid, message) do
+      {:error, :unavailable} ->
+        with {:ok, match} <- Games.authorize(identity, id),
+             true <- match.status != "running" do
+          saved_view(match, identity)
+        else
+          false -> {:error, :unavailable}
+          error -> error
+        end
+
+      reply ->
+        reply
+    end
+  end
+
+  defp saved_view(%{status: "pending_settlement"} = match, _identity),
+    do: {:ok, %{"status" => "pending_settlement", "outcome" => match.outcome}}
+
+  defp saved_view(%{status: "settled"} = match, identity),
+    do:
+      {:ok,
+       %{
+         "status" => "settled",
+         "outcome" => match.outcome,
+         "receipt" => Juegamuchachon.Settlements.owner_receipt(match, identity.user_id)
+       }}
+
+  defp saved_view(%{status: "refunded"} = match, identity),
+    do:
+      {:ok,
+       %{
+         "status" => "refunded",
+         "receipt" => Juegamuchachon.Settlements.owner_receipt(match, identity.user_id)
+       }}
+
+  defp saved_view(_match, _identity), do: {:ok, %{"status" => "interrupted"}}
 
   def subscribe(identity, id, owner) do
     with {:ok, match} <- Games.authorize(identity, id),
          "running" <- match.status,
          pid when is_pid(pid) <- pid(id) do
-      call(pid, {:subscribe, identity.user_id, owner})
+      runtime_read(identity, id, pid, {:subscribe, identity.user_id, owner})
     else
       "pending_settlement" -> view(identity, id)
       {:error, _} = error -> error
