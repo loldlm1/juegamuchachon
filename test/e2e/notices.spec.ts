@@ -3,8 +3,18 @@ import { expect, test, type Page, type WebSocketRoute } from '@playwright/test';
 import { registerAndConfirm } from './support/player';
 
 // Account credentials and mailbox links must not be retained in artifacts.
+process.env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
 test.use({ trace: 'off', screenshot: 'off', video: 'off', actionTimeout: 10_000, navigationTimeout: 15_000 });
 test.setTimeout(60_000);
+test.afterEach(async ({}, info) => {
+  for (const error of info.errors) {
+    const location = error.stack?.match(/notices\.spec\.ts:\d+:\d+/)?.[0] || '';
+    error.message = `Notice assertion failed at ${location}; private browser details omitted.`;
+    error.stack = undefined;
+    error.value = undefined;
+    error.errorContext = undefined;
+  }
+});
 
 async function connected(page: Page) {
   await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
@@ -114,10 +124,9 @@ test('a new message with the same notice id gets a full lifetime and navigation 
   // Navigate while another notice still has a pending expiry callback.
   await requestEmailChange(page);
   await page.clock.runFor(4000);
-  // The still-visible toast covers the header's logout link; use the unobscured catalog link.
-  await page.locator('header a[href="/"]').first().click();
-  await expect(page).toHaveURL(/\/$/);
+  // The visible notice leaves logout directly reachable while its expiry is pending.
   await page.getByRole('link', { name: 'Cerrar sesión', exact: true }).click();
+  await expect(page).toHaveURL(/\/$/);
   await expect(notice).toContainText('Sesión cerrada.');
   await page.clock.runFor(4999);
   await expect(notice).toBeVisible();

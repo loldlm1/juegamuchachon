@@ -9,73 +9,85 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
   def render(assigns) do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <div class="text-center">
-        <.header>
-          Configuración de cuenta
-          <:subtitle>Gestiona tu correo y contraseña</:subtitle>
-        </.header>
+      <div class="mx-auto max-w-md space-y-6">
+        <div class="text-center">
+          <.header>
+            Configuración de cuenta
+            <:subtitle>Gestiona tu correo y contraseña</:subtitle>
+          </.header>
+        </div>
+
+        <.form
+          :if={@email_change_token}
+          for={%{}}
+          id="email_change_confirmation"
+          phx-submit="confirm_email"
+          class="space-y-4 rounded-lg border border-base-300 p-4 sm:p-6"
+        >
+          <p>Confirma el cambio a la nueva dirección. Abrir este enlace no cambia tu correo.</p>
+          <input type="hidden" name="user[token]" value={@email_change_token} />
+          <.button>Confirmar nuevo correo</.button>
+        </.form>
+
+        <.form
+          for={@email_form}
+          id="email_form"
+          phx-submit="update_email"
+          phx-change="validate_email"
+          aria-labelledby="email-heading"
+          class="space-y-4 rounded-lg border border-base-300 p-4 sm:p-6"
+        >
+          <h2 id="email-heading" class="text-lg font-semibold">Correo electrónico</h2>
+          <.input
+            field={@email_form[:email]}
+            type="email"
+            label="Correo electrónico"
+            autocomplete="username"
+            spellcheck="false"
+            required
+          />
+          <.button variant="primary" phx-disable-with="Cambiando…">Cambiar correo</.button>
+        </.form>
+
+        <.form
+          for={@password_form}
+          id="password_form"
+          action={~p"/users/update-password"}
+          method="post"
+          phx-change="validate_password"
+          phx-submit="update_password"
+          phx-trigger-action={@trigger_submit}
+          aria-labelledby="password-heading"
+          class="space-y-4 rounded-lg border border-base-300 p-4 sm:p-6"
+        >
+          <h2 id="password-heading" class="text-lg font-semibold">Contraseña</h2>
+          <input
+            name={@password_form[:email].name}
+            type="hidden"
+            id="hidden_user_email"
+            spellcheck="false"
+            value={@current_email}
+          />
+          <.input
+            field={@password_form[:password]}
+            type="password"
+            label="Nueva contraseña"
+            autocomplete="new-password"
+            spellcheck="false"
+            required
+          />
+          <.input
+            field={@password_form[:password_confirmation]}
+            type="password"
+            label="Confirmar nueva contraseña"
+            autocomplete="new-password"
+            spellcheck="false"
+          />
+          <.button variant="primary" phx-disable-with="Guardando…">
+            Guardar contraseña
+          </.button>
+        </.form>
       </div>
-
-      <.form
-        :if={@email_change_token}
-        for={%{}}
-        id="email_change_confirmation"
-        phx-submit="confirm_email"
-      >
-        <p>Confirma el cambio a la nueva dirección. Abrir este enlace no cambia tu correo.</p>
-        <input type="hidden" name="user[token]" value={@email_change_token} />
-        <.button>Confirmar nuevo correo</.button>
-      </.form>
-
-      <.form for={@email_form} id="email_form" phx-submit="update_email" phx-change="validate_email">
-        <.input
-          field={@email_form[:email]}
-          type="email"
-          label="Correo electrónico"
-          autocomplete="username"
-          spellcheck="false"
-          required
-        />
-        <.button variant="primary" phx-disable-with="Cambiando…">Cambiar correo</.button>
-      </.form>
-
-      <div class="divider" />
-
-      <.form
-        for={@password_form}
-        id="password_form"
-        action={~p"/users/update-password"}
-        method="post"
-        phx-change="validate_password"
-        phx-submit="update_password"
-        phx-trigger-action={@trigger_submit}
-      >
-        <input
-          name={@password_form[:email].name}
-          type="hidden"
-          id="hidden_user_email"
-          spellcheck="false"
-          value={@current_email}
-        />
-        <.input
-          field={@password_form[:password]}
-          type="password"
-          label="Nueva contraseña"
-          autocomplete="new-password"
-          spellcheck="false"
-          required
-        />
-        <.input
-          field={@password_form[:password_confirmation]}
-          type="password"
-          label="Confirmar nueva contraseña"
-          autocomplete="new-password"
-          spellcheck="false"
-        />
-        <.button variant="primary" phx-disable-with="Guardando…">
-          Guardar contraseña
-        </.button>
-      </.form>
     </Layouts.app>
     """
   end
