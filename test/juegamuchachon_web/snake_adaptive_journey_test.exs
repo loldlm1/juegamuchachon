@@ -9,6 +9,11 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
   alias JuegamuchachonWeb.{GameChannel, GameSocket}
   @endpoint JuegamuchachonWeb.Endpoint
 
+  defmodule WallClock do
+    @behaviour Juegamuchachon.Clock
+    def utc_now, do: DateTime.new!(Date.utc_today(), ~T[16:00:00], "Etc/UTC")
+  end
+
   defmodule Layout do
     def initialize(roster, radius) do
       %{
@@ -42,10 +47,11 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
   setup do
     old =
       Map.new(
-        [:snake_preview_enabled, :snake_initializer, :adaptive_test_food],
+        [:snake_preview_enabled, :snake_initializer, :adaptive_test_food, :clock],
         &{&1, Application.fetch_env(:juegamuchachon, &1)}
       )
 
+    Application.put_env(:juegamuchachon, :clock, WallClock)
     Application.put_env(:juegamuchachon, :snake_preview_enabled, true)
     Application.put_env(:juegamuchachon, :snake_initializer, Layout)
     GameFixtures.runtime_setup()
@@ -81,7 +87,7 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
       assert picked["natural_introduced"] == 20 * n
       GameFixtures.Clock.advance(950)
       {:ok, replaced} = GameRuntime.advance(match.id)
-      assert replaced["natural_introduced"] == 21 * n
+      assert replaced["natural_introduced"] == 20 * n + min(n, Enum.sum(scores))
       assert length(replaced["food"]) <= 20 * n
       advance(match.id, 299_000)
       {:ok, %{"outcome" => outcome}} = GameRuntime.advance(match.id)
