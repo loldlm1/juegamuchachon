@@ -16,9 +16,9 @@ test.afterEach(async ({}, info) => {
 test('local worker practice bounds work, validates messages, recovers and leaves financial state unchanged', async ({ page }) => {
   await registerAndConfirm(page, 'practice');
   await page.goto('/saldo');
-  await page.locator('#recharge-amount').fill('12,34');
+  await page.locator('#recharge-amount').fill('12');
   await page.getByRole('button', { name: 'Recarga simulada gratuita', exact: true }).click();
-  await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
+  await expect(page.locator('#available-balance')).toHaveText('12 chapitas');
   const before = await page.locator('section[aria-label="Movimientos de saldo"]').innerText();
   const unexpected: string[] = [];
   let workerResponse: {status: number, contentType: string | undefined} | null = null;
@@ -101,7 +101,7 @@ test('local worker practice bounds work, validates messages, recovers and leaves
   const forged = await page.request.post('/practica/integracion/completar', {data: {winner: 'self', prize: '999999'}});
   expect(forged.status()).toBe(404);
   await page.goto('/saldo');
-  await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
+  await expect(page.locator('#available-balance')).toHaveText('12 chapitas');
   await expect(page.locator('#reserved-balance')).toHaveText('0 chapitas');
   expect(await page.locator('section[aria-label="Movimientos de saldo"]').innerText()).toBe(before);
 });

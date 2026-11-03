@@ -164,7 +164,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsConcurrencyTest do
                       "max_active_rooms" => "2",
                       "min_players" => "2",
                       "max_players" => "4",
-                      "entry_amount" => "25,50",
+                      "entry_amount" => "25",
                       "fee_percent" => "20,00",
                       "fee_version" => "fixture-fee-v1",
                       "rules_version" => "fixture-rules-short-v1"

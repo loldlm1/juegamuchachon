@@ -78,7 +78,7 @@ defmodule Juegamuchachon.Benchmarks.OperatorTest do
     mixed = Accounts.get_user!(List.last(manifest.actors).id) |> Scope.for_user()
 
     {:ok, _} =
-      Wallets.recharge(mixed, %{"operation_id" => manifest.mixed.credit, "amount" => "2,34"})
+      Wallets.recharge(mixed, %{"operation_id" => manifest.mixed.credit, "amount" => "2"})
 
     {:ok, _} =
       Payments.request_withdrawal(mixed, %{
@@ -95,6 +95,7 @@ defmodule Juegamuchachon.Benchmarks.OperatorTest do
     result = Operator.verify(saved)
     assert result.ok
     assert result.house_minor == 600
+    assert result.issued_minor == length(manifest.actors) * 10_000 + 200
     assert Enum.map(result.players, & &1.prize_minor) == [1700, 0, 1700, 0]
     assert Enum.map(result.players, & &1.net_minor) == [700, -1000, 700, -1000]
     assert Enum.map(result.players, & &1.available_minor) == [10700, 9000, 10700, 9000]

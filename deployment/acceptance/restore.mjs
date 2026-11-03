@@ -29,10 +29,13 @@ export function financialSummary(snapshots,{issued,house}={}){
   return {available_minor:available,reserved_minor:reserved,incoming_capacity_minor:incoming,house_minor:fee,conserved_minor:available+reserved+fee,operations:operations.length,terminal_matches:matches.length,pot_minor:0};
 }
 export function restoredPaymentRequests(snapshot,userId){
-  const requests=[['recharge',10000,'completed','100,00'],['recharge',1234,'pending','12,34'],['withdrawal',234,'pending','2,34']];
-  return requests.map(([kind,amount,status,text])=>{
-    const matches=snapshot.operations.filter(o=>o.user_id===userId&&o.kind===kind&&o.amount_minor===amount&&o.status===status);
+  // The old drill's 12.34 credit is an existing identity; current drills fund
+  // whole chapitas. Replay the exact saved amount and reject ambiguous setup.
+  const requests=[['recharge',[10000],'completed'],['recharge',[1200,1234],'pending'],['withdrawal',[234],'pending']];
+  return requests.map(([kind,amounts,status])=>{
+    const matches=snapshot.operations.filter(o=>o.user_id===userId&&o.kind===kind&&amounts.includes(o.amount_minor)&&o.status===status);
     must(matches.length===1,'restore_payment_identity');
+    const amount=matches[0].amount_minor,text=`${Math.floor(amount/100)},${String(amount%100).padStart(2,'0')}`;
     return {path:kind==='recharge'?'/saldo/recargas':'/saldo/retiros',fields:{[`${kind}[operation_id]`]:matches[0].id,[`${kind}[amount]`]:text},flash:kind==='recharge'?'Recarga simulada completada.':'Retiro simulado recibido.'};
   });
 }
@@ -59,7 +62,7 @@ export async function verifyPriorSessions(client,actors,cookies){
 // The source app/DB are stopped before this function. The clone has no public
 // port/network and uses the selected known-good image pinned by T17's resolver.
 // All cookies/password/TOTP material stays private; return only measurements.
-export async function verifyRestore({client,state,auxiliary,snapshot,auxSnapshot,cookies,ownership,auxOwnership,backup}){
+export async function verifyRestore({client,state,auxiliary,snapshot,auxSnapshot,cookies,ownership,auxOwnership,backup,expected={issued:32469,house:300}}){
   const evidence={kind:'isolated-full-staging-restore',public_tls_browser:false,image_id:client.expected.docker_image_id,image_config_digest:client.expected.image_config_digest};
   let prepared=false,started=false,prepareAttempted=false;
   try{
@@ -119,7 +122,6 @@ export async function verifyRestore({client,state,auxiliary,snapshot,auxSnapshot
     const byId=new Map(snapshot.operations.map(o=>[o.id,o]));
     for(const operation of completed.operations.filter(o=>o.kind==='match_settlement'||o.kind==='match_refund'))must(byId.has(operation.id),'clone_duplicate_terminal_effect');
     const auxCompleted=(await client.operator('verify_snapshot',auxiliary.runId,'clone')).snapshot;
-    const expected={issued:32469,house:300};
     evidence.after_normal_reconciliation=financialSummary([completed,auxCompleted],expected);
     must(evidence.after_normal_reconciliation.reserved_minor===0&&evidence.after_normal_reconciliation.incoming_capacity_minor===0,'clone_aggregate_holds');
     let replayCookie=sessionCookie(cookies[1]);

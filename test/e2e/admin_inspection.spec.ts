@@ -72,11 +72,11 @@ test('the MFA administrator searches a private account and follows its read-only
 
     // Real player HTTP forms create the financial facts; admin navigation only reads them.
     await player.goto('/saldo');
-    await player.locator('#recharge-amount').fill('12,34');
+    await player.locator('#recharge-amount').fill('12');
     // Financial identities are deliberately retained in this isolated browser database.
     created.splice(created.indexOf(target), 1);
     await player.getByRole('button', { name: 'Recarga simulada gratuita', exact: true }).click();
-    await expect(player.locator('#available-balance')).toHaveText('12,34 chapitas');
+    await expect(player.locator('#available-balance')).toHaveText('12 chapitas');
     await player.locator('#withdrawal-amount').fill('2,34');
     const [withdrawalRequest] = await Promise.all([
       player.waitForRequest(request => request.method() === 'POST' && new URL(request.url()).pathname === '/saldo/retiros'),
@@ -84,10 +84,10 @@ test('the MFA administrator searches a private account and follows its read-only
     ]);
     const withdrawal = new URLSearchParams(withdrawalRequest.postData() || '').get('withdrawal[operation_id]');
     if (!withdrawal) throw new Error('The accepted withdrawal request has no operation identity.');
-    await expect(player.locator('#available-balance')).toHaveText('10 chapitas');
+    await expect(player.locator('#available-balance')).toHaveText('9,66 chapitas');
     await expect(player.locator('#reserved-balance')).toHaveText('0 chapitas');
     await page.getByRole('button', { name: 'Actualizar estado', exact: true }).click();
-    await expect(page.locator('#user-available')).toContainText('10 chapitas');
+    await expect(page.locator('#user-available')).toContainText('9,66 chapitas');
     await page.getByRole('combobox', { name: 'Tipo de movimiento', exact: true }).selectOption('withdrawal_completion');
     await page.getByRole('button', { name: 'Filtrar movimientos', exact: true }).click();
     await expect(page.locator('#admin-movements tbody tr')).toHaveCount(1);

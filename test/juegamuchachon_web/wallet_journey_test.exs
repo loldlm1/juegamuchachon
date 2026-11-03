@@ -15,7 +15,7 @@ defmodule JuegamuchachonWeb.WalletJourneyTest do
 
     rejected =
       post(authed, "/saldo/recargas", %{
-        "recharge" => %{"amount" => "0,01", "operation_id" => Ecto.UUID.generate()}
+        "recharge" => %{"amount" => "1", "operation_id" => Ecto.UUID.generate()}
       })
 
     assert Phoenix.Flash.get(rejected.assigns.flash, :error) =~ "Importe inválido"
@@ -35,18 +35,18 @@ defmodule JuegamuchachonWeb.WalletJourneyTest do
     params = %{
       "recharge" => %{
         "operation_id" => id,
-        "amount" => "12,34",
+        "amount" => "12",
         "currency" => "VES",
         "status" => "pending"
       }
     }
 
     assert post(authed, "/saldo/recargas", params) |> redirected_to() == "/saldo"
-    changed = post(authed, "/saldo/recargas", put_in(params, ["recharge", "amount"], "99,99"))
+    changed = post(authed, "/saldo/recargas", put_in(params, ["recharge", "amount"], "99"))
     assert Phoenix.Flash.get(changed.assigns.flash, :error) =~ "Operación inválida"
     rejected = post(other, "/saldo/recargas", params)
     assert Phoenix.Flash.get(rejected.assigns.flash, :error) =~ "Operación inválida"
-    assert get(authed, "/saldo") |> html_response(200) =~ "12,34 chapitas"
+    assert get(authed, "/saldo") |> html_response(200) =~ "12 chapitas"
     assert get(other, "/saldo") |> html_response(200) =~ "0 chapitas"
     op = Repo.get!(Juegamuchachon.Wallets.Operation, id)
     assert op.currency == "VES_TEST"
@@ -78,6 +78,12 @@ defmodule JuegamuchachonWeb.WalletJourneyTest do
     authed = log_in_user(conn, user)
     id = Ecto.UUID.generate()
 
+    Juegamuchachon.WalletsFixtures.historical_recharge_fixture(
+      Juegamuchachon.Accounts.Scope.for_user(user),
+      125_055,
+      id
+    )
+
     assert post(authed, "/saldo/recargas", %{
              "recharge" => %{"amount" => "1250,55", "operation_id" => id}
            })
@@ -105,8 +111,16 @@ defmodule JuegamuchachonWeb.WalletJourneyTest do
   end
 
   test "recharge is durable and balanced, and retries preserve one exact effect", %{conn: conn} do
-    authed = log_in_user(conn, user_fixture())
+    user = user_fixture()
+    authed = log_in_user(conn, user)
     operation_id = Ecto.UUID.generate()
+
+    Juegamuchachon.WalletsFixtures.historical_recharge_fixture(
+      Juegamuchachon.Accounts.Scope.for_user(user),
+      125_055,
+      operation_id
+    )
+
     params = %{"recharge" => %{"amount" => "1250,55", "operation_id" => operation_id}}
 
     for _ <- 1..2 do
@@ -155,12 +169,12 @@ defmodule JuegamuchachonWeb.WalletJourneyTest do
     id = Ecto.UUID.generate()
 
     post(owned_conn, "/saldo/recargas", %{
-      "recharge" => %{"amount" => "10,10", "operation_id" => id, "user_id" => other.id}
+      "recharge" => %{"amount" => "10", "operation_id" => id, "user_id" => other.id}
     })
 
     owner_body = get(owned_conn, "/saldo?user_id=#{other.id}") |> html_response(200)
     other_body = get(other_conn, "/saldo?user_id=#{owner.id}") |> html_response(200)
-    assert owner_body =~ "10,10 chapitas"
+    assert owner_body =~ "10 chapitas"
     assert other_body =~ "0 chapitas"
     refute other_body =~ id
   end

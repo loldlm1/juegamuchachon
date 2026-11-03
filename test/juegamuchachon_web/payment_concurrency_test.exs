@@ -4,6 +4,7 @@ defmodule JuegamuchachonWeb.PaymentConcurrencyTest do
   import Phoenix.ConnTest
   import JuegamuchachonWeb.ConnCase, only: [log_in_user: 2]
   import Juegamuchachon.AccountsFixtures
+  import Juegamuchachon.WalletsFixtures
   alias Ecto.Adapters.SQL.Sandbox
   alias Juegamuchachon.{Repo, Accounts, Wallets, Payments, Rooms}
   alias Juegamuchachon.Accounts.Scope
@@ -121,6 +122,38 @@ defmodule JuegamuchachonWeb.PaymentConcurrencyTest do
              ]).rows
 
     assert_balanced(user.id)
+  end
+
+  test "fractional historical HTTP retries race reconciliation with one exact effect", %{
+    users: [user, other],
+    conns: [conn, other_conn]
+  } do
+    id = historical_recharge_fixture(Scope.for_user(user), 1234).id
+    control(id, user, "recharge", 1234)
+    recharge(conn, id, "12,34")
+    {:ok, _} = MockControl.set_outcome(id, "completed")
+    fresh = Ecto.UUID.generate()
+
+    results =
+      race([
+        fn -> recharge(conn, id, "12,34").status end,
+        fn -> Payments.process(id) end,
+        fn -> recharge(other_conn, id, "12,34").status end,
+        fn -> recharge(conn, fresh, "12,34").status end
+      ])
+
+    assert [302, {:ok, %{status: "completed"}}, 302, 302] = results
+    assert Repo.get(Operation, fresh) == nil
+    assert %{available_minor: 3234, incoming_capacity_minor: 0} = Repo.get!(Wallet, user.id)
+    assert %{available_minor: 2000, incoming_capacity_minor: 0} = Repo.get!(Wallet, other.id)
+
+    assert [[2]] =
+             Repo.query!("SELECT COUNT(*) FROM ledger_entries WHERE operation_id=$1", [
+               Ecto.UUID.dump!(id)
+             ]).rows
+
+    assert_balanced(user.id)
+    assert_balanced(other.id)
   end
 
   test "start, delayed withdrawal and credit reconciliation conserve independent holds", %{

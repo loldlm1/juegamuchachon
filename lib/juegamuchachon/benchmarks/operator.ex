@@ -5,6 +5,7 @@ defmodule Juegamuchachon.Benchmarks.Operator do
   alias Accounts.{Scope, User}
   alias Rooms.{Match, Participation, Room, Settings}
   alias Wallets.{Entry, Operation, Wallet}
+  @mixed_credit_minor 200
 
   @commands [
     :prepare,
@@ -78,7 +79,10 @@ defmodule Juegamuchachon.Benchmarks.Operator do
         credit = Ecto.UUID.generate()
         debit = Ecto.UUID.generate()
 
-        for {id, kind, amount} <- [{credit, "recharge", 234}, {debit, "withdrawal", 100}] do
+        for {id, kind, amount} <- [
+              {credit, "recharge", @mixed_credit_minor},
+              {debit, "withdrawal", 100}
+            ] do
           {:ok, _} =
             Payments.MockControl.configure(id, %{
               user_id: mixed.id,
@@ -317,7 +321,7 @@ defmodule Juegamuchachon.Benchmarks.Operator do
       expected =
         cond do
           id in competitors -> Map.fetch!(expected_balances, id)
-          id == mixed_id -> 10_234
+          id == mixed_id -> 10_000 + @mixed_credit_minor
           true -> 10_000
         end
 
@@ -335,7 +339,10 @@ defmodule Juegamuchachon.Benchmarks.Operator do
     true = Enum.all?(entries, &(&1.account != "system:test_house_fee" or &1.delta_minor > 0))
     wallets = Repo.all(from w in Wallet, where: w.user_id in ^ids)
     true = house == p["competitors"] * 150
-    true = Enum.sum(Enum.map(wallets, & &1.available_minor)) + house == length(ids) * 10_000 + 234
+
+    true =
+      Enum.sum(Enum.map(wallets, & &1.available_minor)) + house ==
+        length(ids) * 10_000 + @mixed_credit_minor
 
     %{
       ok: true,
@@ -346,7 +353,7 @@ defmodule Juegamuchachon.Benchmarks.Operator do
       contracts: Enum.map(matches, & &1.contract),
       players: players,
       house_minor: house,
-      issued_minor: length(ids) * 10_000 + 234,
+      issued_minor: length(ids) * 10_000 + @mixed_credit_minor,
       pot_minor: 0,
       reserved_minor: 0,
       incoming_minor: 0

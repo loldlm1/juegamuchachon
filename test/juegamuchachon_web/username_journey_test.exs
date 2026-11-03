@@ -48,7 +48,7 @@ defmodule JuegamuchachonWeb.UsernameJourneyTest do
     scope = Scope.for_user(user)
 
     {:ok, _} =
-      Wallets.recharge(scope, %{"amount" => "12,34", "operation_id" => Ecto.UUID.generate()})
+      Wallets.recharge(scope, %{"amount" => "12", "operation_id" => Ecto.UUID.generate()})
 
     {:ok, before} = Wallets.overview(scope)
     conn = log_in_user(conn, user)

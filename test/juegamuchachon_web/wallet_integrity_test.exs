@@ -36,14 +36,14 @@ defmodule JuegamuchachonWeb.WalletIntegrityTest do
   } do
     id = Ecto.UUID.generate()
     assert concurrent_requests(conn, fn -> id end) == [302, 302, 302, 302]
-    assert get(conn, "/saldo") |> html_response(200) =~ "9,99 chapitas"
+    assert get(conn, "/saldo") |> html_response(200) =~ "9 chapitas"
   end
 
   test "distinct concurrent HTTP recharges conserve all credits without lost updates", %{
     conn: conn
   } do
     assert concurrent_requests(conn, &Ecto.UUID.generate/0) == [302, 302, 302, 302]
-    assert get(conn, "/saldo") |> html_response(200) =~ "39,96 chapitas"
+    assert get(conn, "/saldo") |> html_response(200) =~ "36 chapitas"
   end
 
   test "database rejects a change that balances a new operation but corrupts its previous one", %{
@@ -96,7 +96,7 @@ defmodule JuegamuchachonWeb.WalletIntegrityTest do
         :available_minor
       )
 
-    assert Decimal.equal?(total, Decimal.new(999))
+    assert Decimal.equal?(total, Decimal.new(900))
 
     assert Repo.aggregate(from(operation in Operation, where: operation.id == ^id), :count) == 1
   end
@@ -121,7 +121,7 @@ defmodule JuegamuchachonWeb.WalletIntegrityTest do
             end
 
             post(request_conn, "/saldo/recargas", %{
-              "recharge" => %{"operation_id" => id, "amount" => "9,99"}
+              "recharge" => %{"operation_id" => id, "amount" => "9"}
             }).status
           end)
         end)

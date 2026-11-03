@@ -132,9 +132,9 @@ defmodule Juegamuchachon.Admin.RoomSettings do
   defp shape(_), do: {:error, :invalid_request}
 
   defp amount(value) do
-    case Money.parse(value) do
+    case Money.parse_whole(value) do
       {:ok, minor} -> {minor, nil}
-      _ -> {nil, "debe ser un importe positivo exacto con un máximo de dos decimales"}
+      _ -> {nil, "debe ser un importe positivo de chapitas enteras, sin fracciones"}
     end
   end
 

@@ -2,6 +2,7 @@ defmodule JuegamuchachonWeb.PaymentReconciliationTest do
   use JuegamuchachonWeb.ConnCase, async: false
   import Ecto.Query
   import Juegamuchachon.AccountsFixtures
+  import Juegamuchachon.WalletsFixtures
   alias Juegamuchachon.{Accounts, Repo, Payments, Wallets, Rooms, Money}
   alias Juegamuchachon.Accounts.Scope
   alias Juegamuchachon.Wallets.{Wallet, Operation, Entry}
@@ -73,6 +74,40 @@ defmodule JuegamuchachonWeb.PaymentReconciliationTest do
   defp withdraw(conn, id, amount \\ "6,00"),
     do:
       post(conn, "/saldo/retiros", %{"withdrawal" => %{"operation_id" => id, "amount" => amount}})
+
+  test "saved fractional recharge retries reconcile once and cannot lend their historical exception",
+       %{
+         authed: conn,
+         scope: scope,
+         user: user
+       } do
+    id = historical_recharge_fixture(scope, 1234).id
+    assert %{available_minor: 2000, incoming_capacity_minor: 1234} = Repo.get!(Wallet, user.id)
+    assert Phoenix.Flash.get(recharge(conn, id, "12,34").assigns.flash, :info) =~ "pendiente"
+    assert Provider.counts(id) == {1, 0}
+    Provider.set(id, :success)
+    assert Phoenix.Flash.get(recharge(conn, id, "12.34").assigns.flash, :info) =~ "completada"
+    assert Provider.counts(id) == {1, 1}
+    for _ <- 1..2, do: recharge(conn, id, "12,34")
+    assert Provider.counts(id) == {1, 1}
+    assert %{available_minor: 3234, incoming_capacity_minor: 0} = Repo.get!(Wallet, user.id)
+    assert Repo.aggregate(from(e in Entry, where: e.operation_id == ^id), :count) == 2
+
+    other = log_in_user(build_conn(), user_fixture())
+
+    for {requester, operation_id, amount} <- [
+          {other, id, "12,34"},
+          {conn, id, "12,35"},
+          {conn, id, "12"},
+          {conn, Ecto.UUID.generate(), "12,34"}
+        ] do
+      assert Phoenix.Flash.get(recharge(requester, operation_id, amount).assigns.flash, :error)
+    end
+
+    assert %{available_minor: 3234, incoming_capacity_minor: 0} = Repo.get!(Wallet, user.id)
+    assert Repo.get!(Operation, id).amount_minor == 1234
+    assert_balanced(user.id)
+  end
 
   test "delayed recharge has no spendable credit, reserves receiving capacity and resolves once",
        %{authed: conn, user: user} do
@@ -164,7 +199,7 @@ defmodule JuegamuchachonWeb.PaymentReconciliationTest do
 
     assert incoming == Money.max_minor() - 2000
     other = Ecto.UUID.generate()
-    rejected = recharge(conn, other, "0,01")
+    rejected = recharge(conn, other, "1")
     assert Phoenix.Flash.get(rejected.assigns.flash, :error) =~ "Importe inválido"
     assert Repo.get(Operation, other) == nil
     Provider.set(id, :success)
