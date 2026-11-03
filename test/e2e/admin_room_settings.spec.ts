@@ -3,6 +3,8 @@ import { execFileSync } from 'node:child_process';
 import { expect, test } from '@playwright/test';
 import { registerAndConfirm } from './support/player';
 
+// Pinned Playwright can retain automatic ARIA error snapshots even with traces off.
+process.env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
 test.setTimeout(120_000);
 test.skip(process.env.E2E_INTERNAL_FIXTURE !== '1', 'Requires the guarded isolated fixture server.');
@@ -35,6 +37,7 @@ test.afterEach(async ({}, info) => {
         .replace(/\b[A-Z2-7]{26,32}\b/g, '[REDACTED MFA MATERIAL]')
         .replace(/\b[0-9]{6}\b/g, '[REDACTED CODE]');
     }
+    error.errorContext = undefined;
   }
 });
 
@@ -57,7 +60,15 @@ test('the MFA owner changes only future quotes while a connected player retains 
     expect(enrolled.headers()['cache-control']).toContain('no-store');
     await expect(page.locator('#mfa-recovery-codes li')).toHaveCount(8);
     await page.getByRole('link', { name: 'Continuar a administración' }).click();
-    await page.getByRole('link', { name: 'Configurar futuras salas' }).click();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole('navigation', { name: 'Administración', exact: true }).getByRole('link', { name: 'Juegos', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Juegos', exact: true })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Administración', exact: true }).getByRole('link', { name: 'Juegos', exact: true })).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('#admin-game-ejemplo-staging')).toContainText('Competición disponible');
+    await expect(page.locator('#admin-game-personalizado')).toContainText('No disponible');
+    await expect(page.getByRole('group', { name: 'Capacidad y participantes', exact: true }).getByLabel('Número de salas para nuevas ofertas')).toHaveValue('2');
+    await expect(page.getByRole('group', { name: 'Entrada y comisión', exact: true }).getByLabel('Entrada fija en chapitas de prueba')).toHaveValue('10,00');
+    await expect(page.getByRole('group', { name: 'Reglas e inicio', exact: true }).getByLabel('Reglas compatibles para nuevas ofertas')).toHaveValue('fixture-rules-v1');
     await expect(page.locator('#room-count')).toHaveValue('2');
     await expect(page.locator('#future-entry')).toHaveValue('10,00');
     await expect(page.locator('#future-fee')).toHaveValue('15,00');
@@ -88,11 +99,12 @@ test('the MFA owner changes only future quotes while a connected player retains 
     await page.locator('#future-entry').fill('25,50');
     await page.locator('#future-fee').fill('20');
     await page.locator('#future-rules').selectOption('fixture-rules-short-v1');
+    await expect(page.locator('#future-rules option:checked')).toHaveText('Partida breve · 10 segundos');
     await page.getByRole('button', { name: 'Guardar para nuevas ofertas' }).click();
     await expect(page.locator('#flash-info')).toContainText('nuevas ofertas');
     await expect(page.locator('#future-fee')).toHaveValue('20,00');
     await expect(player.getByRole('main')).toContainText('Comisión de prueba: 15,00%');
-    await expect(player.getByRole('main')).toContainText('Reglas: fixture-rules-v1.');
+    await expect(player.getByRole('main')).toContainText('Duración: 90 segundos');
     await expect(player.locator('#room-reserved')).toHaveText('10 chapitas');
     await expect(player.locator('#match-started')).toHaveCount(0);
 
@@ -105,8 +117,19 @@ test('the MFA owner changes only future quotes while a connected player retains 
     await expect(quote.getByRole('main')).toContainText('25,50 chapitas');
     await expect(quote.getByRole('main')).toContainText('Comisión de prueba: 20,00%');
     await expect(quote.getByRole('main')).toContainText('mínimo 2, máximo 4');
-    await expect(quote.getByRole('main')).toContainText('Reglas: fixture-rules-short-v1.');
+    await expect(quote.getByRole('main')).toContainText('Duración: 10 segundos');
     await expect(player.locator('#room-reserved')).toHaveText('10 chapitas');
+
+    // A rejected edit remains correctable without losing the selected conditions.
+    await page.locator('#future-entry').fill('1,001');
+    await page.getByRole('button', { name: 'Guardar para nuevas ofertas' }).click();
+    await expect(page.getByRole('group', { name: 'Entrada y comisión', exact: true })).toContainText('un máximo de dos decimales');
+    await expect(page.locator('#future-entry')).toHaveValue('1,001');
+    await expect(page.locator('#future-fee')).toHaveValue('20,00');
+    await expect(page.locator('#future-rules')).toHaveValue('fixture-rules-short-v1');
+    await page.locator('#future-entry').fill('25,50');
+    await page.getByRole('button', { name: 'Guardar para nuevas ofertas' }).click();
+    await expect(page.locator('#flash-info')).toContainText('nuevas ofertas');
 
     const csrf = await page.locator('meta[name="csrf-token"]').getAttribute('content');
     const invalid = await page.request.post('/admin/salas/configuracion', { form: {

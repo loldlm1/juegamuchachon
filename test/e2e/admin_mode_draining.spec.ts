@@ -3,6 +3,8 @@ import {execFileSync} from 'node:child_process';
 import {expect, test, type Page} from '@playwright/test';
 import {registerAndConfirm} from './support/player';
 
+// Keep automatic ARIA failure snapshots from retaining MFA enrollment material.
+process.env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
 test.use({trace: 'off', screenshot: 'off', video: 'off'});
 test.setTimeout(240_000);
 test.skip(process.env.E2E_INTERNAL_FIXTURE !== '1', 'Requires the isolated private fixture server.');
@@ -28,12 +30,15 @@ function authenticatorCode(key: string) {
 }
 
 test.afterEach(async ({}, info) => {
-  for (const error of info.errors) for (const key of ['message', 'stack', 'value'] as const) {
-    error[key] = error[key]
+  for (const error of info.errors) {
+    for (const key of ['message', 'stack', 'value'] as const) {
+      error[key] = error[key]
       ?.replace(/\/users\/(?:log-in|verify-email|reset-password)\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
       .replace(/\b[A-Z2-7]{26,32}\b/g, '[REDACTED MFA MATERIAL]')
       .replace(/\b[0-9]{6}\b/g, '[REDACTED CODE]')
       .replace(/(data-(?:csrf|phx-session|phx-static)=")[^"]+/g, '$1[REDACTED]');
+    }
+    error.errorContext = undefined;
   }
 });
 
@@ -74,7 +79,8 @@ test('the MFA owner drains competition, independently closes practice and preser
     expect(enrolled.headers()['cache-control']).toContain('no-store');
     await expect(page.locator('#mfa-recovery-codes li')).toHaveCount(8);
     await page.getByRole('link', {name: 'Continuar a administración'}).click();
-    await page.getByRole('link', {name: 'Configurar futuras salas'}).click();
+    await page.getByRole('navigation', {name: 'Administración', exact: true}).getByRole('link', {name: 'Juegos', exact: true}).click();
+    await expect(page.getByRole('heading', {name: 'Juegos', exact: true})).toBeVisible();
     await expect(page.locator('#competition-enabled')).toBeChecked();
     await expect(page.locator('#practice-enabled')).toBeChecked();
 
@@ -106,6 +112,8 @@ test('the MFA owner drains competition, independently closes practice and preser
     await page.locator('#competition-enabled').uncheck();
     await page.getByRole('button', {name: 'Guardar disponibilidad', exact: true}).click();
     await expect(page.locator('#admin-mode-status')).toContainText('Competición deshabilitada');
+    await expect(page.locator('#admin-game-ejemplo-staging')).toContainText('Competición no disponible');
+    await expect(page.locator('#admin-game-ejemplo-staging')).toContainText('Práctica disponible');
     await expect(page.locator('#admin-mode-status')).toContainText('partidas en curso continúan');
     await expect(page.locator('#practice-enabled')).toBeChecked();
     await expect(players[2].locator('#room-cancelled')).toBeVisible();
@@ -122,6 +130,7 @@ test('the MFA owner drains competition, independently closes practice and preser
     await page.locator('#practice-enabled').uncheck();
     await page.getByRole('button', {name: 'Guardar disponibilidad', exact: true}).click();
     await expect(page.locator('#admin-mode-status')).toContainText('Práctica deshabilitada');
+    await expect(page.locator('#admin-game-ejemplo-staging')).toContainText('Práctica no disponible');
     await practice.locator('#practice-input').click();
     await expect(practice.locator('#practice-state')).toContainText('Jugador: 1');
     expect((await practice.request.get('/practica/integracion')).status()).toBe(404);
