@@ -38,7 +38,7 @@ export async function enroll(page){
   await expect(page.locator('#mfa-recovery-codes li')).toHaveCount(8);
   const recoveryCodes=await page.locator('#mfa-recovery-codes li').allTextContents();
   await page.getByRole('link',{name:'Continuar a administración',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Administración',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();
   await waitConnected(page);
   return {secret,lastStep:step,recoveryCodes};
 }
@@ -49,23 +49,26 @@ export async function enroll(page){
 export async function bootstrap({browser,access,runId,operator,readManifest,statePath,localFixture=false,promote=true,onPage=()=>{}}){
   validate({access,runId,localFixture});
   const contexts=[],pages=[],names=['owner','one','two'];let phase='registration';
-  const state={schema:'jm-acceptance-owner-v1',origin:access.url,runId,actors:names.map(name=>({name,email:`acceptance-${name}-${runId}@example.test`,password:randomBytes(24).toString('base64url')})),ownership:{schema:'jm-verification-v1',run_id:runId,rooms:[],payments:[]}};
+  const state={schema:'jm-acceptance-owner-v1',origin:access.url,runId,actors:names.map(name=>({name,username:`${name}_${runId.replaceAll('-', '').slice(0,12)}`,email:`acceptance-${name}-${runId}@example.test`,password:randomBytes(24).toString('base64url')})),ownership:{schema:'jm-verification-v1',run_id:runId,rooms:[],payments:[]}};
   try{
     for(const actor of state.actors){
       const context=await actorContext(browser,access,{localFixture});contexts.push(context);
       const page=await context.newPage();pages.push(page);onPage(page);
       await page.goto('/users/register');await waitConnected(page);
-      await expect(page.locator('input[name="user[terms_version]"]')).toHaveValue('2026-11-01');
+      await expect(page.locator('input[name="user[terms_version]"]')).toHaveValue('2026-11-02');
       await expect(page.getByLabel('Acepto los términos',{exact:true})).not.toBeChecked();
-      await expect(page.getByLabel('Declaro que tengo 18 años o más',{exact:true})).not.toBeChecked();
+      await expect(page.locator('#registration_form input[type=checkbox]')).toHaveCount(1);
+      await page.getByLabel('Nombre de usuario',{exact:true}).fill(actor.username);
       await page.getByLabel('Correo electrónico',{exact:true}).fill(actor.email);
+      await page.getByLabel('Contraseña',{exact:true}).fill(actor.password);
       await page.getByLabel('Acepto los términos',{exact:true}).check();
-      await page.getByLabel('Declaro que tengo 18 años o más',{exact:true}).check();
       await page.getByRole('button',{name:'Crear cuenta',exact:true}).click();
       await expect(page).toHaveURL(/\/users\/log-in$/);
       await expect(page.locator('a[href="/users/settings"]')).toHaveCount(0);
     }
     phase='confirmation';
+    // Public signup and this deliberate private resend share the real recipient cooldown.
+    await delay(60_000);
     const issued=await operator('verify_links',runId);
     if(issued.path!==`/tmp/jm-verification-${runId}.json`)throw new Error('private_manifest_scope');
     const manifest=await readManifest(issued.path);
@@ -73,16 +76,19 @@ export async function bootstrap({browser,access,runId,operator,readManifest,stat
     for(let index=0;index<pages.length;index++){
       phase='confirmation';
       const actor=state.actors[index],entry=manifest.actors.find(a=>a.email===actor.email),page=pages[index];
-      if(!entry||!Number.isSafeInteger(entry.id)||!/^[a-zA-Z0-9_-]{20,512}$/.test(entry.token))throw new Error('private_confirmation_scope');
+      if(!entry||!Number.isSafeInteger(entry.id)||!/^[a-zA-Z0-9_-]{20,512}$/.test(entry.verification_token))throw new Error('private_confirmation_scope');
       actor.id=entry.id;
-      await page.goto('/users/log-in/'+entry.token);await waitConnected(page);
-      await page.locator('#confirmation_form').getByRole('button').first().click();
+      await page.goto('/users/log-in');await waitConnected(page);
+      const login=page.locator('#login_form_password');
+      await login.getByLabel('Usuario o correo',{exact:true}).fill(actor.email);
+      await login.getByLabel('Contraseña',{exact:true}).fill(actor.password);
+      await login.getByRole('button',{name:'Iniciar sesión',exact:true}).click();
       await expect(page.locator('a[href="/users/settings"]')).toBeVisible();
-      phase='password';await page.goto('/users/settings');await waitConnected(page);
-      await page.getByLabel('Nueva contraseña',{exact:true}).fill(actor.password);
-      await page.getByLabel('Confirmar nueva contraseña',{exact:true}).fill(actor.password);
-      await page.locator('#password_form').getByRole('button').click();
-      await expect(page.locator('#flash-info')).toContainText('Contraseña actualizada');
+      if(!/^[a-zA-Z0-9_-]{20,512}$/.test(entry.verification_token))throw new Error('private_verification_scope');
+      await page.goto('/users/verify-email/'+entry.verification_token);
+      await page.locator('#email_verification_form').getByRole('button').click();
+      await expect(page).toHaveURL(/\/users\/verification$/);
+
     }
     phase='owner';
     if(promote){
@@ -100,7 +106,7 @@ export async function bootstrap({browser,access,runId,operator,readManifest,stat
 export async function openAdminAfterPassword(page){
   const [response]=await Promise.all([
     page.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname==='/users/log-in'),
-    page.locator('#login_form_password').getByRole('button',{name:'Iniciar sesión solo esta vez',exact:true}).click(),
+    page.locator('#login_form_password').getByRole('button',{name:'Iniciar sesión',exact:true}).click(),
   ]);
   if(response.status()!==302)throw new Error('normal_password_login_rejected');
   await page.locator('a[href="/users/settings"]').waitFor({state:'visible'});
@@ -110,16 +116,16 @@ export async function loginOwner({browser,access,state,localFixture=false,onPage
   let phase='password';const context=await actorContext(browser,access,{localFixture});
   try{
     const page=await context.newPage();onPage(page);await page.goto('/users/log-in');await waitConnected(page);
-    const form=page.locator('#login_form_password');await form.getByLabel('Correo electrónico',{exact:true}).fill(state.owner.email);
+    const form=page.locator('#login_form_password');await form.getByLabel('Usuario o correo',{exact:true}).fill(state.owner.email);
     await form.getByLabel('Contraseña',{exact:true}).fill(state.owner.password);
-    await form.getByRole('button',{name:'Iniciar sesión solo esta vez',exact:true}).click();
+    await form.getByRole('button',{name:'Iniciar sesión',exact:true}).click();
     await expect(page.locator('a[href="/users/settings"]')).toBeVisible();await page.goto('/admin');
     phase='mfa';await expect(page.getByRole('heading',{name:'Verificación de administración',exact:true})).toBeVisible();
     if(Math.floor(Date.now()/30000)<=state.owner.lastStep)await delay((state.owner.lastStep+1)*30000-Date.now()+150);
     const time=Date.now(),step=Math.floor(time/30000);
     await page.getByLabel('Código de Authenticator',{exact:true}).fill(totp(state.owner.secret,time));
     await page.getByRole('button',{name:'Verificar código',exact:true}).click();
-    await expect(page.getByRole('heading',{name:'Administración',exact:true})).toBeVisible();state.owner.lastStep=step;
+    await expect(page.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();state.owner.lastStep=step;
     return {context,page};
   }catch{await context.close();throw new Error(`acceptance_owner_${phase}_failed`);}
 }

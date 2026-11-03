@@ -2,7 +2,11 @@ defmodule Juegamuchachon.Games.Contracts do
   @moduledoc "Fixed, versioned non-production adapter contract. No dynamic code or award selector."
   alias Juegamuchachon.Games.InternalFixture
 
-  def freeze(room) do
+  @payout_versions ["fixture-equal-v1", "fixture-highest-score-v1"]
+
+  def freeze(room), do: freeze(room, "fixture-highest-score-v1")
+
+  defp freeze(room, payout_version) do
     if room.game_key == "internal-integration" and
          room.rules_version in InternalFixture.supported_rules() and
          room.fee_version == "fixture-fee-v1" and
@@ -11,7 +15,7 @@ defmodule Juegamuchachon.Games.Contracts do
        %{
          "adapter" => "finite-fixture-v1",
          "rules_version" => room.rules_version,
-         "payout_version" => "fixture-equal-v1",
+         "payout_version" => payout_version,
          "fee_version" => room.fee_version,
          "fee_basis_points" => room.fee_basis_points,
          "entry_minor" => room.entry_minor,
@@ -26,7 +30,11 @@ defmodule Juegamuchachon.Games.Contracts do
     end
   end
 
-  def valid?(contract, room), do: freeze(room) == {:ok, contract}
+  # Validate the saved version, never reinterpret an old match using today's default.
+  def valid?(%{"payout_version" => version} = contract, room) when version in @payout_versions,
+    do: freeze(room, version) == {:ok, contract}
+
+  def valid?(_, _), do: false
 
   def validate_outcome(outcome, contract, roster)
       when is_map(outcome) and not is_struct(outcome) do

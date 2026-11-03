@@ -8,11 +8,11 @@ defmodule JuegamuchachonWeb.PageControllerTest do
     body = html_response(conn, 200)
     assert body =~ "Catálogo de juegos"
     assert body =~ "Juego personalizado"
-    assert body =~ "Saldo de prueba"
+    assert body =~ "Chapitas de prueba"
     assert body =~ "sin valor monetario"
     assert body =~ "Competición: No disponible"
     assert body =~ "Práctica: No disponible"
-    assert body =~ "Bs 0,00"
+    assert body =~ "0 chapitas"
     assert body =~ ~s(lang="es-VE")
     refute body =~ "Peace of mind"
   end
@@ -22,6 +22,21 @@ defmodule JuegamuchachonWeb.PageControllerTest do
       response = post(conn, "/juegos/personalizado/#{mode}")
       assert html_response(response, 403) =~ "No disponible"
     end
+  end
+
+  test "launch guidance follows explicit proof rather than historical confirmation", %{conn: conn} do
+    pending = Juegamuchachon.AccountsFixtures.legacy_user_fixture()
+    response = conn |> log_in_user(pending) |> post("/juegos/personalizado/competicion")
+    assert html_response(response, 403) =~ "Verifica tu correo"
+
+    verified =
+      Juegamuchachon.AccountsFixtures.user_fixture()
+      |> Ecto.Changeset.change(confirmed_at: nil)
+      |> Juegamuchachon.Repo.update!()
+
+    response = build_conn() |> log_in_user(verified) |> post("/juegos/personalizado/competicion")
+    assert html_response(response, 403) =~ "todavía no permite iniciar"
+    refute html_response(response, 403) =~ "correo"
   end
 
   test "catalog defaults are durable, idempotent and read from PostgreSQL", %{conn: conn} do

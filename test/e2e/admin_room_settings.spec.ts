@@ -1,8 +1,10 @@
 import { createHmac } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './support/private';
 import { registerAndConfirm } from './support/player';
 
+// Pinned Playwright can retain automatic ARIA error snapshots even with traces off.
+process.env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
 test.setTimeout(120_000);
 test.skip(process.env.E2E_INTERNAL_FIXTURE !== '1', 'Requires the guarded isolated fixture server.');
@@ -31,10 +33,11 @@ test.afterEach(async ({}, info) => {
   for (const error of info.errors) {
     for (const key of ['message', 'stack', 'value'] as const) {
       error[key] = error[key]
-        ?.replace(/\/users\/log-in\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
+        ?.replace(/\/users\/(?:log-in|verify-email|reset-password)\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
         .replace(/\b[A-Z2-7]{26,32}\b/g, '[REDACTED MFA MATERIAL]')
         .replace(/\b[0-9]{6}\b/g, '[REDACTED CODE]');
     }
+    error.errorContext = undefined;
   }
 });
 
@@ -57,7 +60,15 @@ test('the MFA owner changes only future quotes while a connected player retains 
     expect(enrolled.headers()['cache-control']).toContain('no-store');
     await expect(page.locator('#mfa-recovery-codes li')).toHaveCount(8);
     await page.getByRole('link', { name: 'Continuar a administración' }).click();
-    await page.getByRole('link', { name: 'Configurar futuras salas' }).click();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole('navigation', { name: 'Administración', exact: true }).getByRole('link', { name: 'Juegos', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Juegos', exact: true })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Administración', exact: true }).getByRole('link', { name: 'Juegos', exact: true })).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('#admin-game-ejemplo-staging')).toContainText('Competición disponible');
+    await expect(page.locator('#admin-game-personalizado')).toContainText('No disponible');
+    await expect(page.getByRole('group', { name: 'Capacidad y participantes', exact: true }).getByLabel('Número de salas para nuevas ofertas')).toHaveValue('2');
+    await expect(page.getByRole('group', { name: 'Entrada y comisión', exact: true }).getByLabel('Entrada fija en chapitas de prueba')).toHaveValue('10,00');
+    await expect(page.getByRole('group', { name: 'Reglas e inicio', exact: true }).getByLabel('Reglas compatibles para nuevas ofertas')).toHaveValue('fixture-rules-v1');
     await expect(page.locator('#room-count')).toHaveValue('2');
     await expect(page.locator('#future-entry')).toHaveValue('10,00');
     await expect(page.locator('#future-fee')).toHaveValue('15,00');
@@ -65,7 +76,7 @@ test('the MFA owner changes only future quotes while a connected player retains 
     await expect(page.locator('#validated-room-capacity')).toContainText('2 salas');
 
     const firstOutput = operator(`
-      {:ok, _} = Juegamuchachon.Rooms.configure_fixture(%{"max_active_rooms" => 2, "min_players" => 2, "max_players" => 2, "entry_minor" => 1000, "fee_basis_points" => 1500, "fee_version" => "fixture-fee-v1", "rules_version" => "fixture-rules-v1"})
+      {:ok, _} = Juegamuchachon.Rooms.configure_fixture(%{"max_active_rooms" => 2, "min_players" => 2, "max_players" => 2, "entry_minor" => 1000, "fee_basis_points" => 1500, "fee_version" => "fixture-fee-v1", "rules_version" => "fixture-rules-short-v1"})
       {:ok, room} = Juegamuchachon.Rooms.open_fixture_room()
       IO.puts("FUTURE_ROOM:" <> room.id)
     `);
@@ -78,22 +89,24 @@ test('the MFA owner changes only future quotes while a connected player retains 
     await player.goto('/saldo');
     await player.locator('#recharge-amount').fill('100,00');
     await player.getByRole('button', { name: 'Recarga simulada gratuita', exact: true }).click();
-    await expect(player.locator('#available-balance')).toContainText('Bs 100,00');
+    await expect(player.locator('#available-balance')).toHaveText('100 chapitas');
     await player.goto(`/salas/${firstId}`);
     await player.getByRole('button', { name: 'Reservar entrada y plaza', exact: true }).click();
     await expect(player.locator('#room-ready')).toBeVisible();
-    await expect(player.locator('#room-reserved')).toContainText('Bs 10,00');
+    await expect(player.locator('#room-reserved')).toHaveText('10 chapitas');
 
     await page.locator('#maximum-players').fill('4');
     await page.locator('#future-entry').fill('25,50');
     await page.locator('#future-fee').fill('20');
-    await page.locator('#future-rules').selectOption('fixture-rules-short-v1');
+    await page.locator('#future-rules').selectOption('fixture-rules-v1');
+    await expect(page.locator('#future-rules option:checked')).toHaveText('Partida estándar · 90 segundos');
     await page.getByRole('button', { name: 'Guardar para nuevas ofertas' }).click();
     await expect(page.locator('#flash-info')).toContainText('nuevas ofertas');
     await expect(page.locator('#future-fee')).toHaveValue('20,00');
     await expect(player.getByRole('main')).toContainText('Comisión de prueba: 15,00%');
-    await expect(player.getByRole('main')).toContainText('Reglas: fixture-rules-v1.');
-    await expect(player.locator('#room-reserved')).toContainText('Bs 10,00');
+    await expect(player.getByRole('main')).toContainText('mínimo 2, máximo 2');
+    await expect(player.getByRole('main')).toContainText('Duración: 10 segundos');
+    await expect(player.locator('#room-reserved')).toHaveText('10 chapitas');
     await expect(player.locator('#match-started')).toHaveCount(0);
 
     const secondOutput = operator('{:ok, room} = Juegamuchachon.Rooms.open_fixture_room(); IO.puts("FUTURE_ROOM:" <> room.id)');
@@ -102,11 +115,22 @@ test('the MFA owner changes only future quotes while a connected player retains 
     roomIds.push(secondId);
     const quote = await playerContext.newPage();
     await quote.goto(`/salas/${secondId}`);
-    await expect(quote.getByRole('main')).toContainText('Bs 25,50');
+    await expect(quote.getByRole('main')).toContainText('25,50 chapitas');
     await expect(quote.getByRole('main')).toContainText('Comisión de prueba: 20,00%');
     await expect(quote.getByRole('main')).toContainText('mínimo 2, máximo 4');
-    await expect(quote.getByRole('main')).toContainText('Reglas: fixture-rules-short-v1.');
-    await expect(player.locator('#room-reserved')).toContainText('Bs 10,00');
+    await expect(quote.getByRole('main')).toContainText('Duración: 90 segundos');
+    await expect(player.locator('#room-reserved')).toHaveText('10 chapitas');
+
+    // A rejected edit remains correctable without losing the selected conditions.
+    await page.locator('#future-entry').fill('1,001');
+    await page.getByRole('button', { name: 'Guardar para nuevas ofertas' }).click();
+    await expect(page.getByRole('group', { name: 'Entrada y comisión', exact: true })).toContainText('un máximo de dos decimales');
+    await expect(page.locator('#future-entry')).toHaveValue('1,001');
+    await expect(page.locator('#future-fee')).toHaveValue('20,00');
+    await expect(page.locator('#future-rules')).toHaveValue('fixture-rules-v1');
+    await page.locator('#future-entry').fill('25,50');
+    await page.getByRole('button', { name: 'Guardar para nuevas ofertas' }).click();
+    await expect(page.locator('#flash-info')).toContainText('nuevas ofertas');
 
     const csrf = await page.locator('meta[name="csrf-token"]').getAttribute('content');
     const invalid = await page.request.post('/admin/salas/configuracion', { form: {
@@ -126,7 +150,7 @@ test('the MFA owner changes only future quotes while a connected player retains 
     await expect(page.locator('#room-count')).toHaveValue('2');
     await expect(page.locator('#future-entry')).toHaveValue('25,50');
     expect((await quote.request.get('/admin/salas/configuracion')).status()).toBe(403);
-    await expect(player.locator('#room-reserved')).toContainText('Bs 10,00');
+    await expect(player.locator('#room-reserved')).toHaveText('10 chapitas');
   } finally {
     await playerContext.close();
     operator(`

@@ -9,81 +9,91 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
   def render(assigns) do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <div class="text-center">
-        <.header>
-          Configuración de cuenta
-          <:subtitle>Gestiona tu correo y contraseña</:subtitle>
-        </.header>
+      <div class="mx-auto max-w-md space-y-6">
+        <div class="text-center">
+          <.header>
+            Configuración de cuenta
+            <:subtitle>Gestiona tu correo y contraseña</:subtitle>
+          </.header>
+        </div>
+
+        <.form
+          :if={@email_change_token}
+          for={%{}}
+          id="email_change_confirmation"
+          phx-submit="confirm_email"
+          class="space-y-4 rounded-lg border border-base-300 p-4 sm:p-6"
+        >
+          <p>Confirma el cambio a la nueva dirección. Abrir este enlace no cambia tu correo.</p>
+          <input type="hidden" name="user[token]" value={@email_change_token} />
+          <.button>Confirmar nuevo correo</.button>
+        </.form>
+
+        <.form
+          for={@email_form}
+          id="email_form"
+          phx-submit="update_email"
+          phx-change="validate_email"
+          aria-labelledby="email-heading"
+          class="space-y-4 rounded-lg border border-base-300 p-4 sm:p-6"
+        >
+          <h2 id="email-heading" class="text-lg font-semibold">Correo electrónico</h2>
+          <.input
+            field={@email_form[:email]}
+            type="email"
+            label="Correo electrónico"
+            autocomplete="username"
+            spellcheck="false"
+            required
+          />
+          <.button variant="primary" phx-disable-with="Cambiando…">Cambiar correo</.button>
+        </.form>
+
+        <.form
+          for={@password_form}
+          id="password_form"
+          action={~p"/users/update-password"}
+          method="post"
+          phx-change="validate_password"
+          phx-submit="update_password"
+          phx-trigger-action={@trigger_submit}
+          aria-labelledby="password-heading"
+          class="space-y-4 rounded-lg border border-base-300 p-4 sm:p-6"
+        >
+          <h2 id="password-heading" class="text-lg font-semibold">Contraseña</h2>
+          <input
+            name={@password_form[:email].name}
+            type="hidden"
+            id="hidden_user_email"
+            spellcheck="false"
+            value={@current_email}
+          />
+          <.input
+            field={@password_form[:password]}
+            type="password"
+            label="Nueva contraseña"
+            autocomplete="new-password"
+            spellcheck="false"
+            required
+          />
+          <.input
+            field={@password_form[:password_confirmation]}
+            type="password"
+            label="Confirmar nueva contraseña"
+            autocomplete="new-password"
+            spellcheck="false"
+          />
+          <.button variant="primary" phx-disable-with="Guardando…">
+            Guardar contraseña
+          </.button>
+        </.form>
       </div>
-
-      <.form for={@email_form} id="email_form" phx-submit="update_email" phx-change="validate_email">
-        <.input
-          field={@email_form[:email]}
-          type="email"
-          label="Correo electrónico"
-          autocomplete="username"
-          spellcheck="false"
-          required
-        />
-        <.button variant="primary" phx-disable-with="Cambiando…">Cambiar correo</.button>
-      </.form>
-
-      <div class="divider" />
-
-      <.form
-        for={@password_form}
-        id="password_form"
-        action={~p"/users/update-password"}
-        method="post"
-        phx-change="validate_password"
-        phx-submit="update_password"
-        phx-trigger-action={@trigger_submit}
-      >
-        <input
-          name={@password_form[:email].name}
-          type="hidden"
-          id="hidden_user_email"
-          spellcheck="false"
-          value={@current_email}
-        />
-        <.input
-          field={@password_form[:password]}
-          type="password"
-          label="Nueva contraseña"
-          autocomplete="new-password"
-          spellcheck="false"
-          required
-        />
-        <.input
-          field={@password_form[:password_confirmation]}
-          type="password"
-          label="Confirmar nueva contraseña"
-          autocomplete="new-password"
-          spellcheck="false"
-        />
-        <.button variant="primary" phx-disable-with="Guardando…">
-          Guardar contraseña
-        </.button>
-      </.form>
     </Layouts.app>
     """
   end
 
   @impl true
-  def mount(%{"token" => token}, _session, socket) do
-    socket =
-      case Accounts.update_user_email(socket.assigns.current_scope.user, token) do
-        {:ok, _user} ->
-          put_flash(socket, :info, "Correo actualizado.")
-
-        {:error, _} ->
-          put_flash(socket, :error, "El enlace de cambio de correo es inválido o ha caducado.")
-      end
-
-    {:ok, push_navigate(socket, to: ~p"/users/settings")}
-  end
-
-  def mount(_params, _session, socket) do
+  def mount(params, session, socket) do
     user = socket.assigns.current_scope.user
     email_changeset = Accounts.change_user_email(user, %{}, validate_unique: false)
     password_changeset = Accounts.change_user_password(user, %{}, hash_password: false)
@@ -91,11 +101,41 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
     socket =
       socket
       |> assign(:current_email, user.email)
+      |> assign(:account_session, session["user_token"])
+      |> assign(:email_change_token, params["token"])
       |> assign(:email_form, to_form(email_changeset))
       |> assign(:password_form, to_form(password_changeset))
       |> assign(:trigger_submit, false)
 
     {:ok, socket}
+  end
+
+  @impl true
+  def handle_event("confirm_email", %{"user" => %{"token" => token}}, socket) do
+    case Accounts.get_user_by_session_token(socket.assigns.account_session) do
+      {user, _} ->
+        if Accounts.sudo_mode?(user) do
+          socket =
+            case Accounts.update_user_email(user, token) do
+              {:ok, _} ->
+                put_flash(socket, :info, "Correo actualizado.")
+
+              {:error, _} ->
+                put_flash(
+                  socket,
+                  :error,
+                  "El enlace de cambio de correo es inválido o ha caducado."
+                )
+            end
+
+          {:noreply, push_navigate(socket, to: ~p"/users/settings")}
+        else
+          reauthenticate(socket)
+        end
+
+      _ ->
+        reauthenticate(socket)
+    end
   end
 
   @impl true
@@ -113,9 +153,14 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
 
   def handle_event("update_email", params, socket) do
     %{"user" => user_params} = params
-    user = socket.assigns.current_scope.user
 
-    if Accounts.sudo_mode?(user) do
+    user =
+      case Accounts.get_user_by_session_token(socket.assigns.account_session) do
+        {user, _} -> user
+        _ -> nil
+      end
+
+    if user && Accounts.sudo_mode?(user) do
       case Accounts.change_user_email(user, user_params) do
         %{valid?: true} = changeset ->
           case Accounts.deliver_user_update_email_instructions(
@@ -133,7 +178,10 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
               {:noreply,
                socket
                |> clear_flash(:info)
-               |> put_flash(:error, "No pudimos enviar el correo. Vuelve a intentarlo más tarde.")}
+               |> put_flash(
+                 :error,
+                 "No pudimos confirmar el envío del correo. Vuelve a intentarlo más tarde. Espera al menos un minuto antes de solicitar otro enlace."
+               )}
           end
 
         changeset ->
@@ -158,9 +206,14 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
 
   def handle_event("update_password", params, socket) do
     %{"user" => user_params} = params
-    user = socket.assigns.current_scope.user
 
-    if Accounts.sudo_mode?(user) do
+    user =
+      case Accounts.get_user_by_session_token(socket.assigns.account_session) do
+        {user, _} -> user
+        _ -> nil
+      end
+
+    if user && Accounts.sudo_mode?(user) do
       case Accounts.change_user_password(user, user_params) do
         %{valid?: true} = changeset ->
           {:noreply, assign(socket, trigger_submit: true, password_form: to_form(changeset))}

@@ -19,7 +19,7 @@ defmodule JuegamuchachonWeb.WalletJourneyTest do
       })
 
     assert Phoenix.Flash.get(rejected.assigns.flash, :error) =~ "Importe inválido"
-    assert get(authed, "/saldo") |> html_response(200) =~ "Bs 90.000.000.000,00"
+    assert get(authed, "/saldo") |> html_response(200) =~ "90.000.000.000 chapitas"
 
     assert Repo.aggregate(
              from(op in Juegamuchachon.Wallets.Operation, where: op.user_id == ^user.id),
@@ -46,8 +46,8 @@ defmodule JuegamuchachonWeb.WalletJourneyTest do
     assert Phoenix.Flash.get(changed.assigns.flash, :error) =~ "Operación inválida"
     rejected = post(other, "/saldo/recargas", params)
     assert Phoenix.Flash.get(rejected.assigns.flash, :error) =~ "Operación inválida"
-    assert get(authed, "/saldo") |> html_response(200) =~ "Bs 12,34"
-    assert get(other, "/saldo") |> html_response(200) =~ "Bs 0,00"
+    assert get(authed, "/saldo") |> html_response(200) =~ "12,34 chapitas"
+    assert get(other, "/saldo") |> html_response(200) =~ "0 chapitas"
     op = Repo.get!(Juegamuchachon.Wallets.Operation, id)
     assert op.currency == "VES_TEST"
     assert op.status == "completed"
@@ -57,12 +57,51 @@ defmodule JuegamuchachonWeb.WalletJourneyTest do
        %{conn: conn} do
     authed = log_in_user(conn, user_fixture())
     {:ok, _view, body} = live(authed, "/saldo")
-    assert body =~ "Saldo de prueba"
+    assert body =~ "Chapitas de prueba"
     assert body =~ "Disponible"
     assert body =~ "Reservado"
-    assert body =~ "Bs 0,00"
+    assert body =~ "0 chapitas"
     assert body =~ "sin valor monetario"
     assert body =~ "Recarga simulada gratuita"
+    assert body =~ "Importe en chapitas"
+    assert body =~ "Referencia simulada: 1 chapita = Bs 1"
+    assert body =~ "No se compran, canjean, retiran como dinero real ni se convierten"
+  end
+
+  test "historical wallet identities and simulated movement labels survive a production flag", %{
+    conn: conn
+  } do
+    # Synthetic historical SMTP-provenance record: this test sends no real mail.
+    user =
+      user_fixture() |> Ecto.Changeset.change(email_verification_source: "smtp") |> Repo.update!()
+
+    authed = log_in_user(conn, user)
+    id = Ecto.UUID.generate()
+
+    assert post(authed, "/saldo/recargas", %{
+             "recharge" => %{"amount" => "1250,55", "operation_id" => id}
+           })
+           |> redirected_to() == "/saldo"
+
+    wallet = Repo.get!(Juegamuchachon.Wallets.Wallet, user.id)
+    operation = Repo.get!(Juegamuchachon.Wallets.Operation, id)
+    entries = Repo.all(from entry in Juegamuchachon.Wallets.Entry, order_by: entry.id)
+    environment = Application.fetch_env!(:juegamuchachon, :environment)
+    on_exit(fn -> Application.put_env(:juegamuchachon, :environment, environment) end)
+    Application.put_env(:juegamuchachon, :environment, :production)
+
+    {:ok, view, _} = live(authed, "/saldo")
+    assert has_element?(view, "#available-balance", "1.250,55 chapitas")
+    assert has_element?(view, "#reserved-balance", "0 chapitas")
+    assert render(view) =~ "Recarga simulada"
+    assert render(view) =~ "Referencia simulada: 1 chapita = Bs 1"
+    assert render(view) =~ "No se transfiere dinero real"
+    assert render(view) =~ id
+    assert operation.currency == "VES_TEST"
+    assert operation.amount_minor == 125_055
+    assert Repo.get!(Juegamuchachon.Wallets.Wallet, user.id) == wallet
+    assert Repo.get!(Juegamuchachon.Wallets.Operation, id) == operation
+    assert Repo.all(from entry in Juegamuchachon.Wallets.Entry, order_by: entry.id) == entries
   end
 
   test "recharge is durable and balanced, and retries preserve one exact effect", %{conn: conn} do
@@ -76,7 +115,7 @@ defmodule JuegamuchachonWeb.WalletJourneyTest do
     end
 
     body = get(authed, "/saldo") |> html_response(200)
-    assert body =~ "Bs 1.250,55"
+    assert body =~ "1.250,55 chapitas"
     assert body =~ "Recarga simulada"
     assert body =~ operation_id
 
@@ -105,7 +144,7 @@ defmodule JuegamuchachonWeb.WalletJourneyTest do
       assert Phoenix.Flash.get(response.assigns.flash, :error) =~ "Importe inválido"
     end
 
-    assert get(authed, "/saldo") |> html_response(200) =~ "Bs 0,00"
+    assert get(authed, "/saldo") |> html_response(200) =~ "0 chapitas"
   end
 
   test "wallet views and credits use the authenticated owner", %{conn: conn} do
@@ -121,8 +160,8 @@ defmodule JuegamuchachonWeb.WalletJourneyTest do
 
     owner_body = get(owned_conn, "/saldo?user_id=#{other.id}") |> html_response(200)
     other_body = get(other_conn, "/saldo?user_id=#{owner.id}") |> html_response(200)
-    assert owner_body =~ "Bs 10,10"
-    assert other_body =~ "Bs 0,00"
+    assert owner_body =~ "10,10 chapitas"
+    assert other_body =~ "0 chapitas"
     refute other_body =~ id
   end
 

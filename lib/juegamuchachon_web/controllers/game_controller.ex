@@ -5,9 +5,14 @@ defmodule JuegamuchachonWeb.GameController do
     conn = put_resp_header(conn, "cache-control", "private, no-store")
 
     with {:ok, identity} <- Juegamuchachon.Games.authenticate(get_session(conn, :user_token)),
-         {:ok, _} <- Juegamuchachon.Games.authorize(identity, id),
+         {:ok, match} <- Juegamuchachon.Games.authorize(identity, id),
          true <- Juegamuchachon.GameRuntime.enabled?() do
-      render(conn, :show, match_id: id, user_id: identity.user_id)
+      render(conn, :show,
+        match_id: id,
+        contract: match.contract,
+        user_id: identity.user_id,
+        player_names: Juegamuchachon.Games.public_roster(id)
+      )
     else
       _ -> conn |> put_status(:not_found) |> html("No disponible.")
     end

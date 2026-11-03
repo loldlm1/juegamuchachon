@@ -1,9 +1,11 @@
 import {createHmac} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {expect, test, type Page} from '@playwright/test';
+import {expect, test, type Page} from './support/private';
 import {registerAndConfirm} from './support/player';
 
-test.use({trace: 'off', screenshot: 'off', video: 'off'});
+// Keep automatic ARIA failure snapshots from retaining MFA enrollment material.
+process.env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
+test.use({trace: 'off', screenshot: 'off', video: 'off', actionTimeout: 10_000, navigationTimeout: 15_000});
 test.setTimeout(240_000);
 test.skip(process.env.E2E_INTERNAL_FIXTURE !== '1', 'Requires the isolated private fixture server.');
 
@@ -28,12 +30,15 @@ function authenticatorCode(key: string) {
 }
 
 test.afterEach(async ({}, info) => {
-  for (const error of info.errors) for (const key of ['message', 'stack', 'value'] as const) {
-    error[key] = error[key]
-      ?.replace(/\/users\/log-in\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
+  for (const error of info.errors) {
+    for (const key of ['message', 'stack', 'value'] as const) {
+      error[key] = error[key]
+      ?.replace(/\/users\/(?:log-in|verify-email|reset-password)\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
       .replace(/\b[A-Z2-7]{26,32}\b/g, '[REDACTED MFA MATERIAL]')
       .replace(/\b[0-9]{6}\b/g, '[REDACTED CODE]')
       .replace(/(data-(?:csrf|phx-session|phx-static)=")[^"]+/g, '$1[REDACTED]');
+    }
+    error.errorContext = undefined;
   }
 });
 
@@ -42,7 +47,7 @@ async function funded(page: Page, prefix: string) {
   await page.goto('/saldo');
   await page.locator('#recharge-amount').fill('100,00');
   await page.getByRole('button', {name: 'Recarga simulada gratuita', exact: true}).click();
-  await expect(page.locator('#available-balance')).toContainText('Bs 100,00');
+  await expect(page.locator('#available-balance')).toHaveText('100 chapitas');
   return email;
 }
 
@@ -58,6 +63,8 @@ test('the MFA owner drains competition, independently closes practice and preser
   const rooms: string[] = [];
   const contexts = await Promise.all([1, 2, 3].map(() => browser.newContext({baseURL, locale: 'es-VE'})));
   const errors: string[] = [];
+  let practice: Page | undefined;
+  let releaseSource: (() => void) | undefined;
   page.on('pageerror', error => errors.push(error.name));
   try {
     const owner = await registerAndConfirm(page, 'drain-owner');
@@ -74,7 +81,8 @@ test('the MFA owner drains competition, independently closes practice and preser
     expect(enrolled.headers()['cache-control']).toContain('no-store');
     await expect(page.locator('#mfa-recovery-codes li')).toHaveCount(8);
     await page.getByRole('link', {name: 'Continuar a administración'}).click();
-    await page.getByRole('link', {name: 'Configurar futuras salas'}).click();
+    await page.getByRole('navigation', {name: 'Administración', exact: true}).getByRole('link', {name: 'Juegos', exact: true}).click();
+    await expect(page.getByRole('heading', {name: 'Juegos', exact: true})).toBeVisible();
     await expect(page.locator('#competition-enabled')).toBeChecked();
     await expect(page.locator('#practice-enabled')).toBeChecked();
 
@@ -106,24 +114,44 @@ test('the MFA owner drains competition, independently closes practice and preser
     await page.locator('#competition-enabled').uncheck();
     await page.getByRole('button', {name: 'Guardar disponibilidad', exact: true}).click();
     await expect(page.locator('#admin-mode-status')).toContainText('Competición deshabilitada');
+    await expect(page.locator('#admin-game-ejemplo-staging')).toContainText('Competición no disponible');
+    await expect(page.locator('#admin-game-ejemplo-staging')).toContainText('Práctica disponible');
     await expect(page.locator('#admin-mode-status')).toContainText('partidas en curso continúan');
     await expect(page.locator('#practice-enabled')).toBeChecked();
     await expect(players[2].locator('#room-cancelled')).toBeVisible();
-    await expect(players[2].locator('#room-reserved')).toContainText('Bs 0,00');
+    await expect(players[2].locator('#room-reserved')).toHaveText('0 chapitas');
     await expect(players[2].locator('#competition-status')).toContainText('deshabilitada');
     await expect(players[0].locator('#authoritative-game')).toHaveAttribute('data-status', 'running');
     expect(operator('{:error, :competition_disabled} = Juegamuchachon.Rooms.open_fixture_room(); IO.puts("DRAIN_DENIED")')).toContain('DRAIN_DENIED');
 
-    // Start the actual downloaded Worker immediately before the second mode write.
-    const practice = await page.context().newPage();
+    // Hold only the delivery of an actual authorized Worker response. The
+    // user's start and server authorization happen while practice is enabled;
+    // the same downloaded bytes complete locally after the normal mode close.
+    // This avoids racing the real two-second simulation; its timers and the
+    // existing eight-second download bound remain unchanged.
+    practice = await page.context().newPage();
+    let sourceReady: () => void;
+    const sourceReceived = new Promise<void>(resolve => { sourceReady = resolve; });
+    const sourceReleased = new Promise<void>(resolve => { releaseSource = resolve; });
+    await practice.route('**/practica/integracion/worker.js', async route => {
+      const response = await route.fetch();
+      expect(response.status()).toBe(200);
+      sourceReady();
+      await sourceReleased;
+      await route.fulfill({response});
+    }, {times: 1});
     await practice.goto('/practica/integracion');
-    await practice.locator('#practice-start').click();
-    await expect(practice.locator('#local-practice')).toHaveAttribute('data-status', 'running');
     await page.locator('#practice-enabled').uncheck();
+    await practice.locator('#practice-start').click();
+    await sourceReceived;
+    await expect(practice.locator('#local-practice')).toHaveAttribute('data-status', 'loading');
     await page.getByRole('button', {name: 'Guardar disponibilidad', exact: true}).click();
     await expect(page.locator('#admin-mode-status')).toContainText('Práctica deshabilitada');
+    releaseSource();
+    await expect(practice.locator('#local-practice')).toHaveAttribute('data-status', 'running');
     await practice.locator('#practice-input').click();
     await expect(practice.locator('#practice-state')).toContainText('Jugador: 1');
+    await expect(page.locator('#admin-game-ejemplo-staging')).toContainText('Práctica no disponible');
     expect((await practice.request.get('/practica/integracion')).status()).toBe(404);
     expect((await practice.request.get('/practica/integracion/worker.js', {headers: {'x-requested-with': 'XMLHttpRequest'}})).status()).toBe(404);
     await expect(practice.locator('#local-practice')).toHaveAttribute('data-status', 'completed');
@@ -131,19 +159,26 @@ test('the MFA owner drains competition, independently closes practice and preser
 
     await players[0].locator('#view-match-result').click();
     await expect(players[0].locator('#match-result')).toHaveAttribute('data-status', 'settled', {timeout: 105_000});
-    await expect(players[0].locator('#match-entry')).toHaveText('Bs 10,00');
-    await expect(players[0].locator('#match-prize')).toHaveText('Bs 8,50');
-    await expect(players[0].locator('#match-net')).toHaveText('Bs -1,50');
-    await expect(players[0].locator('#match-fee')).toHaveText('15,00% · Bs 3,00');
-    for (const player of players.slice(0, 2)) {
+    await expect(players[0].locator('#match-entry')).toHaveText('10 chapitas');
+    await expect(players[0].locator('#match-prize')).toHaveText('17 chapitas');
+    await expect(players[0].locator('#match-net')).toHaveText('7 chapitas');
+    await expect(players[0].locator('#match-fee')).toHaveText('15,00% · 3 chapitas');
+    await expect(players[0].locator('#payout-rule')).toContainText('mayor puntuación');
+    await players[1].goto(players[0].url());
+    await expect(players[1].locator('#match-prize')).toHaveText('0 chapitas');
+    await expect(players[1].locator('#match-net')).toHaveText('-10 chapitas');
+    for (const [player, balance, prize, net] of [[players[0], '107 chapitas', '17 chapitas', '7 chapitas'], [players[1], '90 chapitas', '0 chapitas', '-10 chapitas']] as const) {
       await player.goto('/saldo');
-      await expect(player.locator('#available-balance')).toContainText('Bs 98,50');
-      await expect(player.locator('#reserved-balance')).toContainText('Bs 0,00');
-      await expect(player.locator('li').filter({hasText: 'Liquidación de entrada'})).toHaveCount(1);
+      await expect(player.locator('#available-balance')).toHaveText(balance);
+      await expect(player.locator('#reserved-balance')).toHaveText('0 chapitas');
+      const settlement = player.locator('li').filter({hasText: 'Liquidación de entrada'});
+      await expect(settlement).toHaveCount(1);
+      await expect(settlement).toContainText(`Premio ${prize}`);
+      await expect(settlement).toContainText(`Beneficio neto de una partida ${net}`);
     }
     await players[2].goto('/saldo');
-    await expect(players[2].locator('#available-balance')).toContainText('Bs 100,00');
-    await expect(players[2].locator('#reserved-balance')).toContainText('Bs 0,00');
+    await expect(players[2].locator('#available-balance')).toHaveText('100 chapitas');
+    await expect(players[2].locator('#reserved-balance')).toHaveText('0 chapitas');
     await page.reload();
     await expect(page.locator('#admin-mode-status')).toContainText('Partidas en curso: 0. Salas en espera: 0.');
     await page.locator('#competition-enabled').check();
@@ -160,7 +195,8 @@ test('the MFA owner drains competition, independently closes practice and preser
     expect((await page.request.get('/practica/integracion/worker.js', {headers: {'x-requested-with': 'XMLHttpRequest'}})).status()).toBe(200);
     expect(errors).toEqual([]);
   } finally {
-    await Promise.all(contexts.map(context => context.close()));
+    releaseSource?.();
+    await Promise.allSettled([...contexts.map(context => context.close()), ...(practice ? [practice.close()] : [])]);
     operator(`
       import Ecto.Query
       alias Juegamuchachon.{Repo, Rooms}

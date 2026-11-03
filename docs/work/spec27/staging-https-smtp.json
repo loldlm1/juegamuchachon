@@ -1,0 +1,63 @@
+{
+  "host": "juegamuchachon-staging.duckdns.org",
+  "tls_version": "TLSv1.3",
+  "certificate_not_before": "Nov  1 17:48:56 2026 GMT",
+  "certificate_not_after": "Jan 30 17:48:55 2027 GMT",
+  "public_access_status": 200,
+  "health": {
+    "status": "ok",
+    "revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+    "environment": "staging"
+  },
+  "catalog": "Spanish and simulation-only",
+  "local_assets_checked": 2,
+  "account_screen": "Spanish consent and secure host-only staging session",
+  "private_settings": "anonymous request rejected",
+  "development_mailbox": "not exposed",
+  "private_ports": {
+    "published_ports": {
+      "/juegamuchachon-staging-app-1": {},
+      "/juegamuchachon-staging-db-1": {}
+    },
+    "private_port_host_listeners": false,
+    "database_context": {
+      "internal": true,
+      "networks": [
+        "juegamuchachon-staging_database"
+      ]
+    },
+    "mail_context": {
+      "configured_mode": [
+        "smtp"
+      ],
+      "driver": "bridge",
+      "internal": false,
+      "members": [
+        "juegamuchachon-staging-app-1"
+      ],
+      "app_attached": true,
+      "database_attached": false,
+      "gateway_attached": false
+    },
+    "proxy_context": {
+      "configured_gateway": [
+        "10.250.17.2"
+      ],
+      "actual_gateway": "10.250.17.2",
+      "pinned_gateway": "10.250.17.2",
+      "internal": true,
+      "shared_networks": [
+        "juegamuchachon-staging_proxy"
+      ],
+      "database_on_proxy": false
+    }
+  },
+  "external_tcp_handshake_observations": {
+    "4000": "handshake completed",
+    "5432": "handshake completed",
+    "65534": "handshake completed"
+  },
+  "tcp_probe_limit": "A connected unused control port makes handshake-only exposure inference inconclusive.",
+  "configured_mail_mode": "smtp",
+  "external_mail_delivery": "not tested by this verifier; requires separate approved-recipient evidence"
+}

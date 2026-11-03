@@ -1,0 +1,26 @@
+{
+  "at": "2026-11-03T03:46:32.186155+00:00",
+  "read_only": true,
+  "phase": "active",
+  "source": "1c2fb9cb1205faafeb9d2952ce34906c2ff7228d",
+  "mail_mode": "fake",
+  "allowlist_empty": true,
+  "settings": {
+    "competition": false,
+    "practice": false
+  },
+  "users": 3,
+  "open_rooms": 0,
+  "nonterminal_matches": 0,
+  "owner_preservation_flags": {
+    "matches_approved_mailbox": true,
+    "has_password": true,
+    "legacy_confirmation": true,
+    "terms_accepted": true,
+    "has_mfa": true,
+    "has_genuine_proof": false
+  },
+  "prepared_configuration_still_matches": true,
+  "target_mutations": false,
+  "messages_sent": 0
+}

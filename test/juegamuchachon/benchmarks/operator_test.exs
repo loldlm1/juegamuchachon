@@ -22,7 +22,9 @@ defmodule Juegamuchachon.Benchmarks.OperatorTest do
 
     for actor <- manifest.actors do
       user = Accounts.get_user_by_email(actor.email)
-      assert user.confirmed_at && user.terms_accepted_at && user.adult_declared_at
+      assert Accounts.User.email_verified?(user) && user.terms_accepted_at
+      refute Accounts.User.mailbox_verified?(user)
+      refute user.adult_declared_at
       assert user.role == :player
       assert Accounts.get_user_by_email_and_password(actor.email, actor.password).id == actor.id
 
@@ -38,6 +40,68 @@ defmodule Juegamuchachon.Benchmarks.OperatorTest do
     Application.put_env(:juegamuchachon, :environment, :staging)
     assert {:error, :policy_mismatch} = Operator.prepare(Ecto.UUID.generate(), "staging50")
     assert Repo.get!(Rooms.Settings, 1).max_players == 3
+  end
+
+  test "scoped financial readback verifies winner amounts from outcomes and rejects altered awards" do
+    alias Juegamuchachon.{GameRuntime, Games, Payments, Settlements}
+    alias Accounts.Scope
+    assert {:ok, manifest} = Operator.prepare(Ecto.UUID.generate(), "local-smoke")
+
+    rooms =
+      for pair <- manifest.actors |> Enum.take(4) |> Enum.chunk_every(2) do
+        {:ok, room} = Rooms.open_fixture_room()
+
+        identities =
+          for actor <- pair do
+            user = Accounts.get_user!(actor.id)
+
+            {:ok, _} =
+              Rooms.join(Scope.for_user(user), room.id, %{
+                "operation_id" => Ecto.UUID.generate(),
+                "quote_id" => room.id
+              })
+
+            token = Accounts.generate_user_session_token(user)
+            {:ok, _} = Rooms.connect(token, room.id)
+            {:ok, identity} = Games.authenticate(token)
+            identity
+          end
+
+        match = Repo.get_by!(Rooms.Match, room_id: room.id)
+        {:ok, _} = GameRuntime.input(hd(identities), match.id, %{"seq" => 1, "action" => "right"})
+        GameFixtures.Clock.advance(10000)
+        {:ok, _} = GameRuntime.advance(match.id)
+        {:ok, _} = Settlements.settle(match.id)
+        room.id
+      end
+
+    mixed = Accounts.get_user!(List.last(manifest.actors).id) |> Scope.for_user()
+
+    {:ok, _} =
+      Wallets.recharge(mixed, %{"operation_id" => manifest.mixed.credit, "amount" => "2,34"})
+
+    {:ok, _} =
+      Payments.request_withdrawal(mixed, %{
+        "operation_id" => manifest.mixed.debit,
+        "amount" => "1,00"
+      })
+
+    for {id, status} <- [{manifest.mixed.credit, "completed"}, {manifest.mixed.debit, "failed"}] do
+      {:ok, _} = Payments.MockControl.set_outcome(id, status)
+      {:ok, _} = Payments.process(id)
+    end
+
+    saved = manifest |> Map.put(:rooms, rooms) |> Jason.encode!() |> Jason.decode!()
+    result = Operator.verify(saved)
+    assert result.ok
+    assert result.house_minor == 600
+    assert Enum.map(result.players, & &1.prize_minor) == [1700, 0, 1700, 0]
+    assert Enum.map(result.players, & &1.net_minor) == [700, -1000, 700, -1000]
+    assert Enum.map(result.players, & &1.available_minor) == [10700, 9000, 10700, 9000]
+
+    participation = Repo.get_by!(Rooms.Participation, user_id: hd(manifest.actors).id)
+    Repo.update!(Ecto.Changeset.change(participation, prize_minor: 850, net_minor: -150))
+    assert_raise MatchError, fn -> Operator.verify(saved) end
   end
 
   test "all production roles and invalid identities refuse fixture preparation" do

@@ -70,6 +70,8 @@ defmodule JuegamuchachonWeb.Endpoint do
   # Avoid recording authentication links in the HTTP request line. Parameter
   # filtering alone cannot redact path segments. Normal requests still log.
   def request_log_level(%{path_info: ["users", "log-in", _token]}), do: false
+  def request_log_level(%{path_info: ["users", "verify-email", _token]}), do: false
+  def request_log_level(%{path_info: ["users", "reset-password", _token]}), do: false
   def request_log_level(%{path_info: ["users", "settings", "confirm-email", _token]}), do: false
   def request_log_level(_conn), do: :info
 end

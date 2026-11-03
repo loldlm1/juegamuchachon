@@ -1,6 +1,7 @@
 defmodule JuegamuchachonWeb.MatchResultLive do
   use JuegamuchachonWeb, :live_view
-  alias Juegamuchachon.{Settlements, Money}
+  alias Juegamuchachon.{Settlements, Money, Games}
+  alias JuegamuchachonWeb.GameComponents
 
   def mount(%{"id" => id}, _session, socket) do
     case Settlements.result(socket.assigns.current_scope, id) do
@@ -8,7 +9,11 @@ defmodule JuegamuchachonWeb.MatchResultLive do
         if connected?(socket),
           do: Phoenix.PubSub.subscribe(Juegamuchachon.PubSub, "match:#{data.match.id}")
 
-        {:ok, socket |> assign(:match_id, data.match.id) |> assign(data)}
+        {:ok,
+         socket
+         |> assign(:match_id, data.match.id)
+         |> assign(data)
+         |> assign(:player_names, Games.public_roster(data.match.id))}
 
       _ ->
         {:ok, socket |> put_flash(:error, "Resultado no disponible.") |> redirect(to: ~p"/")}
@@ -30,9 +35,17 @@ defmodule JuegamuchachonWeb.MatchResultLive do
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <section id="match-result" data-status={@match.status} class="space-y-5">
         <h1 class="text-3xl font-bold">Resultado de la partida</h1>
-        <p>
-          Simulación privada sin valor monetario. El reparto fixture-equal-v1 es una prueba de integración; no selecciona los premios del Juego público.
+        <p>Chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.</p>
+        <p id="payout-rule">
+          {GameComponents.payout_rule(@match.contract["payout_version"])}
         </p>
+        <ul id="result-players" aria-label="Jugadores">
+          <li :for={player <- (@match.outcome || %{})["players"] || []}>
+            {@player_names[player["user_id"]] || "Jugador"}: puesto {player["rank"]}, puntos {player[
+              "score"
+            ]}
+          </li>
+        </ul>
         <p id="result-status" role="status">{status(@match)}</p>
         <dl class="grid grid-cols-2 gap-4">
           <div>
@@ -69,7 +82,7 @@ defmodule JuegamuchachonWeb.MatchResultLive do
           </div>
         </dl>
         <p :if={@match.status != "refunded"}>
-          La comisión se calcula una vez sobre el Bote con redondeo hacia abajo al céntimo. El resto se reparte por igual en esta prueba; los céntimos restantes siguen el orden estable de las cuentas del plantel.
+          La comisión se calcula una vez sobre el Bote con redondeo hacia abajo a la centésima de chapita. El premio disponible se distribuye según el contrato indicado; las centésimas restantes siguen el orden ascendente del identificador de las cuentas elegibles para ese reparto.
         </p>
         <p :if={@match.status != "refunded"}>
           Premio no significa beneficio neto: se resta la Entrada ya comprometida. No se promete rentabilidad ni se vuelve a cobrar la Entrada al consultar este resultado.
@@ -97,7 +110,7 @@ defmodule JuegamuchachonWeb.MatchResultLive do
   end
 
   defp status(%{status: "settled"}),
-    do: "Partida liquidada una vez. Premio acreditado al saldo de prueba."
+    do: "Partida liquidada una vez. Resultado reflejado en las chapitas de prueba."
 
   defp status(%{status: "refunded"}),
     do: "Anulada por interrupción de la plataforma. Reembolso completo acreditado una vez."

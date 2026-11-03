@@ -174,29 +174,40 @@ defmodule JuegamuchachonWeb.UserLive.SettingsTest do
     end
 
     test "updates the user email once", %{conn: conn, user: user, token: token, email: email} do
-      {:error, redirect} = live(conn, ~p"/users/settings/confirm-email/#{token}")
+      {:ok, view, _} = live(conn, ~p"/users/settings/confirm-email/#{token}")
 
-      assert {:live_redirect, %{to: path, flash: flash}} = redirect
+      {:error, redirect} =
+        view |> form("#email_change_confirmation", user: %{token: token}) |> render_submit()
+
+      assert {:live_redirect, %{to: path}} = redirect
       assert path == ~p"/users/settings"
-      assert %{"info" => message} = flash
-      assert message == "Correo actualizado."
+      {:ok, _, html} = follow_redirect({:error, redirect}, conn)
+      assert html =~ "Correo actualizado."
       refute Accounts.get_user_by_email(user.email)
       assert Accounts.get_user_by_email(email)
 
       # use confirm token again
-      {:error, redirect} = live(conn, ~p"/users/settings/confirm-email/#{token}")
-      assert {:live_redirect, %{to: path, flash: flash}} = redirect
+      {:ok, view, _} = live(conn, ~p"/users/settings/confirm-email/#{token}")
+
+      {:error, redirect} =
+        view |> form("#email_change_confirmation", user: %{token: token}) |> render_submit()
+
+      assert {:live_redirect, %{to: path}} = redirect
       assert path == ~p"/users/settings"
-      assert %{"error" => message} = flash
-      assert message == "El enlace de cambio de correo es inválido o ha caducado."
+      {:ok, _, html} = follow_redirect({:error, redirect}, conn)
+      assert html =~ "El enlace de cambio de correo es inválido o ha caducado."
     end
 
     test "does not update email with invalid token", %{conn: conn, user: user} do
-      {:error, redirect} = live(conn, ~p"/users/settings/confirm-email/oops")
-      assert {:live_redirect, %{to: path, flash: flash}} = redirect
+      {:ok, view, _} = live(conn, ~p"/users/settings/confirm-email/oops")
+
+      {:error, redirect} =
+        view |> form("#email_change_confirmation", user: %{token: "oops"}) |> render_submit()
+
+      assert {:live_redirect, %{to: path}} = redirect
       assert path == ~p"/users/settings"
-      assert %{"error" => message} = flash
-      assert message == "El enlace de cambio de correo es inválido o ha caducado."
+      {:ok, _, html} = follow_redirect({:error, redirect}, conn)
+      assert html =~ "El enlace de cambio de correo es inválido o ha caducado."
       assert Accounts.get_user_by_email(user.email)
     end
 

@@ -1,6 +1,7 @@
 defmodule JuegamuchachonWeb.GameTransportTest do
   use JuegamuchachonWeb.ConnCase, async: false
   require Phoenix.ChannelTest
+  require Phoenix.LiveViewTest
   import Juegamuchachon.AccountsFixtures
   import Phoenix.ChannelTest, except: [connect: 2, connect: 3, push: 3]
   alias Juegamuchachon.{Accounts, Rooms, Repo, Games, GameRuntime}
@@ -18,7 +19,82 @@ defmodule JuegamuchachonWeb.GameTransportTest do
     match: match
   } do
     response = conn |> log_in_user(actor.user) |> get("/partidas/#{match.id}")
-    assert html_response(response, 200) =~ "Partida de integración"
+    body = html_response(response, 200)
+    assert body =~ "Partida de ejemplo"
+    assert body =~ "Duración: 10 segundos"
+    assert body =~ "Cada paso suma un punto"
+    assert body =~ "mayor puntuación"
+    refute body =~ "90 segundos"
+  end
+
+  test "an older terms version keeps frozen-roster HTTP and channel access", %{
+    conn: conn,
+    actors: [actor | _],
+    match: match
+  } do
+    user = Repo.update!(Ecto.Changeset.change(actor.user, terms_version: "2026-10-01"))
+
+    assert conn |> log_in_user(user) |> get("/partidas/#{match.id}") |> html_response(200) =~
+             "Partida"
+
+    {:ok, socket} =
+      Phoenix.ChannelTest.connect(GameSocket, %{},
+        connect_info: %{session: %{"user_token" => actor.token}}
+      )
+
+    assert {:ok, _, channel} =
+             subscribe_and_join(socket, JuegamuchachonWeb.GameChannel, "game:" <> match.id)
+
+    assert_reply Phoenix.ChannelTest.push(channel, "input", %{"seq" => 1, "action" => "right"}),
+                 :ok,
+                 %{"seq" => 1}
+
+    assert Repo.get!(Accounts.User, user.id).terms_version == "2026-10-01"
+  end
+
+  test "public game and result labels expose usernames without private email fallbacks", %{
+    conn: conn,
+    actors: actors,
+    match: match
+  } do
+    [actor | _] = actors
+    response = conn |> log_in_user(actor.user) |> get("/partidas/#{match.id}")
+    html = html_response(response, 200)
+
+    for player <- actors do
+      assert html =~ player.user.username
+      refute html =~ player.user.email
+    end
+
+    {:ok, socket} =
+      Phoenix.ChannelTest.connect(GameSocket, %{},
+        connect_info: %{session: %{"user_token" => actor.token}}
+      )
+
+    {:ok, snapshot, _channel} =
+      subscribe_and_join(socket, JuegamuchachonWeb.GameChannel, "game:" <> match.id)
+
+    for player <- actors, do: refute(inspect(snapshot) =~ player.user.email)
+    Juegamuchachon.GameFixtures.Clock.advance(10_000)
+    {:ok, _} = GameRuntime.advance(match.id)
+
+    {:ok, _view, result} =
+      Phoenix.LiveViewTest.live(log_in_user(conn, actor.user), "/partidas/#{match.id}/resultado")
+
+    for player <- actors do
+      assert result =~ player.user.username
+      refute result =~ player.user.email
+    end
+
+    other = List.last(actors).user
+    Repo.update!(Ecto.Changeset.change(other, username: nil))
+
+    {:ok, _view, legacy_result} =
+      Phoenix.LiveViewTest.live(log_in_user(conn, actor.user), "/partidas/#{match.id}/resultado")
+
+    assert legacy_result =~ "Jugador"
+    refute legacy_result =~ other.email
+    refute legacy_result =~ "Participante #{other.id}"
   end
 
   test "game socket authenticates the existing cookie session without retaining credentials", %{
@@ -50,6 +126,14 @@ defmodule JuegamuchachonWeb.GameTransportTest do
     assert :error =
              Phoenix.ChannelTest.connect(GameSocket, %{},
                connect_info: %{session: %{"user_token" => token}}
+             )
+
+    legacy = user_fixture() |> then(&Repo.update!(Ecto.Changeset.change(&1, username: nil)))
+    legacy_token = Accounts.generate_user_session_token(legacy)
+
+    assert :error =
+             Phoenix.ChannelTest.connect(GameSocket, %{},
+               connect_info: %{session: %{"user_token" => legacy_token}}
              )
 
     assert :error =
@@ -130,6 +214,35 @@ defmodule JuegamuchachonWeb.GameTransportTest do
 
     assert {:error, %{reason: "unauthorized"}} =
              subscribe_and_join(socket, JuegamuchachonWeb.GameChannel, "game:" <> match.id)
+  end
+
+  test "revoked mailbox proof closes an already connected channel before accepting input",
+       %{actors: [actor | _], match: match} do
+    {:ok, socket} =
+      Phoenix.ChannelTest.connect(GameSocket, %{},
+        connect_info: %{session: %{"user_token" => actor.token}}
+      )
+
+    {:ok, _, channel} =
+      subscribe_and_join(socket, JuegamuchachonWeb.GameChannel, "game:" <> match.id)
+
+    Process.unlink(channel.channel_pid)
+    monitor = Process.monitor(channel.channel_pid)
+
+    Repo.query!(
+      "UPDATE users SET email_verified_at = NULL, email_verified_address = NULL, email_verification_source = NULL WHERE id = $1",
+      [actor.user.id]
+    )
+
+    Phoenix.ChannelTest.push(channel, "input", %{"seq" => 1, "action" => "right"})
+    assert_receive {:DOWN, ^monitor, :process, _, _}
+
+    assert :error =
+             Phoenix.ChannelTest.connect(GameSocket, %{},
+               connect_info: %{session: %{"user_token" => actor.token}}
+             )
+
+    refute Games.valid_session?(actor.user.id, actor.identity.session_id)
   end
 
   test "expired session is rejected on a fresh input and an authenticated reconnect reads durable result",

@@ -39,38 +39,29 @@ defmodule JuegamuchachonWeb.MailDeliveryFailureTest do
       |> follow_redirect(conn, ~p"/users/log-in")
 
     assert html =~ "Creamos tu cuenta"
-    assert html =~ "no pudimos enviar"
-    assert html =~ "Recibir enlace de acceso"
+    assert html =~ "no pudimos confirmar el envío"
+    assert html =~ "Puedes iniciar sesión con tu contraseña"
     refute html =~ "Enviamos un enlace"
     assert user = Accounts.get_user_by_email(email)
     refute Repo.exists?(from token in Accounts.UserToken, where: token.user_id == ^user.id)
   end
 
-  test "login gives the same truthful retry guidance for failed known and unknown accounts", %{
+  test "verification gives identical retry guidance for failed known and unknown accounts", %{
     conn: conn
   } do
-    user = user_fixture()
+    user = unconfirmed_user_fixture()
     fail_delivery()
 
-    for email <- [user.email, "unknown@realmail.com"] do
-      {:ok, view, _} = live(conn, ~p"/users/log-in")
+    messages =
+      for identifier <- [user.email, "unknown@realmail.com"] do
+        response = post(conn, "/users/verification", %{"user" => %{"identifier" => identifier}})
+        assert redirected_to(response) == "/users/verification"
+        Phoenix.Flash.get(response.assigns.flash, :info)
+      end
 
-      {:ok, _view, html} =
-        view
-        |> form("#login_form_magic", user: %{email: email})
-        |> render_submit()
-        |> follow_redirect(conn, ~p"/users/log-in")
-
-      assert html =~ "Si tu correo está registrado, puedes recibir un enlace"
-      assert html =~ "Si no llega, vuelve a intentarlo más tarde"
-      refute html =~ "recibirás"
-      refute html =~ "delivery_failed"
-    end
-
-    refute Repo.exists?(
-             from token in Accounts.UserToken,
-               where: token.user_id == ^user.id and token.context == "login"
-           )
+    assert Enum.uniq(messages) |> length() == 1
+    assert hd(messages) =~ "Si la cuenta necesita verificación"
+    refute Repo.exists?(from token in Accounts.UserToken, where: token.user_id == ^user.id)
   end
 
   test "authenticated email changes report failure and retain the current email", %{conn: conn} do
@@ -84,7 +75,7 @@ defmodule JuegamuchachonWeb.MailDeliveryFailureTest do
       |> form("#email_form", user: %{email: "new@realmail.com"})
       |> render_submit()
 
-    assert html =~ "No pudimos enviar el correo. Vuelve a intentarlo más tarde."
+    assert html =~ "No pudimos confirmar el envío del correo. Vuelve a intentarlo más tarde."
     refute html =~ "Enviamos un enlace de confirmación"
     assert Accounts.get_user_by_email(user.email)
 
@@ -103,36 +94,39 @@ defmodule JuegamuchachonWeb.MailDeliveryFailureTest do
 
     fail_delivery()
     html = view |> form("#email_form", user: %{email: "second@realmail.com"}) |> render_submit()
-    assert html =~ "No pudimos enviar el correo"
+    assert html =~ "No pudimos confirmar el envío del correo"
     refute html =~ "Enviamos un enlace de confirmación"
   end
 
-  test "SMTP login uses the same bounded response window for success, failure and unknown users",
+  test "SMTP verification uses the same bounded response window for success, failure and unknown users",
        %{conn: conn} do
-    user = user_fixture(email: "timing-owner@realmail.com")
+    user = unconfirmed_user_fixture(email: "timing-owner@realmail.com")
+    failed_user = unconfirmed_user_fixture(email: "timing-failure@realmail.com")
 
     for {email, result} <- [
           {user.email, {:ok, "accepted"}},
-          {user.email, {:error, :synthetic_failure}},
+          {failed_user.email, {:error, :synthetic_failure}},
+          {user.email, {:ok, "rate-limited"}},
           {"unknown@realmail.com", {:ok, "unused"}}
         ] do
       Application.put_env(:juegamuchachon, Mailer,
         adapter: Juegamuchachon.Mail.SMTP,
         environment: :staging,
-        recipient_allowlist: [user.email],
+        recipient_allowlist: [user.email, failed_user.email],
         smtp_adapter: ControlledSMTP,
         test_result: result,
         delivery_timeout: 100
       )
 
-      {:ok, view, _} = live(conn, ~p"/users/log-in")
       started = System.monotonic_time(:millisecond)
-      response = view |> form("#login_form_magic", user: %{email: email}) |> render_submit()
+      response = post(conn, "/users/verification", %{"user" => %{"identifier" => email}})
       elapsed = System.monotonic_time(:millisecond) - started
       assert elapsed >= 90
       assert elapsed < 1_000
-      {:ok, _view, html} = follow_redirect(response, conn, ~p"/users/log-in")
-      assert html =~ "Si tu correo está registrado, puedes recibir un enlace"
+      assert redirected_to(response) == "/users/verification"
+
+      assert Phoenix.Flash.get(response.assigns.flash, :info) =~
+               "Si la cuenta necesita verificación"
     end
   end
 end

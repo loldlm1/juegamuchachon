@@ -45,6 +45,10 @@ defmodule JuegamuchachonWeb.Router do
   scope "/admin", JuegamuchachonWeb do
     pipe_through [:browser, :admin_owner, :admin_mfa]
     live "/", AdminLive.Index, :index
+    live "/usuarios", AdminLive.Users, :index
+    live "/usuarios/:id", AdminLive.UserDetail, :show
+    live "/usuarios/:id/movimientos/:operation_id", AdminLive.MovementSource, :operation
+    live "/usuarios/:id/partidas/:match_id", AdminLive.MovementSource, :result
     get "/salas/configuracion", AdminRoomSettingsController, :edit
     post "/salas/configuracion", AdminRoomSettingsController, :update
     post "/salas/disponibilidad", AdminRoomSettingsController, :modes
@@ -99,6 +103,10 @@ defmodule JuegamuchachonWeb.Router do
     post "/salas/:id/entrar", RoomController, :join
     post "/salas/:id/salir", RoomController, :leave
     get "/partidas/:id", GameController, :show
+  end
+
+  scope "/", JuegamuchachonWeb do
+    pipe_through [:browser, :rooms_integration, :require_authenticated_user]
     get "/practica/integracion", PracticeController, :show
     get "/practica/integracion/worker.js", PracticeController, :worker
   end
@@ -119,6 +127,8 @@ defmodule JuegamuchachonWeb.Router do
 
   scope "/", JuegamuchachonWeb do
     pipe_through [:browser, :require_authenticated_user]
+    get "/users/username", UsernameController, :new
+    post "/users/username", UsernameController, :update
     get "/users/onboarding", OwnerOnboardingController, :new
     post "/users/onboarding", OwnerOnboardingController, :update
   end
@@ -140,11 +150,19 @@ defmodule JuegamuchachonWeb.Router do
 
     live_session :current_user,
       on_mount: [{JuegamuchachonWeb.UserAuth, :mount_current_scope}] do
+      live "/ranking", RankingLive, :index
       live "/users/register", UserLive.Registration, :new
       live "/users/log-in", UserLive.Login, :new
-      live "/users/log-in/:token", UserLive.Confirmation, :new
     end
 
+    get "/users/forgot-password", PasswordResetController, :new
+    post "/users/forgot-password", PasswordResetController, :request
+    get "/users/reset-password/:token", PasswordResetController, :show
+    post "/users/reset-password", PasswordResetController, :update
+    post "/users/verification", EmailVerificationController, :resend
+    get "/users/verification", EmailVerificationController, :status
+    get "/users/verify-email/:token", EmailVerificationController, :show
+    post "/users/verify-email", EmailVerificationController, :confirm
     post "/users/log-in", UserSessionController, :create
     delete "/users/log-out", UserSessionController, :delete
   end

@@ -1,0 +1,34 @@
+{
+  "artifact_source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+  "review_baseline": "b5bc1a71aa07b14b25e27c3c21aa9a723c643c8c",
+  "target_mutations_performed": false,
+  "artifact_directory": "/tmp/jm-spec27-artifact-59023d5",
+  "local_target_packet": "/tmp/jm-spec27-review-packet/target",
+  "target_packet_sha256": {
+    "Caddyfile": "561e90e8e77030811724bfad3cf4f25d347d50cbff1914e71486e5b7dae6e4cd",
+    "compatibility.json": "30fda66dfd4f23ab753f945eecc966d130b4f589650ed96233e1f2c6fad2deac",
+    "compose.yml": "0472bb9ff0aa1909062199fbe9feddc20f54e45f51278750e7df8948e0b9e674",
+    "image.tar.gz": "92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a",
+    "init-db.sh": "19420c48630805afbf567a0f5f975b0e1ed9832a958dccc03d976f258bab6255",
+    "manage.sh": "9377677a841f684d5286cf1173e7c607e52bb6fbcd1cf8fb47e9b4a756bb1897",
+    "manifest.json": "def6881ac61363df2e6f910a7c8cf379e83fa34744d8eac2f7a17d7a52b2a757",
+    "proxy_context.py": "309959859a420701bc9a32de06531c48ffce3428435d5daf5146b6c30afeae57",
+    "release.py": "67edb01a49ba97080235e1cf1747de4b1008a2c0adb3343c2c2765042491b393"
+  },
+  "sha256sums_sha256": "8c1f7e604f77779c3258afbf76c6b5fcb76a04fcf7cc610257dbc8eb37038dde",
+  "evidence_sha256": {
+    "issue-44-artifact.json": "def6881ac61363df2e6f910a7c8cf379e83fa34744d8eac2f7a17d7a52b2a757",
+    "issue-44-forward-report.json": "c057ec46ec466c771e2984dbcd9f7ef20bc93f2459bb98437691bc2c617a173d",
+    "issue-44-compatibility.json": "30fda66dfd4f23ab753f945eecc966d130b4f589650ed96233e1f2c6fad2deac",
+    "issue-44-security-review.md": "f948dc411a09bbdc957e053f4420bde4d6e3884a964d721cb779396aef75c637",
+    "issue-44-operator-review.md": "a565e62c053ba74c4ec05cc73c4e2f209dcf17f321549e13e03e17f82ebda20e",
+    "final-wallet-security-review.md": "ede22ed8107c24910a6492b3a08808dfcf764d24f1fc68d197ed6ff81c95e9d5"
+  },
+  "supersedes_source_revision": "56e55c4659d27d564f9d8cd576d3ffcacdcd21fd",
+  "auth_migrations_and_release_operator_unchanged_since_56e55c4": true,
+  "runtime_changes_since_56e55c4": [
+    "lib/juegamuchachon_web/controllers/wallet_controller.ex",
+    "lib/juegamuchachon_web/live/wallet_live.ex",
+    "lib/juegamuchachon_web/wallet_form.ex"
+  ]
+}

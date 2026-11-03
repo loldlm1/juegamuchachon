@@ -1,5 +1,5 @@
 defmodule Juegamuchachon.Money do
-  @moduledoc "Exact two-decimal simulation amounts. Values are integer céntimos, never floats."
+  @moduledoc "Exact chapita amounts. Stored values are integer hundredths, never floats."
   @max_minor 9_000_000_000_000
   def max_minor, do: @max_minor
 
@@ -19,6 +19,7 @@ defmodule Juegamuchachon.Money do
 
   def parse(_), do: {:error, :invalid_amount}
 
+  @doc "Spanish display with exact fractional hundredths and compact whole chapitas; not an input value."
   def format(minor) when is_integer(minor) do
     amount = abs(minor)
 
@@ -31,6 +32,14 @@ defmodule Juegamuchachon.Money do
       |> Enum.map_join(".", &Enum.join/1)
       |> String.reverse()
 
-    "Bs #{if minor < 0, do: "-", else: ""}#{major},#{amount |> rem(100) |> Integer.to_string() |> String.pad_leading(2, "0")}"
+    fraction =
+      case rem(amount, 100) do
+        0 -> ""
+        hundredths -> "," <> String.pad_leading(Integer.to_string(hundredths), 2, "0")
+      end
+
+    sign = if minor < 0, do: "-", else: ""
+    unit = if amount == 100, do: "chapita", else: "chapitas"
+    "#{sign}#{major}#{fraction} #{unit}"
   end
 end

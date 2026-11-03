@@ -23,8 +23,9 @@ defmodule Juegamuchachon.Benchmarks.VerificationSnapshotTest do
             {:ok, user} =
               Accounts.register_user(%{
                 email: "acceptance-#{name}-#{id}@example.test",
+                username: "#{name}_#{String.slice(id, 0, 8)}",
+                password: Juegamuchachon.AccountsFixtures.valid_user_password(),
                 accept_terms: true,
-                adult_declaration: true,
                 terms_version: Accounts.User.terms_version()
               })
 
@@ -35,8 +36,17 @@ defmodule Juegamuchachon.Benchmarks.VerificationSnapshotTest do
           {:ok, _} = Verification.run(:verify_links, id)
           actors = File.read!(path) |> Jason.decode!() |> Map.fetch!("actors")
 
-          for actor <- actors,
-              do: {:ok, {_, _}} = Accounts.login_user_by_magic_link(actor["token"])
+          for actor <- actors do
+            authenticated =
+              Accounts.get_user_by_identifier_and_password(
+                actor["email"],
+                Juegamuchachon.AccountsFixtures.valid_user_password()
+              )
+
+            session = Accounts.generate_user_session_token(authenticated)
+            {:ok, _} = Accounts.verify_user_email(actor["verification_token"], session)
+            Accounts.delete_user_session_token(session)
+          end
 
           {:ok, _} = Verification.run(:verify_owner, id)
           owner = Accounts.get_user!(hd(users).id)

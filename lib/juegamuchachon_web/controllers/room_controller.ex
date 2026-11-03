@@ -37,6 +37,11 @@ defmodule JuegamuchachonWeb.RoomController do
           |> put_flash(:info, message)
           |> redirect(to: if(action == :join, do: ~p"/salas/#{id}", else: ~p"/salas"))
 
+        {:error, :username_required} ->
+          conn
+          |> put_flash(:error, "Elige tu nombre de usuario para competir.")
+          |> redirect(to: ~p"/users/username")
+
         {:error, reason} ->
           conn |> put_flash(:error, error_message(reason)) |> redirect(to: ~p"/salas")
       end
@@ -69,6 +74,9 @@ defmodule JuegamuchachonWeb.RoomController do
 
   def error_message(:not_participant), do: "Solo puedes liberar tu propia participación."
   def error_message(:room_unavailable), do: "Sala no disponible. Elige otra sala manualmente."
+
+  def error_message(:unsupported_contract),
+    do: "Esta sala no permite iniciar el ejemplo. Elige otra sala."
 
   def error_message(:competition_disabled),
     do: "Competición deshabilitada para nuevas entradas. Las partidas en curso continúan."

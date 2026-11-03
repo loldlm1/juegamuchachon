@@ -15,9 +15,10 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
         Map.merge(
           %{
             "email" => email,
+            "username" => unique_username(),
+            "password" => valid_user_password(),
             "accept_terms" => "true",
-            "adult_declaration" => "true",
-            "terms_version" => "2026-11-01"
+            "terms_version" => Accounts.User.terms_version()
           },
           extra
         )
@@ -30,7 +31,6 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
 
   test "password recovery invalidates an older browser session", %{conn: conn} do
     user = user_fixture() |> set_password()
-    assert_receive {:email, _setup_email}
 
     old_session =
       post(conn, "/users/log-in", %{
@@ -39,18 +39,21 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
 
     assert get_session(old_session, :user_token)
 
-    {:ok, recovery, _} = live(build_conn(), "/users/log-in")
-    render_submit(recovery, "submit_magic", %{"user" => %{"email" => user.email}})
+    requested =
+      post(build_conn(), "/users/forgot-password", %{"user" => %{"identifier" => user.email}})
+
+    assert redirected_to(requested) == "/users/forgot-password"
     assert_receive {:email, mail}
-    [_, token] = Regex.run(~r{/users/log-in/([^\s]+)}, mail.text_body)
-    recovered = post(build_conn(), "/users/log-in", %{"user" => %{"token" => token}})
+    [_, token] = Regex.run(~r{/users/reset-password/([^\s]+)}, mail.text_body)
 
     updated =
-      post(recycle(recovered), "/users/update-password", %{
+      post(build_conn(), "/users/reset-password", %{
+        "token" => token,
         "user" => %{"password" => "a replacement password"}
       })
 
-    assert redirected_to(updated) == "/users/settings"
+    assert redirected_to(updated) == "/users/log-in"
+    refute get_session(updated, :user_token)
     rejected = get(recycle(old_session), "/users/settings")
     assert redirected_to(rejected) == "/users/log-in"
   end
@@ -114,13 +117,16 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
     refute log =~ inspect(session_token)
   end
 
-  test "email-link requests are limited through connected LiveView events", %{conn: conn} do
+  test "password submissions are limited through connected LiveView events", %{conn: conn} do
     email = unique_user_email()
 
     results =
       for _ <- 1..11 do
         {:ok, view, _} = live(conn, "/users/log-in")
-        render_submit(view, "submit_magic", %{"user" => %{"email" => email}})
+
+        render_submit(view, "submit_password", %{
+          "user" => %{"identifier" => email, "password" => "invalid-password"}
+        })
       end
 
     assert is_binary(List.last(results))
@@ -149,8 +155,9 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
 
   test "current terms are readable without an account", %{conn: conn} do
     body = get(conn, "/terminos") |> html_response(200)
-    assert body =~ "2026-11-01"
+    assert body =~ Accounts.User.terms_version()
     assert body =~ "sin valor monetario"
+    refute body =~ "declaras que tienes 18"
   end
 
   test "password login is rate limited", %{conn: conn} do
@@ -176,21 +183,31 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
     log =
       capture_log(fn ->
         get(conn, "/")
-        get(conn, "/users/log-in/" <> marker)
+        assert get(conn, "/users/log-in/" <> marker).status == 404
+        get(conn, "/users/verify-email/" <> marker)
+        post(conn, "/users/verify-email", %{"token" => marker})
       end)
 
     assert log =~ "GET /"
     refute log =~ marker
   end
 
-  test "registration asks for current terms and an explicit adult declaration in Spanish", %{
+  test "registration asks only for unchecked terms in Spanish", %{
     conn: conn
   } do
     {:ok, _view, body} = live(conn, "/users/register")
     assert body =~ "Crear cuenta"
     assert body =~ "Acepto los términos"
-    assert body =~ "Declaro que tengo 18 años o más"
-    assert body =~ "Saldo de prueba"
+    dom = LazyHTML.from_document(body)
+    assert dom |> LazyHTML.query("#registration_form input[type=checkbox]") |> Enum.count() == 1
+
+    assert dom
+           |> LazyHTML.query("input[name='user[accept_terms]']")
+           |> LazyHTML.attribute("checked") == []
+
+    refute body =~ "Declaro que tengo 18 años o más"
+    refute body =~ "no verifican tu edad ni tu identidad"
+    assert body =~ "chapitas de prueba gratuitas y simuladas"
   end
 
   test "registration rejects missing declarations and client-selected roles", %{conn: conn} do
@@ -202,15 +219,15 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
       })
 
     assert body =~ "Debes aceptar los términos"
-    assert body =~ "Debes declarar que tienes 18 años o más"
+    refute body =~ "Debes declarar que tienes 18 años o más"
     assert body =~ "No puedes elegir un rol"
   end
 
   test "invalid and malformed login requests fail safely", %{conn: conn} do
     for token <- ["invalid", "***"] do
       bad_link = post(conn, "/users/log-in", %{"user" => %{"token" => token}})
-      assert redirected_to(bad_link) == "/users/log-in"
-      assert Phoenix.Flash.get(bad_link.assigns.flash, :error) =~ "inválido"
+      assert html_response(bad_link, 422) =~ "Solicitud inválida"
+      refute get_session(bad_link, :user_token)
     end
 
     malformed = post(build_conn(), "/users/log-in", %{"user" => %{}})
@@ -223,11 +240,13 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
 
     for mode <- ["competicion", "practica"] do
       response = post(conn, "/juegos/personalizado/#{mode}")
-      assert html_response(response, 403) =~ "Confirma tu correo"
+      assert html_response(response, 403) =~ "Verifica tu correo"
     end
   end
 
-  test "normal confirmation records declarations and token cannot be reused", %{conn: conn} do
+  test "password signup preserves declarations without creating mailbox proof", %{
+    conn: conn
+  } do
     email = unique_user_email()
     {:ok, view, _} = live(conn, "/users/register")
 
@@ -235,25 +254,30 @@ defmodule JuegamuchachonWeb.AccountJourneyTest do
       render_submit(view, "save", %{
         "user" => %{
           "email" => email,
+          "username" => unique_username(),
+          "password" => valid_user_password(),
           "accept_terms" => "true",
-          "adult_declaration" => "true",
-          "terms_version" => "2026-11-01"
+          "terms_version" => Accounts.User.terms_version()
         }
       })
 
     assert {:error, {:live_redirect, %{to: "/users/log-in"}}} = result
     user = Accounts.get_user_by_email(email)
-    assert user.terms_version == "2026-11-01"
+    assert user.terms_version == Accounts.User.terms_version()
     assert user.terms_accepted_at
-    assert user.adult_declared_at
+    refute user.adult_declared_at
     assert is_nil(user.confirmed_at)
     assert_receive {:email, mail}
-    assert mail.subject =~ "Confirma"
-    [_, token] = Regex.run(~r{/users/log-in/([^\s]+)}, mail.text_body)
-    response = post(conn, "/users/log-in", %{"user" => %{"token" => token}})
+    assert mail.subject =~ "Verifica"
+    refute mail.text_body =~ "/users/log-in/"
+
+    response =
+      post(conn, "/users/log-in", %{
+        "user" => %{"identifier" => user.username, "password" => valid_user_password()}
+      })
+
     assert get_session(response, :user_token)
-    assert Repo.get!(Accounts.User, user.id).confirmed_at
-    reused = post(build_conn(), "/users/log-in", %{"user" => %{"token" => token}})
-    refute get_session(reused, :user_token)
+    refute Repo.get!(Accounts.User, user.id).confirmed_at
+    refute Accounts.User.email_verified?(Repo.get!(Accounts.User, user.id))
   end
 end

@@ -28,20 +28,23 @@ defmodule JuegamuchachonWeb.OwnerOnboardingController do
     case Accounts.complete_onboarding(get_session(conn, :user_token), attrs) do
       {:ok, user} ->
         conn =
-          if is_nil(user.confirmed_at) do
-            case Accounts.deliver_login_instructions(user, &url(~p"/users/log-in/#{&1}")) do
+          if not User.email_verified?(user) do
+            case Accounts.deliver_verification_instructions(
+                   user,
+                   &url(~p"/users/verify-email/#{&1}")
+                 ) do
               {:ok, _} ->
                 put_flash(
                   conn,
                   :info,
-                  "Declaraciones guardadas. Confirma tu correo para continuar."
+                  "Términos aceptados. Confirma tu correo para continuar."
                 )
 
               {:error, _} ->
                 put_flash(
                   conn,
                   :error,
-                  "No pudimos enviar el enlace. Puedes solicitarlo de nuevo."
+                  "No pudimos confirmar el envío del enlace. Espera al menos un minuto antes de solicitarlo de nuevo."
                 )
             end
           else

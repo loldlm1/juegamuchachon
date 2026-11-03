@@ -68,29 +68,39 @@ defmodule JuegamuchachonWeb.AdminMFATest do
   } do
     {conn, user} = owner_session(conn)
     assert get(conn, "/admin") |> redirected_to() == "/admin/mfa/enroll"
-    refute get(conn, "/admin/mfa/enroll") |> html_response(200) =~ "mfa-setup-key"
+
+    conn
+    |> get("/admin/mfa/enroll")
+    |> private_html(200)
+    |> assert_private_text("mfa-setup-key", false)
+
     {secret, response, codes} = enroll(conn)
     conn = response
     assert get_resp_header(response, "cache-control") == ["private, no-store"]
     assert length(codes) == 8
     assert length(Enum.uniq(codes)) == 8
-    assert Enum.all?(codes, &(byte_size(Base.decode32!(&1, padding: false)) == 16))
+
+    valid_codes? =
+      Enum.all?(codes, &match?({:ok, <<_::128>>}, Base.decode32(&1, padding: false)))
+
+    assert valid_codes?
     credential = Repo.get_by!(Credential, user_id: user.id)
     assert byte_size(credential.secret_ciphertext) == 49
     assert :binary.match(credential.secret_ciphertext, secret) == :nomatch
     assert credential.recovery_code_hashes == Enum.map(codes, &:crypto.hash(:sha256, &1))
-    refute inspect(credential) =~ Base.encode32(secret, padding: false)
+    hidden? = not String.contains?(inspect(credential), Base.encode32(secret, padding: false))
+    assert hidden?
     assert {:ok, _, :verified} = Admin.session_status(session_id(conn))
     body = get(conn, "/admin") |> html_response(200)
     assert body =~ "Administración"
     assert body =~ "Juego personalizado"
-    assert body =~ "Saldo de prueba"
+    assert body =~ "Chapitas de prueba"
     refute body =~ "mfa-recovery-codes"
     assert {:ok, _view, _} = live(conn, "/admin")
     assert get(conn, "/admin/mfa/enroll") |> redirected_to() == "/admin/mfa/challenge"
 
     duplicate = post(conn, "/admin/mfa/enroll", %{"mfa" => %{"code" => totp(secret)}})
-    refute html_response(duplicate, 422) =~ "mfa-recovery-codes"
+    duplicate |> private_html(422) |> assert_private_text("mfa-recovery-codes", false)
 
     assert Repo.get_by!(Credential, user_id: user.id).recovery_code_hashes ==
              credential.recovery_code_hashes
@@ -113,25 +123,79 @@ defmodule JuegamuchachonWeb.AdminMFATest do
     assert get(recycle(verified), "/admin") |> html_response(200) =~ "Estado del catálogo"
   end
 
+  test "local enrollment QR and manual fallback share the unchanged private session setup", %{
+    conn: conn
+  } do
+    {conn, _user} = owner_session(conn)
+    initial = get(conn, "/admin/mfa/enroll") |> private_html(200)
+    assert_private_text(initial, "mfa-setup-qr", false)
+
+    prepared = post(conn, "/admin/mfa/start")
+    assert get_resp_header(prepared, "cache-control") == ["private, no-store"]
+    body = private_html(prepared, 200)
+    document = LazyHTML.from_document(body)
+    qr_sources = document |> LazyHTML.query("#mfa-setup-qr") |> LazyHTML.attribute("src")
+    assert length(qr_sources) == 1
+    local_qr? = Enum.all?(qr_sources, &String.starts_with?(&1, "data:image/svg+xml;base64,"))
+    assert local_qr?
+
+    assert document |> LazyHTML.query("#mfa-setup-qr") |> LazyHTML.attribute("alt") ==
+             ["Código QR para configurar Authenticator"]
+
+    assert_private_text(body, "mfa-setup-key")
+    assert_private_text(body, "mfa-setup-uri")
+
+    refreshed = get(conn, "/admin/mfa/enroll") |> private_html(200)
+
+    unchanged? =
+      LazyHTML.from_document(refreshed)
+      |> LazyHTML.query("#mfa-setup-qr")
+      |> LazyHTML.attribute("src")
+      |> Kernel.==(qr_sources)
+
+    assert unchanged?
+
+    invalid = post(conn, "/admin/mfa/enroll", %{"mfa" => %{"code" => "bad"}})
+    invalid |> private_html(422) |> assert_private_text("mfa-setup-qr")
+
+    advance(300)
+    expired = get(conn, "/admin/mfa/enroll") |> private_html(200)
+    assert_private_text(expired, "mfa-setup-qr", false)
+    assert_private_text(expired, "mfa-setup-key", false)
+    assert_private_text(expired, "mfa-setup-uri", false)
+  end
+
   test "pending enrollment is session-bound and expires without granting admin access", %{
     conn: conn
   } do
     {first, user} = owner_session(conn)
     secret = prepare(first)
     second = log_in_user(conn, user)
-    refute get(second, "/admin/mfa/enroll") |> html_response(200) =~ "mfa-setup-key"
-    assert post(second, "/admin/mfa/start") |> html_response(422) =~ "configuración"
 
-    assert post(second, "/admin/mfa/enroll", %{"mfa" => %{"code" => totp(secret)}})
-           |> html_response(422) =~ "configuración"
+    second
+    |> get("/admin/mfa/enroll")
+    |> private_html(200)
+    |> assert_private_text("mfa-setup-key", false)
+
+    second
+    |> post("/admin/mfa/start")
+    |> private_html(422)
+    |> assert_private_text("configuración")
+
+    second
+    |> post("/admin/mfa/enroll", %{"mfa" => %{"code" => totp(secret)}})
+    |> private_html(422)
+    |> assert_private_text("configuración")
 
     advance(301)
 
-    assert post(first, "/admin/mfa/enroll", %{"mfa" => %{"code" => totp(secret)}})
-           |> html_response(422) =~ "caducada"
+    first
+    |> post("/admin/mfa/enroll", %{"mfa" => %{"code" => totp(secret)}})
+    |> private_html(422)
+    |> assert_private_text("caducada")
 
     assert {:ok, _, :enroll} = Admin.session_status(session_id(first))
-    assert post(first, "/admin/mfa/start") |> html_response(200) =~ "mfa-setup-key"
+    first |> post("/admin/mfa/start") |> private_html(200) |> assert_private_text("mfa-setup-key")
   end
 
   test "malformed, expired and repeated codes are rejected and attempts are bounded", %{
@@ -157,14 +221,26 @@ defmodule JuegamuchachonWeb.AdminMFATest do
     assert {:ok, _, :enroll} = Admin.session_status(session_id(conn))
   end
 
-  test "ordinary email recovery cannot replace or bypass an active authenticator", %{conn: conn} do
+  test "normal password reauthentication cannot replace or bypass an active authenticator", %{
+    conn: conn
+  } do
     {first, user} = owner_session(conn)
     {_secret, _, _} = enroll(first)
     credential = Repo.get_by!(Credential, user_id: user.id)
-    token = extract_user_token(&Accounts.deliver_login_instructions(user, &1))
-    recovered = post(conn, "/users/log-in", %{"user" => %{"token" => token}})
+
+    recovered =
+      post(conn, "/users/log-in", %{
+        "user" => %{"identifier" => user.email, "password" => valid_user_password()}
+      })
+
     assert get(recycle(recovered), "/admin") |> redirected_to() == "/admin/mfa/challenge"
     assert post(recycle(recovered), "/admin/mfa/start").status == 422
+
+    unchanged? =
+      Repo.get_by!(Credential, user_id: user.id) == credential and
+        Repo.get!(Accounts.User, user.id).hashed_password == user.hashed_password
+
+    assert unchanged?
 
     assert Repo.get_by!(Credential, user_id: user.id).secret_ciphertext ==
              credential.secret_ciphertext
@@ -180,6 +256,16 @@ defmodule JuegamuchachonWeb.AdminMFATest do
     Repo.update_all(from(c in Credential, where: c.user_id == ^user.id), inc: [version: 1])
     assert {:error, {:redirect, %{to: "/admin/mfa/challenge"}}} = render_click(view, "refresh")
     assert get(conn, "/admin") |> redirected_to() == "/admin/mfa/challenge"
+  end
+
+  test "notice dismissal still rechecks the connected administrator credential", %{conn: conn} do
+    {conn, user} = owner_session(conn)
+    {_secret, response, _} = enroll(conn)
+    {:ok, view, _} = live(response, "/admin")
+    Repo.update_all(from(c in Credential, where: c.user_id == ^user.id), inc: [version: 1])
+
+    assert {:error, {:redirect, %{to: "/admin/mfa/challenge"}}} =
+             render_hook(view, "dismiss_notice", %{"key" => "info", "id" => "old-notice"})
   end
 
   test "removed role, revoked normal login and stale authentication fail closed", %{conn: conn} do
@@ -208,7 +294,7 @@ defmodule JuegamuchachonWeb.AdminMFATest do
   defp advance(seconds), do: Agent.update(TestClock, &DateTime.add(&1, seconds, :second))
 
   defp prepare(conn) do
-    body = post(conn, "/admin/mfa/start") |> html_response(200)
+    body = post(conn, "/admin/mfa/start") |> private_html(200)
     [_, key] = Regex.run(~r/id="mfa-setup-key"[^>]*>([^<]+)</, body)
     Base.decode32!(String.trim(key), padding: false)
   end
@@ -216,11 +302,24 @@ defmodule JuegamuchachonWeb.AdminMFATest do
   defp enroll(conn) do
     secret = prepare(conn)
     response = post(conn, "/admin/mfa/enroll", %{"mfa" => %{"code" => totp(secret)}})
-    body = html_response(response, 200)
+    body = private_html(response, 200)
 
     codes =
       Regex.scan(~r/<li>([A-Z2-7]{26})<\/li>/, body, capture: :all_but_first) |> List.flatten()
 
     {secret, response, codes}
+  end
+
+  # ConnTest's status error and ExUnit's function-argument diffs can include whole
+  # response bodies. Keep enrollment/QR/recovery material out of those failures.
+  defp private_html(conn, status) do
+    assert conn.status == status
+    assert get_resp_header(conn, "content-type") == ["text/html; charset=utf-8"]
+    conn.resp_body
+  end
+
+  defp assert_private_text(body, text, expected \\ true) do
+    present? = String.contains?(body, text)
+    assert present? == expected, "Private MFA page content assertion failed"
   end
 end

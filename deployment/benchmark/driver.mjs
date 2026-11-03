@@ -8,6 +8,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {GameClient,Histogram,assertOrigin,verifyNativeHeaders} from './protocol.mjs';
 import {primeRoomAdmissions} from './admissions.mjs';
 import {getResponse,readHTML,postForm,requestDiagnostic,requestPolicy} from './requests.mjs';
+import {amountMatches} from './amounts.mjs';
 
 if(process.version!=='v24.16.0')throw new Error('Use pinned Node v24.16.0');
 function privateJSON(path,max=65536){const s=lstatSync(path);if(!s.isFile()||s.size>max||(s.mode&0o077)!==0)throw new Error('private_input_required');return JSON.parse(readFileSync(path,'utf8'));}
@@ -22,7 +23,7 @@ if(access&&access.url!==origin)throw new Error('staging_access_origin_mismatch')
 const operator=process.env.BENCHMARK_OPERATOR||new URL('./operator.sh',import.meta.url).pathname;
 const output=process.env.BENCHMARK_REPORT||`/tmp/jm-benchmark-driver-${manifest.run_id}.json`;
 const contexts=[],lobbies=[],roomPages=[],clients=[],errors={page:0,console:0,http:0,console_kinds:{dev_live_reload:0,websocket:0,other:0}};
-const report={schema:'jm-benchmark-driver-v1',run_id:manifest.run_id,profile:manifest.profile,origin,kind:'internal-fixture-platform-only',input_hz:5,tick_ms:100,snapshot_ms:200,inactivity_ms:5000,entry_minor:1000,fee_basis_points:1500,payout_version:'fixture-equal-v1',seed:19770311,started_at:new Date().toISOString(),http_request_policy:requestPolicy,observations:[],setup_counts:{logged_in:0,lobbies_connected:0},errors};
+const report={schema:'jm-benchmark-driver-v1',run_id:manifest.run_id,profile:manifest.profile,origin,kind:'internal-fixture-platform-only',input_hz:5,tick_ms:100,snapshot_ms:200,inactivity_ms:5000,entry_minor:1000,fee_basis_points:1500,payout_version:null,seed:19770311,started_at:new Date().toISOString(),http_request_policy:requestPolicy,observations:[],setup_counts:{logged_in:0,lobbies_connected:0},errors};
 const loop=monitorEventLoopDelay({resolution:20});loop.enable();
 let browser,server,inputTimer,sampleTimer,baselineCPU,baselineTime,measuredStart,seed=report.seed,phase='native_header_probe';
 const execute=promisify(execFile);
@@ -52,7 +53,7 @@ try{
   for(const actor of manifest.actors){
     await delay(Math.max(0,1100-(performance.now()-previous)));previous=performance.now();
     const context=await browser.newContext({baseURL:origin,locale:'es-VE',ignoreHTTPSErrors:false});contexts.push(context);
-    await post(context,'/users/log-in',{'user[email]':actor.email,'user[password]':actor.password});
+    await post(context,'/users/log-in',{'user[identifier]':actor.email,'user[password]':actor.password});
     const check=await html(context,'/salas');if(!check.includes('room-available'))fixedError('ordinary_login_missing');
     report.setup_counts.logged_in++;
     if(report.setup_counts.logged_in%10===0)console.log(JSON.stringify({phase:'setup_progress',step:phase,completed:report.setup_counts.logged_in,at:new Date().toISOString()}));
@@ -106,7 +107,7 @@ try{
   await sample();
   // Funded extra actor exercises ordinary rejected admission; it stays a lobby.
   const capIndex=manifest.actors.length-2;await joinHTTP(capIndex,rooms[0]);
-  const capHTML=await html(contexts[capIndex],'/saldo');if(!/Bs 100,00/.test(capHTML))fixedError('admission_boundary_balance');
+  const capHTML=await html(contexts[capIndex],'/saldo');if(!/<dd\b[^>]*id="available-balance"[^>]*>\s*100 chapitas\s*<\/dd>/.test(capHTML))fixedError('admission_boundary_balance');
   const mixIndex=manifest.actors.length-1,mixed=manifest.mixed;
   const mixedPost=async()=>{
     await post(contexts[mixIndex],'/saldo/recargas',{'recharge[operation_id]':mixed.credit,'recharge[amount]':'2,34'});
@@ -128,11 +129,26 @@ try{
   report.driver_cpu_us=process.cpuUsage(baselineCPU);report.driver_elapsed_ms=performance.now()-baselineTime;report.driver_browser_final=browserUsage();
   report.driver_event_loop_delay_ms={mean:loop.mean/1e6,max:loop.max/1e6,p95:loop.percentile(95)/1e6,p99:loop.percentile(99)/1e6};
   phase='financial_readback';
+  const settledResults=[];
   for(let i=0;i<clients.length;i++){
     const match=matches[Math.floor(i/seats)],context=contexts[i];
     let result;for(let n=0;n<40;n++){result=await html(context,`/partidas/${match}/resultado`);if(/data-status="settled"/.test(result))break;await delay(250);}
-    if(!/data-status="settled"/.test(result)||!result.includes('Bs 8,50')||!result.includes('Bs -1,50'))fixedError('owner_result_missing');
-    const wallet=await html(context,'/saldo');if(!wallet.includes('Bs 98,50'))fixedError('owner_wallet_missing');
+    if(!/data-status="settled"/.test(result))fixedError('owner_result_missing');
+    settledResults.push(result);
+  }
+  // The private reader checks scores, saved version, ledger conservation and
+  // once-only identities independently before supplying exact owner amounts.
+  const checked=await control('invariants');
+  const payoutVersions=[...new Set(checked.contracts.map(c=>c.payout_version))];
+  if(payoutVersions.length!==1)fixedError('mixed_payout_versions');
+  report.payout_version=payoutVersions[0];
+  for(let i=0;i<clients.length;i++){
+    const own=checked.players.find(p=>p.user_id===manifest.actors[i].id);
+    if(!own||own.match_id!==matches[Math.floor(i/seats)])fixedError('owner_result_missing');
+    const result=settledResults[i];
+    if(!amountMatches(result,'match-entry',1000)||!amountMatches(result,'match-prize',own.prize_minor)||!amountMatches(result,'match-net',own.net_minor))fixedError('owner_result_missing');
+    const wallet=await html(contexts[i],'/saldo');
+    if(!amountMatches(wallet,'available-balance',own.available_minor)||!amountMatches(wallet,'reserved-balance',0))fixedError('owner_wallet_missing');
   }
   // Replay the ORIGINAL accepted identity through HTTP, then verify no new seat
   // or financial effect. No new admission identity or backend winner trigger.

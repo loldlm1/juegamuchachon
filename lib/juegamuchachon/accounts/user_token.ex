@@ -6,16 +6,18 @@ defmodule Juegamuchachon.Accounts.UserToken do
   @hash_algorithm :sha256
   @rand_size 32
 
-  # It is very important to keep the magic link token expiry short,
-  # since someone with access to the email may take over the account.
-  @magic_link_validity_in_minutes 15
+  # Historical login credentials are never accepted, but still pruned on issuance.
+  @legacy_login_retention_in_minutes 15
   @change_email_validity_in_days 7
+  @verification_validity_in_days 7
+  @password_reset_validity_in_minutes 15
   @session_validity_in_days 14
 
   schema "users_tokens" do
     field :token, :binary, redact: true
     field :context, :string
     field :sent_to, :string
+    field :delivery_source, :string
     field :authenticated_at, :utc_datetime
     field :mfa_verified_at, :utc_datetime
     field :mfa_version, :integer
@@ -107,36 +109,14 @@ defmodule Juegamuchachon.Accounts.UserToken do
        token: hashed_token,
        context: context,
        sent_to: sent_to,
-       user_id: user.id
+       user_id: user.id,
+       inserted_at:
+         if(context == "login",
+           do: DateTime.utc_now(:second),
+           else: Juegamuchachon.Clock.utc_now()
+         ),
+       delivery_source: Juegamuchachon.Accounts.EmailProof.delivery_source(sent_to)
      }}
-  end
-
-  @doc """
-  Checks if the token is valid and returns its underlying lookup query.
-
-  If found, the query returns a tuple of the form `{user, token}`.
-
-  The given token is valid if it matches its hashed counterpart in the
-  database. This function also checks whether the token has expired. The context
-  of a magic link token is always "login".
-  """
-  def verify_magic_link_token_query(token) do
-    case Base.url_decode64(token, padding: false) do
-      {:ok, decoded_token} ->
-        hashed_token = :crypto.hash(@hash_algorithm, decoded_token)
-
-        query =
-          from token in by_token_and_context_query(hashed_token, "login"),
-            join: user in assoc(token, :user),
-            where: token.inserted_at > ago(^@magic_link_validity_in_minutes, "minute"),
-            where: token.sent_to == user.email,
-            select: {user, token}
-
-        {:ok, query}
-
-      :error ->
-        :error
-    end
   end
 
   @doc """
@@ -154,16 +134,72 @@ defmodule Juegamuchachon.Accounts.UserToken do
     case Base.url_decode64(token, padding: false) do
       {:ok, decoded_token} ->
         hashed_token = :crypto.hash(@hash_algorithm, decoded_token)
+        now = Juegamuchachon.Clock.utc_now()
+        cutoff = DateTime.add(now, -@change_email_validity_in_days, :day)
 
         query =
           from token in by_token_and_context_query(hashed_token, context),
-            where: token.inserted_at > ago(@change_email_validity_in_days, "day")
+            where: token.inserted_at > ^cutoff and token.inserted_at <= ^now
 
         {:ok, query}
 
       :error ->
         :error
     end
+  end
+
+  def verify_email_token_query(token) when is_binary(token) and byte_size(token) <= 512 do
+    with {:ok, decoded} <- Base.url_decode64(token, padding: false) do
+      now = Juegamuchachon.Clock.utc_now()
+      cutoff = DateTime.add(now, -@verification_validity_in_days, :day)
+      hash = :crypto.hash(@hash_algorithm, decoded)
+
+      {:ok,
+       from(t in by_token_and_context_query(hash, "verify_email"),
+         join: user in assoc(t, :user),
+         where: t.inserted_at > ^cutoff and t.inserted_at <= ^now and t.sent_to == user.email,
+         select: {user, t}
+       )}
+    end
+  end
+
+  def verify_email_token_query(_), do: :error
+
+  def verify_password_reset_token_query(token)
+      when is_binary(token) and byte_size(token) <= 512 do
+    with {:ok, decoded} <- Base.url_decode64(token, padding: false),
+         true <- byte_size(decoded) == @rand_size do
+      now = Juegamuchachon.Clock.utc_now()
+      cutoff = DateTime.add(now, -@password_reset_validity_in_minutes, :minute)
+      hash = :crypto.hash(@hash_algorithm, decoded)
+
+      {:ok,
+       from(t in by_token_and_context_query(hash, "reset_password"),
+         join: user in assoc(t, :user),
+         where: t.inserted_at > ^cutoff and t.inserted_at <= ^now and t.sent_to == user.email,
+         select: {user, t}
+       )}
+    else
+      _ -> :error
+    end
+  end
+
+  def verify_password_reset_token_query(_), do: :error
+
+  @doc "Expired account email credentials only; sessions and unrelated purposes are preserved."
+  def expired_email_tokens_query do
+    now = Juegamuchachon.Clock.utc_now()
+    verification_cutoff = DateTime.add(now, -@verification_validity_in_days, :day)
+    reset_cutoff = DateTime.add(now, -@password_reset_validity_in_minutes, :minute)
+
+    from token in UserToken,
+      where:
+        (token.context == "reset_password" and token.inserted_at <= ^reset_cutoff) or
+          (token.context == "verify_email" and token.inserted_at <= ^verification_cutoff) or
+          (token.context == "login" and
+             token.inserted_at <= ago(^@legacy_login_retention_in_minutes, "minute")) or
+          (like(token.context, "change:%") and
+             token.inserted_at <= ago(^@change_email_validity_in_days, "day"))
   end
 
   defp by_token_and_context_query(token, context) do

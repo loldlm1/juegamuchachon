@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './support/private';
 
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
 test.setTimeout(120_000);
@@ -37,7 +37,7 @@ async function confirmationLink(page: Page) {
     if (!(await inbox.locator('#email-details__to').textContent())?.includes(email)) {
       throw new Error('The configured owner mail was not delivered in the isolated mailbox.');
     }
-    const href = await inbox.locator('#text-body-content a[href*="/users/log-in/"]').first().getAttribute('href');
+    const href = await inbox.locator('#text-body-content a[href*="/users/verify-email/"]').first().getAttribute('href');
     if (!href) throw new Error('The isolated mailbox is missing its confirmation link.');
     return new URL(href).pathname;
   } finally {
@@ -64,21 +64,20 @@ test('the configured password owner genuinely onboards, confirms in its password
     await page.goto('/users/log-in');
     await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
     const login = page.locator('#login_form_password');
-    await login.getByLabel('Correo electrónico', { exact: true }).fill(email);
+    await login.getByLabel('Usuario o correo', { exact: true }).fill(email);
     await login.getByLabel('Contraseña', { exact: true }).fill(password);
-    await login.getByRole('button', { name: 'Iniciar sesión y recordar este dispositivo' }).click();
+    await login.getByRole('button', { name: 'Iniciar sesión' }).click();
     await expect(page).toHaveURL(/\/users\/onboarding$/);
     await expect(page.getByRole('heading', { name: 'Completa tu cuenta' })).toBeVisible();
     await expect(page.getByLabel('Acepto los términos', { exact: true })).not.toBeChecked();
-    await expect(page.getByLabel('Declaro que tengo 18 años o más', { exact: true })).not.toBeChecked();
+    await expect(page.locator('#owner_onboarding_form input[type=checkbox]')).toHaveCount(1);
     const denied = await page.goto('/saldo');
     expect(denied?.status()).toBe(403);
     await page.goto('/users/onboarding');
     await page.getByLabel('Acepto los términos', { exact: true }).check();
-    await page.getByLabel('Declaro que tengo 18 años o más', { exact: true }).check();
     const [declarations] = await Promise.all([
       page.waitForResponse(response => response.url().endsWith('/users/onboarding') && response.request().method() === 'POST'),
-      page.getByRole('button', { name: 'Guardar declaraciones' }).click(),
+      page.getByRole('button', { name: 'Aceptar términos' }).click(),
     ]);
     expect(declarations.headers()['cache-control']).toContain('no-store');
     await expect(page.getByRole('heading', { name: 'Confirma tu correo' })).toBeVisible();
@@ -87,16 +86,17 @@ test('the configured password owner genuinely onboards, confirms in its password
     try {
       const outsider = await anonymous.newPage();
       await outsider.goto(link);
-      await expect(outsider.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-      await outsider.locator('#confirmation_form').getByRole('button').last().click();
-      await expect(outsider).toHaveURL(/\/users\/log-in$/);
+      await outsider.locator('#email_verification_form').getByRole('button').click();
+      await expect(outsider).toHaveURL(/\/users\/verify-email$/);
+      await expect(outsider.locator('a[href="/users/settings"]')).toHaveCount(0);
       await expect(outsider.locator('#flash-error')).toBeVisible();
     } finally {
       await anonymous.close();
     }
     await page.goto(link);
-    await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-    await page.locator('#confirmation_form').getByRole('button').last().click();
+    await page.locator('#email_verification_form').getByRole('button').click();
+    await expect(page).toHaveURL(/\/users\/verification$/);
+    await page.goto('/admin');
     await expect(page).toHaveURL(/\/admin\/mfa\/enroll$/);
     await expect(page.getByRole('heading', { name: 'Configurar Authenticator' })).toBeVisible();
     await page.getByRole('button', { name: 'Preparar Authenticator' }).click();
@@ -119,7 +119,7 @@ test.afterEach(async ({}, testInfo) => {
   for (const error of testInfo.errors) {
     for (const key of ['message', 'stack', 'value'] as const) {
       error[key] = error[key]
-        ?.replace(/\/users\/log-in\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
+        ?.replace(/\/users\/(?:log-in|verify-email|reset-password)\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
         .replace(/\b[A-Z2-7]{26,32}\b/g, '[REDACTED MFA MATERIAL]')
         .replace(/\b[0-9]{6}\b/g, '[REDACTED CODE]');
     }

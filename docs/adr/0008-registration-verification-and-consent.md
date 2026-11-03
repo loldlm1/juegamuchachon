@@ -1,0 +1,9 @@
+# Verify email once and accept terms at registration
+
+Players confirm their registration email once before competitive play, chapita recharges or other financial actions. Unverified players may sign in, browse and practice; verified status does not expire merely because a link or SMTP service becomes unavailable. This replaces the discussed mail-outage admission exception in both environments: mail failure does not revoke verified players' access, while new unverified players await confirmation.
+
+Registration has one terms checkbox, accepted once for the account, without a separate adult declaration or identity disclaimer and without repeated prompts for matches, recharges or withdrawals. Retain the version and timestamp actually accepted; do not represent later terms as automatically accepted or gate existing accounts solely on matching a newer version. This is a product-consent decision, not a claim of legal sufficiency for the separate cash launch. Player MFA is outside this version; administrator MFA and its existing duration remain unchanged.
+
+The verification message, a resend of that message, and password-reset mail have distinct purposes. Verification-only links are single-use and valid for seven days, with an explicit resend action; a confirmation link grants neither login nor password reset. Dedicated password-reset links last fifteen minutes and are single-use, sent to the previously verified email; successful reset revokes old sessions and returns to normal login without removing MFA.
+
+Send account mail only for deliberate account actions, with shared persistent sending limits and duplicate suppression, not from ordinary password login, game activity, automatic reminders or repeated page visits. A failed resend preserves any existing valid link. See the [consolidated discussion](../plans/manual-qa-improvements-discussion.md) for the accepted staging budget and acceptance boundaries.

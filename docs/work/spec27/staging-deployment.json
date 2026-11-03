@@ -1,0 +1,152 @@
+{
+  "environment": "staging",
+  "artifact": {
+    "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+    "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+    "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
+    "archive_sha256": "92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a",
+    "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0"
+  },
+  "approval": "Owner explicitly approved this bounded staging deployment and required checks on 2026-11-03; existing hybrid routine Git/GitHub authorization retained. No production/final-main merge grant.",
+  "operator": {
+    "old_guarded_stop": true,
+    "locked_reviewed_operator_contract_smtp_install": true,
+    "imported_exact_candidate": true,
+    "activated_at": "2026-11-03T10:52:00.284437+00:00",
+    "forward_migration_exact_22": true,
+    "return_to_fake_at": "2026-11-03T11:03:16.280132+00:00",
+    "same_unconfirmed_artifact_resumed_with_activate": true,
+    "current_phase": "active",
+    "known_good": true,
+    "confirm_not_run": false,
+    "confirmed_at": "2026-11-03T11:47:48+00:00",
+    "confirmation_receipt": "staging-confirmation.json",
+    "second_return_to_fake_observed_at": "2026-11-03T11:43:43.031132+00:00"
+  },
+  "checks": {
+    "https_smtp": true,
+    "https_fake": true,
+    "actual_image_and_mail_configuration": true,
+    "original_columns_all_nine_tables_preserved": true,
+    "original_row_counts": {
+      "users": 3,
+      "users_tokens": 3,
+      "admin_credentials": 1,
+      "wallets": 1,
+      "wallet_operations": 3,
+      "ledger_entries": 6,
+      "matches": 0,
+      "room_participations": 0,
+      "mock_transfer_receipts": 0
+    },
+    "original_accounts_and_mfa_stable_after_verification": true,
+    "owner_fresh_password_and_received_link_confirmation": true,
+    "owner_used_link_get_denied": true,
+    "owner_genuine_proof_persisted_in_fake": true,
+    "owner_fresh_mfa_session_observed": true,
+    "owner_dashboard_reported_working": true,
+    "qa_registration_and_username_login": true,
+    "unverified_wallet_status": 403,
+    "qa_admin_status": 403,
+    "modes_closed": true,
+    "smtp_keys_removed_from_installed_config_and_runtime": true,
+    "transient_target_config_copies_removed": 3,
+    "qa_genuine_proof": true,
+    "qa_verification_get_safe_and_both_links_once_only": true,
+    "received_qa_authentication_and_inbox": true,
+    "reset_natural_expiry": true,
+    "reset_once_only_and_sessions_revoked": true,
+    "single_qa_recharge_and_same_id_replay": true,
+    "financial_projection_preserved_after_restart": true,
+    "original_financial_history_preserved_after_qa": true,
+    "final_https_fake": true
+  },
+  "mail": {
+    "attempt_cap": 5,
+    "attempts_used": 5,
+    "durable_staging_attempts_observed": 5,
+    "attempts": [
+      {
+        "number": 1,
+        "account": "owner",
+        "purpose": "verification",
+        "started_at": "2026-11-03T10:55:20.121Z",
+        "status": "application_reported_sent",
+        "completed_at": "2026-11-03T10:55:21.859Z"
+      },
+      {
+        "number": 2,
+        "account": "qa",
+        "purpose": "initial_verification",
+        "started_at": "2026-11-03T10:57:13.567Z",
+        "status": "application_reported_sent",
+        "completed_at": "2026-11-03T10:57:16.012Z"
+      },
+      {
+        "number": 3,
+        "account": "qa",
+        "purpose": "resend_verification",
+        "started_at": "2026-11-03T10:58:40.057Z",
+        "status": "application_reported_sent",
+        "completed_at": "2026-11-03T10:58:41.877Z"
+      },
+      {
+        "number": 4,
+        "account": "qa",
+        "purpose": "expiring_reset",
+        "started_at": "2026-11-03T11:25:18.200Z",
+        "status": "application_generic_response_delivery_unconfirmed",
+        "completed_at": "2026-11-03T11:25:28.981Z"
+      },
+      {
+        "number": 5,
+        "account": "qa",
+        "purpose": "final_reset",
+        "started_at": "2026-11-03T11:42:12.539Z",
+        "status": "application_generic_response_delivery_unconfirmed",
+        "completed_at": "2026-11-03T11:42:23.111Z"
+      }
+    ],
+    "owner_received_email": "recipient supplied received link; ordinary confirmation succeeded",
+    "qa_received_emails": "Four original .eml files supplied by recipient and privately parsed; initial/resend verification and expiring/consumed reset.",
+    "inbox_spam_placement": "All four QA messages: Inbox, recipient reported. Owner message folder was not separately established.",
+    "spf_dkim_dmarc_headers": "All four QA messages: mx.google.com reports SPF/DKIM/DMARC pass with gmail.com alignment.",
+    "current_mode": "fake",
+    "remaining_approved_reset_attempts": 0,
+    "no_additional_owner_verification_needed": true,
+    "received_evidence": "staging-account-mail.json"
+  },
+  "pending": [
+    "Owner next manual QA round; final main merge requires separate authorization."
+  ],
+  "human_handoff": "No more mail, tokens or header inspection needed. Review normal account, chapita, ranking and administration screens. Both game modes remain closed for the completed release procedure; a two-person match still requires reopening modes and a prepared finite room.",
+  "limitations": [
+    "Initial owner browser helper submitted before LiveView connected; target showed zero login POSTs and mail attempts. Awaiting phx-connected corrected the helper, with no application change.",
+    "The first QA helper expected a verification redirect; source correctly returns403. Corrected assertion passed without registration or email retry.",
+    "Owner initially received reauthentication-required error; fresh ordinary password login plus the same received link succeeded. The brief502 coincided with approved return-to-fake restart.",
+    "A new read-only runtime helper initially had a source-substitution error and then incorrectly expected Docker29 container .Image to equal the config digest. Both setup assertions were corrected against actual Config.Image/.Image manifest identity before the fifth request; no extra mail or target mutation occurred.",
+    "Target receipt checks do not guarantee future Inbox placement or establish production delivery.",
+    "External handshake-only private-port probes were inconclusive because the unused control port also connected; actual Docker bindings, host listeners and network topology passed separately."
+  ],
+  "last_target_observation_at": "2026-11-03T11:48:41.164236+00:00",
+  "second_bounded_window": {
+    "same_existing_approval": true,
+    "owner_closed_both_modes_via_admin": true,
+    "same_immutable_artifact_resumed": true,
+    "actual_sender_allowlist_and_installed_config_checked": true,
+    "attempts": [
+      4,
+      5
+    ],
+    "natural_expiry_checked_at": "2026-11-03T11:41:09.808Z",
+    "final_reset_completed_at": "2026-11-03T11:45:10.111Z",
+    "fake_runtime_observed_at": "2026-11-03T11:43:43.031132+00:00",
+    "scoped_configuration_cleanup": {
+      "exact_transient_configuration_copies_removed": 3,
+      "installed_fake_preserved": true,
+      "at": "2026-11-03T11:44:50.006188+00:00"
+    },
+    "final_https_receipt": "staging-https-fake-final.json",
+    "financial_receipt": "staging-financial-replay.json"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "target": "staging_vps",
+  "host": "smtp.gmail.com",
+  "port": 587,
+  "run_id": "7c27c0bd-32a3-49e3-9525-46a426790519",
+  "at": "2026-11-02T21:24:31.563992+00:00",
+  "messages_attempted": 1,
+  "messages_accepted": 1,
+  "application_configuration_changed": false,
+  "receipt_confirmed": true,
+  "ehlo_code": 250,
+  "starttls_code": 220,
+  "tls_version": "TLSv1.3",
+  "authentication_code": 235,
+  "mail_from_code": 250,
+  "recipient_code": 250,
+  "submission_code": 250,
+  "seconds": 1.91,
+  "receipt_source": "Owner confirmed in conversation",
+  "reported_placement": "Inbox",
+  "authentication_headers_inspected": false,
+  "initial_harness_error": "Remote source parsing failed before any SMTP execution; corrected after confirming SyntaxError. One message was subsequently submitted."
+}

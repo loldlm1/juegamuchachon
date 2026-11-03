@@ -8,24 +8,41 @@ defmodule JuegamuchachonWeb.Layouts do
 
   def app(assigns) do
     ~H"""
-    <header class="navbar bg-base-200 px-6">
-      <a href="/" class="font-bold">Juegamuchachon</a>
-      <nav aria-label="Navegación principal" class="ml-auto">
-        <a href="/">Catálogo</a>
-        <%= if @current_scope do %>
-          <span class="text-sm">{@current_scope.user.email}</span>
-          <.link href={~p"/users/settings"}>Mi cuenta</.link>
-          <.link href={~p"/saldo"}>Saldo de prueba</.link>
-          <.link :if={@current_scope.user.role == :admin} href={~p"/admin"}>Administración</.link>
-          <.link href={~p"/users/log-out"} method="delete">Cerrar sesión</.link>
-        <% else %>
-          <.link href={~p"/users/register"}>Crear cuenta</.link>
-          <.link href={~p"/users/log-in"}>Iniciar sesión</.link>
-        <% end %>
-      </nav>
+    <a href="#main-content" class="skip-link">Ir al contenido</a>
+    <header class="border-b border-base-300 bg-base-200 px-4 py-4 sm:px-6">
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 lg:flex-row lg:items-center lg:gap-6">
+        <a href="/" class="inline-flex min-h-11 items-center self-start font-bold">
+          Juegamuchachon
+        </a>
+        <nav
+          aria-label="Navegación principal"
+          class="app-nav flex min-w-0 flex-wrap items-center gap-1 lg:ml-auto"
+        >
+          <a href="/">Catálogo</a>
+          <.link href={~p"/ranking"}>Ranking de ganancias</.link>
+          <%= if @current_scope do %>
+            <span id="public-username" class="w-full break-words px-3 py-1 text-sm font-semibold">{Juegamuchachon.Accounts.User.public_name(
+              @current_scope.user
+            )}</span>
+            <.link
+              :if={!Juegamuchachon.Accounts.User.username_complete?(@current_scope.user)}
+              href={~p"/users/username"}
+            >Elegir nombre de usuario</.link>
+            <.link href={~p"/users/settings"}>Mi cuenta</.link>
+            <.link href={~p"/saldo"}>Chapitas de prueba</.link>
+            <.link :if={@current_scope.user.role == :admin} href={~p"/admin"}>Administración</.link>
+            <.link href={~p"/users/log-out"} method="delete">Cerrar sesión</.link>
+          <% else %>
+            <.link href={~p"/users/register"}>Crear cuenta</.link>
+            <.link href={~p"/users/log-in"}>Iniciar sesión</.link>
+          <% end %>
+        </nav>
+      </div>
     </header>
-    <main class="mx-auto max-w-3xl px-6 py-10">{render_slot(@inner_block)}</main>
-    <.flash_group flash={@flash} />
+    <main id="main-content" tabindex="-1" class="mx-auto min-w-0 max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
+      <.flash_group flash={@flash} />
+      {render_slot(@inner_block)}
+    </main>
     """
   end
 
@@ -34,11 +51,12 @@ defmodule JuegamuchachonWeb.Layouts do
 
   def flash_group(assigns) do
     ~H"""
-    <div id={@id} aria-live="polite">
+    <div id={@id} class="space-y-3">
       <.flash kind={:info} flash={@flash} />
       <.flash kind={:error} flash={@flash} />
       <.flash
         id="client-error"
+        dismissible={false}
         kind={:error}
         title="Se perdió la conexión"
         phx-disconnected={
@@ -54,6 +72,7 @@ defmodule JuegamuchachonWeb.Layouts do
       </.flash>
       <.flash
         id="server-error"
+        dismissible={false}
         kind={:error}
         title="Ocurrió un error"
         phx-disconnected={

@@ -10,36 +10,7 @@ defmodule JuegamuchachonWeb.UserLive.LoginTest do
 
       assert html =~ "Iniciar sesión"
       assert html =~ "Crear cuenta"
-      assert html =~ "Recibir enlace de acceso"
-    end
-  end
-
-  describe "user login - magic link" do
-    test "sends magic link email when user exists", %{conn: conn} do
-      user = user_fixture()
-
-      {:ok, lv, _html} = live(conn, ~p"/users/log-in")
-
-      {:ok, _lv, html} =
-        form(lv, "#login_form_magic", user: %{email: user.email})
-        |> render_submit()
-        |> follow_redirect(conn, ~p"/users/log-in")
-
-      assert html =~ "Si tu correo está registrado"
-
-      assert Juegamuchachon.Repo.get_by!(Juegamuchachon.Accounts.UserToken, user_id: user.id).context ==
-               "login"
-    end
-
-    test "does not disclose if user is registered", %{conn: conn} do
-      {:ok, lv, _html} = live(conn, ~p"/users/log-in")
-
-      {:ok, _lv, html} =
-        form(lv, "#login_form_magic", user: %{email: "idonotexist@example.com"})
-        |> render_submit()
-        |> follow_redirect(conn, ~p"/users/log-in")
-
-      assert html =~ "Si tu correo está registrado"
+      refute html =~ "Recibir enlace de acceso"
     end
   end
 
@@ -51,7 +22,7 @@ defmodule JuegamuchachonWeb.UserLive.LoginTest do
 
       form =
         form(lv, "#login_form_password",
-          user: %{email: user.email, password: valid_user_password(), remember_me: true}
+          user: %{identifier: user.email, password: valid_user_password()}
         )
 
       conn = submit_form(form, conn)
@@ -65,12 +36,14 @@ defmodule JuegamuchachonWeb.UserLive.LoginTest do
       {:ok, lv, _html} = live(conn, ~p"/users/log-in")
 
       form =
-        form(lv, "#login_form_password", user: %{email: "test@email.com", password: "123456"})
+        form(lv, "#login_form_password",
+          user: %{identifier: "test@email.com", password: "123456"}
+        )
 
-      render_submit(form, %{user: %{remember_me: true}})
+      render_submit(form)
 
       conn = follow_trigger_action(form, conn)
-      assert Phoenix.Flash.get(conn.assigns.flash, :error) == "Correo o contraseña inválidos"
+      assert Phoenix.Flash.get(conn.assigns.flash, :error) == "Usuario o contraseña inválidos"
       assert redirected_to(conn) == ~p"/users/log-in"
     end
   end
@@ -100,10 +73,10 @@ defmodule JuegamuchachonWeb.UserLive.LoginTest do
 
       assert html =~ "Confirma tu acceso"
       refute html =~ "Crear cuenta"
-      assert html =~ "Recibir enlace de acceso"
+      refute html =~ "Recibir enlace de acceso"
 
       assert html =~
-               ~s(<input type="email" name="user[email]" id="login_form_magic_email" value="#{user.email}")
+               ~s(name="user[identifier]" id="login_form_password_identifier" value="#{user.email}")
     end
   end
 end

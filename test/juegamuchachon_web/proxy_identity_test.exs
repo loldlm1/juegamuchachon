@@ -71,7 +71,10 @@ defmodule Juegamuchachon.ProxyIdentityTest do
     results =
       for attempt <- 1..11 do
         {:ok, view, _} = login_view(peer, "198.51.100.#{attempt}")
-        render_submit(view, "submit_magic", %{"user" => %{"email" => email}})
+
+        render_submit(view, "submit_password", %{
+          "user" => %{"identifier" => email, "password" => "invalid-password"}
+        })
       end
 
     assert List.last(results) =~ "Demasiados intentos"

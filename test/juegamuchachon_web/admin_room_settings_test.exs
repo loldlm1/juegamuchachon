@@ -46,18 +46,78 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
     {:ok, conn: %{conn | remote_ip: {198, 18, rem(div(unique, 250), 250), rem(unique, 250)}}}
   end
 
-  test "the verified MFA owner sees Spanish exact provisional future-offer settings", %{
-    conn: conn
-  } do
+  test "Juegos navigation groups exact future-offer controls and understandable supported rules",
+       %{
+         conn: conn
+       } do
     {owner, _user, _codes} = owner(conn)
     response = get(owner, @path)
     body = html_response(response, 200)
-    assert body =~ "Configuración de futuras salas"
+    document = LazyHTML.from_document(body)
+    assert document |> LazyHTML.query("h1") |> LazyHTML.text() == "Juegos"
+
+    assert document
+           |> LazyHTML.query("nav[aria-label='Administración'] a[aria-current='page']")
+           |> LazyHTML.text() == "Juegos"
+
+    assert document
+           |> LazyHTML.query("#capacity-settings #room-count")
+           |> LazyHTML.attribute("max") == ["2"]
+
+    assert document
+           |> LazyHTML.query("#amount-settings #future-entry")
+           |> LazyHTML.attribute("value") == ["10,00"]
+
+    assert document |> LazyHTML.query("#rules-settings #future-rules option") |> LazyHTML.text() =~
+             "Partida breve · 10 segundos"
+
     assert body =~ "Comisión provisional de prueba"
     assert body =~ "Guardar para nuevas ofertas"
     assert body =~ "fixture-rules-v1"
+    assert body =~ "Entrada fija en chapitas de prueba"
+    assert body =~ ~s(value="10,00")
     assert get_resp_header(response, "cache-control") == ["private, no-store"]
     assert get(owner, "/admin") |> html_response(200) =~ @path
+  end
+
+  test "Juegos reports actual catalog availability independently of enabled admission switches",
+       %{conn: conn} do
+    {owner, _user, _codes} = owner(conn)
+    Catalog.seed_defaults!()
+    previous = Application.get_env(:juegamuchachon, :game_runtime_enabled, false)
+    on_exit(fn -> Application.put_env(:juegamuchachon, :game_runtime_enabled, previous) end)
+    Application.put_env(:juegamuchachon, :game_runtime_enabled, true)
+
+    document = get(owner, @path) |> html_response(200) |> LazyHTML.from_document()
+    example = document |> LazyHTML.query("#admin-game-ejemplo-staging") |> LazyHTML.text()
+    assert example =~ "Ejemplo de staging"
+    assert example =~ "Competición disponible"
+    assert example =~ "Práctica disponible"
+
+    assert document |> LazyHTML.query("#admin-game-personalizado") |> LazyHTML.text() =~
+             "No disponible"
+
+    Application.put_env(:juegamuchachon, :game_runtime_enabled, false)
+    document = get(owner, @path) |> html_response(200) |> LazyHTML.from_document()
+    example = document |> LazyHTML.query("#admin-game-ejemplo-staging") |> LazyHTML.text()
+    assert example =~ "Competición no disponible"
+    assert example =~ "Práctica disponible"
+
+    assert document |> LazyHTML.query("#competition-enabled") |> LazyHTML.attribute("checked") ==
+             [""]
+
+    assert post(owner, "/admin/salas/disponibilidad", %{
+             "modes" => %{"competition_enabled" => "true", "practice_enabled" => "false"}
+           })
+           |> redirected_to() == @path
+
+    document = get(owner, @path) |> html_response(200) |> LazyHTML.from_document()
+
+    assert document |> LazyHTML.query("#admin-game-ejemplo-staging") |> LazyHTML.text() =~
+             "Práctica no disponible"
+
+    assert document |> LazyHTML.query("#admin-game-personalizado") |> LazyHTML.text() =~
+             "No disponible"
   end
 
   test "anonymous ordinary and not-yet-MFA logins cannot read or write", %{conn: conn} do
@@ -99,18 +159,20 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
     assert Repo.get!(Room, first.id) == first
     assert Repo.get!(Wallet, scope.user.id) == wallet
     old = get(player, "/salas/#{first.id}") |> html_response(200)
-    assert old =~ "Bs 10,00"
+    assert old =~ "10 chapitas"
     assert old =~ "15,00%"
-    assert old =~ "fixture-rules-v1"
+    assert old =~ "Duración: 90 segundos"
+    assert old =~ "mayor puntuación"
     {:ok, second} = Rooms.open_fixture_room()
 
     assert {second.entry_minor, second.fee_basis_points, second.max_players, second.rules_version} ==
              {2550, 2000, 4, "fixture-rules-short-v1"}
 
     new = get(player, "/salas/#{second.id}") |> html_response(200)
-    assert new =~ "Bs 25,50"
+    assert new =~ "25,50 chapitas"
     assert new =~ "20,00%"
-    assert new =~ "fixture-rules-short-v1"
+    assert new =~ "Duración: 10 segundos"
+    assert new =~ "mayor puntuación"
   end
 
   test "a started match survives lower capacity while the excess waiting offer is cancelled", %{
@@ -295,10 +357,13 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
 
   test "generic owner settings do not publish the missing game or expose fixtures in production",
        %{conn: conn} do
-    {owner, _user, _codes} = owner(conn)
+    {owner, user, _codes} = owner(conn)
+    # Persisted SMTP provenance is simulated only in this production-mode test.
+    Repo.update!(Ecto.Changeset.change(user, email_verification_source: "smtp"))
     Application.put_env(:juegamuchachon, :environment, :production)
     assert save(owner, valid()) |> redirected_to() == @path
-    assert get(owner, @path).status == 200
+    document = get(owner, @path) |> html_response(200) |> LazyHTML.from_document()
+    assert document |> LazyHTML.query("#admin-game-ejemplo-staging") |> Enum.count() == 0
     assert {:error, :fixture_disabled} = Rooms.open_fixture_room()
     assert {:error, :fixture_disabled} = Rooms.configure_fixture(%{"max_players" => 2})
 
@@ -327,8 +392,10 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
     user = user_fixture()
     {:ok, user} = Admin.promote_owner(user.email)
     conn = log_in_user(conn, user)
-    prepared = post(conn, "/admin/mfa/start") |> html_response(200)
-    [_, encoded] = Regex.run(~r/id="mfa-setup-key"[^>]*>([^<]+)</, prepared)
+    prepared = post(conn, "/admin/mfa/start") |> private_html()
+    matches = Regex.run(~r/id="mfa-setup-key"[^>]*>([^<]+)</, prepared)
+    assert match?([_, _], matches)
+    [_, encoded] = matches
     secret = Base.decode32!(String.trim(encoded), padding: false)
 
     response =
@@ -337,12 +404,16 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
       })
 
     codes =
-      Regex.scan(~r/<li>([A-Z2-7]{26})<\/li>/, html_response(response, 200),
-        capture: :all_but_first
-      )
+      Regex.scan(~r/<li>([A-Z2-7]{26})<\/li>/, private_html(response), capture: :all_but_first)
       |> List.flatten()
 
     {init_test_session(recycle(response), get_session(response)), user, codes}
+  end
+
+  defp private_html(conn) do
+    assert conn.status == 200
+    assert get_resp_header(conn, "content-type") == ["text/html; charset=utf-8"]
+    conn.resp_body
   end
 
   defp funded_player(conn) do

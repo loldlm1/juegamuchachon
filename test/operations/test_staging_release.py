@@ -598,6 +598,7 @@ cat > /tmp/bin/python3 <<'SHELL'
 set -euo pipefail
 [[ $1 == /opt/juegamuchachon/staging/release.py && $2 == image ]]
 if [[ $# == 2 ]]; then cat /tmp/current
+elif [[ -e /tmp/forward-only && $3 == sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ]]; then exit 8
 elif [[ $3 == sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa || $3 == sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb ]]; then printf '%s\n' "$3"
 else exit 7
 fi
@@ -614,7 +615,10 @@ bash /opt/juegamuchachon/backup/staging-restore.sh start
 printf 'APP_IMAGE=%s\n' "$c" > /var/lib/juegamuchachon/staging-restore/selection.env
 if bash /opt/juegamuchachon/backup/staging-restore.sh start; then exit 99; fi
 printf 'APP_IMAGE=%s\n' "$a" > /var/lib/juegamuchachon/staging-restore/selection.env
+touch /tmp/forward-only
+if bash /opt/juegamuchachon/backup/staging-restore.sh start; then exit 98; fi
 bash /opt/juegamuchachon/backup/staging-restore.sh stop
+bash /opt/juegamuchachon/backup/staging-restore.sh status
 bash /opt/juegamuchachon/backup/staging-restore.sh remove
 cat /tmp/engine.log
 '''
@@ -623,7 +627,7 @@ cat /tmp/engine.log
             '--tmpfs', '/var/lib/juegamuchachon:mode=700', '--tmpfs', '/tmp:mode=1777,exec',
             '--mount', f'type=bind,src={script},dst=/opt/juegamuchachon/backup/staging-restore.sh,readonly',
             '--entrypoint', 'bash', PG, '-c', body], stderr=subprocess.DEVNULL, timeout=30).decode().splitlines()
-        self.assertEqual(len(output), 5)
+        self.assertEqual(len(output), 6)
         for line in output:
             identity, host, context, command = line.split('|', 3)
             self.assertEqual(identity, 'sha256:' + 'a' * 64)

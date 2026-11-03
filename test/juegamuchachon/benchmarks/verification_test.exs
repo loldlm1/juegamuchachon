@@ -18,8 +18,9 @@ defmodule Juegamuchachon.Benchmarks.VerificationTest do
         {:ok, user} =
           Accounts.register_user(%{
             email: "acceptance-#{name}-#{id}@example.test",
+            username: "#{name}_#{String.slice(id, 0, 8)}",
+            password: Juegamuchachon.AccountsFixtures.valid_user_password(),
             accept_terms: true,
-            adult_declaration: true,
             terms_version: Accounts.User.terms_version()
           })
 
@@ -49,8 +50,18 @@ defmodule Juegamuchachon.Benchmarks.VerificationTest do
     assert {:error, :unconfirmed} = Verification.run(:verify_owner, id)
 
     for actor <- data["actors"] do
-      assert {:ok, {confirmed, _}} = Accounts.login_user_by_magic_link(actor["token"])
-      assert confirmed.confirmed_at
+      refute actor["token"]
+
+      user =
+        Accounts.get_user_by_identifier_and_password(
+          actor["email"],
+          Juegamuchachon.AccountsFixtures.valid_user_password()
+        )
+
+      session = Accounts.generate_user_session_token(user)
+      assert {:ok, verified} = Accounts.verify_user_email(actor["verification_token"], session)
+      Accounts.delete_user_session_token(session)
+      assert Accounts.User.email_verified?(verified)
     end
 
     assert {:ok, %{owner_id: owner}} = Verification.run(:verify_owner, id)
@@ -88,7 +99,15 @@ defmodule Juegamuchachon.Benchmarks.VerificationTest do
 
     users =
       for actor <- actors do
-        {:ok, {user, _}} = Accounts.login_user_by_magic_link(actor["token"])
+        authenticated =
+          Accounts.get_user_by_identifier_and_password(
+            actor["email"],
+            Juegamuchachon.AccountsFixtures.valid_user_password()
+          )
+
+        session = Accounts.generate_user_session_token(authenticated)
+        {:ok, user} = Accounts.verify_user_email(actor["verification_token"], session)
+        Accounts.delete_user_session_token(session)
         user
       end
 

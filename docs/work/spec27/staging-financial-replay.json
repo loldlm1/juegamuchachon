@@ -1,0 +1,33 @@
+{
+  "environment": "staging",
+  "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+  "operation_id_sha256": "26e2eaf2523f3485e10dcd77284b3f835afab63bef152e7c432e9c996660f3cf",
+  "amount_minor": 100,
+  "unit": "VES_TEST; one simulated chapita",
+  "operation_count": 1,
+  "operation_kind": "recharge",
+  "status": "completed",
+  "wallet": {
+    "available_minor": 100,
+    "reserved_minor": 0,
+    "incoming_capacity_minor": 0
+  },
+  "ledger_count": 2,
+  "ledger_sum_minor": 0,
+  "ledger_legs": {
+    "qa_available": 100,
+    "system_test_issuance": -100
+  },
+  "mock_receipt_count": 0,
+  "actual_submitted_post_id_captured_before_forwarding": true,
+  "same_accepted_id_replayed_once": true,
+  "full_terminal_projection_unchanged_after_replay": true,
+  "full_terminal_projection_unchanged_after_fake_restart": true,
+  "original_six_financial_table_projections_preserved": true,
+  "observations": {
+    "terminal": "2026-11-03T11:34:33.500548+00:00",
+    "replay": "2026-11-03T11:35:00.107641+00:00",
+    "after_fake_restart": "2026-11-03T11:43:42.981056+00:00"
+  },
+  "scope": "One QA-only recharge and one exact-ID replay; no withdrawals, match entry, real funds or original-account financial mutations."
+}

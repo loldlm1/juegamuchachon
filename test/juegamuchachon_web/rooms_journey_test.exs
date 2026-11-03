@@ -27,7 +27,7 @@ defmodule JuegamuchachonWeb.RoomsJourneyTest do
     {:ok, room} = Rooms.open_fixture_room()
     conn = log_in_user(conn, user)
     html = get(conn, "/salas") |> html_response(200)
-    assert html =~ "Salas de integración" and html =~ "Saldo de prueba"
+    assert html =~ "Salas del ejemplo de staging" and html =~ "Chapitas de prueba"
     html = get(conn, "/salas/#{room.id}") |> html_response(200)
     assert html =~ "180 segundos" and html =~ "Comisión" and html =~ "Reservar entrada"
 

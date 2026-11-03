@@ -1,9 +1,14 @@
 import { createHmac, randomUUID } from 'node:crypto';
+import { passwordLogin, verifyLatestRegistrationEmail } from './support/player';
 import { execFileSync } from 'node:child_process';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './support/private';
+import jsQR from 'jsqr';
 
+// The pinned runner otherwise retains page/ARIA snapshots of MFA material on failure.
+process.env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
 test.setTimeout(120_000);
+const password = 'synthetic browser admin password';
 
 // Normal browser mail delivery plus the real operator CLI; no public fixture or
 // promotion endpoint exists. Only the isolated browser database is eligible.
@@ -19,33 +24,17 @@ const operator = (args: string[], email?: string) => {
   }
 };
 
-async function emailedLink(page: Page, email: string) {
-  const inbox = await page.context().newPage();
-  try {
-    await inbox.goto('/dev/mailbox');
-    if (!(await inbox.locator('#email-details__to').textContent())?.includes(email)) {
-      throw new Error('The expected isolated MFA account mail was not delivered.');
-    }
-    const link = await inbox.locator('#text-body-content a[href*="/users/log-in/"]').first().getAttribute('href');
-    if (!link) throw new Error('The isolated mail is missing its account-access link.');
-    return new URL(link).pathname;
-  } finally {
-    await inbox.close();
-  }
-}
-
 async function register(page: Page, email: string) {
   await page.goto('/users/register');
   await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
+  await page.getByLabel('Nombre de usuario', { exact: true }).fill(`player_${randomUUID().replaceAll('-', '').slice(0, 13)}`);
   await page.getByLabel('Correo electrónico', { exact: true }).fill(email);
+  await page.getByLabel('Contraseña', { exact: true }).fill(password);
   await page.getByLabel('Acepto los términos', { exact: true }).check();
-  await page.getByLabel('Declaro que tengo 18 años o más', { exact: true }).check();
   await page.getByRole('button', { name: 'Crear cuenta', exact: true }).click();
   await expect(page).toHaveURL(/\/users\/log-in$/);
-  await page.goto(await emailedLink(page, email));
-  await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-  await page.locator('#confirmation_form').getByRole('button').last().click();
-  await expect(page.locator('a[href="/users/settings"]')).toBeVisible();
+  await passwordLogin(page, email, password);
+  await verifyLatestRegistrationEmail(page, email);
 }
 
 function authenticatorCode(key: string) {
@@ -59,21 +48,68 @@ function authenticatorCode(key: string) {
   return ((mac.readUInt32BE(offset) & 0x7fffffff) % 1_000_000).toString().padStart(6, '0');
 }
 
+async function verifyLocalQr(page: Page, key: string) {
+  const qr = page.getByRole('img', { name: 'Código QR para configurar Authenticator' });
+  await expect(qr).toBeVisible();
+  const uri = await page.locator('#mfa-setup-uri').getAttribute('href');
+  // Read rendered image pixels into memory only: no screenshot, file or attachment.
+  const pixels = await qr.evaluate(async (element: HTMLImageElement) => {
+    await element.decode();
+    const width = Math.round(element.getBoundingClientRect().width);
+    const height = Math.round(element.getBoundingClientRect().height);
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext('2d')!;
+    context.drawImage(element, 0, 0, width, height);
+    return {
+      data: Array.from(context.getImageData(0, 0, width, height).data), width, height,
+      local: element.src.startsWith('data:image/svg+xml;base64,'),
+    };
+  });
+  const decoded = jsQR(new Uint8ClampedArray(pixels.data), pixels.width, pixels.height);
+  // Boolean comparisons keep credentials out of assertion diffs on failure.
+  expect(pixels.local && !!uri && decoded?.data === uri).toBe(true);
+  const enrollment = new URL(uri!);
+  expect(enrollment.protocol === 'otpauth:' && enrollment.hostname === 'totp'
+    && enrollment.searchParams.get('secret') === key
+    && enrollment.searchParams.get('issuer') === 'Juegamuchachon').toBe(true);
+  await expect(page.getByRole('link', { name: 'Abrir aplicación Authenticator' })).toBeVisible();
+  return decoded!.data;
+}
+
 test('the explicitly promoted owner enrolls Authenticator and challenges a new normal login', async ({ page, browser, baseURL }) => {
-  const email = `browser-mfa-${randomUUID()}@example.test`;
+  // Maximum accepted email length exercises a dense QR on the mobile viewport.
+  const localPart = `mfa-${randomUUID()}-${'x'.repeat(23)}`;
+  const email = `${localPart}@${'a'.repeat(63)}.${'b'.repeat(18)}.example.test`;
   const playerEmail = `browser-mfa-player-${randomUUID()}@example.test`;
   const created: string[] = [];
 
   try {
+    await page.setViewportSize({ width: 360, height: 800 });
     await register(page, email);
     created.push(email);
     operator(['admin.promote', email]);
     await page.goto('/admin');
     await expect(page.getByRole('heading', { name: 'Configurar Authenticator' })).toBeVisible();
+    await expect(page.locator('#mfa-setup-qr')).toHaveCount(0);
+    let externalRequest = false;
+    const localOrigin = new URL(page.url()).origin;
+    page.on('request', request => {
+      if (new URL(request.url()).origin !== localOrigin) externalRequest = true;
+    });
     await page.getByRole('button', { name: 'Preparar Authenticator' }).click();
     const key = (await page.locator('#mfa-setup-key').innerText()).trim();
+    const uri = await verifyLocalQr(page, key);
+    await page.reload();
+    expect(await verifyLocalQr(page, key) === uri).toBe(true);
+    expect(await page.locator('#mfa-setup-qr').evaluate(element => {
+      const bounds = element.parentElement!.getBoundingClientRect();
+      return bounds.left >= 0 && bounds.right <= window.innerWidth;
+    })).toBe(true);
+    expect(externalRequest).toBe(false);
     const enrollmentStep = Math.floor(Date.now() / 30_000);
-    const code = authenticatorCode(key);
+    const code = authenticatorCode(new URL(uri).searchParams.get('secret')!);
     await page.getByLabel('Código de Authenticator', { exact: true }).fill(code);
     const response = await Promise.all([
       page.waitForResponse(response => response.url().endsWith('/admin/mfa/enroll') && response.request().method() === 'POST'),
@@ -88,14 +124,7 @@ test('the explicitly promoted owner enrolls Authenticator and challenges a new n
     await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
 
     await page.locator('a[href="/users/log-out"]').click();
-    await page.goto('/users/log-in');
-    await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-    await page.locator('#login_form_magic').getByLabel('Correo electrónico', { exact: true }).fill(email);
-    await page.locator('#login_form_magic').getByRole('button').click();
-    await expect(page.locator('#flash-info')).toContainText('recuperar');
-    await page.goto(await emailedLink(page, email));
-    await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-    await page.locator('#login_form').getByRole('button').last().click();
+    await normalPasswordLogin(page, email);
     await page.goto('/admin');
     await expect(page.getByRole('heading', { name: 'Verificación de administración' })).toBeVisible();
     await page.getByLabel('Código de Authenticator', { exact: true }).fill(code);
@@ -108,6 +137,7 @@ test('the explicitly promoted owner enrolls Authenticator and challenges a new n
     await page.goto('/admin/mfa/enroll');
     await expect(page.getByRole('heading', { name: 'Verificación de administración' })).toBeVisible();
     await expect(page.locator('#mfa-setup-key')).toHaveCount(0);
+    await expect(page.locator('#mfa-setup-qr')).toHaveCount(0);
 
     const otherContext = await browser.newContext({ baseURL, locale: 'es-VE' });
     try {
@@ -128,7 +158,9 @@ test('the explicitly promoted owner enrolls Authenticator and challenges a new n
 });
 
 const redactMfaFailure = (value?: string) => value
-  ?.replace(/\/users\/log-in\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
+  ?.replace(/data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+/g, '[REDACTED QR IMAGE]')
+  .replace(/otpauth:[^\s"'<>]+/g, '[REDACTED ENROLLMENT URI]')
+  .replace(/\/users\/(?:log-in|verify-email|reset-password)\/[^\s"'<>]+/g, '/users/log-in/[REDACTED]')
   .replace(/\b[A-Z2-7]{26,32}\b/g, '[REDACTED MFA MATERIAL]')
   .replace(/\b[0-9]{6}\b/g, '[REDACTED CODE]');
 
@@ -137,24 +169,25 @@ test.afterEach(async ({}, testInfo) => {
     error.message = redactMfaFailure(error.message);
     error.stack = redactMfaFailure(error.stack);
     error.value = redactMfaFailure(error.value);
+    error.errorContext = undefined;
   }
 });
 
-async function normalEmailLogin(page: Page, email: string) {
+async function normalPasswordLogin(page: Page, email: string) {
   await page.goto('/users/log-in');
   await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-  await page.locator('#login_form_magic').getByLabel('Correo electrónico', { exact: true }).fill(email);
-  await page.locator('#login_form_magic').getByRole('button').click();
-  await expect(page.locator('#flash-info')).toContainText('recuperar');
-  await page.goto(await emailedLink(page, email));
-  await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-  await page.locator('#login_form').getByRole('button').last().click();
+  const form = page.locator('#login_form_password');
+  await form.getByLabel('Usuario o correo', {exact: true}).fill(email);
+  await form.getByLabel('Contraseña', {exact: true}).fill(password);
+  await form.getByRole('button', {name: 'Iniciar sesión', exact: true}).click();
+  await expect(page.locator('a[href="/users/settings"]')).toBeVisible();
 }
 
 async function enrollAuthenticator(page: Page) {
   await expect(page.getByRole('heading', { name: 'Configurar Authenticator' })).toBeVisible();
   await page.getByRole('button', { name: 'Preparar Authenticator' }).click();
   const key = (await page.locator('#mfa-setup-key').innerText()).trim();
+  await verifyLocalQr(page, key);
   const step = Math.floor(Date.now() / 30_000);
   await page.getByLabel('Código de Authenticator', { exact: true }).fill(authenticatorCode(key));
   const [response] = await Promise.all([
@@ -176,7 +209,7 @@ test('the owner recovers once, reenrolls and must challenge a subsequent normal 
     await page.goto('/admin');
     const old = await enrollAuthenticator(page);
     await page.locator('a[href="/users/log-out"]').click();
-    await normalEmailLogin(page, email);
+    await normalPasswordLogin(page, email);
     await page.goto('/admin');
     await expect(page.getByRole('heading', { name: 'Verificación de administración' })).toBeVisible();
     await page.getByRole('link', { name: 'Usar un código de recuperación' }).click();
@@ -190,7 +223,7 @@ test('the owner recovers once, reenrolls and must challenge a subsequent normal 
     await expect(page.getByRole('heading', { name: 'Administración', exact: true })).toBeVisible();
     await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
     await page.locator('a[href="/users/log-out"]').click();
-    await normalEmailLogin(page, email);
+    await normalPasswordLogin(page, email);
     await page.goto('/admin');
     await expect(page.getByRole('heading', { name: 'Verificación de administración' })).toBeVisible();
     await page.getByRole('link', { name: 'Usar un código de recuperación' }).click();

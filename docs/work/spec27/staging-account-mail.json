@@ -1,0 +1,220 @@
+{
+  "environment": "staging",
+  "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+  "attempt_cap": 5,
+  "attempts_used": 5,
+  "deliberate_attempts": [
+    {
+      "number": 1,
+      "account": "owner",
+      "purpose": "verification",
+      "started_at": "2026-11-03T10:55:20.121Z",
+      "status": "application_reported_sent",
+      "completed_at": "2026-11-03T10:55:21.859Z"
+    },
+    {
+      "number": 2,
+      "account": "qa",
+      "purpose": "initial_verification",
+      "started_at": "2026-11-03T10:57:13.567Z",
+      "status": "application_reported_sent",
+      "completed_at": "2026-11-03T10:57:16.012Z"
+    },
+    {
+      "number": 3,
+      "account": "qa",
+      "purpose": "resend_verification",
+      "started_at": "2026-11-03T10:58:40.057Z",
+      "status": "application_reported_sent",
+      "completed_at": "2026-11-03T10:58:41.877Z"
+    },
+    {
+      "number": 4,
+      "account": "qa",
+      "purpose": "expiring_reset",
+      "started_at": "2026-11-03T11:25:18.200Z",
+      "status": "application_generic_response_delivery_unconfirmed",
+      "completed_at": "2026-11-03T11:25:28.981Z"
+    },
+    {
+      "number": 5,
+      "account": "qa",
+      "purpose": "final_reset",
+      "started_at": "2026-11-03T11:42:12.539Z",
+      "status": "application_generic_response_delivery_unconfirmed",
+      "completed_at": "2026-11-03T11:42:23.111Z"
+    }
+  ],
+  "received_qa_messages": [
+    {
+      "purpose": "resend_verification",
+      "received_date": "2026-11-03T10:58:40+00:00",
+      "original_file_sha256": "f33aa450a3bbc50d17f84720ee7fe53bb091de070110c3b368d5bc4654d5bc60",
+      "expected_sender": true,
+      "expected_staging_https_purpose_link": true,
+      "authentication_results": [
+        {
+          "authserv_id": "mx.google.com",
+          "spf": [
+            "pass"
+          ],
+          "dkim": [
+            "pass"
+          ],
+          "dmarc": [
+            "pass"
+          ],
+          "aligned_domain": "gmail.com"
+        }
+      ],
+      "placement": "Inbox",
+      "placement_source": "recipient reported in conversation",
+      "receipt_source": "user-supplied original .eml parsed locally"
+    },
+    {
+      "purpose": "initial_verification",
+      "received_date": "2026-11-03T10:57:14+00:00",
+      "original_file_sha256": "817d02e443e634bd8b6e350a5c11e8bdc6cd44538e3c952b7883141c7f2360d1",
+      "expected_sender": true,
+      "expected_staging_https_purpose_link": true,
+      "authentication_results": [
+        {
+          "authserv_id": "mx.google.com",
+          "spf": [
+            "pass"
+          ],
+          "dkim": [
+            "pass"
+          ],
+          "dmarc": [
+            "pass"
+          ],
+          "aligned_domain": "gmail.com"
+        }
+      ],
+      "placement": "Inbox",
+      "placement_source": "recipient reported in conversation",
+      "receipt_source": "user-supplied original .eml parsed locally"
+    },
+    {
+      "purpose": "expiring_reset",
+      "received_date": "2026-11-03T11:25:18+00:00",
+      "original_file_sha256": "c86d33fccf6fdd2fb6b68ce094e0c07d26aafae279e3901a58aa1a682f52be08",
+      "expected_sender": true,
+      "expected_staging_https_purpose_link": true,
+      "authentication_results": [
+        {
+          "authserv_id": "mx.google.com",
+          "spf": [
+            "pass"
+          ],
+          "dkim": [
+            "pass"
+          ],
+          "dmarc": [
+            "pass"
+          ],
+          "aligned_domain": "gmail.com"
+        }
+      ],
+      "placement": "Inbox",
+      "placement_source": "recipient reported in conversation",
+      "receipt_source": "user-supplied original .eml parsed locally"
+    },
+    {
+      "purpose": "final_reset",
+      "received_date": "2026-11-03T11:42:12+00:00",
+      "original_file_sha256": "f39d6f5ef35b0c9e7a995c4dd3815048f00417ddeb21d0b839f830cebea9c128",
+      "expected_sender": true,
+      "expected_staging_https_purpose_link": true,
+      "authentication_results": [
+        {
+          "authserv_id": "mx.google.com",
+          "spf": [
+            "pass"
+          ],
+          "dkim": [
+            "pass"
+          ],
+          "dmarc": [
+            "pass"
+          ],
+          "aligned_domain": "gmail.com"
+        }
+      ],
+      "placement": "Inbox",
+      "placement_source": "recipient reported in conversation",
+      "receipt_source": "user-supplied original .eml parsed locally"
+    }
+  ],
+  "browser_checks": {
+    "verify": {
+      "ok": true,
+      "received_links_valid": true,
+      "get_did_not_login_or_verify": true,
+      "resend_consumed_once": true,
+      "both_links_get_and_post_rejected": true,
+      "database_proof_check_required": true,
+      "completed_at": "2026-11-03T11:21:44.450Z"
+    },
+    "inspect-expiring-reset": {
+      "ok": true,
+      "received_reset_valid": true,
+      "get_did_not_login": true,
+      "original_password_still_works": true,
+      "inspected_at": "2026-11-03T11:27:53.559Z",
+      "completed_at": "2026-11-03T11:27:53.559Z"
+    },
+    "check-expiry": {
+      "ok": true,
+      "natural_expiry": true,
+      "expired_get_and_post_rejected": true,
+      "prior_session_preserved": true,
+      "original_password_still_works": true,
+      "checked_at": "2026-11-03T11:41:09.808Z",
+      "completed_at": "2026-11-03T11:41:09.808Z"
+    },
+    "consume-final-reset": {
+      "ok": true,
+      "reset_get_did_not_login": true,
+      "password_changed_once": true,
+      "secondary_live_access_revoked": true,
+      "secondary_session_denied": true,
+      "old_password_denied": true,
+      "new_password_works": true,
+      "consumed_reset_get_and_post_rejected": true,
+      "remember_only_same_qa": true,
+      "database_session_revocation_check_required": true,
+      "completed_at": "2026-11-03T11:45:10.111Z"
+    }
+  },
+  "independent_database": {
+    "expiry": {
+      "mode": "after-expiry",
+      "observed_at": "2026-11-03T11:41:32.470989+00:00",
+      "original_six_financial_table_projections_preserved": true,
+      "qa_genuine_proof": true,
+      "qa_reset_credentials": 1,
+      "password_unchanged": true,
+      "captured_prior_sessions_preserved": true,
+      "reset_rows_unchanged": true
+    },
+    "reset": {
+      "mode": "after-consume",
+      "observed_at": "2026-11-03T11:45:24.162538+00:00",
+      "original_six_financial_table_projections_preserved": true,
+      "qa_genuine_proof": true,
+      "qa_reset_credentials": 0,
+      "password_changed": true,
+      "captured_prior_sessions_revoked": true,
+      "reset_credentials_absent": true
+    }
+  },
+  "limits": [
+    "Gmail authentication results were read from recipient-supplied original messages; no mailbox connector or independent cryptographic revalidation is claimed.",
+    "Database reset revocation compares sessions captured before the browser helper; its newly created observer is separately verified by live disconnect and HTTP denial.",
+    "Owner received-link confirmation and human MFA/dashboard evidence remain in staging-deployment.json; no owner reset or second owner mail.",
+    "These bounded staging receipts do not prove production activation or guarantee future Inbox placement."
+  ],
+  "current_delivery_mode": "fake"
+}

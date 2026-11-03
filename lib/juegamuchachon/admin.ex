@@ -69,11 +69,8 @@ defmodule Juegamuchachon.Admin do
         nil ->
           {:error, :not_found}
 
-        %User{confirmed_at: nil} ->
-          {:error, :unconfirmed}
-
         %User{role: :admin} = user ->
-          {:ok, user}
+          if User.email_verified?(user), do: {:ok, user}, else: {:error, :unconfirmed}
 
         user ->
           changeset =
@@ -81,8 +78,12 @@ defmodule Juegamuchachon.Admin do
             |> Ecto.Changeset.change(role: :admin)
             |> Ecto.Changeset.unique_constraint(:role, name: :users_single_admin)
 
-          case Repo.update(changeset) do
+          case if(User.email_verified?(user),
+                 do: Repo.update(changeset),
+                 else: {:error, :unconfirmed}
+               ) do
             {:ok, owner} -> {:ok, owner}
+            {:error, :unconfirmed} -> {:error, :unconfirmed}
             {:error, _} -> {:error, :owner_already_assigned}
           end
       end
@@ -121,14 +122,14 @@ defmodule Juegamuchachon.Admin do
       {%User{role: role}, _token, _credential} when role != :admin ->
         {:error, :forbidden}
 
-      {%User{confirmed_at: nil}, _token, _credential} ->
-        {:error, :unconfirmed}
-
       {user, token, credential} ->
         user = %{user | authenticated_at: token.authenticated_at}
         session = %{id: token.id, user: user, credential: credential}
 
         cond do
+          not User.email_verified?(user) ->
+            {:error, :unconfirmed}
+
           not User.declarations_complete?(user) ->
             {:error, :onboarding_required}
 

@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { createConnection } from 'node:net';
 import { randomBytes } from 'node:crypto';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './support/private';
 import { registerAndConfirm } from './support/player';
 
 test.use({trace: 'off', screenshot: 'off', video: 'off'});
@@ -11,7 +11,7 @@ let ownedRoom: string | undefined;
 const emails: string[] = [];
 test.afterEach(async ({}, info) => {
   for (const error of info.errors) for (const key of ['message','stack'] as const) {
-    if(error[key]) error[key] = error[key]!.replace(/(\/users\/log-in\/)[A-Za-z0-9_-]{20,}/g,'$1[redacted]').replace(/(_csrf_token=)[^&\s]+/g,'$1[redacted]').replace(/(data-(?:csrf|phx-session|phx-static)=\")[^\"]+/g,'$1[redacted]');
+    if(error[key]) error[key] = error[key]!.replace(/(\/users\/(?:log-in|verify-email|reset-password)\/)[A-Za-z0-9_-]{20,}/g,'$1[redacted]').replace(/(_csrf_token=)[^&\s]+/g,'$1[redacted]').replace(/(data-(?:csrf|phx-session|phx-static)=\")[^\"]+/g,'$1[redacted]');
   }
   if(ownedRoom) execFileSync('bin/e2e-mix',['run','-e', `
     import Ecto.Query
@@ -43,7 +43,7 @@ async function player(page:Page,prefix:string) {
   await page.goto('/saldo');
   await page.locator('#recharge-amount').fill('100,00');
   await page.getByRole('button',{name:'Recarga simulada gratuita',exact:true}).click();
-  await expect(page.locator('#available-balance')).toContainText('Bs 100,00');
+  await expect(page.locator('#available-balance')).toHaveText('100 chapitas');
 }
 async function enter(page:Page,room:string) {
   await page.goto(`/salas/${room}`);
@@ -161,8 +161,8 @@ test('authoritative WS rejects replay and reconnects without seat or charge',asy
       previous=Number(await page.locator('#authoritative-game').getAttribute('data-elapsed'));
     }
     const balance=await page.context().newPage();await balance.goto('/saldo');
-    await expect(balance.locator('#available-balance')).toContainText('Bs 90,00');
-    await expect(balance.locator('#reserved-balance')).toContainText('Bs 0,00');await balance.close();
+    await expect(balance.locator('#available-balance')).toHaveText('90 chapitas');
+    await expect(balance.locator('#reserved-balance')).toHaveText('0 chapitas');await balance.close();
     const denied=await page.request.get(`/partidas/${crypto.randomUUID()}`);expect(denied.status()).toBe(404);
     const validCsrf=await page.locator('meta[name="csrf-token"]').getAttribute('content');
     const wrongOrigin=await page.request.get(`/game/websocket?vsn=2.0.0&_csrf_token=${encodeURIComponent(validCsrf!)}`,{headers:{origin:'https://attacker.example',connection:'upgrade',upgrade:'websocket','sec-websocket-version':'13','sec-websocket-key':'dGhlIHNhbXBsZSBub25jZQ=='}});
@@ -186,7 +186,11 @@ test('finite fixture freezes a durable pending-settlement result and reads it af
     await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status',/^(pending_settlement|settled)$/,{timeout:20000});
     await expect(page.locator('#game-status')).toHaveText(/^(Resultado guardado\. Liquidación pendiente\.|Partida liquidada una vez\. Consulta tu Premio y beneficio neto\.)$/);
     await expect(page.locator('#game-right')).toBeDisabled();
-    const outcome=await page.locator('#game-state').textContent();await page.reload();
+    const outcome=await page.locator('#game-state').textContent();
+    expect(outcome).not.toContain('Participante ');
+    expect(outcome).not.toContain('@');
+    expect(outcome).toMatch(/player_[a-f0-9]+: puesto/);
+    await page.reload();
     await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status',/^(pending_settlement|settled)$/);
     await expect(page.locator('#game-state')).toHaveText(outcome!);
   } finally {await context.close();}

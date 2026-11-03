@@ -1,6 +1,7 @@
 defmodule JuegamuchachonWeb.WalletLive do
   use JuegamuchachonWeb, :live_view
   alias Juegamuchachon.{Wallets, Money}
+  alias JuegamuchachonWeb.WalletForm
 
   def mount(_params, _session, socket) do
     if connected?(socket),
@@ -10,13 +11,51 @@ defmodule JuegamuchachonWeb.WalletLive do
           "wallet:#{socket.assigns.current_scope.user.id}"
         )
 
-    {:ok,
-     load(socket)
-     |> assign(:operation_id, Ecto.UUID.generate())
-     |> assign(:withdrawal_id, Ecto.UUID.generate())}
+    rejected = Phoenix.Flash.get(socket.assigns.flash, :wallet_amount_error)
+
+    socket =
+      load(socket)
+      |> assign(:recharge, amount_form("recharge", rejected))
+      |> assign(:withdrawal, amount_form("withdrawal", rejected))
+
+    {:ok, if(connected?(socket), do: clear_flash(socket, :wallet_amount_error), else: socket)}
   end
 
   def handle_info(:wallet_updated, socket), do: {:noreply, load(socket)}
+
+  def handle_event("validate_" <> kind, params, socket)
+      when kind in ["recharge", "withdrawal"] and is_map(params) do
+    key = if kind == "recharge", do: :recharge, else: :withdrawal
+    attrs = params[kind]
+    amount = if is_map(attrs), do: attrs["amount"]
+    state = socket.assigns[key]
+    errors = if match?({:ok, _}, Money.parse(amount)), do: [], else: state.errors
+
+    socket =
+      assign(socket, key, %{state | amount: WalletForm.amount_value(amount), errors: errors})
+
+    socket =
+      if state.errors != [] and errors == [] and
+           Phoenix.Flash.get(socket.assigns.flash, :error) == WalletForm.amount_error(),
+         do: clear_flash(socket, :error),
+         else: socket
+
+    {:noreply, socket}
+  end
+
+  def handle_event("validate_" <> kind, _params, socket)
+      when kind in ["recharge", "withdrawal"],
+      do: {:noreply, socket}
+
+  defp amount_form(kind, %{"kind" => kind} = rejected) do
+    %{
+      amount: WalletForm.amount_value(rejected["amount"]),
+      operation_id: WalletForm.operation_id(rejected["operation_id"]),
+      errors: [WalletForm.amount_error()]
+    }
+  end
+
+  defp amount_form(_, _), do: %{amount: "", operation_id: Ecto.UUID.generate(), errors: []}
 
   defp load(socket) do
     case Wallets.overview(socket.assigns.current_scope) do
@@ -34,11 +73,12 @@ defmodule JuegamuchachonWeb.WalletLive do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <section class="space-y-6">
-        <h1 class="text-3xl font-bold">Saldo de prueba</h1>
+        <h1 class="text-3xl font-bold">Chapitas de prueba</h1>
         <p>
-          Gratuito y sin valor monetario. No se compra, canjea, retira como dinero real ni convierte posteriormente.
+          Son gratuitas, simuladas y sin valor monetario. No se compran, canjean, retiran como dinero real ni se convierten posteriormente en chapitas con valor monetario o bolívares reales.
         </p>
-        <dl class="grid grid-cols-2 gap-4">
+        <p>Referencia simulada: 1 chapita = Bs 1. No se transfiere dinero real.</p>
+        <dl class="grid gap-4 rounded-lg bg-base-200 p-4 sm:grid-cols-2 sm:p-6">
           <div>
             <dt>Disponible</dt><dd id="available-balance" class="text-xl font-bold">
               {Money.format(@wallet.available_minor)}
@@ -50,13 +90,23 @@ defmodule JuegamuchachonWeb.WalletLive do
             </dd>
           </div>
         </dl>
-        <.form for={%{}} as={:recharge} action={~p"/saldo/recargas"} id="recharge-form">
-          <input type="hidden" name="recharge[operation_id]" value={@operation_id} />
-          <label for="recharge-amount">Importe en Bs</label>
-          <input
+        <.form
+          for={%{}}
+          as={:recharge}
+          action={~p"/saldo/recargas"}
+          id="recharge-form"
+          phx-change="validate_recharge"
+          aria-labelledby="recharge-heading"
+          class="space-y-4 rounded-lg border border-base-300 p-4 sm:p-6"
+        >
+          <h2 id="recharge-heading" class="text-xl font-semibold">Recarga simulada</h2>
+          <input type="hidden" name="recharge[operation_id]" value={@recharge.operation_id} />
+          <.input
             id="recharge-amount"
             name="recharge[amount]"
-            class="input block"
+            value={@recharge.amount}
+            errors={@recharge.errors}
+            label="Importe en chapitas"
             inputmode="decimal"
             maxlength="16"
             placeholder="0,00"
@@ -64,15 +114,24 @@ defmodule JuegamuchachonWeb.WalletLive do
           />
           <button class="btn btn-primary mt-3">Recarga simulada gratuita</button>
         </.form>
-        <.form for={%{}} as={:withdrawal} action={~p"/saldo/retiros"} id="withdrawal-form">
-          <h2 class="text-xl font-semibold">Retiro simulado</h2>
+        <.form
+          for={%{}}
+          as={:withdrawal}
+          action={~p"/saldo/retiros"}
+          id="withdrawal-form"
+          phx-change="validate_withdrawal"
+          aria-labelledby="withdrawal-heading"
+          class="space-y-4 rounded-lg border border-base-300 p-4 sm:p-6"
+        >
+          <h2 id="withdrawal-heading" class="text-xl font-semibold">Retiro simulado</h2>
           <p>No se transfiere dinero real. El importe queda reservado mientras se procesa.</p>
-          <input type="hidden" name="withdrawal[operation_id]" value={@withdrawal_id} />
-          <label for="withdrawal-amount">Importe en Bs</label>
-          <input
+          <input type="hidden" name="withdrawal[operation_id]" value={@withdrawal.operation_id} />
+          <.input
             id="withdrawal-amount"
             name="withdrawal[amount]"
-            class="input block"
+            value={@withdrawal.amount}
+            errors={@withdrawal.errors}
+            label="Importe en chapitas"
             inputmode="decimal"
             maxlength="16"
             placeholder="0,00"
@@ -82,7 +141,7 @@ defmodule JuegamuchachonWeb.WalletLive do
         </.form>
         <section aria-label="Movimientos de saldo">
           <h2 class="text-xl font-semibold">Movimientos</h2>
-          <p>Últimos 100 movimientos. Nueva cuenta: Bs 0,00 disponibles y reservados.</p>
+          <p>Últimos 100 movimientos. Nueva cuenta: {Money.format(0)} disponibles y reservadas.</p>
           <p :if={@operations == []}>Todavía no hay movimientos.</p>
           <ul class="space-y-3">
             <li :for={operation <- @operations}>
@@ -98,7 +157,7 @@ defmodule JuegamuchachonWeb.WalletLive do
                 )}
                 <.link href={~p"/partidas/#{@settlements[operation.id]["match_id"]}/resultado"}>Ver resultado y comisión</.link>
               </span>
-              <small class="block">{operation.id}</small>
+              <small class="block break-all text-base-content/80">{operation.id}</small>
               <span :if={operation.kind == "match_refund" && @settlements[operation.id]}>
                 · Entrada ya comprometida {Money.format(operation.amount_minor)} · Reembolso {Money.format(
                   @settlements[operation.id]["refund_minor"]
@@ -125,7 +184,7 @@ defmodule JuegamuchachonWeb.WalletLive do
   defp kind_label("room_commit"), do: "Entrada comprometida"
   defp kind_label("room_release"), do: "Liberación de reserva de entrada"
   defp kind_label("room_cancellation"), do: "Cancelación de sala"
-  defp kind_label(_), do: "Movimiento de saldo de prueba"
+  defp kind_label(_), do: "Movimiento de chapitas de prueba"
   defp status_label(%{status: "pending"}), do: "Pendiente"
   defp status_label(%{status: "completed"}), do: "Completada"
   defp status_label(%{status: "failed", kind: "recharge"}), do: "Fallida: sin acreditar saldo"

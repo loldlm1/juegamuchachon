@@ -8,8 +8,20 @@ defmodule JuegamuchachonWeb.AdminHTML do
       <p>Protege la administración con una aplicación compatible con códigos de un solo uso.</p>
       <%= if @setup do %>
         <p>
-          Agrega esta clave manualmente a tu aplicación. La configuración caduca en cinco minutos.
+          Escanea el código QR con tu aplicación Authenticator. La configuración caduca en cinco minutos.
         </p>
+        <%!-- Supplement the encoder's two-module quiet zone on every side. --%>
+        <div class="my-4 w-fit max-w-full bg-white p-6">
+          <img
+            id="mfa-setup-qr"
+            src={enrollment_qr(@setup.uri)}
+            alt="Código QR para configurar Authenticator"
+            width="256"
+            height="256"
+            class="block h-auto w-64 max-w-full"
+          />
+        </div>
+        <p>También puedes agregar esta clave manualmente o abrir una aplicación compatible.</p>
         <code id="mfa-setup-key" class="block break-all my-4">{@setup.key}</code>
         <a id="mfa-setup-uri" href={@setup.uri}>Abrir aplicación Authenticator</a>
         <.form for={%{}} as={:mfa} id="mfa-enrollment-form" action={~p"/admin/mfa/enroll"}>
@@ -34,6 +46,11 @@ defmodule JuegamuchachonWeb.AdminHTML do
       <% end %>
     </Layouts.app>
     """
+  end
+
+  defp enrollment_qr(uri) do
+    svg = uri |> EQRCode.encode() |> EQRCode.svg(width: 256)
+    "data:image/svg+xml;base64," <> Base.encode64(svg)
   end
 
   def challenge(assigns) do

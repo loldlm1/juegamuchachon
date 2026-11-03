@@ -9,6 +9,7 @@ defmodule Juegamuchachon.Games do
     with true <- InternalFixture.enabled?(),
          {user, _} <- Accounts.get_user_by_session_token(token),
          true <- Accounts.User.eligible?(user),
+         true <- Accounts.User.username_complete?(user),
          %Accounts.UserToken{id: id} <-
            Repo.get_by(Accounts.UserToken, token: token, context: "session") do
       {:ok, %{user_id: user.id, session_id: id}}
@@ -40,17 +41,17 @@ defmodule Juegamuchachon.Games do
 
   def valid_session?(user, session) do
     cutoff = DateTime.add(Clock.utc_now(), -14, :day)
-    terms = Accounts.User.terms_version()
 
     Repo.exists?(
       from t in Accounts.UserToken,
-        join: u in Accounts.User,
+        join: u in subquery(Accounts.User.verified_users_query()),
         on: u.id == t.user_id,
         where:
           t.id == ^session and t.user_id == ^user and t.context == "session" and
-            t.inserted_at > ^cutoff and not is_nil(u.confirmed_at) and
-            u.terms_version == ^terms and not is_nil(u.terms_accepted_at) and
-            not is_nil(u.adult_declared_at)
+            t.inserted_at > ^cutoff and
+            not is_nil(u.terms_version) and u.terms_version != "" and
+            not is_nil(u.terms_accepted_at) and
+            not is_nil(u.username)
     )
   end
 
@@ -62,6 +63,19 @@ defmodule Juegamuchachon.Games do
           order_by: p.user_id,
           select: p.user_id
       )
+
+  @doc "Public labels for an already-authorized match; private account fields are never selected."
+  def public_roster(match_id) do
+    Repo.all(
+      from p in Participation,
+        join: u in Accounts.User,
+        on: u.id == p.user_id,
+        where: p.match_id == ^match_id,
+        order_by: p.user_id,
+        select: {u.id, u.username}
+    )
+    |> Map.new(fn {id, name} -> {id, name || "Jugador"} end)
+  end
 
   @doc false
   def claim(match_id, boot) do
@@ -78,6 +92,26 @@ defmodule Juegamuchachon.Games do
          Repo.update!(Ecto.Changeset.change(match, runtime_instance_id: Ecto.UUID.generate()))}
       else
         _ -> {:error, :not_launchable}
+      end
+    end)
+  end
+
+  @doc false
+  def start_runtime(match_id, instance, %DateTime{} = started_at) do
+    # The ordinary wall clock has second precision; normalize storage precision
+    # without sampling a later time or changing the captured instant.
+    started_at = DateTime.from_unix!(DateTime.to_unix(started_at, :microsecond), :microsecond)
+
+    Repo.transact(fn ->
+      match = Repo.one(from m in Match, where: m.id == ^match_id, lock: "FOR UPDATE")
+
+      case match do
+        %Match{status: "running", runtime_instance_id: ^instance, runtime_started_at: nil}
+        when not is_nil(instance) ->
+          {:ok, Repo.update!(Ecto.Changeset.change(match, runtime_started_at: started_at))}
+
+        _ ->
+          {:error, :not_launchable}
       end
     end)
   end
@@ -99,6 +133,7 @@ defmodule Juegamuchachon.Games do
                Ecto.Changeset.change(match,
                  status: "pending_settlement",
                  outcome: outcome,
+                 finished_at: finite_finish(match),
                  outcome_saved_at: Clock.utc_now()
                )
              )}
@@ -114,6 +149,14 @@ defmodule Juegamuchachon.Games do
       end
     end)
   end
+
+  # This becomes a finish fact only alongside a validated terminal outcome.
+  # Ordinary ticks clamp to this exact finite duration, even when persistence or
+  # the scheduler runs late. A pre-upgrade runtime has no trustworthy wall pair.
+  defp finite_finish(%Match{runtime_started_at: nil}), do: nil
+
+  defp finite_finish(match),
+    do: DateTime.add(match.runtime_started_at, match.contract["duration_ms"], :millisecond)
 
   @doc false
   def interrupted(match_id, instance) do

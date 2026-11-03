@@ -9,6 +9,10 @@ defmodule Juegamuchachon.Rooms do
 
   def enabled?, do: InternalFixture.enabled?()
 
+  @doc "Read the signed-in player's active participation without opening a wallet or room."
+  def current_participation(%Scope{user: %{id: id}}), do: if(enabled?(), do: active(id))
+  def current_participation(_), do: nil
+
   def availability do
     settings = Repo.get(Settings, 1) || %Settings{id: 1}
 
@@ -177,11 +181,17 @@ defmodule Juegamuchachon.Rooms do
   def join(scope, room_id, attrs) do
     command(scope, room_id, attrs, ~w(operation_id quote_id), fn wallet, room, operation_id ->
       cond do
+        not Accounts.User.username_complete?(Repo.get!(Accounts.User, wallet.user_id)) ->
+          {:error, :username_required}
+
         attrs["quote_id"] != room.id ->
           {:error, :quote_mismatch}
 
         op = Repo.get(Operation, operation_id) ->
           replay(op, wallet, room, "room_reservation", :join_operation_id)
+
+        not match?({:ok, _}, Juegamuchachon.Games.Contracts.freeze(room)) ->
+          {:error, :unsupported_contract}
 
         not Repo.get!(Settings, 1).competition_enabled ->
           {:error, :competition_disabled}
@@ -591,7 +601,6 @@ defmodule Juegamuchachon.Rooms do
 
   defp reconcile_locked(room, extra_users) do
     now = Clock.utc_now()
-    terms = Accounts.User.terms_version()
 
     stale =
       from c in Connection,
@@ -599,15 +608,14 @@ defmodule Juegamuchachon.Rooms do
         on: p.id == c.participation_id,
         left_join: t in Accounts.UserToken,
         on: t.id == c.session_token_id,
-        left_join: u in Accounts.User,
+        left_join: u in subquery(Accounts.User.verified_users_query()),
         on: u.id == t.user_id,
         where:
           p.room_id == ^room.id and
             (c.expires_at <= ^now or is_nil(t.id) or t.context != "session" or
-               t.inserted_at <= ^DateTime.add(now, -14 * 86400, :second) or is_nil(u.confirmed_at) or
-               is_nil(u.terms_accepted_at) or is_nil(u.adult_declared_at) or
-               is_nil(u.terms_version) or
-               u.terms_version != ^terms or u.id != p.user_id),
+               t.inserted_at <= ^DateTime.add(now, -14 * 86400, :second) or is_nil(u.id) or
+               is_nil(u.terms_accepted_at) or is_nil(u.username) or
+               is_nil(u.terms_version) or u.terms_version == "" or u.id != p.user_id),
         select: c.id
 
     Repo.delete_all(from c in Connection, where: c.id in subquery(stale))
@@ -762,6 +770,7 @@ defmodule Juegamuchachon.Rooms do
   defp session(token) when is_binary(token) and byte_size(token) == 32 do
     with {user, _} <- Accounts.get_user_by_session_token(token),
          true <- Accounts.User.eligible?(user),
+         true <- Accounts.User.username_complete?(user),
          %Accounts.UserToken{} = row <-
            Repo.get_by(Accounts.UserToken, token: token, context: "session") do
       {:ok, %{id: row.id, user: user}}

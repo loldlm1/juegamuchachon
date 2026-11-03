@@ -30,10 +30,16 @@ defmodule JuegamuchachonWeb.UserAuth do
         do: user_return_to || signed_in_path(conn),
         else: ~p"/users/onboarding"
 
-    conn
-    |> create_or_extend_session(user, params)
-    |> delete_session(:user_return_to)
-    |> redirect(to: destination)
+    case create_or_extend_session(conn, user, params) do
+      {:ok, conn} ->
+        conn |> delete_session(:user_return_to) |> redirect(to: destination)
+
+      {:error, :reauthenticate} ->
+        conn
+        |> clear_flash()
+        |> put_flash(:error, "El acceso cambió. Inicia sesión con tu contraseña actual.")
+        |> redirect(to: ~p"/users/log-in")
+    end
   end
 
   @doc "Installs an already rotated database token without creating an unbound login session."
@@ -61,13 +67,17 @@ defmodule JuegamuchachonWeb.UserAuth do
       JuegamuchachonWeb.Endpoint.broadcast(live_socket_id, "disconnect", %{})
     end
 
+    conn |> clear_user_session() |> redirect(to: ~p"/")
+  end
+
+  @doc "Clears this browser after credential revocation, without granting a replacement session."
+  def clear_user_session(conn) do
     conn
     |> renew_session(nil)
     |> delete_resp_cookie(
       JuegamuchachonWeb.CookieConfig.remember_me_cookie(),
       JuegamuchachonWeb.CookieConfig.remember_me_options()
     )
-    |> redirect(to: ~p"/")
   end
 
   @doc """
@@ -140,20 +150,28 @@ defmodule JuegamuchachonWeb.UserAuth do
   # function will clear the session to avoid fixation attacks. See the
   # renew_session function to customize this behaviour.
   defp create_or_extend_session(conn, user, params) do
-    # Explicit authentication replaces this browser's predecessor, never its MFA.
-    if previous = get_session(conn, :user_token) do
-      Juegamuchachon.Games.disconnect_token(previous)
-      Accounts.delete_user_session_token(previous)
-      JuegamuchachonWeb.Endpoint.broadcast(user_session_topic(previous), "disconnect", %{})
+    case Accounts.generate_user_session_token(user) do
+      nil ->
+        {:error, :reauthenticate}
+
+      token ->
+        # Explicit authentication replaces this browser's predecessor, never its MFA.
+        if previous = get_session(conn, :user_token) do
+          Juegamuchachon.Games.disconnect_token(previous)
+          Accounts.delete_user_session_token(previous)
+          JuegamuchachonWeb.Endpoint.broadcast(user_session_topic(previous), "disconnect", %{})
+        end
+
+        remember_me = get_session(conn, :user_remember_me)
+
+        conn =
+          conn
+          |> renew_session(user)
+          |> put_token_in_session(token)
+          |> maybe_write_remember_me_cookie(token, params, remember_me)
+
+        {:ok, conn}
     end
-
-    token = Accounts.generate_user_session_token(user)
-    remember_me = get_session(conn, :user_remember_me)
-
-    conn
-    |> renew_session(user)
-    |> put_token_in_session(token)
-    |> maybe_write_remember_me_cookie(token, params, remember_me)
   end
 
   # Do not renew session if the user is already logged in
@@ -266,7 +284,10 @@ defmodule JuegamuchachonWeb.UserAuth do
     else
       socket =
         socket
-        |> Phoenix.LiveView.put_flash(:error, "Debes iniciar sesión para acceder a esta página.")
+        |> JuegamuchachonWeb.Notices.put_flash(
+          :error,
+          "Debes iniciar sesión para acceder a esta página."
+        )
         |> Phoenix.LiveView.redirect(to: ~p"/users/log-in")
 
       {:halt, socket}
@@ -283,7 +304,7 @@ defmodule JuegamuchachonWeb.UserAuth do
         else
           {:halt,
            socket
-           |> Phoenix.LiveView.put_flash(
+           |> JuegamuchachonWeb.Notices.put_flash(
              :error,
              "Completa y confirma tu cuenta antes de continuar."
            )
@@ -293,7 +314,7 @@ defmodule JuegamuchachonWeb.UserAuth do
       _ ->
         {:halt,
          socket
-         |> Phoenix.LiveView.put_flash(:error, "Confirma tu correo antes de continuar.")
+         |> JuegamuchachonWeb.Notices.put_flash(:error, "Confirma tu correo antes de continuar.")
          |> Phoenix.LiveView.redirect(to: ~p"/users/log-in")}
     end
   end
@@ -311,7 +332,7 @@ defmodule JuegamuchachonWeb.UserAuth do
       true ->
         socket =
           socket
-          |> Phoenix.LiveView.put_flash(
+          |> JuegamuchachonWeb.Notices.put_flash(
             :error,
             "Debes confirmar tu acceso para entrar a esta página."
           )
@@ -367,6 +388,8 @@ defmodule JuegamuchachonWeb.UserAuth do
   end
 
   def require_completed_onboarding(conn, _opts) do
+    conn = JuegamuchachonWeb.AdminAuth.no_store(conn)
+
     if Accounts.User.eligible?(conn.assigns.current_scope.user),
       do: conn,
       else: conn |> redirect(to: ~p"/users/onboarding") |> halt()

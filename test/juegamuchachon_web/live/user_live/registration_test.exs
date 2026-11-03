@@ -33,6 +33,64 @@ defmodule JuegamuchachonWeb.UserLive.RegistrationTest do
       assert result =~ "Crear cuenta"
       assert result =~ "debe incluir @ y no tener espacios"
     end
+
+    test "associates inline errors with the used field and retains its help after correction", %{
+      conn: conn
+    } do
+      {:ok, lv, _html} = live(conn, ~p"/users/register")
+
+      refute has_element?(lv, "#user_username[aria-invalid=true]")
+
+      lv
+      |> element("#registration_form")
+      |> render_change(
+        user: %{
+          "username" => "áéí",
+          "email" => "",
+          "_unused_email" => "",
+          "password" => "",
+          "_unused_password" => "",
+          "accept_terms" => "false",
+          "_unused_accept_terms" => ""
+        }
+      )
+
+      assert has_element?(lv, "#user_username[aria-invalid=true]")
+
+      assert has_element?(
+               lv,
+               "#user_username[aria-describedby='username-help user_username-errors']"
+             )
+
+      assert has_element?(lv, "#user_username-errors", "entre 3 y 20 letras")
+      refute has_element?(lv, "#user_email[aria-invalid=true]")
+      refute has_element?(lv, "#user_email-errors")
+
+      lv
+      |> form("#registration_form", user: %{"username" => "nombre_valido"})
+      |> render_change()
+
+      refute has_element?(lv, "#user_username[aria-invalid=true]")
+      refute has_element?(lv, "#user_username-errors")
+      assert has_element?(lv, "#user_username[aria-describedby='username-help']")
+    end
+
+    test "a missing terms consent is explained beside its checkbox", %{conn: conn} do
+      {:ok, lv, _html} = live(conn, ~p"/users/register")
+
+      lv
+      |> form("#registration_form", user: valid_user_attributes(accept_terms: false))
+      |> render_submit()
+
+      assert has_element?(lv, "#user_accept_terms[aria-invalid=true]")
+
+      assert has_element?(
+               lv,
+               "#user_accept_terms[aria-describedby='user_accept_terms-errors']"
+             )
+
+      assert has_element?(lv, "#user_accept_terms-errors", "aceptar los términos")
+    end
   end
 
   describe "register user" do
@@ -47,13 +105,13 @@ defmodule JuegamuchachonWeb.UserLive.RegistrationTest do
         |> follow_redirect(conn, ~p"/users/log-in")
 
       assert html =~
-               ~r/Enviamos un enlace a .* para confirmar tu cuenta/
+               ~r/Enviamos a .* un enlace para verificar tu correo/
     end
 
     test "renders errors for duplicated email", %{conn: conn} do
       {:ok, lv, _html} = live(conn, ~p"/users/register")
 
-      user = user_fixture(%{email: "test@email.com"})
+      user = unconfirmed_user_fixture(%{email: "test@email.com"})
 
       result =
         lv

@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './support/private';
 import { registerAndConfirm } from './support/player';
 
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
@@ -11,7 +11,7 @@ const ownedEmails: string[] = [];
 test.afterEach(async ({}, info) => {
   for (const error of info.errors) {
     for (const key of ['message', 'stack'] as const) {
-      if (error[key]) error[key] = error[key]!.replace(/(\/users\/log-in\/)[A-Za-z0-9_-]{20,}/g, '$1[redacted]').replace(/(data-(?:csrf|phx-session|phx-static)=")[^"]+/g, '$1[redacted]');
+      if (error[key]) error[key] = error[key]!.replace(/(\/users\/(?:log-in|verify-email|reset-password)\/)[A-Za-z0-9_-]{20,}/g, '$1[redacted]').replace(/(data-(?:csrf|phx-session|phx-static)=")[^"]+/g, '$1[redacted]');
     }
   }
   if (ownedRoom) {
@@ -49,7 +49,7 @@ async function fundedPlayer(page: Page, prefix: string) {
   await page.goto('/saldo');
   await page.locator('#recharge-amount').fill('100,00');
   await page.getByRole('button', { name: 'Recarga simulada gratuita', exact: true }).click();
-  await expect(page.locator('#available-balance')).toContainText('Bs 100,00');
+  await expect(page.locator('#available-balance')).toHaveText('100 chapitas');
 }
 async function enter(page: Page, id: string) {
   await page.goto(`/salas/${id}`);
@@ -74,13 +74,13 @@ test('real room sockets honor tab ownership, abandoned admission leases and read
   await tab.goto(`/salas/${id}`);
   await expect(tab.locator('#room-ready-status')).toHaveText('Listo');
   await page.close();
-  await expect(tab.locator('#room-reserved')).toContainText('Bs 10,00');
+  await expect(tab.locator('#room-reserved')).toHaveText('10 chapitas');
   await expect(tab.getByRole('button', { name: 'Salir y liberar reserva', exact: true })).toBeVisible();
   await tab.close();
 
   const owner = await tab.context().newPage();
   await owner.goto('/saldo');
-  await expect(owner.locator('#reserved-balance')).toContainText('Bs 0,00');
+  await expect(owner.locator('#reserved-balance')).toHaveText('0 chapitas');
   // An ordinary HTTP client may accept the quoted offer and vanish before any room socket.
   const csrf = await owner.locator('meta[name="csrf-token"]').getAttribute('content');
   const offered = await owner.request.get(`/salas/${id}`);
@@ -88,8 +88,8 @@ test('real room sockets honor tab ownership, abandoned admission leases and read
   expect((await offered.text()).includes('180 segundos')).toBe(true);
   const abandoned = await owner.request.post(`/salas/${id}/entrar`, { form: { _csrf_token: csrf!, 'join[operation_id]': randomUUID(), 'join[quote_id]': id } });
   expect(abandoned.status()).toBe(200);
-  await expect(owner.locator('#reserved-balance')).toContainText('Bs 10,00');
-  await expect(owner.locator('#reserved-balance')).toContainText('Bs 0,00', { timeout: 40_000 });
+  await expect(owner.locator('#reserved-balance')).toHaveText('10 chapitas');
+  await expect(owner.locator('#reserved-balance')).toHaveText('0 chapitas', { timeout: 40_000 });
 
   await enter(owner, id);
   await expect(owner.locator('#room-ready-status')).toHaveText('Sin marcar Listo');
@@ -108,12 +108,12 @@ test('real room sockets honor tab ownership, abandoned admission leases and read
     await expect(second.locator('#match-started')).toContainText('Partida iniciada');
     await expect(owner.locator('#match-started')).toContainText('Partida iniciada');
     await expect(owner.locator('#match-roster-size')).toContainText('2');
-    await expect(owner.locator('#room-reserved')).toContainText('Bs 0,00');
+    await expect(owner.locator('#room-reserved')).toHaveText('0 chapitas');
     await owner.close();
     const reconnect = await tab.context().newPage();
     await reconnect.goto(`/salas/${id}`);
     await expect(reconnect.locator('#match-started')).toContainText('Partida iniciada');
-    await expect(reconnect.locator('#room-available')).toContainText('Bs 90,00');
+    await expect(reconnect.locator('#room-available')).toHaveText('90 chapitas');
     await expect(reconnect.locator('#room-ready')).toHaveCount(0);
     expect(errors).toEqual([]);
   } finally { await secondContext.close(); }

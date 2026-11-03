@@ -132,7 +132,7 @@ def main():
     assert health["revision"] == sys.argv[2], "The target is not running the tested source revision."
     code, _, catalog = fetch("/")
     assert code == 200
-    for text in ["Catálogo de juegos", "Juego personalizado", "Saldo de prueba", "No disponible"]:
+    for text in ["Catálogo de juegos", "Juego personalizado", "Chapitas de prueba", "No disponible"]:
         assert text in catalog, "Expected Spanish simulation-only catalog."
     assets = Assets()
     assets.feed(catalog)
@@ -143,8 +143,9 @@ def main():
 
     code, headers, registration = fetch("/users/register")
     assert code == 200
-    for text in ["Crear cuenta", "Acepto los términos", "Declaro que tengo 18 años o más"]:
+    for text in ["Crear cuenta", "Acepto los términos", "Leer términos de uso"]:
         assert text in registration
+    assert "Declaro que tengo 18 años o más" not in registration
     cookies = SimpleCookie()
     for header in headers.get_all("Set-Cookie", []):
         cookies.load(header)
@@ -155,7 +156,7 @@ def main():
     assert settings_code == 302 and settings_headers["Location"] == "/users/log-in"
     admin_code, admin_headers, _ = fetch("/admin")
     assert admin_code == 302 and admin_headers["Location"] == "/users/log-in"
-    assert fetch("/users/log-in/enlace-invalido")[0] == 302
+    assert fetch("/users/log-in/enlace-invalido")[0] == 404
     assert fetch("/dev/mailbox")[0] == 404, "Development mailbox must be absent from releases."
 
     host = urllib.parse.urlparse(base).hostname

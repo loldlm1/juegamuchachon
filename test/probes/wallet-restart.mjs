@@ -59,37 +59,49 @@ try {
   const page = await context.newPage();
   phase = 'normal registration and confirmation';
   const email = `wallet-restart-${randomUUID()}@example.test`;
+  const password = 'synthetic restart password 2026';
   await page.goto('/users/register');
   await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
+  await page.getByLabel('Nombre de usuario', { exact: true }).fill(`player_${randomUUID().replaceAll('-', '').slice(0, 13)}`);
   await page.getByLabel('Correo electrónico', { exact: true }).fill(email);
+  await page.getByLabel('Contraseña', { exact: true }).fill(password);
   await page.getByLabel('Acepto los términos', { exact: true }).check();
-  await page.getByLabel('Declaro que tengo 18 años o más', { exact: true }).check();
   await page.getByRole('button', { name: 'Crear cuenta', exact: true }).click();
   await expect(page).toHaveURL(/\/users\/log-in$/);
   const inbox = await context.newPage();
   await inbox.goto('/dev/mailbox');
   await expect(inbox.locator('#email-details__to')).toContainText(email);
-  const link = await inbox.locator('#text-body-content a[href*="/users/log-in/"]').first().getAttribute('href');
+  const proof = await inbox.locator('#text-body-content a[href*="/users/verify-email/"]').first().getAttribute('href');
   await inbox.close();
-  await page.goto(new URL(link).pathname);
   await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-  await page.locator('#confirmation_form').getByRole('button').last().click();
+  const login = page.locator('#login_form_password');
+  await login.getByLabel('Usuario o correo', { exact: true }).fill(email);
+  await login.getByLabel('Contraseña', { exact: true }).fill(password);
+  await login.getByRole('button', { name: 'Iniciar sesión', exact: true }).click();
   await expect(page.locator('a[href="/users/settings"]')).toBeVisible();
+  await page.goto(new URL(proof).pathname);
+  await page.locator('#email_verification_form').getByRole('button').click();
+  await expect(page).toHaveURL(/\/users\/verification$/);
   await page.goto('/saldo');
   phase = 'normal free recharge';
-  await expect(page.locator('#available-balance')).toHaveText('Bs 0,00');
-  const operationId = await page.locator('[name="recharge[operation_id]"]').inputValue();
-  await page.getByLabel('Importe en Bs').fill('12,34');
-  await page.getByRole('button', { name: 'Recarga simulada gratuita', exact: true }).click();
-  await expect(page.locator('#available-balance')).toHaveText('Bs 12,34');
-  await expect(page.locator('#reserved-balance')).toHaveText('Bs 0,00');
+  await expect(page.locator('#available-balance')).toHaveText('0 chapitas');
+  await page.locator('#recharge-form').getByLabel('Importe en chapitas').fill('12,34');
+  const [acceptedRequest] = await Promise.all([
+    page.waitForRequest(request => request.method() === 'POST' && new URL(request.url()).pathname === '/saldo/recargas'),
+    page.getByRole('button', { name: 'Recarga simulada gratuita', exact: true }).click(),
+  ]);
+  const operationId = new URLSearchParams(acceptedRequest.postData() || '').get('recharge[operation_id]');
+  if (!operationId) throw new Error('accepted_recharge_identity_missing');
+  await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
+  await expect(page.locator('#reserved-balance')).toHaveText('0 chapitas');
 
   await stopBackend();
   phase = 'backend restart and persisted balance';
   const restartedPid = await startBackend();
   expect(restartedPid).not.toBe(originalPid);
   await page.goto('/saldo');
-  await expect(page.locator('#available-balance')).toHaveText('Bs 12,34');
+  await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
+  phase = 'persisted accepted operation identity';
   await expect(page.getByText(operationId, { exact: true })).toBeVisible();
 
   const csrf = await page.locator('meta[name="csrf-token"]').getAttribute('content');
@@ -99,21 +111,25 @@ try {
   });
   expect(retry.status()).toBe(200);
   await page.goto('/saldo');
-  await expect(page.locator('#available-balance')).toHaveText('Bs 12,34');
-  await expect(page.getByText('Recarga simulada', { exact: true })).toHaveCount(1);
-  await page.getByLabel('Importe en Bs').fill('1,001');
+  await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
+  phase = 'single accepted recharge in movement history';
+  await expect(page.getByRole('region', { name: 'Movimientos de saldo' }).getByText('Recarga simulada', { exact: true })).toHaveCount(1);
+  phase = 'invalid precision rejection';
+  await page.locator('#recharge-form').getByLabel('Importe en chapitas').fill('1,001');
   await page.getByRole('button', { name: 'Recarga simulada gratuita', exact: true }).click();
   await expect(page.locator('#flash-error')).toContainText('Importe inválido');
-  await expect(page.locator('#available-balance')).toHaveText('Bs 12,34');
+  await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
   console.log(JSON.stringify({ result: 'passed', backend_restarted: true, persisted_minor: 1234, reserved_minor: 0, retry_effects: 1, invalid_amount_rejected: true }));
 } catch (error) {
-  // Browser diagnostics can contain emailed token URLs. Keep raw output private.
-  writeFileSync(join(directory, 'failure.txt'), String(error.stack || error), { mode: 0o600 });
+  // Keep the phase and exit status without retaining credential-bearing browser errors.
+  writeFileSync(join(directory, 'failure.txt'), `Probe phase: ${phase}\nLocation: ${String(error.stack || '').match(/wallet-restart\.mjs:\d+:\d+/)?.[0] || 'unknown'}\nFailure details withheld because browser errors may contain credentials or private DOM.`, { mode: 0o600 });
   console.error(`Wallet restart probe failed during ${phase}. Private diagnostics: ${directory}`);
   process.exitCode = 1;
 } finally {
-  await browser?.close();
-  await stopBackend();
-  closeSync(log);
-  rmSync(buildPath, { recursive: true, force: true });
+  let cleanupFailed = false;
+  try { await browser?.close(); } catch { cleanupFailed = true; }
+  try { await stopBackend(); } catch { cleanupFailed = true; }
+  try { closeSync(log); } catch { cleanupFailed = true; }
+  try { rmSync(buildPath, { recursive: true, force: true }); } catch { cleanupFailed = true; }
+  if (cleanupFailed) { console.error('Owned wallet probe cleanup failed.'); process.exitCode = 1; }
 }

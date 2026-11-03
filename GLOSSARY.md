@@ -24,9 +24,25 @@ _Avoid_: Juego, sala (como sinónimos de partida)
 Un participante automatizado controlado por la plataforma para entrenar sin dinero real. Nunca es elegible para una partida con dinero.
 _Avoid_: Jugador humano, rival humano (para referirse a un bot)
 
+**Chapita**:
+La unidad de crédito con la que se expresan los saldos, las entradas y los premios de la plataforma.
+_Avoid_: Bs, bolívares (como nombre de la unidad de juego)
+
+**Chapita comprada**:
+Un crédito adquirido con bolívares y canjeable por bolívares, con una equivalencia de un bolívar por chapita. Se distingue de una chapita de prueba, que no tiene valor monetario.
+_Avoid_: Chapita de prueba, saldo gratuito
+
+**Chapita de prueba**:
+Un crédito ficticio y gratuito para probar la plataforma, sin valor monetario. No puede comprarse, canjearse ni convertirse posteriormente en chapitas con valor monetario o en bolívares reales.
+_Avoid_: Chapita comprada, dinero real
+
 **Saldo de prueba**:
-Un importe ficticio y gratuito para probar la plataforma, sin valor monetario. No puede comprarse, canjearse, retirarse como dinero real ni convertirse posteriormente en bolívares reales.
+Un saldo de chapitas de prueba, ficticio y gratuito, sin valor monetario. No puede comprarse, canjearse, retirarse como dinero real ni convertirse posteriormente en bolívares reales.
 _Avoid_: Dinero real, saldo retirable (como sinónimos de saldo de prueba)
+
+**Nombre de usuario**:
+El identificador público único de un jugador, visible en partidas y rankings.
+_Avoid_: Correo electrónico, identificador interno (como nombre público del jugador)
 
 **Entrada**:
 El aporte exigido para participar en una partida según sus reglas publicadas. En la versión inicial se utiliza exclusivamente saldo de prueba.
@@ -43,6 +59,10 @@ _Avoid_: Beneficio neto (como sinónimo de premio)
 **Beneficio neto de una partida**:
 La diferencia entre el premio recibido y la entrada aportada para esa partida. Es positivo únicamente si el premio supera la entrada.
 _Avoid_: Premio, importe retirado (como sinónimos de beneficio neto de una partida)
+
+**Ranking de ganancias**:
+Una clasificación de jugadores por la suma de sus beneficios netos de partidas, sin contar recargas ni retiros. La posición refleja los resultados de juego, no el saldo disponible de la cuenta.
+_Avoid_: Ranking de saldo, ranking de premios (como sinónimos de ranking de ganancias)
 
 **Reserva de entrada**:
 La parte del saldo apartada temporalmente para participar en una partida que todavía no ha comenzado. Mientras está reservada no está disponible para otra operación.

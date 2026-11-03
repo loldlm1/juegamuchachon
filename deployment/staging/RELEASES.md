@@ -2,7 +2,7 @@
 
 The complete-core rehearsal baseline A2 was built off-host from `c7b6fba30688a69eee1466e30ef5d04381f319c3`, a descendant of accepted core `1849c2d5c05f9e1fa82e2974ec02a5aea7127bd3` with only migration-manifest tooling corrections. Its immutable OCI manifest/image ID is `sha256:28aa44c40ffed07c5471d8ac20bdf14dddc5ef8b234e36914c6b853651178c42`, config digest `sha256:6add004e15c46eaa962a3dc94e3fd3748e8b733bef3354a6fb5324dfdce86bc0`, and sixteen-migration schema fingerprint `d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd`. This documentation checkpoint changes no executable application/configuration or migration; it records build identity, not a claim of completed image compatibility or staging acceptance.
 
-These tools are staging-only preparation. T17 acceptance still requires actual A → B → A, trusted HTTPS, owner MFA, latest financial data, interruption timing and cleanup on the target. No production operation, VPS build, registry publication, distribution port or daily job is enabled.
+These tools are staging-only preparation. The historical same-policy T17 acceptance required actual A → B → A, trusted HTTPS, owner MFA, latest financial data, interruption timing and cleanup on the target. No production operation, VPS build, registry publication, distribution port or daily job is enabled. Spec27 uses the forward-only transition below; historical A → B → A receipts cannot admit this release.
 
 ## Build and admit off-host
 
@@ -22,13 +22,45 @@ Admission verifies clean committed source, accepted ancestry, exact migration fi
 
 Issue #26 introduces one explicitly reviewed exception: the pending-owner declaration expansion, pinned by migration filename, contents and the original sixteen-migration schema in `release.py`. Use `--pending-owner-expansion` only after actual retained-old → new → retained-old image rehearsals prove authentication/MFA, financial replay and data preservation with the expanded schema. Supply the exact `migration_expansion` object in the evidence; include every retained identity (at most four artifacts). The resulting format-two contract permits retained images on the original or reviewed expanded schema and requires the new image's full expanded schema. It rejects changed old migrations, unrelated additions and implicit mismatch overrides. Install the matching reviewed operator and contract together under the existing release lock, preserving state, data and keys. An image rollback keeps the expansion; it does not run the migration down or invent consent for a pending owner.
 
+
+## Spec27 forward-only admission
+
+Spec27 changes genuine mailbox proof, terms-only consent and highest-score payout contracts. An old binary must not run against these policies/data even when it can read the SQL schema. Format three admits only `spec27_accounts_and_payouts_forward_v1`: the exact seventeen-migration base `371707b07d6370f55617e813cbafbe4ba50c1027e3e3920b993b153f42c4d466`, five filename/content-pinned additions in `SPEC27_FORWARD`, and final twenty-two-migration schema `86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0`. New/repair sources must descend from unchanged review baseline `b5bc1a71aa07b14b25e27c3c21aa9a723c643c8c`.
+
+Only the three exact historical source/image/config/schema tuples recorded for `1c2fb9c`, `ca74d41` and `22ad261` may bypass that ancestry test. They are retention records, never executable candidates. Their committed migration hashes and full supplied manifests are still validated. The selected transition predecessor is specifically `1c2fb9cb1205faafeb9d2952ce34906c2ff7228d`; another old selection is refused. Inventory actual state and all images first. Preserve `state.json`, historical known-good facts and private keys; never reset state or lower the baseline to the historical branches' common ancestor.
+
+Build the final clean committed artifact off-host. Rehearse the actual predecessor image → actual new image on owned synthetic fake-mail data, preserving account/password/MFA/recovery/session facts, legacy/pending account shapes, exact old payout receipts and financial operation identities. Migrate without a second running application, exercise the new normal account/financial workflows and restart, and prove historical start/rollback/restore rejection. Do not execute an unsafe old image after migration. These local tests do not prove genuine mailbox receipt or authorize target actions.
+
+The redacted evidence JSON is itself the detailed report. It must contain `environment: "staging"`, the exact `SPEC27_FORWARD` object as `transition`, and `artifacts` in manifest argument order using `artifact_identity`: `source_revision`, `docker_image_id`, `image_config_digest`, `schema_sha256`, `archive_sha256`, `archive_bytes`. For each nonhistorical target in that order, `rehearsals` contains its full `predecessor` and `target` identities, nonempty redacted `measurements`, and these boolean checks only: `old_auth_mfa`, `migration_data`, `new_auth_mfa`, `financial_replay`, `restart`, `old_execution_denied`. Mark a check true only from actual successful phase evidence. A repair artifact needs its own matching actual-image rehearsal. Admission hashes the entire report and verifies the supplied results; it does not generate them.
+
+```sh
+python3 deployment/staging/compatibility.py --spec27-forward \
+  --floor b5bc1a71aa07b14b25e27c3c21aa9a723c643c8c \
+  --evidence ACTUAL_FORWARD_REPORT.json --output /tmp/compatibility.json \
+  PREDECESSOR_MANIFEST.json RETAINED_MANIFEST_1.json RETAINED_MANIFEST_2.json FINAL_MANIFEST.json
+```
+
+The two-to-four-artifact bound remains. Install this reviewed operator and its exact contract together under the existing release lock in the separately approved stopped/drained target window. Installing format three durably excludes historical execution immediately, including before any migration. Do not revert to an old contract/operator to recover; that would remove the policy boundary. Normal `start`, `rollback`, `image` (default and explicit pinned ID), `confirm`, and defensive backend startup all enforce it.
+
+A migration/start/health failure keeps the new selection unconfirmed. Successful guarded abort records `stopped_forward_failure`; failed abort records `failed_active_state_unknown`. A crash after durable selection may leave `awaiting_verification`. Re-inventory the actual immutable container and database. `stop` can handle an unhealthy selected unconfirmed process by identity without pretending its health passed. Closed admissions, terminal room/match/participant accounting, restricted database role and the held settings gate remain mandatory. Unknown state is not successful execution. A later restart of an already known-good forward image preserves that historical fact: successful guarded abort records `stopped_forward_failure`, failed abort records `startup_state_unknown`, and ordinary `start` retries only after the process is stopped and the full schema passes its guard.
+
+For the stopped, unconfirmed forward selection, only the original seventeen versions plus an ordered prefix of the five reviewed additions may be drained and resumed. Holes, extra versions and missing base versions are rejected. `activate` without a candidate resumes that same admitted selection after rechecking identity and drain; it never retires itself or starts historical code. All twenty-two versions are required before application startup/health acceptance. Known-good normal restarts require the full schema. File/rename/directory-sync failure prevents migration from starting without durable new selection.
+
+```sh
+/opt/juegamuchachon/staging/manage.sh status
+/opt/juegamuchachon/staging/manage.sh stop       # guarded recovery; failure remains explicit
+/opt/juegamuchachon/staging/manage.sh activate   # retry the selected unconfirmed forward artifact
+```
+
+If the same artifact cannot recover, leave it safely stopped. After scoped retirement cleanup, prepare a new reviewed contract admitting existing retained records and one independently rehearsed repair artifact within the four-artifact limit. Install under the same lock, then use normal `import` and `activate`. Import refuses a running/unconfirmed selection until a guarded `stop` has established the stopped phase. Confirm only after actual target checks. This is a fix-forward route, not an image rollback or data restoration result.
+
 ## Install and select
 
 Install `release.py` beside `manage.sh`, Compose, Caddy, initializer and `proxy_context.py` in `/opt/juegamuchachon/staging`. Install the admitted `compatibility.json` root-owned 0600. Create root-owned 0700 `incoming/` and `/var/lib/juegamuchachon/staging/releases`. Preserve private environment keys, exact proxy context, PostgreSQL, certificates and latest backup; do not regenerate them.
 
 The atomic root-owned `releases/state.json` is the sole image-selection authority. Caller `APP_IMAGE`, `COMPOSE_*`, remote Docker context and old `release.env` cannot select another image/project. Docker is explicitly local. A legacy app must already be stopped before initial managed activation; no old image becomes fallback automatically.
 
-The restore clone uses this same authority. `release.py image` emits only the exact verified current image; optional `image sha256:...` validates a pinned retained known-good identity. Restore `prepare` captures current identity in a private clone `selection.env`, and `start` revalidates it. A stage switch cannot silently make the clone boot legacy `release.env`; unknown/evicted images fail. Stop/status/remove only use the pinned lexical identity and never start another app.
+The restore clone uses this same authority. `release.py image` emits only the exact verified current image; optional `image sha256:...` validates a pinned retained known-good identity that the installed contract still permits to execute. Restore `prepare` captures current identity in a private clone `selection.env`, and `start` revalidates it. A stage switch cannot silently make the clone boot legacy `release.env`; unknown/evicted images and spec27 historical images fail before clone migration or app startup. Stop/status/remove only use the pinned lexical identity and never start another app.
 
 The pending trusted-proxy topology transition remains a separately reviewed stopped-app operation. Inspect actual Docker networks/routes before selecting the persistent exact gateway/subnet. There is no default CIDR or automatic conflicting-network recreation. Final target acceptance must check configured/actual/pinned gateway agreement and real HTTPS/socket forwarding-header forgery with unchanged quotas; local source tests are insufficient.
 
@@ -57,7 +89,7 @@ After selecting B, independently verify trusted HTTPS/access, accounts/MFA, late
 /opt/juegamuchachon/staging/manage.sh rollback KNOWN_GOOD_A_SOURCE_REVISION
 ```
 
-Rollback admits only retained known-good A with the same migration contract and uses the same gate-held drain. Check A against newest B-era auth/financial data, record last successful old health to first successful new health, and confirm actual target verification again. An unhealthy candidate preserves the prior known-good selection/artifact without claiming it is running. If safe candidate abort cannot be established, status remains explicitly failed/unknown rather than a false rollback success.
+For the historical format-one/two contracts, rollback admits only retained known-good A with the same migration contract and uses the same gate-held drain. Check A against newest B-era auth/financial data, record last successful old health to first successful new health, and confirm actual target verification again. Under those historical contracts an unhealthy candidate preserves the prior known-good selection/artifact without claiming it is running. Format three instead preserves the new unconfirmed forward selection as described above. If safe candidate abort cannot be established, status remains explicitly failed/unknown rather than a false rollback success.
 
 ## Retention and unused state
 

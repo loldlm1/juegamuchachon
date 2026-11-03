@@ -44,15 +44,22 @@ async function stop(crash=false){
 }
 async function register(page,index){
   const email=`recovery-${run}-${index}@example.test`;emails.push(email);
+  const password='synthetic restart password 2026';
   await page.goto('/users/register');await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
+  await page.getByLabel('Nombre de usuario',{exact:true}).fill(`player_${randomUUID().replaceAll('-', '').slice(0, 13)}`);
   await page.getByLabel('Correo electrónico',{exact:true}).fill(email);
-  await page.getByLabel('Acepto los términos',{exact:true}).check();await page.getByLabel('Declaro que tengo 18 años o más',{exact:true}).check();
+  await page.getByLabel('Contraseña',{exact:true}).fill(password);
+  await page.getByLabel('Acepto los términos',{exact:true}).check();
   await page.getByRole('button',{name:'Crear cuenta',exact:true}).click();await expect(page).toHaveURL(/\/users\/log-in$/);
   const inbox=await page.context().newPage();await inbox.goto('/dev/mailbox');await expect(inbox.locator('#email-details__to')).toContainText(email);
-  const link=await inbox.locator('#text-body-content a[href*="/users/log-in/"]').first().getAttribute('href');await inbox.close();
-  await page.goto(new URL(link).pathname);await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-  await page.locator('#confirmation_form').getByRole('button').first().click();await expect(page.locator('a[href="/users/settings"]')).toBeVisible();
-  await page.goto('/saldo');await page.locator('#recharge-amount').fill('100,00');await page.getByRole('button',{name:'Recarga simulada gratuita',exact:true}).click();await expect(page.locator('#available-balance')).toHaveText('Bs 100,00');
+  const proof=await inbox.locator('#text-body-content a[href*="/users/verify-email/"]').first().getAttribute('href');await inbox.close();
+  await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
+  const login=page.locator('#login_form_password');
+  await login.getByLabel('Usuario o correo',{exact:true}).fill(email);
+  await login.getByLabel('Contraseña',{exact:true}).fill(password);
+  await login.getByRole('button',{name:'Iniciar sesión',exact:true}).click();await expect(page.locator('a[href="/users/settings"]')).toBeVisible();
+  await page.goto(new URL(proof).pathname);await page.locator('#email_verification_form').getByRole('button').click();await expect(page).toHaveURL(/\/users\/verification$/);
+  await page.goto('/saldo');await page.locator('#recharge-amount').fill('100,00');await page.getByRole('button',{name:'Recarga simulada gratuita',exact:true}).click();await expect(page.locator('#available-balance')).toHaveText('100 chapitas');
 }
 function openRoom(short=false){
   const r=operator(`{:ok,_}=Juegamuchachon.Rooms.configure_fixture(%{max_players: 2, max_active_rooms: 2, entry_minor: 1000, fee_basis_points: 1500, rules_version: "${short?'fixture-rules-short-v1':'fixture-rules-v1'}"}); {:ok,r}=Juegamuchachon.Rooms.open_fixture_room(); IO.puts("RECOVERY_JSON:"<>Jason.encode!(%{id: r.id}))`);roomIds.push(r.id);return r.id;
@@ -69,19 +76,26 @@ try{
   await pages[0].goto(`/partidas/${failedId}`);await expect(pages[0].locator('#authoritative-game')).toHaveAttribute('data-status','running');
   expect(snapshot().find(m=>m.id===failedId).status).toBe('running');
   await stop(true);phase='actual VM crash and automatic full refund';expect(await start()).not.toBe(firstPid);
-  for(const p of pages.slice(0,2)){await p.goto(`/partidas/${failedId}/resultado`);await expect(p.locator('#match-result')).toHaveAttribute('data-status','refunded',{timeout:15000});await expect(p.locator('#match-refund')).toHaveText('Bs 10,00');await expect(p.locator('#match-net')).toHaveText('Bs 0,00');await expect(p.locator('#match-fee')).toHaveText('0,00% · Bs 0,00');}
-  for(const p of pages){await p.goto('/saldo');await expect(p.locator('#available-balance')).toHaveText('Bs 100,00');await expect(p.locator('#reserved-balance')).toHaveText('Bs 0,00');}
+  for(const p of pages.slice(0,2)){await p.goto(`/partidas/${failedId}/resultado`);await expect(p.locator('#match-result')).toHaveAttribute('data-status','refunded',{timeout:15000});await expect(p.locator('#match-refund')).toHaveText('10 chapitas');await expect(p.locator('#match-net')).toHaveText('0 chapitas');await expect(p.locator('#match-fee')).toHaveText('0,00% · 0 chapitas');}
+  for(const p of pages){await p.goto('/saldo');await expect(p.locator('#available-balance')).toHaveText('100 chapitas');await expect(p.locator('#reserved-balance')).toHaveText('0 chapitas');}
   const refunded=snapshot().find(m=>m.id===failedId);expect(refunded.outcome).toBeNull();expect(refunded.receipt.decision).toBe('refunded');
   await stop();phase='saved valid outcome without background settlement';await start({pending:true});
   const finite=openRoom(true);await enter(pages[0],finite);await enter(pages[1],finite);const savedId=await match(pages[0]);
   await pages[0].goto(`/partidas/${savedId}/resultado`);await expect.poll(async()=>{await pages[0].reload();return pages[0].locator('#match-result').getAttribute('data-status');},{timeout:20000,intervals:[1000]}).toBe('pending_settlement');
   const saved=snapshot().find(m=>m.id===savedId);expect(saved.receipt).toBeNull();expect(saved.outcome).not.toBeNull();
   await stop(true);phase='saved outcome survives real VM crash and settles once';await start();
-  for(const p of pages.slice(0,2)){await p.goto(`/partidas/${savedId}/resultado`);await expect(p.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:15000});await expect(p.locator('#match-prize')).toHaveText('Bs 8,50');await expect(p.locator('#match-net')).toHaveText('Bs -1,50');}
+  for(const p of pages.slice(0,2)){await p.goto(`/partidas/${savedId}/resultado`);await expect(p.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:15000});await expect(p.locator('#match-prize')).toHaveText('8,50 chapitas');await expect(p.locator('#match-net')).toHaveText('-1,50 chapitas');}
   const settled=snapshot().find(m=>m.id===savedId);expect(settled.outcome).toEqual(saved.outcome);expect(settled.instance).toBe(saved.instance);expect(settled.receipt.decision).toBe('settled');
   await stop(true);phase='repeated whole VM recovery preserves both terminal decisions';await start();expect(snapshot().find(m=>m.id===savedId)).toEqual(settled);expect(snapshot().find(m=>m.id===failedId)).toEqual(refunded);
-  for(const p of pages.slice(0,2)){await p.goto('/saldo');await expect(p.locator('#available-balance')).toHaveText('Bs 98,50');await expect(p.locator('#reserved-balance')).toHaveText('Bs 0,00');await expect(p.locator('li').filter({hasText:'Reembolso de entrada'})).toHaveCount(1);await expect(p.locator('li').filter({hasText:'Liquidación de entrada'})).toHaveCount(1);}
+  for(const p of pages.slice(0,2)){await p.goto('/saldo');await expect(p.locator('#available-balance')).toHaveText('98,50 chapitas');await expect(p.locator('#reserved-balance')).toHaveText('0 chapitas');await expect(p.locator('li').filter({hasText:'Reembolso de entrada'})).toHaveCount(1);await expect(p.locator('li').filter({hasText:'Liquidación de entrada'})).toHaveCount(1);}
   const result=operator(`import Ecto.Query; alias Juegamuchachon.{Repo,Wallets}; emails=Jason.decode!(System.fetch_env!("PROBE_EMAILS")); ids=Repo.all(from u in Juegamuchachon.Accounts.User,where: u.email in ^emails,select: u.id); ws=Repo.all(from w in Wallets.Wallet,where: w.user_id in ^ids); ops=Repo.all(from o in Wallets.Operation,where: o.user_id in ^ids); es=Repo.all(from e in Wallets.Entry,where: e.operation_id in ^Enum.map(ops,& &1.id)); true=Enum.all?(Enum.group_by(es,& &1.operation_id),fn {_,xs}->Enum.sum(Enum.map(xs,& &1.delta_minor))==0 end); true=Enum.all?(ws,&(&1.reserved_minor==0 and &1.incoming_capacity_minor==0)); house=Enum.sum(for e<-es,e.account=="system:test_house_fee",do: e.delta_minor); true=house==300; true=Enum.sum(Enum.map(ws,& &1.available_minor))+house==30000; true=Enum.count(ops,&(&1.kind=="match_refund"))==2; true=Enum.count(ops,&(&1.kind=="match_settlement"))==2; IO.puts("RECOVERY_JSON:"<>Jason.encode!(%{ok: true,refunded_entries: 2,settled_entries: 2,house_minor: house,pot_minor: Enum.sum(for e<-es,String.ends_with?(e.account,":pot"),do: e.delta_minor),reserved_minor: 0,incoming_minor: 0}))`);
   expect(result.pot_minor).toBe(0);console.log(JSON.stringify({...result,actual_vm_crashes:3,waiting_reservation_released:true,saved_outcome_preserved:true,terminal_decisions_unchanged:true}));
-}catch(error){writeFileSync(join(directory,'failure.txt'),String(error.stack||error),{mode:0o600});console.error(`Match restart probe failed during ${phase}. Private diagnostics: ${directory}`);process.exitCode=1;}
-finally{await browser?.close();await stop();closeSync(log);try{execFileSync('bin/e2e-mix',['ecto.drop','--force'],{env,stdio:['ignore','pipe','pipe'],timeout:60000});}catch{console.error('Owned disposable recovery database cleanup failed.');process.exitCode=1;}}
+}catch(error){writeFileSync(join(directory,'failure.txt'),`Probe phase: ${phase}\nFailure details withheld because browser errors may contain credentials or private DOM.`,{mode:0o600});console.error(`Match restart probe failed during ${phase}. Private diagnostics: ${directory}`);process.exitCode=1;}
+finally{
+  let cleanupFailed=false;
+  try{await browser?.close();}catch{cleanupFailed=true;}
+  try{await stop();}catch{cleanupFailed=true;}
+  try{closeSync(log);}catch{cleanupFailed=true;}
+  try{execFileSync('bin/e2e-mix',['ecto.drop','--force'],{env,stdio:['ignore','pipe','pipe'],timeout:60000});}catch{cleanupFailed=true;}
+  if(cleanupFailed){console.error('Owned disposable recovery probe cleanup failed.');process.exitCode=1;}
+}

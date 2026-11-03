@@ -77,18 +77,18 @@ try{
   report.checks.normal_registration_terms_confirmation_password_mfa=true;
   await ownership();await configure(primary.pages[0]);
   await fund(primary.pages[1]);await fund(primary.pages[2]);await fund(auxiliary.pages[1]);
-  for(const page of [primary.pages[1],primary.pages[2],auxiliary.pages[1]])await expect(page.locator('#available-balance')).toContainText('Bs 100,00');
+  for(const page of [primary.pages[1],primary.pages[2],auxiliary.pages[1]])await expect(page.locator('#available-balance')).toHaveText('100 chapitas');
 
   setPhase('practice');
   const practice=auxiliary.pages[1];await practice.goto('/practica/integracion');await practice.locator('#practice-start').click();await expect(practice.locator('#local-practice')).toHaveAttribute('data-status','running');
   await practice.locator('#practice-input').click();await expect(practice.locator('#practice-state')).toContainText('Jugador: 1');await practice.locator('#practice-fail').click();await expect(practice.locator('#local-practice')).toHaveAttribute('data-status','error');
-  await practice.locator('#practice-reset').click();await expect(practice.locator('#local-practice')).toHaveAttribute('data-status','completed');await practice.goto('/saldo');await expect(practice.locator('#available-balance')).toContainText('Bs 100,00');report.checks.local_practice_error_reset_no_financial_effect=true;
+  await practice.locator('#practice-reset').click();await expect(practice.locator('#local-practice')).toHaveAttribute('data-status','completed');await practice.goto('/saldo');await expect(practice.locator('#available-balance')).toHaveText('100 chapitas');report.checks.local_practice_error_reset_no_financial_effect=true;
 
   setPhase('future_policy_and_readiness');
   const waiting=await open(primary),one=primary.pages[1],two=primary.pages[2],owner=primary.pages[0];await enter(one,waiting);await one.locator('#room-ready').click();await expect(one.locator('#room-ready-status')).toContainText('Listo');await expect(one.locator('#match-started')).toHaveCount(0);
-  const tab=await primary.contexts[1].newPage();observe(tab);await tab.goto(`/salas/${waiting}`);await waitConnected(tab);await expect(tab.locator('#room-ready-status')).toContainText('Listo');await tab.close();await expect(one.locator('#room-reserved')).toContainText('Bs 10,00');
-  await configure(owner,{seats:4,rules:'fixture-rules-v1'});await expect(one.getByRole('main')).toContainText('mínimo 2, máximo 2');await expect(one.getByRole('main')).toContainText('fixture-rules-short-v1');
-  await configure(owner,{competition:false,practice:false});await expect(one.locator('#room-reserved')).toContainText('Bs 0,00');
+  const tab=await primary.contexts[1].newPage();observe(tab);await tab.goto(`/salas/${waiting}`);await waitConnected(tab);await expect(tab.locator('#room-ready-status')).toContainText('Listo');await tab.close();await expect(one.locator('#room-reserved')).toHaveText('10 chapitas');
+  await configure(owner,{seats:4,rules:'fixture-rules-v1'});await expect(one.getByRole('main')).toContainText('mínimo 2, máximo 2');await expect(one.getByRole('main')).toContainText('Duración: 10 segundos');
+  await configure(owner,{competition:false,practice:false});await expect(one.locator('#room-reserved')).toHaveText('0 chapitas');
   await configure(owner);report.checks.future_quotes_modes_ready_multitab=true;
 
   setPhase('normal_settlement');
@@ -97,22 +97,23 @@ try{
   await expect(one.locator('#open-game')).toBeVisible();const gamePath=await one.locator('#open-game').getAttribute('href'),settledId=gamePath.split('/').pop();
   await one.goto(gamePath);await expect(one.locator('#authoritative-game')).toHaveAttribute('data-status','running');await one.locator('#game-right').click();await expect(one.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
   await one.reload();await expect(one.locator('#authoritative-game')).toHaveAttribute('data-status','running');await expect(one.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
-  await one.goto(gamePath+'/resultado');await expect(one.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:120000});await expect(one.locator('#match-prize')).toHaveText('Bs 8,50');await expect(one.locator('#match-net')).toHaveText('Bs -1,50');
+  // Only player one moves: the new saved rule awards the 2000 - 300 pool to that player.
+  await one.goto(gamePath+'/resultado');await expect(one.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:120000});await expect(one.locator('#match-prize')).toHaveText('17 chapitas');await expect(one.locator('#match-net')).toHaveText('7 chapitas');
   const original=(await snapshot()).matches.find(m=>m.id===settledId);report.checks.normal_settlement_reconnect_once=true;
 
   setPhase('owned_vm_crash');await configure(owner,{rules:'fixture-rules-v1'});
   const interrupted=await open(primary),auxRoom=await open(auxiliary);await enter(auxiliary.pages[1],auxRoom);await enter(one,interrupted);await enter(two,interrupted);
   await expect(one.locator('#open-game')).toBeVisible();const crashPath=await one.locator('#open-game').getAttribute('href'),crashId=crashPath.split('/').pop();await one.goto(crashPath);await expect(one.locator('#authoritative-game')).toHaveAttribute('data-status','running');
   crashing=true;report.crash=await client.crash(runId,crashId,[runId,auxId]);await ownership();
-  await one.reload();await expect(one.locator('#authoritative-game')).toHaveAttribute('data-status','refunded',{timeout:30000});await one.goto(crashPath+'/resultado');await expect(one.locator('#match-result')).toHaveAttribute('data-status','refunded');await expect(one.locator('#match-refund')).toHaveText('Bs 10,00');await expect(one.locator('#match-net')).toHaveText('Bs 0,00');
-  await auxiliary.pages[1].goto('/saldo');await expect(auxiliary.pages[1].locator('#available-balance')).toContainText('Bs 100,00');await expect(auxiliary.pages[1].locator('#reserved-balance')).toContainText('Bs 0,00');await delay(500);crashing=false;
+  await one.reload();await expect(one.locator('#authoritative-game')).toHaveAttribute('data-status','refunded',{timeout:30000});await one.goto(crashPath+'/resultado');await expect(one.locator('#match-result')).toHaveAttribute('data-status','refunded');await expect(one.locator('#match-refund')).toHaveText('10 chapitas');await expect(one.locator('#match-net')).toHaveText('0 chapitas');
+  await auxiliary.pages[1].goto('/saldo');await expect(auxiliary.pages[1].locator('#available-balance')).toHaveText('100 chapitas');await expect(auxiliary.pages[1].locator('#reserved-balance')).toHaveText('0 chapitas');await delay(500);crashing=false;
   const recovered=await snapshot();must(fingerprint(recovered.matches.find(m=>m.id===settledId))===fingerprint(original),'earlier_settlement_changed_by_crash');must(recovered.matches.find(m=>m.id===crashId).financial_receipt.decision==='refunded','crash_not_refunded');report.checks.actual_owned_vm_crash_refund_waiting_release_no_conflict=true;
 
   setPhase('normal_pending_late_payments');const first=await receipts();await payment(first);let pending=await snapshot();must(pending.operations.filter(o=>o.status==='pending').length===2,'pending_operations_missing');await complete();await payment(first);await complete();report.checks.payment_pending_late_failure_duplicate_once=true;
   const second=await receipts();await payment(second);
   setPhase('backup_a');report.backup_a_snapshot_sha256=fingerprint(await snapshot());await client.backup();report.backup_a=await client.backupEvidence();
   // Change state between retained snapshots through ordinary account/payment UI.
-  await fund(one,'0,01');await expect(one.locator('#available-balance')).toContainText('Bs 108,51');
+  await fund(one,'0,01');await expect(one.locator('#available-balance')).toHaveText('117,01 chapitas');
   primary.state.actors[2].password=randomBytes(24).toString('base64url');await two.goto('/users/settings');await waitConnected(two);await two.getByLabel('Nueva contraseña',{exact:true}).fill(primary.state.actors[2].password);await two.getByLabel('Confirmar nueva contraseña',{exact:true}).fill(primary.state.actors[2].password);await two.locator('#password_form').getByRole('button').click();await expect(two.locator('#flash-info')).toContainText('Contraseña actualizada');persist();
   setPhase('backup_b');const snapshotB=await snapshot(),auxSnapshotB=await snapshot(auxId),stateB=structuredClone(primary.state),auxB=structuredClone(auxiliary.state);for(const context of primary.contexts)contextCookies.push(await context.cookies(access.url));
   savePrivate(directory+'/backup-private.json',{state:stateB,auxiliary:auxB,cookies:contextCookies,snapshot:snapshotB,auxSnapshot:auxSnapshotB});

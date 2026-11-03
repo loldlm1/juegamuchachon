@@ -1,0 +1,112 @@
+{
+  "at": "2026-11-03T03:46:32.186155+00:00",
+  "read_only": true,
+  "phase": "active",
+  "selection": {
+    "current": [
+      {
+        "source_revision": "1c2fb9cb1205faafeb9d2952ce34906c2ff7228d",
+        "docker_image_id": "sha256:4b750923ca0ed9570adde4adec5bdb0753539af4fca37b5b1801d34c911fe3bc",
+        "image_config_digest": "sha256:f3cf960d9c058fd361e76a9b0c248d047df21880be7a31916ba99d0479f55819",
+        "schema_sha256": "371707b07d6370f55617e813cbafbe4ba50c1027e3e3920b993b153f42c4d466",
+        "archive_sha256": "5e9093158157dbe52fe46921e926f8a8729ce7795f17d03d0379e18c5bebb49a",
+        "known_good": true
+      }
+    ],
+    "previous": [
+      {
+        "source_revision": "ca74d411f8d16f14b8cced8a780350c39f7686b9",
+        "docker_image_id": "sha256:c0c52e99f8cb212082494f6c1ac89061d4c63a878ff9547c1aa39a7a09065c2e",
+        "image_config_digest": "sha256:696fb4c992793b542bd26dd41dba21e15974edb6a0739a62a6a4fdad77c6a6d4",
+        "schema_sha256": "d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd",
+        "archive_sha256": "6b9d09c5cd62a2daad13f18260e29346a0d3ac52f52e9853a2da2a0965fc607b",
+        "known_good": true
+      },
+      {
+        "source_revision": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+        "docker_image_id": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+        "image_config_digest": "sha256:b73a5579674956a07d416c3d22c0afb57f514806426698686b93a541104dced6",
+        "schema_sha256": "d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd",
+        "archive_sha256": "0d4e379752419a8fb98b0355f5b77ff712574faf3351c83f7121f2279a670f8b",
+        "known_good": true
+      }
+    ],
+    "candidate": [],
+    "retired": []
+  },
+  "installed_contract_format": 2,
+  "contract_artifacts": [
+    {
+      "source_revision": "c7b6fba30688a69eee1466e30ef5d04381f319c3",
+      "docker_image_id": "sha256:28aa44c40ffed07c5471d8ac20bdf14dddc5ef8b234e36914c6b853651178c42",
+      "image_config_digest": "sha256:6add004e15c46eaa962a3dc94e3fd3748e8b733bef3354a6fb5324dfdce86bc0",
+      "schema_sha256": "d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd",
+      "archive_sha256": "359c0fba77feff7f1f08adf966b52691f2bf2a04453d442674cc0bb49ae56a5e"
+    },
+    {
+      "source_revision": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+      "docker_image_id": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+      "image_config_digest": "sha256:b73a5579674956a07d416c3d22c0afb57f514806426698686b93a541104dced6",
+      "schema_sha256": "d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd",
+      "archive_sha256": "0d4e379752419a8fb98b0355f5b77ff712574faf3351c83f7121f2279a670f8b"
+    },
+    {
+      "source_revision": "ca74d411f8d16f14b8cced8a780350c39f7686b9",
+      "docker_image_id": "sha256:c0c52e99f8cb212082494f6c1ac89061d4c63a878ff9547c1aa39a7a09065c2e",
+      "image_config_digest": "sha256:696fb4c992793b542bd26dd41dba21e15974edb6a0739a62a6a4fdad77c6a6d4",
+      "schema_sha256": "d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd",
+      "archive_sha256": "6b9d09c5cd62a2daad13f18260e29346a0d3ac52f52e9853a2da2a0965fc607b"
+    },
+    {
+      "source_revision": "1c2fb9cb1205faafeb9d2952ce34906c2ff7228d",
+      "docker_image_id": "sha256:4b750923ca0ed9570adde4adec5bdb0753539af4fca37b5b1801d34c911fe3bc",
+      "image_config_digest": "sha256:f3cf960d9c058fd361e76a9b0c248d047df21880be7a31916ba99d0479f55819",
+      "schema_sha256": "371707b07d6370f55617e813cbafbe4ba50c1027e3e3920b993b153f42c4d466",
+      "archive_sha256": "5e9093158157dbe52fe46921e926f8a8729ce7795f17d03d0379e18c5bebb49a"
+    }
+  ],
+  "app": {
+    "running": true,
+    "image": "sha256:4b750923ca0ed9570adde4adec5bdb0753539af4fca37b5b1801d34c911fe3bc",
+    "source": "1c2fb9cb1205faafeb9d2952ce34906c2ff7228d",
+    "configured_mode": "fake",
+    "recipient_allowlist_empty": true
+  },
+  "database": {
+    "versions": [
+      "20261101000001",
+      "20261101174321",
+      "20261101174400",
+      "20261101180000",
+      "20261101190000",
+      "20261101200000",
+      "20261101203000",
+      "20261101210000",
+      "20261101210100",
+      "20261101220000",
+      "20261101230000",
+      "20261102000000",
+      "20261102030000",
+      "20261102040000",
+      "20261102043000",
+      "20261102050000",
+      "20261102060000"
+    ],
+    "settings": {
+      "competition": false,
+      "practice": false
+    },
+    "owner_count": 1,
+    "owner_state": {
+      "matches_approved_mailbox": true,
+      "has_password": true,
+      "legacy_confirmation": true,
+      "terms_accepted": true,
+      "has_mfa": true,
+      "has_genuine_proof": false
+    },
+    "open_rooms": 0,
+    "nonterminal_matches": 0,
+    "users_count": 3
+  }
+}

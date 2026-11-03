@@ -47,26 +47,26 @@ defmodule JuegamuchachonWeb.SettlementTest do
        %{conn: conn, actors: [actor, other], match: match} do
     conn = log_in_user(conn, actor.user)
     {:ok, view, _} = live(conn, "/partidas/#{match.id}/resultado")
-    assert has_element?(view, "#match-entry", "Bs 10,00")
+    assert has_element?(view, "#match-entry", "10 chapitas")
     assert has_element?(view, "#match-prize", "Pendiente")
     assert Repo.get!(Rooms.Match, match.id).status == "pending_settlement"
     {:ok, settled} = Settlements.settle(match.id)
-    assert has_element?(view, "#match-prize", "Bs 8,50")
-    assert has_element?(view, "#match-net", "Bs -1,50")
-    assert has_element?(view, "#match-fee", "15,00% · Bs 3,00")
+    assert has_element?(view, "#match-prize", "8,50 chapitas")
+    assert has_element?(view, "#match-net", "-1,50 chapitas")
+    assert has_element?(view, "#match-fee", "15,00% · 3 chapitas")
     other_receipt = Juegamuchachon.Settlements.owner_receipt(settled, other.user.id)
     refute render(view) =~ other_receipt["operation_id"]
     {:ok, wallet, _} = live(conn, "/saldo")
     history = render(wallet)
     assert history =~ "Liquidación de entrada"
-    assert history =~ "Entrada ya comprometida Bs 10,00"
-    assert history =~ "Premio Bs 8,50"
-    assert history =~ "Beneficio neto de una partida Bs -1,50"
+    assert history =~ "Entrada ya comprometida 10 chapitas"
+    assert history =~ "Premio 8,50 chapitas"
+    assert history =~ "Beneficio neto de una partida -1,50 chapitas"
     response = get(conn, "/partidas/#{match.id}/resultado")
 
     Enum.reduce(1..3, response, fn _, previous ->
       next = previous |> recycle() |> get("/partidas/#{match.id}/resultado")
-      assert html_response(next, 200) =~ "Bs 8,50"
+      assert html_response(next, 200) =~ "8,50 chapitas"
       next
     end)
 

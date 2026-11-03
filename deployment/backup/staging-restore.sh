@@ -33,7 +33,8 @@ case "${1:-}" in
     ;;
   start)
     # A later stage switch may leave this image in verified history. Unknown,
-    # evicted or legacy images never become a restore application's fallback.
+    # evicted or forward-excluded historical images fail before migrate/up, even
+    # when the clone was pinned before the transition.
     [[ $(python3 /opt/juegamuchachon/staging/release.py image "$selected_image") == "$selected_image" ]]
     compose run --rm --no-deps app /app/bin/migrate
     compose up -d --wait app
