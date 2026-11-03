@@ -1,8 +1,10 @@
-# Issue 44 — exact local artifact and proposed target handoff
+# Issue 44 — exact artifact and staging acceptance handoff
 
-**Local evidence and final combined review complete; target deployment/mail acceptance not performed or authorized.** [Standards closure](final-standards-verification.md) and [Spec closure](final-spec-verification.md) at `7953969` resolve all three original code findings, with no new actionable finding. The coordinator must obtain separate approval for this exact artifact, recipient ledger, message cap, QA financial action and safe return to fake mail. The previous one-message SMTP preflight is not that approval.
+**Approved artifact deployed; target acceptance remains partial.** The owner explicitly approved this exact staging handoff on2026-11-03. [Actual execution receipt](staging-deployment.json) records successful deployment, original-data preservation, HTTPS/isolation, ordinary owner verification/MFA and safe restoration of fake mail. Three of five account-mail attempts are used; QA received-link/header/reset and the approved financial replay remain. The release is intentionally unconfirmed and PR45 remains draft. The operational sequence below is the approved procedure, not evidence that every acceptance step has passed. No repeated deployment approval is needed within this same bounded grant.
 
-This replacement supersedes the earlier `56e55c4` packet because the final review changed wallet production code. It includes the final-review corrections and a fresh actual predecessor → `59023d5` rehearsal; the earlier report remains historical. See [correction/verification evidence](final-review-fixes.md), [independent integration](merge-final-review-fixes.md) and the independent [wallet review](final-wallet-security-review.md). The private SMTP/fake proposals and command plan are reconciled to this artifact but remain unexecuted. The latest [target inventory](target-inventory-preapproval.json) and [configuration comparison](staging-config-preapproval.json) at 2026-11-03T03:46:32Z retain the old release and unchanged configuration; recheck immediately before any approved operation.
+[Standards closure](final-standards-verification.md) and [Spec closure](final-spec-verification.md) at `7953969` resolved all three original code findings, with no new actionable finding. The earlier single-message preflight remains separate from the application-mail evidence. At the user's request, receive the original QA emails as attachments and parse links/headers privately instead of asking for local-file editing or manual header interpretation. Owner verification and dashboard/MFA checks are complete; do not request another owner email.
+
+This replacement supersedes the earlier `56e55c4` packet because the final review changed wallet production code. It includes the final-review corrections and a fresh actual predecessor → `59023d5` rehearsal; the earlier report remains historical. See [correction/verification evidence](final-review-fixes.md), [independent integration](merge-final-review-fixes.md) and the independent [wallet review](final-wallet-security-review.md). The approved SMTP/fake procedure has been executed for the first three messages; the exact same artifact is now running in fake mode. The earlier [inventory](target-inventory-preapproval.json) and [configuration comparison](staging-config-preapproval.json) are pre-approval history; use the new execution receipt and reconcile live state before resuming the remaining two approved resets.
 
 ## Immutable packet
 
@@ -18,7 +20,7 @@ This replacement supersedes the earlier `56e55c4` packet because the final revie
 | Format-3 compatibility SHA256 | `30fda66dfd4f23ab753f945eecc966d130b4f589650ed96233e1f2c6fad2deac` |
 | Target packet SHA256SUMS SHA256 | `8c1f7e604f77779c3258afbf76c6b5fcb76a04fcf7cc610257dbc8eb37038dde` |
 
-The build is `/tmp/jm-spec27-artifact-59023d5`. The prepared, untransferred packet is `/tmp/jm-spec27-review-packet/target`: six reviewed operator/support files, `manifest.json`, `compatibility.json`, `image.tar.gz` and `SHA256SUMS`. Its individual hashes and preserved source boundary are in [checksums](issue-44-checksums.json). The [manifest](issue-44-artifact.json), [actual report](issue-44-forward-report.json) and [contract](issue-44-compatibility.json) are committed for review. Later evidence-only commits do not change the artifact's source revision.
+The build is `/tmp/jm-spec27-artifact-59023d5`. The locally retained packet `/tmp/jm-spec27-review-packet/target` was transferred and verified on staging: six reviewed operator/support files, `manifest.json`, `compatibility.json`, `image.tar.gz` and `SHA256SUMS`. Its individual hashes and preserved source boundary are in [checksums](issue-44-checksums.json). The [manifest](issue-44-artifact.json), [actual report](issue-44-forward-report.json) and [contract](issue-44-compatibility.json) are committed for review. Later evidence-only commits do not change the artifact's source revision.
 
 Local copy validation, already run:
 
@@ -29,7 +31,7 @@ sha256sum -c SHA256SUMS
 
 The contract admits only the retained historical tuples `1c2fb9c`, `ca74d41`, `22ad261` and this candidate. Historical entries cannot execute, roll back or supply a restore image. The original review floor stays `b5bc1a71aa07b14b25e27c3c21aa9a723c643c8c`. The replacement packet passed the strict clean-source preparer using private inputs and the freshly completed actual report. The earlier non-private JSON refusal remains historical evidence; no check was weakened.
 
-## Proposed operational sequence — requires separate approval
+## Approved operational sequence — partial execution recorded above
 
 The coordinator's private `/tmp/jm-spec27-target-commands.md` and `/tmp/jm-spec27-staging-mail-plan.md` contain the serialized installation/configuration procedure, trusted SSH facts and exact recipient proposal, now filled with the packet above. Before execution, reconcile fresh target state/config/known host against [the latest read-only inventory](target-inventory-preapproval.json). The private configuration directory still ends in56e55c4 because it names the original snapshot; it does not select that superseded image. No unattended target script or historical whole-foundation acceptance/backup workflow is authorized.
 

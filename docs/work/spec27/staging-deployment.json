@@ -1,0 +1,104 @@
+{
+  "environment": "staging",
+  "artifact": {
+    "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+    "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+    "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
+    "archive_sha256": "92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a",
+    "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0"
+  },
+  "approval": "Owner explicitly approved this bounded staging deployment and required checks on 2026-11-03; existing hybrid routine Git/GitHub authorization retained. No production/final-main merge grant.",
+  "operator": {
+    "old_guarded_stop": true,
+    "locked_reviewed_operator_contract_smtp_install": true,
+    "imported_exact_candidate": true,
+    "activated_at": "2026-11-03T10:52:00.284437+00:00",
+    "forward_migration_exact_22": true,
+    "return_to_fake_at": "2026-11-03T11:03:16.280132+00:00",
+    "same_unconfirmed_artifact_resumed_with_activate": true,
+    "current_phase": "awaiting_verification",
+    "known_good": false,
+    "confirm_not_run": true
+  },
+  "checks": {
+    "https_smtp": true,
+    "https_fake": true,
+    "actual_image_and_mail_configuration": true,
+    "original_columns_all_nine_tables_preserved": true,
+    "original_row_counts": {
+      "users": 3,
+      "users_tokens": 3,
+      "admin_credentials": 1,
+      "wallets": 1,
+      "wallet_operations": 3,
+      "ledger_entries": 6,
+      "matches": 0,
+      "room_participations": 0,
+      "mock_transfer_receipts": 0
+    },
+    "original_accounts_and_mfa_stable_after_verification": true,
+    "owner_fresh_password_and_received_link_confirmation": true,
+    "owner_used_link_get_denied": true,
+    "owner_genuine_proof_persisted_in_fake": true,
+    "owner_fresh_mfa_session_observed": true,
+    "owner_dashboard_reported_working": true,
+    "qa_registration_and_username_login": true,
+    "unverified_wallet_status": 403,
+    "qa_admin_status": 403,
+    "modes_closed": true,
+    "smtp_keys_removed_from_installed_config_and_runtime": true,
+    "transient_target_config_copies_removed": 3
+  },
+  "mail": {
+    "attempt_cap": 5,
+    "attempts_used": 3,
+    "durable_staging_attempts_observed": 3,
+    "attempts": [
+      {
+        "number": 1,
+        "account": "owner",
+        "purpose": "verification",
+        "started_at": "2026-11-03T10:55:20.121Z",
+        "status": "application_reported_sent",
+        "completed_at": "2026-11-03T10:55:21.859Z"
+      },
+      {
+        "number": 2,
+        "account": "qa",
+        "purpose": "initial_verification",
+        "started_at": "2026-11-03T10:57:13.567Z",
+        "status": "application_reported_sent",
+        "completed_at": "2026-11-03T10:57:16.012Z"
+      },
+      {
+        "number": 3,
+        "account": "qa",
+        "purpose": "resend_verification",
+        "started_at": "2026-11-03T10:58:40.057Z",
+        "status": "application_reported_sent",
+        "completed_at": "2026-11-03T10:58:41.877Z"
+      }
+    ],
+    "owner_received_email": "recipient supplied received link; ordinary confirmation succeeded",
+    "qa_received_emails": "recipient reports receipt; MIME/individual links not inspected yet",
+    "inbox_spam_placement": "not yet established for these application messages",
+    "spf_dkim_dmarc_headers": "not yet inspected",
+    "current_mode": "fake",
+    "remaining_approved_reset_attempts": 2,
+    "no_additional_owner_verification_needed": true
+  },
+  "pending": [
+    "Received QA initial/resend link checks and redacted received authentication-header/placement evidence",
+    "Two already-approved reset attempts with natural 15-minute expiry, once-use and session revocation checks",
+    "One already-approved simulated 1-chapita QA recharge and same-ID replay",
+    "Actual financial evidence before artifact-bound operator confirmation and overall acceptance"
+  ],
+  "human_handoff": "At the user request, replace private file editing/header interpretation with attaching the two original QA verification emails (.eml); coordinator extracts links/headers privately. Owner MFA/dashboard already confirmed. Do not ask for owner passwords/MFA codes.",
+  "limitations": [
+    "Initial owner browser helper submitted before LiveView connected; target showed zero login POSTs and mail attempts. Awaiting phx-connected corrected the helper, with no application change.",
+    "The first QA helper expected a verification redirect; source correctly returns403. Corrected assertion passed without registration or email retry.",
+    "Owner initially received reauthentication-required error; fresh ordinary password login plus the same received link succeeded. The brief502 coincided with approved return-to-fake restart.",
+    "Prepared remaining QA mail helper has syntax validation only; no reset, expiry, financial replay or final confirmation is claimed."
+  ],
+  "last_target_observation_at": "2026-11-03T11:11:06.515286+00:00"
+}
