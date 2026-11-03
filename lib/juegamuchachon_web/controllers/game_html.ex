@@ -69,6 +69,14 @@ defmodule JuegamuchachonWeb.GameHTML do
           <button id="game-stop" class="btn" disabled>Detener</button>
           <button id="game-right" class="btn" disabled>Derecha</button>
         </div>
+        <div :if={@snake? && @contract["boost_quantum_ms"]}>
+          <button id="snake-boost" class="btn min-h-12 touch-none" disabled>
+            Mantener impulso (Espacio)
+          </button>
+          <p>
+            El impulso gasta masa ganada. Suelta el botón o Espacio para volver a la velocidad normal.
+          </p>
+        </div>
         <.link id="view-match-result" href={~p"/partidas/#{@match_id}/resultado"}>Ver Premio, Entrada y beneficio neto</.link>
         <.link href={~p"/salas"}>Volver a las salas</.link>
       </section>

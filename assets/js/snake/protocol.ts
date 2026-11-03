@@ -1,8 +1,8 @@
 export type Point = {x: number, y: number}
-export type Player = Point & {user_id: number, angle: number, score: number, body: Point[]}
+export type Player = Point & {user_id: number, angle: number, score: number, body: Point[], boosting?: boolean}
 export type Running = {status: 'running', elapsed_ms: number, duration_ms: number,
   arena_radius: number, natural_introduced: number, sequences: Record<string, number>,
-  players: Player[], food: (Point & {id: number, value: 1})[]}
+  players: Player[], food: (Point & {id: number, value: 1})[], boost_enabled?: boolean}
 export type Terminal = {status: 'pending_settlement' | 'settled', outcome: {
   players: {user_id: number, score: number, rank: number}[]}}
 
@@ -18,11 +18,13 @@ function roster(players: unknown, ids: string[]): players is Record<string, any>
 
 export function parseRunning(value: unknown, ids: string[]): Running | null {
   if (!object(value) || value.status !== 'running' || value.duration_ms !== 300000 || value.arena_radius !== 400 ||
+      (value.boost_enabled !== undefined && value.boost_enabled !== true) ||
       !integer(value.elapsed_ms, 0, 300000) || !integer(value.natural_introduced, 40, 640) ||
       !roster(value.players, ids) || !object(value.sequences) ||
       Object.keys(value.sequences).sort().join(',') !== [...ids].sort().join(',') ||
       !Object.values(value.sequences).every(seq => integer(seq, 0, 1000000)) ||
       !value.players.every(p => point(p) && finite(p.angle, Math.PI + 0.001) && integer(p.score, 0, 640) &&
+        (value.boost_enabled ? typeof p.boosting === 'boolean' : p.boosting === undefined) &&
         Array.isArray(p.body) && p.body.length > 0 && p.body.length <= 640 && p.body.every(point)) ||
       value.players.reduce((total, p) => total + p.score, 0) > value.natural_introduced ||
       !Array.isArray(value.food) || value.food.length > 40 ||

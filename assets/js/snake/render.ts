@@ -33,6 +33,10 @@ export function draw(canvas: HTMLCanvasElement, state: Running, ownId: string, n
     context.beginPath(); context.arc(food.x, food.y, 3, 0, Math.PI * 2); context.fill()
   })
   state.players.forEach((player, index) => {
+    if (player.boosting) {
+      context.strokeStyle = '#fff5a6'; context.lineWidth = 3
+      context.beginPath(); context.arc(player.x, player.y, 13, 0, Math.PI * 2); context.stroke()
+    }
     const colors = index === 0 ? ['#67ead2', '#45b9f5', '#b5f36d'] : ['#ffab72', '#e989cd', '#ffdc85']
     context.lineCap = 'round'; context.lineJoin = 'round'; context.lineWidth = 12
     for (let i = player.body.length - 1; i > 0; i--) {

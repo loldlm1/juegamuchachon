@@ -7,6 +7,7 @@ defmodule Juegamuchachon.Games.Integration do
     FixtureProfile,
     InternalFixture,
     Snake,
+    SnakeBoost,
     SnakePreview,
     SnakeProfile,
     SnakeAdaptiveProfile
@@ -45,7 +46,7 @@ defmodule Juegamuchachon.Games.Integration do
 
   def adapter(%{"adapter" => "snake-adaptive-boost-v1"} = contract) do
     if SnakeAdaptiveProfile.valid_contract?(contract),
-      do: {:ok, Snake},
+      do: {:ok, SnakeBoost},
       else: {:error, :unsupported_contract}
   end
 

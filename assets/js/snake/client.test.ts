@@ -99,3 +99,39 @@ test('basic desktop and touch controls steer from the current head and remove li
     }
   }
 })
+
+test('space and touch boost release on keyup, pointer cancellation, blur and cleanup', async () => {
+  const {controls} = await import('./controls.ts')
+  class Element extends EventTarget {
+    closest() {return null}
+    setPointerCapture() {}
+  }
+  const document = new Element(), window = new Element(), canvas = new Element(), boost = new Element()
+  const root = {querySelectorAll: () => [], querySelector: () => boost}
+  const original = ['document', 'window', 'HTMLElement'].map(key => Object.getOwnPropertyDescriptor(globalThis, key))
+  Object.assign(globalThis, {document, window, HTMLElement: Element})
+  const fire = (element: EventTarget, name: string, fields = {}) => element.dispatchEvent(Object.assign(new Event(name, {cancelable: true}), fields))
+  const sent: {angle: number, boost: boolean}[] = []
+  const control = controls(root as any, canvas as any, () => ({x: 0, y: 0, angle: 0}) as any,
+    (angle, boost = false) => sent.push({angle, boost}))
+  try {
+    fire(document, 'keydown', {key: ' '}); control.step(0.016)
+    assert.equal(sent.at(-1)?.boost, true)
+    fire(document, 'keyup', {key: ' '}); assert.equal(sent.at(-1)?.boost, false)
+    fire(boost, 'pointerdown', {pointerId: 1}); control.step(0.016)
+    assert.equal(sent.at(-1)?.boost, true)
+    fire(boost, 'pointercancel'); assert.equal(sent.at(-1)?.boost, false)
+    fire(boost, 'pointerdown', {pointerId: 2}); fire(window, 'blur')
+    assert.equal(sent.at(-1)?.boost, false)
+    fire(document, 'keydown', {key: ' '}); control.step(0.016); control.reset()
+    assert.equal(sent.at(-1)?.boost, false)
+    control.dispose(); const count = sent.length
+    fire(boost, 'pointerdown', {pointerId: 3}); control.step(0.016)
+    assert.equal(sent.length, count)
+  } finally {
+    control.dispose()
+    for (const [i, key] of ['document', 'window', 'HTMLElement'].entries()) {
+      if (original[i]) Object.defineProperty(globalThis, key, original[i]!); else delete globalThis[key]
+    }
+  }
+})
