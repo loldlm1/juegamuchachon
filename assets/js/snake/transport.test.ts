@@ -87,3 +87,62 @@ test('boost held action sends bounded heartbeats and releases through reconnect'
   h.transport.flush(400)
   assert.equal(h.sent.at(-1)?.payload.boost, false)
 })
+
+for (const stale of ['ok', 'error', 'timeout']) test(`a stale snapshot ${stale} cannot replace rejoined input`, () => {
+  const h = harness(); h.replies[0].ok(state())
+  h.transport.queue(0); h.transport.flush(0); h.replies[1].error()
+  assert.equal(h.sent.at(-1)?.event, 'snapshot')
+  const pending = h.replies[2]
+  h.handlers.close(); h.replies[0].ok({...state(4), elapsed_ms: 500})
+  h.transport.queue(1); h.transport.flush(100)
+  const before = h.events.length
+  pending[stale](state(1))
+  assert.equal(h.events.length, before)
+  h.replies[3].ok({seq: 5}); h.transport.queue(2); h.transport.flush(200)
+  assert.deepEqual(h.sent.at(-1), {event: 'input', payload: {seq: 6, angle: 2}})
+})
+
+for (const stale of ['ok', 'error', 'timeout']) test(`a snapshot ${stale} cannot interrupt a newer stream on the same connection`, () => {
+  const h = harness(); h.replies[0].ok(state())
+  h.transport.queue(0); h.transport.flush(0); h.replies[1].error()
+  h.handlers.state({...state(4), elapsed_ms: 500})
+  h.transport.queue(1); h.transport.flush(100)
+  const before = h.events.length
+  h.replies[2][stale](state(1))
+  assert.equal(h.events.length, before)
+  h.replies[3].ok({seq: 5}); h.transport.queue(2); h.transport.flush(200)
+  assert.deepEqual(h.sent.at(-1)?.payload, {seq: 6, angle: 2})
+})
+
+test('older running snapshots cannot alter current transport controls', () => {
+  const h = harness(); h.replies[0].ok({...state(4), elapsed_ms: 500, boost_enabled: true,
+    players: state().players.map(player => ({...player, boosting: false}))})
+  const before = h.events.length
+  h.handlers.state({...state(3), elapsed_ms: 400})
+  assert.equal(h.events.length, before)
+  h.transport.queue(0, true); h.transport.flush(0)
+  assert.deepEqual(h.sent.at(-1)?.payload, {seq: 5, angle: 0, boost: true})
+})
+
+test('terminal then page disposal closes the owned transport once and ignores late callbacks', () => {
+  const h = harness(); h.replies[0].ok(state())
+  h.transport.queue(0); h.transport.flush(0)
+  h.handlers.state({status: 'interrupted'})
+  h.transport.dispose(); h.transport.dispose()
+  const before = h.events.length
+  h.replies[1].ok({seq: 1}); h.handlers.close(); h.replies[0].ok(state(2))
+  assert.equal(h.events.length, before)
+  assert.equal(h.events.filter(event => event === 'leave').length, 1)
+  assert.equal(h.events.filter(event => event === 'disconnect').length, 1)
+})
+
+for (const phase of ['terminal', 'disposed']) for (const stale of ['ok', 'error', 'timeout'])
+  test(`a pending snapshot ${stale} cannot revive ${phase} transport`, () => {
+    const h = harness(); h.replies[0].ok(state())
+    h.transport.queue(0); h.transport.flush(0); h.replies[1].error()
+    if (phase === 'terminal') h.handlers.state({status: 'interrupted'}); else h.transport.dispose()
+    const before = h.events.length, sent = h.sent.length
+    h.replies[2][stale](state(4)); h.transport.queue(1, true); h.transport.flush(1000)
+    assert.equal(h.events.length, before)
+    assert.equal(h.sent.length, sent)
+  })

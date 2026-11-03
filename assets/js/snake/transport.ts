@@ -11,8 +11,13 @@ type Hooks = {running: (value: Running) => void, terminal: (value: Terminal | {s
 
 export function createTransport(channel: Channel, socket: Socket, ids: string[], ownId: string, hooks: Hooks) {
   let disposed = false, ended = false, running = false, inFlight = false, epoch = 0
+  let closed = false, latestElapsed = -1, observations = 0
   let sequence = 0, lastSent = -Infinity, desired: number | null = null, acknowledged: number | null = null
   let boostEnabled = false, boost = false, acknowledgedBoost = false
+  function close() {
+    if (closed) return
+    closed = true; channel.leave(); socket.disconnect()
+  }
   function disconnected() {
     if (disposed || ended) return
     epoch++; running = false; inFlight = false; acknowledged = null; boost = false; hooks.connection('connecting')
@@ -21,6 +26,8 @@ export function createTransport(channel: Channel, socket: Socket, ids: string[],
     if (disposed || ended) return
     const state = parseRunning(value, ids)
     if (state) {
+      if (state.elapsed_ms < latestElapsed) return
+      latestElapsed = state.elapsed_ms; observations++
       boostEnabled = state.boost_enabled === true
       sequence = Math.max(sequence, state.sequences[ownId]); hooks.sequence(sequence)
       running = true; hooks.running(state); return
@@ -29,13 +36,18 @@ export function createTransport(channel: Channel, socket: Socket, ids: string[],
     const status = value && typeof value === 'object' && 'status' in value ? value.status : null
     if (terminal || status === 'interrupted' || status === 'refunded') {
       ended = true; running = false; inFlight = false; epoch++
-      hooks.terminal(terminal || {status: String(status)}); channel.leave(); socket.disconnect()
+      hooks.terminal(terminal || {status: String(status)}); close()
     }
   }
   function resync() {
     if (disposed || ended) return
     running = false
-    channel.push('snapshot', {}).receive('ok', render).receive('error', disconnected).receive('timeout', disconnected)
+    // Rejoin or a newer streamed state supersedes this one snapshot request.
+    const generation = ++epoch, observed = observations
+    channel.push('snapshot', {}).receive('ok', value => {
+      if (generation === epoch && observed === observations) render(value)
+    }).receive('error', () => {if (generation === epoch && observed === observations) disconnected()})
+      .receive('timeout', () => {if (generation === epoch && observed === observations) disconnected()})
   }
   channel.on('state', render); channel.onError(disconnected); channel.onClose(disconnected)
   channel.join().receive('ok', render).receive('error', () => {
@@ -63,7 +75,7 @@ export function createTransport(channel: Channel, socket: Socket, ids: string[],
     },
     dispose() {
       if (disposed) return
-      disposed = true; running = false; epoch++; channel.leave(); socket.disconnect()
+      disposed = true; running = false; epoch++; close()
     },
   }
 }
