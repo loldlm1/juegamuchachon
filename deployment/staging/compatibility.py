@@ -58,7 +58,7 @@ def prepare(repository, manifests, floor, evidence_path, pending_owner_expansion
         if selected is None: raise ReleaseError('reviewed_pending_owner_expansion_required')
     if forward:
         selected = next((item for item in values if not historical_forward(item, {'transition': transition})), None)
-        if selected is None: raise ReleaseError('reviewed_forward_artifact_required')
+        if selected is None: raise ReleaseError('reviewed_spec46_forward_artifact_required' if spec46_forward else 'reviewed_spec27_forward_artifact_required')
     schema = selected['schema_sha256']
     evidence = read_json(evidence_path)
     if not forward and (evidence.get('environment') != 'staging' or evidence.get('source_revisions') != [item['source_revision'] for item in values] or evidence.get('schema_sha256') != schema or evidence.get('checks') != {'auth_mfa': True, 'financial_replay': True, 'schema_data': True}):

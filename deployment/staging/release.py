@@ -635,7 +635,7 @@ def executable(manifest, contract):
     if contract:
         validate_contract(contract)
         if manifest not in contract['artifacts']: raise ReleaseError('artifact_not_admitted')
-        if contract['format'] in [3, 4] and historical_forward(manifest, contract): raise ReleaseError('reviewed_forward_only_historical_artifact')
+        if contract['format'] in [3, 4] and historical_forward(manifest, contract): raise ReleaseError('spec27_forward_only_historical_artifact' if contract['format'] == 3 else 'spec46_forward_only_historical_artifact')
 
 
 def recovery_versions(manifest, contract):

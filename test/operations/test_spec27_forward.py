@@ -64,6 +64,12 @@ class ForwardEngine(Engine):
 
 
 class ForwardReleaseTests(unittest.TestCase):
+    historical_error = 'spec27_forward_only_historical_artifact'
+
+    def test_historical_execution_preserves_the_transition_error_identifier(self):
+        with self.assertRaisesRegex(release.ReleaseError, '^' + self.historical_error + '$'):
+            self.manager.start()
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name); self.profile = release.Profile(self.root / 'install', self.root / 'state')
@@ -256,6 +262,12 @@ class ForwardReleaseTests(unittest.TestCase):
 
 class ForwardAdmissionTests(unittest.TestCase):
     source_revision = '59023d521c9e7320362565dcd49b3bac8c5878c5'
+    missing_target_error = 'reviewed_spec27_forward_artifact_required'
+
+    def test_missing_target_preserves_the_transition_error_identifier(self):
+        self.paths = self.paths[:-1]
+        with self.assertRaisesRegex(release.ReleaseError, '^' + self.missing_target_error + '$'):
+            self.prepare()
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup); self.root = Path(self.temp.name)
         self.repo = self.root / 'repo'

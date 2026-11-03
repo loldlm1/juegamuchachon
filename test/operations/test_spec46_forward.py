@@ -27,6 +27,7 @@ def contract(new):
 
 
 class SnakeForwardReleaseTests(previous.ForwardReleaseTests):
+    historical_error = 'spec46_forward_only_historical_artifact'
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name); self.profile = release.Profile(self.root / 'install', self.root / 'state')
@@ -75,6 +76,7 @@ class SnakeForwardDockerTests(previous.ForwardDockerBoundaryTests):
 
 class SnakeForwardAdmissionTests(previous.ForwardAdmissionTests):
     source_revision = 'HEAD'
+    missing_target_error = 'reviewed_spec46_forward_artifact_required'
 
     def setUp(self):
         super().setUp()
