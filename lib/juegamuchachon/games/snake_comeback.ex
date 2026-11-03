@@ -28,6 +28,16 @@ defmodule Juegamuchachon.Games.SnakeComeback do
           into: MapSet.new(),
           do: id
 
+    collisions =
+      if c["contact_version"] do
+        MapSet.union(
+          collisions,
+          Juegamuchachon.Games.SnakeContact.collisions(state.players, moved, c, previous)
+        )
+      else
+        collisions
+      end
+
     # Resolve every loss from the same authoritative moved state before food.
     {moved, state} =
       Enum.reduce(Enum.sort(collisions), {moved, state}, fn id, {players, state} ->
@@ -52,7 +62,11 @@ defmodule Juegamuchachon.Games.SnakeComeback do
           if drop > 0 do
             # Project the swept crossing back inside the collectible arena, never outside the wall.
             distance = :math.sqrt(p.x * p.x + p.y * p.y)
-            scale = min(1.0, (c["arena_radius"] - c["food_radius"] - 0.01) / distance)
+
+            scale =
+              if distance == 0,
+                do: 1.0,
+                else: min(1.0, (c["arena_radius"] - c["food_radius"] - 0.01) / distance)
 
             food = %{
               id: state.next_food,

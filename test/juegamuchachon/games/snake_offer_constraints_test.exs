@@ -1,9 +1,16 @@
 defmodule Juegamuchachon.Games.SnakeOfferConstraintsTest do
   use Juegamuchachon.DataCase, async: false
-  alias Juegamuchachon.Games.{InternalFixture, SnakeAdaptiveProfile, SnakeComebackProfile}
+
+  alias Juegamuchachon.Games.{
+    InternalFixture,
+    SnakeAdaptiveProfile,
+    SnakeComebackProfile,
+    SnakeContactProfile
+  }
+
   alias Juegamuchachon.Rooms.{Room, Settings}
 
-  for profile <- [SnakeAdaptiveProfile, SnakeComebackProfile] do
+  for profile <- [SnakeAdaptiveProfile, SnakeComebackProfile, SnakeContactProfile] do
     @profile profile
     test "PostgreSQL requires a release for #{inspect(profile)} even when CHECK equality would be NULL" do
       {:ok, quote} = @profile.quote()

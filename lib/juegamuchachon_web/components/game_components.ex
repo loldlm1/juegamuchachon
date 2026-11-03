@@ -61,6 +61,9 @@ defmodule JuegamuchachonWeb.GameComponents do
         Cruzar el borde causa pérdida de masa y Reaparición sin otra Entrada. Conservas 0% hasta el primer 20% del tiempo; después aumenta de forma lineal hasta 20%, 40%, 60% y 70% al 40%, 60%, 80% y 100% del tiempo. Se redondea hacia abajo sobre tu masa actual. La mitad entera de la pérdida queda como comida de colisión con su valor visible; el resto desaparece.
         Regresas con el cuerpo correspondiente a tu masa y dos segundos de protección: puedes dirigir, sin recoger comida, dañar ni bloquear. El reloj continúa.
       </p>
+      <p :if={@contract["contact_version"]} id="snake-contact-rules">
+        Puedes cruzar tu propio cuerpo. Tu cabeza contra otro cuerpo vulnerable causa pérdida y Reaparición; si dos cabezas se tocan, ambas pierden una sola vez, sin prioridad por tamaño. El movimiento normal y el impulso respetan estos contactos. Las serpientes protegidas no dañan ni bloquean. El servidor resuelve los contactos de cada actualización antes de recoger comida.
+      </p>
       <p>{payout_rule(@contract["payout_version"])}</p>
       <div id="adaptive-prize-schedules">
         <p :if={is_nil(@roster_count)}>
@@ -96,7 +99,11 @@ defmodule JuegamuchachonWeb.GameComponents do
         En un empate se comparten solo los premios de los puestos ocupados; el siguiente puesto salta ese bloque. Las centésimas del empate siguen el orden guardado de participantes. Recibir Premio no garantiza recuperar la Entrada ni obtener beneficio neto.
       </p>
       <p>
-        Esta vista previa sigue confinada al desarrollo aislado; colisiones, reaparición, controles avanzados y Práctica siguen pendientes de sus respectivas entregas.
+        Esta vista previa sigue confinada al desarrollo aislado.
+        <span :if={@contract["contact_version"]}>Incluye colisiones con cabezas, cuerpos y borde, pérdida de masa y Reaparición protegida.</span>
+        <span :if={@contract["collision_version"] && !@contract["contact_version"]}>Incluye pérdida de masa y Reaparición protegida al cruzar el borde; los contactos con cuerpos y cabezas siguen pendientes en estas condiciones.</span>
+        <span :if={!@contract["collision_version"]}>Los contactos con cuerpos y borde y la Reaparición siguen pendientes en estas condiciones.</span>
+        Los controles avanzados y Práctica siguen pendientes de sus respectivas entregas.
       </p>
     </div>
     """

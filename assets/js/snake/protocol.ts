@@ -18,7 +18,7 @@ function roster(players: unknown, ids: string[]): players is Record<string, any>
 
 export function parseRunning(value: unknown, ids: string[]): Running | null {
   if (!object(value)) return null
-  const n = ids.length, comeback = value.rules_version === 'snake-comeback-rules-v1', adaptive = comeback || value.rules_version === 'snake-adaptive-boost-rules-v1'
+  const n = ids.length, comeback = ['snake-comeback-rules-v1', 'snake-contact-rules-v1'].includes(value.rules_version), adaptive = comeback || value.rules_version === 'snake-adaptive-boost-rules-v1'
   const radius = adaptive ? Math.round(400 * Math.sqrt(n / 2) * 1000) / 1000 : 400
   const supply = 320 * n, initial = 20 * n
   const boundedPoint = (v: unknown) => comeback ? object(v) && finite(v.x, radius) && finite(v.y, radius) && v.x ** 2 + v.y ** 2 <= (radius - 7.99) ** 2 : adaptive ? object(v) && finite(v.x, 50000) && finite(v.y, 50000) : point(v)
@@ -43,7 +43,7 @@ export function parseRunning(value: unknown, ids: string[]): Running | null {
 export function parseTerminal(value: unknown, ids: string[]): Terminal | null {
   if (!object(value) || !['pending_settlement', 'settled'].includes(value.status) || !object(value.outcome)) return null
   const outcome = value.outcome
-  const adaptive = ['snake-adaptive-boost-rules-v1', 'snake-comeback-rules-v1'].includes(outcome.rules_version), supply = 320 * ids.length
+  const adaptive = ['snake-adaptive-boost-rules-v1', 'snake-comeback-rules-v1', 'snake-contact-rules-v1'].includes(outcome.rules_version), supply = 320 * ids.length
   if (outcome.version !== 1 || outcome.elapsed_ms !== 300000 || (!adaptive && (outcome.rules_version !== 'snake-preview-rules-v1' || ids.length !== 2)) ||
       outcome.payout_version !== (adaptive ? 'snake-adaptive-v1' : 'snake-duel-v1') || !roster(outcome.players, ids) ||
       !outcome.players.every(p => integer(p.score, 0, supply) && p.rank === 1 + outcome.players.filter(other => other.score > p.score).length) ||

@@ -176,6 +176,26 @@ defmodule Juegamuchachon.Rooms do
     end
   end
 
+  @doc false
+  def open_snake_contact_room(attrs \\ %{}) do
+    if SnakePreview.enabled?() do
+      with {:ok, quote} <- Juegamuchachon.Games.SnakeContactProfile.quote(attrs) do
+        Repo.transact(fn ->
+          settings = lock_settings!()
+
+          count =
+            Repo.aggregate(from(r in Room, where: r.status in ["waiting", "running"]), :count)
+
+          if count < settings.max_active_rooms,
+            do: Repo.insert(struct(Room, quote)),
+            else: {:error, :room_capacity}
+        end)
+      end
+    else
+      {:error, :preview_disabled}
+    end
+  end
+
   def lobby(scope) do
     with :ok <- enabled(), {:ok, overview} <- eligible(scope) do
       rows =
