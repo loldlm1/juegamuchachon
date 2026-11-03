@@ -60,6 +60,7 @@ defmodule Juegamuchachon.GameRuntime do
     with {:ok, match} <- Games.authorize(identity, id) do
       case {match.status, pid(id)} do
         {"running", pid} when is_pid(pid) -> runtime_read(identity, id, pid, :snapshot)
+        {"running", nil} -> terminal_read(identity, id, {:ok, %{"status" => "interrupted"}})
         _ -> saved_view(match, identity)
       end
     end
@@ -71,16 +72,20 @@ defmodule Juegamuchachon.GameRuntime do
   defp runtime_read(identity, id, pid, message) do
     case call(pid, message) do
       {:error, :unavailable} ->
-        with {:ok, match} <- Games.authorize(identity, id),
-             true <- match.status != "running" do
-          saved_view(match, identity)
-        else
-          false -> {:error, :unavailable}
-          error -> error
-        end
+        terminal_read(identity, id)
 
       reply ->
         reply
+    end
+  end
+
+  defp terminal_read(identity, id, running_reply \\ {:error, :unavailable}) do
+    with {:ok, match} <- Games.authorize(identity, id),
+         true <- match.status != "running" do
+      saved_view(match, identity)
+    else
+      false -> running_reply
+      error -> error
     end
   end
 

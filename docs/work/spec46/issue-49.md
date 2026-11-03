@@ -99,10 +99,21 @@ The scheduled-terminal regression exposed a shared read race: a Channel authoriz
 read can see `running`, queue behind the finite tick, then receive the Session's
 normal exit before reading its already-saved outcome. Runtime snapshot/subscribe
 reads now perform one fresh authorization and durable terminal read after that
-specific unavailable call. A still-running match stays unavailable; revoked/foreign
-sessions do not receive a result. There is no retry loop, relaunch, settlement
+specific unavailable call. A failed queued read whose fresh row is still running stays unavailable. A genuinely
+absent runtime retains its previous interrupted view only after the fresh read
+confirms no durable terminal decision. Revoked/foreign sessions do not receive a result. There is no retry loop, relaunch, settlement
 trigger or manufactured outcome. The browser independently observed the same
 missing terminal despite an ordinarily settled genuine score1/0 match.
+
+Root review found the adjacent authorize→PID-lookup window: a normal Session can
+stop after a cached `running` read but before the registry lookup. That branch now
+uses the same one-time fresh authorized durable read. An initial change returned
+unavailable for genuine unfinished supervisor restarts and correctly failed the
+existing preservation test (**34/35**, seed `49013`); its original interrupted
+fallback is retained after the fresh row is confirmed still running. Final focus:
+**35 passed**, 28.0s, seed `49014`. The exact second nanosecond interleaving is a
+static-review fix, not separately forced at the public seam; no timing hook or
+manufactured result was added to claim otherwise.
 
 ## Pending assembled acceptance
 
