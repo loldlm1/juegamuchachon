@@ -6,7 +6,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
   alias Juegamuchachon.{Accounts, Admin, Catalog, Clock, Repo, Rooms, Wallets}
   alias Juegamuchachon.Accounts.{Scope, UserToken}
   alias Juegamuchachon.Admin.Credential
-  alias Juegamuchachon.Rooms.{Room, Settings}
+  alias Juegamuchachon.Rooms.Room
   alias Juegamuchachon.Wallets.Wallet
 
   defmodule TestClock do
@@ -281,6 +281,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
   } do
     {owner, _user, _codes} = owner(conn)
     Application.put_env(:juegamuchachon, :rooms_capacity_limit, 3)
+    {:ok, _} = Rooms.configure_fixture(%{"max_active_rooms" => 3})
     assert save(owner, %{valid() | "max_active_rooms" => "3"}) |> redirected_to() == @path
     assert get(owner, @path) |> html_response(200) =~ "autorizado: 3 salas"
 
@@ -387,7 +388,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
       "rules_version" => "fixture-rules-short-v1"
     }
 
-  defp settings, do: Repo.get!(Settings, 1)
+  defp settings, do: Juegamuchachon.Rooms.GameSettings.get("internal-integration")
   defp save(conn, values), do: post(conn, @path, %{"settings" => values})
   defp id(conn), do: Admin.session_id(get_session(conn, :user_token))
 

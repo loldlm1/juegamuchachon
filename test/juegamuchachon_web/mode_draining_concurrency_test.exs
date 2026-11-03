@@ -32,6 +32,7 @@ defmodule JuegamuchachonWeb.ModeDrainingConcurrencyTest do
   setup do
     :ok = Sandbox.mode(Repo, :auto)
     previous = Repo.get(Settings, 1)
+    previous_games = Repo.all(Rooms.GameSettings)
     previous_clock = Application.fetch_env(:juegamuchachon, :clock)
     GameFixtures.runtime_setup()
 
@@ -53,6 +54,11 @@ defmodule JuegamuchachonWeb.ModeDrainingConcurrencyTest do
       })
 
     Repo.update_all(Settings, set: [competition_enabled: true, practice_enabled: true])
+
+    Repo.update_all(from(s in Rooms.GameSettings, where: s.game_key == "internal-integration"),
+      set: [competition_enabled: true, practice_enabled: true]
+    )
+
     tag = rem(System.unique_integer([:positive]), 200)
     owner = mfa_owner(%{build_conn() | remote_ip: {198, 21, tag, 1}})
 
@@ -99,6 +105,13 @@ defmodule JuegamuchachonWeb.ModeDrainingConcurrencyTest do
           else
             Repo.delete_all(Settings)
           end
+
+          Repo.delete_all(Rooms.GameSettings)
+
+          Enum.each(previous_games, fn row ->
+            attrs = row |> Map.from_struct() |> Map.delete(:__meta__)
+            Repo.insert!(struct(Rooms.GameSettings, attrs))
+          end)
 
           {:ok, :cleaned}
         end)
@@ -198,7 +211,7 @@ defmodule JuegamuchachonWeb.ModeDrainingConcurrencyTest do
 
     handled(results)
     assert Repo.get!(Room, room.id) == running
-    assert Repo.get!(Settings, 1).max_active_rooms == 1
+    assert Rooms.GameSettings.get("internal-integration").max_active_rooms == 1
     terminal_start_or_cancel(waiting, [three, four])
     assert Rooms.availability().draining == (Repo.get!(Room, waiting.id).status == "running")
     assert {:error, :room_capacity} = Rooms.open_fixture_room()

@@ -18,7 +18,7 @@ defmodule JuegamuchachonWeb.AdminModeDrainingTest do
   }
 
   alias Juegamuchachon.Accounts.{Scope, UserToken}
-  alias Juegamuchachon.Rooms.{Connection, Match, Participation, Room, Settings}
+  alias Juegamuchachon.Rooms.{Connection, Match, Participation, Room}
   alias Juegamuchachon.Wallets.{Operation, Wallet}
   @settings "/admin/salas/configuracion"
   @modes "/admin/salas/disponibilidad"
@@ -359,7 +359,7 @@ defmodule JuegamuchachonWeb.AdminModeDrainingTest do
       "rules_version" => "fixture-rules-short-v1"
     }
 
-  defp settings, do: Repo.get!(Settings, 1)
+  defp settings, do: Juegamuchachon.Rooms.GameSettings.get("internal-integration")
   defp wallet(user), do: Repo.get!(Wallet, user.id)
 
   defp worker(conn),

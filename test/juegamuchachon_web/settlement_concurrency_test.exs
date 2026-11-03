@@ -24,6 +24,7 @@ defmodule JuegamuchachonWeb.SettlementConcurrencyTest do
   setup do
     :ok = Sandbox.mode(Repo, :auto)
     previous = Repo.get(Settings, 1)
+    previous_games = Repo.all(Rooms.GameSettings)
     GameFixtures.runtime_setup()
     fixture = GameFixtures.game_fixture()
     actor = hd(fixture.actors)
@@ -60,6 +61,13 @@ defmodule JuegamuchachonWeb.SettlementConcurrencyTest do
           else
             Repo.delete_all(Settings)
           end
+
+          Repo.delete_all(Rooms.GameSettings)
+
+          Enum.each(previous_games, fn row ->
+            attrs = row |> Map.from_struct() |> Map.delete(:__meta__)
+            Repo.insert!(struct(Rooms.GameSettings, attrs))
+          end)
 
           {:ok, :cleaned}
         end)
