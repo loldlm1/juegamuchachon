@@ -3,7 +3,7 @@ defmodule Juegamuchachon.Rooms do
   import Ecto.Query
   alias Juegamuchachon.{Repo, Wallets, Money, Accounts, Clock, RateLimit}
   alias Juegamuchachon.Accounts.Scope
-  alias Juegamuchachon.Games.{Integration, InternalFixture}
+  alias Juegamuchachon.Games.{Integration, InternalFixture, SnakePreview}
   alias Juegamuchachon.Rooms.{Settings, Room, Participation, Connection, Match}
   alias Juegamuchachon.Wallets.{Wallet, Operation, Entry}
 
@@ -47,14 +47,19 @@ defmodule Juegamuchachon.Rooms do
       # rooms here: an edit winning that gate must cancel before a pending start.
       running = Repo.aggregate(from(r in Room, where: r.status == "running"), :count)
 
-      keep =
-        if settings.competition_enabled, do: max(settings.max_active_rooms - running, 0), else: 0
+      keep = max(settings.max_active_rooms - running, 0)
 
-      cancelled =
+      {closed_fixture, eligible} =
         Repo.all(
           from r in Room, where: r.status == "waiting", order_by: [asc: r.inserted_at, asc: r.id]
         )
-        |> Enum.drop(keep)
+        |> Enum.split_with(
+          &(&1.game_key == "internal-integration" and not settings.competition_enabled)
+        )
+
+      # The singleton still owns aggregate capacity. Its fixture availability
+      # cannot change the independent immutable candidate's offered conditions.
+      cancelled = closed_fixture ++ Enum.drop(eligible, keep)
 
       ids = Enum.map(cancelled, & &1.id)
 
@@ -113,6 +118,22 @@ defmodule Juegamuchachon.Rooms do
         end
       end)
     end)
+  end
+
+  @doc false
+  def open_snake_preview_room do
+    if SnakePreview.enabled?() do
+      Repo.transact(fn ->
+        settings = lock_settings!()
+        count = Repo.aggregate(from(r in Room, where: r.status in ["waiting", "running"]), :count)
+
+        if count < settings.max_active_rooms,
+          do: Repo.insert(struct(Room, SnakePreview.quote())),
+          else: {:error, :room_capacity}
+      end)
+    else
+      {:error, :preview_disabled}
+    end
   end
 
   def lobby(scope) do
@@ -196,7 +217,10 @@ defmodule Juegamuchachon.Rooms do
         not match?({:ok, _}, Juegamuchachon.Games.Contracts.freeze(room)) ->
           {:error, :unsupported_contract}
 
-        not Repo.get!(Settings, 1).competition_enabled ->
+        room.game_key == "snake-primitive" and is_nil(Juegamuchachon.GameRuntime.boot_id()) ->
+          {:error, :competition_disabled}
+
+        room.game_key == "internal-integration" and not Repo.get!(Settings, 1).competition_enabled ->
           {:error, :competition_disabled}
 
         room.status != "waiting" ->

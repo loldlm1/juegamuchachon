@@ -245,6 +245,15 @@ defmodule Juegamuchachon.Settlements do
       "players" => players
     }
 
+    receipt =
+      if plan.room.game_key == "snake-primitive",
+        do:
+          Map.merge(receipt, %{
+            "game_key" => plan.room.game_key,
+            "game_release" => plan.room.game_release
+          }),
+        else: receipt
+
     Repo.update!(
       Ecto.Changeset.change(match,
         status: "settled",

@@ -9,6 +9,7 @@ defmodule Juegamuchachon.Catalog.Game do
     field :competition_enabled, :boolean, default: false
     field :practice_enabled, :boolean, default: false
     field :integration, :string
+    field :game_release, :string, virtual: true
     timestamps(type: :utc_datetime)
   end
 end

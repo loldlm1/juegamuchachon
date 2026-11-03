@@ -1,0 +1,48 @@
+import type {Point, Player} from './protocol.ts'
+import {worldPoint} from './render.ts'
+
+export function normalizeAngle(angle: number) {
+  const wrapped = ((angle + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI
+  return wrapped === -Math.PI && angle > 0 ? Math.PI : wrapped
+}
+export function pointerAngle(target: Point, head: Point) {
+  return Math.hypot(target.x - head.x, target.y - head.y) < 0.001 ? null : Math.atan2(target.y - head.y, target.x - head.x)
+}
+export function turnAngle(angle: number, direction: number, seconds: number) {
+  return normalizeAngle(angle + direction * 3 * Math.max(0, Math.min(seconds, 0.1)))
+}
+export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () => Player | undefined, send: (angle: number) => void) {
+  let desired: number | null = null, target: Point | null = null, disposed = false
+  const keys = new Set<string>()
+  const listeners: (() => void)[] = []
+  function listen(element: EventTarget, type: string, callback: EventListener) {
+    element.addEventListener(type, callback); listeners.push(() => element.removeEventListener(type, callback))
+  }
+  listen(canvas, 'pointermove', ((event: PointerEvent) => {
+    if (event.pointerType === 'mouse' || event.buttons) target = worldPoint(canvas, event.clientX, event.clientY)
+  }) as EventListener)
+  listen(canvas, 'pointerdown', ((event: PointerEvent) => {
+    target = worldPoint(canvas, event.clientX, event.clientY)
+    canvas.setPointerCapture(event.pointerId)
+  }) as EventListener)
+  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-snake-angle]')) {
+    listen(button, 'click', () => {target = null; desired = Number(button.dataset.snakeAngle); send(desired)})
+  }
+  listen(document, 'keydown', ((event: KeyboardEvent) => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key) ||
+        (event.target instanceof HTMLElement && event.target.closest('input,textarea,select,[contenteditable]'))) return
+    event.preventDefault(); target = null; keys.add(event.key)
+  }) as EventListener)
+  listen(document, 'keyup', ((event: KeyboardEvent) => {keys.delete(event.key)}) as EventListener)
+  listen(window, 'blur', () => {keys.clear(); target = null})
+  return {
+    step(seconds: number) {
+      const head = own()
+      if (disposed || !head) return
+      if (keys.size) desired = turnAngle(desired ?? head.angle, Number(keys.has('ArrowRight')) - Number(keys.has('ArrowLeft')), seconds)
+      else if (target) desired = pointerAngle(target, head)
+      if (desired !== null) send(desired)
+    },
+    dispose() {if (disposed) return; disposed = true; keys.clear(); listeners.forEach(remove => remove())},
+  }
+}

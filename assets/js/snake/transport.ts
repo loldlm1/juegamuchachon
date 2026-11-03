@@ -1,0 +1,64 @@
+import {parseRunning, parseTerminal} from './protocol.ts'
+import type {Running, Terminal} from './protocol.ts'
+
+type Reply = {receive: (status: string, callback: (value?: any) => void) => Reply}
+type Channel = {on: (event: string, callback: (value: unknown) => void) => void,
+  onError: (callback: () => void) => void, onClose: (callback: () => void) => void,
+  join: () => Reply, push: (event: string, payload: object) => Reply, leave: () => unknown}
+type Socket = {connect: () => void, disconnect: () => void}
+type Hooks = {running: (value: Running) => void, terminal: (value: Terminal | {status: string}) => void,
+  sequence: (value: number) => void, connection: (value: 'connecting' | 'denied') => void}
+
+export function createTransport(channel: Channel, socket: Socket, ids: string[], ownId: string, hooks: Hooks) {
+  let disposed = false, ended = false, running = false, inFlight = false, epoch = 0
+  let sequence = 0, lastSent = -Infinity, desired: number | null = null, acknowledged: number | null = null
+  function disconnected() {
+    if (disposed || ended) return
+    epoch++; running = false; inFlight = false; acknowledged = null; hooks.connection('connecting')
+  }
+  function render(value: unknown) {
+    if (disposed || ended) return
+    const state = parseRunning(value, ids)
+    if (state) {
+      sequence = Math.max(sequence, state.sequences[ownId]); hooks.sequence(sequence)
+      running = true; hooks.running(state); return
+    }
+    const terminal = parseTerminal(value, ids)
+    const status = value && typeof value === 'object' && 'status' in value ? value.status : null
+    if (terminal || status === 'interrupted' || status === 'refunded') {
+      ended = true; running = false; inFlight = false; epoch++
+      hooks.terminal(terminal || {status: String(status)}); channel.leave(); socket.disconnect()
+    }
+  }
+  function resync() {
+    if (disposed || ended) return
+    running = false
+    channel.push('snapshot', {}).receive('ok', render).receive('error', disconnected).receive('timeout', disconnected)
+  }
+  channel.on('state', render); channel.onError(disconnected); channel.onClose(disconnected)
+  channel.join().receive('ok', render).receive('error', () => {
+    if (!disposed && !ended) {running = false; hooks.connection('denied')}
+  }).receive('timeout', disconnected)
+  socket.connect()
+  return {
+    queue(angle: number) {if (!disposed && Number.isFinite(angle) && Math.abs(angle) <= Math.PI) desired = angle},
+    flush(now: number) {
+      if (disposed || ended || !running || inFlight || desired === null || desired === acknowledged || now - lastSent < 100 || sequence >= 1000000) return
+      const angle = desired, next = sequence + 1, generation = epoch
+      inFlight = true; lastSent = now
+      channel.push('input', {seq: next, angle}).receive('ok', reply => {
+        if (disposed || ended || generation !== epoch) return
+        inFlight = false
+        if (!reply || reply.seq !== next) {resync(); return}
+        sequence = Math.max(sequence, next); acknowledged = angle; hooks.sequence(sequence)
+      }).receive('error', () => {
+        if (disposed || ended || generation !== epoch) return
+        inFlight = false; acknowledged = null; resync()
+      }).receive('timeout', () => {if (generation === epoch) disconnected()})
+    },
+    dispose() {
+      if (disposed) return
+      disposed = true; running = false; epoch++; channel.leave(); socket.disconnect()
+    },
+  }
+}

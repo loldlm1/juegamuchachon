@@ -1,0 +1,53 @@
+import type {Running, Point} from './protocol.ts'
+
+// Interpolate geometry only, one snapshot behind. Scores, food and clock remain authoritative.
+export function interpolate(previous: Running, current: Running, progress: number): Running {
+  const t = Math.max(0, Math.min(1, progress))
+  const blend = (a: Point, b: Point): Point => ({x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t})
+  return {...current, players: current.players.map(player => {
+    const before = previous.players.find(p => p.user_id === player.user_id)
+    if (!before) return player
+    return {...player, ...blend(before, player), body: player.body.map((point, i) => blend(before.body[i] || point, point))}
+  })}
+}
+export function remainingTime(elapsed: number) {
+  return `Tiempo restante: ${((300000 - elapsed) / 1000).toFixed(1).replace('.', ',')} s`
+}
+export function worldPoint(canvas: HTMLCanvasElement, clientX: number, clientY: number): Point {
+  const rect = canvas.getBoundingClientRect()
+  return {x: ((clientX - rect.left) / rect.width - 0.5) * 880,
+    y: ((clientY - rect.top) / rect.height - 0.5) * 880}
+}
+export function draw(canvas: HTMLCanvasElement, state: Running, ownId: string, names: Record<string, string>) {
+  const context = canvas.getContext('2d')
+  if (!context) return
+  const size = canvas.width
+  context.clearRect(0, 0, size, size)
+  context.save()
+  context.fillStyle = '#101e2b'; context.fillRect(0, 0, size, size)
+  context.translate(size / 2, size / 2); context.scale(size / 880, size / 880)
+  context.fillStyle = '#173849'; context.strokeStyle = '#72c9c4'; context.lineWidth = 3
+  context.beginPath(); context.arc(0, 0, state.arena_radius, 0, Math.PI * 2); context.fill(); context.stroke()
+  state.food.forEach(food => {
+    context.fillStyle = ['#ffd761', '#ffa071', '#a7ec87', '#e5a5ff'][food.id % 4]
+    context.beginPath(); context.arc(food.x, food.y, 3, 0, Math.PI * 2); context.fill()
+  })
+  state.players.forEach((player, index) => {
+    const colors = index === 0 ? ['#67ead2', '#45b9f5', '#b5f36d'] : ['#ffab72', '#e989cd', '#ffdc85']
+    context.lineCap = 'round'; context.lineJoin = 'round'; context.lineWidth = 12
+    for (let i = player.body.length - 1; i > 0; i--) {
+      context.strokeStyle = colors[Math.floor(i / 4) % colors.length]
+      context.beginPath(); context.moveTo(player.body[i].x, player.body[i].y)
+      context.lineTo(player.body[i - 1].x, player.body[i - 1].y); context.stroke()
+    }
+    context.fillStyle = colors[0]; context.beginPath(); context.arc(player.x, player.y, 8, 0, Math.PI * 2); context.fill()
+    context.fillStyle = '#10212b'
+    for (const side of [-1, 1]) {
+      context.beginPath(); context.arc(player.x + Math.cos(player.angle) * 4 + Math.sin(player.angle) * side * 3,
+        player.y + Math.sin(player.angle) * 4 - Math.cos(player.angle) * side * 3, 1.8, 0, Math.PI * 2); context.fill()
+    }
+    context.font = '14px sans-serif'; context.textAlign = 'center'; context.fillStyle = '#fff'
+    context.fillText(`${names[player.user_id] || 'Jugador'}${String(player.user_id) === ownId ? ' (tú)' : ''}`, player.x, player.y - 18, 180)
+  })
+  context.restore()
+}
