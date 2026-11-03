@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './support/private';
 
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
 test.setTimeout(120_000);

@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './support/private';
 import { registerAndConfirm } from './support/player';
 
 // The pinned runner otherwise retains a page snapshot on failure, including MFA setup pages.
@@ -77,9 +77,14 @@ test('the MFA administrator searches a private account and follows its read-only
     created.splice(created.indexOf(target), 1);
     await player.getByRole('button', { name: 'Recarga simulada gratuita', exact: true }).click();
     await expect(player.locator('#available-balance')).toHaveText('12,34 chapitas');
-    const withdrawal = await player.locator('input[name="withdrawal[operation_id]"]').inputValue();
     await player.locator('#withdrawal-amount').fill('2,34');
-    await player.getByRole('button', { name: 'Solicitar retiro simulado', exact: true }).click();
+    const [withdrawalRequest] = await Promise.all([
+      player.waitForRequest(request => request.method() === 'POST' && new URL(request.url()).pathname === '/saldo/retiros'),
+      player.getByRole('button', { name: 'Solicitar retiro simulado', exact: true }).click(),
+    ]);
+    const withdrawal = new URLSearchParams(withdrawalRequest.postData() || '').get('withdrawal[operation_id]');
+    if (!withdrawal) throw new Error('The accepted withdrawal request has no operation identity.');
+    await expect(player.locator('#available-balance')).toHaveText('10 chapitas');
     await expect(player.locator('#reserved-balance')).toHaveText('0 chapitas');
     await page.getByRole('button', { name: 'Actualizar estado', exact: true }).click();
     await expect(page.locator('#user-available')).toContainText('10 chapitas');
@@ -104,7 +109,7 @@ test('the MFA administrator searches a private account and follows its read-only
     await expect(player.getByText('No tienes acceso a la administración.')).toBeVisible();
     await expect(player.getByText(owner, { exact: true })).toHaveCount(0);
     await page.getByRole('navigation', { name: 'Administración', exact: true }).getByRole('link', { name: 'Juegos', exact: true }).click();
-    await expect(page.getByRole('heading', { name: 'Configuración de futuras salas', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Juegos', exact: true })).toBeVisible();
   } finally {
     await playerContext.close();
     for (const email of created) {

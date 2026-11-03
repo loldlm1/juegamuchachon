@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './support/private';
 
 test('a visitor sees the Spanish catalog with unavailable modes and test-balance terms', async ({
   page,

@@ -1,4 +1,4 @@
-import {expect, test, type Page} from '@playwright/test';
+import {expect, test, type Page} from './support/private';
 import {randomUUID} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 

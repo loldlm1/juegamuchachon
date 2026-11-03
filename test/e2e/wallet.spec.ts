@@ -1,5 +1,5 @@
 import { registerAndConfirm } from './support/player';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './support/private';
 
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
 test.setTimeout(60_000);

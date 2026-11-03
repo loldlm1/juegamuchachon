@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from './support/private';
 import { fixturePassword, passwordLogin, registerAndConfirm } from './support/player';
 
 // Verification and private account data must not enter retained runner artifacts.

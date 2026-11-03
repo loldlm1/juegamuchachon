@@ -1,4 +1,4 @@
-import {expect, test} from '@playwright/test';
+import {expect, test} from './support/private';
 
 test.use({viewport: {width: 390, height: 844}, trace: 'off', screenshot: 'off', video: 'off'});
 

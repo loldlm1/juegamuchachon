@@ -40,6 +40,49 @@ PENDING_OWNER_EXPANSION = {
 }
 
 
+# Spec27 changes mailbox-proof policy, consent and saved payout contracts. The
+# three exact historical artifacts may remain recorded but can never execute
+# once this contract is installed. The baseline is not lowered to their fork.
+SPEC27_FORWARD = {
+    'kind': 'spec27_accounts_and_payouts_forward_v1',
+    'security_floor_revision': 'b5bc1a71aa07b14b25e27c3c21aa9a723c643c8c',
+    'base_schema_sha256': '371707b07d6370f55617e813cbafbe4ba50c1027e3e3920b993b153f42c4d466',
+    'schema_sha256': '86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0',
+    'predecessor_revision': '1c2fb9cb1205faafeb9d2952ce34906c2ff7228d',
+    'additions': {
+        '20261102110000_add_public_usernames.exs': '4b61aae7789c10a0aac7a68fc84e1e63ed306f114d2eda6819d4fb29fa6dbf6c',
+        '20261102120000_accept_terms_without_adult_declaration.exs': '0e12926b4b5f1374968c7175818ee6319809be31ca75123b693f0fd9f69d49b5',
+        '20261102163000_add_authoritative_match_finish.exs': '10e4ee644d0decaa3d49286e1f2c4febbe227466355627c9d55f4c7e5943c8b6',
+        '20261102220000_add_explicit_email_proof.exs': '697b5e65a9c0d53ec415baa210743ab30270b7dc673b49ac1230d1bbc9030b16',
+        '20261103000000_add_account_mail_budgets.exs': '6801ad76ab5aa5389c1fc1e9bb44f320b0f990c5a406285207a59d4262d7e053',
+    },
+    'history': [
+        {'source_revision': '1c2fb9cb1205faafeb9d2952ce34906c2ff7228d',
+         'docker_image_id': 'sha256:4b750923ca0ed9570adde4adec5bdb0753539af4fca37b5b1801d34c911fe3bc',
+         'image_config_digest': 'sha256:f3cf960d9c058fd361e76a9b0c248d047df21880be7a31916ba99d0479f55819',
+         'schema_sha256': '371707b07d6370f55617e813cbafbe4ba50c1027e3e3920b993b153f42c4d466'},
+        {'source_revision': 'ca74d411f8d16f14b8cced8a780350c39f7686b9',
+         'docker_image_id': 'sha256:c0c52e99f8cb212082494f6c1ac89061d4c63a878ff9547c1aa39a7a09065c2e',
+         'image_config_digest': 'sha256:696fb4c992793b542bd26dd41dba21e15974edb6a0739a62a6a4fdad77c6a6d4',
+         'schema_sha256': 'd6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd'},
+        {'source_revision': '22ad261a26278c2bc9e6b61342f44bb70c55a4b6',
+         'docker_image_id': 'sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09',
+         'image_config_digest': 'sha256:b73a5579674956a07d416c3d22c0afb57f514806426698686b93a541104dced6',
+         'schema_sha256': 'd6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd'},
+    ],
+}
+FORWARD_CHECKS = {'old_auth_mfa', 'migration_data', 'new_auth_mfa', 'financial_replay', 'restart', 'old_execution_denied'}
+
+
+def artifact_identity(manifest):
+    return {key: manifest[key] for key in ['source_revision', 'docker_image_id', 'image_config_digest',
+                                         'schema_sha256', 'archive_sha256', 'archive_bytes']}
+
+
+def historical_spec27(manifest):
+    return any(all(manifest.get(key) == value for key, value in item.items()) for item in SPEC27_FORWARD['history'])
+
+
 class ReleaseError(Exception):
     """Non-sensitive operator failure code; subprocess stderr is never copied."""
 
@@ -84,7 +127,7 @@ def validate_manifest(value):
 
 def validate_contract(value):
     try:
-        if type(value['format']) is not int or value['format'] not in [1, 2] or value['environment'] != 'staging' or not REV.fullmatch(value['security_floor_revision']): raise ValueError()
+        if type(value['format']) is not int or value['format'] not in [1, 2, 3] or value['environment'] != 'staging' or not REV.fullmatch(value['security_floor_revision']): raise ValueError()
         if not SHA.fullmatch(value['evidence_sha256']) or schema_hash(value['schema_migrations']) != value['schema_sha256']: raise ValueError()
         if not isinstance(value['artifacts'], list) or not 2 <= len(value['artifacts']) <= 4: raise ValueError()
         schemas = [value['schema_migrations']]
@@ -94,14 +137,24 @@ def validate_contract(value):
             base = dict(value['schema_migrations'])
             if base.pop(expansion['migration'], None) != expansion['migration_sha256'] or schema_hash(base) != expansion['base_schema_sha256']: raise ValueError()
             schemas.append(base)
+        if value['format'] == 3:
+            if value['transition'] != SPEC27_FORWARD or value['security_floor_revision'] != SPEC27_FORWARD['security_floor_revision'] or value['schema_sha256'] != SPEC27_FORWARD['schema_sha256']: raise ValueError()
+            base = dict(value['schema_migrations'])
+            for name, digest in SPEC27_FORWARD['additions'].items():
+                if base.pop(name, None) != digest: raise ValueError()
+            if len(base) != 17 or schema_hash(base) != SPEC27_FORWARD['base_schema_sha256']: raise ValueError()
         identities = []; revisions = []; seen_schemas = set()
         for manifest in value['artifacts']:
             validate_manifest(manifest)
-            if manifest['schema_migrations'] not in schemas: raise ValueError()
+            if value['format'] == 3:
+                if not historical_spec27(manifest):
+                    if manifest['schema_migrations'] != value['schema_migrations'] or manifest['source_revision'] in [item['source_revision'] for item in SPEC27_FORWARD['history']]: raise ValueError()
+            elif manifest['schema_migrations'] not in schemas: raise ValueError()
             seen_schemas.add(manifest['schema_sha256'])
             identities.append(manifest['docker_image_id'])
             revisions.append(manifest['source_revision'])
         if len(set(identities)) != len(identities) or len(set(revisions)) != len(revisions): raise ValueError()
+        if value['format'] == 3 and (SPEC27_FORWARD['predecessor_revision'] not in revisions or value['schema_sha256'] not in seen_schemas): raise ValueError()
         if value['format'] == 2 and seen_schemas != {value['schema_sha256'], PENDING_OWNER_EXPANSION['base_schema_sha256']}: raise ValueError()
     except (KeyError, TypeError, ValueError) as error: raise ReleaseError('invalid_compatibility_contract') from error
     return value
@@ -371,13 +424,37 @@ class Manager:
         validate_manifest(manifest)
         if manifest not in self.contract['artifacts']: raise ReleaseError('artifact_not_admitted')
 
+    def executable(self, manifest): executable(manifest, self.contract)
+
+    def forward_recovery(self, state):
+        current = state['current']
+        return self.contract['format'] == 3 and current and not current['known_good'] and not historical_spec27(current['manifest'])
+
+    def inspect_stopped(self, state):
+        manifest = state['current']['manifest']
+        if hasattr(self.backend, 'ensure_database'): self.backend.ensure_database(manifest)
+        with self.backend.drain_guard(self.state_versions(state)): pass
+
+    def state_versions(self, state):
+        manifest = state['current']['manifest']
+        return recovery_versions(manifest, self.contract) if self.forward_recovery(state) else accepted_versions(manifest, self.contract)
+
+    def inspect_running(self, state):
+        failed_forward = self.contract['format'] == 3 and state['phase'] in ['startup_state_unknown', 'shutdown_state_unknown', 'failed_active_state_unknown']
+        method = 'verify_running_identity' if self.forward_recovery(state) or failed_forward else 'verify_running'
+        if hasattr(self.backend, method): getattr(self.backend, method)(state['current']['manifest'])
+
     def save(self, value): atomic_json(self.profile.state_file, value)
 
     def import_candidate(self):
         with self.operation():
             state = self.state()
-            if state['candidate'] or state['retired'] or (state['current'] and (not state['current']['known_good'] or state['phase'] == 'awaiting_verification')): raise ReleaseError('finish_or_cleanup_previous_candidate')
-            manifest = read_json(self.profile.incoming / 'manifest.json'); self.admitted(manifest)
+            repair = self.forward_recovery(state) and state['phase'] in ['stopped', 'stopped_forward_failure']
+            if state['candidate'] or state['retired'] or (state['current'] and (not state['current']['known_good'] or state['phase'] == 'awaiting_verification') and not repair): raise ReleaseError('finish_or_cleanup_previous_candidate')
+            manifest = read_json(self.profile.incoming / 'manifest.json'); self.executable(manifest)
+            if repair:
+                if self.backend.running_app(): raise ReleaseError('repair_requires_stopped_forward_selection')
+                self.inspect_stopped(state)
             if any(item and item['manifest']['docker_image_id'] == manifest['docker_image_id'] for item in [state['current'], *state['previous']]): raise ReleaseError('image_already_retained')
             archive = self.profile.incoming / 'image.tar.gz'; validate_archive(archive, manifest)
             self.backend.capacity(manifest['archive_bytes'])
@@ -389,8 +466,10 @@ class Manager:
     def activate(self):
         with self.operation():
             state = self.state()
-            if not state['candidate']: raise ReleaseError('no_verified_candidate')
-            self.switch(state, state['candidate'])
+            record = state['candidate']
+            if not record and self.forward_recovery(state): record = state['current']
+            if not record: raise ReleaseError('no_verified_candidate')
+            self.switch(state, record)
 
     def rollback(self, revision):
         with self.operation():
@@ -401,36 +480,46 @@ class Manager:
             self.switch(state, record)
 
     def switch(self, state, record):
-        manifest = record['manifest']; self.admitted(manifest); self.backend.verify_image(manifest)
+        manifest = record['manifest']; self.executable(manifest); self.backend.verify_image(manifest)
         old = state['current']
+        if self.contract['format'] == 3 and (not old or (historical_spec27(old['manifest']) and old['manifest']['source_revision'] != SPEC27_FORWARD['predecessor_revision'])):
+            raise ReleaseError('reviewed_predecessor_selection_required')
         if self.backend.running_app():
             if not old: raise ReleaseError('unmanaged_app_must_already_be_stopped')
-            if hasattr(self.backend, 'verify_running'): self.backend.verify_running(old['manifest'])
+            self.inspect_running(state)
             self.stop_running(state)
         elif old:
-            if hasattr(self.backend, 'ensure_database'): self.backend.ensure_database(old['manifest'])
-            with self.backend.drain_guard(accepted_versions(old['manifest'], self.contract)): pass
+            self.inspect_stopped(state)
         previous = [item for item in ([old] if old and old['known_good'] else []) + state['previous']
                     if item['manifest']['docker_image_id'] != manifest['docker_image_id']]
-        retired = previous[2:] + ([old] if old and not old['known_good'] else [])
+        retired = state['retired'] + previous[2:] + ([old] if old and not old['known_good'] and old['manifest']['docker_image_id'] != manifest['docker_image_id'] else [])
+        if len(retired) > 1: raise ReleaseError('cleanup_retired_before_switch')
         next_state = dict(state, current=record, previous=previous[:2], retired=retired, candidate=None,
                           phase='awaiting_verification')
         self.save(next_state)
         try:
-            self.backend.start(manifest); self.backend.verify_health(manifest)
+            if self.contract['format'] == 3 and isinstance(self.backend, DockerBackend): self.backend.start(manifest, recovering=True)
+            else: self.backend.start(manifest)
+            self.backend.verify_health(manifest)
         except BaseException:
-            try: self.backend.stop_failed_candidate()
+            try:
+                if self.contract['format'] == 3 and isinstance(self.backend, DockerBackend): self.backend.stop_failed_candidate(manifest)
+                else: self.backend.stop_failed_candidate()
             except BaseException:
                 next_state['phase'] = 'failed_active_state_unknown'; self.save(next_state); raise
-            state['phase'] = 'stopped_after_failure'; self.save(state); raise
+            if self.contract['format'] == 3:
+                next_state['phase'] = 'stopped_forward_failure'; self.save(next_state)
+            else:
+                state['phase'] = 'stopped_after_failure'; self.save(state)
+            raise
 
     def confirm(self, evidence_path):
         with self.operation():
             state = self.state(); current = state['current']
             if not current: raise ReleaseError('no_selected_release')
-            manifest = current['manifest']; evidence = read_json(evidence_path)
+            manifest = current['manifest']; self.executable(manifest); evidence = read_json(evidence_path)
             if evidence.get('image_id') != manifest['docker_image_id'] or evidence.get('revision') != manifest['source_revision'] or evidence.get('schema_sha256') != manifest['schema_sha256'] or evidence.get('checks') != {key: True for key in CHECKS}: raise ReleaseError('incomplete_target_verification')
-            self.backend.verify_image(manifest); self.backend.verify_health(manifest)
+            self.backend.verify_image(manifest); self.inspect_running(state); self.backend.verify_health(manifest)
             current.update(known_good=True, verified_at=now(), evidence_sha256=hashlib.sha256(safe_file(evidence_path, 128 * 1024).read_bytes()).hexdigest())
             state['phase'] = 'active'; self.save(state)
 
@@ -438,12 +527,23 @@ class Manager:
         with self.operation():
             state = self.state(); current = state['current']
             if not current or not current['known_good']: raise ReleaseError('no_selected_known_good_release')
+            self.executable(current['manifest'])
             if self.backend.running_app(): raise ReleaseError('application_already_running')
             self.backend.verify_image(current['manifest'])
+            if self.contract['format'] == 3: self.inspect_stopped(state)
             try:
                 self.backend.start(current['manifest']); self.backend.verify_health(current['manifest'])
             except BaseException:
-                state['phase'] = 'startup_state_unknown'; self.save(state); raise
+                if self.contract['format'] == 3:
+                    try:
+                        if isinstance(self.backend, DockerBackend): self.backend.stop_failed_candidate(current['manifest'], recovering=False)
+                        else: self.backend.stop_failed_candidate()
+                    except BaseException:
+                        state['phase'] = 'startup_state_unknown'; self.save(state); raise
+                    state['phase'] = 'stopped_forward_failure'
+                else:
+                    state['phase'] = 'startup_state_unknown'
+                self.save(state); raise
             state['phase'] = 'active'; self.save(state)
 
     def stop(self):
@@ -451,15 +551,14 @@ class Manager:
             state = self.state()
             if self.backend.running_app():
                 if not state['current']: raise ReleaseError('unmanaged_app_cannot_claim_drain')
-                if hasattr(self.backend, 'verify_running'): self.backend.verify_running(state['current']['manifest'])
+                self.inspect_running(state)
                 self.stop_running(state)
             elif state['current']:
-                if hasattr(self.backend, 'ensure_database'): self.backend.ensure_database(state['current']['manifest'])
-                with self.backend.drain_guard(accepted_versions(state['current']['manifest'], self.contract)): pass
+                self.inspect_stopped(state)
             self.backend.stop_db(); state['phase'] = 'stopped'; self.save(state)
 
     def stop_running(self, state):
-        with self.backend.drain_guard(accepted_versions(state['current']['manifest'], self.contract)) as guard:
+        with self.backend.drain_guard(self.state_versions(state)) as guard:
             if guard: guard.ensure_alive()
             try:
                 self.backend.stop_app()
@@ -495,8 +594,25 @@ class Manager:
                 if not DIGEST.fullmatch(identity): raise ReleaseError('image_not_retained_known_good')
                 record = next((item for item in [current, *state['previous']] if item and item['known_good'] and item['manifest']['docker_image_id'] == identity), None)
                 if record is None: raise ReleaseError('image_not_retained_known_good')
-            self.backend.verify_image(record['manifest'])
+            self.executable(record['manifest']); self.backend.verify_image(record['manifest'])
             return record['manifest']['docker_image_id']
+
+
+def executable(manifest, contract):
+    validate_manifest(manifest)
+    if contract:
+        validate_contract(contract)
+        if manifest not in contract['artifacts']: raise ReleaseError('artifact_not_admitted')
+        if contract['format'] == 3 and historical_spec27(manifest): raise ReleaseError('spec27_forward_only_historical_artifact')
+
+
+def recovery_versions(manifest, contract):
+    if contract['format'] == 3 and not historical_spec27(manifest):
+        executable(manifest, contract)
+        additions = sorted(SPEC27_FORWARD['additions'])
+        base = sorted(name[:14] for name in contract['schema_migrations'] if name not in additions)
+        return [sorted(base + [name[:14] for name in additions[:count]]) for count in range(len(additions) + 1)]
+    return accepted_versions(manifest, contract)
 
 
 def versions(manifest): return sorted(name[:14] for name in manifest['schema_migrations'])
@@ -536,9 +652,13 @@ class DockerBackend:
         names = self.docker('ps', '-a', '--filter', 'name=^/' + self.profile.app + '$', '--format', '{{.Names}}').decode().split()
         return bool(names) and self.scoped('app')['State']['Running']
 
-    def verify_running(self, manifest):
+    def verify_running_identity(self, manifest):
         container = self.scoped('app', True)
         if container['Config']['Image'] != manifest['docker_image_id']: raise ReleaseError('running_image_not_selected')
+        self.verify_image(manifest)
+
+    def verify_running(self, manifest):
+        self.verify_running_identity(manifest)
         self.verify_health(manifest)
 
     def compose(self, manifest, *args):
@@ -572,7 +692,16 @@ class DockerBackend:
         if self.guard is None: raise ReleaseError('missing_final_drain_gate')
         self.docker('stop', '--time', '30', self.profile.app, timeout=60, monitor=self.guard.ensure_alive)
 
-    def stop_failed_candidate(self):
+    def stop_failed_candidate(self, manifest=None, recovering=True):
+        if self.contract and self.contract['format'] == 3:
+            executable(manifest, self.contract)
+            running = self.running_app()
+            if running: self.verify_running_identity(manifest)
+            # The reviewed predecessor was already drained before selection. A
+            # forward failure cannot use bootstrap's open-mode abort exception.
+            with self.drain_guard(recovery_versions(manifest, self.contract) if recovering else accepted_versions(manifest, self.contract)):
+                if running: self.stop_app()
+            return
         if self.running_app():
             self.scoped('db', True)
             # Abort may occur on initial bootstrap before an owner can close modes.
@@ -586,11 +715,14 @@ class DockerBackend:
 
     def ensure_database(self, manifest): self.compose(manifest, 'up', '-d', '--wait', 'db')
 
-    def start(self, manifest):
+    def start(self, manifest, recovering=False):
+        executable(manifest, self.contract)
         checked([sys.executable, str(self.profile.install / 'proxy_context.py'), str(self.profile.install / 'proxy.env')], env=self.env)
         if self.running_app(): raise ReleaseError('application_already_running')
         self.compose(manifest, 'up', '-d', '--wait', 'gateway')
         self.ensure_database(manifest)
+        if self.contract and self.contract['format'] == 3:
+            with self.drain_guard(recovery_versions(manifest, self.contract) if recovering else accepted_versions(manifest, self.contract)): pass
         self.compose(manifest, 'run', '--rm', '--no-deps', 'app', '/app/bin/migrate')
         self.scoped('db', True)
         command = ['docker', 'exec', '-i', self.profile.database, 'psql', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-U', 'juegamuchachon_staging', '-d', 'juegamuchachon_staging']
@@ -601,6 +733,12 @@ class DockerBackend:
         self.scoped('app', True)
         health = json.loads(self.docker('exec', self.profile.app, 'curl', '--fail', '--silent', '--max-time', '5', 'http://127.0.0.1:4000/health', timeout=10))
         if health != {'status': 'ok', 'environment': 'staging', 'revision': manifest['source_revision']}: raise ReleaseError('unhealthy_candidate')
+        if self.contract and self.contract['format'] == 3:
+            # Read-only health also serves the historical predecessor's drain.
+            # Execution/confirmation callers enforce eligibility separately.
+            self.scoped('db', True)
+            command = ['docker', 'exec', '-i', self.profile.database, 'psql', '-X', '-qAt', '-v', 'ON_ERROR_STOP=1', '-U', 'juegamuchachon_staging', '-d', 'juegamuchachon_staging']
+            snapshot_value(checked(command, SNAPSHOT.encode(), timeout=10, env=self.env), accepted_versions(manifest, self.contract), require_closed=False)
 
     def stop_db(self):
         container = self.scoped('db')

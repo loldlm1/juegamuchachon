@@ -156,7 +156,7 @@ def main():
     assert settings_code == 302 and settings_headers["Location"] == "/users/log-in"
     admin_code, admin_headers, _ = fetch("/admin")
     assert admin_code == 302 and admin_headers["Location"] == "/users/log-in"
-    assert fetch("/users/log-in/enlace-invalido")[0] == 302
+    assert fetch("/users/log-in/enlace-invalido")[0] == 404
     assert fetch("/dev/mailbox")[0] == 404, "Development mailbox must be absent from releases."
 
     host = urllib.parse.urlparse(base).hostname

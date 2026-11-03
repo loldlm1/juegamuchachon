@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { expect, test, type Page, type WebSocketRoute } from '@playwright/test';
+import { expect, test, type Page, type WebSocketRoute } from './support/private';
 import { registerAndConfirm } from './support/player';
 
 // Account credentials and mailbox links must not be retained in artifacts.

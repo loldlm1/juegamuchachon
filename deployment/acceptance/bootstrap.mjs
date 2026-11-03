@@ -38,7 +38,7 @@ export async function enroll(page){
   await expect(page.locator('#mfa-recovery-codes li')).toHaveCount(8);
   const recoveryCodes=await page.locator('#mfa-recovery-codes li').allTextContents();
   await page.getByRole('link',{name:'Continuar a administración',exact:true}).click();
-  await expect(page.getByRole('heading',{name:'Administración',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();
   await waitConnected(page);
   return {secret,lastStep:step,recoveryCodes};
 }
@@ -49,7 +49,7 @@ export async function enroll(page){
 export async function bootstrap({browser,access,runId,operator,readManifest,statePath,localFixture=false,promote=true,onPage=()=>{}}){
   validate({access,runId,localFixture});
   const contexts=[],pages=[],names=['owner','one','two'];let phase='registration';
-  const state={schema:'jm-acceptance-owner-v1',origin:access.url,runId,actors:names.map(name=>({name,email:`acceptance-${name}-${runId}@example.test`,password:randomBytes(24).toString('base64url')})),ownership:{schema:'jm-verification-v1',run_id:runId,rooms:[],payments:[]}};
+  const state={schema:'jm-acceptance-owner-v1',origin:access.url,runId,actors:names.map(name=>({name,username:`${name}_${runId.replaceAll('-', '').slice(0,12)}`,email:`acceptance-${name}-${runId}@example.test`,password:randomBytes(24).toString('base64url')})),ownership:{schema:'jm-verification-v1',run_id:runId,rooms:[],payments:[]}};
   try{
     for(const actor of state.actors){
       const context=await actorContext(browser,access,{localFixture});contexts.push(context);
@@ -58,7 +58,7 @@ export async function bootstrap({browser,access,runId,operator,readManifest,stat
       await expect(page.locator('input[name="user[terms_version]"]')).toHaveValue('2026-11-02');
       await expect(page.getByLabel('Acepto los términos',{exact:true})).not.toBeChecked();
       await expect(page.locator('#registration_form input[type=checkbox]')).toHaveCount(1);
-      await page.getByLabel('Nombre de usuario',{exact:true}).fill(`${actor.name}_${runId.replaceAll('-', '').slice(0,12)}`);
+      await page.getByLabel('Nombre de usuario',{exact:true}).fill(actor.username);
       await page.getByLabel('Correo electrónico',{exact:true}).fill(actor.email);
       await page.getByLabel('Contraseña',{exact:true}).fill(actor.password);
       await page.getByLabel('Acepto los términos',{exact:true}).check();
@@ -125,7 +125,7 @@ export async function loginOwner({browser,access,state,localFixture=false,onPage
     const time=Date.now(),step=Math.floor(time/30000);
     await page.getByLabel('Código de Authenticator',{exact:true}).fill(totp(state.owner.secret,time));
     await page.getByRole('button',{name:'Verificar código',exact:true}).click();
-    await expect(page.getByRole('heading',{name:'Administración',exact:true})).toBeVisible();state.owner.lastStep=step;
+    await expect(page.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();state.owner.lastStep=step;
     return {context,page};
   }catch{await context.close();throw new Error(`acceptance_owner_${phase}_failed`);}
 }

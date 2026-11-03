@@ -1,5 +1,5 @@
 import {randomUUID} from 'node:crypto';
-import {expect, test} from '@playwright/test';
+import {expect, test} from './support/private';
 import {fixturePassword, passwordLogin} from './support/player';
 
 test.use({trace: 'off', screenshot: 'off', video: 'off', viewport: {width: 390, height: 844}});
