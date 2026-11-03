@@ -197,7 +197,7 @@ defmodule JuegamuchachonWeb.RoomsConcurrencyTest do
         fn -> request_join(conn, room).status end,
         fn ->
           post(conn, "/saldo/recargas", %{
-            "recharge" => %{"operation_id" => credit_id, "amount" => "0,01"}
+            "recharge" => %{"operation_id" => credit_id, "amount" => "1"}
           }).status
         end
       ])

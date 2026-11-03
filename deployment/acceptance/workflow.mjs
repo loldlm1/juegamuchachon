@@ -33,7 +33,7 @@ async function receipts(){const pair=await client.operator('verify_receipts',run
 async function payment(pair){
   const page=primary.pages[1];await page.goto('/saldo');await waitConnected(page);
   const csrf=await page.locator('meta[name="csrf-token"]').getAttribute('content');
-  for(const [path,fields] of [['/saldo/recargas',{'recharge[operation_id]':pair.credit,'recharge[amount]':'12,34'}],['/saldo/retiros',{'withdrawal[operation_id]':pair.debit,'withdrawal[amount]':'2,34'}]]){
+  for(const [path,fields] of [['/saldo/recargas',{'recharge[operation_id]':pair.credit,'recharge[amount]':'12'}],['/saldo/retiros',{'withdrawal[operation_id]':pair.debit,'withdrawal[amount]':'2,34'}]]){
     const response=await page.request.post(path,{form:{_csrf_token:csrf,...fields},maxRedirects:0});must(response.status()===302,'normal_payment_http_failed');
   }
   await page.goto('/saldo');await waitConnected(page);
@@ -113,20 +113,20 @@ try{
   const second=await receipts();await payment(second);
   setPhase('backup_a');report.backup_a_snapshot_sha256=fingerprint(await snapshot());await client.backup();report.backup_a=await client.backupEvidence();
   // Change state between retained snapshots through ordinary account/payment UI.
-  await fund(one,'0,01');await expect(one.locator('#available-balance')).toHaveText('117,01 chapitas');
+  await fund(one,'1');await expect(one.locator('#available-balance')).toHaveText('117,66 chapitas');
   primary.state.actors[2].password=randomBytes(24).toString('base64url');await two.goto('/users/settings');await waitConnected(two);await two.getByLabel('Nueva contraseña',{exact:true}).fill(primary.state.actors[2].password);await two.getByLabel('Confirmar nueva contraseña',{exact:true}).fill(primary.state.actors[2].password);await two.locator('#password_form').getByRole('button').click();await expect(two.locator('#flash-info')).toContainText('Contraseña actualizada');persist();
   setPhase('backup_b');const snapshotB=await snapshot(),auxSnapshotB=await snapshot(auxId),stateB=structuredClone(primary.state),auxB=structuredClone(auxiliary.state);for(const context of primary.contexts)contextCookies.push(await context.cookies(access.url));
   savePrivate(directory+'/backup-private.json',{state:stateB,auxiliary:auxB,cookies:contextCookies,snapshot:snapshotB,auxSnapshot:auxSnapshotB});
   report.backup_b_snapshot_sha256=fingerprint(snapshotB);must(report.backup_b_snapshot_sha256!==report.backup_a_snapshot_sha256,'between_backup_state_unchanged');
-  report.backup_b_financial=financialSummary([snapshotB,auxSnapshotB],{issued:31235,house:300});must(report.backup_b_financial.reserved_minor===234&&report.backup_b_financial.incoming_capacity_minor===1234,'backup_pending_holds');
+  report.backup_b_financial=financialSummary([snapshotB,auxSnapshotB],{issued:31300,house:300});must(report.backup_b_financial.reserved_minor===234&&report.backup_b_financial.incoming_capacity_minor===1200,'backup_pending_holds');
   await client.backup();report.backup_b=await client.backupEvidence();must(report.backup_a.sha256!==report.backup_b.sha256,'backup_not_replaced');
   setPhase('post_backup_mfa_recovery');await complete();await sourceRecovery();report.checks.genuine_mfa_recovery_reenroll_old_material_denied=true;
   await configure(owner,{seats:12,rules:'fixture-rules-v1',competition:false,practice:false});const post=await snapshot(),auxPost=await snapshot(auxId);report.post_backup_source_snapshot_sha256=fingerprint(post);
-  report.post_backup_financial=financialSummary([post,auxPost],{issued:32469,house:300});must(report.post_backup_financial.reserved_minor===0&&report.post_backup_financial.incoming_capacity_minor===0,'post_reconciliation_holds');
+  report.post_backup_financial=financialSummary([post,auxPost],{issued:32500,house:300});must(report.post_backup_financial.reserved_minor===0&&report.post_backup_financial.incoming_capacity_minor===0,'post_reconciliation_holds');
   await closeActors(primary);await closeActors(auxiliary);await client.release('stop');sourceStopped=true;
   let failed=false;try{await client.backup();}catch{failed=true;}must(failed,'stopped_database_backup_unexpected_success');const retained=await client.backupEvidence();must(retained.sha256===report.backup_b.sha256,'failed_backup_replaced_good_archive');report.checks.failed_backup_preserved_latest=true;
 
-  setPhase('exact_image_restore');report.restore=await verifyRestore({client,state:stateB,auxiliary:auxB,snapshot:snapshotB,auxSnapshot:auxSnapshotB,cookies:contextCookies,ownership:primary.state.ownership,auxOwnership:auxiliary.state.ownership,backup:report.backup_b});
+  setPhase('exact_image_restore');report.restore=await verifyRestore({client,state:stateB,auxiliary:auxB,snapshot:snapshotB,auxSnapshot:auxSnapshotB,cookies:contextCookies,ownership:primary.state.ownership,auxOwnership:auxiliary.state.ownership,backup:report.backup_b,expected:{issued:32500,house:300}});
   setPhase('source_isolation_cleanup');await client.release('start');sourceStopped=false;
   must(fingerprint(await snapshot())===fingerprint(post)&&fingerprint(await snapshot(auxId))===fingerprint(auxPost),'clone_changed_source_database');
   await ownership();await client.operator('verify_cleanup',auxId);await client.operator('verify_cleanup',runId);report.checks.source_isolation_and_exact_scoped_cleanup=true;

@@ -111,6 +111,12 @@ defmodule JuegamuchachonWeb.SettlementConcurrencyTest do
         outcome: "pending"
       })
 
+    Juegamuchachon.WalletsFixtures.historical_recharge_fixture(
+      Scope.for_user(actor.user),
+      1234,
+      id
+    )
+
     {:ok, _} =
       Wallets.recharge(Scope.for_user(actor.user), %{"amount" => "12,34", "operation_id" => id})
 
@@ -132,11 +138,18 @@ defmodule JuegamuchachonWeb.SettlementConcurrencyTest do
   test "near-maximum free credit and settlement cannot consume accepted prize capacity",
        %{actors: [actor | _], match: match} = fixture do
     additional = Money.max_minor() - 11_001
+    funding_id = Ecto.UUID.generate()
+
+    Juegamuchachon.WalletsFixtures.historical_recharge_fixture(
+      Scope.for_user(actor.user),
+      additional,
+      funding_id
+    )
 
     {:ok, _} =
       Wallets.recharge(Scope.for_user(actor.user), %{
         "amount" => amount(additional),
-        "operation_id" => Ecto.UUID.generate()
+        "operation_id" => funding_id
       })
 
     assert %{available_minor: available, incoming_capacity_minor: 2000} =

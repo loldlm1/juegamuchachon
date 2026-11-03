@@ -56,7 +56,7 @@ defmodule JuegamuchachonWeb.TermsJourneyTest do
 
     recharge =
       post(conn, "/saldo/recargas", %{
-        "recharge" => %{"amount" => "12,34", "operation_id" => Ecto.UUID.generate()}
+        "recharge" => %{"amount" => "12", "operation_id" => Ecto.UUID.generate()}
       })
 
     assert redirected_to(recharge) == "/saldo"
@@ -67,7 +67,7 @@ defmodule JuegamuchachonWeb.TermsJourneyTest do
       })
 
     assert redirected_to(withdrawal) == "/saldo"
-    assert get(conn, "/saldo") |> html_response(200) =~ "10 chapitas"
+    assert get(conn, "/saldo") |> html_response(200) =~ "9,66 chapitas"
 
     assert {:ok, _} =
              Accounts.complete_onboarding(token, %{
@@ -85,7 +85,7 @@ defmodule JuegamuchachonWeb.TermsJourneyTest do
       Juegamuchachon.AdminFixtures.mfa_owner(conn, password: true)
 
     post(conn, "/saldo/recargas", %{
-      "recharge" => %{"amount" => "12,34", "operation_id" => Ecto.UUID.generate()}
+      "recharge" => %{"amount" => "12", "operation_id" => Ecto.UUID.generate()}
     })
 
     user = historical_user(user)
@@ -116,7 +116,7 @@ defmodule JuegamuchachonWeb.TermsJourneyTest do
     assert {:ok, _, :verified} = Admin.session_status(session_id)
     assert Repo.all(Wallets.Operation) == operations
     assert Repo.all(Wallets.Entry) == ledger
-    assert before.wallet.available_minor == 1234
+    assert before.wallet.available_minor == 1200
     assert {:ok, ^before} = Wallets.overview(Accounts.Scope.for_user(user))
   end
 

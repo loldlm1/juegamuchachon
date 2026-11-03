@@ -27,6 +27,17 @@ test('restored replays bind the original owned funding and pending credit/debit 
   assert.throws(()=>restore.restoredPaymentRequests({...snapshot,operations:snapshot.operations.slice(1)},1),/restore_payment_identity/);
   assert.throws(()=>restore.restoredPaymentRequests({...snapshot,operations:[...snapshot.operations,operation('second-fund',1,'recharge',10000,'completed')]},1),/restore_payment_identity/);
 });
+test('restored whole-credit replays preserve exact identities alongside historical fractions',()=>{
+  const op=(id,kind,amount_minor,status)=>({id,user_id:1,kind,amount_minor,status});
+  const snapshot={operations:[op('fund','recharge',10000,'completed'),op('credit','recharge',1200,'pending'),op('debit','withdrawal',234,'pending')]};
+  assert.deepEqual(restore.restoredPaymentRequests(snapshot,1).map(r=>r.fields),[
+    {'recharge[operation_id]':'fund','recharge[amount]':'100,00'},
+    {'recharge[operation_id]':'credit','recharge[amount]':'12,00'},
+    {'withdrawal[operation_id]':'debit','withdrawal[amount]':'2,34'},
+  ]);
+  assert.throws(()=>restore.restoredPaymentRequests({...snapshot,operations:[...snapshot.operations,op('second-credit','recharge',1234,'pending')]},1),/restore_payment_identity/);
+  assert.throws(()=>restore.restoredPaymentRequests({...snapshot,operations:snapshot.operations.map(o=>o.id==='credit'?{...o,amount_minor:1250}:o)},1),/restore_payment_identity/);
+});
 test('replay proof rejects a balanced transfer even when total issuance remains unchanged',()=>{
   const account=(id)=>({operations:[{id:'credit-'+id}],wallets:[{user_id:id,available_minor:100,reserved_minor:0,incoming_capacity_minor:0}],matches:[],ledger:[{operation_id:'credit-'+id,account:`user:${id}:available`,delta_minor:100},{operation_id:'credit-'+id,account:'system:test_issuance',delta_minor:-100}]});
   const before=[account(1),account(2)],same=structuredClone(before);same[0].sessions=[{id:'new-session'}];

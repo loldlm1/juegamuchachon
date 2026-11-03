@@ -66,7 +66,7 @@ defmodule Juegamuchachon.Benchmarks.VerificationSnapshotTest do
           {:ok, pair} = Verification.run(:verify_receipts, id)
 
           {:ok, _} =
-            Wallets.recharge(scope, %{"amount" => "12,34", "operation_id" => pair["credit"]})
+            Wallets.recharge(scope, %{"amount" => "12", "operation_id" => pair["credit"]})
 
           {:ok, _} =
             Payments.request_withdrawal(scope, %{
@@ -82,7 +82,7 @@ defmodule Juegamuchachon.Benchmarks.VerificationSnapshotTest do
                    user_id: player.id,
                    available_minor: 9766,
                    reserved_minor: 234,
-                   incoming_capacity_minor: 1234
+                   incoming_capacity_minor: 1200
                  }
 
           assert Enum.count(snapshot.operations, &(&1.status == "pending")) == 2

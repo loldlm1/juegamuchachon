@@ -108,6 +108,7 @@ defmodule Juegamuchachon.SettlementsTest do
         outcome: "pending"
       })
 
+    Juegamuchachon.WalletsFixtures.historical_recharge_fixture(scope, 1234, credit)
     {:ok, _} = Wallets.recharge(scope, %{"amount" => "12,34", "operation_id" => credit})
     debit = Ecto.UUID.generate()
     {:ok, _} = Payments.request_withdrawal(scope, %{"amount" => "2,34", "operation_id" => debit})

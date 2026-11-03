@@ -34,7 +34,7 @@ defmodule Juegamuchachon.RoomsTest do
     |> Repo.update!()
 
     assert {:error, :invalid_amount} =
-             Wallets.recharge(scope, %{"amount" => "0,01", "operation_id" => Ecto.UUID.generate()})
+             Wallets.recharge(scope, %{"amount" => "1", "operation_id" => Ecto.UUID.generate()})
   end
 
   test "fixture is disabled in production for every role", %{scope: scope} do

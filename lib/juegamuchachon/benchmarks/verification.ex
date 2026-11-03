@@ -129,7 +129,7 @@ defmodule Juegamuchachon.Benchmarks.Verification do
          8 do
       pair = %{"credit" => Ecto.UUID.generate(), "debit" => Ecto.UUID.generate()}
 
-      for {key, kind, amount} <- [{"credit", "recharge", 1234}, {"debit", "withdrawal", 234}] do
+      for {key, kind, amount} <- [{"credit", "recharge", 1200}, {"debit", "withdrawal", 234}] do
         {:ok, _} =
           Payments.MockControl.configure(pair[key], %{
             user_id: player.id,

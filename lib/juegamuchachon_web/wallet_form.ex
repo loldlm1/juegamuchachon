@@ -1,7 +1,14 @@
 defmodule JuegamuchachonWeb.WalletForm do
   @moduledoc false
 
-  def amount_error, do: "Importe inválido. Usa un importe positivo con hasta dos decimales."
+  def amount_error("recharge"),
+    do: "Importe inválido. Usa un importe positivo de chapitas enteras, sin fracciones."
+
+  def amount_error("withdrawal"),
+    do: "Importe inválido. Usa un importe positivo con hasta dos decimales."
+
+  def parse_amount("recharge", value), do: Juegamuchachon.Money.parse_whole(value)
+  def parse_amount("withdrawal", value), do: Juegamuchachon.Money.parse(value)
 
   # Preserve correctable numeric text, but never truncate a rejected amount into
   # a different valid amount or store arbitrary request structures in the flash.
