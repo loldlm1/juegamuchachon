@@ -47,6 +47,8 @@ defmodule JuegamuchachonWeb.Router do
     live "/", AdminLive.Index, :index
     live "/usuarios", AdminLive.Users, :index
     live "/usuarios/:id", AdminLive.UserDetail, :show
+    live "/usuarios/:id/movimientos/:operation_id", AdminLive.MovementSource, :operation
+    live "/usuarios/:id/partidas/:match_id", AdminLive.MovementSource, :result
     get "/salas/configuracion", AdminRoomSettingsController, :edit
     post "/salas/configuracion", AdminRoomSettingsController, :update
     post "/salas/disponibilidad", AdminRoomSettingsController, :modes

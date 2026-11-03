@@ -3,6 +3,8 @@ import { execFileSync } from 'node:child_process';
 import { expect, test } from '@playwright/test';
 import { registerAndConfirm } from './support/player';
 
+// The pinned runner otherwise retains a page snapshot on failure, including MFA setup pages.
+process.env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
 test.use({ trace: 'off', screenshot: 'off', video: 'off' });
 test.setTimeout(120_000);
 
@@ -29,7 +31,7 @@ function authenticatorCode(key: string) {
   return ((mac.readUInt32BE(offset) & 0x7fffffff) % 1_000_000).toString().padStart(6, '0');
 }
 
-test('the MFA administrator searches a private account and inspects its missing wallet', async ({ page, browser, baseURL }) => {
+test('the MFA administrator searches a private account and follows its read-only movement sources', async ({ page, browser, baseURL }) => {
   const created: string[] = [];
   const playerContext = await browser.newContext({ baseURL });
   try {
@@ -66,6 +68,37 @@ test('the MFA administrator searches a private account and inspects its missing 
     await page.getByRole('button', { name: 'Actualizar estado', exact: true }).click();
     await expect(page.locator('#user-wallet')).toContainText('Sin saldo creado');
     await expect(page.locator('#flash-error')).toHaveCount(0);
+    await expect(page.locator('#movements-empty')).toBeVisible();
+
+    // Real player HTTP forms create the financial facts; admin navigation only reads them.
+    await player.goto('/saldo');
+    await player.locator('#recharge-amount').fill('12,34');
+    // Financial identities are deliberately retained in this isolated browser database.
+    created.splice(created.indexOf(target), 1);
+    await player.getByRole('button', { name: 'Recarga simulada gratuita', exact: true }).click();
+    await expect(player.locator('#available-balance')).toHaveText('12,34 chapitas');
+    const withdrawal = await player.locator('input[name="withdrawal[operation_id]"]').inputValue();
+    await player.locator('#withdrawal-amount').fill('2,34');
+    await player.getByRole('button', { name: 'Solicitar retiro simulado', exact: true }).click();
+    await expect(player.locator('#reserved-balance')).toHaveText('0 chapitas');
+    await page.getByRole('button', { name: 'Actualizar estado', exact: true }).click();
+    await expect(page.locator('#user-available')).toContainText('10 chapitas');
+    await page.getByRole('combobox', { name: 'Tipo de movimiento', exact: true }).selectOption('withdrawal_completion');
+    await page.getByRole('button', { name: 'Filtrar movimientos', exact: true }).click();
+    await expect(page.locator('#admin-movements tbody tr')).toHaveCount(1);
+    await expect(page.locator('#admin-movements')).toContainText('Retiro completado');
+    await page.locator('#admin-movements').getByRole('link', { name: 'Origen', exact: true }).click();
+    await expect(page.locator('#operation-detail')).toContainText(withdrawal);
+    await expect(page.locator('#operation-detail')).toContainText('Reserva para retiro');
+    await page.locator('#related-operations').getByRole('link', { name: 'Retiro completado', exact: true }).click();
+    await expect(page.locator('#operation-detail')).toContainText('Retiro completado');
+    await expect(page.locator('#operation-detail .movement-available')).toHaveText('0 chapitas');
+    await expect(page.locator('#operation-detail .movement-reserved')).toHaveText('-2,34 chapitas');
+    const sourcePath = new URL(page.url()).pathname;
+    await page.getByRole('button', { name: 'Actualizar estado', exact: true }).click();
+    await expect(page.locator('#operation-detail')).toContainText('Retiro completado');
+    expect((await player.goto(sourcePath))?.status()).toBe(403);
+    await expect(player.locator('#operation-detail')).toHaveCount(0);
     const denied = await player.goto(detailPath);
     expect(denied?.status()).toBe(403);
     await expect(player.getByText('No tienes acceso a la administración.')).toBeVisible();
@@ -90,5 +123,6 @@ test.afterEach(async ({}, testInfo) => {
     error.message = redact(error.message);
     error.stack = redact(error.stack);
     error.value = redact(error.value);
+    error.errorContext = undefined;
   }
 });
