@@ -17,7 +17,7 @@ export function mountSnake(root: Root, Socket: any) {
   if (!csrf || !matchId || !userId || !canvas || !status || !time || !stateText || !roster ||
       !names || typeof names !== 'object' || Array.isArray(names) || (Object.keys(names).length < 2 || Object.keys(names).length > 12) ||
       !Object.values(names).every(name => typeof name === 'string' && name.length <= 100) || !Object.hasOwn(names, userId)) return
-  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-snake-angle], #snake-boost')]
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-snake-angle], #snake-boost, #snake-joystick')]
   const disable = (value: boolean) => buttons.forEach(button => {button.disabled = value})
   const name = (id: number) => names[id] || 'Jugador'
   const socket = new Socket('/game', {params: {_csrf_token: csrf}, reconnectAfterMs: (tries: number) => Math.min(tries * 1000, 5000)})

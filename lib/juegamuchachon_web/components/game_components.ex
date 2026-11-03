@@ -13,13 +13,13 @@ defmodule JuegamuchachonWeb.GameComponents do
         Duración: {div(@contract["duration_ms"], 1000)} segundos. Entrada: 100 chapitas. Comisión: 15%.
       </p>
       <p>
-        Mueve el puntero sobre la Arena o toca una dirección para dirigir la cabeza; mantén las flechas izquierda o derecha para girar. La serpiente avanza sin detenerse. Dirige la cabeza para recoger comida de un punto. Todas las serpientes avanzan a la misma velocidad; la masa ganada alarga el cuerpo y determina tu puntuación final. El cuerpo inicial vale cero puntos.
+        Mueve el puntero sobre la Arena o toca una dirección para dirigir la cabeza; mantén tus teclas de giro para cambiar de rumbo. La serpiente avanza sin detenerse. Dirige la cabeza para recoger comida de un punto. Todas las serpientes avanzan a la misma velocidad; la masa ganada alarga el cuerpo y determina tu puntuación final. El cuerpo inicial vale cero puntos.
       </p>
       <p>
         Premios: 120 y 50 chapitas; con puntuaciones iguales, incluidas dos puntuaciones cero, 85 chapitas para cada jugador. Comisión de la casa: 30 chapitas por partida.
       </p>
       <p>
-        Faltan impulso, colisiones con cuerpos y borde, reaparición, controles avanzados, otros tamaños de sala y Práctica. Cruzar el borde aún no tiene consecuencia. Esta vista previa está confinada al desarrollo aislado.
+        Faltan impulso, colisiones con cuerpos y borde, reaparición, otros tamaños de sala y Práctica. Cruzar el borde aún no tiene consecuencia. Esta vista previa está confinada al desarrollo aislado.
       </p>
     </div>
     """
@@ -45,13 +45,13 @@ defmodule JuegamuchachonWeb.GameComponents do
         )}.
       </p>
       <p>
-        Mueve el puntero o toca una dirección para dirigir la cabeza. Las flechas izquierda y derecha permiten girar. Todas las serpientes avanzan a igual velocidad ordinaria; recoger comida de un punto alarga el cuerpo y suma masa ganada. El cuerpo inicial vale cero puntos.
+        Mueve el puntero o toca una dirección para dirigir la cabeza. Tus teclas de giro permiten cambiar de rumbo. Todas las serpientes avanzan a igual velocidad ordinaria; recoger comida de un punto alarga el cuerpo y suma masa ganada. El cuerpo inicial vale cero puntos.
       </p>
       <p>
         La Arena conserva un área proporcional al plantel inicial. La cámara sigue tu cabeza y mantiene legibles la serpiente y la comida.
       </p>
       <p>
-        Mantén Espacio o el botón Impulso para acelerar de {@contract["speed_per_second"]} a {@contract[
+        Mantén tu tecla de impulso o el botón Impulso para acelerar de {@contract["speed_per_second"]} a {@contract[
           "boost_speed_per_second"
         ]} unidades por segundo. Cada {@contract["boost_quantum_ms"]} ms de impulso cuestan {@contract[
           "boost_cost_mass"
@@ -65,7 +65,7 @@ defmodule JuegamuchachonWeb.GameComponents do
         Puedes cruzar tu propio cuerpo. Tu cabeza contra otro cuerpo vulnerable causa pérdida y Reaparición; si dos cabezas se tocan, ambas pierden una sola vez, sin prioridad por tamaño. El movimiento normal y el impulso respetan estos contactos. Las serpientes protegidas no dañan ni bloquean. El servidor resuelve los contactos de cada actualización antes de recoger comida.
       </p>
       <p>{payout_rule(@contract["payout_version"])}</p>
-      <div id="adaptive-prize-schedules">
+      <div id="adaptive-prize-schedules" class="max-w-full overflow-x-auto">
         <p :if={is_nil(@roster_count)}>
           Antes de comprometer tu Entrada: se aplica únicamente la fila del número real de participantes al inicio. Las plazas vacías no financian premios.
         </p>
@@ -103,7 +103,7 @@ defmodule JuegamuchachonWeb.GameComponents do
         <span :if={@contract["contact_version"]}>Incluye colisiones con cabezas, cuerpos y borde, pérdida de masa y Reaparición protegida.</span>
         <span :if={@contract["collision_version"] && !@contract["contact_version"]}>Incluye pérdida de masa y Reaparición protegida al cruzar el borde; los contactos con cuerpos y cabezas siguen pendientes en estas condiciones.</span>
         <span :if={!@contract["collision_version"]}>Los contactos con cuerpos y borde y la Reaparición siguen pendientes en estas condiciones.</span>
-        Los controles avanzados y Práctica siguen pendientes de sus respectivas entregas.
+        Práctica sigue pendiente de su entrega.
       </p>
     </div>
     """
