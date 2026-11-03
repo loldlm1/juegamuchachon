@@ -81,12 +81,12 @@ The first full backend run completed before #48/client assembly:
 **589 passed**, seed `731904`, **89.33%** total coverage (80% minimum), exit 0.
 Log: `/tmp/jm-spec46-issue49-coverage.log`; local generated HTML: `cover/`.
 It reported an unmatched helper suffix warning; the private browser helper was
-renamed from `.exs` to `.ex` and the harness references updated. The final combined
-run after integration/client assembly remains pending.
+renamed from `.exs` to `.ex` and the harness references updated. Final combined
+results after integration/client assembly are recorded below.
 
 Root independently reviewed backend commit `2051553` (Snake/Profile, migration,
 private initialization and clock seam) and found no blocking correctness/security
-finding for this bounded slice. Fresh assembled merger review remains required.
+finding for this bounded slice. Coordinator integration acceptance remains required.
 
 Current integration `32021d8` (including accepted #48 whole-input policy) was
 merged without conflicts as `a234d69`. Postmerge candidate/rooms/admin-mode focus:
@@ -133,7 +133,8 @@ browser servers:
 - Native Node 24.16.0, `node --test --experimental-test-coverage assets/js/snake/*.test.ts`:
   **10 passed**, measured **80.36% lines / 89.57% branches / 86.36% functions**.
   `node --test test/benchmark/protocol.test.mjs`: **6 passed**. Logs
-  `/tmp/jm-spec46-issue49-final-node.log` and `-final-protocol.log`.
+  `/tmp/jm-spec46-issue49-final-node.log` and
+  `/tmp/jm-spec46-issue49-final-protocol.log`.
 - Guarded Playwright candidate `test/e2e/snake.spec.ts`: **1 passed**, 53.8s
   (2.1m with harness). Log `/tmp/jm-spec46-issue49-final-snake-browser.log`.
   Authenticated desktop and 390×844 touch contexts discover the preview, fund
@@ -161,7 +162,7 @@ explicitly loaded `test/e2e/support/snake_harness.ex`. Renaming `.exs` to `.ex`
 did **not** remove that warning. It is runner noise, distinct from the successful
 compiler warnings-as-errors checks; no test-loader configuration or additional
 machinery was added merely to suppress it. Expected negative ledger/email/recovery
-cases also log their exercised failures; the full run exits0 with 596 passes.
+cases also log their exercised failures; the full run exits 0 with 596 passes.
 
 Coverage remains incomplete: defensive/error branches are uncovered; client mount
 has 68.49% lines and renderer 39.62% under Node, with actual DOM/Canvas drawing covered
