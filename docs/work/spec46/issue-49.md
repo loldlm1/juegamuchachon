@@ -73,6 +73,18 @@ loads its controlled clock and initialization only through explicitly selected
 `E2E_SNAKE_PREVIEW=1` on an owned local E2E database. It retains the saved 300-second
 duration; advancing a private clock offset cannot choose scores or settlement.
 
+The first full backend run completed before #48/client assembly:
+`ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=spec46_49 bin/mix-local test --cover`,
+**589 passed**, seed `731904`, **89.33%** total coverage (80% minimum), exit0.
+Log: `/tmp/jm-spec46-issue49-coverage.log`; local generated HTML: `cover/`.
+It reported an unmatched helper suffix warning; the private browser helper was
+renamed from `.exs` to `.ex` and the harness references updated. The final combined
+run after integration/client assembly remains pending.
+
+Root independently reviewed backend commit `2051553` (Snake/Profile, migration,
+private initialization and clock seam) and found no blocking correctness/security
+finding for this bounded slice. Fresh assembled merger review remains required.
+
 ## Pending assembled acceptance
 
 Backend stage is locally green. The isolated TypeScript Canvas client, focused
