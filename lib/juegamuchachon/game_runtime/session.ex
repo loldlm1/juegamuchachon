@@ -3,7 +3,6 @@ defmodule Juegamuchachon.GameRuntime.Session do
   use GenServer, restart: :temporary
   alias Juegamuchachon.{GameRuntime, Games}
   alias GameRuntime.Clock
-  alias Games.FiniteFixture
 
   def start_link(match),
     do:
@@ -18,10 +17,12 @@ defmodule Juegamuchachon.GameRuntime.Session do
     wall_start = Juegamuchachon.Clock.utc_now()
     {:ok, match} = Games.start_runtime(match.id, match.runtime_instance_id, wall_start)
     roster = Games.roster(match.id)
+    {:ok, adapter} = Games.Integration.adapter(match.contract)
 
     state = %{
       match: match,
-      fixture: FiniteFixture.init(roster, match.contract, now),
+      adapter: adapter,
+      simulation: adapter.init(roster, match.contract, now),
       seq: Map.new(roster, &{&1, 0}),
       rates: %{},
       subscribers: %{},
@@ -63,6 +64,8 @@ defmodule Juegamuchachon.GameRuntime.Session do
     {window, count} = if now - window >= 1000, do: {now, 0}, else: {window, count}
     state = %{state | rates: Map.put(state.rates, user, {window, count + 1})}
 
+    command = state.adapter.validate_input(attrs)
+
     result =
       cond do
         state.terminal ->
@@ -71,10 +74,7 @@ defmodule Juegamuchachon.GameRuntime.Session do
         count >= 20 ->
           {:error, :rate_limited}
 
-        not is_map(attrs) or Enum.sort(Map.keys(attrs)) != ~w(action seq) ->
-          {:error, :invalid_input}
-
-        attrs["action"] not in ~w(left right stop) ->
+        not match?({:ok, _}, command) ->
           {:error, :invalid_input}
 
         not is_integer(attrs["seq"]) or attrs["seq"] not in 1..1_000_000 ->
@@ -89,9 +89,11 @@ defmodule Juegamuchachon.GameRuntime.Session do
 
     case result do
       :ok ->
+        {:ok, input} = command
+
         state = %{
           state
-          | fixture: FiniteFixture.input(state.fixture, user, attrs["action"], now),
+          | simulation: state.adapter.input(state.simulation, user, input, now),
             seq: Map.put(state.seq, user, attrs["seq"])
         }
 
@@ -172,11 +174,11 @@ defmodule Juegamuchachon.GameRuntime.Session do
   defp step(%{terminal: terminal} = state) when not is_nil(terminal), do: state
 
   defp step(state) do
-    fixture = FiniteFixture.tick(state.fixture, Clock.now())
-    state = %{state | fixture: fixture}
+    simulation = state.adapter.tick(state.simulation, Clock.now())
+    state = %{state | simulation: simulation}
 
-    if fixture.elapsed_ms >= state.match.contract["duration_ms"] do
-      outcome = FiniteFixture.outcome(fixture)
+    if state.adapter.finished?(simulation) do
+      outcome = state.adapter.outcome(simulation)
 
       started = System.monotonic_time()
 
@@ -203,7 +205,7 @@ defmodule Juegamuchachon.GameRuntime.Session do
 
   defp snapshot(state),
     do:
-      FiniteFixture.snapshot(state.fixture)
+      state.adapter.snapshot(state.simulation)
       |> Map.merge(%{
         "status" => "running",
         "sequences" => Map.new(state.seq, fn {id, seq} -> {Integer.to_string(id), seq} end)
@@ -250,7 +252,7 @@ defmodule Juegamuchachon.GameRuntime.Session do
     do:
       :telemetry.execute([:juegamuchachon, :game, event], measurements, %{
         match_id: state.match.id,
-        adapter: "finite-fixture-v1",
+        adapter: state.match.contract["adapter"],
         phase: if(is_nil(state.terminal), do: :running, else: :terminal)
       })
 

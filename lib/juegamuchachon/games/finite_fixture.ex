@@ -1,6 +1,16 @@
 defmodule Juegamuchachon.Games.FiniteFixture do
   @moduledoc "Finite deterministic private transport fixture; never the published Juego."
   @behaviour Juegamuchachon.Games.Adapter
+
+  @impl true
+  def validate_input(attrs) when is_map(attrs) and not is_struct(attrs) do
+    if Enum.sort(Map.keys(attrs)) == ~w(action seq) and attrs["action"] in ~w(left right stop),
+      do: {:ok, attrs["action"]},
+      else: {:error, :invalid_input}
+  end
+
+  def validate_input(_), do: {:error, :invalid_input}
+
   @impl true
   def init(roster, contract, now) do
     %{
@@ -58,6 +68,9 @@ defmodule Juegamuchachon.Games.FiniteFixture do
 
     %{state | elapsed_ms: elapsed}
   end
+
+  @impl true
+  def finished?(state), do: state.elapsed_ms >= state.contract["duration_ms"]
 
   @impl true
   def snapshot(state) do
