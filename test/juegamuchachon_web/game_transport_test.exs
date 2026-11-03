@@ -19,7 +19,12 @@ defmodule JuegamuchachonWeb.GameTransportTest do
     match: match
   } do
     response = conn |> log_in_user(actor.user) |> get("/partidas/#{match.id}")
-    assert html_response(response, 200) =~ "Partida de integración"
+    body = html_response(response, 200)
+    assert body =~ "Partida de ejemplo"
+    assert body =~ "Duración: 10 segundos"
+    assert body =~ "Cada paso suma un punto"
+    assert body =~ "mayor puntuación"
+    refute body =~ "90 segundos"
   end
 
   test "an older terms version keeps frozen-roster HTTP and channel access", %{

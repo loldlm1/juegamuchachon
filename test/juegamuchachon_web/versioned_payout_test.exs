@@ -105,6 +105,10 @@ defmodule JuegamuchachonWeb.VersionedPayoutTest do
     {:ok, running, _} = live(log_in_user(conn, actor.user), "/partidas/#{legacy.id}/resultado")
     assert has_element?(running, "#payout-rule", "reparto igualitario")
 
+    {:ok, quoted, _} = live(log_in_user(conn, actor.user), "/salas/#{legacy.room_id}")
+    assert has_element?(quoted, "#room-conditions", "reparto igualitario")
+    refute has_element?(quoted, "#room-conditions", "mayor puntuación")
+
     outcome =
       Games.FiniteFixture.init(Games.roster(legacy.id), contract, 0)
       |> Games.FiniteFixture.input(actor.user.id, "right", 0)

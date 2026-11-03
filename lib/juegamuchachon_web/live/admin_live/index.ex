@@ -99,7 +99,21 @@ defmodule JuegamuchachonWeb.AdminLive.Index do
       <.link href={~p"/admin/salas/configuracion"} class="link">Configurar futuras salas</.link>
       <h2 class="text-xl font-semibold mt-4">Estado del catálogo</h2>
       <ul>
-        <li :for={game <- @games}>{game.title}: No disponible</li>
+        <li :for={game <- @games}>
+          {game.title}: {if Catalog.staging_example?(game),
+            do: "prueba temporal de staging",
+            else: "No disponible"}
+          <span :if={Catalog.staging_example?(game)}>
+            · Competición {if Catalog.available?(game, :competition),
+              do: "habilitada",
+              else: "cerrada para nuevas entradas"} · Práctica {if Catalog.available?(
+                                                                     game,
+                                                                     :practice
+                                                                   ),
+                                                                   do: "habilitada",
+                                                                   else: "cerrada para nuevos accesos"}
+          </span>
+        </li>
       </ul>
       <.button phx-click="refresh" class="mt-4">Actualizar estado</.button>
     </Layouts.app>

@@ -10,17 +10,16 @@ defmodule JuegamuchachonWeb.PracticeHTML do
         data-worker-src={~p"/practica/integracion/worker.js"}
         data-status="idle"
       >
-        <h1 class="text-3xl font-bold">Práctica local de integración</h1>
+        <h1 class="text-3xl font-bold">Práctica local del ejemplo</h1>
         <p>
-          Prueba privada del contrato de práctica, sin premios ni valor monetario. El juego público sigue no disponible.
+          Ejemplo temporal de staging: practica a solas con un bot, sin entrada, sin premios ni valor monetario.
         </p>
         <p>
-          La simulación y su bot funcionan en tu dispositivo. No reservan plazas ni saldo, ni crean resultados competitivos.
+          Pulsa Iniciar práctica y luego Mover para sumar pasos. El bot avanza solo. Al terminar puedes reiniciar y volver a intentarlo.
         </p>
         <p>
-          La página, el acceso y los archivos sí usan infraestructura. El aislamiento contiene errores ordinarios, sin garantizar inmunidad a fallos del navegador o dispositivo.
+          La práctica funciona en tu dispositivo. No reserva plazas ni saldo, ni crea resultados competitivos.
         </p>
-        <p>Deshabilitar nuevos accesos no puede revocar una práctica ya descargada.</p>
         <p id="practice-status" role="status" aria-live="polite">Práctica detenida.</p>
         <p id="practice-state">Pasos: 0 · Jugador: 0 · Bot local: 0</p>
         <div class="flex gap-3 flex-wrap">

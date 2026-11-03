@@ -9,7 +9,7 @@ defmodule JuegamuchachonWeb.GameController do
          true <- Juegamuchachon.GameRuntime.enabled?() do
       render(conn, :show,
         match_id: id,
-        payout_version: match.contract["payout_version"],
+        contract: match.contract,
         user_id: identity.user_id,
         player_names: Juegamuchachon.Games.public_roster(id)
       )

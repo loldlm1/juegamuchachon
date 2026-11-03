@@ -62,18 +62,32 @@ defmodule JuegamuchachonWeb.RecoveryTest do
   end
 
   test "an unsupported non-executable operator snapshot can still show its proved entry refund",
-       %{conn: conn} do
-    fixture = GameFixtures.game_fixture(rules: "operator-metadata-only")
-    assert fixture.match.contract == nil
+       %{conn: conn, room: room, match: match, actors: [actor | _]} do
+    # Model a preserved pre-upgrade snapshot while retaining the original paid
+    # entries. New unsupported rooms cannot admit players anymore.
+    room |> Ecto.Changeset.change(rules_version: "operator-metadata-only") |> Repo.update!()
+
+    legacy =
+      match
+      |> Ecto.Changeset.change(
+        contract: nil,
+        runtime_boot_id: nil,
+        runtime_instance_id: nil,
+        runtime_started_at: nil
+      )
+      |> Repo.update!()
+
+    assert legacy.contract == nil
     Application.put_env(:juegamuchachon, :game_recovery_enabled, true)
     GameFixtures.restart()
-    [actor | _] = fixture.actors
 
     {:ok, view, _} =
-      live(log_in_user(conn, actor.user), "/partidas/#{fixture.match.id}/resultado")
+      live(log_in_user(conn, actor.user), "/partidas/#{legacy.id}/resultado")
 
     assert has_element?(view, "#result-status", "Anulada")
     assert has_element?(view, "#match-refund", "10 chapitas")
+    assert has_element?(view, "#match-fee", "0,00% · 0 chapitas")
+    assert has_element?(view, "#match-net", "0 chapitas")
   end
 
   @tag :stale_terminal
