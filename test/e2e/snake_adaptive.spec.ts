@@ -8,6 +8,8 @@ test.skip(process.env.E2E_SNAKE_PREVIEW !== '1','Requires owned isolated snake h
 test('three actual players see roster schedules, joint places and exact settlement',async({page,browser,baseURL})=>{
   const database=process.env.E2E_DATABASE!;
   if(database !== 'juegamuchachon_e2e_spec46_50') throw new Error('Expected the owned adaptive snake browser database');
+  const beginClock=`/tmp/${database}_snake_clock`,beginNext=`${beginClock}.begin-${process.pid}`;
+  writeFileSync(beginNext,'0',{mode:0o600,flag:'wx'});renameSync(beginNext,beginClock);
   const output=execFileSync('bin/e2e-mix',['run','-e','{:ok,r}=Juegamuchachon.Rooms.open_snake_adaptive_room(); IO.puts("ADAPTIVE_ROOM:"<>r.id)'],{encoding:'utf8',stdio:['ignore','pipe','pipe']});
   const id=output.match(/ADAPTIVE_ROOM:([a-f0-9-]{36})/)?.[1];
   if(!id) throw new Error('Adaptive room not opened');
