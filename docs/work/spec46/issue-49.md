@@ -57,6 +57,7 @@ Focused security/e2e guidance was read.
 | --- | --- | --- |
 | Authenticated discovery → quote → idempotent reservation/locked roster → Channel steering → actual food/growth → finite saved outcome → normal settlement/results/wallet | `snake_duel_journey_test.exs` | Seed `49001`: **0/4 passed**, absent Serpientes catalog and missing private opener (intended RED). Initial import collision was fixed before that valid run and is not RED evidence. After implementation: **4 passed**, 9.7s, same seed. Genuine scores 1/0 pay 120/50; 1/1 and 0/0 pay 85/85; fee30 once. Foreign result access and production/staging denial covered. |
 | Fixture mode edits cannot cancel/reprice candidate waiting offers | Same file | Seed `49002`: **4/5 passed**, expected `waiting`, actual `cancelled`. Narrow gate policy fix: seed `49003`, **15 passed**, 24.8s, with existing integration and admin draining journeys. |
+| Candidate runtime availability is enforced on a direct authenticated reservation, leaving wallet/participation untouched | Same journey | Seed `49007`: **0/1 passed**, valid HTTP request incorrectly redirected to owned room (admitted) instead of lobby (denied). Narrow snake-only runtime/boot guard: seed `49008`, **13 passed** with room journey; final catalog/button denial affordance: seed `49009`, **1 passed**, 7 excluded, 4.1s. Accepted operation replay/release remains before this new-admission guard. |
 | Initial zero replacement credit, once-only 40-point pickup, bounded supply, pre-start release/replay and shared capacity; valid finite geometry/contracts/inputs | Same journey plus `snake_geometry_test.exs` | Seed `49004`: **11 passed**, 19.2s. Geometry supplements use synthetic maximal-body state only for speed/work/message bounds; they are not gameplay or settlement acceptance evidence. |
 
 Two-player finite motion has at most 6,000 steps, 40 active natural food items,
@@ -84,6 +85,14 @@ run after integration/client assembly remains pending.
 Root independently reviewed backend commit `2051553` (Snake/Profile, migration,
 private initialization and clock seam) and found no blocking correctness/security
 finding for this bounded slice. Fresh assembled merger review remains required.
+
+Current integration `32021d8` (including accepted #48 whole-input policy) was
+merged without conflicts as `a234d69`. Postmerge candidate/rooms/admin-mode focus:
+**20 passed**, 20.2s, seed `49005`. Candidate-only lobby copy now describes the
+incomplete candidate and its actual availability. The private browser's spare
+food row moved to y=-300 to keep delayed southward input from accidentally
+intercepting its separate lane; this changes only bounded test geometry, never
+mass or outcomes.
 
 ## Pending assembled acceptance
 

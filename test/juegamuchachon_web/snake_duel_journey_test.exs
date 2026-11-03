@@ -237,6 +237,28 @@ defmodule JuegamuchachonWeb.SnakeDuelJourneyTest do
     assert Enum.sum(Enum.map(outcome["players"], & &1["score"])) <= 640
   end
 
+  test "a disabled runtime cannot admit candidate entries through a direct room request", %{
+    conn: conn
+  } do
+    {:ok, room} = Rooms.open_snake_preview_room()
+    player = funded_player(conn)
+    Application.put_env(:juegamuchachon, :game_runtime_enabled, false)
+    refute Juegamuchachon.Catalog.available?(Juegamuchachon.Catalog.snake_preview(), :competition)
+    {:ok, quote, _} = live(player.conn, "/salas/#{room.id}")
+    assert has_element?(quote, "#room-join-form button[disabled]")
+
+    assert post(player.conn, "/salas/#{room.id}/entrar", %{
+             "join" => %{
+               "operation_id" => Ecto.UUID.generate(),
+               "quote_id" => room.id
+             }
+           })
+           |> redirected_to() == "/salas"
+
+    assert Repo.get!(Juegamuchachon.Wallets.Wallet, player.user.id).reserved_minor == 0
+    assert Repo.get_by(Rooms.Participation, room_id: room.id, user_id: player.user.id) == nil
+  end
+
   test "candidate stays unavailable in production and staging despite persisted flags", %{
     conn: conn
   } do

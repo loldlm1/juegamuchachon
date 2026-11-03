@@ -241,9 +241,17 @@ defmodule JuegamuchachonWeb.RoomsLive do
         </p>
         <p id="competition-status" role="status">
           {cond do
-            @snake_preview_view -> "Vista previa habilitada para nuevas entradas de dos jugadores."
-            @availability.competition_enabled -> "Competición habilitada para nuevas entradas."
-            true -> "Competición deshabilitada para nuevas entradas."
+            @snake_preview_view && is_nil(Juegamuchachon.GameRuntime.boot_id()) ->
+              "Vista previa temporalmente no disponible para nuevas entradas."
+
+            @snake_preview_view ->
+              "Vista previa habilitada para nuevas entradas de dos jugadores."
+
+            @availability.competition_enabled ->
+              "Competición habilitada para nuevas entradas."
+
+            true ->
+              "Competición deshabilitada para nuevas entradas."
           end}
         </p>
         <p
@@ -382,7 +390,9 @@ defmodule JuegamuchachonWeb.RoomsLive do
             <button
               class="btn btn-primary"
               disabled={
-                is_nil(@game_contract) or @room.status != "waiting" or @occupancy >= @room.max_players or
+                is_nil(@game_contract) or
+                  (@snake_preview_view && is_nil(Juegamuchachon.GameRuntime.boot_id())) or
+                  @room.status != "waiting" or @occupancy >= @room.max_players or
                   @current_participation != nil
               }
             >Reservar entrada y plaza</button>

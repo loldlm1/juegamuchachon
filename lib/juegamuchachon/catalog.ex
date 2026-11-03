@@ -44,7 +44,7 @@ defmodule Juegamuchachon.Catalog do
       when mode in [:competition, :practice],
       do:
         mode == :competition and Integration.enabled?("snake-primitive") and
-          GameRuntime.enabled?()
+          not is_nil(GameRuntime.boot_id())
 
   def available?(game, mode) when mode in [:competition, :practice] do
     with {:ok, key} <- Integration.catalog_key(game), true <- Integration.enabled?(key) do

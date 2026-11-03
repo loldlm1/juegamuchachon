@@ -217,6 +217,9 @@ defmodule Juegamuchachon.Rooms do
         not match?({:ok, _}, Juegamuchachon.Games.Contracts.freeze(room)) ->
           {:error, :unsupported_contract}
 
+        room.game_key == "snake-primitive" and is_nil(Juegamuchachon.GameRuntime.boot_id()) ->
+          {:error, :competition_disabled}
+
         room.game_key == "internal-integration" and not Repo.get!(Settings, 1).competition_enabled ->
           {:error, :competition_disabled}
 
