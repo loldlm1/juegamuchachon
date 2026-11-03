@@ -7,7 +7,13 @@ under [spec #46](../../specs/snake-primitive.md). Original review baseline remai
 game release remains **0.1.0**. New explicit `snake-contact-rules-v1` /
 `snake-contact-v1` contracts add swept contacts; historical duel, adaptive boost
 and boundary comeback contracts retain their readers, mechanics and payouts.
-The coordinator alone owns shared GitHub state and acceptance. No target merge,
+Accepted #57 at `c972b4371f2b1dec6f16ed7459b768a4e714a573` is merged at
+`e1047ef`. Current future offers now explicitly select
+`snake-configured-contact-rules-v1` / `snake-configured-contact-v1` with saved
+30–300-second duration. Configured boost and configured comeback remain exact
+supported readers. The current owner form and shared admission helper retain
+#57's row1 aggregate gate, child limits and lock order. The coordinator alone
+owns shared GitHub state and acceptance. No target merge,
 release, deployment, SMTP or money activation is authorized here.
 
 ECC TDD is the sole implementation cycle, replacing delegated Matt TDD; no extra
@@ -88,7 +94,7 @@ Verification already executed before configured-offer composition:
   No page errors. These timings do not measure network latency or frame rate.
 - One full run was deliberately stopped during cover compilation to wait for
   #57's accepted integration. It supplies no test or coverage result. Final
-  assembled full coverage and configured-offer composition remain pending.
+  assembled full coverage remains pending.
 
 The stronger #52 conservation proof is unchanged: `F+M+2C+B<=I`,
 `I<=20N+floor(N*t/1000)<=320N`, total food objects at most170N, no score clamp or
@@ -112,6 +118,31 @@ placement retains its separately derived grid/route work. These are finite work
 bounds, not a latency, formal FPS or staging pass; the local extreme return costs
 and staging gap in #52 evidence remain disclosed.
 
-Next: merge independently accepted #57, select the explicit configured contact
-variant for future offers while preserving all saved variants, then complete
-assembled verification and return a clean task branch for independent review.
+Configured composition evidence:
+
+- Actual profile RED2/3 (`/tmp/jm53-configured-red.log`) selected the old current
+  comeback label. Client RED6/9 rejected new30/60/300-second contact variants
+  (`/tmp/jm53-configured-client-red.log`). Actual PostgreSQL RED4/6 rejected the
+  new room and child-setting labels (`/tmp/jm53-configured-sql-red.log`).
+- Canonical050000 requires accepted040000's duration/child schema and appends
+  immutable and configured contact branches to the *actual* room constraint,
+  retaining the shared outer non-NULL Snake release guard. It preserves the
+  actual child constraint and adds its explicit contact-label counterpart.
+  Historical offers, child hints and receipts are not rewritten. Arbitrary
+  050000-before040000 application is not a compatibility claim; its prerequisite
+  guard fails safely. The accepted030000/040000 composition is unchanged.
+- Only owned testDB `MIX_TEST_PARTITION=spec46_53` was recreated. Canonical schema,
+  fixed profile readers and actual PostgreSQL constraints pass with both old
+  configured labels, current contact, NULL release/duration rejection and bounds.
+- An initial owner run found the missing current rule-label renderer (14/19);
+  its explicit contact label is added. The same assembled target now has
+  **19 passed**, 27.9s (`/tmp/jm53-configured-green2.log`), including the genuine
+  configured30-second Channel match's mutual contact, saved settlement and
+  closed master/child gates, plus real PostgreSQL race coverage.
+- Assembled Node24.16.0: **28 passed**, **92.81% lines /92.18% branches /89.61%
+  functions** (`/tmp/jm53-node-assembled.log`). Saved configured boost/comeback
+  remain accepted alongside all three contact durations. Mount's67.57% line
+  gap remains disclosed.
+
+Next: complete one assembled full coverage run, current-offer browser and final
+verification, then return a clean task branch for independent review.

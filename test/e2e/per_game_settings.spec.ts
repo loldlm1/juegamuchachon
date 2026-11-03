@@ -132,7 +132,8 @@ test('owner selects snake conditions while player retains original quote and fix
     for (const p of [player,opponent]) {
       await expect(p.locator('#open-game')).toBeVisible(); await p.locator('#open-game').click();
       await expect(p.locator('#authoritative-game')).toHaveAttribute('data-status','running');
-      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-adapter','snake-configured-comeback-v1');
+      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-adapter','snake-configured-contact-v1');
+      await expect(p.locator('#snake-contact-rules')).toContainText('ambas pierden una sola vez');
       await expect(p.locator('#game-time')).toHaveText(/^Tiempo restante: (?:[12]?\d|30),\d s$/);
       await expect(p.locator('#game-state')).toContainText('Masa ganada');
       await p.locator('#snake-east').click();
@@ -141,7 +142,7 @@ test('owner selects snake conditions while player retains original quote and fix
     await page.getByRole('button',{name:'Guardar puerta de la plataforma',exact:true}).click();
     await expect(player.locator('#authoritative-game')).toHaveAttribute('data-status','running');
     const database = process.env.E2E_DATABASE!;
-    if (database !== 'juegamuchachon_e2e_spec46_57') throw new Error('Expected the isolated settings browser database');
+    if (!['juegamuchachon_e2e_spec46_57','juegamuchachon_e2e_spec46_53'].includes(database)) throw new Error('Expected the isolated settings browser database');
     const clock = `/tmp/${database}_snake_clock`, next = `${clock}.next-${process.pid}`;
     writeFileSync(next,'30000',{mode:0o600,flag:'wx'}); renameSync(next,clock);
     await expect(player.locator('#authoritative-game')).toHaveAttribute('data-status',/^(pending_settlement|settled)$/,{timeout:20000});

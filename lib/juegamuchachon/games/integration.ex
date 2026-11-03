@@ -37,7 +37,11 @@ defmodule Juegamuchachon.Games.Integration do
     do: {:ok, SnakeComebackProfile}
 
   def profile(%{game_key: "snake-primitive", rules_version: rules})
-      when rules in ["snake-configured-rules-v1", "snake-configured-comeback-rules-v1"],
+      when rules in [
+             "snake-configured-rules-v1",
+             "snake-configured-comeback-rules-v1",
+             "snake-configured-contact-rules-v1"
+           ],
       do: {:ok, SnakeConfiguredProfile}
 
   def profile(%{game_key: "snake-primitive", rules_version: "snake-adaptive-boost-rules-v1"}),
@@ -51,7 +55,11 @@ defmodule Juegamuchachon.Games.Integration do
   def contract_profile(%{"adapter" => "snake-adaptive-boost-v1"}), do: {:ok, SnakeAdaptiveProfile}
 
   def contract_profile(%{"adapter" => adapter})
-      when adapter in ["snake-configured-v1", "snake-configured-comeback-v1"],
+      when adapter in [
+             "snake-configured-v1",
+             "snake-configured-comeback-v1",
+             "snake-configured-contact-v1"
+           ],
       do: {:ok, SnakeConfiguredProfile}
 
   def contract_profile(%{"adapter" => "snake-comeback-v1"}), do: {:ok, SnakeComebackProfile}
@@ -71,7 +79,11 @@ defmodule Juegamuchachon.Games.Integration do
   end
 
   def adapter(%{"adapter" => adapter} = contract)
-      when adapter in ["snake-configured-v1", "snake-configured-comeback-v1"] do
+      when adapter in [
+             "snake-configured-v1",
+             "snake-configured-comeback-v1",
+             "snake-configured-contact-v1"
+           ] do
     if SnakeConfiguredProfile.valid_contract?(contract),
       do: {:ok, SnakeBoost},
       else: {:error, :unsupported_contract}
