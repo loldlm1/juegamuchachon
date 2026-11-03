@@ -94,13 +94,11 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
                Map.put(outcome, "players", [])
              ) == {:error, :invalid_outcome}
 
-      assert_reply Phoenix.ChannelTest.push(hd(channels), "input", %{
-                     "seq" => 2,
-                     "angle" => 0.0,
-                     "boost" => false
-                   }),
-                   :error,
-                   %{reason: "finished"}
+      assert GameRuntime.input(hd(channels).assigns.identity, match.id, %{
+               "seq" => 2,
+               "angle" => 0.0,
+               "boost" => false
+             }) == {:error, :unauthorized}
 
       saved = Repo.get!(Rooms.Match, match.id).outcome
       GameFixtures.Clock.advance(900_000)
