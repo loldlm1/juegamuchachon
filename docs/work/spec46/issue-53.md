@@ -92,9 +92,9 @@ Verification already executed before configured-offer composition:
   Real Channels show mutual loss, exact bundle4, common collision timestamp,
   steerable protection, continued play and the ordinary terminal/result path.
   No page errors. These timings do not measure network latency or frame rate.
-- One full run was deliberately stopped during cover compilation to wait for
-  #57's accepted integration. It supplies no test or coverage result. Final
-  assembled full coverage remains pending.
+- One early full run was deliberately stopped during cover compilation to wait
+  for #57's acceptance. It supplies no result. The completed assembled backend
+  run below supersedes it.
 
 The stronger #52 conservation proof is unchanged: `F+M+2C+B<=I`,
 `I<=20N+floor(N*t/1000)<=320N`, total food objects at most170N, no score clamp or
@@ -144,5 +144,31 @@ Configured composition evidence:
   remain accepted alongside all three contact durations. Mount's67.57% line
   gap remains disclosed.
 
-Next: complete one assembled full coverage run, current-offer browser and final
-verification, then return a clean task branch for independent review.
+Final assembled backend verification on production commit `83f1425`:
+
+- `ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=spec46_53 bin/mix-local test --cover
+  --max-failures 1`: **691 passed,90.33% coverage**, 534.2s, exit0;
+  `/tmp/jm53-full-assembled.log`. No test/coverage threshold was reduced. This
+  includes financial, old saved-profile, public gameplay and actual SQL checks.
+- SnakeContact98.78%, SnakeContactProfile92.86%, SnakeConfiguredProfile93.94%,
+  Snake96.88%, SnakeComeback98.59%. Measured gaps include the indexed segment
+  branch wholly beyond a newly shortened tail, the contact schedule delegate,
+  configured legacy quote wrapper and non-map freeze fallback. The inherited
+  SnakeComebackProfile78.57% gap remains; the project-wide80% target passes.
+- The unchanged exact12-player public unchunked catch-up passes under coverage
+  at **4,977,588us**, only about **22ms below the existing5s caller limit**.
+  Two/three-player costs were368,410us/610,513us. This narrow local margin is a
+  verification limitation, not a frame/latency claim. The fresh merger must
+  repeat the retained normal public regression, and any executed failure must
+  be addressed. No speculative food refactor or timeout increase was added.
+- Native benchmark protocol **6 passed** (`/tmp/jm53-protocol-final.log`);
+  development warnings-as-errors compiler, JavaScript/TypeScript syntax,
+  shell syntax and Git whitespace checks pass. Existing negative mail, ledger
+  and connection diagnostics plus the private harness-loader warning remain
+  distinct from failures.
+
+Next: merge independently accepted #55's client-only transport change when
+available, repeat combined native/client browsers and final static checks, and
+return a clean task branch for independent review. Backend full attribution
+remains83f1425 unless later backend changes require another run. Real twelve-player
+staging and complete primitive acceptance remain #59 and final coordinator work.
