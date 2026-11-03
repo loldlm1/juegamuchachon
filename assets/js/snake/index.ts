@@ -1,0 +1,73 @@
+import {controls} from './controls.ts'
+import {draw, interpolate, remainingTime} from './render.ts'
+import {createTransport} from './transport.ts'
+import type {Running, Terminal} from './protocol.ts'
+
+type Root = HTMLElement & {gameCleanup?: () => void}
+export function mountSnake(root: Root, Socket: any) {
+  const csrf = document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content
+  const {matchId, userId} = root.dataset
+  const canvas = root.querySelector<HTMLCanvasElement>('#game-canvas')
+  const status = root.querySelector<HTMLElement>('#game-status')
+  const time = root.querySelector<HTMLElement>('#game-time')
+  const stateText = root.querySelector<HTMLElement>('#game-state')
+  const roster = root.querySelector<HTMLElement>('#game-roster')
+  let names: Record<string, string>
+  try {names = JSON.parse(root.dataset.playerNames || '{}')} catch {return}
+  if (!csrf || !matchId || !userId || !canvas || !status || !time || !stateText || !roster ||
+      !names || typeof names !== 'object' || Array.isArray(names) || Object.keys(names).length !== 2 ||
+      !Object.values(names).every(name => typeof name === 'string' && name.length <= 100) || !Object.hasOwn(names, userId)) return
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-snake-angle]')]
+  const disable = (value: boolean) => buttons.forEach(button => {button.disabled = value})
+  const name = (id: number) => names[id] || 'Jugador'
+  const socket = new Socket('/game', {params: {_csrf_token: csrf}, reconnectAfterMs: (tries: number) => Math.min(tries * 1000, 5000)})
+  const channel = socket.channel(`game:${matchId}`, {})
+  let previous: Running | null = null, current: Running | null = null, receivedAt = 0
+  let frame = 0, lastFrame = performance.now(), disposed = false, active = false
+  const transport = createTransport(channel, socket, Object.keys(names), userId, {
+    sequence(value) {root.dataset.sequence = String(value)},
+    connection(value) {
+      active = false; disable(true); root.dataset.status = value
+      status.textContent = value === 'denied' ? 'Acceso no disponible. Confirma tu sesión y tu participación.' : 'Conexión interrumpida. Recuperando tu partida…'
+    },
+    running(state) {
+      if (current && state.elapsed_ms < current.elapsed_ms) return
+      previous = current || state; current = state; receivedAt = performance.now(); active = true
+      root.dataset.status = 'running'; root.dataset.elapsed = String(state.elapsed_ms)
+      status.textContent = 'Partida en curso. Conectado al servidor.'; time.textContent = remainingTime(state.elapsed_ms)
+      const own = state.players.find(player => String(player.user_id) === userId)!
+      stateText.textContent = `${name(own.user_id)} · Masa ganada: ${own.score} puntos · Jugadores: ${state.players.length}`
+      roster.replaceChildren(...state.players.map(player => {
+        const row = document.createElement('li')
+        row.textContent = `${name(player.user_id)}: ${player.score} puntos${String(player.user_id) === userId ? ' (tú)' : ''}`
+        return row
+      }))
+      disable(false)
+    },
+    terminal(state) {
+      active = false; disable(true); cancelAnimationFrame(frame); steering.dispose(); root.dataset.status = state.status
+      if (state.status === 'pending_settlement' || state.status === 'settled') {
+        time.textContent = 'Partida finalizada.'
+        status.textContent = state.status === 'settled' ? 'Partida liquidada una vez. Consulta tu Premio y beneficio neto.' : 'Resultado guardado. Liquidación pendiente.'
+        stateText.textContent = (state as Terminal).outcome.players.map(player => `${name(player.user_id)}: puesto ${player.rank}, puntos ${player.score}`).join(' · ')
+      } else {
+        status.textContent = state.status === 'refunded' ? 'Partida anulada. Reembolso completado. Consulta tu resultado.' : 'Partida interrumpida. Revisión pendiente; no se reanuda el estado parcial.'
+      }
+    },
+  })
+  const steering = controls(root, canvas, () => current?.players.find(player => String(player.user_id) === userId), angle => transport.queue(angle))
+  function animate(now: number) {
+    if (disposed) return
+    if (current && previous) {
+      draw(canvas!, interpolate(previous, current, (now - receivedAt) / 100), userId!, names)
+      if (active) {steering.step((now - lastFrame) / 1000); transport.flush(performance.now())}
+    }
+    lastFrame = now; frame = requestAnimationFrame(animate)
+  }
+  frame = requestAnimationFrame(animate)
+  root.gameCleanup = () => {
+    if (disposed) return
+    disposed = true; active = false; disable(true); cancelAnimationFrame(frame)
+    steering.dispose(); transport.dispose(); delete root.gameCleanup
+  }
+}
