@@ -43,7 +43,21 @@ function evalRelease(code,{image=current,offline=false,input}={}){
 function operator(command,id=runId){return evalRelease(`{:ok,result}=Juegamuchachon.Benchmarks.Verification.run(:${command},"${id}"); Map.put(result,:ok,true)`);}
 function appOptions(){return ['--label',label,'--network',network,'--read-only','--cap-drop','ALL','--security-opt','no-new-privileges:true','--memory','512m','--cpus','1','--pids-limit','256','--tmpfs','/tmp:rw,noexec,nosuid,size=64m,uid=10002,gid=10002','--env-file',join(directory,'app.env')];}
 async function start(image){current=image;docker(['run','-d','--name',app,'--network-alias','app',...appOptions(),image.docker_image_id]);if(!names.includes(app))names.push(app);for(let i=0;i<90;i++){try{const health=JSON.parse(docker(['exec',app,'curl','--fail','--silent','--max-time','2','http://127.0.0.1:4000/health']));if(health.revision===image.source_revision){if(ownedManifest)docker(['exec','-i',app,'sh','-ec',`umask 077; cat > /tmp/jm-verification-${runId}.json`],ownedManifest);return;}}catch{}await delay(1000);}throw new Error('local_app_health');}
-function stop(){ownedManifest=docker(['exec',app,'cat',`/tmp/jm-verification-${runId}.json`]);docker(['stop','--time','30',app]);docker(['rm',app]);}
+function stop(){
+  ownedManifest=docker(['exec',app,'cat',`/tmp/jm-verification-${runId}.json`]);
+  must(docker(['inspect','--format','{{index .Config.Labels "io.juegamuchachon.rehearsal"}}',app]).trim()===task,'stop_ownership');
+  const code=`import json,sys
+from deployment.staging.release import DrainGuard,checked
+c=json.load(sys.stdin)
+command=['docker','exec','-i',c['db'],'psql','-XqAt','-v','ON_ERROR_STOP=1','-U','juegamuchachon_staging','-d','juegamuchachon_staging']
+with DrainGuard(command,c['versions']) as guard:
+ checked(['docker','stop','--time','30',c['app']],timeout=60,monitor=guard.ensure_alive)
+ guard.ensure_alive()
+print(json.dumps({'gate_held_through_stop':True,'versions':len(c['versions'])}))`;
+  const stopped=JSON.parse(command(['python3','-c',code],JSON.stringify({db,app,versions:versions()})));
+  report.measurements.drain_stops??=[];report.measurements.drain_stops.push(stopped);
+  docker(['rm',app]);
+}
 function migrate(image){docker(['run','--rm',...appOptions(),image.docker_image_id,'/app/bin/migrate']);}
 function identity(m){return Object.fromEntries(['source_revision','docker_image_id','image_config_digest','schema_sha256','archive_sha256','archive_bytes'].map(k=>[k,m[k]]));}
 // APIRequestContext bypasses Chromium's resolver, so every HTTP action must
