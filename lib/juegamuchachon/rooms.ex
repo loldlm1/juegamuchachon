@@ -3,11 +3,11 @@ defmodule Juegamuchachon.Rooms do
   import Ecto.Query
   alias Juegamuchachon.{Repo, Wallets, Money, Accounts, Clock, RateLimit}
   alias Juegamuchachon.Accounts.Scope
-  alias Juegamuchachon.Games.InternalFixture
+  alias Juegamuchachon.Games.{Integration, InternalFixture}
   alias Juegamuchachon.Rooms.{Settings, Room, Participation, Connection, Match}
   alias Juegamuchachon.Wallets.{Wallet, Operation, Entry}
 
-  def enabled?, do: InternalFixture.enabled?()
+  def enabled?, do: Integration.enabled?()
 
   @doc "Read the signed-in player's active participation without opening a wallet or room."
   def current_participation(%Scope{user: %{id: id}}), do: if(enabled?(), do: active(id))
@@ -92,7 +92,7 @@ defmodule Juegamuchachon.Rooms do
 
   # Operator/test integration boundary, deliberately absent from public/admin HTTP.
   def configure_fixture(attrs) when is_map(attrs) do
-    gated(fn ->
+    gated_fixture(fn ->
       Repo.transact(fn ->
         settings = lock_settings!()
         settings |> Settings.changeset(attrs) |> Repo.update()
@@ -101,7 +101,7 @@ defmodule Juegamuchachon.Rooms do
   end
 
   def open_fixture_room do
-    gated(fn ->
+    gated_fixture(fn ->
       Repo.transact(fn ->
         settings = lock_settings!()
         count = Repo.aggregate(from(r in Room, where: r.status in ["waiting", "running"]), :count)
@@ -126,7 +126,10 @@ defmodule Juegamuchachon.Rooms do
 
       {:ok,
        %{
-         rooms: Enum.map(rows, &%{room: &1, occupancy: occupancy(&1.id)}),
+         rooms:
+           rows
+           |> Enum.filter(&Integration.enabled?/1)
+           |> Enum.map(&%{room: &1, occupancy: occupancy(&1.id)}),
          wallet: overview.wallet,
          participation: active(scope.user.id),
          current_participation: active(scope.user.id),
@@ -139,7 +142,7 @@ defmodule Juegamuchachon.Rooms do
     with :ok <- enabled(),
          {:ok, _} <- uuid(room_id),
          {:ok, overview} <- eligible(scope),
-         %Room{} = room <- Repo.get(Room, room_id) do
+         %Room{} = room <- enabled_room(room_id) do
       own =
         Repo.one(
           from p in Participation,
@@ -484,7 +487,7 @@ defmodule Juegamuchachon.Rooms do
         Repo.transact(fn ->
           lock_settings!()
 
-          case Repo.get(Room, room_id) do
+          case enabled_room(room_id) do
             nil ->
               {:error, :not_found}
 
@@ -922,7 +925,19 @@ defmodule Juegamuchachon.Rooms do
   defp eligible(%Scope{user: %{id: id}} = scope) when is_integer(id), do: Wallets.overview(scope)
   defp eligible(_), do: {:error, :ineligible}
   defp enabled, do: if(enabled?(), do: :ok, else: {:error, :fixture_disabled})
-  defp gated(fun), do: with(:ok <- enabled(), do: fun.())
+
+  defp gated_fixture(fun) do
+    if Integration.enabled?("internal-integration"), do: fun.(), else: {:error, :fixture_disabled}
+  end
+
+  # Resolve the room identity separately from supported executable rules. Old
+  # metadata-only offers still allow owned replays and release of reservations.
+  defp enabled_room(id) do
+    case Repo.get(Room, id) do
+      %Room{} = room -> if Integration.enabled?(room), do: room
+      _ -> nil
+    end
+  end
 
   defp uuid(value) do
     case Ecto.UUID.cast(value) do

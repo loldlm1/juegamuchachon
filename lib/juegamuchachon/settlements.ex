@@ -1,12 +1,12 @@
 defmodule Juegamuchachon.Settlements do
-  @moduledoc "Once-only private fixture settlement. Backend outcomes only; no award command."
+  @moduledoc "Once-only settlement of allowlisted saved game outcomes. Backend outcomes only; no award command."
   import Ecto.Query
   alias Juegamuchachon.{Accounts, Clock, Games, Money, Repo, Rooms}
   alias Juegamuchachon.Accounts.Scope
   alias Rooms.{Match, Participation, Room, Connection}
   alias Juegamuchachon.Wallets.{Wallet, Operation, Entry}
 
-  def enabled?, do: Games.InternalFixture.enabled?()
+  def enabled?, do: Games.Integration.enabled?()
 
   @doc "Settle only a saved valid result. The domain gate and Match row own the exclusive financial decision."
   def settle(id) do
@@ -64,6 +64,7 @@ defmodule Juegamuchachon.Settlements do
 
   defp plan(match) do
     with {:ok, %{room: room, participants: ps, ids: ids}} <- entries(match),
+         true <- Games.Integration.enabled?(room),
          true <-
            not is_nil(match.runtime_instance_id) and not is_nil(match.runtime_boot_id) and
              not is_nil(match.outcome_saved_at),
@@ -83,7 +84,16 @@ defmodule Juegamuchachon.Settlements do
       gross = length(ps) * room.entry_minor
       fee = div(gross * room.fee_basis_points, 10_000)
       pool = gross - fee
-      {awards, house_fees} = distribution(match, ps, pool, fee, room.entry_minor)
+
+      {:ok, {awards, house_fees}} =
+        Games.Contracts.distribution(
+          match.contract,
+          match.outcome,
+          ps,
+          pool,
+          fee,
+          room.entry_minor
+        )
 
       if map_size(wallets) == length(ps) and
            Enum.all?(awards, fn {p, prize} ->
@@ -107,39 +117,6 @@ defmodule Juegamuchachon.Settlements do
     else
       _ -> {:error, :invalid_outcome}
     end
-  end
-
-  defp distribution(%{contract: %{"payout_version" => "fixture-equal-v1"}}, ps, pool, _fee, entry) do
-    prizes = shares(pool, ps)
-    awards = Enum.map(ps, &{&1, prizes[&1.user_id]})
-    {awards, Map.new(awards, fn {p, prize} -> {p.user_id, entry - prize} end)}
-  end
-
-  defp distribution(
-         %{contract: %{"payout_version" => "fixture-highest-score-v1"}, outcome: outcome},
-         ps,
-         pool,
-         fee,
-         _entry
-       ) do
-    highest = outcome["players"] |> Enum.map(& &1["score"]) |> Enum.max()
-
-    winners =
-      outcome["players"] |> Enum.filter(&(&1["score"] == highest)) |> MapSet.new(& &1["user_id"])
-
-    prizes = shares(pool, Enum.filter(ps, &MapSet.member?(winners, &1.user_id)))
-    {Enum.map(ps, &{&1, Map.get(prizes, &1.user_id, 0)}), shares(fee, ps)}
-  end
-
-  # Participants are ordered by ascending account ID in entries/1. This same
-  # stable order assigns residual hundredths; display rank never breaks a tie.
-  defp shares(amount, ps) do
-    quotient = div(amount, length(ps))
-    remainder = rem(amount, length(ps))
-
-    ps
-    |> Enum.with_index()
-    |> Map.new(fn {p, i} -> {p.user_id, quotient + if(i < remainder, do: 1, else: 0)} end)
   end
 
   @doc false
@@ -278,7 +255,7 @@ defmodule Juegamuchachon.Settlements do
     )
   end
 
-  defp legacy?(match), do: match.contract["payout_version"] == "fixture-equal-v1"
+  defp legacy?(match), do: Games.Contracts.receipt_version(match.contract) == 1
 
   @doc "Read-only owner result; reading cannot initiate settlement."
   def result(%Scope{user: %{id: user_id}}, id) do
@@ -289,6 +266,7 @@ defmodule Juegamuchachon.Settlements do
          %Match{} = match <- Repo.get(Match, id),
          %Participation{} = p <- Repo.get_by(Participation, match_id: id, user_id: user_id),
          room <- Repo.get!(Room, match.room_id),
+         true <- Games.Integration.enabled?(room),
          true <- readable_result?(match, room) do
       {:ok, %{match: match, room: room, participation: p, receipt: owner_receipt(match, user_id)}}
     else
@@ -302,7 +280,7 @@ defmodule Juegamuchachon.Settlements do
          %Match{status: "refunded", financial_receipt: %{"decision" => "refunded"}},
          room
        ),
-       do: room.game_key == "internal-integration"
+       do: Games.Integration.enabled?(room)
 
   defp readable_result?(match, room), do: Games.Contracts.valid?(match.contract, room)
 
