@@ -49,7 +49,7 @@ test('a terminal result cancels animation and removes steering listeners before 
     assert.equal(document.count() + window.count() + canvas.count() + button.count(), 0)
     const cleanup = root.gameCleanup
     cleanup(); cleanup()
-    assert.equal(leaves, 2)
+    assert.equal(leaves, 1)
     assert.equal(root.gameCleanup, undefined)
   } finally {
     for (const [i, key] of Object.keys(globals).entries()) {
