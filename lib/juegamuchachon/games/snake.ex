@@ -1,7 +1,7 @@
 defmodule Juegamuchachon.Games.Snake do
   @moduledoc "Authoritative bounded snake motion and prepaid earned-mass boost under saved rules."
   @behaviour Juegamuchachon.Games.Adapter
-  alias Juegamuchachon.Games.SnakeProfile
+  alias Juegamuchachon.Games.{SnakeProfile, SnakeComeback}
   @pi :math.pi()
 
   @impl true
@@ -97,6 +97,11 @@ defmodule Juegamuchachon.Games.Snake do
       boosting: false,
       boost_until_ms: 0,
       boost_credit_ms: 0,
+      protected_until_ms: 0,
+      deaths: 0,
+      last_loss: 0,
+      last_drop: 0,
+      last_collision_ms: 0,
       body: trim(body, contract["starter_length"])
     }
   end
@@ -145,7 +150,7 @@ defmodule Juegamuchachon.Games.Snake do
   end
 
   defp add_food(state, {x, y}) do
-    item = %{id: state.next_food, x: x, y: y}
+    item = %{id: state.next_food, x: x, y: y, kind: :natural, value: 1}
 
     %{
       state
@@ -187,9 +192,15 @@ defmodule Juegamuchachon.Games.Snake do
     c = state.contract
     turn = c["turn_milliradians_per_second"] * c["tick_ms"] / 1_000_000
 
+    before = state.players
+
     moved =
       Map.new(state.players, fn {id, p} ->
-        p = boost_step(p, c, state.started + tick * c["tick_ms"])
+        p =
+          if c["collision_version"] && SnakeComeback.protected?(p, (tick - 1) * c["tick_ms"]),
+            do: %{p | boosting: false},
+            else: boost_step(p, c, state.started + tick * c["tick_ms"])
+
         speed = if p.boosting, do: c["boost_speed_per_second"], else: c["speed_per_second"]
         distance = speed * c["tick_ms"] / 1000
         diff = :math.atan2(:math.sin(p.target - p.angle), :math.cos(p.target - p.angle))
@@ -200,6 +211,13 @@ defmodule Juegamuchachon.Games.Snake do
         {id, %{p | x: x, y: y, angle: angle, body: [{x, y} | p.body]}}
       end)
 
+    {state, skipped} =
+      if c["collision_version"],
+        do: SnakeComeback.resolve(state, moved, tick),
+        else: {%{state | players: moved}, MapSet.new()}
+
+    moved = state.players
+
     pickup = c["head_radius"] + c["food_radius"]
 
     # Broad phase removes segments wholly outside the food arena. This keeps
@@ -208,10 +226,13 @@ defmodule Juegamuchachon.Games.Snake do
 
     candidates =
       for {id, p} <- moved,
-          old = state.players[id],
+          old = before[id],
+          not MapSet.member?(skipped, id),
           min(old.x, p.x) <= radius and max(old.x, p.x) >= -radius and
             min(old.y, p.y) <= radius and max(old.y, p.y) >= -radius,
-          do: {id, old, p}
+          do:
+            {id, old, p, min(old.x, p.x) - pickup, max(old.x, p.x) + pickup,
+             min(old.y, p.y) - pickup, max(old.y, p.y) + pickup}
 
     {food, scores} =
       if candidates == [] do
@@ -219,15 +240,23 @@ defmodule Juegamuchachon.Games.Snake do
       else
         Enum.reduce(state.food, {[], %{}}, fn f, {remaining, scores} ->
           contact =
-            Enum.reduce(candidates, nil, fn {id, old, p}, best ->
-              d = segment_distance({f.x, f.y}, {old.x, old.y}, {p.x, p.y})
-              candidate = {d, id}
-              if d <= pickup and (is_nil(best) or candidate < best), do: candidate, else: best
+            Enum.reduce(candidates, nil, fn {id, old, p, left, right, bottom, top}, best ->
+              if f.x >= left and f.x <= right and f.y >= bottom and f.y <= top do
+                d = segment_distance({f.x, f.y}, {old.x, old.y}, {p.x, p.y})
+                candidate = {d, id}
+                if d <= pickup and (is_nil(best) or candidate < best), do: candidate, else: best
+              else
+                best
+              end
             end)
 
           case contact do
-            nil -> {[f | remaining], scores}
-            {_, id} -> {remaining, Map.update(scores, id, 1, &(&1 + 1))}
+            nil ->
+              {[f | remaining], scores}
+
+            {_, id} ->
+              {remaining,
+               Map.update(scores, id, Map.get(f, :value, 1), &(&1 + Map.get(f, :value, 1)))}
           end
         end)
       end
@@ -253,7 +282,12 @@ defmodule Juegamuchachon.Games.Snake do
 
     count =
       if second > previous_second,
-        do: min(n * c["natural_per_player_second"], n * c["natural_per_player"] - length(food)),
+        do:
+          min(
+            n * c["natural_per_player_second"],
+            n * c["natural_per_player"] -
+              Enum.count(food, &(Map.get(&1, :kind, :natural) == :natural))
+          ),
         else: 0
 
     if count > 0 do
@@ -328,7 +362,18 @@ defmodule Juegamuchachon.Games.Snake do
       "food" =>
         Enum.map(
           state.food,
-          &%{"id" => &1.id, "x" => rounded(&1.x), "y" => rounded(&1.y), "value" => 1}
+          fn f ->
+            item = %{
+              "id" => f.id,
+              "x" => rounded(f.x),
+              "y" => rounded(f.y),
+              "value" => Map.get(f, :value, 1)
+            }
+
+            if state.contract["collision_version"],
+              do: Map.put(item, "kind", Atom.to_string(f.kind)),
+              else: item
+          end
         ),
       "players" =>
         state.players
@@ -342,6 +387,18 @@ defmodule Juegamuchachon.Games.Snake do
             "score" => p.score,
             "body" => Enum.map(p.body, fn {x, y} -> %{"x" => rounded(x), "y" => rounded(y)} end)
           }
+
+          player =
+            if state.contract["collision_version"],
+              do:
+                Map.merge(player, %{
+                  "protected_ms" => max(p.protected_until_ms - state.elapsed_ms, 0),
+                  "deaths" => p.deaths,
+                  "last_loss" => p.last_loss,
+                  "last_drop" => p.last_drop,
+                  "last_collision_ms" => p.last_collision_ms
+                }),
+              else: player
 
           if state.contract["boost_quantum_ms"],
             do: Map.put(player, "boosting", p.boosting),
