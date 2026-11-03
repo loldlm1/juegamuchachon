@@ -40,22 +40,17 @@ Actual ECC RED/GREEN evidence:
 - `/tmp/jm52-red.log`: four new public tests execute and fail on the missing
   `Rooms.open_snake_comeback_room/1`, the intended absent behavior.
 - `/tmp/jm52-green3.log`: the same four public tests pass, 18.6s.
-- `/tmp/jm52-green4.log`: six public journeys and six mathematical/geometry
-  supplements pass, 24.6s: early/middle/late/repeated/odd/zero, exact collectible
-  collision value, steering, food ordering, unfinished late return through final
-  settlement, retention checkpoints/neighbors, all-count maximum return geometry,
-  deadline spent-boost loss, preservation and natural-only replenishment.
 - `/tmp/jm52-client-red.log`: three intended client failures (new rule parsing,
   return discontinuity, exact bundle/protection drawing). Same three pass in
   `/tmp/jm52-client-green.log`.
 - `/tmp/jm52-expiry-red.log`: simultaneous protected expiry is unsafe, **6/7**.
   The corrected placement observes current mutually expiring positions; same
   target GREEN in `/tmp/jm52-expiry-green.log` **7 passed**, 1.8s.
-- `/tmp/jm52-node.log`: **18 tests passed**, **92.73% lines / 91.59% branches /
+- `/tmp/jm52-node-final.log`: **18 tests passed**, **92.73% lines / 91.67% branches /
   89.61% functions**. Protocol, controls, renderer and transport have 100% lines;
   mount remains 67.57%. Browser execution is not combined into a fabricated
   coverage percentage.
-- `/tmp/jm52-browser1.log`: **one browser passed**, 40.4s (1.7m with harness).
+- `/tmp/jm52-browser-final.log`: **one browser passed**, 2.2m including the harness.
   Actual catalog/quoted entry, desktop/mobile clients, nine natural points,
   loss nine, collision food four, steerable two-second protection, continued
   play and the existing unchunked five-minute terminal/result transition.
@@ -67,11 +62,41 @@ short straight placements before the lattice fallback. Every lattice edge is
 is partial. Corners therefore do not shorten the body or invalidate the existing
 point bound. No extra TDD checkpoint series was selected.
 
-`/tmp/jm52-green5.log` verifies the refactored whole focused target: **13 passed**, 27.1s.
+Final verification is complete for independent local review. Implementation
+commits `7522643` and `0cad012` include a clean merge of integration `05b5812`
+at `b055e2f`. The coordinator still owns ticket acceptance; real twelve-player
+staging and complete primitive acceptance remain #59.
 
-Final full coverage, fresh migration validation, latest integration merge and
-verification are in progress. Local ticket acceptance remains with the coordinator;
-real twelve-player staging evidence remains #59 and is not claimed here.
+- `ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=spec46_52 bin/mix-local test --cover`:
+  **644 passed, 89.99%**, 530.3s, exit 0; `/tmp/jm52-full-cover-final.log`.
+  Snake **96.88%**, SnakeComeback **97.79%**, SnakeComebackProfile **78.57%**.
+  The configured global 80% threshold passes; the new profile's defensive
+  malformed/unsupported fallbacks remain a measured module-level gap. This full
+  run covers runtime revision `0cad012`, before the final SQL-only guard below.
+- Independent SQL review found nullable `CHECK` equality admitting NULL releases.
+  Actual PostgreSQL RED: **1/3**, both adaptive/comeback NULL rows inserted;
+  the historical fixture NULL release passed (`/tmp/jm52-null-release-red.log`).
+  Migration 030000 now reapplies a shared outer Snake release nonnull invariant
+  around the previous/new OR branches, and its new branch is explicitly nonnull.
+  #57 applies the same outer guard, so either development migration order retains
+  it. The optional future duration column is inspected before enforcing NULL for
+  this immutable historical variant; older exact conditions remain preserved.
+- After dropping/recreating only the owned test DB, the corrected migration and
+  **50 affected tests passed**, 152.3s, exit 0 (`/tmp/jm52-postguard-final.log`):
+  real PostgreSQL NULL rejection/fixture compatibility plus every adaptive count,
+  fees/ties, duel, boost, public comeback and geometry/accounting cases. No claim
+  is made that the earlier full run included this newly found SQL case.
+- Development/test warnings-as-errors compilation, assets build, formatter,
+  Git whitespace and shell syntax pass. Existing Node coverage and the focused
+  browser pass are recorded above; no separate semantic TS/lint runner exists.
+  Scoped security review found no new unsafe input dispatch, credential exposure,
+  raw user SQL, private account snapshot data or direct financial path. Expected
+  negative mail/ledger diagnostics and the existing private harness-loader warning
+  remain distinct from failures. Browser/Node timings are not server latency.
+- One earlier full run and a focus process were stopped before final validation
+  after the pickup refinement; the focus was still compiling. Their interrupted
+  output is not PASS evidence. The final complete full and postguard suites ran
+  serially. No extra TDD checkpoint series was selected.
 
 Resource derivation (default 300 seconds; later configured durations are bounded
 30–300 by #57): for locked N, `R=400*sqrt(N/2)` and natural issuance
@@ -150,5 +175,21 @@ before the swept-box refinement, concurrently with coverage. A maximum retained
 snapshot was 217,913 bytes. A separate budget-conserving combined workload uses
 1,800 collision points and 228 natural points before the last replacement,
 ending with 240 natural points and `F+2C=3840`. Public journeys also record actual
-reachable update costs/counts/bytes without identifiers. Final measurements and
-full verification follow below; no formal performance pass is inferred.
+reachable update costs/counts/bytes without identifiers. Final local samples
+(`/tmp/jm52-resource-final.log`, `ERL_FLAGS='+S 4:4'`, concurrent focused checks)
+were **98,444µs** for the maximum retained return, **5,091µs** for the over-budget
+food update, and **3,918µs / 124,712 bytes** for the budget-conserving 2,040-item
+snapshot. A separate synthetic case putting all twelve heads inside every food
+candidate box performed 24,336 comparisons in **77,184µs**
+(`/tmp/jm52-resource-candidates.log`). That is not a twelve-player public journey
+or staging baseline; both it and maximum lattice placement exceed the 50ms
+simulation cadence. These transient extreme costs are an explicit limitation,
+not a formal latency pass or an undisclosed clock pause. Actual two-player public
+boundary updates in the full run measured **430–519µs**, with 38–42 food items,
+24–29 body points and 3,294–3,628-byte snapshots. Those timings include local
+`GameRuntime.advance` processing, not browser frames or network RTT.
+
+Next: the coordinator's fresh independent merger verifies this branch and the
+shared migration composition with #57. #53 owns real head/body contact; #59 owns
+the identifiable real twelve-player staging workload and acceptance. No release,
+deployment, main merge, SMTP, cash activation or full primitive readiness is claimed.
