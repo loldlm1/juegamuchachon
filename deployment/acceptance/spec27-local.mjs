@@ -129,7 +129,7 @@ try{
   for(let i=0;i<3;i++){
     const page=bundle.pages[i],actor=bundle.state.actors[i];await page.goto('/users/username');must(await page.locator('#username_form').isVisible(),'prior_signed_identity');
     must((await browserHTTP(page,'/saldo')).status===403,'legacy_finance_gate');
-    await completeUsername(page,actor);must(rows('users').find(u=>u.username===actor.username)?.id===actor.id,'prior_signed_account_replaced');await verify(page,actor);await page.goto('/users/settings');await waitConnected(page);must((await page.locator('input[name="user[email]"]').inputValue())===actor.email,'private_account_identity');
+    await completeUsername(page,actor);must(rows('users').find(u=>u.username===actor.username)?.id===actor.id,'prior_signed_account_replaced');await verify(page,actor);await page.goto('/users/settings');await waitConnected(page);must((await page.locator('#email_form input[name="user[email]"]').inputValue())===actor.email,'private_account_identity');
   }
   const owner=bundle.pages[0];await owner.goto('/admin');await expect(owner.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();
   const completed=snapshot();must(bundle.state.actors.every(actor=>completed.users.find(user=>user.id===actor.id)?.email_verification_source==='test_protocol'),'synthetic_proof_provenance');for(const row of before.admin_credentials)must(fingerprint(completed.admin_credentials.find(r=>r.id===row.id))===fingerprint(row),'owner_mfa_changed');
