@@ -527,5 +527,376 @@
       "sha256": "584911856be8ae1dfeb5e298e548e4f4df7d93f0a8dd7266ef43f7f39ab87082",
       "bytes": 7783
     }
+  },
+  "later_attach_failure": {
+    "helper_revision": "e6a328bc6fd0f5fbe0280db364104fbde9566fa7",
+    "run_id": "d43386f0-da28-4e79-9294-736f41819726",
+    "game_run_id": "392002bc-823a-4a5b-83a2-7ef5821e52d8",
+    "elapsed_seconds": 789.23,
+    "exit_code": 1,
+    "failed_phase": "attach",
+    "error": "snake_baseline_assertion_failed",
+    "first_attachment_exception": "UNKNOWN; not retained by this helper",
+    "browser_errors": {
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_requests": 0,
+      "http_errors": 0
+    },
+    "probe_plans": [
+      {
+        "attempts": 0,
+        "preparations": 0,
+        "limits": {
+          "attempts": 8,
+          "preparations": 16,
+          "prepare_ms": 1000,
+          "hold_ms": 4000,
+          "release_ms": 1000
+        },
+        "scope": "up to16 fixed-heading false preparation windows of1s, then up to8 real boost-on controls after strict observer readiness; retain heading through4s held boost and release at least1s between attempts; normal control transport continues, no new latency threshold or game authority"
+      },
+      {
+        "attempts": 0,
+        "preparations": 0,
+        "limits": {
+          "attempts": 8,
+          "preparations": 16,
+          "prepare_ms": 1000,
+          "hold_ms": 4000,
+          "release_ms": 1000
+        },
+        "scope": "up to16 fixed-heading false preparation windows of1s, then up to8 real boost-on controls after strict observer readiness; retain heading through4s held boost and release at least1s between attempts; normal control transport continues, no new latency threshold or game authority"
+      }
+    ],
+    "original_failure_remains_failed": true,
+    "subsequent_normal_cohort_cleanup": {
+      "failed_overall_run_remains_failed": true,
+      "task": "jm-spec46-d43386f0",
+      "run_id": "392002bc-823a-4a5b-83a2-7ef5821e52d8",
+      "pre": {
+        "users": 15,
+        "waiting": 0,
+        "nonterminal": 0,
+        "pending": 0,
+        "held": 0
+      },
+      "independent_terminal_financial_readback": {
+        "ok": true,
+        "contract": {
+          "game_release": "0.1.0",
+          "spawn_radius": 150,
+          "natural_per_player": 20,
+          "speed_per_second": 90,
+          "starter_length": 48,
+          "rules_version": "snake-configured-contact-rules-v1",
+          "camera": "own-follow-880",
+          "duration_ms": 300000,
+          "contact_version": "swept-head-body-v1",
+          "length_per_point": 4,
+          "fee_version": "snake-adaptive-fee-v1",
+          "entry_minor": 10000,
+          "collision_version": "boundary-retention-v1",
+          "payout_version": "snake-adaptive-v1",
+          "boost_speed_per_second": 150,
+          "boost_cost_mass": 1,
+          "adapter": "snake-configured-contact-v1",
+          "arena_scale": "area-per-starting-player-v1",
+          "max_players": 12,
+          "precision_minor": 100,
+          "min_players": 2,
+          "fee_basis_points": 1500,
+          "return_grid_step": 18,
+          "food_radius": 3,
+          "natural_per_player_second": 1,
+          "protection_ms": 2000,
+          "contact_radius": 14,
+          "game_key": "snake-primitive",
+          "tie_order": "saved-user-id-ascending-v1",
+          "head_contact_radius": 16,
+          "snapshot_ms": 100,
+          "head_radius": 8,
+          "arena_radius": 400,
+          "turn_milliradians_per_second": 3000,
+          "return_sample_step": 4.5,
+          "boost_quantum_ms": 250,
+          "tick_ms": 50
+        },
+        "outcome": {
+          "elapsed_ms": 300000,
+          "payout_version": "snake-adaptive-v1",
+          "players": [
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 4
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 5
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 6
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 7
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 8
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 9
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 10
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 11
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 12
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 13
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 14
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 15
+            }
+          ],
+          "rules_version": "snake-configured-contact-rules-v1",
+          "version": 1
+        },
+        "commits": 12,
+        "house_minor": 18000,
+        "incoming_minor": 0,
+        "players": [
+          {
+            "user_id": 4,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "95082902-a15d-4fa1-8b33-2c8408206aab",
+            "commit_operation_id": "9b48d91e-e5de-4413-b0a6-ab7bab995cb7",
+            "settlement_operation_id": "257fc836-353d-4143-9b39-c9e2baf96617"
+          },
+          {
+            "user_id": 5,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "9335416a-8733-4d39-a88c-2cd296c29d43",
+            "commit_operation_id": "274c6566-80f9-4280-b973-fb56a96b3f7c",
+            "settlement_operation_id": "ec04d47a-6c01-4ada-aaa9-64d9e75f487f"
+          },
+          {
+            "user_id": 6,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "5fb70e5f-4a05-45e1-b781-e6d6bcc43923",
+            "commit_operation_id": "9d9a2c36-344e-4e10-bc6b-31e80f2cbb90",
+            "settlement_operation_id": "c8622076-054d-419a-947e-5598a2c7bf90"
+          },
+          {
+            "user_id": 7,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "55781ba4-605b-4e21-a620-3482396d289c",
+            "commit_operation_id": "b11d5d65-27a9-4f2b-b68f-2329b19a6edb",
+            "settlement_operation_id": "ae68820e-9001-441a-8910-05a1e0572fc0"
+          },
+          {
+            "user_id": 8,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "b7b692b7-c1be-488b-bab4-90dfcf9bc79a",
+            "commit_operation_id": "c7b8b90d-e68a-4c8d-823e-01dd7dcf2f4e",
+            "settlement_operation_id": "f39254d1-1b33-428a-8380-61f60f1a454c"
+          },
+          {
+            "user_id": 9,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "073cc7f3-894b-4986-901c-75f33da10e7e",
+            "commit_operation_id": "df460650-eb1a-4236-9e47-8b6db2510927",
+            "settlement_operation_id": "d3abafa3-66d6-40b0-a3a5-5f8c88dd4170"
+          },
+          {
+            "user_id": 10,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "5fc72767-4677-49d1-9fa5-a01ea8e079c4",
+            "commit_operation_id": "8f93d3c6-d050-4078-901c-23d888bc11f0",
+            "settlement_operation_id": "97275a73-e246-4343-9269-528244475e30"
+          },
+          {
+            "user_id": 11,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "8d09e3d4-670f-4009-9388-3e65f1311558",
+            "commit_operation_id": "6ba103b1-0cfb-4e9e-a3f8-cb6a227e6e85",
+            "settlement_operation_id": "819169b8-231e-419e-8625-f5bdd19b4f90"
+          },
+          {
+            "user_id": 12,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "64d2931b-5d35-4478-92f0-41b7e87a925d",
+            "commit_operation_id": "e6bd17ab-583f-465d-8322-2115ee585343",
+            "settlement_operation_id": "dcaa536d-3b49-465f-bb03-f49ef1366ff3"
+          },
+          {
+            "user_id": 13,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "b4bf2690-ef35-4a48-a905-abb753353334",
+            "commit_operation_id": "19b35a58-3839-4553-8b1b-313c8e3e33da",
+            "settlement_operation_id": "8d89a990-5e23-4226-97fa-1747e975fdf2"
+          },
+          {
+            "user_id": 14,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "1b336ba7-bb2b-44db-9c49-6360068f127a",
+            "commit_operation_id": "22915153-93c8-4c2c-8817-1efdb6063718",
+            "settlement_operation_id": "b6469eff-79a5-4638-9af8-6513fa740533"
+          },
+          {
+            "user_id": 15,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "7b05e2ea-8963-4963-9afa-971763106296",
+            "commit_operation_id": "6eff624b-322e-4688-8ef5-febdf163ade1",
+            "settlement_operation_id": "7190413d-2840-4b66-b729-1ac55f468b8b"
+          }
+        ],
+        "pot_minor": 0,
+        "reserved_minor": 0,
+        "settlements": 12,
+        "match_id": "d62f9c0a-897b-4cbd-aa5d-005a62ce11a7",
+        "gross_minor": 120000,
+        "operation_ids": [
+          "073cc7f3-894b-4986-901c-75f33da10e7e",
+          "19b35a58-3839-4553-8b1b-313c8e3e33da",
+          "1b336ba7-bb2b-44db-9c49-6360068f127a",
+          "22915153-93c8-4c2c-8817-1efdb6063718",
+          "257fc836-353d-4143-9b39-c9e2baf96617",
+          "274c6566-80f9-4280-b973-fb56a96b3f7c",
+          "374536ae-2356-4803-9a4e-f6ba8d6a89ae",
+          "424cb640-500f-41c4-92de-949cbcb84650",
+          "55781ba4-605b-4e21-a620-3482396d289c",
+          "5be762d9-4020-4198-b197-6624883e77a1",
+          "5fb70e5f-4a05-45e1-b781-e6d6bcc43923",
+          "5fc72767-4677-49d1-9fa5-a01ea8e079c4",
+          "64d2931b-5d35-4478-92f0-41b7e87a925d",
+          "6ba103b1-0cfb-4e9e-a3f8-cb6a227e6e85",
+          "6eff624b-322e-4688-8ef5-febdf163ade1",
+          "6ff1564f-0a2e-4c6b-8839-0abd79a111cf",
+          "7190413d-2840-4b66-b729-1ac55f468b8b",
+          "7b05e2ea-8963-4963-9afa-971763106296",
+          "819169b8-231e-419e-8625-f5bdd19b4f90",
+          "8d09e3d4-670f-4009-9388-3e65f1311558",
+          "8d89a990-5e23-4226-97fa-1747e975fdf2",
+          "8eba9561-2c9c-4669-8a9d-3f53a71806df",
+          "8f93d3c6-d050-4078-901c-23d888bc11f0",
+          "9335416a-8733-4d39-a88c-2cd296c29d43",
+          "941c4dbf-1e2a-4c21-a73c-8352b58288c9",
+          "95082902-a15d-4fa1-8b33-2c8408206aab",
+          "97275a73-e246-4343-9269-528244475e30",
+          "984ee80e-b564-4f2b-813a-b3c4cb4f1855",
+          "9b48d91e-e5de-4413-b0a6-ab7bab995cb7",
+          "9d9a2c36-344e-4e10-bc6b-31e80f2cbb90",
+          "ae68820e-9001-441a-8910-05a1e0572fc0",
+          "b11d5d65-27a9-4f2b-b68f-2329b19a6edb",
+          "b4bf2690-ef35-4a48-a905-abb753353334",
+          "b6469eff-79a5-4638-9af8-6513fa740533",
+          "b7b692b7-c1be-488b-bab4-90dfcf9bc79a",
+          "bb6566c2-b62b-4aa0-b270-187d668d788e",
+          "c7b8b90d-e68a-4c8d-823e-01dd7dcf2f4e",
+          "c8622076-054d-419a-947e-5598a2c7bf90",
+          "cd9e732e-95c0-4128-b066-b8b2517e8cd3",
+          "d3abafa3-66d6-40b0-a3a5-5f8c88dd4170",
+          "dcaa536d-3b49-465f-bb03-f49ef1366ff3",
+          "df460650-eb1a-4236-9e47-8b6db2510927",
+          "e06fb700-ac0f-440f-b862-ecc102ddd9be",
+          "e6bd17ab-583f-465d-8322-2115ee585343",
+          "ec04d47a-6c01-4ada-aaa9-64d9e75f487f",
+          "f39254d1-1b33-428a-8380-61f60f1a454c",
+          "f7ba7162-7bb2-4c3d-9799-5ffdbb8860fd",
+          "fc8679d8-6da8-4a24-bd8d-2a6963b54ffe"
+        ],
+        "pool_minor": 102000
+      },
+      "snake_cleanup": {
+        "ok": true,
+        "removed_accounts": 12
+      },
+      "post": {
+        "users": 3,
+        "waiting": 0,
+        "nonterminal": 0,
+        "pending": 0,
+        "held": 0
+      },
+      "cohort_scoped_cleanup": true,
+      "original_fixture_retained": true,
+      "remaining_users_are_original_owned_actors": true
+    },
+    "three_original_fake_owned_actors_retained_for_authorized_narrow_proof": true,
+    "private_receipts": {
+      "actual-rehearsal.json": {
+        "sha256": "6bca9785027baeac552f2cb77c52e50958d311f6f10d1c2f7a8f5141a4d3df4e",
+        "bytes": 4725
+      },
+      "actual-rehearsal.json.baseline.json": {
+        "sha256": "1274db318d2afba51a57c4d83ac54bb57d24873d9a4a950e8f97d2c619a66a7c",
+        "bytes": 61011
+      },
+      "actual-rehearsal.json.host.jsonl": {
+        "sha256": "1d6189a3a8b4a82573a7067a43c0686fb2d6c7395c8039f5b421302eb359aaca",
+        "bytes": 1926007
+      },
+      "failed-recovery-readback.json": {
+        "sha256": "68dd52082fea1c165fbf9c8f4fcd3d189fa7f96a371a9647de061047b21e1899",
+        "bytes": 9775
+      },
+      "actual-rehearsal.log": {
+        "sha256": "e548b95c4360805cb98bcf600ff37442ac6cb2de86d345884ae323aa1ed37bf6",
+        "bytes": 1299
+      }
+    }
   }
 }

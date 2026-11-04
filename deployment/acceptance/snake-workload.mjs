@@ -19,6 +19,19 @@ function generatorChildren(){
  }catch{return {unavailable:true};}
 }
 function must(v,code){if(!v)throw new Error(code);}
+// Keep the existing fail-fast attachment semantics; callers supply ordinary
+// page attachment, not a second transport or game authority.
+export function runSnakeAttachments(pages,attach,recordFailure=()=>{}){
+ const allowed=new Set(['start','rendered_navigation','rendered_status','canvas_scroll','touch_scroll','touch_cdp','wallet_navigation','csrf_read','health_navigation','start_native']);let captured=false;
+ return Promise.all(pages.map(async(page,index)=>{
+  let stage='start';const began=performance.now();
+  try{return await attach(page,index,value=>{if(allowed.has(value))stage=value;});}
+  catch(error){
+   if(!captured){captured=true;try{recordFailure({public:{index,stage,error_name:['Error','TimeoutError','AssertionError'].includes(error?.name)?error.name:'Error',duration_ms:performance.now()-began},private:{index,stage,error_name:String(error?.name||'Error').slice(0,64),message:String(error?.message||error).slice(0,8192),stack:String(error?.stack||'').slice(0,16384)}});}catch{}}
+   throw error;
+  }
+ }));
+}
 export function captureReady(text,runId,revision,image){
  if(typeof text!=='string'||text.length>1048576)return false;
  try{const lines=text.trim().split('\n');if(lines.length<2)return false;const h=JSON.parse(lines[0]),s=JSON.parse(lines[1]);
@@ -47,7 +60,7 @@ export async function restartSnakeCollector(owner,restart){
  await restart();
  await configureSnakeBaseline(owner);
 }
-export async function runSnakeBaseline({browser,manifest,operator,localFixture=false,expectedPeer,beginCapture,reportProgress=()=>{}}){
+export async function runSnakeBaseline({browser,manifest,operator,localFixture=false,expectedPeer,beginCapture,reportProgress=()=>{},onPrivateFailure=()=>{}}){
  must((localFixture&&process.env.ACCEPTANCE_LOCAL_FIXTURE==='1')||(!localFixture&&process.env.ACCEPTANCE_TARGET_WINDOW==='1'),'explicit_workload_window_required');
  must(manifest.schema==='jm-benchmark-actors-v1'&&manifest.profile.name==='snake12'&&manifest.actors.length===12&&manifest.rooms.length===1,'cohort_identity');
  must(typeof beginCapture==='function','whole_game_host_capture_required');
@@ -75,10 +88,10 @@ export async function runSnakeBaseline({browser,manifest,operator,localFixture=f
   report.measured_started_at=new Date().toISOString();reportProgress({phase:'measurement_started',run_id:manifest.run_id,at:report.measured_started_at});await join(11);
   await expect(pages[11].locator('#open-game')).toBeVisible();const path=await pages[11].locator('#open-game').getAttribute('href');const matchId=path.split('/').at(-1),roster=manifest.actors.map(a=>String(a.id));report.match_id=matchId;
   phase='attach';
-  await Promise.all(pages.map(async(page,index)=>{
-   if(index<2){await page.goto(path);await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','running');if(index===0)await page.locator('#game-canvas').scrollIntoViewIfNeeded();if(index===1){await page.locator('#snake-joystick').scrollIntoViewIfNeeded();cdp[index]=await contexts[index].newCDPSession(page);}}
-   else{await page.goto('/saldo');const csrf=await page.locator('meta[name="csrf-token"]').getAttribute('content');await page.goto('/health');await page.evaluate(args=>window.__snakeProbe.startNative(args),{user:manifest.actors[index].id,roster,matchId,csrf,index});}
-  }));
+  await runSnakeAttachments(pages,async(page,index,stage)=>{
+   if(index<2){stage('rendered_navigation');await page.goto(path);stage('rendered_status');await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','running');if(index===0){stage('canvas_scroll');await page.locator('#game-canvas').scrollIntoViewIfNeeded();}if(index===1){stage('touch_scroll');await page.locator('#snake-joystick').scrollIntoViewIfNeeded();stage('touch_cdp');cdp[index]=await contexts[index].newCDPSession(page);}}
+   else{stage('wallet_navigation');await page.goto('/saldo');stage('csrf_read');const csrf=await page.locator('meta[name="csrf-token"]').getAttribute('content');stage('health_navigation');await page.goto('/health');stage('start_native');await page.evaluate(args=>window.__snakeProbe.startNative(args),{user:manifest.actors[index].id,roster,matchId,csrf,index});}
+  },detail=>{report.attachment_failure=detail.public;onPrivateFailure(detail.private);});
   report.attached_at=new Date().toISOString();report.attachment_gap_ms=Date.parse(report.attached_at)-Date.parse(report.measured_started_at);
   report.renderers=[];for(let index=0;index<2;index++)report.renderers.push(await pages[index].evaluate(()=>{const c=document.querySelector('#game-canvas'),b=c.getBoundingClientRect();const gl=document.createElement('canvas').getContext('webgl');return {viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},user_agent:navigator.userAgent,visibility:document.visibilityState,canvas_intersects_viewport:b.bottom>0&&b.top<innerHeight,gpu:gl?.getParameter(gl.RENDERER),touch_points:navigator.maxTouchPoints};}));
   phase='active_game';let boost=[false,false],touching=false;let nextSample=0,previousAcks=Array(12).fill(0);
@@ -101,7 +114,7 @@ export async function runSnakeBaseline({browser,manifest,operator,localFixture=f
      await cdp[1].send('Input.dispatchTouchEvent',{type:!touching||(!boost[1]&&intent.boost)?'touchStart':boost[1]&&!intent.boost?'touchEnd':'touchMove',touchPoints:points});touching=true;boost[1]=intent.boost;
     }
    }
-   if(tick>=nextSample){const at=Date.now(),clients=await Promise.all(pages.map(p=>p.evaluate(()=>window.__snakeProbe.report())));report.observations.push({generator:generatorChildren(),at:new Date(at).toISOString(),observation_duration_ms:Date.now()-at,players:clients.map((c,index)=>({index,acked:c.acked,ack_delta:c.acked-previousAcks[index],last_ack_age_ms:c.last_ack_age_ms,elapsed_ms:c.last_state_elapsed_ms,status:c.terminal})),active_clients:clients.filter(c=>c.terminal==='running').length,fresh_clients:clients.filter(c=>c.last_ack_age_ms!==null&&c.last_ack_age_ms<=1000).length});previousAcks=clients.map(c=>c.acked);nextSample=tick+2000;reportProgress({phase:'active_game',elapsed_ms:states[0]?.elapsed_ms,clients:clients.filter(c=>c.terminal==='running').length});}
+   if(tick>=nextSample){const at=Date.now(),clients=await Promise.all(pages.map(p=>p.evaluate(()=>window.__snakeProbe.report())));report.observations.push({generator:generatorChildren(),at:new Date(at).toISOString(),observation_duration_ms:Date.now()-at,players:clients.map((c,index)=>({index,acked:c.acked,ack_delta:c.acked-previousAcks[index],last_ack_age_ms:c.last_ack_age_ms,elapsed_ms:c.last_state_elapsed_ms,status:c.terminal})),active_clients:clients.filter(c=>c.terminal==='running').length,fresh_clients:clients.filter(c=>c.last_ack_age_ms!==null&&c.last_ack_age_ms<=1000).length});previousAcks=clients.map(c=>c.acked);nextSample=tick+2000;reportProgress({phase:'active_game',elapsed_ms:states[0]?.elapsed_ms,clients:clients.filter(c=>c.terminal==='running').length,response_samples:clients.slice(0,2).map(c=>c.input_to_visible_response.samples),probe_attempts:probes.map(p=>p.report().attempts),readiness_reasons:clients.slice(0,2).map(c=>c.input_to_visible_response.readiness_reasons)});}
    await delay(Math.max(0,200-(performance.now()-tick)));
   }
   for(let attempt=0;attempt<75;attempt++){

@@ -16,7 +16,7 @@ try{
  // The existing owner configures/opens the selected policy through their own
  // ordinary browser before this command. No owner password/MFA file is read.
  manifest=await prepareOwnerUIBaseline({client,artifact,runId,onOwnership:value=>{manifest=value;}});
- report=await runSnakeBaseline({browser,manifest,operator:client.operator,expectedPeer:{revision:artifact.source_revision},beginCapture:async()=>{
+ report=await runSnakeBaseline({browser,manifest,operator:client.operator,expectedPeer:{revision:artifact.source_revision},onPrivateFailure:value=>writeFileSync(output+'.failure.json',JSON.stringify(value,null,2)+'\n',{mode:0o600,flag:'wx'}),beginCapture:async()=>{
   const started=Date.now(),args=['deployment/benchmark/sampler.py','--seconds','360','--run-id',runId,'--output',output+'.host.jsonl'];if(identityFile)args.push('--identity-file',identityFile);
   sampler=spawn('python3',args,{stdio:['ignore','ignore','pipe']});sampler.stderr.on('data',()=>{});captureResult=new Promise(resolve=>{sampler.on('error',()=>resolve(false));sampler.on('close',c=>resolve(c===0));});
   for(let i=0;i<200;i++){try{if(captureReady(readFileSync(output+'.host.jsonl','utf8'),runId,artifact.source_revision,artifact.docker_image_id))return {ready:true,remaining_seconds:360-(Date.now()-started)/1000};}catch{}if(sampler.exitCode!==null)break;await delay(100);}throw new Error('host_capture_not_ready');

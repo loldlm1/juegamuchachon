@@ -105,5 +105,31 @@ the real keyboard boost produces one attributed sample.
 Initial missing plan module/diagnostic API and an optional coverage API shape
 failure are preserved as setup/API failures, not the demonstrated behavior RED.
 The follow-up plan suite passes4/4 with100% line/branch/function coverage. The
-focused browser suite includes three positive flows and32 adversarial cases;
+focused browser suite includes three positive flows and33 adversarial cases;
 current helper browser coverage is recorded with the final checks below.
+
+The e6 full run then **FAILED789.23s** during attachment, before either probe plan
+ran. Both rendered pages had running states, but the generic error did not retain
+the first attachment exception; its cause remains **UNKNOWN**. There were no
+reported browser errors, and unavailable native pages after fail-fast context
+closure do not identify a cause. Normal finite completion plus the exact reader
+passed; ordinary cohort cleanup removed12→3 original fake owned actors with all
+waiting/nonterminal/pending/held counts0. The original fixture/history/ownership
+is retained for the coordinator-authorized narrow same-image proof. Final proof
+must clean that new cohort and the original3 actors to measured0.
+
+A behavior RED proved the existing attachment wrapper lost its first error:
+diagnostic count0 instead of1. GREEN retains the first index/stage/category plus
+bounded private exception/stack, preserves the original thrown error, and prevents
+late errors or diagnostic storage errors from replacing it. The normal fail-fast
+ordering and all navigation/status/activity timeouts stay unchanged. Local and
+target callers store private error details only in their existing private output
+directory; public reports contain whitelisted metadata. The next actual run can
+either finish or retain a concrete failure without asserting the prior cause.
+
+Independent preflight found the local diagnostic writer still used an overwriting
+`writeFileSync` mode; an existing destination could be followed or overwritten.
+That finding is **pending**, and the coordinator is assigning its narrow fix to a
+fresh ECC worker. This frozen diagnostic revision is not approved for another
+actual run until exclusive creation/private-directory handling is corrected and
+reviewed. The original attachment error must remain primary if storage fails.

@@ -1,0 +1,19 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {runSnakeAttachments} from '../../deployment/acceptance/snake-workload.mjs';
+test('first attachment failure retains exact client/stage/private exception without masking the original error',async()=>{
+ const original=new Error('private fixture failure'),captured=[];
+ await assert.rejects(runSnakeAttachments(Array.from({length:12},(_,i)=>i),async(page,index,stage)=>{
+  stage(index<2?'rendered_status':'wallet_navigation');
+  if(index===3)throw original;
+ },detail=>captured.push(detail)),error=>error===original);
+ assert.equal(captured.length,1);assert.equal(captured[0].public.index,3);assert.equal(captured[0].public.stage,'wallet_navigation');
+ assert.equal(captured[0].public.error_name,'Error');assert.equal(captured[0].private.message,original.message);
+ assert.equal(Object.hasOwn(captured[0].public,'message'),false);
+});
+test('late attachment failures cannot overwrite the first cause and diagnostic storage failure preserves it',async()=>{
+ const original=new Error('first'),later=new Error('later');let captured=0,resolve;
+ const barrier=new Promise(r=>resolve=r);
+ const operation=runSnakeAttachments([0,1],async(page,index,stage)=>{stage('start_native');if(index===0)throw original;await barrier;throw later;},()=>{captured++;throw new Error('storage failure');});
+ await assert.rejects(operation,error=>error===original);resolve();await new Promise(r=>setTimeout(r,0));assert.equal(captured,1);
+});
