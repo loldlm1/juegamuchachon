@@ -107,3 +107,64 @@ test('a throwing ping cannot interrupt drawing or accumulate pending library cal
   assert.match(output.textContent, /· — ms$/)
   hud.dispose()
 })
+
+function visibilityFixture() {
+  class Doc extends EventTarget {visibilityState = 'visible'}
+  const old = Object.getOwnPropertyDescriptor(globalThis, 'document'), document = new Doc()
+  Object.assign(globalThis, {document})
+  const f = fixture()
+  return {...f,
+    visibility(state: string, at: number) {
+      f.clock(at); document.visibilityState = state; document.dispatchEvent(new Event('visibilitychange'))
+    },
+    dispose() {
+      f.hud.dispose()
+      if (old) Object.defineProperty(globalThis, 'document', old); else delete (globalThis as any).document
+    },
+  }
+}
+
+for (const replyWhen of ['hidden', 'resumed']) test(`a probe answered while ${replyWhen} cannot report a latency spanning hidden time`, () => {
+  const f = visibilityFixture()
+  try {
+    f.at(0); f.visibility('hidden', 10)
+    if (replyWhen === 'hidden') {f.clock(29900); f.replies[0]()}
+    f.visibility('visible', 30000)
+    if (replyWhen === 'resumed') {f.at(30000); f.clock(30085); f.replies[0]()}
+    f.at(31000)
+    assert.match(f.output.textContent, /· — ms$/, 'hidden time must not be shown as a fresh round trip')
+    assert.equal(f.replies.length, 2, 'the answered obsolete probe releases its slot')
+    f.clock(31070); f.replies[1](); f.at(32000)
+    assert.match(f.output.textContent, /· 70 ms$/, 'a new wholly visible probe still measures latency')
+  } finally {f.dispose()}
+})
+
+test('visibility transitions and explicit resets retain the slot of an unanswered library probe', () => {
+  const f = visibilityFixture()
+  try {
+    f.at(0)
+    for (let i = 1; i <= 4; i++) {
+      f.visibility('hidden', i * 10000 - 10)
+      f.visibility('visible', i * 10000); f.hud.reset(); f.at(i * 10000)
+      assert.equal(f.replies.length, 1, 'a lost callback cannot accumulate probes after resuming')
+    }
+    f.clock(40085); f.replies[0](); f.at(41000)
+    assert.match(f.output.textContent, /· — ms$/, 'a reset invalidates the old sample without losing its slot')
+    assert.equal(f.replies.length, 2)
+    f.hud.dispose(); f.clock(41090); f.replies[1](); f.at(42000)
+    assert.equal(f.output.textContent, '— FPS · — ms')
+    assert.equal(f.replies.length, 2)
+  } finally {f.dispose()}
+})
+
+test('an explicit reset rejects a pending old-run measurement and permits a fresh probe only after reply', () => {
+  const f = fixture()
+  f.at(0); f.clock(10); f.hud.reset(); f.at(5000)
+  assert.equal(f.replies.length, 1)
+  f.clock(5085); f.replies[0](); f.at(6000)
+  assert.match(f.output.textContent, /· — ms$/)
+  assert.equal(f.replies.length, 2)
+  f.clock(6055); f.replies[1](); f.at(7000)
+  assert.match(f.output.textContent, /· 55 ms$/)
+  f.hud.dispose()
+})

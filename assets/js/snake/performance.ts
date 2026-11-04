@@ -4,13 +4,14 @@ type PingSocket = {isConnected?: () => boolean, ping?: (callback: () => void) =>
 export function createPerformanceHud(output: Output | null, socket?: PingSocket, now = () => performance.now()) {
   let disposed = false, start: number | null = null, lastFrame: number | null = null
   let draws = 0, fps: number | null = null, paintAt = -Infinity, pingAt = -Infinity
-  let rtt: number | null = null, rttAt = -Infinity, connected = false, epoch = 0
-  let pending: {start: number, epoch: number} | null = null
+  let rtt: number | null = null, rttAt = -Infinity, connected = false, epoch = 0, sample = 0
+  let pending: {start: number, epoch: number, sample: number} | null = null
   const page = typeof document === 'undefined' ? null : document
   let pageVisible = page?.visibilityState !== 'hidden'
   const text = (at: number) => `${fps === null ? '—' : fps} FPS · ${socket ? rtt !== null && at - rttAt <= 15000 ? `${rtt} ms` : '— ms' : 'Local'}`
   function paint(at: number) {if (output) output.textContent = text(at); paintAt = at}
   function reset() {
+    sample++
     start = lastFrame = null; draws = 0; fps = null; rtt = null; paintAt = -Infinity
     paint(now())
   }
@@ -20,7 +21,7 @@ export function createPerformanceHud(output: Output | null, socket?: PingSocket,
   return {
     frame(at: number, drawn: boolean, visible = pageVisible) {
       if (disposed || !output) return
-      pageVisible = visible
+      if (visible !== pageVisible) {pageVisible = visible; reset()}
       const live = Boolean(socket?.isConnected?.())
       if (socket && live !== connected) {
         connected = live; epoch++; pending = null; rtt = null; pingAt = -Infinity
@@ -37,13 +38,16 @@ export function createPerformanceHud(output: Output | null, socket?: PingSocket,
       const elapsed = at - start
       if (elapsed >= 1000) {fps = draws > 0 ? Math.round(draws * 1000 / elapsed) : null; draws = 0; start = at}
       if (live && !pending && at - pingAt >= 5000 && typeof socket?.ping === 'function') {
-        const attempt = {start: now(), epoch}; pending = attempt; pingAt = at
+        const attempt = {start: now(), epoch, sample}; pending = attempt; pingAt = at
         // One outstanding library heartbeat at most. An unanswered probe is not
         // retried on the same connection, so Phoenix's callback map stays bounded.
         try {
           if (!socket.ping(() => {
             if (disposed || pending !== attempt || attempt.epoch !== epoch) return
+            // Hidden/reset intervals invalidate the sample, but the callback
+            // still releases its occupied slot before another probe is sent.
             pending = null
+            if (attempt.sample !== sample) return
             const observed = now(), duration = observed - attempt.start
             if (connected && pageVisible && duration >= 0 && duration <= 60000) {rtt = Math.round(duration); rttAt = observed}
           })) pending = null

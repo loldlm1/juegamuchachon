@@ -122,3 +122,41 @@ main merge or shared issue/PR/canonical execution-record mutation occurred.
 Staging N12 remains unresolved; this slice supplies no target-capacity or
 formal 60-FPS claim. Future diagnostics work may use the HUD/camera seams, and
 off-host acceptance needs aspect-correct pointer and pixel mappings.
+
+## Independent review follow-up: hidden-tab RTT
+
+The independent reviewer reproduced a pending heartbeat sent before hiding the
+page whose callback arrived after resuming. The original HUD displayed the
+hidden interval as a fresh `30085 ms` network sample. New focused tests produced
+**3 intended assertion failures**: resumed-page RTT `30085 ms`, repeated
+visibility/reset RTT `40085 ms`, and explicit-reset RTT `5085 ms`.
+
+The fix invalidates a sample generation at the actual document visibility event
+and at explicit reset (with a frame-transition fallback). It retains the one
+pending library callback slot. An obsolete reply releases that slot without
+recording a latency; no reply keeps the slot occupied until disconnect or
+final disposal. A new wholly visible probe can then report its actual monotonic
+round trip. Tests cover replies while hidden and after resuming, repeated
+hide/show with no callback, explicit reset, subsequent valid samples and disposal.
+
+Focused HUD verification: **12 passed**, module **100% lines / 98.53% branches /
+100% functions**. The repeated full scoped Node command above: **100 passed**,
+**92.10% lines / 86.93% branches / 81.91% functions**; all prior coverage gaps
+remain explicitly as listed above. RED/GREEN logs are local
+`/tmp/spec46-viewport-visibility-review-{red,green}.log`; final Node evidence is
+`/tmp/spec46-viewport-review-final-node.log`.
+
+The real viewport browser journey was extended to delay only a genuine Phoenix
+heartbeat response while dispatching controlled hidden/visible document events.
+It asserts unavailable RTT after the obsolete reply and measured recovery from
+the subsequent visible probe, alongside the existing desktop/mobile geometry
+checks. The repeated owned browser command for `snake_viewport.spec.ts` passed:
+**1 passed**, 1.8 minutes total (journey 1.1 minutes). It uses a real game socket
+and deterministic visibility events; it does not claim an actual OS background
+or device-suspension measurement. Browser provenance is still pre-A 0.1.0/880.
+Log: `/tmp/spec46-viewport-visibility-review-browser.log`. Existing JavaScript
+entry syntax and whitespace checks pass; Node's plain CJS `--check` does not
+parse the TypeScript sources, which instead passed the actual TypeScript test
+runner and browser esbuild. The owned server/browser jobs exited and port 4023
+is clear. Current integration tip remains `a743322` and is already in this
+worker's ancestry; no unrelated files or shared record were changed.
