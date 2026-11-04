@@ -1,4 +1,4 @@
-# #59 assembled local candidate — work in progress
+# #59 assembled local candidate — local proof complete, target pending
 
 Scope is approved ticket13/#59 and spec46, with immutable original baseline
 `fca48744c6aab723843178d94300b40856eb6285`. This worker does not update the shared
@@ -69,13 +69,13 @@ whole native acceptance **49GREEN** and Python benchmark **26GREEN** precede
 review corrections and are not final evidence. Current raw logs/private material
 are under `/home/loldlm/.codex/tmp/juegamuchachon-spec46/issue59/`.
 
-Required remaining local work: final focused/review fixes, accepted timing merge,
-combined backend80% coverage/build/format/client/operator checks, clean committed
-application source, actual final immutable image/archive/manifest equality and
-59023→final auth/history/drain/restart/private-Práctica proof, and actual local
-N12/full300s workload/capture/financial preflight. Then root obtains independent
-assembly acceptance and final combined review before requesting a bounded target
-grant. Target workload remains **NOT PERFORMED** and blocks readiness.
+Local implementation, required combined checks, immutable final image, real
+predecessor→candidate/Práctica rehearsal, N12/full300s workload and format4
+admission are now complete. Exact successful source identities/results are below.
+Root's fresh independent assembly integration and final combined Standards/Spec
+review remain required. Real staging workload is **NOT PERFORMED** and blocks
+readiness; no ticket/parent closure, QA request, target action or final merge is
+claimed. The concise concrete packet is [owner review](issue-59-owner.md).
 
 ## First combined run: failed test isolation, corrected before retry
 
@@ -274,3 +274,141 @@ separately from the intended deadline RED. Original3 accounts and all probes the
 passed guarded terminal/pending/held/foreign cleanup; exact labelled second-run
 resources alone were removed. Full actual-image proof still must pass with the
 new clean helper, unchanged image990/game5s caller/prices/300s/caps/error gates.
+
+
+## Successful final local proof and bound admission
+
+Frozen local helper32f4f9e6359cdfb71986bfd3b0b0301898c6c0b6 ran the **same immutable
+image990** under the unchanged caps and900s watchdog: **PASS**, exit0,687.52s.
+All normal historical account/MFA/session and whole/fractional payment replay,
+22→27 migration preservation, real N2/30s owner draining, same-image restart and
+actual packaged private-Práctica worker checks passed. Image application/build
+inputs equal this helper's application inputs; the two off-host fixes did not
+rebuild or relabel the image. [Actual rehearsal](issue-59-actual-rehearsal.json),
+[artifact](issue-59-artifact.json) and [actual policy](issue-59-actual-policy.json)
+retain the concrete identities. The old #58 pre-Práctica artifact is not used.
+
+The genuine300000ms N12 outcome was saved and all12 observed outcomes matched it.
+Every result/wallet/weekly net and accepted original join identity replay passed
+against the independent exact operation/ledger/receipt reader. Gross120000,
+house18000, pool102000 minor;12 commits/settlements, zero pot/reserved/incoming.
+Actual awards in chapitas:130,124,119; two tied fourth places107 each; seven tied
+sixth places split433: saved IDs4–8 receive61.86, IDs9–10 receive61.85. These
+values derive from saved scores/ascending saved IDs, not a fixture outcome.
+
+[Baseline receipt](issue-59-baseline.json): attachment5293ms;393–422 matched ACKs
+per player; minimum accepted span293069.3ms; maximum accepted gap2186.6ms and
+terminal tail1423.8ms.124 population observations retain per-player ACK deltas/
+freshness privately;102 samples have all12 fresh within1s. Offered5Hz is not
+claimed as5Hz accepted throughput. All12 invalid/timeouts/native errors and all
+browser page/console/request/HTTP error counters are zero. Both renderer Canvas
+intersections were true and all4267/4013 measured draws occurred in visible
+documents. Real score gain/prepaid boost spending/contact loss/collision food/
+protection activity passed, including306 observed gains,132 boost decreases and
+206 death increments across the roster. These are observation counts/lower
+bounds rather than a per-tick mass ledger.
+
+Desktop1280×1000/DPR1 and Pixel5 emulation393×727/DPR2.75 used actual mouse/Space
+and native CDP touch joystick/boost controls in headless Chromium156.0.8078.4.
+Actual Canvas draw mean intervals69.96/74.20ms; both p95 bucket upper200ms.
+ClearRect→restore elapsed wall durations (metric named `draw_cpu`) averaged
+2.61/4.18ms and include scheduling; they are not processor CPU counters. On the
+same browser clock, control-event→next-send means133.85/117.58ms and matched ACK
+RTT means666.99/673.12ms, p95 bucket upper2000ms. Control-event→matching ACK means
+745.88/757.21ms. Input→visible and accepted-state→render remain **unavailable**;
+no photon, physical-phone or60-FPS qualification is inferred.
+
+[Numeric analysis](issue-59-analysis.json) passed the complete360s/180-sample
+outer bracket with149 strict inner samples and zero unavailable PG samples.
+HTTP-Date alignment is−784±1015ms. Inner app/DB/gateway CPU consumed77.30%/
+54.44%/20.49% of their1/.5/.25CPU quotas; sampled RAM maxima219.05/109.02/18.19MiB;
+no OOM/memory-limit event. Inner counters include4780 accepted inputs,4337
+scheduled update calls,187 overruns and8213 skipped snapshot recipients; these
+are disclosed baseline measurements. Mean full Session input handler1.442ms
+contains nested input step1.310ms; scheduled update15.142ms contains scheduled
+step2.997ms. A step invocation can process zero or multiple due50ms simulation
+ticks. Do not add nested timings or infer physics-tick frequency from them.
+Channel queue/delivery means447.4/137.3ms and117770 PG query observations are
+separate scopes; all collector invalid-measurement/overflow/PG-error counters0.
+
+The local generator is the same old AMD A8-3850,4 logical CPUs,7,263,371,264 bytes
+RAM. It also hosts the capped services, three disclosed support contexts/pages,
+twelve workload contexts and observer/reader. Observed descendant RSS sums peak
+3,043,016,704 bytes with shared pages counted repeatedly; Node RSS342,577,152.
+Strict-inner whole-host CPU averaged99.48%; minimum available RAM was
+2,534,453,248 bytes and maximum swap usage2,189,553,664 bytes (absolute host
+occupancy, not a paging-rate or application-attribution claim). Generator
+contention, browser emulation, loopback TLS, sampler overhead and bucket/clock
+uncertainty prevent extrapolation to target capacity or physical
+input/display latency. Failed-run measurements remain separate in
+[local failures](issue-59-local-failures.json). Both failed overall runs stay
+failed; the second cause remains **UNCLASSIFIED**.
+
+Only after those actual successful phases, clean-source format4 admission passed
+with original security floorfca48744 and exact59023/1c2fb9c/ca74d41/990b8b2 set.
+[Forward evidence](issue-59-forward-evidence.json) SHA256
+`6271ebef606ebffbf7ac2f0b49e442fa7b92eacd1887e1a0132fdcc4ee6ee4ef`
+binds the [contract](issue-59-compatibility.json). The historical original92c4…
+predecessor archive is still missing; the actual9bb6… re-export has its separate
+true identity and was not substituted. No deployed retention/state changed.
+Normal scoped cohort cleanup passed; independent postcheck found no run-labelled
+containers/networks and the owned capped builder stopped/cache retained.
+
+## Executable target handoff without owner automation secrets
+
+Surviving real-owner automation state is **unknown**. The packet now requires the
+existing owner to configure/close/open ordinary settings through their own
+browser, preserving password/MFA and private state. Target command `--owner-ui`
+reads no owner password, MFA or access file and creates/promotes no owner. Its
+artifact/fresh-collector preflight precedes fixed `snake_prepare`, which reuses
+the existing exact profile policy before the actor transaction; normal room
+opening/admission retain the gates. Prepared ownership is fetched immediately,
+so a denied room opening preserves the exact private manifest for recovery.
+Missing-seam intended RED→**5GREEN** covers legacy owner-file invocation,
+stale/inactive/wrong collector, existing policy denial, ordered ownership and
+room-open failure. Final native helpers **59/59 passed**,20.178s; JS syntax and
+whitespace pass. This later target-only dispatch change was not exercised on a
+target and does not alter the successful local workload, private prepare bridge,
+application or image inputs. [Source equality](issue-59-source-equality.json)
+pins those scopes. Root's independent assembly/final combined review and a later
+bounded target grant remain next; target acceptance is **NOT PERFORMED**.
+
+Reproduction commands use this worker's private dev configuration/owned test
+partition and Node24.16.0. The full backend result is attributed to a64295e;
+[rendering equality](issue-59-source-equality.json) records the six later view
+changes and their focused acceptance. Do not report the historical full result
+as an unperformed rerun of every later test file.
+
+```sh
+MIX_ENV=test MIX_TEST_PARTITION=spec46_59 ERL_FLAGS='+S 4:4' \
+  bin/mix-local test --cover --seed 232443
+node --test --experimental-test-coverage \
+  assets/js/browser_storage.test.ts assets/js/snake/*.test.ts
+node --test test/benchmark/*.test.mjs
+python3 -m unittest discover -s test/benchmark -p '*_test.py'
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=test/operations:. \
+  COVERAGE_FILE=/private/new-operations.coverage python3 -m coverage run \
+  --source=deployment -m unittest discover -s test/operations
+COVERAGE_FILE=/private/new-operations.coverage python3 -m coverage report -m
+```
+
+The established operator denominator is precisely the seven modules named above;
+the separate benchmark Python helpers and browser-injected observer do not gain
+an invented coverage percentage. Native client aggregate95.44% includes entry
+`snake/index.ts`67.57% line coverage and browser/worker boot/animation gaps;
+actual browser and packaged-worker evidence remains separate. Branch coverage
+was not measured for Python operators; no standalone semantic TypeScript checker
+or JS linter is configured. Raw command logs and failed/successful receipts are
+retained privately; successful machine copies above contain numeric/nonsecret
+review data only. Latest accepted roota08cbaa is merged before this final packet;
+application and actual-local-helper equality are independently checked again.
+
+The actual443.37s image build invocation, **at clean frozen990**, was the private
+`/home/loldlm/.codex/tmp/juegamuchachon-spec46/issue59/build-release-local.sh`
+with destination
+`/home/loldlm/.codex/tmp/juegamuchachon-spec46/issue59/candidate-990b8b202c27c5f95e7f3ff081d757fe41a610d8`.
+It reuses `deployment/build-release.sh` with only the fixed own checkout/builder
+substitution: `jm-spec46-58-resumed`,2CPU/2GiB; exact manifest/archive and build log
+remain there. A later helper/docs HEAD must not be relabelled as990 when
+rebuilding. The retained actual990 artifact is the input to the reproducible
+local proof command in the owner packet. No unrelated Docker cleanup occurred.

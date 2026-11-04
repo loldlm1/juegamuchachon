@@ -5,20 +5,17 @@ import {spawn,execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {setTimeout as delay} from 'node:timers/promises';
 import {StagingClient,privateJSON} from './client.mjs';
-import {loginOwner} from './bootstrap.mjs';
-import {captureReady,configureSnakeBaseline,runSnakeBaseline} from './snake-workload.mjs';
+import {captureReady,runSnakeBaseline} from './snake-workload.mjs';
+import {ownerUITargetArguments,prepareOwnerUIBaseline} from './snake-target.mjs';
 if(process.version!=='v24.16.0'||process.env.ACCEPTANCE_TARGET_WINDOW!=='1'||process.env.ACCEPTANCE_LOCAL_FIXTURE||process.env.SPEC46_LOCAL_REHEARSAL||process.env.BASE_URL||process.env.NODE_TLS_REJECT_UNAUTHORIZED==='0')throw new Error('separate_trusted_staging_window_required');
-const [artifactPath,accessPath,ownerStatePath,runId,output,identityFile]=process.argv.slice(2);
-if(!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(runId||'')||!output)throw new Error('fixed_run_and_private_output_required');
-const artifact=privateJSON(artifactPath),access=privateJSON(accessPath),state=privateJSON(ownerStatePath),client=new StagingClient({manifest:artifact,identityFile});
-let browser,owner,captureResult,sampler,manifest,report={ok:false,run_id:runId,target_acceptance:'NOT PERFORMED'};
+const {artifactPath,runId,output,identityFile}=ownerUITargetArguments(process.argv.slice(2));
+const artifact=privateJSON(artifactPath),client=new StagingClient({manifest:artifact,identityFile});
+let browser,captureResult,sampler,manifest,report={ok:false,run_id:runId,target_acceptance:'NOT PERFORMED'};
 try{
  browser=await chromium.launch({headless:true,args:['--no-proxy-server']});
- const before=(await client.operator('metrics',runId)).metrics;
- if(before.run_id!==runId||before.revision!==artifact.source_revision||!before.active||before.matches.length!==0)throw new Error('fresh_identified_collector_required');
- owner=await loginOwner({browser,access,state});
- await configureSnakeBaseline(owner.page);
- await client.operator('snake_prepare',runId);await client.operator('snake_open',runId);manifest=await client.manifest(runId,'source','snake12');
+ // The existing owner configures/opens the selected policy through their own
+ // ordinary browser before this command. No owner password/MFA file is read.
+ manifest=await prepareOwnerUIBaseline({client,artifact,runId,onOwnership:value=>{manifest=value;}});
  report=await runSnakeBaseline({browser,manifest,operator:client.operator,expectedPeer:{revision:artifact.source_revision},beginCapture:async()=>{
   const started=Date.now(),args=['deployment/benchmark/sampler.py','--seconds','360','--run-id',runId,'--output',output+'.host.jsonl'];if(identityFile)args.push('--identity-file',identityFile);
   sampler=spawn('python3',args,{stdio:['ignore','ignore','pipe']});sampler.stderr.on('data',()=>{});captureResult=new Promise(resolve=>{sampler.on('error',()=>resolve(false));sampler.on('close',c=>resolve(c===0));});
@@ -37,6 +34,6 @@ try{
 }catch(error){report.ok=false;report.error=/^[a-z_]+$/.test(error.message||'')?error.message:'scoped_staging_baseline_failed';report.target_acceptance='FAILED';}
 finally{
  if(manifest&&!report.ok)writeFileSync(output+'.ownership.json',JSON.stringify(manifest),{mode:0o600,flag:'wx'});
- writeFileSync(ownerStatePath,JSON.stringify(state),{mode:0o600});await owner?.context.close();await browser?.close();
+ await browser?.close();
  writeFileSync(output,JSON.stringify(report,null,2)+'\n',{mode:0o600,flag:'wx'});console.log(JSON.stringify({ok:report.ok,report:output,error:report.error}));if(!report.ok)process.exitCode=1;
 }

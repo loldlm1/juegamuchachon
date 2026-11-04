@@ -1,0 +1,151 @@
+{
+  "kind": "local-actual-images-spec46-forward",
+  "run_id": "34e0be1f-843c-4192-8faa-4690893b70ac",
+  "helper_revision": "32f4f9e6359cdfb71986bfd3b0b0301898c6c0b6",
+  "old_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+  "target_revision": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+  "external_mail": false,
+  "production": false,
+  "phases": [
+    {
+      "phase": "old_public_accounts_mfa_and_finance",
+      "at": "2026-11-04T15:34:48.735Z"
+    },
+    {
+      "phase": "new_repo_only_migration",
+      "at": "2026-11-04T15:37:03.501Z"
+    },
+    {
+      "phase": "new_preserved_auth_mfa_financial_replay",
+      "at": "2026-11-04T15:37:16.195Z"
+    },
+    {
+      "phase": "ordinary_snake_offer_drain_and_completion",
+      "at": "2026-11-04T15:37:37.840Z"
+    },
+    {
+      "phase": "same_new_immutable_artifact_restart",
+      "at": "2026-11-04T15:38:16.909Z"
+    },
+    {
+      "phase": "assembled_private_practice_worker",
+      "at": "2026-11-04T15:38:36.548Z"
+    },
+    {
+      "phase": "prepare_real_twelve_player_baseline",
+      "at": "2026-11-04T15:38:44.498Z"
+    }
+  ],
+  "measurements": {
+    "isolation": {
+      "app_and_database_internal_only": true,
+      "gateway_only_external_bridge": true,
+      "published_gateway_host": "127.0.0.1",
+      "docker_local_unix_socket": true
+    },
+    "predecessor": {
+      "schema_versions": 22,
+      "accounts_sha256": "3d694b11b30ee4eb53cbb6df69d0dc7e147f2189910cf9db97348d6f6c903b32",
+      "financial_sha256": "11c8b47482fa0306df5bc9a1960521395baa15644f3bf2c5603b670e1b155ba2",
+      "fixture_match": "0568ae3f-2803-4146-b077-3131a1163c2e",
+      "fractional_match": "a0fd732a-8e87-4824-b5e3-a5c80d3491b1",
+      "fractional_entry_minor": 1034,
+      "fractional_fee_minor": 315,
+      "fractional_recharge_minor": 1234
+    },
+    "drain_stops": [
+      {
+        "gate_held_through_stop": true,
+        "versions": 22
+      },
+      {
+        "gate_held_through_stop": true,
+        "versions": 27
+      },
+      {
+        "gate_held_through_stop": true,
+        "versions": 27
+      }
+    ],
+    "migration": {
+      "versions": 27,
+      "original_account_and_financial_columns_exact": true,
+      "room_columns_exact": true,
+      "original_global_settings_columns_exact": true,
+      "game_settings_backfilled": true
+    },
+    "auth_replay": {
+      "retained_signed_sessions": 3,
+      "original_password_and_authenticator": true,
+      "recovery_ciphertext_preserved": true,
+      "original_recharge_identity_replayed_once": true,
+      "original_fractional_recharge_identity_replayed_once": true,
+      "replay_success_response_verified": true,
+      "old_fixture_result_readable": true,
+      "fractional_fixture_terms_and_receipt_preserved": true
+    },
+    "snake": {
+      "match": "446473c6-4f6b-4fe7-91d3-c65c16143861",
+      "adapter": "snake-configured-contact-v1",
+      "duration_ms": 30000,
+      "game_release": "0.1.0",
+      "gross_minor": 2000,
+      "fee_minor": 300,
+      "pool_minor": 1700,
+      "ordinary_drain": true,
+      "real_clock": true,
+      "public_input": true
+    },
+    "restart": {
+      "same_image": true,
+      "financial_sha256": "3fa676106e2b669d45016dd8ab7187659dc5122a81de590be1208b896f7fc702",
+      "retained_owner_session": true
+    },
+    "practice": {
+      "packaged_private_worker": true,
+      "ordinary_authenticated_download": true,
+      "actual_worker_running": true,
+      "exit_disposed": true,
+      "financial_unchanged": true
+    },
+    "baseline": {
+      "ok": true,
+      "run_id": "cad9f39d-7987-499a-8faa-939963811895",
+      "match_id": "d417f847-fda2-4441-90fa-caebaa2e980b",
+      "artifact": {
+        "source_revision": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+        "docker_image_id": "sha256:ea8cc1f9b5d18365ad214b6d400976ad9dfdbeab28c61475f02d24a83b357b4a",
+        "image_config_digest": "sha256:7d9b795a8b6eeeac7be2f42ac8ebde2984198207395d5e8d6486cb55bfe989f1",
+        "schema_sha256": "6cf2b755ecbc72655569fbe47be6732c1db2eae6a03510293fbe3412c12a2a0d",
+        "archive_sha256": "65198d0150fd2c8ea4d987e1663ef33384969f0dac9f730d268217591485ba4d",
+        "archive_bytes": 47120164
+      },
+      "report": "actual-rehearsal.json.baseline.json",
+      "host_capture": "actual-rehearsal.json.host.jsonl",
+      "target_acceptance": false,
+      "analysis": true,
+      "cleanup": {
+        "ok": true,
+        "removed_accounts": 12
+      }
+    }
+  },
+  "ok": true,
+  "predecessor": {
+    "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+    "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+    "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
+    "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0",
+    "archive_sha256": "92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a",
+    "archive_bytes": 46989225
+  },
+  "target": {
+    "source_revision": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+    "docker_image_id": "sha256:ea8cc1f9b5d18365ad214b6d400976ad9dfdbeab28c61475f02d24a83b357b4a",
+    "image_config_digest": "sha256:7d9b795a8b6eeeac7be2f42ac8ebde2984198207395d5e8d6486cb55bfe989f1",
+    "schema_sha256": "6cf2b755ecbc72655569fbe47be6732c1db2eae6a03510293fbe3412c12a2a0d",
+    "archive_sha256": "65198d0150fd2c8ea4d987e1663ef33384969f0dac9f730d268217591485ba4d",
+    "archive_bytes": 47120164
+  },
+  "scoped_cleanup": true
+}
