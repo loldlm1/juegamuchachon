@@ -1,3 +1,4 @@
+import {steerButton} from './support/snake_ui';
 import {execFileSync} from 'node:child_process';
 import {renameSync, writeFileSync} from 'node:fs';
 import {expect, test, type Page} from './support/private';
@@ -71,7 +72,7 @@ test('mutual head contact shows exact shared loss and protected desktop/mobile r
     expect(contact).toBeTruthy();
     expect(new Set(contact.players.map((p: any) => p.last_collision_ms)).size).toBe(1);
     const sequence = Number(await root.getAttribute('data-sequence'));
-    await page.locator('#snake-north').click();
+    await steerButton(page, '#snake-north');
     await expect.poll(async () => Number(await root.getAttribute('data-sequence'))).toBeGreaterThan(sequence);
     await expect(page.locator('#game-state')).not.toContainText('Protección:', {timeout: 5000});
     await expect(root).toHaveAttribute('data-status', 'running');

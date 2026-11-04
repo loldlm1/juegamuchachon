@@ -4,12 +4,13 @@ defmodule JuegamuchachonWeb.Layouts do
 
   attr :flash, :map, required: true
   attr :current_scope, :map, default: nil
+  attr :immersive, :boolean, default: false
   slot :inner_block, required: true
 
   def app(assigns) do
     ~H"""
     <a href="#main-content" class="skip-link">Ir al contenido</a>
-    <header class="border-b border-base-300 bg-base-200 px-4 py-4 sm:px-6">
+    <header :if={!@immersive} class="border-b border-base-300 bg-base-200 px-4 py-4 sm:px-6">
       <div class="mx-auto flex max-w-6xl flex-col gap-3 lg:flex-row lg:items-center lg:gap-6">
         <a href="/" class="inline-flex min-h-11 items-center self-start font-bold">
           Juegamuchachon
@@ -39,7 +40,13 @@ defmodule JuegamuchachonWeb.Layouts do
         </nav>
       </div>
     </header>
-    <main id="main-content" tabindex="-1" class="mx-auto min-w-0 max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
+    <main
+      id="main-content"
+      tabindex="-1"
+      class={
+        if @immersive, do: "game-layout", else: "mx-auto min-w-0 max-w-3xl px-4 py-8 sm:px-6 sm:py-10"
+      }
+    >
       <.flash_group flash={@flash} />
       {render_slot(@inner_block)}
     </main>

@@ -1,3 +1,4 @@
+import {steerButton} from './support/snake_ui';
 import {execFileSync} from 'node:child_process';
 import {renameSync, writeFileSync} from 'node:fs';
 import {expect, test, type Page} from './support/private';
@@ -119,7 +120,7 @@ test('real snake websocket close/rejoin and reload release hold without replacin
     await page.locator('#open-game').click(); await second.locator('#open-game').click();
     // Current contact rules allow a real opponent to steer away while the
     // first player earns food and exercises connection/input continuity.
-    await second.locator('#snake-north').click();
+    await steerButton(second, '#snake-north');
     const root = page.locator('#authoritative-game');
     await expect(root).toHaveAttribute('data-status', 'running');
     await expect(page.locator('#game-state')).toContainText(/Masa ganada: [1-9]\d* puntos/);

@@ -2,6 +2,7 @@ import {controls} from './controls.ts'
 import {mountSettings} from './settings.ts'
 import {draw, interpolate, remainingTime} from './render.ts'
 import {parsePractice} from './practice_protocol.ts'
+import {createPerformanceHud} from './performance.ts'
 import type {Running} from './protocol.ts'
 
 export function mountPractice(root: HTMLElement) {
@@ -13,6 +14,8 @@ export function mountPractice(root: HTMLElement) {
   let profile: {duration_ms: number, rules_version: string}
   try {profile = JSON.parse(root.dataset.profile || '')} catch {return () => {}}
   const settingsCleanup = mountSettings(find('#snake-control-settings'))
+  const hud = createPerformanceHud(root.querySelector('#snake-performance') || null)
+  const score = root.querySelector<HTMLElement>('#snake-score')
   const names: Record<number, string> = {1: 'Tú', 2: 'Bot local'}
   const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-snake-angle],#snake-boost,#snake-joystick')]
   let worker: Worker | null = null, run: string | null = null, sourceUrl: string | null = null
@@ -30,7 +33,7 @@ export function mountPractice(root: HTMLElement) {
     buttons.forEach(button => {button.disabled = value !== 'running'})
   }
   function dispose() {
-    run = null
+    run = null; hud.reset()
     if (deadline !== null) clearTimeout(deadline)
     if (lifetime !== null) clearTimeout(lifetime)
     deadline = lifetime = null
@@ -58,8 +61,9 @@ export function mountPractice(root: HTMLElement) {
   }
   function animate(now: number) {
     if (disposed || !worker) return
+    let drawn = false
     if (current && previous) {
-      draw(canvas, interpolate(previous, current, (now - received) / 100), '1', names)
+      drawn = draw(canvas, interpolate(previous, current, (now - received) / 100), '1', names)
       steering?.step((now - last) / 1000)
       // Keep the latest command, including a quick release, until the bounded send slot.
       if (queued && run && now - lastSend >= 100) {
@@ -68,6 +72,7 @@ export function mountPractice(root: HTMLElement) {
         queued = null
       }
     }
+    hud.frame(now, drawn, document.visibilityState !== 'hidden')
     last = now; frame = requestAnimationFrame(animate)
   }
   async function start() {
@@ -78,6 +83,7 @@ export function mountPractice(root: HTMLElement) {
       token = crypto.randomUUID(); run = token
       pending = new AbortController(); arm()
       setStatus('loading', 'Preparando práctica local…')
+      const menu = root.querySelector<HTMLDetailsElement>('#snake-game-menu'); if (menu) menu.open = false
       // Retain Plug's JavaScript GET guard: authenticated XHR, then one owned Blob.
       const response = await fetch(root.dataset.workerSrc!, {
         credentials: 'same-origin', cache: 'no-store', signal: pending.signal,
@@ -107,6 +113,7 @@ export function mountPractice(root: HTMLElement) {
         previous = current || message.state; current = message.state; received = performance.now()
         root.dataset.elapsed = String(current.elapsed_ms)
         const player = current.players[0]
+        if (score) score.textContent = `Masa ganada: ${player.score} puntos`
         time.textContent = remainingTime(current.elapsed_ms, current.duration_ms)
         stateText.textContent = `Masa ganada: ${player.score} puntos · Bot local: ${current.players[1].score} puntos` +
           (player.deaths ? ` · Reaparición ${player.deaths}: perdiste ${player.last_loss}; comida de colisión ${player.last_drop}` : '') +
@@ -128,7 +135,7 @@ export function mountPractice(root: HTMLElement) {
   setStatus('idle', 'Práctica detenida.')
   return () => {
     if (disposed) return
-    disposed = true; dispose(); settingsCleanup()
+    disposed = true; dispose(); hud.dispose(); settingsCleanup()
     startButton.removeEventListener('click', start)
     resetButton.removeEventListener('click', start); exitButton.removeEventListener('click', exit)
   }

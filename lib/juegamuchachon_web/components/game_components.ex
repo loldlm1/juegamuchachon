@@ -39,10 +39,13 @@ defmodule JuegamuchachonWeb.GameComponents do
     ~H"""
     <div class="space-y-2" id="game-instructions" data-payout-version={@contract["payout_version"]}>
       <p>
-        Serpientes · candidata 0.1.0 · {if @contract["rules_version"] ==
-                                             "snake-configured-contact-rules-v1",
-                                           do: "juego completo",
-                                           else: "condiciones guardadas de una versión anterior"}.
+        Serpientes · candidata {@contract["game_release"]} · {if @contract["rules_version"] in [
+                                                                   "snake-configured-contact-rules-v1",
+                                                                   "snake-configured-steering-rules-v1"
+                                                                 ],
+                                                                 do: "juego completo",
+                                                                 else:
+                                                                   "condiciones guardadas de una versión anterior"}.
       </p>
       <p>
         Duración: {div(@contract["duration_ms"], 1000)} segundos. Entrada: {Juegamuchachon.Money.format(
@@ -51,6 +54,9 @@ defmodule JuegamuchachonWeb.GameComponents do
       </p>
       <p>
         Mueve el puntero o toca una dirección para dirigir la cabeza. Tus teclas de giro permiten cambiar de rumbo. Todas las serpientes avanzan a igual velocidad ordinaria; recoger comida de un punto alarga el cuerpo y suma masa ganada. El cuerpo inicial vale cero puntos.
+      </p>
+      <p :if={@contract["movement_version"] == "size-aware-radius-v1"} id="snake-steering-rules">
+        Al crecer, giras en arcos más amplios, con un límite que conserva el control cerca del borde. Puedes cruzar tu propio cuerpo y dar vueltas amplias. Una serpiente muy larga todavía puede seguir su cuerpo en una vuelta amplia.
       </p>
       <p>
         La Arena conserva un área proporcional al plantel inicial. La cámara sigue tu cabeza y mantiene legibles la serpiente y la comida.
