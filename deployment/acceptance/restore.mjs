@@ -5,6 +5,13 @@ import {totp} from './bootstrap.mjs';
 
 function canonical(value){if(Array.isArray(value))return value.map(canonical);if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(key=>[key,canonical(value[key])]));return value;}
 export const fingerprint=value=>createHash('sha256').update(JSON.stringify(canonical(value))).digest('hex');
+export function preservedRows(before,after,primaryKey){
+  if(before.length!==after.length||before.some(row=>!Object.hasOwn(row,primaryKey)||row[primaryKey]===null)||new Set(before.map(row=>row[primaryKey])).size!==before.length)return false;
+  return before.every(row=>{
+    const matches=after.filter(candidate=>candidate[primaryKey]===row[primaryKey]);
+    return matches.length===1&&Object.keys(row).every(key=>Object.hasOwn(matches[0],key)&&fingerprint(matches[0][key])===fingerprint(row[key]));
+  });
+}
 export function csrf(body){
   for(const tag of body.match(/<(?:input|meta)\b[^>]*>/g)||[]){
     const attributes=Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"/g)].map(m=>[m[1],m[2]]));

@@ -1,0 +1,171 @@
+// Bounded, local-only actual-artifact rehearsal. Never connects to a target DB.
+// Every Docker resource is uniquely labelled. Private material stays in memory
+// or the mode-0700 run directory; only redacted measurements leave this helper.
+import {chromium, expect} from '@playwright/test';
+import {execFileSync} from 'node:child_process';
+import {randomUUID, randomBytes} from 'node:crypto';
+import {mkdtempSync, writeFileSync, readFileSync, chmodSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {resolve, join} from 'node:path';
+import {setTimeout as delay} from 'node:timers/promises';
+import {bootstrap, configure, totp, waitConnected} from './bootstrap.mjs';
+import {fingerprint, preservedRows} from './restore.mjs';
+
+if (process.env.SPEC46_LOCAL_REHEARSAL !== '1' || process.env.BASE_URL || process.env.ACCEPTANCE_TARGET_WINDOW) throw new Error('explicit_local_rehearsal_required');
+const root=resolve(new URL('../..',import.meta.url).pathname), oldRevision='59023d521c9e7320362565dcd49b3bac8c5878c5';
+const old=JSON.parse(readFileSync(join(root,'docs/work/spec27/issue-44-compatibility.json'))).artifacts.at(-1);
+const next=JSON.parse(readFileSync(process.argv[2]));
+const output=resolve(process.argv[3]);
+const runId=randomUUID(),task='jm-spec46-'+runId.slice(0,8),label='io.juegamuchachon.rehearsal='+task;
+const directory=mkdtempSync(join(tmpdir(),task+'-'));chmodSync(directory,0o700);
+const network=task+'-net',gatewayNetwork=task+'-edge',db=task+'-db',app=task+'-app',gateway=task+'-gateway';
+const host='juegamuchachon-staging.duckdns.org',origin='https://'+host;
+const localEnv=Object.fromEntries(Object.entries(process.env).filter(([key])=>!key.startsWith('DOCKER_')&&!key.startsWith('COMPOSE_')&&key!=='APP_IMAGE'));localEnv.DOCKER_HOST='unix:///var/run/docker.sock';
+const names=[],createdNetworks=[],report={kind:'local-actual-images-spec46-forward',run_id:runId,helper_revision:command(['git','-C',root,'rev-parse','HEAD']).trim(),old_revision:oldRevision,target_revision:next.source_revision,external_mail:false,production:false,phases:[],measurements:{}};
+let browser,bundle,current,ownedManifest,phase='identity';
+function command(args,input,timeout=180000){return execFileSync(args[0],args.slice(1),{input,env:localEnv,encoding:'utf8',stdio:['pipe','pipe','pipe'],timeout,maxBuffer:4*1024*1024});}
+const docker=(args,input,timeout)=>command(['docker',...args],input,timeout);
+function must(value,code){if(!value)throw new Error(code);}
+function mark(name){phase=name;report.phases.push({phase:name,at:new Date().toISOString()});console.log(JSON.stringify({phase:name,run_id:runId}));}
+const privateFile=(name,value)=>{const p=join(directory,name);writeFileSync(p,value,{mode:0o600});return p;};
+function sql(query){return JSON.parse(docker(['exec',db,'psql','-XqAt','-U','postgres','-d','juegamuchachon_staging','-v','ON_ERROR_STOP=1','-c',query]).trim());}
+function rows(table){return sql(`SELECT COALESCE(json_agg(t ORDER BY row_to_json(t)::text),'[]'::json) FROM ${table} t`);}
+function snapshot(){return Object.fromEntries(['users','users_tokens','admin_credentials','wallets','wallet_operations','ledger_entries','matches','room_participations','mock_transfer_receipts'].map(t=>[t,rows(t)]));}
+function accounts(s){return Object.fromEntries(['users','users_tokens','admin_credentials'].map(t=>[t,s[t]]));}
+function financial(s){return Object.fromEntries(['wallets','wallet_operations','ledger_entries','matches','room_participations','mock_transfer_receipts'].map(t=>[t,s[t].map(row=>Object.fromEntries(Object.entries(row).filter(([key])=>!['last_attempt_at','updated_at'].includes(key))))]));}
+function versions(){return sql("SELECT json_agg(version::text ORDER BY version) FROM schema_migrations");}
+function evalRelease(code,{image=current,offline=false,input}={}){
+  const prelude=`Logger.configure(level: :error); Application.ensure_loaded(:juegamuchachon); for a <- [:ssl,:ecto_sql,:postgrex,:swoosh,:bcrypt_elixir,:phoenix_pubsub], do: Application.ensure_all_started(a); Application.put_env(:juegamuchachon,Juegamuchachon.Repo,Keyword.put(Application.fetch_env!(:juegamuchachon,Juegamuchachon.Repo),:log,false)); {:ok,_}=Supervisor.start_link([{Phoenix.PubSub,name: Juegamuchachon.PubSub}],strategy: :one_for_one); {:ok,_}=Juegamuchachon.RateLimit.start_link([]); {:ok,result,_}=Ecto.Migrator.with_repo(Juegamuchachon.Repo, fn _ -> ${code} end); IO.puts("LOCAL_PRIVATE:"<>Jason.encode!(result))`;
+  const args=offline?['run','--rm','-i',...appOptions(),image.docker_image_id]:['exec','-i',app];
+  const raw=docker([...args,'/app/bin/juegamuchachon','eval','Code.eval_string(IO.read(:stdio, :eof))'],prelude);
+  const line=raw.split('\n').find(l=>l.startsWith('LOCAL_PRIVATE:'));must(line,'private_result_missing');return JSON.parse(line.slice(14));
+}
+function operator(command,id=runId){return evalRelease(`{:ok,result}=Juegamuchachon.Benchmarks.Verification.run(:${command},"${id}"); Map.put(result,:ok,true)`);}
+function appOptions(){return ['--label',label,'--network',network,'--read-only','--cap-drop','ALL','--security-opt','no-new-privileges:true','--memory','512m','--cpus','1','--pids-limit','256','--tmpfs','/tmp:rw,noexec,nosuid,size=64m,uid=10002,gid=10002','--env-file',join(directory,'app.env')];}
+async function start(image){current=image;docker(['run','-d','--name',app,'--network-alias','app',...appOptions(),image.docker_image_id]);if(!names.includes(app))names.push(app);for(let i=0;i<90;i++){try{const health=JSON.parse(docker(['exec',app,'curl','--fail','--silent','--max-time','2','http://127.0.0.1:4000/health']));if(health.revision===image.source_revision){if(ownedManifest)docker(['exec','-i',app,'sh','-ec',`umask 077; cat > /tmp/jm-verification-${runId}.json`],ownedManifest);return;}}catch{}await delay(1000);}throw new Error('local_app_health');}
+function stop(){
+  ownedManifest=docker(['exec',app,'cat',`/tmp/jm-verification-${runId}.json`]);
+  must(docker(['inspect','--format','{{index .Config.Labels "io.juegamuchachon.rehearsal"}}',app]).trim()===task,'stop_ownership');
+  const code=`import json,sys
+from deployment.staging.release import DrainGuard,checked
+c=json.load(sys.stdin)
+command=['docker','exec','-i',c['db'],'psql','-XqAt','-v','ON_ERROR_STOP=1','-U','juegamuchachon_staging','-d','juegamuchachon_staging']
+with DrainGuard(command,c['versions']) as guard:
+ checked(['docker','stop','--time','30',c['app']],timeout=60,monitor=guard.ensure_alive)
+ guard.ensure_alive()
+print(json.dumps({'gate_held_through_stop':True,'versions':len(c['versions'])}))`;
+  const stopped=JSON.parse(command(['python3','-c',code],JSON.stringify({db,app,versions:versions()})));
+  report.measurements.drain_stops??=[];report.measurements.drain_stops.push(stopped);
+  docker(['rm',app]);
+}
+function migrate(image){docker(['run','--rm',...appOptions(),image.docker_image_id,'/app/bin/migrate']);}
+function identity(m){return Object.fromEntries(['source_revision','docker_image_id','image_config_digest','schema_sha256','archive_sha256','archive_bytes'].map(k=>[k,m[k]]));}
+// APIRequestContext bypasses Chromium's resolver, so every HTTP action must
+// stay inside this browser and its explicit loopback origin mapping.
+async function browserHTTP(page,path,form){
+  const response= form ? page.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname===path) : null;
+  const followed=await page.evaluate(async ({path,form})=>{
+    const result=await fetch(path,form?{method:'POST',credentials:'same-origin',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams(form)}:{credentials:'same-origin'});
+    return {status:result.status,path:new URL(result.url).pathname,body:await result.text()};
+  },{path,form});
+  if(response){const initial=await response;return {...followed,status:initial.status(),location:initial.headers().location};}
+  return followed;
+}
+async function fund(page,amount='100'){await page.goto('/saldo');await waitConnected(page);await page.locator('#recharge-amount').fill(amount);const [request]=await Promise.all([page.waitForRequest(r=>r.method()==='POST'&&new URL(r.url()).pathname==='/saldo/recargas'),page.getByRole('button',{name:'Recarga simulada gratuita',exact:true}).click()]);const id=new URLSearchParams(request.postData()||'').get('recharge[operation_id]');must(id,'recharge_identity_missing');await expect.poll(()=>rows('wallet_operations').find(o=>o.id===id)?.status).toBe('completed');if(amount==='100')await expect(page.locator('#available-balance')).toHaveText('100 chapitas');return id;}
+async function playFixture(fractional=false){const opened=fractional?evalRelease(`{:ok,r}=Juegamuchachon.Rooms.open_fixture_room(); %{room_id: r.id}`):operator('verify_open');const [one,two]=bundle.pages.slice(1);for(const page of [one,two]){await page.goto('/salas/'+opened.room_id);await waitConnected(page);await page.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();}await expect(one.locator('#open-game')).toBeVisible();const path=await one.locator('#open-game').getAttribute('href');await one.goto(path);await expect(one.locator('#authoritative-game')).toHaveAttribute('data-status','running');await one.locator('#game-right').click();await expect(one.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');await one.goto(path+'/resultado');await expect(one.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:90000});return path.split('/').at(-1);}
+async function configureSnake(owner){await owner.goto('/admin/salas/configuracion?game=snake-primitive');await owner.locator('#room-count').fill('2');await owner.locator('#maximum-players').fill('2');await owner.locator('#future-entry').fill('10');await owner.locator('#future-fee').fill('15');await owner.locator('#future-duration').fill('30');await owner.getByRole('button',{name:'Guardar para nuevas ofertas',exact:true}).click();await owner.locator('#competition-enabled').check();await owner.locator('#practice-enabled').uncheck();await owner.getByRole('button',{name:'Guardar disponibilidad',exact:true}).click();await owner.locator('#platform-competition-enabled').check();await owner.locator('#platform-practice-enabled').uncheck();await owner.getByRole('button',{name:'Guardar puerta de la plataforma',exact:true}).click();}
+try {
+  must(old.source_revision===oldRevision&&Object.keys(next.schema_migrations).length===27,'exact_transition_images');
+  const password=randomBytes(24).toString('hex');
+  const dbEnv=privateFile('db.env',`POSTGRES_USER=postgres\nPOSTGRES_PASSWORD=${randomBytes(24).toString('hex')}\nSTAGING_DATABASE_PASSWORD=${password}\n`);
+  docker(['network','create','--internal','--label',label,network]);createdNetworks.push(network);
+  // Docker does not publish ports for an internal-only endpoint. Only the TLS
+  // gateway also joins this owned bridge; the app and DB remain internal-only.
+  docker(['network','create','--label',label,gatewayNetwork]);createdNetworks.push(gatewayNetwork);
+  docker(['run','-d','--name',db,'--label',label,'--network',network,'--memory','384m','--cpus','0.5','--env-file',dbEnv,'--tmpfs','/var/lib/postgresql:rw,noexec,nosuid,size=256m','--mount',`type=bind,src=${root}/deployment/staging/init-db.sh,dst=/docker-entrypoint-initdb.d/01-init.sh,readonly`,'postgres:18.6-alpine@sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5']);names.push(db);
+  for(let i=0;i<60;i++){try{if(sql('SELECT 1')===1)break;}catch{}await delay(1000);}
+  const caddy=privateFile('Caddyfile',`{\n admin off\n auto_https disable_redirects\n}\n${host} {\n tls internal\n reverse_proxy app:4000 {\n header_up -Authorization\n header_up X-Real-IP {remote_host}\n }\n}\n`);chmodSync(caddy,0o644);
+  docker(['run','-d','--name',gateway,'--label',label,'--network',gatewayNetwork,'--network',network,'--memory','96m','--cpus','0.25','--publish','127.0.0.1::443','--mount',`type=bind,src=${caddy},dst=/etc/caddy/Caddyfile,readonly`,'caddy:2.11.7-alpine@sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5']);names.push(gateway);
+  const gatewayInfo=JSON.parse(docker(['inspect','--format','{{json .NetworkSettings}}',gateway]));const binding=gatewayInfo.Ports['443/tcp']?.[0];must(binding?.HostIp==='127.0.0.1'&&/^\d+$/.test(binding.HostPort),'gateway_loopback_binding');const proxyIP=gatewayInfo.Networks[network].IPAddress,port=binding.HostPort;
+  privateFile('app.env',`APP_ENV=staging\nPHX_HOST=${host}\nPHX_SERVER=true\nMAIL_DELIVERY_MODE=fake\nMAIL_RECIPIENT_ALLOWLIST=\nDATABASE_URL=ecto://juegamuchachon_staging:${password}@${db}/juegamuchachon_staging\nSECRET_KEY_BASE=${randomBytes(64).toString('hex')}\nMFA_ENCRYPTION_KEY=${randomBytes(32).toString('base64')}\nPOOL_SIZE=2\nRELEASE_DISTRIBUTION=none\nTRUSTED_PROXY_IP=${proxyIP}\nROOMS_FIXTURE_ENABLED=true\nBENCHMARK_FIXTURES_ENABLED=true\nGAME_RUNTIME_ENABLED=true\nSNAKE_STAGING_ENABLED=true\n`);
+  mark('old_public_accounts_mfa_and_finance');migrate(old);await start(old);must(versions().length===22,'old_schema');
+  must(docker(['network','inspect','--format','{{.Internal}}',network]).trim()==='true','internal_fixture_network');
+  for(const resource of [app,db]){const settings=JSON.parse(docker(['inspect','--format','{{json .NetworkSettings}}',resource]));must(JSON.stringify(Object.keys(settings.Networks))===JSON.stringify([network])&&Object.values(settings.Ports||{}).every(value=>value===null),'private_fixture_endpoint');}
+  report.measurements.isolation={app_and_database_internal_only:true,gateway_only_external_bridge:true,published_gateway_host:'127.0.0.1',docker_local_unix_socket:true};
+  process.env.ACCEPTANCE_LOCAL_FIXTURE='1';
+  browser=await chromium.launch({headless:true,args:[`--host-resolver-rules=MAP ${host} 127.0.0.1:${port}`,'--no-proxy-server']});
+  const probeContext=await browser.newContext({ignoreHTTPSErrors:true});const probe=await probeContext.newPage();const probeResponse=await probe.goto(origin+'/health');const address=await probeResponse.serverAddr();must(address?.ipAddress==='127.0.0.1'&&String(address.port)===port&&(await probeResponse.json()).revision===oldRevision,'loopback_fixture_identity');await probeContext.close();
+
+  bundle=await bootstrap({browser,access:{url:origin},runId,operator:async cmd=>operator(cmd),readManifest:async()=>JSON.parse(docker(['exec',app,'cat',`/tmp/jm-verification-${runId}.json`])),statePath:join(directory,'actors.json'),localFixture:true});
+  const owner=bundle.pages[0],player=bundle.pages[1],other=bundle.pages[2];
+  await configure(owner,{rules:'fixture-rules-short-v1'});
+  const credit=await fund(player);await fund(other);
+  const oldMatch=await playFixture();
+  // Historical offered precision is an isolated predecessor fixture, entered
+  // and completed through normal players; no outcome or awards are injected.
+  evalRelease(`{:ok,_}=Juegamuchachon.Rooms.configure_fixture(%{"entry_minor"=>1034,"fee_basis_points"=>1525}); %{ok: true}`);
+  const fractionalMatch=await playFixture(true);
+  const fractional=rows('matches').find(m=>m.id===fractionalMatch);
+  must(fractional.financial_receipt.entry_minor===1034&&fractional.financial_receipt.fee_minor===315,'fractional_fixture_terms');
+  // This original public predecessor operation remains replayable after new
+  // recharge input becomes whole-only; the exact identity is the exception.
+  const fractionalCredit=await fund(player,'12,34');
+  must(rows('wallet_operations').find(o=>o.id===fractionalCredit)?.amount_minor===1234,'fractional_recharge_amount');
+  // Close through the predecessor's ordinary owner/MFA workflow before stopping.
+  await configure(owner,{competition:false,practice:false});
+  const before=snapshot(),beforeRooms=rows('rooms'),beforeSettings=rows('room_settings');
+  must(before.matches.every(m=>['settled','refunded'].includes(m.status)),'terminal_cutover');
+  report.measurements.predecessor={schema_versions:22,accounts_sha256:fingerprint(accounts(before)),financial_sha256:fingerprint(financial(before)),fixture_match:oldMatch,fractional_match:fractionalMatch,fractional_entry_minor:1034,fractional_fee_minor:315,fractional_recharge_minor:1234};
+  mark('new_repo_only_migration');stop();migrate(next);
+  const migrated=snapshot();
+  for(const [table,oldRows] of Object.entries(before)){
+    must(preservedRows(oldRows,migrated[table],table==='wallets'?'user_id':'id'),'original_columns_changed');
+  }
+  must(preservedRows(beforeRooms,rows('rooms'),'id'),'original_room_changed');
+  must(fingerprint(rows('room_settings'))===fingerprint(beforeSettings),'original_global_settings_changed');
+  const fixtureSettings=rows('game_room_settings').find(s=>s.game_key==='internal-integration'),originalSettings=beforeSettings.find(s=>s.id===1);
+  must(fixtureSettings&&originalSettings&&fixtureSettings.gate_id===1&&fixtureSettings.duration_seconds===10&&['max_active_rooms','practice_enabled','competition_enabled','min_players','max_players','entry_minor','fee_basis_points','fee_version','rules_version','inserted_at','updated_at'].every(key=>fingerprint(fixtureSettings[key])===fingerprint(originalSettings[key])),'game_settings_backfill_changed');
+  must(versions().length===27,'new_schema');
+  report.measurements.migration={versions:27,original_account_and_financial_columns_exact:true,room_columns_exact:true,original_global_settings_columns_exact:true,game_settings_backfilled:true};
+  mark('new_preserved_auth_mfa_financial_replay');await start(next);
+  await owner.goto('/admin');await expect(owner.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();
+  await player.goto('/partidas/'+oldMatch+'/resultado');await expect(player.locator('#match-result')).toHaveAttribute('data-status','settled');
+  await player.goto('/partidas/'+fractionalMatch+'/resultado');await expect(player.locator('#match-entry')).toHaveText('10,34 chapitas');
+  await player.goto('/saldo');const csrf=await player.locator('meta[name="csrf-token"]').getAttribute('content');
+  const replayBefore=snapshot();
+  for(const [id,amount] of [[credit,'100'],[fractionalCredit,'12,34']]){
+    const replay=await browserHTTP(player,'/saldo/recargas',{_csrf_token:csrf,'recharge[operation_id]':id,'recharge[amount]':amount});
+    must(replay.status===302&&replay.path==='/saldo'&&replay.body.includes('Recarga simulada completada.'),'original_identity_replay_not_accepted');
+    must(fingerprint(financial(replayBefore))===fingerprint(financial(snapshot())),'accepted_identity_replay_changed');
+  }
+  // Existing authenticator enrollment and recovery facts remain byte-identical.
+  must(fingerprint(rows('admin_credentials'))===fingerprint(before.admin_credentials),'mfa_state_changed');
+  const fresh=await browser.newContext({baseURL:origin,ignoreHTTPSErrors:true});const fp=await fresh.newPage();
+  await fp.goto('/users/log-in');await waitConnected(fp);const form=fp.locator('#login_form_password');await form.getByLabel('Usuario o correo',{exact:true}).fill(bundle.state.actors[0].email);await form.getByLabel('Contraseña',{exact:true}).fill(bundle.state.actors[0].password);await form.getByRole('button',{name:'Iniciar sesión',exact:true}).click();await expect(fp.locator('a[href="/users/settings"]')).toBeVisible();await fp.goto('/admin');await expect(fp).toHaveURL(/\/admin\/mfa\/challenge$/);
+  const step=rows('admin_credentials')[0].last_totp_step;await delay(Math.max(0,(step+1)*30000-Date.now()+150));await fp.getByLabel('Código de Authenticator',{exact:true}).fill(totp(bundle.state.owner.secret));await fp.getByRole('button',{name:'Verificar código',exact:true}).click();await expect(fp.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();await fresh.close();
+  report.measurements.auth_replay={retained_signed_sessions:3,original_password_and_authenticator:true,recovery_ciphertext_preserved:true,original_recharge_identity_replayed_once:true,original_fractional_recharge_identity_replayed_once:true,replay_success_response_verified:true,old_fixture_result_readable:true,fractional_fixture_terms_and_receipt_preserved:true};
+  mark('ordinary_snake_offer_drain_and_completion');
+  await configureSnake(owner);
+  const opened=evalRelease(`{:ok,r}=Juegamuchachon.Rooms.open_game_room("snake-primitive"); %{room_id: r.id}`);
+  for(const page of [player,other]){await page.goto('/salas/'+opened.room_id);await waitConnected(page);await page.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();}
+  await expect(player.locator('#open-game')).toBeVisible();const path=await player.locator('#open-game').getAttribute('href');
+  await Promise.all([player.goto(path),other.goto(path)]);await expect(player.locator('#authoritative-game')).toHaveAttribute('data-status','running');
+  await player.locator('#snake-north').click();await expect(player.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
+  // Drain is ordinary owner control; actual authoritative input/clock continue.
+  await owner.goto('/admin/salas/configuracion?game=snake-primitive');await owner.locator('#competition-enabled').uncheck();await owner.locator('#practice-enabled').uncheck();await owner.getByRole('button',{name:'Guardar disponibilidad',exact:true}).click();
+  await owner.locator('#platform-competition-enabled').uncheck();await owner.locator('#platform-practice-enabled').uncheck();await owner.getByRole('button',{name:'Guardar puerta de la plataforma',exact:true}).click();
+  await player.goto(path+'/resultado');await expect(player.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:90000});
+  const snake=snapshot().matches.find(m=>m.id===path.split('/').at(-1));must(snake&&snake.financial_receipt.game_key==='snake-primitive'&&snake.financial_receipt.gross_minor===2000&&snake.financial_receipt.fee_minor===300,'snake_settlement');
+  must(sql('SELECT count(*) FROM (SELECT operation_id FROM ledger_entries GROUP BY operation_id HAVING sum(delta_minor)<>0) t')===0,'ledger_balance');
+  report.measurements.snake={match:snake.id,adapter:snake.contract.adapter,duration_ms:snake.contract.duration_ms,game_release:snake.financial_receipt.game_release,gross_minor:2000,fee_minor:300,pool_minor:1700,ordinary_drain:true,real_clock:true,public_input:true};
+  mark('same_new_immutable_artifact_restart');const final=snapshot();stop();await start(next);must(fingerprint(financial(snapshot()))===fingerprint(financial(final)),'restart_duplicate_effect');await owner.goto('/admin');await expect(owner.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();await player.goto(path+'/resultado');await expect(player.locator('#match-result')).toHaveAttribute('data-status','settled');
+  report.measurements.restart={same_image:true,financial_sha256:fingerprint(financial(final)),retained_owner_session:true};
+  report.ok=true;report.predecessor=identity(old);report.target=identity(next);
+}catch(error){report.ok=false;report.failed_phase=phase;report.error=/^[a-z_]+$/.test(error.message||'')?error.message:'local_rehearsal_assertion_failed';report.failure_location=String(error.stack||'').split('\n').filter(line=>line.includes('spec46-local.mjs:')).map(line=>line.match(/spec46-local\.mjs:\d+:\d+/)?.[0]).filter(Boolean);process.exitCode=1;}
+finally{
+  let cleaned=true;try{await browser?.close();}catch{cleaned=false;}
+  for(const name of [app,gateway,db]){try{const actual=docker(['inspect','--format','{{index .Config.Labels "io.juegamuchachon.rehearsal"}}',name]).trim();must(actual===task,'cleanup_ownership');docker(['rm','-fv',name]);}catch{try{docker(['inspect',name]);cleaned=false;}catch{}}}
+  for(const ownedNetwork of createdNetworks.reverse()){try{must(docker(['network','inspect','--format','{{index .Labels "io.juegamuchachon.rehearsal"}}',ownedNetwork]).trim()===task,'cleanup_network');docker(['network','rm',ownedNetwork]);}catch{cleaned=false;}}
+  report.scoped_cleanup=cleaned;report.ok=report.ok===true&&cleaned;if(!report.ok)process.exitCode=1;writeFileSync(output,JSON.stringify(report,null,2)+'\n',{mode:0o600});if(cleaned)rmSync(directory,{recursive:true,force:true});
+  console.log(JSON.stringify({ok:report.ok,phase,scoped_cleanup:cleaned,receipt:output}));
+}

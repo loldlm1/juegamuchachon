@@ -1,0 +1,111 @@
+{
+  "kind": "local-actual-images-spec46-forward",
+  "run_id": "7e0cb605-695d-4a2a-828d-541b8dd2a3da",
+  "helper_revision": "17ce35e9bcebe60cd2a8fb9f42906e2bce70d42c",
+  "old_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+  "target_revision": "d13c77dffab586502e56f0f78894cfe38bbaf5c4",
+  "external_mail": false,
+  "production": false,
+  "phases": [
+    {
+      "phase": "old_public_accounts_mfa_and_finance",
+      "at": "2026-11-04T12:22:38.160Z"
+    },
+    {
+      "phase": "new_repo_only_migration",
+      "at": "2026-11-04T12:24:55.896Z"
+    },
+    {
+      "phase": "new_preserved_auth_mfa_financial_replay",
+      "at": "2026-11-04T12:25:12.174Z"
+    },
+    {
+      "phase": "ordinary_snake_offer_drain_and_completion",
+      "at": "2026-11-04T12:25:38.515Z"
+    },
+    {
+      "phase": "same_new_immutable_artifact_restart",
+      "at": "2026-11-04T12:26:18.389Z"
+    }
+  ],
+  "measurements": {
+    "isolation": {
+      "app_and_database_internal_only": true,
+      "gateway_only_external_bridge": true,
+      "published_gateway_host": "127.0.0.1",
+      "docker_local_unix_socket": true
+    },
+    "predecessor": {
+      "schema_versions": 22,
+      "accounts_sha256": "c99eb5ff091c4b9397fbb55389733565e1a4289fc76398251086464fdc2c314c",
+      "financial_sha256": "9fb59a8492b6b3ebc001dc1d5a0332e8600bf6770dd65dc35f01bf70b1d2c6ab",
+      "fixture_match": "10ed84fa-d5db-4433-9e5e-b4885a2ad35c",
+      "fractional_match": "bb293bf3-aad9-4226-b67a-3a7ac4cf8861",
+      "fractional_entry_minor": 1034,
+      "fractional_fee_minor": 315,
+      "fractional_recharge_minor": 1234
+    },
+    "drain_stops": [
+      {
+        "gate_held_through_stop": true,
+        "versions": 22
+      },
+      {
+        "gate_held_through_stop": true,
+        "versions": 27
+      }
+    ],
+    "migration": {
+      "versions": 27,
+      "original_account_and_financial_columns_exact": true,
+      "room_columns_exact": true,
+      "original_global_settings_columns_exact": true,
+      "game_settings_backfilled": true
+    },
+    "auth_replay": {
+      "retained_signed_sessions": 3,
+      "original_password_and_authenticator": true,
+      "recovery_ciphertext_preserved": true,
+      "original_recharge_identity_replayed_once": true,
+      "original_fractional_recharge_identity_replayed_once": true,
+      "replay_success_response_verified": true,
+      "old_fixture_result_readable": true,
+      "fractional_fixture_terms_and_receipt_preserved": true
+    },
+    "snake": {
+      "match": "4b17dc76-f15e-4d78-be8b-d905eb7f21b2",
+      "adapter": "snake-configured-contact-v1",
+      "duration_ms": 30000,
+      "game_release": "0.1.0",
+      "gross_minor": 2000,
+      "fee_minor": 300,
+      "pool_minor": 1700,
+      "ordinary_drain": true,
+      "real_clock": true,
+      "public_input": true
+    },
+    "restart": {
+      "same_image": true,
+      "financial_sha256": "2141cade0518a0819c93279fff938392c615545c80a4d9db6c954399a34d541b",
+      "retained_owner_session": true
+    }
+  },
+  "ok": true,
+  "predecessor": {
+    "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+    "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+    "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
+    "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0",
+    "archive_sha256": "92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a",
+    "archive_bytes": 46989225
+  },
+  "target": {
+    "source_revision": "d13c77dffab586502e56f0f78894cfe38bbaf5c4",
+    "docker_image_id": "sha256:1ecf54c36b3a00f37e919953f4b68f6dacc8a9fc961e1c2562c781fee20d9c3d",
+    "image_config_digest": "sha256:f31a5e7af01159891141423300da527434171048fe9b313cdc2b0aa2727fed24",
+    "schema_sha256": "6cf2b755ecbc72655569fbe47be6732c1db2eae6a03510293fbe3412c12a2a0d",
+    "archive_sha256": "ca4c7958504059d2273fa50a37d25bf782cceb319c7d8167bfdbd6c9f98ab329",
+    "archive_bytes": 47095842
+  },
+  "scoped_cleanup": true
+}

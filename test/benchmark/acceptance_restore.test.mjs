@@ -2,6 +2,23 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fingerprint,csrf,financialSummary} from '../../deployment/acceptance/restore.mjs';
 import * as restore from '../../deployment/acceptance/restore.mjs';
+test('original migration rows bind wallet user identity while allowing new columns and order',()=>{
+  const before=[{user_id:11,available_minor:1234,reserved_minor:0},{user_id:22,available_minor:5000,reserved_minor:0}];
+  const after=[{...before[1],new_column:null},{...before[0],new_column:null}];
+  assert.equal(restore.preservedRows(before,after,'user_id'),true);
+  assert.equal(restore.preservedRows(before,after,'id'),false);
+  assert.equal(restore.preservedRows(before,[{...after[0],available_minor:5001},after[1]],'user_id'),false);
+  assert.equal(restore.preservedRows(before,[after[0]],'user_id'),false);
+  assert.equal(restore.preservedRows(before,[...after,{user_id:33,available_minor:1,reserved_minor:0}],'user_id'),false);
+  assert.equal(restore.preservedRows(before,[after[0],after[0]],'user_id'),false);
+});
+test('original migration rows preserve each account and credential column exactly',()=>{
+  const before=[{id:1,encrypted_secret:'retained-ciphertext',last_totp_step:4},{id:2,encrypted_secret:'other-ciphertext',last_totp_step:6}];
+  const after=before.map(row=>({...row,new_column:'allowed'})).reverse();
+  assert.equal(restore.preservedRows(before,after,'id'),true);
+  assert.equal(restore.preservedRows(before,[{...after[0],last_totp_step:7},after[1]],'id'),false);
+  assert.equal(restore.preservedRows(before,[{id:2,last_totp_step:6},after[1]],'id'),false);
+});
 test('restore comparisons ignore JSON key order but preserve financial and MFA differences',()=>{
   assert.equal(fingerprint({b:2,a:{z:1,y:0}}),fingerprint({a:{y:0,z:1},b:2}));
   assert.notEqual(fingerprint({balance:100}),fingerprint({balance:101}));
