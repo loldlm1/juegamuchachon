@@ -101,9 +101,14 @@ defmodule JuegamuchachonWeb.AdminLive.Index do
       <ul>
         <li :for={game <- @games}>
           {game.title}: {cond do
-            Catalog.staging_example?(game) -> "prueba temporal de staging"
-            Catalog.snake_preview?(game) -> "vista previa incompleta · candidata 0.1.0"
-            true -> "No disponible"
+            Catalog.staging_example?(game) ->
+              "prueba temporal de staging"
+
+            Catalog.snake_preview?(game) ->
+              "candidata 0.1.0 en pruebas"
+
+            true ->
+              "No disponible"
           end}
           <span :if={Catalog.staging_example?(game) or Catalog.snake_preview?(game)}>
             · Competición {if Catalog.available?(game, :competition),

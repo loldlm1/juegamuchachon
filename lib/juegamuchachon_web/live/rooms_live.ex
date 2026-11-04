@@ -226,13 +226,13 @@ defmodule JuegamuchachonWeb.RoomsLive do
       <section class="space-y-5">
         <h1 class="text-3xl font-bold">
           {if @snake_preview_view,
-            do: "Serpientes · vista previa incompleta 0.1.0",
+            do: "Serpientes · candidata 0.1.0",
             else: "Salas del ejemplo de staging"}
         </h1>
         <p>
           {if @snake_preview_view,
             do:
-              "Vista previa incompleta para 2–12 jugadores. Elige una sala y revisa sus condiciones antes de entrar.",
+              "Candidata 0.1.0 en pruebas para 2–12 jugadores. Elige una sala y revisa sus condiciones antes de entrar.",
             else:
               "Juego temporal para probar partidas con otros jugadores. Elige una sala y revisa sus condiciones antes de entrar."}
         </p>
@@ -241,37 +241,28 @@ defmodule JuegamuchachonWeb.RoomsLive do
         </p>
         <p id="competition-status" role="status">
           {cond do
-            @snake_preview_view && is_nil(Juegamuchachon.GameRuntime.boot_id()) ->
-              "Vista previa temporalmente no disponible para nuevas entradas."
+            !@availability.competition_enabled ->
+              "Competición deshabilitada para nuevas entradas."
 
-            @snake_preview_view ->
-              "Vista previa habilitada; revisa el plantel y las condiciones de cada sala."
-
-            @availability.competition_enabled ->
-              "Competición habilitada para nuevas entradas."
+            @snake_preview_view &&
+                (!Juegamuchachon.Games.SnakePreview.enabled?() ||
+                   is_nil(Juegamuchachon.GameRuntime.boot_id())) ->
+              "Competición temporalmente no disponible para nuevas entradas."
 
             true ->
-              "Competición deshabilitada para nuevas entradas."
+              "Competición habilitada para nuevas entradas."
           end}
         </p>
-        <p
-          :if={
-            @availability.draining &&
-              (!@snake_preview_view || @availability.running_count > @availability.max_active_rooms)
-          }
-          id="room-draining"
-        >
+        <p :if={@availability.draining} id="room-draining">
           Mantenimiento: las partidas en curso continúan hasta su liquidación bajo sus condiciones conservadas.
         </p>
         <p :if={@availability.running_count > @availability.max_active_rooms}>
           Reducción de capacidad en curso; no se crearán nuevas salas hasta respetar el límite.
         </p>
-        <p>
-          {cond do
-            @snake_preview_view -> "Práctica todavía no disponible en esta vista previa."
-            @availability.practice_enabled -> "Práctica habilitada para nuevas solicitudes."
-            true -> "Práctica deshabilitada para nuevas solicitudes."
-          end}
+        <p id="practice-status" role="status">
+          {if @availability.practice_enabled,
+            do: "Práctica habilitada para nuevas solicitudes.",
+            else: "Práctica deshabilitada para nuevas solicitudes."}
         </p>
         <JuegamuchachonWeb.SnakeControls.settings :if={@snake_preview_view} />
         <p :if={@room_id && @room.status == "cancelled"} id="room-cancelled">
