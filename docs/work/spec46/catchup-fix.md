@@ -19,9 +19,10 @@ Raw diagnostics below live in
 Historical normal4.96s/cover4.98s narrow passes do not resolve repeatability;
 committed #58 at6ef6ca8 records705/706,90.39%, seed232443, with this caller failure.
 
-Current phase: **actual public GREEN and full backend coverage pass atc12836e;
-accepted-controls integration/affected recheck and independent acceptance pending**. Target twelve-player staging is separate and
-has not been executed by this correction.
+Current phase: **worker local verification complete; fresh independent runtime
+merger/acceptance pending**. Full backend coverage is measured atc12836e;
+accepted #54 is merged and affected checks pass below. Target twelve-player
+staging is separate and has not been executed by this correction.
 
 ## Changes and preserved behavior
 
@@ -59,6 +60,7 @@ All ExUnit commands use `ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=spec46_catchup_re
 | Final three changes, same unchanged public target | **GREEN3/3**, seed143559,37.2s; N12 **3923551us**, N2/N3 423286/700565us, ordinary exact settlement/retry passed. | public-green3.log |
 | `test/juegamuchachon/games/{snake_food,snake_contact,snake_boost,snake_comeback}_test.exs` (four actual paths) | Final **33 passed**, seed371345,5.8s. Earlier index33/33 and lazy33/33 also passed. | geometry-green3.log |
 | Full `--cover --seed 232443` at productionc12836e | **702/702 passed**, **90.36% total coverage**,560.3s (78.5s async/481.8s sync), exit0; N12 **3816624us**, N2/N3 430105/705538us. | backend-full-cover.log |
+| After accepted #54 integration: same four geometry paths plus full `test/juegamuchachon_web/snake_contact_journey_test.exs` | **41 passed**, seed72198,52.6s (2.9s async/49.6s sync); N12 **3606877us**, N2/N3 407812/696963us. | merged-affected.log |
 | Strict original-model differential, all7 saved adapter readers×600 valid-input updates | **4200 complete state `===` equalities**, including food order, RNG, scores/body; original Snake/Comeback/Contact sources pinned from prechange integration, compiled only under private aliases. | differential-final.log |
 | Exact public-input N12 pure prefix and full catch-up, same-VM original/final | First76 updates (earned food, simultaneous first contact, protected input) exactly equal; entire terminal state strictly equal. Original4941203us/final4274985us (~13.5% sample gain). This is supplemental model evidence, not authenticated acceptance. | compare-before-after3.log |
 
@@ -108,8 +110,18 @@ and all game/monetary bounds remain unchanged. Independent merger acceptance is
 still required. Local timings are samples with about1.08s normal/1.18s cover
 margin in these runs, not repeatability/FPS/latency or target-cap guarantees.
 
-Next: merge the coordinator-accepted #54 client/template integration after its
-acceptance checks, rerun affected checks, commit final evidence and return clean
-branch/SHA for fresh independent runtime review. This702-test coverage result is
-explicitly atc12836e; do not claim it executed on a later merged revision. Real
-12-active-player staging and whole-spec final acceptance remain outstanding.
+Accepted #54 at4ff2a995b4fb442734bfaafc2a0f21fe7fb8b4f7 is merged cleanly
+in task merged74ebd2. Source comparison confirms all three runtime production
+files are identical to fully coveredc12836e, and client assets are identical to
+accepted4ff2a99. Dev/test warnings-as-errors compilation, global formatter and
+diff whitespace pass again (`compile-dev-merged.log`, `compile-test-merged.log`,
+`format-merged.log`); the affected41 above exercises real public contact/boost/
+protection/deadline/settlement with the merged templates. #54's unchanged client
+59/95.19%, actual native/phone/Numpad browser and asset proof are inherited
+explicitly from [its independent acceptance](merge-54.md). The full702 coverage
+result executed atc12836e, not on this later merge; it is not rerun for unchanged
+runtime plus accepted client/template changes, per coordinator instruction.
+
+Next: return the clean task branch/SHA for fresh independent runtime merger
+review/acceptance. No target deployment, whole-spec readiness or issue closure
+is claimed; real12-active-player staging and final combined acceptance remain.
