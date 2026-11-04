@@ -42,7 +42,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
               <%= if Catalog.staging_example?(game) or Catalog.snake_preview?(game) do %>
                 <p>
                   {if Catalog.snake_preview?(game),
-                    do: "Candidata 0.1.0 en pruebas.",
+                    do: "Candidata #{game.game_release} en pruebas.",
                     else: "Prueba temporal de staging."} Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.
                 </p>
                 <p>
@@ -355,6 +355,10 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
     </Layouts.app>
     """
   end
+
+  defp rule_label("snake-configured-steering-rules-v1"),
+    do:
+      "Serpientes · premios adaptativos, impulso, colisiones y reaparición · giro según tamaño · duración configurable"
 
   defp rule_label("snake-configured-contact-rules-v1"),
     do:

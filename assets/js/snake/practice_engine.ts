@@ -1,4 +1,4 @@
-// Browser-only counterpart of Snake/SnakeContact/SnakeComeback, release 0.1.0.
+// Browser-only counterpart of the saved 0.1.0 and 0.2.0 Snake readers.
 // Two fixed local actors; this module has no transport, storage or platform outcome.
 import type { Point, Running } from './protocol.ts'
 export type Profile = Record<string, any>
@@ -54,10 +54,14 @@ const fixed = {
   contact_radius: 14,
   head_contact_radius: 16
 }
+const steering = {camera: 'own-follow-520', movement_version: 'size-aware-radius-v1', turn_radius_base: 30,
+  turn_radius_length_divisor: 8, turn_radius_arena_divisor: 4}
 export function validProfile(c: unknown): c is Profile {
   if (!c || typeof c !== 'object' || Array.isArray(c)) return false
   const p = c as Profile
-  return p.game_release === '0.1.0' && p.rules_version === 'snake-configured-contact-rules-v1' && Number.isInteger(p.duration_ms) && p.duration_ms >= 30000 && p.duration_ms <= 300000 && p.duration_ms % 1000 === 0 && Number.isInteger(p.max_players) && p.max_players >= 2 && p.max_players <= 12 && Object.entries(fixed).every(([key, value]) => p[key] === value)
+  const selected = p.game_release === '0.1.0' && p.rules_version === 'snake-configured-contact-rules-v1' && p.movement_version === undefined ||
+    p.game_release === '0.2.0' && p.rules_version === 'snake-configured-steering-rules-v1' && Object.entries(steering).every(([key,value])=>p[key]===value)
+  return selected && Number.isInteger(p.duration_ms) && p.duration_ms >= 30000 && p.duration_ms <= 300000 && p.duration_ms % 1000 === 0 && Number.isInteger(p.max_players) && p.max_players >= 2 && p.max_players <= 12 && Object.entries(fixed).every(([key, value]) => p[key] === value)
 }
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 export function segmentDistance(p: Point, a: Point, b: Point) {
@@ -106,6 +110,7 @@ export function createPractice(profile: Profile, random: () => number = Math.ran
   if (!validProfile(profile)) throw Error('Unsupported practice profile')
   const c = {
     ...fixed,
+    ...(profile.game_release === '0.2.0' ? steering : {}),
     game_release: profile.game_release,
     rules_version: profile.rules_version,
     duration_ms: profile.duration_ms,
@@ -429,7 +434,10 @@ function step(s: Practice, tick: number, bots: boolean) {
     }
     const d = (p.boosting ? c.boost_speed_per_second : c.speed_per_second) * c.tick_ms / 1000,
       diff = Math.atan2(Math.sin(p.target - p.angle), Math.cos(p.target - p.angle)),
-      turn = c.turn_milliradians_per_second * c.tick_ms / 1000000
+      ordinaryTurn = c.turn_milliradians_per_second * c.tick_ms / 1000000,
+      radius = c.movement_version ? Math.min(c.arena_radius / c.turn_radius_arena_divisor,
+        c.turn_radius_base + p.score * c.length_per_point / c.turn_radius_length_divisor) : 0,
+      turn = c.movement_version ? Math.min(ordinaryTurn, d / radius) : ordinaryTurn
     p.angle += Math.max(-turn, Math.min(turn, diff))
     p.angle = Math.atan2(Math.sin(p.angle), Math.cos(p.angle))
     p.x += Math.cos(p.angle) * d
