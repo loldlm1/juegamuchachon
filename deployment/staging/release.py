@@ -100,6 +100,19 @@ SPEC46_FORWARD = {
 }
 
 
+# The combined administrator amendment is a separate exact reviewed family.
+# Original Snake-only and spec27 contracts retain their immutable identities.
+SPEC46_ADMIN_FORWARD = {
+    **SPEC46_FORWARD,
+    'kind': 'spec46_snake_admin_forward_v1',
+    'schema_sha256': '448bf53fed87cda32e2a8ff6028a23a727928f5bee63b7650c28128c3ecc4ee1',
+    'additions': {
+        **SPEC46_FORWARD['additions'],
+        '20261104010000_allow_multiple_administrators.exs': '6880223cdb7cd9a2f604b348c9c254c44bea5aa441f49b9ef2b9e4e5732b13a6',
+    },
+}
+
+
 def historical_forward(manifest, contract):
     transition = contract['transition']
     return any(all(manifest.get(key) == value for key, value in item.items()) for item in transition['history'])
@@ -169,7 +182,12 @@ def validate_contract(value):
             if base.pop(expansion['migration'], None) != expansion['migration_sha256'] or schema_hash(base) != expansion['base_schema_sha256']: raise ValueError()
             schemas.append(base)
         if value['format'] in [3, 4]:
-            transition = SPEC27_FORWARD if value['format'] == 3 else SPEC46_FORWARD
+            if value['format'] == 3:
+                transition = SPEC27_FORWARD
+            else:
+                transition = next((item for item in [SPEC46_FORWARD, SPEC46_ADMIN_FORWARD]
+                                   if value['transition'] == item), None)
+                if transition is None: raise ValueError()
             if value['transition'] != transition or value['security_floor_revision'] != transition['security_floor_revision'] or value['schema_sha256'] != transition['schema_sha256']: raise ValueError()
             base = dict(value['schema_migrations'])
             for name, digest in transition['additions'].items():

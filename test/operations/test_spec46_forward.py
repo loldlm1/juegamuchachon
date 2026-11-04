@@ -75,7 +75,8 @@ class SnakeForwardDockerTests(previous.ForwardDockerBoundaryTests):
 
 
 class SnakeForwardAdmissionTests(previous.ForwardAdmissionTests):
-    source_revision = 'HEAD'
+    # The legacy selector is permanently the original27-migration family.
+    source_revision = '990b8b202c27c5f95e7f3ff081d757fe41a610d8'
     missing_target_error = 'reviewed_spec46_forward_artifact_required'
 
     def setUp(self):

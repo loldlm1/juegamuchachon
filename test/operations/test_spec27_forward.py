@@ -125,7 +125,7 @@ class ForwardReleaseTests(unittest.TestCase):
         self.assertEqual(self.manager.state()['current']['manifest'], OLD)
 
     def test_failure_at_each_prefix_keeps_forward_selection_and_retries_after_reload(self):
-        for prefix in range(6):
+        for prefix in range(len(ADDITIONS) + 1):
             with self.subTest(prefix=prefix):
                 self.manager.save(deepcopy(self.initial)); self.engine.versions = release.versions(OLD)
                 self.engine.fail_prefix = prefix; self.stage()
@@ -347,7 +347,7 @@ class ForwardDockerBoundaryTests(unittest.TestCase):
         self.backend.contract = self.contract
 
     def test_actual_start_requires_prefix_before_migration_and_all22_before_app(self):
-        for prefix in range(6):
+        for prefix in range(len(ADDITIONS) + 1):
             with self.subTest(prefix=prefix):
                 current = sorted(release.versions(OLD) + [n[:14] for n in sorted(ADDITIONS)[:prefix]])
                 calls = []
