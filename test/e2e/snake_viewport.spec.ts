@@ -28,6 +28,7 @@ test.afterEach(() => {
   emails.length = 0; roomId = undefined;
 });
 async function fullView(page: Page, canvasId: string) {
+  await expect(page.locator(canvasId)).toHaveAttribute('data-camera-span', '520');
   await expect.poll(async () => page.locator(canvasId).evaluate((canvas: HTMLCanvasElement) => Number(canvas.dataset.cameraScale) || 0)).toBeGreaterThan(0);
   const geometry = await page.evaluate(id => {
     const canvas = document.querySelector<HTMLCanvasElement>(id)!, rect = canvas.getBoundingClientRect();
@@ -47,6 +48,7 @@ async function fullView(page: Page, canvasId: string) {
   expect(Math.abs(geometry.backing.width / geometry.backing.height - geometry.width / geometry.height)).toBeLessThan(.005);
   expect(geometry.backing.width * geometry.backing.height).toBeLessThanOrEqual(2_000_000);
   expect(geometry.scale).toBeGreaterThan(0); expect(geometry.cssScale).toBeGreaterThan(0);
+  expect(geometry.cssScale).toBeCloseTo(Math.min(geometry.width, geometry.height) / 520, 8);
   for (const c of geometry.controls) {
     expect(c.x, c.selector).toBeGreaterThanOrEqual(0); expect(c.y, c.selector).toBeGreaterThanOrEqual(0);
     expect(c.x + c.width, c.selector).toBeLessThanOrEqual(geometry.width + 1);
@@ -64,7 +66,7 @@ async function fundAndEnter(page: Page, id: string) {
   await expect(page.locator('#room-ready')).toBeEnabled();
 }
 
-test('desktop, portrait and landscape fill the real playing viewport with overlaid controls and truthful meters in both modes', async ({page, browser, baseURL}) => {
+test('current 0.2 desktop, portrait and landscape fill the real playing viewport with overlaid controls and truthful meters in both modes', async ({page, browser, baseURL}) => {
   if (!/^juegamuchachon_e2e_stabilization_viewport(?:_merge)?$/.test(process.env.E2E_DATABASE || '')) throw new Error('Expected owned viewport database');
   await page.setViewportSize({width: 1280, height: 800});
   let holdProbe = false, releaseProbe: (() => void) | undefined;
@@ -89,6 +91,9 @@ test('desktop, portrait and landscape fill the real playing viewport with overla
       await p.locator('#snake-boost-position').selectOption('upper');
       await p.locator('#practice-start').click();
       await expect(p.locator('#snake-practice')).toHaveAttribute('data-status', 'running');
+      await expect(p.locator('#snake-practice')).toHaveAttribute('data-game-release', '0.2.0');
+      const profile = await p.locator('#snake-practice').evaluate(element => JSON.parse((element as HTMLElement).dataset.profile!));
+      expect(profile.rules_version).toBe('snake-configured-steering-rules-v1');
       await fullView(p, '#practice-canvas');
       await expect(p.locator('#snake-performance')).toHaveText(/\d+ FPS · Local/);
       await expect(p.locator('#snake-game-menu')).not.toHaveAttribute('open', '');
@@ -105,6 +110,8 @@ test('desktop, portrait and landscape fill the real playing viewport with overla
     await page.goto(href); await phone.goto(href);
     for (const p of [page, phone]) {
       await expect(p.locator('#authoritative-game')).toHaveAttribute('data-status', 'running');
+      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-release', '0.2.0');
+      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-adapter', 'snake-configured-steering-v1');
       await expect(p.locator('#snake-performance')).toHaveText(/\d+ FPS · \d+ ms/);
       await fullView(p, '#game-canvas');
     }

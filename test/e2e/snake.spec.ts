@@ -39,7 +39,7 @@ async function funded(page: Page, prefix: string) {
 async function enter(page: Page, id: string) {
   await page.goto('/');
   const game = page.locator('#game-serpientes-preview');
-  await expect(game).toContainText('Candidata 0.1.0');
+  await expect(game).toContainText('Candidata 0.2.0');
   await game.getByRole('button', {name: 'Entrar a competición', exact: true}).click();
   await expect(page).toHaveURL(/\/salas$/);
   await page.locator(`#room-${id}`).getByRole('link', {name: 'Ver condiciones antes de entrar', exact: true}).click();
@@ -51,7 +51,7 @@ async function enter(page: Page, id: string) {
 
 test('isolated Canvas steering and earned food reach the saved five-minute result and wallet once', async ({page, browser, baseURL}) => {
   const ownedDatabase = process.env.E2E_DATABASE!;
-  if (!/^juegamuchachon_e2e_spec46_(?:49(?:_client)?|50|51|59_browser)$/.test(ownedDatabase)) throw new Error('Expected an owned snake browser database');
+  if (!/^juegamuchachon_e2e_spec46_(?:49(?:_client|_viewport_merge)?|50|51|59_browser)$/.test(ownedDatabase)) throw new Error('Expected an owned snake browser database');
   const beginClock = `/tmp/${ownedDatabase}_snake_clock`, beginNext = `${beginClock}.begin-${process.pid}`;
   writeFileSync(beginNext, '0', {mode: 0o600, flag: 'wx'}); renameSync(beginNext, beginClock);
   const output = execFileSync('bin/e2e-mix', ['run', '-e', '{:ok,r}=Juegamuchachon.Rooms.open_snake_preview_room(); IO.puts("SNAKE_ROOM:"<>r.id)'], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
@@ -94,6 +94,8 @@ test('isolated Canvas steering and earned food reach the saved five-minute resul
     const root = page.locator('#authoritative-game');
     await expect(root).toHaveAttribute('data-game-adapter', 'snake-preview-v1');
     await expect(root).toHaveAttribute('data-status', 'running');
+    await expect(root).toHaveAttribute('data-game-release', '0.1.0');
+    await expect(page.locator('#game-canvas')).toHaveAttribute('data-camera-span', '880');
     await expect(second.locator('#authoritative-game')).toHaveAttribute('data-status', 'running');
     await expect(page.getByRole('heading', {name: 'Serpientes · candidata 0.1.0', exact: true})).toBeVisible();
     await expect(page.locator('#game-time')).toContainText('Tiempo restante: 29');
@@ -127,7 +129,7 @@ test('isolated Canvas steering and earned food reach the saved five-minute resul
     await expect.poll(async () => Number(await root.getAttribute('data-sequence'))).toBeGreaterThan(previous);
     // Private owned harness advances authoritative time; saved duration stays 300000.
     const database = process.env.E2E_DATABASE!;
-    if (!/^juegamuchachon_e2e_spec46_(?:49(?:_client)?|50|51|59_browser)$/.test(database)) throw new Error('Expected the owned snake browser database');
+    if (!/^juegamuchachon_e2e_spec46_(?:49(?:_client|_viewport_merge)?|50|51|59_browser)$/.test(database)) throw new Error('Expected the owned snake browser database');
     const clock = `/tmp/${database}_snake_clock`, nextClock = `${clock}.next-${process.pid}`;
     writeFileSync(nextClock, '300000', {mode: 0o600, flag: 'wx'});
     renameSync(nextClock, clock);
