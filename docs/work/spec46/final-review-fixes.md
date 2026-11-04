@@ -69,3 +69,41 @@ heuristic. This helper correction needs no backend geometry change; a speculativ
 refactor would broaden mechanics risk without closing the measurement finding.
 No future issue or refinement story is created. Required real staging acceptance
 remains **NOT PERFORMED** until the separate bounded grant and actual target proof.
+
+## Retained failed actual run and driver correction
+
+Frozen helper `6d08ad5` ran the unchanged990 image for708.56s and **FAILED** the
+new required two-renderer sample gate. All12 reached the normal300s terminal and
+the existing sustained-input gates passed, but desktop had0 attempts/readbacks/
+samples while phone recorded one actual2750.7ms completion sample. That isolated
+phone result does not turn the run into a pass. The old observer did not retain
+pre-arm reason counters, so the desktop cause in that receipt stays **UNPROVEN**.
+See the retained [failed run and normal cleanup](final-review-failed-run.json).
+
+The independent terminal financial reader passed after failure, and ordinary
+`snake_cleanup` plus `verify_cleanup` removed the owned15 accounts with no held,
+waiting, pending or nonterminal rows; all post counts were0. Only the identified
+labelled containers/networks/private directory were removed. The original failed
+receipt retains its original recovery/scoped-cleanup status; later guarded cleanup
+is separate evidence. Its HTTP result/wallet/ranking readbacks and final baseline
+success did not execute after the failed gate.
+
+A focused actual runtime RED then demonstrated that the first probe plan changed
+the false preparation heading from0.4 to2 instead of holding it. The smallest
+correction holds that ordinary direction during a bounded preparation and into
+the genuine boost edge; it dispatches desktop Space before a fresh mouse move.
+Up to16 nominal1s preparations require earned mass>=3; up to8 nominal4s held
+boost probes have at least1s release between attempts. Transport continues normal
+inputs throughout; existing5s accepted-input/caller limits remain unchanged.
+The driver can wait at most300ms for actual draw readiness during a preparation.
+The observer still checks the **latest** accepted false sequence at the actual
+event; no causal/sample/visibility predicate was relaxed. Fixed reason counters
+make failed readiness observable. A browser case shows newer false ACK/state
+without a draw remains unready, then actual Canvas completion makes it ready and
+the real keyboard boost produces one attributed sample.
+
+Initial missing plan module/diagnostic API and an optional coverage API shape
+failure are preserved as setup/API failures, not the demonstrated behavior RED.
+The follow-up plan suite passes4/4 with100% line/branch/function coverage. The
+focused browser suite includes three positive flows and32 adversarial cases;
+current helper browser coverage is recorded with the final checks below.

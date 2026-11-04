@@ -3,6 +3,8 @@
 export function createVisibleBoostProbe({state,user,record}){
  const cap={events:64,samples:16,readbacks:256,lifetime_ms:5000};
  const counts={attempts:0,samples:0,expired:0,cancelled:0,readbacks:0,readback_errors:0,readback_cpu_ms:0,readback_max_ms:0};
+ const denied={bounded_or_pending:0,not_unboosted:0,not_accepted_false:0,no_draw:0,draw_not_caught_up:0,not_visible:0,baseline_pixels:0};
+ const readinessReasons={...denied,not_eligible_mass_or_protection:0,already_measured:0,ready:0};
  let accepted=null,lastCommand=null,lastDraw=null,armed=null,candidate=null,stopped=false;
  const own=s=>s?.status==='running'?s.players.find(p=>String(p.user_id)===String(user())):null;
  function showing(canvas){
@@ -23,12 +25,26 @@ export function createVisibleBoostProbe({state,user,record}){
   }catch{counts.readback_errors++;return null;}finally{const elapsed=performance.now()-started;counts.readback_cpu_ms+=elapsed;counts.readback_max_ms=Math.max(counts.readback_max_ms,elapsed);}
  }
  function cancel(){if(candidate){clearTimeout(candidate.timer);candidate=null;counts.cancelled++;}armed=null;}
- function event(at){
-  armed=null;if(stopped||candidate||counts.attempts>=cap.events||counts.samples>=cap.samples)return;
+ function baselineReason(){
+  if(stopped||candidate||counts.attempts>=cap.events||counts.samples>=cap.samples)return 'bounded_or_pending';
   const s=state(),p=own(s),d=lastDraw;
-  if(!p||p.boosting||p.protected_ms||p.score<1||!accepted||accepted.boost!==false||lastCommand?.boost!==false||!d||!d.visible||d.boost||d.deaths!==p.deaths||d.sequence<accepted.seq||s.sequences[String(user())]<accepted.seq||!showing(d.canvas))return;
-  const before=pixels(d.canvas);if(!before||before.some(Boolean))return;
-  counts.attempts++;armed={event:at,before,baseline:p,elapsed:s.elapsed_ms,canvas:d.canvas};
+  if(!p||p.boosting||p.protected_ms||p.score<1)return 'not_unboosted';
+  if(!accepted||accepted.boost!==false||lastCommand?.boost!==false)return 'not_accepted_false';
+  if(!d||!d.visible||d.boost||d.deaths!==p.deaths)return 'no_draw';
+  if(d.sequence<accepted.seq||s.sequences[String(user())]<accepted.seq)return 'draw_not_caught_up';
+  if(!showing(d.canvas))return 'not_visible';
+  return null;
+ }
+ function event(at){
+  armed=null;const reason=baselineReason();if(reason){denied[reason]++;return;}
+  const s=state(),p=own(s),before=pixels(lastDraw.canvas);if(!before||before.some(Boolean)){denied.baseline_pixels++;return;}
+  counts.attempts++;armed={event:at,before,baseline:p,elapsed:s.elapsed_ms,canvas:lastDraw.canvas};
+ }
+ function readiness(){
+  const p=own(state()),eligible=counts.samples===0&&p?.score>=3&&!p.boosting&&!p.protected_ms;
+  const reason=counts.samples>0?'already_measured':!eligible?'not_eligible_mass_or_protection':baselineReason();
+  readinessReasons[reason||'ready']++;
+  return {eligible,ready:reason===null,reason,samples:counts.samples,pending:candidate?1:0};
  }
  function sent(item){
   if(candidate&&(!item.requested_boost||item.seq<=candidate.seq))cancel();
@@ -58,8 +74,8 @@ export function createVisibleBoostProbe({state,user,record}){
   if(after.filter((yellow,i)=>yellow&&!c.before[i]).length<3)return;
   record(completedAt-c.event);counts.samples++;clearTimeout(c.timer);candidate=null;
  }
- return {event,sent,ack,reject,observe,complete,interrupt(){cancel();lastDraw=null;},reset(){cancel();accepted=null;lastCommand=null;lastDraw=null;},
-  report:()=>({unavailable:counts.samples===0,...counts,pending:candidate?1:0,caps:cap,qualification:'ordinary boost-on event; prior accepted and actually drawn false; matching topic/ref/sequence ACK; later own paid boost state without death/protection; actual own halo stroke and >=3 changed halo-color pixels on visible unobscured canvas; same browser clock; first observed JavaScript draw completion stamped before validation readback, not physical presentation; observer baseline readback and small Canvas classification wrappers can delay ordinary input/draw, and readback work is reported separately'}),
+ return {event,sent,ack,reject,observe,complete,readiness,interrupt(){cancel();lastDraw=null;},reset(){cancel();accepted=null;lastCommand=null;lastDraw=null;},
+  report:()=>({unavailable:counts.samples===0,...counts,denied:{...denied},readiness_reasons:{...readinessReasons},pending:candidate?1:0,caps:cap,qualification:'ordinary boost-on event; prior accepted and actually drawn false; matching topic/ref/sequence ACK; later own paid boost state without death/protection; actual own halo stroke and >=3 changed halo-color pixels on visible unobscured canvas; same browser clock; first observed JavaScript draw completion stamped before validation readback, not physical presentation; observer baseline readback and small Canvas classification wrappers can delay ordinary input/draw, and readback work is reported separately'}),
   stop(){stopped=true;cancel();lastDraw=null;},
  };
 }

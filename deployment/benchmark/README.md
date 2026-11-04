@@ -141,6 +141,15 @@ a formal latency gate. Restore completion is stamped before readback; readback
 sum/max is separate. Baseline readback and small Canvas wrappers can affect
 instrumented input/draw timing. General accepted-state→draw attribution remains
 unavailable; passive elapsed/ACK observations cannot establish it.
+Until each renderer has a qualified sample, its ordinary control load pursues
+food with boost released, then prepares a steady direction when earned mass>=3.
+The bounded driver schedules at most16 one-second false preparations and8
+four-second held boost attempts, with at least one-second release between tries.
+It waits at most300ms for draw readiness per preparation step and sends desktop
+boost before the next mouse move. Existing transport keeps sending ordinary
+inputs; the5s activity/caller gates are unchanged. Probe counts and readiness
+reasons are retained. These schedules change the disclosed dummy-player input
+pattern, not game rules, clocks, scores or participant authority.
 Geometry interpolates one snapshot behind. Draws are JavaScript observations,
 not display presentation or photon latency.
 The receipt discloses headless/emulation/visibility, viewport/DPR, renderer,

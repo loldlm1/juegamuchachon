@@ -41,9 +41,11 @@ async function scenario(browser,mode='desktop',negative=null){
    const state=()=>socket.dispatchEvent(new MessageEvent('message',{data:JSON.stringify(['1',null,'game:m','state',s])}));
    const canvas=document.querySelector('#game-canvas');let seq=0;
    const steering=window.__controls(document.querySelector('#authoritative-game'),canvas,()=>s.players[0],(angle,boost)=>socket.send(JSON.stringify(['1',String(++seq),'game:m','input',{seq,angle,boost}])));
-   window.__case={s,socket,receive,state,canvas,steering,paint:()=>window.__draw(canvas,s,'1',{1:'Uno',2:'Dos'}),sequence:()=>seq};
+   window.__case={s,socket,receive,state,canvas,steering,paint:()=>window.__draw(canvas,s,'1',{1:'Uno',2:'Dos'}),sequence:()=>seq,offerFalse:()=>{socket.send(JSON.stringify(['1',String(++seq),'game:m','input',{seq,angle:0,boost:false}]));return seq;}};
    state();socket.send(JSON.stringify(['1',String(++seq),'game:m','input',{seq,angle:0,boost:false}]));if(negative!=='noaccepted')receive('game:m','1',{seq:1});s.sequences[1]=1;s.elapsed_ms=50;state();window.__case.paint();
   },negative);
+  if(negative==='laggingfalse')await page.evaluate(()=>{const c=window.__case,seq=c.offerFalse();c.receive('game:m',String(seq),{seq});});
+  if(negative==='caughtup')await page.evaluate(()=>{const c=window.__case,seq=c.offerFalse();c.receive('game:m',String(seq),{seq});c.s.sequences[1]=seq;c.state();if(window.__snakeProbe.intent(0).response_probe?.reason!=='draw_not_caught_up')throw new Error('lagging Canvas must not be ready');c.paint();if(window.__snakeProbe.intent(0).response_probe?.ready!==true)throw new Error('drawn accepted false must become ready');});
   if(negative==='offscreen')await page.evaluate(()=>document.querySelector('#game-canvas').style.marginLeft='2000px');
   if(negative==='hidden')await page.evaluate(()=>Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true}));
   if(negative==='covered')await page.evaluate(()=>{const overlay=document.createElement('div');overlay.style='position:fixed;left:160px;top:155px;width:8px;height:12px;z-index:9;background:red';document.body.append(overlay);});
@@ -110,8 +112,8 @@ async function scenario(browser,mode='desktop',negative=null){
 }
 
 test('ordinary desktop and native touch boost controls produce attributed actual own-canvas pixel response',async()=>{
- const browser=await chromium.launch({headless:true});try{for(const mode of ['desktop','touch']){
-  const {before,after}=await scenario(browser,mode);
+ const browser=await chromium.launch({headless:true});try{for(const [mode,setup] of [['desktop',null],['touch',null],['desktop','caughtup']]){
+  const {before,after}=await scenario(browser,mode,setup);
   assert.equal(before.histograms.control_event_to_visible_response?.count||0,0,'ACK/state alone is not a canvas response');
   assert.equal(after.input_to_visible_response.unavailable,false,mode);
   assert.equal(after.histograms.control_event_to_visible_response.count,1,mode);
@@ -123,13 +125,14 @@ test('ordinary desktop and native touch boost controls produce attributed actual
 
 test('control response rejects noncausal acceptance, prior motion, unrelated players and invisible or unpainted output',async()=>{
  const browser=await chromium.launch({headless:true});try{
-  for(const negative of ['wrongsocket','stalesocket','wrongtopic','wrongref','wrongseq','rejected','unchanged','oldmotion','oldheld','nonboostevent','wrongowner','death','protection','unpaid','newfalse','disconnect','released','stopped','hidden','hiddenafter','offscreen','covered','noaccepted','readbackerror','nocredit','alreadypaid','preexistingpixels','norender','wrongcanvas','nopixels','readbackcap','expired']){
+  for(const negative of ['laggingfalse','wrongsocket','stalesocket','wrongtopic','wrongref','wrongseq','rejected','unchanged','oldmotion','oldheld','nonboostevent','wrongowner','death','protection','unpaid','newfalse','disconnect','released','stopped','hidden','hiddenafter','offscreen','covered','noaccepted','readbackerror','nocredit','alreadypaid','preexistingpixels','norender','wrongcanvas','nopixels','readbackcap','expired']){
    const {after}=await scenario(browser,'desktop',negative);
    assert.equal(after.histograms.control_event_to_visible_response?.count||0,0,negative);
    assert.equal(after.cleanup_pending,0,negative);
    if(negative==='readbackcap')assert.equal(after.input_to_visible_response.readbacks,256);
    if(negative==='expired')assert.equal(after.input_to_visible_response.expired,1);
    if(negative==='stalesocket')assert.equal(after.after_active_ack_samples,1);
+   if(negative==='laggingfalse')assert.equal(after.input_to_visible_response.denied.draw_not_caught_up,1);
   }
  }finally{await browser.close();}
 });

@@ -73,7 +73,7 @@ export function installSnakeObserver(){
  window.__snakeProbe={
   configure,
   state:()=>current,
-  intent:index=>current?.status==='running'?{status:current.status,elapsed_ms:current.elapsed_ms,intent:steeringIntent(current,ownId,index)}:{status:current?.status},
+  intent:index=>current?.status==='running'?{status:current.status,elapsed_ms:current.elapsed_ms,intent:steeringIntent(current,ownId,index),response_probe:visible.readiness()}:{status:current?.status},
   report:()=>({...stats,last_ack_age_ms:stats.last_acked_at_ms===null?null:performance.now()-stats.last_acked_at_ms,visibility:document.visibilityState,configured_controls:loadPreferences().preferences,control_targets:['game-canvas','snake-joystick','snake-boost','data-snake-angle'],clock:'browser performance.now',draw_scope:'draw intervals require visible document; CPU times actual Canvas completion, including any separately counted hidden draws',canvas:'actual game-canvas clearRect to restore; JavaScript completion, not presentation',input_to_visible_response:visible.report(),state_to_render_response:{unavailable:true,reason:'general passive elapsed marker cannot prove exact draw incorporation of one accepted state'},control_event_association:'eligible configured key or actual canvas/joystick/boost event to next command within300ms; each event consumed once; matching ACK proves acceptance, not visible response',activity:activityState?.report(),histograms:Object.fromEntries(Object.entries(h).map(([k,v])=>[k,v.report()])),terminal:current?.status,terminal_outcome:current?.outcome}),
   startNative({user,roster,matchId,csrf,index}){
    configure(user,roster,matchId);
