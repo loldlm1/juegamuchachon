@@ -88,6 +88,93 @@ defmodule Juegamuchachon.Benchmarks.CollectorTest do
     refute Juegamuchachon.Benchmarks.fixtures_enabled?()
   end
 
+  test "fixed call sources add bounded histograms without relabeling scheduled updates" do
+    pid = start_supervised!({Collector, name: nil, export: false, run_id: Ecto.UUID.generate()})
+    before = Collector.snapshot(pid)
+    native = System.convert_time_unit(2_000, :microsecond, :native)
+
+    for _ <- 1..2_000 do
+      for source <- [:input, :snapshot, :subscribe, :advance] do
+        :telemetry.execute([:juegamuchachon, :game, :call], %{duration: native}, %{
+          source: source,
+          secret: "DO-NOT-RETAIN"
+        })
+      end
+
+      for source <- [:input, :advance] do
+        :telemetry.execute([:juegamuchachon, :game, :call_step], %{duration: native}, %{
+          source: source
+        })
+      end
+    end
+
+    # Unrecognized metadata must never allocate a metric or an atom; invalid
+    # values on recognized sources use the existing bounded rejection counter.
+    :telemetry.execute([:juegamuchachon, :game, :call], %{duration: native}, %{
+      source: "DO-NOT-RETAIN"
+    })
+
+    :telemetry.execute([:juegamuchachon, :game, :call_step], %{duration: native}, %{
+      source: :snapshot
+    })
+
+    :telemetry.execute([:juegamuchachon, :game, :call], %{duration: -1}, %{source: :input})
+    after_events = Collector.snapshot(pid)
+    assert after_events.storage_entries == before.storage_entries
+
+    for key <- [
+          :session_input_us,
+          :session_snapshot_us,
+          :session_subscribe_us,
+          :session_advance_us,
+          :input_step_us,
+          :advance_step_us
+        ] do
+      assert after_events.histograms[key].count == 2_000
+      assert after_events.histograms[key].p95_upper == 2_000
+    end
+
+    assert after_events.counters.scheduled_updates == 0
+    assert after_events.histograms.step_us.count == 0
+    assert after_events.histograms.update_running_us.count == 0
+    assert after_events.counters.invalid_measurements == 1
+    refute Jason.encode!(after_events) =~ "DO-NOT-RETAIN"
+    assert byte_size(Jason.encode!(after_events)) < 65_536
+  end
+
+  test "call duration overflow and invalid periodic values cannot corrupt bounded measurements" do
+    pid = start_supervised!({Collector, name: nil, export: false, run_id: Ecto.UUID.generate()})
+    upper = System.convert_time_unit(1_000_000_000_000, :microsecond, :native)
+    overflow = System.convert_time_unit(1_000_000_000_001, :microsecond, :native)
+
+    for duration <- [upper, overflow] do
+      :telemetry.execute([:juegamuchachon, :game, :call], %{duration: duration}, %{source: :input})
+    end
+
+    :telemetry.execute(
+      [:juegamuchachon, :game, :update],
+      %{interval_ms: -1, scheduled: -1},
+      %{}
+    )
+
+    native = System.convert_time_unit(100, :microsecond, :native)
+
+    :telemetry.execute(
+      [:juegamuchachon, :game, :channel_delivery],
+      %{duration: native, queue_delay: native},
+      %{}
+    )
+
+    snapshot = Collector.snapshot(pid)
+    assert snapshot.histograms.session_input_us.count == 1
+    assert snapshot.histograms.session_input_us.max == 1_000_000_000_000
+    assert snapshot.counters.invalid_measurements == 3
+    assert snapshot.counters.scheduled_updates == 0
+    assert snapshot.histograms.interval_us.count == 0
+    assert snapshot.histograms.channel_delivery_us.max == 100
+    assert snapshot.histograms.channel_queue_us.max == 100
+  end
+
   test "an untrappable supervised restart replaces its old handler instead of accumulating callbacks" do
     name = __MODULE__.Restarted
     pid = start_supervised!({Collector, name: name, export: false, run_id: Ecto.UUID.generate()})
