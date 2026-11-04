@@ -1,0 +1,60 @@
+# Actual staging rollout and requested friend access
+
+Application `7a9642f`, image `c954eb1b`, schema28 was deployed under the owner's
+explicit staging grant. The exact image, archive, preservation rehearsal and
+admission remain [separately identified](admin-combined-artifact.json).
+The [target receipts](staging-target-progress.json) record current results.
+
+The dedicated administrator completed normal terms, Authenticator enrollment
+and fresh MFA login. Existing owner credentials, MFA and original rows across
+nine tables were preserved; comparisons exclude `updated_at`. The final trusted
+HTTPS/assets/private-admin/network verifier passed. Private Docker ports have
+no published bindings or host listeners; its external TCP handshake probe is
+explicitly inconclusive because an unused control port also connected.
+
+Both required N12 attempts failed during renderer attachment. Each real game
+completed its full300-second deadline, passed exact financial invariants and
+had its twelve owned acceptance accounts cleaned normally. No forced outcome,
+refund shortcut or acceptance-limit change was used. The original successful
+990/f9 local proof remains historical and is not target acceptance for7a.
+
+The independently accepted off-image diagnostics (`eafd059`, primary `b4437f5`)
+preserve attachment and sustained-play limits. The retry shows a desktop running
+join and a phone join without a reply before the unchanged limit. All twelve
+server subscriptions eventually completed, maximum972µs; database queue maximum
+66.97ms and simulation queue maximum1 provide no multi-second server-stall
+explanation. Average running snapshots are about21.3KB, requiring about20.45Mbps
+aggregate for twelve clients at10Hz. A bounded eight-request public asset probe
+received1.48MB in8.577s (1.379Mbps including TLS/HTTP startup). These measurements
+support investigating the shared transport/generator path; they do not prove
+its cause or establish a calibrated bandwidth limit. No speculative game patch
+or additional image build was made.
+
+The owner's narrower request for simple shared-password friend access is
+complete: twelve separate `amigo01`–`amigo12` ordinary player accounts, each
+with100 simulated chapitas and isolated `test_protocol` verification. They use
+usernames instead of typing the longer protocol addresses. Normal desktop and
+Pixel5-emulated login/Práctica passed for the first and last accounts; all twelve
+roles/proof/terms/balances were independently read back. Credentials and the
+ownership manifest remain private outside Git, with the login-sheet pointer in
+the JSON receipt. No genuine SMTP delivery, administrator promotion or public
+signup bypass is claimed. The first final readback mistakenly required the
+unused legacy adult timestamp; the read-only predicate was corrected to match
+`User.declarations_complete?/1` (terms version and acceptance), without changing
+any account declarations or application code.
+
+The collector is off and its temporary run removed. The two fixture capability
+flags remain only under the explicit friend-access exception; the internal
+fixture game's ordinary modes remain closed. Normal Snake/platform game modes
+are open for the specifically requested staging testing window. No application
+rebuild or broad test cycle was needed to create these accounts.
+
+**P1 remains open.** PR60 stays draft; managed release state remains
+`awaiting_verification`/`known_good:false`. No confirm, main merge or full-release
+QA-readiness claim was made. The requested friend logins do not replace passing
+N12 evidence. Next obtain that unchanged proof from an adequate off-host
+generator, then perform the normal confirmation, retained-image cleanup and
+single-latest backup steps. Preserve the current pre-cutover backup meanwhile.
+On an interrupted unconfirmed release, normal `start` is ineligible; any needed
+same-image restart uses closed/drained gates and managed `activate` without
+selecting another candidate. Old binaries remain retention-only.

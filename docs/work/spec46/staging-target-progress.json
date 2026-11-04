@@ -1,0 +1,201 @@
+{
+  "schema": "spec46-staging-progress-v1",
+  "observed_at": "2026-11-04T21:18:09.493477+00:00",
+  "application_source": "7a9642fd0caa9e2b5b0253f0f916e2641621b55a",
+  "docker_image_id": "sha256:c954eb1b860194b36aa81c00194b1f7e4cedf3b23eef15ccca73d46e231c5ec1",
+  "schema_migration_count": 28,
+  "release_phase": "awaiting_verification",
+  "known_good": false,
+  "release_confirmation_performed": false,
+  "required_target_acceptance": "BLOCKED: both N12 attempts failed attachment",
+  "target_runs": [
+    {
+      "run_id": "50b5b124-785a-4ff6-bee6-84346a05a1e1",
+      "measurement_started_at": "2026-11-04T20:28:24.156Z",
+      "target_acceptance": "FAILED",
+      "failed_phase": "attach",
+      "actual_terminal_elapsed_ms": 300000,
+      "financial_invariants": "VERIFIED",
+      "owned_accounts_removed": 12,
+      "evidence": [
+        {
+          "private_evidence": "target-snake-baseline.json",
+          "sha256": "ca3957bb33bc6416da13bc2ce164a253671aaf79648fbd5d3e143e4c0bc6342f"
+        },
+        {
+          "private_evidence": "failed-baseline-invariants.json",
+          "sha256": "d9f1ae9bbc372f438d137974d8528c98c8856540f0b3af3fe69efd13f79ba87f"
+        },
+        {
+          "private_evidence": "failed-baseline-cleanup.json",
+          "sha256": "c1243ed09f3ee14fad75b8f5bdb1a468f4accfbdc0cfd4196eb17f5f782bdd88"
+        }
+      ]
+    },
+    {
+      "run_id": "7f0a923e-9468-4e7a-b1d8-987fdd0b58dc",
+      "measurement_started_at": "2026-11-04T20:59:11.433Z",
+      "target_acceptance": "FAILED",
+      "failed_phase": "attach",
+      "actual_terminal_elapsed_ms": 300000,
+      "financial_invariants": "VERIFIED",
+      "owned_accounts_removed": 12,
+      "evidence": [
+        {
+          "private_evidence": "target-snake-baseline-retry.json",
+          "sha256": "10c8d2ab847b77d7d6ab2090b9a87828bc8a72aa49ff3c67ec2e9cf42ee0d54a"
+        },
+        {
+          "private_evidence": "retry-baseline-invariants.json",
+          "sha256": "0c220204625e15e47968b4a2d3e96085dbc9025c4697e85a83edbba0179f3df5"
+        },
+        {
+          "private_evidence": "retry-baseline-cleanup.json",
+          "sha256": "c1243ed09f3ee14fad75b8f5bdb1a468f4accfbdc0cfd4196eb17f5f782bdd88"
+        }
+      ]
+    }
+  ],
+  "collector_off": true,
+  "temporary_run_removed": true,
+  "private_config_sha256": "6b658ead15da4fb327cb545cb61f4b5d47a657ccd36c73bb6dd0f9be482e1e0e",
+  "retained_fixture_gates": "explicit owner-approved twelve synthetic friend players only",
+  "internal_fixture_gameplay_closed": true,
+  "requested_friend_accounts": {
+    "created": 12,
+    "usernames": "amigo01 through amigo12",
+    "role": "player",
+    "proof": "test_protocol; no SMTP mailbox claim",
+    "test_chapitas_each": 100,
+    "reserved_minor_each": 0,
+    "ordinary_login_and_practice_verified": [
+      "amigo01",
+      "amigo12"
+    ],
+    "devices_used_by_private_script": [
+      "desktop Chromium",
+      "Pixel 5 emulation"
+    ],
+    "private_login_sheet": "/home/loldlm/.local/state/juegamuchachon/staging-friend-logins.txt",
+    "passwords_committed": false
+  },
+  "original_data_preservation": {
+    "ok": true,
+    "excluded_columns": [
+      "updated_at"
+    ],
+    "allowed_new_rows": "dedicated staging administrator and separately owned twelve friend players with their new sessions and simulated funding",
+    "tables": {
+      "users": {
+        "original_rows": 4,
+        "current_rows": 17,
+        "all_original_rows_preserved": true
+      },
+      "matches": {
+        "original_rows": 0,
+        "current_rows": 0,
+        "all_original_rows_preserved": true
+      },
+      "wallets": {
+        "original_rows": 2,
+        "current_rows": 14,
+        "all_original_rows_preserved": true
+      },
+      "users_tokens": {
+        "original_rows": 4,
+        "current_rows": 14,
+        "all_original_rows_preserved": true
+      },
+      "ledger_entries": {
+        "original_rows": 14,
+        "current_rows": 38,
+        "all_original_rows_preserved": true
+      },
+      "admin_credentials": {
+        "original_rows": 1,
+        "current_rows": 2,
+        "all_original_rows_preserved": true
+      },
+      "wallet_operations": {
+        "original_rows": 7,
+        "current_rows": 19,
+        "all_original_rows_preserved": true
+      },
+      "room_participations": {
+        "original_rows": 0,
+        "current_rows": 0,
+        "all_original_rows_preserved": true
+      },
+      "mock_transfer_receipts": {
+        "original_rows": 0,
+        "current_rows": 0,
+        "all_original_rows_preserved": true
+      }
+    }
+  },
+  "final_https_and_isolation_verifier": {
+    "private_evidence": "friend-final-verifier.json",
+    "sha256": "98406a7a94bd73d2ff51cde2de7e647ca673cb58e333b8acae9bdaec4319ec50"
+  },
+  "friend_readback": {
+    "private_evidence": "friend-final-readback.json",
+    "sha256": "9e39b93827e5426661149932c3acd3db3f1ab3bd35b8069701f2ca4a1fa2c665"
+  },
+  "friend_browser_readback": {
+    "private_evidence": "friend-browser-readback.json",
+    "sha256": "04e9c8a2dbed3e56d293db381d7841b654e5a9bd563074b0f853df68cfe8461d"
+  },
+  "network_probe": {
+    "schema": "bounded-public-asset-network-probe-v1",
+    "captured_at": "2026-11-04T21:12:54.067367+00:00",
+    "requests": 8,
+    "parallel_requests": 4,
+    "public_asset_only": true,
+    "cookies_sent": false,
+    "total_bytes": 1478896,
+    "elapsed_seconds": 8.577,
+    "aggregate_mbps": 1.3793835144476054,
+    "requests_summary": [
+      {
+        "bytes": 184862,
+        "elapsed_seconds": 8.565
+      },
+      {
+        "bytes": 184862,
+        "elapsed_seconds": 3.005
+      },
+      {
+        "bytes": 184862,
+        "elapsed_seconds": 3.227
+      },
+      {
+        "bytes": 184862,
+        "elapsed_seconds": 2.734
+      },
+      {
+        "bytes": 184862,
+        "elapsed_seconds": 2.016
+      },
+      {
+        "bytes": 184862,
+        "elapsed_seconds": 2.219
+      },
+      {
+        "bytes": 184862,
+        "elapsed_seconds": 2.129
+      },
+      {
+        "bytes": 184862,
+        "elapsed_seconds": 1.585
+      }
+    ],
+    "limitations": [
+      "Includes TLS/HTTP startup and remote serving; not a calibrated bandwidth benchmark or proof of live socket cause."
+    ]
+  },
+  "main_merge": false,
+  "smtp_enabled": false,
+  "broad_tests_or_application_rebuild_for_friend_accounts": false,
+  "limitation": "Transport congestion is a hypothesis. The low-cost login and practice checks do not close required target N12 or establish full release QA readiness.",
+  "friend_browser_script_sha256": "0248b1918a8b6cca1ddb3259b64c3c1da8dcfe898749a6224f04fd29d1de9ed2"
+}

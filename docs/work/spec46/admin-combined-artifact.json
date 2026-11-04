@@ -16,7 +16,7 @@
   "dependency_patch": "ecto3.14.3",
   "private_artifact_directory": "/home/loldlm/.codex/tmp/juegamuchachon-spec46/admin-combined-candidate-7a9642f",
   "actual_combined_preservation": "VERIFIED",
-  "staging_acceptance": "IN PROGRESS",
+  "staging_acceptance": "BLOCKED: N12 attachment failures; financial invariants and normal owned cleanup passed twice",
   "main_merge": false,
   "external_smtp": false,
   "actual_helper_revision": "4212b57b702af73655a2d3cf302cd2958111ae0f",
@@ -28,6 +28,15 @@
   "staging_initial_https_access": "VERIFIED",
   "staging_original_nine_table_rows_preserved": true,
   "staging_agent_normal_terms_totp": "VERIFIED",
-  "target_baseline_run_id": "50b5b124-785a-4ff6-bee6-84346a05a1e1",
-  "target_measurement_started_at": "2026-11-04T20:28:24.156Z"
+  "target_baseline_run_id": "7f0a923e-9468-4e7a-b1d8-987fdd0b58dc",
+  "target_measurement_started_at": "2026-11-04T20:59:11.433Z",
+  "target_baseline_attempts": [
+    "50b5b124-785a-4ff6-bee6-84346a05a1e1",
+    "7f0a923e-9468-4e7a-b1d8-987fdd0b58dc"
+  ],
+  "staging_known_good": false,
+  "collector_restored_off": true,
+  "requested_friend_accounts_created": 12,
+  "friend_access_checks": "VERIFIED; does not close required N12",
+  "target_progress": "staging-target-progress.json"
 }

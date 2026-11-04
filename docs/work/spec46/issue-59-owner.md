@@ -1,10 +1,8 @@
-# #59 owner review — concrete local candidate, target pending
+# #59 owner review — staging deployed, required N12 blocked
 
-Local assembly, the current client-response proof, independent integration and
-local P2 review closure passed. Real twelve-player staging acceptance is
-**NOT PERFORMED**; this is the only required Spec blocker and the PR stays draft
-pending the separate bounded target grant and actual target proof. No target
-action, production, external SMTP, cash, release or final merge occurred here.
+Current amended source7a/imagec954/schema28 is deployed under the owner's staging grant. Agent MFA and the separate requested friend-account access passed, while both real targetN12 attempts failed attachment. Their300s outcomes/accounting/owned cleanup passed. [Current target evidence and limits](staging-deployment.md) supersede this packet's old operational status. P1 remains open, PR60 stays draft and managed release confirmation has not occurred. No main merge/production/cash/SMTP is authorized.
+
+The remainder preserves the pre-amendment local990/f9 packet and its original source identities; it is historical local proof, not evidence of current target acceptance.
 
 The immutable candidate is source
 `990b8b202c27c5f95e7f3ff081d757fe41a610d8`, image
