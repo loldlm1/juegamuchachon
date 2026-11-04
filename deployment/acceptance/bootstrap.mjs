@@ -112,22 +112,26 @@ export async function openAdminAfterPassword(page){
   await page.locator('a[href="/users/settings"]').waitFor({state:'visible'});
   await page.goto('/admin');
 }
-export async function loginOwner({browser,access,state,localFixture=false,onPage=()=>{}}){
+export async function loginAdmin({browser,access,admin,localFixture=false,onPage=()=>{}}){
   let phase='password';const context=await actorContext(browser,access,{localFixture});
   try{
     const page=await context.newPage();onPage(page);await page.goto('/users/log-in');await waitConnected(page);
-    const form=page.locator('#login_form_password');await form.getByLabel('Usuario o correo',{exact:true}).fill(state.owner.email);
-    await form.getByLabel('Contraseña',{exact:true}).fill(state.owner.password);
-    await form.getByRole('button',{name:'Iniciar sesión',exact:true}).click();
-    await expect(page.locator('a[href="/users/settings"]')).toBeVisible();await page.goto('/admin');
+    const form=page.locator('#login_form_password');await form.getByLabel('Usuario o correo',{exact:true}).fill(admin.email);
+    await form.getByLabel('Contraseña',{exact:true}).fill(admin.password);
+    await openAdminAfterPassword(page);
     phase='mfa';await expect(page.getByRole('heading',{name:'Verificación de administración',exact:true})).toBeVisible();
-    if(Math.floor(Date.now()/30000)<=state.owner.lastStep)await delay((state.owner.lastStep+1)*30000-Date.now()+150);
+    if(Math.floor(Date.now()/30000)<=admin.lastStep)await delay((admin.lastStep+1)*30000-Date.now()+150);
     const time=Date.now(),step=Math.floor(time/30000);
-    await page.getByLabel('Código de Authenticator',{exact:true}).fill(totp(state.owner.secret,time));
+    await page.getByLabel('Código de Authenticator',{exact:true}).fill(totp(admin.secret,time));
     await page.getByRole('button',{name:'Verificar código',exact:true}).click();
-    await expect(page.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();state.owner.lastStep=step;
+    await expect(page.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();admin.lastStep=step;
     return {context,page};
-  }catch{await context.close();throw new Error(`acceptance_owner_${phase}_failed`);}
+  }catch{await context.close();throw new Error(`acceptance_admin_${phase}_failed`);}
+}
+// Compatibility for the historical owned acceptance fixtures.
+export async function loginOwner(options){
+  try{return await loginAdmin({...options,admin:options.state.owner});}
+  catch(error){throw new Error(error.message.replace('acceptance_admin_','acceptance_owner_'));}
 }
 export async function configure(page,{seats=2,rules='fixture-rules-short-v1',competition=true,practice=true}={}){
   if(!Number.isInteger(seats)||seats<2||seats>12||!['fixture-rules-v1','fixture-rules-short-v1'].includes(rules))throw new Error('invalid_policy_scope');

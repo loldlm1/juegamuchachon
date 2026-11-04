@@ -20,7 +20,7 @@ defmodule Juegamuchachon.OwnerBootstrapTest do
     :ok
   end
 
-  test "bootstrap reserves the sole configured owner without inventing consent or MFA" do
+  test "bootstrap reserves the configured owner without inventing consent or MFA" do
     assert {:ok, :created} = Admin.bootstrap_owner(@email, @password)
     user = Accounts.get_user_by_email(@email)
     assert user.role == :admin
@@ -54,11 +54,14 @@ defmodule Juegamuchachon.OwnerBootstrapTest do
     assert Repo.get!(User, user.id) == before
   end
 
-  test "a competing owner is preserved" do
+  test "other administrators survive configured-owner bootstrap" do
     other = user_fixture()
     assert {:ok, _} = Admin.promote_owner(other.email)
-    assert {:error, :owner_already_assigned} = Admin.bootstrap_owner(@email, @password)
-    refute Accounts.get_user_by_email(@email)
+    before = Repo.get!(User, other.id)
+    assert {:ok, :created} = Admin.bootstrap_owner(@email, @password)
+    assert {:ok, :unchanged} = Admin.bootstrap_owner(@email, @password)
+    assert Repo.get!(User, other.id) == before
+    assert Accounts.get_user_by_email(@email).role == :admin
   end
 
   test "repeated setup preserves changed password and sessions" do

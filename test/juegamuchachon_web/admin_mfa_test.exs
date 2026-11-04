@@ -29,7 +29,7 @@ defmodule JuegamuchachonWeb.AdminMFATest do
     assert html_response(response, 403) =~ "administración"
   end
 
-  test "promotion is explicit, requires confirmation and permits one owner only" do
+  test "promotion is explicit, requires confirmation and permits several administrators" do
     first = unconfirmed_user_fixture()
     assert first.role == :player
     assert Admin.promote_owner(first.email) == {:error, :unconfirmed}
@@ -39,8 +39,8 @@ defmodule JuegamuchachonWeb.AdminMFATest do
     assert {:ok, %{role: :admin}} = Admin.promote_owner(owner.email)
     assert {:ok, %{role: :admin}} = Admin.promote_owner(owner.email)
     other = user_fixture()
-    assert Admin.promote_owner(other.email) == {:error, :owner_already_assigned}
-    assert Repo.get!(Accounts.User, other.id).role == :player
+    assert {:ok, %{role: :admin}} = Admin.promote_owner(other.email)
+    assert Repo.get!(Accounts.User, other.id).role == :admin
     refute Repo.exists?(Credential)
   end
 
