@@ -1,0 +1,44 @@
+{
+  "environment": "staging",
+  "authorization": "Owner2026-11-04 deploy for QA, then approved multi-admin/staging-agent patch before cutover",
+  "observed_at": "2026-11-04T18:46:19.837911+00:00",
+  "phase": "old_release_active_closed; amended candidate not built or deployed",
+  "current_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+  "current_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+  "installed_contract_format": 3,
+  "schema_version_count": 22,
+  "original_users": 4,
+  "original_administrators": 1,
+  "closed_gate": {
+    "competition_enabled": false,
+    "practice_enabled": false,
+    "waiting": 0,
+    "nonterminal": 0,
+    "pending": 0,
+    "held": 0
+  },
+  "retirement_cleanup": {
+    "normal_operator": true,
+    "retired_source_removed": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+    "retired_remaining": 0,
+    "current_preserved": true,
+    "previous_preserved": true
+  },
+  "fresh_backup": {
+    "exit_code": 0,
+    "at": "2026-11-04T18:30:50+00:00",
+    "bytes": 58866,
+    "dump_sha256": "16c8dd497ab42c97ac6346ff0c85ca3154f6424b27385aa8c1645fa0fed4f189"
+  },
+  "configuration": {
+    "private_before_copy_retained": true,
+    "local_mode": "0600",
+    "sha256": "81063b670e1a1d21e724555005855dbf3b1701cb13911909c87714929d2a5876",
+    "keys_values_not_published": true
+  },
+  "private_evidence_directory": "/home/loldlm/.codex/tmp/juegamuchachon-spec46/staging-deploy-20261104",
+  "new_candidate_cutover": false,
+  "main_merge": false,
+  "production_or_cash": false,
+  "smtp_messages": 0
+}
