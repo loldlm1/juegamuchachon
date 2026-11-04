@@ -898,5 +898,602 @@
         "bytes": 1299
       }
     }
+  },
+  "later_narrow_both_renderer_failure": {
+    "helper_revision": "578a6a6dd427a02d79b112f7b3b6432df9439c51",
+    "private_adapter_sha256": "76575ac8583f8ae91b59cf616380f83737b7c9fbb63c80ac85a18edec69fe8e0",
+    "fixture_run_id": "d43386f0-da28-4e79-9294-736f41819726",
+    "game_run_id": "c9617791-43b6-4e38-b4b7-bf11be645461",
+    "kind": "local-actual-image-spec46-response-only",
+    "elapsed_seconds": 440.23,
+    "exit_code": 1,
+    "error": "attributable_visible_response_on_both_renderers_required",
+    "browser_errors": {
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_requests": 5,
+      "http_errors": 0
+    },
+    "request_abort_timing_cause": "UNPROVEN; capture after failed-gate context closure cannot assign cause",
+    "rendered_clients": [
+      {
+        "index": 0,
+        "response": {
+          "unavailable": false,
+          "attempts": 1,
+          "samples": 1,
+          "expired": 0,
+          "cancelled": 0,
+          "readbacks": 2,
+          "readback_errors": 0,
+          "readback_cpu_ms": 41.099999997764826,
+          "readback_max_ms": 32.79999999701977,
+          "denied": {
+            "bounded_or_pending": 0,
+            "not_unboosted": 0,
+            "not_accepted_false": 0,
+            "no_draw": 0,
+            "draw_not_caught_up": 3,
+            "not_visible": 0,
+            "baseline_pixels": 0
+          },
+          "readiness_reasons": {
+            "bounded_or_pending": 0,
+            "not_unboosted": 0,
+            "not_accepted_false": 0,
+            "no_draw": 0,
+            "draw_not_caught_up": 4,
+            "not_visible": 0,
+            "baseline_pixels": 0,
+            "not_eligible_mass_or_protection": 55,
+            "already_measured": 179,
+            "ready": 2
+          },
+          "pending": 0,
+          "caps": {
+            "events": 64,
+            "samples": 16,
+            "readbacks": 256,
+            "lifetime_ms": 5000
+          },
+          "qualification": "ordinary boost-on event; prior accepted and actually drawn false; matching topic/ref/sequence ACK; later own paid boost state without death/protection; actual own halo stroke and >=3 changed halo-color pixels on visible unobscured canvas; same browser clock; first observed JavaScript draw completion stamped before validation readback, not physical presentation; observer baseline readback and small Canvas classification wrappers can delay ordinary input/draw, and readback work is reported separately"
+        },
+        "response_histogram": {
+          "count": 1,
+          "mean_ms": 1033.300000000745,
+          "max_ms": 1033.300000000745,
+          "p95_upper_ms": 2000,
+          "bucket_upper_ms": [
+            0.05,
+            0.1,
+            0.25,
+            0.5,
+            1,
+            2,
+            5,
+            10,
+            20,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            2000,
+            5000,
+            10000,
+            60000,
+            null
+          ],
+          "bucket_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "activity": {
+          "score_gain_observations": 21,
+          "observed_net_score_gain": 23,
+          "prepaid_boost_observations": 15,
+          "boost_spend_observations": 11,
+          "observed_boost_score_decrease": 11,
+          "max_collision_loss": 3,
+          "max_collision_drop": 1,
+          "death_increments": 11,
+          "protection_observations": 140,
+          "collision_loss_observations": 8,
+          "collision_food_observations": 1632,
+          "max_score": 4,
+          "first_elapsed_ms": 4346,
+          "last_elapsed_ms": 299556
+        }
+      },
+      {
+        "index": 1,
+        "response": {
+          "unavailable": true,
+          "attempts": 0,
+          "samples": 0,
+          "expired": 0,
+          "cancelled": 0,
+          "readbacks": 0,
+          "readback_errors": 0,
+          "readback_cpu_ms": 0,
+          "readback_max_ms": 0,
+          "denied": {
+            "bounded_or_pending": 0,
+            "not_unboosted": 0,
+            "not_accepted_false": 0,
+            "no_draw": 0,
+            "draw_not_caught_up": 1,
+            "not_visible": 0,
+            "baseline_pixels": 0
+          },
+          "readiness_reasons": {
+            "bounded_or_pending": 0,
+            "not_unboosted": 0,
+            "not_accepted_false": 2,
+            "no_draw": 0,
+            "draw_not_caught_up": 12,
+            "not_visible": 0,
+            "baseline_pixels": 0,
+            "not_eligible_mass_or_protection": 229,
+            "already_measured": 0,
+            "ready": 2
+          },
+          "pending": 0,
+          "caps": {
+            "events": 64,
+            "samples": 16,
+            "readbacks": 256,
+            "lifetime_ms": 5000
+          },
+          "qualification": "ordinary boost-on event; prior accepted and actually drawn false; matching topic/ref/sequence ACK; later own paid boost state without death/protection; actual own halo stroke and >=3 changed halo-color pixels on visible unobscured canvas; same browser clock; first observed JavaScript draw completion stamped before validation readback, not physical presentation; observer baseline readback and small Canvas classification wrappers can delay ordinary input/draw, and readback work is reported separately"
+        },
+        "response_histogram": {
+          "count": 0,
+          "mean_ms": null,
+          "max_ms": null,
+          "p95_upper_ms": null,
+          "bucket_upper_ms": [
+            0.05,
+            0.1,
+            0.25,
+            0.5,
+            1,
+            2,
+            5,
+            10,
+            20,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            2000,
+            5000,
+            10000,
+            60000,
+            null
+          ],
+          "bucket_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "activity": {
+          "score_gain_observations": 29,
+          "observed_net_score_gain": 30,
+          "prepaid_boost_observations": 55,
+          "boost_spend_observations": 26,
+          "observed_boost_score_decrease": 26,
+          "max_collision_loss": 1,
+          "max_collision_drop": 0,
+          "death_increments": 18,
+          "protection_observations": 211,
+          "collision_loss_observations": 3,
+          "collision_food_observations": 1642,
+          "max_score": 4,
+          "first_elapsed_ms": 4167,
+          "last_elapsed_ms": 299429
+        }
+      }
+    ],
+    "plans": [
+      {
+        "attempts": 1,
+        "preparations": 1,
+        "limits": {
+          "attempts": 8,
+          "preparations": 16,
+          "prepare_ms": 1000,
+          "hold_ms": 4000,
+          "release_ms": 1000
+        },
+        "scope": "up to16 fixed-heading false preparation windows of1s, then up to8 real boost-on controls after strict observer readiness; retain heading through4s held boost and release at least1s between attempts; normal control transport continues, no new latency threshold or game authority"
+      },
+      {
+        "attempts": 1,
+        "preparations": 2,
+        "limits": {
+          "attempts": 8,
+          "preparations": 16,
+          "prepare_ms": 1000,
+          "hold_ms": 4000,
+          "release_ms": 1000
+        },
+        "scope": "up to16 fixed-heading false preparation windows of1s, then up to8 real boost-on controls after strict observer readiness; retain heading through4s held boost and release at least1s between attempts; normal control transport continues, no new latency threshold or game authority"
+      }
+    ],
+    "activity": {
+      "samples": 117,
+      "full_fresh_samples": 108,
+      "sample_interval_ms": 2000,
+      "freshness_ms": 1000,
+      "max_accepted_input_gap_ms": 2129.300000000745,
+      "max_terminal_input_gap_ms": 1052.5,
+      "active_span_min_ms": 291011.19999999925,
+      "qualification": "each player active input span>=285s after disclosed attachment; no accepted-input gap>5s; timestamped2s freshness/deltas retained; no FPS/latency target"
+    },
+    "subsequent_normal_cohort_cleanup": {
+      "failed_overall_run_remains_failed": true,
+      "task": "jm-spec46-d43386f0",
+      "run_id": "c9617791-43b6-4e38-b4b7-bf11be645461",
+      "pre": {
+        "users": 15,
+        "waiting": 0,
+        "nonterminal": 0,
+        "pending": 0,
+        "held": 0
+      },
+      "independent_terminal_financial_readback": {
+        "ok": true,
+        "contract": {
+          "game_release": "0.1.0",
+          "spawn_radius": 150,
+          "natural_per_player": 20,
+          "speed_per_second": 90,
+          "starter_length": 48,
+          "rules_version": "snake-configured-contact-rules-v1",
+          "camera": "own-follow-880",
+          "duration_ms": 300000,
+          "contact_version": "swept-head-body-v1",
+          "length_per_point": 4,
+          "fee_version": "snake-adaptive-fee-v1",
+          "entry_minor": 10000,
+          "collision_version": "boundary-retention-v1",
+          "payout_version": "snake-adaptive-v1",
+          "boost_speed_per_second": 150,
+          "boost_cost_mass": 1,
+          "adapter": "snake-configured-contact-v1",
+          "arena_scale": "area-per-starting-player-v1",
+          "max_players": 12,
+          "precision_minor": 100,
+          "min_players": 2,
+          "fee_basis_points": 1500,
+          "return_grid_step": 18,
+          "food_radius": 3,
+          "natural_per_player_second": 1,
+          "protection_ms": 2000,
+          "contact_radius": 14,
+          "game_key": "snake-primitive",
+          "tie_order": "saved-user-id-ascending-v1",
+          "head_contact_radius": 16,
+          "snapshot_ms": 100,
+          "head_radius": 8,
+          "arena_radius": 400,
+          "turn_milliradians_per_second": 3000,
+          "return_sample_step": 4.5,
+          "boost_quantum_ms": 250,
+          "tick_ms": 50
+        },
+        "outcome": {
+          "elapsed_ms": 300000,
+          "payout_version": "snake-adaptive-v1",
+          "players": [
+            {
+              "rank": 1,
+              "score": 5,
+              "user_id": 24
+            },
+            {
+              "rank": 2,
+              "score": 4,
+              "user_id": 25
+            },
+            {
+              "rank": 2,
+              "score": 4,
+              "user_id": 27
+            },
+            {
+              "rank": 4,
+              "score": 2,
+              "user_id": 16
+            },
+            {
+              "rank": 4,
+              "score": 2,
+              "user_id": 19
+            },
+            {
+              "rank": 4,
+              "score": 2,
+              "user_id": 20
+            },
+            {
+              "rank": 4,
+              "score": 2,
+              "user_id": 23
+            },
+            {
+              "rank": 8,
+              "score": 1,
+              "user_id": 18
+            },
+            {
+              "rank": 8,
+              "score": 1,
+              "user_id": 21
+            },
+            {
+              "rank": 8,
+              "score": 1,
+              "user_id": 22
+            },
+            {
+              "rank": 8,
+              "score": 1,
+              "user_id": 26
+            },
+            {
+              "rank": 12,
+              "score": 0,
+              "user_id": 17
+            }
+          ],
+          "rules_version": "snake-configured-contact-rules-v1",
+          "version": 1
+        },
+        "commits": 12,
+        "house_minor": 18000,
+        "incoming_minor": 0,
+        "players": [
+          {
+            "user_id": 16,
+            "available_minor": 9925,
+            "net_minor": -75,
+            "prize_minor": 9925,
+            "join_operation_id": "c65529ca-8452-4c47-b642-065115f5b03a",
+            "commit_operation_id": "9829868a-6d7c-4985-97d2-8322c368c4c2",
+            "settlement_operation_id": "b71c51c0-6322-4c4f-a5af-1e531c9d9cac"
+          },
+          {
+            "user_id": 17,
+            "available_minor": 2500,
+            "net_minor": -7500,
+            "prize_minor": 2500,
+            "join_operation_id": "72f7ef48-ae1d-462e-a674-37345dae6f6f",
+            "commit_operation_id": "324b005a-3110-4c00-8955-b3d2799c071d",
+            "settlement_operation_id": "3882b2a2-8ec6-41d8-8802-ba6dcac0c437"
+          },
+          {
+            "user_id": 18,
+            "available_minor": 5625,
+            "net_minor": -4375,
+            "prize_minor": 5625,
+            "join_operation_id": "f8d26343-5a02-4a64-a1ac-21e28e8bfee1",
+            "commit_operation_id": "129be4de-dc7a-418e-bc70-e6bc51dc89b9",
+            "settlement_operation_id": "7942a0bc-0555-4181-b495-6a66c1a016d8"
+          },
+          {
+            "user_id": 19,
+            "available_minor": 9925,
+            "net_minor": -75,
+            "prize_minor": 9925,
+            "join_operation_id": "afe448a8-1ed5-4930-b4a6-6f5bff501a7e",
+            "commit_operation_id": "a479bbdc-92dc-49ea-b6f2-f04a9545db64",
+            "settlement_operation_id": "febabfd6-671b-4148-8d2d-43cc072fae3d"
+          },
+          {
+            "user_id": 20,
+            "available_minor": 9925,
+            "net_minor": -75,
+            "prize_minor": 9925,
+            "join_operation_id": "c4c5d682-1564-47c1-b58f-dfdf0665cc8a",
+            "commit_operation_id": "3fe844c3-6901-47e8-8765-aee6b6ea5c90",
+            "settlement_operation_id": "d09da035-e582-42a0-ae4c-674c0458e174"
+          },
+          {
+            "user_id": 21,
+            "available_minor": 5625,
+            "net_minor": -4375,
+            "prize_minor": 5625,
+            "join_operation_id": "71897481-8ea0-41a3-b6cd-2b59ad51cadf",
+            "commit_operation_id": "587170e0-651e-4895-876c-94b248dc8697",
+            "settlement_operation_id": "1e212bdd-5190-45a9-baa5-f75e82fb6d48"
+          },
+          {
+            "user_id": 22,
+            "available_minor": 5625,
+            "net_minor": -4375,
+            "prize_minor": 5625,
+            "join_operation_id": "3caff749-b51e-4a0d-9d84-32d8a0df4bee",
+            "commit_operation_id": "b3c07d78-c2b2-468a-a879-39d234769e9c",
+            "settlement_operation_id": "3d75385a-6212-41b4-a18d-3f9e831f18e2"
+          },
+          {
+            "user_id": 23,
+            "available_minor": 9925,
+            "net_minor": -75,
+            "prize_minor": 9925,
+            "join_operation_id": "85d0ed6a-d43f-4221-b3e6-35dab759628e",
+            "commit_operation_id": "6eeab346-460e-4bfb-8cfb-f233352d1ee8",
+            "settlement_operation_id": "a44f58d3-90b6-4c9f-8382-17787d1ac62f"
+          },
+          {
+            "user_id": 24,
+            "available_minor": 13000,
+            "net_minor": 3000,
+            "prize_minor": 13000,
+            "join_operation_id": "538fbffb-0c64-4374-9626-1f459514faa2",
+            "commit_operation_id": "7b4fc059-3d84-433c-aea6-ce7aa7ab283a",
+            "settlement_operation_id": "6a68419e-2381-4733-803b-ba8051bc37de"
+          },
+          {
+            "user_id": 25,
+            "available_minor": 12150,
+            "net_minor": 2150,
+            "prize_minor": 12150,
+            "join_operation_id": "38bcb6e8-ce04-4ee3-920d-04be73d586b7",
+            "commit_operation_id": "bd2130fb-e43b-4d7f-b476-4d19960d8cc4",
+            "settlement_operation_id": "bd5ef1d3-cc2d-484d-abb5-cd32c6c6b4c5"
+          },
+          {
+            "user_id": 26,
+            "available_minor": 5625,
+            "net_minor": -4375,
+            "prize_minor": 5625,
+            "join_operation_id": "49e43f26-d913-48cc-91b2-84f50e7cc2de",
+            "commit_operation_id": "07b91a44-722d-4f32-8c18-d1a266cbd55d",
+            "settlement_operation_id": "e05cc20f-1bdc-4e91-89e1-57c7066fb463"
+          },
+          {
+            "user_id": 27,
+            "available_minor": 12150,
+            "net_minor": 2150,
+            "prize_minor": 12150,
+            "join_operation_id": "41744663-adf5-466d-9645-bd24f6a44a96",
+            "commit_operation_id": "e041893a-a375-4c18-bb0d-c359d8738a96",
+            "settlement_operation_id": "e3b8f001-3969-445a-8ad9-cce974dffe73"
+          }
+        ],
+        "pot_minor": 0,
+        "reserved_minor": 0,
+        "settlements": 12,
+        "match_id": "79fcce7a-ec9d-4485-bab6-4597dbab07e3",
+        "gross_minor": 120000,
+        "operation_ids": [
+          "07b91a44-722d-4f32-8c18-d1a266cbd55d",
+          "0b7164af-e0ab-4ed4-a167-cfffa4a33a5e",
+          "129be4de-dc7a-418e-bc70-e6bc51dc89b9",
+          "16266c9b-9d38-4e24-922c-63bc7e956805",
+          "1e212bdd-5190-45a9-baa5-f75e82fb6d48",
+          "21a9389b-acfe-46db-bd01-9518862e478e",
+          "324b005a-3110-4c00-8955-b3d2799c071d",
+          "3882b2a2-8ec6-41d8-8802-ba6dcac0c437",
+          "38bcb6e8-ce04-4ee3-920d-04be73d586b7",
+          "3caff749-b51e-4a0d-9d84-32d8a0df4bee",
+          "3d75385a-6212-41b4-a18d-3f9e831f18e2",
+          "3fe844c3-6901-47e8-8765-aee6b6ea5c90",
+          "4106b3e1-0ce4-4dfe-ac25-56a885c4955c",
+          "41744663-adf5-466d-9645-bd24f6a44a96",
+          "49e43f26-d913-48cc-91b2-84f50e7cc2de",
+          "538fbffb-0c64-4374-9626-1f459514faa2",
+          "587170e0-651e-4895-876c-94b248dc8697",
+          "6a68419e-2381-4733-803b-ba8051bc37de",
+          "6eeab346-460e-4bfb-8cfb-f233352d1ee8",
+          "71897481-8ea0-41a3-b6cd-2b59ad51cadf",
+          "72f7ef48-ae1d-462e-a674-37345dae6f6f",
+          "7942a0bc-0555-4181-b495-6a66c1a016d8",
+          "7b4fc059-3d84-433c-aea6-ce7aa7ab283a",
+          "85d0ed6a-d43f-4221-b3e6-35dab759628e",
+          "87f66c37-9038-4bd9-a94d-7f652134130c",
+          "9829868a-6d7c-4985-97d2-8322c368c4c2",
+          "9836657a-87e9-4186-b8db-311cfc349083",
+          "a44f58d3-90b6-4c9f-8382-17787d1ac62f",
+          "a479bbdc-92dc-49ea-b6f2-f04a9545db64",
+          "afe448a8-1ed5-4930-b4a6-6f5bff501a7e",
+          "b3c07d78-c2b2-468a-a879-39d234769e9c",
+          "b71c51c0-6322-4c4f-a5af-1e531c9d9cac",
+          "b81cdd75-12d3-4f83-8d08-c3b982a0be1b",
+          "ba272f6a-5821-4ca7-9e5a-ba172947ce86",
+          "bd2130fb-e43b-4d7f-b476-4d19960d8cc4",
+          "bd5ef1d3-cc2d-484d-abb5-cd32c6c6b4c5",
+          "c4c5d682-1564-47c1-b58f-dfdf0665cc8a",
+          "c65529ca-8452-4c47-b642-065115f5b03a",
+          "d09da035-e582-42a0-ae4c-674c0458e174",
+          "d8f2b556-c81d-4690-a919-cbf23cec6093",
+          "e041893a-a375-4c18-bb0d-c359d8738a96",
+          "e05cc20f-1bdc-4e91-89e1-57c7066fb463",
+          "e3b8f001-3969-445a-8ad9-cce974dffe73",
+          "e9efbada-ee45-4662-a8d7-95d276aabf58",
+          "f2fbe74a-2601-4e55-8361-d5f6c9300894",
+          "f8d26343-5a02-4a64-a1ac-21e28e8bfee1",
+          "fae1b213-ccaa-484f-b3a7-a3c685b4d089",
+          "febabfd6-671b-4148-8d2d-43cc072fae3d"
+        ],
+        "pool_minor": 102000
+      },
+      "snake_cleanup": {
+        "ok": true,
+        "removed_accounts": 12
+      },
+      "post": {
+        "users": 3,
+        "waiting": 0,
+        "nonterminal": 0,
+        "pending": 0,
+        "held": 0
+      },
+      "cohort_scoped_cleanup": true,
+      "original_fixture_retained": true,
+      "remaining_users_are_original_owned_actors": true
+    },
+    "original_failure_remains_failed": true,
+    "private_receipts": {
+      "actual-rehearsal.json": {
+        "sha256": "72c8c79db7e04ac2f9af80f67b8d088ac4efb38cbd028f40ccfaad1d62b0f4bb",
+        "bytes": 2375
+      },
+      "actual-rehearsal.json.baseline.json": {
+        "sha256": "8552fd9df91a2221e6d39055ba8d22fcb25f5c40e5fb0436c5ca606aae2b4beb",
+        "bytes": 499261
+      },
+      "actual-rehearsal.json.host.jsonl": {
+        "sha256": "5e96272ffe17383234aa7c31c0cba4a28b8c30375823e7e6a23d2dc0d43e917c",
+        "bytes": 1950138
+      },
+      "failed-recovery-readback.json": {
+        "sha256": "a8f316b222cccc51afc30742efeebd580426fd552bf7cfcdafd22079677b2204",
+        "bytes": 9783
+      },
+      "actual-rehearsal.log": {
+        "sha256": "ac501b6c77101e9da47d1cb8429aaaad94a3f47ecb6cf7e5463faecf06a60048",
+        "bytes": 63940
+      }
+    }
   }
 }

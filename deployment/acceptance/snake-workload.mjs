@@ -32,6 +32,11 @@ export function runSnakeAttachments(pages,attach,recordFailure=()=>{}){
   }
  }));
 }
+export async function dispatchSnakeTouch(cdp,state,stick,button,intent){
+ const points=[{id:1,x:stick.x+stick.width/2+Math.cos(intent.angle)*25,y:stick.y+stick.height/2+Math.sin(intent.angle)*25}];if(intent.boost)points.push({id:2,x:button.x+button.width/2,y:button.y+button.height/2});
+ if(state.touching&&state.boost&&!intent.boost){await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});state.touching=false;}
+ await cdp.send('Input.dispatchTouchEvent',{type:!state.touching||(!state.boost&&intent.boost)?'touchStart':'touchMove',touchPoints:points});state.touching=true;state.boost=intent.boost;
+}
 export function captureReady(text,runId,revision,image){
  if(typeof text!=='string'||text.length>1048576)return false;
  try{const lines=text.trim().split('\n');if(lines.length<2)return false;const h=JSON.parse(lines[0]),s=JSON.parse(lines[1]);
@@ -94,7 +99,7 @@ export async function runSnakeBaseline({browser,manifest,operator,localFixture=f
   },detail=>{report.attachment_failure=detail.public;onPrivateFailure(detail.private);});
   report.attached_at=new Date().toISOString();report.attachment_gap_ms=Date.parse(report.attached_at)-Date.parse(report.measured_started_at);
   report.renderers=[];for(let index=0;index<2;index++)report.renderers.push(await pages[index].evaluate(()=>{const c=document.querySelector('#game-canvas'),b=c.getBoundingClientRect();const gl=document.createElement('canvas').getContext('webgl');return {viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},user_agent:navigator.userAgent,visibility:document.visibilityState,canvas_intersects_viewport:b.bottom>0&&b.top<innerHeight,gpu:gl?.getParameter(gl.RENDERER),touch_points:navigator.maxTouchPoints};}));
-  phase='active_game';let boost=[false,false],touching=false;let nextSample=0,previousAcks=Array(12).fill(0);
+  phase='active_game';let boost=[false,false];const touch={touching:false,boost:false};let nextSample=0,previousAcks=Array(12).fill(0);
   const deadline=performance.now()+325000;
   while(performance.now()<deadline){
    const tick=performance.now();const states=await Promise.all(pages.slice(0,2).map((p,index)=>p.evaluate(i=>window.__snakeProbe.intent(i),index)));
@@ -110,8 +115,7 @@ export async function runSnakeBaseline({browser,manifest,operator,localFixture=f
     // strictly observed accepted/drawn false baseline.
     if(index===0){if(intent.boost!==boost[0]){await page.keyboard[intent.boost?'down':'up']('Space');boost[0]=intent.boost;}const box=await page.locator('#game-canvas').boundingBox();await page.mouse.move(box.x+box.width/2+Math.cos(intent.angle)*box.width*.35,box.y+box.height/2+Math.sin(intent.angle)*box.height*.35);}
     else{
-     const stick=await page.locator('#snake-joystick').boundingBox(),button=await page.locator('#snake-boost').boundingBox();const points=[{id:1,x:stick.x+stick.width/2+Math.cos(intent.angle)*25,y:stick.y+stick.height/2+Math.sin(intent.angle)*25}];if(intent.boost)points.push({id:2,x:button.x+button.width/2,y:button.y+button.height/2});
-     await cdp[1].send('Input.dispatchTouchEvent',{type:!touching||(!boost[1]&&intent.boost)?'touchStart':boost[1]&&!intent.boost?'touchEnd':'touchMove',touchPoints:points});touching=true;boost[1]=intent.boost;
+     const stick=await page.locator('#snake-joystick').boundingBox(),button=await page.locator('#snake-boost').boundingBox();await dispatchSnakeTouch(cdp[1],touch,stick,button,intent);
     }
    }
    if(tick>=nextSample){const at=Date.now(),clients=await Promise.all(pages.map(p=>p.evaluate(()=>window.__snakeProbe.report())));report.observations.push({generator:generatorChildren(),at:new Date(at).toISOString(),observation_duration_ms:Date.now()-at,players:clients.map((c,index)=>({index,acked:c.acked,ack_delta:c.acked-previousAcks[index],last_ack_age_ms:c.last_ack_age_ms,elapsed_ms:c.last_state_elapsed_ms,status:c.terminal})),active_clients:clients.filter(c=>c.terminal==='running').length,fresh_clients:clients.filter(c=>c.last_ack_age_ms!==null&&c.last_ack_age_ms<=1000).length});previousAcks=clients.map(c=>c.acked);nextSample=tick+2000;reportProgress({phase:'active_game',elapsed_ms:states[0]?.elapsed_ms,clients:clients.filter(c=>c.terminal==='running').length,response_samples:clients.slice(0,2).map(c=>c.input_to_visible_response.samples),probe_attempts:probes.map(p=>p.report().attempts),readiness_reasons:clients.slice(0,2).map(c=>c.input_to_visible_response.readiness_reasons)});}

@@ -136,3 +136,25 @@ RED8 failures→GREEN11 combined tests,100% helper line/branch/function coverage
 The sink requires a real current-owner0700 directory, uses exclusive `wx`, sets
 the new descriptor0600 and closes it. Existing files/symlinks remain unchanged;
 the original attachment error remains primary if storage fails.
+
+The first narrow same-image response run at578 then **FAILED440.23s** the
+unchanged both-renderer gate: desktop qualified1 sample; phone0 with its actual
+edge denied `draw_not_caught_up`. All12 sustained activity and finite terminal
+conditions passed. Phone had only one planned held probe but55 paid boost
+observations/26 spend observations across the match. The failed receipt also
+retains5 failed requests; whether failure cleanup aborted them is **UNPROVEN**,
+so this is not reported as a zero-browser-error pass. Exact terminal reader and
+ordinary cohort cleanup again passed15→3, all held/pending/waiting/nonterminal0.
+
+A faithful pinned-Chromium native-touch trajectory using the actual production
+controls and renderer produced actual **RED**: after ending with the supposedly
+remaining joystick contact, the boost button still reported `aria-pressed=true`
+instead of false. The smallest off-host actuator correction ends all contacts
+with an empty touch-end, then restarts the continuing joystick contact. It adds
+the boost contact to an already active joystick without restarting it on boost-on.
+Actual **GREEN1** now proves first paid own-halo response, real boost release and
+false wire input, continued steering, second boost with a distinct false baseline
+and second actual own-canvas response, then release. Application controls,
+mechanics, financial/resource limits and the strict response predicate are
+unchanged. This fixes a demonstrated driver release bug; prior failed runs stay
+failed and another current same-game two-renderer proof remains required.
