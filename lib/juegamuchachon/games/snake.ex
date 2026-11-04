@@ -1,7 +1,7 @@
 defmodule Juegamuchachon.Games.Snake do
   @moduledoc "Authoritative bounded snake motion and prepaid earned-mass boost under saved rules."
   @behaviour Juegamuchachon.Games.Adapter
-  alias Juegamuchachon.Games.{SnakeProfile, SnakeComeback}
+  alias Juegamuchachon.Games.{SnakeProfile, SnakeComeback, SnakeSteering}
   @pi :math.pi()
   @food_cell_size 32
 
@@ -191,8 +191,6 @@ defmodule Juegamuchachon.Games.Snake do
 
   defp step(state, tick) do
     c = state.contract
-    turn = c["turn_milliradians_per_second"] * c["tick_ms"] / 1_000_000
-
     before = state.players
 
     moved =
@@ -203,6 +201,7 @@ defmodule Juegamuchachon.Games.Snake do
             else: boost_step(p, c, state.started + tick * c["tick_ms"])
 
         speed = if p.boosting, do: c["boost_speed_per_second"], else: c["speed_per_second"]
+        turn = SnakeSteering.turn_per_step(c, p.score, speed)
         distance = speed * c["tick_ms"] / 1000
         diff = :math.atan2(:math.sin(p.target - p.angle), :math.cos(p.target - p.angle))
         angle = p.angle + min(turn, max(-turn, diff))
