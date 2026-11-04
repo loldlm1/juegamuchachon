@@ -55,3 +55,21 @@ JSON are private0700/0600 under
 Root will supply the newly built accepted auth+Ecto3.14.3 manifest. This worker
 will run the single combined preservation rehearsal after actual artifact and
 operator checks are available; required targetN12 remains root-owned afterward.
+
+## First actual-image attempt and focused harness correction
+
+Actual immutable image7a9642f/c954eb1 completed old59023 public account/MFA,
+two real10s fixture games, exact28 migration, old authority/session/data
+preservation and accepted whole/fractional financial replay. The new agent
+phase then failed at helper6c78af5 line102:64: it incorrectly awaited
+LiveView connectivity on the successfully loaded `/users/onboarding` page.
+The actual router serves that URL through `OwnerOnboardingController` HTML.
+This is a concrete harness wait error; no application failure is established.
+
+First attempt actually exited1 after234.502s; its distinct
+`actual-combined-rehearsal.json`, execution/log and source identity remain
+private under the existing evidence directory. Owned resource cleanup passed.
+The focused correction waits for the actual `#owner_onboarding_form` instead
+of a nonexistent LiveView root. Node syntax passes; a new contiguous combined
+actual-image run is required before any preservation/admission PASS. No app,
+dependency, schema, budget or timeout changes and no new image/backend rerun.

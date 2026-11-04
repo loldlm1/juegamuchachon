@@ -99,7 +99,7 @@ async function createLocalAgent(ownerId){
     await page.goto('/users/log-in');await waitConnected(page);const form=page.locator('#login_form_password');
     await form.getByLabel('Usuario o correo',{exact:true}).fill(agent.email);await form.getByLabel('Contraseña',{exact:true}).fill(agent.password);
     const [response]=await Promise.all([page.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname==='/users/log-in'),form.getByRole('button',{name:'Iniciar sesión',exact:true}).click()]);must(response.status()===302,'normal_agent_password');
-    await expect(page).toHaveURL(/\/users\/onboarding$/);await waitConnected(page);
+    await expect(page).toHaveURL(/\/users\/onboarding$/);await expect(page.locator('#owner_onboarding_form')).toBeVisible();
     await expect(page.getByLabel('Acepto los términos',{exact:true})).not.toBeChecked();await page.getByLabel('Acepto los términos',{exact:true}).check();await page.getByRole('button',{name:'Aceptar términos',exact:true}).click();
     await expect(page).toHaveURL(/\/admin\/mfa\/enroll$/);await page.goto('/admin');await expect(page).toHaveURL(/\/admin\/mfa\/enroll$/);
     Object.assign(agent,await enroll(page));must(agent.secret!==bundle.state.owner.secret,'independent_agent_authenticator');
