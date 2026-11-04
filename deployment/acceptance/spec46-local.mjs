@@ -71,7 +71,7 @@ async function browserHTTP(page,path,form){
   if(response){const initial=await response;return {...followed,status:initial.status(),location:initial.headers().location};}
   return followed;
 }
-async function fund(page){await page.goto('/saldo');await waitConnected(page);await page.locator('#recharge-amount').fill('100');const [request]=await Promise.all([page.waitForRequest(r=>r.method()==='POST'&&new URL(r.url()).pathname==='/saldo/recargas'),page.getByRole('button',{name:'Recarga simulada gratuita',exact:true}).click()]);const id=new URLSearchParams(request.postData()||'').get('recharge[operation_id]');must(id,'recharge_identity_missing');await expect(page.locator('#available-balance')).toHaveText('100 chapitas');return id;}
+async function fund(page,amount='100'){await page.goto('/saldo');await waitConnected(page);await page.locator('#recharge-amount').fill(amount);const [request]=await Promise.all([page.waitForRequest(r=>r.method()==='POST'&&new URL(r.url()).pathname==='/saldo/recargas'),page.getByRole('button',{name:'Recarga simulada gratuita',exact:true}).click()]);const id=new URLSearchParams(request.postData()||'').get('recharge[operation_id]');must(id,'recharge_identity_missing');await expect.poll(()=>rows('wallet_operations').find(o=>o.id===id)?.status).toBe('completed');if(amount==='100')await expect(page.locator('#available-balance')).toHaveText('100 chapitas');return id;}
 async function playFixture(fractional=false){const opened=fractional?evalRelease(`{:ok,r}=Juegamuchachon.Rooms.open_fixture_room(); %{room_id: r.id}`):operator('verify_open');const [one,two]=bundle.pages.slice(1);for(const page of [one,two]){await page.goto('/salas/'+opened.room_id);await waitConnected(page);await page.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();}await expect(one.locator('#open-game')).toBeVisible();const path=await one.locator('#open-game').getAttribute('href');await one.goto(path);await expect(one.locator('#authoritative-game')).toHaveAttribute('data-status','running');await one.locator('#game-right').click();await expect(one.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');await one.goto(path+'/resultado');await expect(one.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:90000});return path.split('/').at(-1);}
 async function configureSnake(owner){await owner.goto('/admin/salas/configuracion?game=snake-primitive');await owner.locator('#room-count').fill('2');await owner.locator('#maximum-players').fill('2');await owner.locator('#future-entry').fill('10');await owner.locator('#future-fee').fill('15');await owner.locator('#future-duration').fill('30');await owner.getByRole('button',{name:'Guardar para nuevas ofertas',exact:true}).click();await owner.locator('#competition-enabled').check();await owner.locator('#practice-enabled').uncheck();await owner.getByRole('button',{name:'Guardar disponibilidad',exact:true}).click();await owner.locator('#platform-competition-enabled').check();await owner.locator('#platform-practice-enabled').uncheck();await owner.getByRole('button',{name:'Guardar puerta de la plataforma',exact:true}).click();}
 try {
@@ -107,33 +107,43 @@ try {
   const fractionalMatch=await playFixture(true);
   const fractional=rows('matches').find(m=>m.id===fractionalMatch);
   must(fractional.financial_receipt.entry_minor===1034&&fractional.financial_receipt.fee_minor===315,'fractional_fixture_terms');
+  // This original public predecessor operation remains replayable after new
+  // recharge input becomes whole-only; the exact identity is the exception.
+  const fractionalCredit=await fund(player,'12,34');
+  must(rows('wallet_operations').find(o=>o.id===fractionalCredit)?.amount_minor===1234,'fractional_recharge_amount');
   // Close through the predecessor's ordinary owner/MFA workflow before stopping.
   await configure(owner,{competition:false,practice:false});
-  const before=snapshot(),beforeRooms=rows('rooms');
+  const before=snapshot(),beforeRooms=rows('rooms'),beforeSettings=rows('room_settings');
   must(before.matches.every(m=>['settled','refunded'].includes(m.status)),'terminal_cutover');
-  report.measurements.predecessor={schema_versions:22,accounts_sha256:fingerprint(accounts(before)),financial_sha256:fingerprint(financial(before)),fixture_match:oldMatch,fractional_match:fractionalMatch,fractional_entry_minor:1034,fractional_fee_minor:315};
+  report.measurements.predecessor={schema_versions:22,accounts_sha256:fingerprint(accounts(before)),financial_sha256:fingerprint(financial(before)),fixture_match:oldMatch,fractional_match:fractionalMatch,fractional_entry_minor:1034,fractional_fee_minor:315,fractional_recharge_minor:1234};
   mark('new_repo_only_migration');stop();migrate(next);
   const migrated=snapshot();
   for(const [table,oldRows] of Object.entries(before)){
     for(const row of oldRows){const after=migrated[table].find(r=>r.id===row.id);must(after&&Object.keys(row).every(k=>fingerprint(after[k])===fingerprint(row[k])),'original_columns_changed');}
   }
   for(const row of beforeRooms){const after=rows('rooms').find(r=>r.id===row.id);must(after&&Object.keys(row).every(k=>fingerprint(after[k])===fingerprint(row[k])),'original_room_changed');}
+  must(fingerprint(rows('room_settings'))===fingerprint(beforeSettings),'original_global_settings_changed');
+  const fixtureSettings=rows('game_room_settings').find(s=>s.game_key==='internal-integration'),originalSettings=beforeSettings.find(s=>s.id===1);
+  must(fixtureSettings&&originalSettings&&fixtureSettings.gate_id===1&&fixtureSettings.duration_seconds===10&&['max_active_rooms','practice_enabled','competition_enabled','min_players','max_players','entry_minor','fee_basis_points','fee_version','rules_version','inserted_at','updated_at'].every(key=>fingerprint(fixtureSettings[key])===fingerprint(originalSettings[key])),'game_settings_backfill_changed');
   must(versions().length===27,'new_schema');
-  report.measurements.migration={versions:27,original_account_and_financial_columns_exact:true,room_columns_exact:true,game_settings_backfilled:true};
+  report.measurements.migration={versions:27,original_account_and_financial_columns_exact:true,room_columns_exact:true,original_global_settings_columns_exact:true,game_settings_backfilled:true};
   mark('new_preserved_auth_mfa_financial_replay');await start(next);
   await owner.goto('/admin');await expect(owner.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();
   await player.goto('/partidas/'+oldMatch+'/resultado');await expect(player.locator('#match-result')).toHaveAttribute('data-status','settled');
   await player.goto('/partidas/'+fractionalMatch+'/resultado');await expect(player.locator('#match-entry')).toHaveText('10,34 chapitas');
   await player.goto('/saldo');const csrf=await player.locator('meta[name="csrf-token"]').getAttribute('content');
   const replayBefore=snapshot();
-  const replay=await browserHTTP(player,'/saldo/recargas',{_csrf_token:csrf,'recharge[operation_id]':credit,'recharge[amount]':'100'});
-  must(replay.status===302&&fingerprint(financial(replayBefore))===fingerprint(financial(snapshot())),'accepted_identity_replay_changed');
+  for(const [id,amount] of [[credit,'100'],[fractionalCredit,'12,34']]){
+    const replay=await browserHTTP(player,'/saldo/recargas',{_csrf_token:csrf,'recharge[operation_id]':id,'recharge[amount]':amount});
+    must(replay.status===302&&replay.path==='/saldo'&&replay.body.includes('Recarga simulada completada.'),'original_identity_replay_not_accepted');
+    must(fingerprint(financial(replayBefore))===fingerprint(financial(snapshot())),'accepted_identity_replay_changed');
+  }
   // Existing authenticator enrollment and recovery facts remain byte-identical.
   must(fingerprint(rows('admin_credentials'))===fingerprint(before.admin_credentials),'mfa_state_changed');
   const fresh=await browser.newContext({baseURL:origin,ignoreHTTPSErrors:true});const fp=await fresh.newPage();
   await fp.goto('/users/log-in');await waitConnected(fp);const form=fp.locator('#login_form_password');await form.getByLabel('Usuario o correo',{exact:true}).fill(bundle.state.actors[0].email);await form.getByLabel('Contraseña',{exact:true}).fill(bundle.state.actors[0].password);await form.getByRole('button',{name:'Iniciar sesión',exact:true}).click();await expect(fp.locator('a[href="/users/settings"]')).toBeVisible();await fp.goto('/admin');await expect(fp).toHaveURL(/\/admin\/mfa\/challenge$/);
   const step=rows('admin_credentials')[0].last_totp_step;await delay(Math.max(0,(step+1)*30000-Date.now()+150));await fp.getByLabel('Código de Authenticator',{exact:true}).fill(totp(bundle.state.owner.secret));await fp.getByRole('button',{name:'Verificar código',exact:true}).click();await expect(fp.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();await fresh.close();
-  report.measurements.auth_replay={retained_signed_sessions:3,original_password_and_authenticator:true,recovery_ciphertext_preserved:true,original_recharge_identity_replayed_once:true,old_fixture_result_readable:true,fractional_fixture_terms_and_receipt_preserved:true};
+  report.measurements.auth_replay={retained_signed_sessions:3,original_password_and_authenticator:true,recovery_ciphertext_preserved:true,original_recharge_identity_replayed_once:true,original_fractional_recharge_identity_replayed_once:true,replay_success_response_verified:true,old_fixture_result_readable:true,fractional_fixture_terms_and_receipt_preserved:true};
   mark('ordinary_snake_offer_drain_and_completion');
   await configureSnake(owner);
   const opened=evalRelease(`{:ok,r}=Juegamuchachon.Rooms.open_game_room("snake-primitive"); %{room_id: r.id}`);

@@ -9,8 +9,8 @@ Worker `worker/spec46-issue58`, persistent worktree
 2026-11-03 authorizes routine task commits/local integration. Root alone owns
 GitHub/PR/shared record. No target deployment, release, main merge, SMTP,
 production, cash activation or existing owner/password/MFA reset is authorized.
-Phase: **resumed preparation; awaiting accepted #53 catch-up correction before
-remaining backend/image verification**. Source265dc52; accepted integration
+Phase: **resumed verification; required backend pass complete, actual immutable
+image proof still pending**. Source265dc52; accepted integration
 8a77b68 merged in1d9e632. This is not ticket completion or target readiness.
 
 `ecc:tdd-workflow` is the sole cycle replacing delegated Matt TDD; security,
@@ -121,8 +121,8 @@ Reconcile live state again before a separately authorized target window.
 
 ## Resume pointers
 
-No new image, image build, compatibility admission/report or actual-image browser
-rehearsal was executed. `deployment/acceptance/spec46-local.mjs` is syntax-checked
+At the original partial handoff, no new image, image build, compatibility
+admission/report or actual-image browser rehearsal had executed. `deployment/acceptance/spec46-local.mjs` is syntax-checked
 preparation only: owned fake-mail database, predecessor real public signup/MFA and
 fixture games including1034 entry/1525bps historical precision; held restricted
 PostgreSQL drain gate through stops;27 migrations with exact original-column
@@ -139,8 +139,9 @@ its state is a local fixture and cannot establish deployed retention history.
 Keep private `.env.dev`, isolateddeps/_build and the worktree for continuation;
 never copy/source `.envrc`.
 
-Next action: merge the coordinator-accepted original #53 catch-up fix and latest
-integration, reconcile full retained-state evidence, then resume required backend,
+The original partial-handoff next action was to merge the coordinator-accepted
+#53 catch-up fix and latest integration, reconcile retained-state evidence and
+resume required backend,
 operator and actual committed-image validation. #59 still owns final assembled
 artifact and real12-active-player staging acceptance. No ticket/GitHub closure,
 target deployment, final main merge or release is claimed.
@@ -174,3 +175,51 @@ actual loaded image5d71747d/configef0734ad, archive SHA256
 local validation attempts rejected unsafe file permissions and a tagless image-ID
 export; both were setup errors, then corrected by a mode0600 exact-tag export.
 The original pinned historical92c4…/46,989,225-byte tuple remains unchanged.
+
+
+## Accepted runtime correction and fresh checks
+
+Merged independently accepted6eeaeaa (runtime merge2d2a9ad; correctionc12836e)
+in012b899. Frozen application source012b899 ran the original full command on
+owned partition `spec46_58` with four schedulers and the unchanged caller/pool:
+`MIX_ENV=test MIX_TEST_PARTITION=spec46_58 ERL_FLAGS='+S 4:4' bin/mix-local test
+--cover --seed 232443`: **712/712 passed**,392.5s suite,428.074s total command,
+**90.44% measured coverage**. Recovery92.77%, Recovery.Worker93.33%,
+Settlements96.97%, SnakePreview100%. The unchanged public N12 five-minute
+catch-up passed in3,709,932µs; N2/N3 measured407,919/710,409µs. This fresh pass
+follows the accepted measured work-cost correction, while the failed historical
+705/706 result remains above. It is not a quiet unchanged retry.
+
+At that application source, strict dev/test `compile --warnings-as-errors`
+passed (32.116s/38.284s), as did current `format --check-formatted`,
+`assets.build`, Node24 rehearsal syntax, **43/43** native acceptance checks,
+and Git whitespace. Only the known unmatched e2e-helper loader warning appears
+in the test command. No standalone semantic TypeScript checker/linter is
+configured; no client production source was changed by58.
+
+Acceptance-helper review then strengthened actual replay evidence: a rejected
+302 response can no longer count as successful replay; the final helper requires
+the normal `/saldo` success flash and unchanged financial projection. It now
+creates an old-image12.34 recharge through the public form and replays that exact
+identity after migration, alongside preserved10.34-entry/15.25%-fee fixture
+history and the original whole recharge. These acceptance-only edits do not
+change the frozen application source or invalidate its backend result. Their
+actual immutable-image execution remains pending; no new behavior pass or
+artifact claim is inferred from syntax/native checks.
+
+
+Fresh operator validation on the same unchanged Python source: isolated
+`PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=test/operations:. python3 -m coverage run
+--source=deployment -m unittest discover -s test/operations` passed **163/163**
+in178.134s (181.595s wrapper). Measured deployment line coverage is
+**1161/1400=82.93%**; release554/609=90.97%, compatibility86/93=92.47%.
+Unchanged configure-defaults66% and verify46% remain the largest gaps; branch
+coverage was not measured. This includes real owned PostgreSQL drain/backup
+checks and the existing restore-shell sandbox; none is target acceptance.
+Raw logs and coverage data are retained in the private resumed directory.
+
+The final helper also explicitly compares the original global settings and
+copied fixture settings after migration before claiming backfill preservation.
+These are acceptance assertions awaiting actual artifact execution. Final helper
+syntax and whitespace pass. The candidate build must use a clean committed
+source including these reviewed assertions; it has not yet run.
