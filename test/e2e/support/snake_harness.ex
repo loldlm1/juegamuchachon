@@ -6,7 +6,9 @@ defmodule Juegamuchachon.SnakeBrowserHarness do
     if n == 2 and
          System.get_env("PGDATABASE") in [
            "juegamuchachon_e2e_spec46_52",
-           "juegamuchachon_e2e_spec46_53"
+           "juegamuchachon_e2e_spec46_53",
+           "juegamuchachon_e2e_spec46_54",
+           "juegamuchachon_e2e_spec46_controls_fix"
          ] do
       %{
         seed: {52, 52, 52},

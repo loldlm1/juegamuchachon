@@ -273,6 +273,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
             true -> "Práctica deshabilitada para nuevas solicitudes."
           end}
         </p>
+        <JuegamuchachonWeb.SnakeControls.settings :if={@snake_preview_view} />
         <p :if={@room_id && @room.status == "cancelled"} id="room-cancelled">
           Sala cancelada. Las reservas de entrada de esta sala se liberaron sin comisión; otras operaciones reservadas conservan su estado.
         </p>

@@ -1,5 +1,6 @@
 import type {Point, Player} from './protocol.ts'
 import {worldPoint} from './render.ts'
+import {defaults, keyLabel, loadPreferences, preferenceKey, validatePreferences, type Preferences} from './preferences.ts'
 
 export function normalizeAngle(angle: number) {
   const wrapped = ((angle + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI
@@ -11,54 +12,128 @@ export function pointerAngle(target: Point, head: Point) {
 export function turnAngle(angle: number, direction: number, seconds: number) {
   return normalizeAngle(angle + direction * 3 * Math.max(0, Math.min(seconds, 0.1)))
 }
-export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () => Player | undefined, send: (angle: number, boost?: boolean) => void) {
+export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () => Player | undefined,
+    send: (angle: number, boost?: boolean) => void, initial: Preferences = loadPreferences().preferences) {
+  let preferences = validatePreferences(initial) || defaults()
   let desired: number | null = null, target: Point | null = null, disposed = false
-  let keyBoost = false, touchBoost = false
-  const keys = new Set<string>()
-  const listeners: (() => void)[] = []
+  let keyBoost = false, mouseBoost = false, boostPointer: number | null = null, stickPointer: number | null = null
+  const keys = new Set<string>(), nativeBoostKeys = new Set<string>(), listeners: (() => void)[] = []
+  const boost = root.querySelector?.<HTMLButtonElement>('#snake-boost')
+  const joystick = root.querySelector?.<HTMLButtonElement>('#snake-joystick')
+  const feedback = root.querySelector?.<HTMLElement>('#snake-controls-feedback')
   function listen(element: EventTarget, type: string, callback: EventListener) {
     element.addEventListener(type, callback); listeners.push(() => element.removeEventListener(type, callback))
   }
-  function emit() {const head = own(); if (!disposed && head) send(normalizeAngle(desired ?? head.angle), keyBoost || touchBoost)}
-  function reset() {keys.clear(); target = null; keyBoost = false; touchBoost = false; emit()}
+  function held() {return keyBoost || nativeBoostKeys.size > 0 || mouseBoost || boostPointer !== null}
+  function emit() {
+    const head = own()
+    if (disposed) return
+    if (head) send(normalizeAngle(desired ?? head.angle), held())
+    if (boost) boost.setAttribute?.('aria-pressed', String(held()))
+    if (feedback) feedback.textContent = held() ? 'Impulso pulsado: el servidor aplica el coste de masa.' : 'Impulso suelto. Conservas la última dirección.'
+  }
+  function reset() {
+    keys.clear(); nativeBoostKeys.clear(); target = null; desired = null; keyBoost = false; mouseBoost = false
+    boostPointer = null; stickPointer = null; emit()
+  }
+  function apply() {
+    if (root.dataset) {root.dataset.joystickHand = preferences.joystick; root.dataset.boostPosition = preferences.boostPosition}
+    const help = root.querySelector?.<HTMLElement>('#snake-controls-help')
+    if (help) help.textContent = `Apunta con el ratón o gira con ${keyLabel(preferences.left)} / ${keyLabel(preferences.right)}. Impulso: ${keyLabel(preferences.boost)}${preferences.mouseBoost < 0 ? '' : ` o botón ${['principal', 'central', 'secundario'][preferences.mouseBoost]} del ratón sobre la arena`}. En táctil, arrastra la palanca y mantén Impulso. Configura los controles en el lobby.`
+  }
+  function configure(value: unknown) {reset(); preferences = validatePreferences(value) || defaults(); apply()}
+  const code = (event: KeyboardEvent) => event.code || (event.key === ' ' ? 'Space' : event.key)
+  const editable = (event: Event) => event.target instanceof HTMLElement && event.target.closest('input,textarea,select,[contenteditable]')
   listen(canvas, 'pointermove', ((event: PointerEvent) => {
     if (event.pointerType === 'mouse' || event.buttons) target = worldPoint(canvas, event.clientX, event.clientY)
   }) as EventListener)
   listen(canvas, 'pointerdown', ((event: PointerEvent) => {
-    target = worldPoint(canvas, event.clientX, event.clientY)
+    event.preventDefault(); target = worldPoint(canvas, event.clientX, event.clientY)
     canvas.setPointerCapture(event.pointerId)
+    if (event.pointerType === 'mouse' && event.button === preferences.mouseBoost) {mouseBoost = true; emit()}
   }) as EventListener)
+  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    listen(canvas, event, () => {mouseBoost = false; target = null; emit()})
+  }
+  listen(canvas, 'contextmenu', (event => {if (preferences.mouseBoost === 2) event.preventDefault()}))
   for (const button of root.querySelectorAll<HTMLButtonElement>('[data-snake-angle]')) {
     listen(button, 'click', () => {target = null; desired = Number(button.dataset.snakeAngle); emit()})
   }
-  const boost = root.querySelector?.<HTMLButtonElement>('#snake-boost')
   if (boost) {
     listen(boost, 'pointerdown', ((event: PointerEvent) => {
-      event.preventDefault(); touchBoost = true; boost.setPointerCapture(event.pointerId); emit()
+      event.preventDefault()
+      if (boostPointer !== null) return
+      boostPointer = event.pointerId; boost.setPointerCapture(event.pointerId); emit()
     }) as EventListener)
     for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-      listen(boost, event, () => {touchBoost = false; emit()})
+      listen(boost, event, ((event: PointerEvent) => {
+        if (event.pointerId !== undefined && event.pointerId !== boostPointer) return
+        boostPointer = null; emit()
+      }) as EventListener)
     }
+    // A focused native button also works with Space/Enter, independent of the desktop binding.
+    listen(boost, 'keydown', ((event: KeyboardEvent) => {
+      const binding = code(event)
+      if (![' ', 'Enter'].includes(event.key)) return
+      event.preventDefault(); event.stopPropagation()
+      if (!event.repeat) {nativeBoostKeys.add(binding); emit()}
+    }) as EventListener)
+    listen(boost, 'keyup', ((event: KeyboardEvent) => {
+      const binding = code(event)
+      if ([' ', 'Enter'].includes(event.key)) {event.preventDefault(); nativeBoostKeys.delete(binding); emit()}
+      // Let release reach the document: this key may have begun a desktop hold
+      // before focus moved onto the button.
+    }) as EventListener)
+    listen(boost, 'blur', reset)
+  }
+  if (joystick) {
+    function steer(event: PointerEvent) {
+      if (event.pointerId !== stickPointer) return
+      const box = joystick!.getBoundingClientRect()
+      const x = event.clientX - box.left - box.width / 2, y = event.clientY - box.top - box.height / 2
+      if (Math.hypot(x, y) < 8) return
+      target = null; desired = Math.atan2(y, x); emit()
+    }
+    listen(joystick, 'pointerdown', ((event: PointerEvent) => {
+      event.preventDefault()
+      if (stickPointer !== null) return
+      stickPointer = event.pointerId; joystick.setPointerCapture(event.pointerId); steer(event)
+    }) as EventListener)
+    listen(joystick, 'pointermove', steer as EventListener)
+    for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      listen(joystick, event, ((event: PointerEvent) => {if (event.pointerId === stickPointer) {stickPointer = null; target = null}}) as EventListener)
+    }
+    listen(joystick, 'keydown', ((event: KeyboardEvent) => {
+      const angles: Record<string, number> = {ArrowUp: -Math.PI / 2, ArrowRight: 0, ArrowDown: Math.PI / 2, ArrowLeft: Math.PI}
+      if (Object.hasOwn(angles, event.key)) {event.preventDefault(); event.stopPropagation(); target = null; desired = angles[event.key]; emit()}
+    }) as EventListener)
   }
   listen(document, 'keydown', ((event: KeyboardEvent) => {
-    if (!['ArrowLeft', 'ArrowRight', ' '].includes(event.key) ||
-        (event.target instanceof HTMLElement && event.target.closest('input,textarea,select,[contenteditable]'))) return
+    const binding = code(event)
+    if (editable(event) || event.altKey || event.ctrlKey || event.metaKey || ![preferences.left, preferences.right, preferences.boost].includes(binding)) return
     event.preventDefault()
-    if (event.key === ' ') {if (!event.repeat) {keyBoost = true; emit()}} else {target = null; keys.add(event.key)}
+    if (binding === preferences.boost) {if (!event.repeat) {keyBoost = true; emit()}}
+    else {target = null; keys.add(binding)}
   }) as EventListener)
   listen(document, 'keyup', ((event: KeyboardEvent) => {
-    keys.delete(event.key); if (event.key === ' ') {keyBoost = false; emit()}
+    const binding = code(event)
+    keys.delete(binding)
+    if (binding === preferences.boost) {keyBoost = false; emit()}
   }) as EventListener)
-  listen(window, 'blur', reset)
+  for (const event of ['blur', 'resize', 'pagehide']) listen(window, event, reset)
+  listen(document, 'visibilitychange', (() => {if (document.visibilityState === 'hidden') reset()}))
+  listen(window, 'snake:controls-changed', ((event: CustomEvent) => configure(event.detail)) as EventListener)
+  listen(window, 'storage', ((event: StorageEvent) => {if (event.key === preferenceKey || event.key === null) configure(loadPreferences().preferences)}) as EventListener)
+  apply()
   return {
     step(seconds: number) {
       const head = own()
       if (disposed || !head) return
-      if (keys.size) desired = turnAngle(desired ?? head.angle, Number(keys.has('ArrowRight')) - Number(keys.has('ArrowLeft')), seconds)
+      if (keys.size) desired = turnAngle(desired ?? head.angle, Number(keys.has(preferences.right)) - Number(keys.has(preferences.left)), seconds)
       else if (target) desired = pointerAngle(target, head)
-      if (desired !== null || keyBoost || touchBoost) emit()
+      if (desired !== null || held()) emit()
     },
-    reset,
+    reset, configure, preferences: () => ({...preferences}),
     dispose() {if (disposed) return; reset(); disposed = true; listeners.forEach(remove => remove())},
   }
 }
