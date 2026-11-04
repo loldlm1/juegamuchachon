@@ -12,6 +12,7 @@ import {snakeObserverSource} from '../benchmark/snake-source.mjs';
 import {createControlResponseProbe} from '../benchmark/snake-probe-plan.mjs';
 import {amountMatches} from '../benchmark/amounts.mjs';
 import {waitConnected} from './bootstrap.mjs';
+import {attachmentStages,createSnakeAttachDiagnostics} from './snake-attach-diagnostics.mjs';
 const origin='https://juegamuchachon-staging.duckdns.org';
 function generatorChildren(){
  try{const rows=new Map();for(const id of readdirSync('/proc').filter(s=>/^\d+$/.test(s))){try{const raw=readFileSync(`/proc/${id}/stat`,'utf8'),f=raw.slice(raw.lastIndexOf(')')+2).split(' ');rows.set(Number(id),{parent:Number(f[1]),rss:Number(f[21])*4096,ticks:Number(f[11])+Number(f[12])});}catch{}}
@@ -21,14 +22,19 @@ function generatorChildren(){
 function must(v,code){if(!v)throw new Error(code);}
 // Keep the existing fail-fast attachment semantics; callers supply ordinary
 // page attachment, not a second transport or game authority.
-export function runSnakeAttachments(pages,attach,recordFailure=()=>{}){
- const allowed=new Set(['start','rendered_navigation','rendered_status','canvas_scroll','touch_scroll','touch_cdp','wallet_navigation','csrf_read','health_navigation','start_native']);let captured=false;
+export function runSnakeAttachments(pages,attach,recordFailure=()=>{},diagnostics){
+ let captured=false,firstError,failureRecorded;
  return Promise.all(pages.map(async(page,index)=>{
   let stage='start';const began=performance.now();
-  try{return await attach(page,index,value=>{if(allowed.has(value))stage=value;});}
+  diagnostics?.stage(index,stage);
+  try{return await attach(page,index,value=>{if(attachmentStages.has(value)){stage=value;diagnostics?.stage(index,stage);}});}
   catch(error){
-   if(!captured){captured=true;try{recordFailure({public:{index,stage,error_name:['Error','TimeoutError','AssertionError'].includes(error?.name)?error.name:'Error',duration_ms:performance.now()-began},private:{index,stage,error_name:String(error?.name||'Error').slice(0,64),message:String(error?.message||error).slice(0,8192),stack:String(error?.stack||'').slice(0,16384)}});}catch{}}
-   throw error;
+   if(!captured){captured=true;firstError=error;failureRecorded=(async()=>{
+    const detail={public:{index,stage,error_name:['Error','TimeoutError','AssertionError'].includes(error?.name)?error.name:'Error',duration_ms:performance.now()-began},private:{index,stage,error_name:String(error?.name||'Error').slice(0,64),message:String(error?.message||error).slice(0,8192),stack:String(error?.stack||'').slice(0,16384)}};
+    if(diagnostics){try{detail.private.attachment_diagnostics=await diagnostics.failure(index,stage);}catch{detail.private.attachment_diagnostics={unavailable:true};}}
+    try{await recordFailure(detail);}catch{}
+   })();}
+   await failureRecorded;throw firstError;
   }
  }));
 }
@@ -93,10 +99,11 @@ export async function runSnakeBaseline({browser,manifest,operator,localFixture=f
   report.measured_started_at=new Date().toISOString();reportProgress({phase:'measurement_started',run_id:manifest.run_id,at:report.measured_started_at});await join(11);
   await expect(pages[11].locator('#open-game')).toBeVisible();const path=await pages[11].locator('#open-game').getAttribute('href');const matchId=path.split('/').at(-1),roster=manifest.actors.map(a=>String(a.id));report.match_id=matchId;
   phase='attach';
-  await runSnakeAttachments(pages,async(page,index,stage)=>{
+  const attachmentDiagnostics=createSnakeAttachDiagnostics(pages,{origin});
+  try{await runSnakeAttachments(pages,async(page,index,stage)=>{
    if(index<2){stage('rendered_navigation');await page.goto(path);stage('rendered_status');await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','running');if(index===0){stage('canvas_scroll');await page.locator('#game-canvas').scrollIntoViewIfNeeded();}if(index===1){stage('touch_scroll');await page.locator('#snake-joystick').scrollIntoViewIfNeeded();stage('touch_cdp');cdp[index]=await contexts[index].newCDPSession(page);}}
    else{stage('wallet_navigation');await page.goto('/saldo');stage('csrf_read');const csrf=await page.locator('meta[name="csrf-token"]').getAttribute('content');stage('health_navigation');await page.goto('/health');stage('start_native');await page.evaluate(args=>window.__snakeProbe.startNative(args),{user:manifest.actors[index].id,roster,matchId,csrf,index});}
-  },detail=>{report.attachment_failure=detail.public;onPrivateFailure(detail.private);});
+  },detail=>{report.attachment_failure=detail.public;const d=detail.private.attachment_diagnostics;if(d?.schema)report.attachment_failure.diagnostics={schema:d.schema,rendered_pages:d.rendered_pages.length,events:d.rendered_pages.reduce((n,p)=>n+p.events.length,0),events_dropped:d.rendered_pages.reduce((n,p)=>n+p.events_dropped,0),stages:d.stages.length};return onPrivateFailure(detail.private);},attachmentDiagnostics);}finally{attachmentDiagnostics.detach();}
   report.attached_at=new Date().toISOString();report.attachment_gap_ms=Date.parse(report.attached_at)-Date.parse(report.measured_started_at);
   report.renderers=[];for(let index=0;index<2;index++)report.renderers.push(await pages[index].evaluate(()=>{const c=document.querySelector('#game-canvas'),b=c.getBoundingClientRect();const gl=document.createElement('canvas').getContext('webgl');return {viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},user_agent:navigator.userAgent,visibility:document.visibilityState,canvas_intersects_viewport:b.bottom>0&&b.top<innerHeight,gpu:gl?.getParameter(gl.RENDERER),touch_points:navigator.maxTouchPoints};}));
   phase='active_game';let boost=[false,false];const touch={touching:false,boost:false};let nextSample=0,previousAcks=Array(12).fill(0);
