@@ -64,8 +64,8 @@ claim browser, full-suite, artifact or target acceptance.
 - Separate isolated CLI boundary probes:4 passed (copied production flags, disabled flag, missing identity and owner-email collision). Each returned exit1 with only expected redacted error; no account creation. `isolated-cli-boundaries.json` records booleans only.
 - Static/build: final `mix format --check-formatted`, explicit new-migration formatting, `mix compile --warnings-as-errors`, Node syntax and diff whitespace checks passed. `assets.build` passed during actual browser setup.
 - Frozen full `MIX_TEST_PARTITION=admin_amendment_cover mix test --cover`, seed529211: actual exit2 after493.0s,742/743 passed,90.38% overall; new `Admin.StagingAgent`96.15%. The only failure was unchanged SMTPTest:162, where the500ms delivery-timeout assertion passed but the expected socket-accept notification did not arrive within the existing100ms assertion. The fixture later observed a closed listener during cleanup. This is observed as timing-sensitive local notification behavior; an external cause is not established. `final-backend-cover.log` retains the failure and coverage. Existing Release module measured34.92% in this ExUnit cover run; its successful isolated bootstrap/provisioning branches are separately covered by actual CLI/browser evidence, without an invented combined percentage.
-- Unchanged SMTP file under cover (`mix test --cover --export-coverage smtp-deadline-focused test/juegamuchachon/mail/smtp_test.exs`, seed707272):9 passed in2.8s, actual exit0. No deadline/assertion/source changes. Full same-seed529211 rerun on new `admin_amendment_cover_retry` partition is in progress; no final whole-suite PASS is claimed until its actual exit.
-- `npm audit --audit-level=high`:0 vulnerabilities, actual exit0. Final Hex audit remains pending until the exclusive backend job exits.
+- Unchanged SMTP file under cover (`mix test --cover --export-coverage smtp-deadline-focused test/juegamuchachon/mail/smtp_test.exs`, seed707272):9 passed in2.8s, actual exit0. No deadline/assertion/source changes. Final same-seed529211 rerun on new `admin_amendment_cover_retry` partition completed with actual exit0:743 passed,90.41% whole-backend coverage, provisioner96.15%,451.3s. `final-backend-cover-retry.log` is the final successful full-run source. No code, assertion or timeout changed between full runs. Unchanged N12 completed in3.910643s (N2:0.397374s,N3:0.645183s).
+- `npm audit --audit-level=high`:0 vulnerabilities, actual exit0. `mix hex.audit`: no retired packages found, actual exit0; this is a retired-package check, not an invented vulnerability count.
 
 The initial whole-backend development diagnostic was intentionally interrupted
 by TERM to its verified owned VM after the known virtual `accept_terms` test
@@ -78,6 +78,19 @@ caller/test remains unchanged; no concurrent browser or game-heavy work runs.
 The first frozen full run's actual N12 completed in3.878465s (N2:0.411599s,
 N3:0.675560s), within the original caller deadline; this does not turn its
 unrelated SMTP failure into a full-suite PASS.
+
+## Handoff state
+
+Implementation commit `b077cdd`; worker merged current integrationc7e18c3 as
+`f0edf6d`, with source/tests unchanged (only canonical approval/preflight docs).
+The final full run and source security manifest apply to those identical code
+bytes. Worker branch was pushed; no extra PR or shared GitHub status was
+created. Final evidence update is docs-only. Working tree is clean at handoff;
+all owned browser/full-test/audit sessions actually exited. Heavy-check ownership
+was released directly to the independent merger after final full exit0.
+
+Local slice checks PASS; target acceptance NOT PERFORMED by this worker. The
+independent merger must accept this slice before the release dependency starts.
 
 ## Remaining integration and target work
 
