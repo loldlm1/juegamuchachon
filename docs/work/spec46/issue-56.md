@@ -100,7 +100,7 @@ Full combined backend `ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=spec46_56 bin/mix-l
 
 ## Remaining handoff
 
-Latest accepted integration47723d6 (independent #58 acceptance; documentation-only after7bf35a9) was merged without conflicts. Feature commit `8a3e64392364630196ec663598cfcd3c17caaef1` is pushed to `origin/worker/spec46-issue56`. The affected native-keyboard browser/bundle check is complete; no further local implementation check is outstanding. Next action: fresh independent #56 acceptance. Whole-spec #59 staging acceptance remains a separate parent requirement. No staging/production deployment, SMTP activation, target merge or release occurred in this task.
+Latest accepted integration878c774 (independent #58 acceptance and parent verification record; documentation-only after7bf35a9) was merged without conflicts. Feature commit `8a3e64392364630196ec663598cfcd3c17caaef1` is pushed to `origin/worker/spec46-issue56`. The affected native-keyboard browser/bundle check is complete; no further local implementation check is outstanding. Next action: fresh independent #56 acceptance. Whole-spec #59 staging acceptance remains a separate parent requirement. No staging/production deployment, SMTP activation, target merge or release occurred in this task.
 
 
 ## Final native action-key correction
