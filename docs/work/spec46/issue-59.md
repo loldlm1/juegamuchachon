@@ -162,3 +162,41 @@ and strict compile/assets, with the unchanged runtime/authority/financial full
 coverage above attributed to its exact source. No extra whole suite or claimed
 all-input equality is inferred for later rendering edits. Final image freeze
 waits for that accepted component.
+
+## Final assembled-source checks before image build
+
+Accepted rendering componentb8a4174 and test-only enabled-browser heading
+correctionee277ab are normally merged, together with root's documentation-only
+recorddf1f221. Combined rendering gate/drain/independent-practice tests:
+**3/3 passed**,5.0s. The accepted enabled desktop+390×844 native-touch browser
+journey passed1/1,48.2s on its identical application inputs; no browser-only test
+change alters image inputs. Detailed component evidence is linked in
+[assembly-rendering-fix](assembly-rendering-fix.md) and
+[browser-heading-fix](browser-heading-fix.md).
+
+A new wrong-topic ACK negative exposed a real private-observer measurement gap
+(acknowledged1 instead of0). Pending input and native RPC maps now require topic
+and ref, with exact input sequence, before acceptance/RTT accounting. Focused
+observer **2/2GREEN**, then final native acceptance/benchmark **53/53GREEN**,
+21.953s. Rejected snapshot/canonical-read bounds, terminal-before-ACK timer
+cleanup, no-op/earlier-motion visual-unavailability, unrelated/unmapped controls
+and single-use event→matchingACK checks remain. Generator facts include support
+contexts/pages, descendant CPU ticks/RSS and real input-tail/freshness evidence.
+Desktop Canvas scroll is explicit before raw mouse coordinates; context actions
+and navigation remain bounded. Full300s real-artifact execution is still pending.
+
+Strict dev/test warnings-as-errors compilation, whole formatter, normal assets
+build, minified assets deploy, seven JS/helper/worker syntax checks, changed
+Python syntax and Git whitespace all passed. The minified private practice worker
+was10.5KB and syntax-valid; only identified generated untracked digests and the
+owned generated worker were removed before Docker build, so the final image
+must package its fresh worker from sources. No standalone semantic TypeScript
+checker or JS linter is configured; bundling/stripping is not semantic typing.
+
+Image input comparison against full-backenda64295e differs **only** in the six
+reviewed rendering files. Runtime, admission authority, financial, schema and
+other application inputs are unchanged. The post-full rendering source receives
+the focused/strict/actual-artifact checks above; complete application-input
+equality to the old full source is deliberately **not claimed**. Final immutable
+artifact, actual predecessor→candidate rehearsal and real local N12/full300s
+capture remain the next step. Staging acceptance remains NOTPERFORMED.

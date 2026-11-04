@@ -13,7 +13,7 @@ test('observer times actual game canvas draws and never calls an ACK a changed r
   const s={status:'running',rules_version:'snake-configured-contact-rules-v1',elapsed_ms:0,duration_ms:300000,arena_radius:400,natural_introduced:40,boost_enabled:true,sequences:{1:0,2:0},players:[1,2].map(i=>({user_id:i,x:0,y:0,angle:0,score:0,body:[{x:0,y:0}],boosting:false,protected_ms:0,deaths:0,last_loss:0,last_drop:0,last_collision_ms:0})),food:[]};
   const receive=f=>socket.dispatchEvent(new MessageEvent('message',{data:JSON.stringify(f)}));
   receive(['1',null,'game:m','state',s]);document.querySelector('#game-canvas').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerType:'mouse'}));
-  socket.send(JSON.stringify(['1','2','game:m','input',{seq:1,angle:1,boost:false}]));receive(['1','2','game:m','phx_reply',{status:'ok',response:{seq:1}}]);
+  socket.send(JSON.stringify(['1','2','game:m','input',{seq:1,angle:1,boost:false}]));receive(['1','2','phoenix','phx_reply',{status:'ok',response:{seq:1}}]);const wrongTopic=window.__snakeProbe.report();receive(['1','2','game:m','phx_reply',{status:'ok',response:{seq:1}}]);
   const other=document.querySelector('#other').getContext('2d');other.clearRect(0,0,10,10);other.save();other.restore();
   const c=document.querySelector('#game-canvas').getContext('2d');c.clearRect(0,0,10,10);c.save();c.restore();const before=window.__snakeProbe.report();
   s.elapsed_ms=50;s.sequences[1]=1;s.players[0].angle=.5;receive(['1',null,'game:m','state',s]);document.querySelector('#authoritative-game').dataset.elapsed='50';
@@ -23,9 +23,9 @@ test('observer times actual game canvas draws and never calls an ACK a changed r
   // Continued turning from the earlier command, paired with a no-op repeated
   // request, must never become a causal input-to-visible response sample.
   s.elapsed_ms=100;s.sequences[1]=2;s.players[0].angle=.6;receive(['1',null,'game:m','state',s]);document.querySelector('#authoritative-game').dataset.elapsed='100';
-  c.clearRect(0,0,10,10);c.save();c.restore();const after=window.__snakeProbe.report();window.__snakeProbe.stop();return {before,after};
+  c.clearRect(0,0,10,10);c.save();c.restore();const after=window.__snakeProbe.report();window.__snakeProbe.stop();return {wrongTopic,before,after};
  });
- assert.equal(result.before.draws,1);assert.equal(result.before.acked,1);assert.equal(result.before.histograms.matched_ack_rtt.count,1);assert.equal(result.before.state_to_render_response.unavailable,true);
+ assert.equal(result.wrongTopic.acked,0);assert.equal(result.before.draws,1);assert.equal(result.before.acked,1);assert.equal(result.before.histograms.matched_ack_rtt.count,1);assert.equal(result.before.state_to_render_response.unavailable,true);
  assert.equal(result.after.draws,3);assert.equal(result.after.histograms.control_event_to_matching_ack.count,1);assert.equal(result.after.input_to_visible_response.unavailable,true);assert.equal(result.after.histograms.draw_interval.count,2);assert.equal(result.after.histograms.event_to_send.count,1);assert.equal(result.after.histograms.matched_ack_rtt.count,2);
  }finally{await browser.close();}
 });
@@ -39,7 +39,7 @@ test('native rejected snapshots and terminal-before-ACK are bounded and release 
   const s={status:'running',rules_version:'snake-configured-contact-rules-v1',elapsed_ms:0,duration_ms:300000,arena_radius:400,natural_introduced:40,boost_enabled:true,sequences:{1:0,2:0},players:[1,2].map(i=>({user_id:i,x:0,y:0,angle:0,score:0,body:[{x:0,y:0}],boosting:false,protected_ms:0,deaths:0,last_loss:0,last_drop:0,last_collision_ms:0})),food:[]};
   const reply=(ws,frame,p)=>ws.dispatchEvent(new MessageEvent('message',{data:JSON.stringify(['1',frame[1],'game:m','phx_reply',p])}));
   window.__snakeProbe.startNative({user:1,roster:['1','2'],matchId:'m',csrf:'dummy',index:0});await new Promise(r=>setTimeout(r,10));let ws=window.__sockets[0];reply(ws,ws.sent[0],{status:'ok',response:s});await new Promise(r=>setTimeout(r,220));
-  const input=ws.sent.find(f=>f[3]==='input');reply(ws,input,{status:'error',response:{reason:'terminal'}});
+  const input=ws.sent.find(f=>f[3]==='input');ws.dispatchEvent(new MessageEvent('message',{data:JSON.stringify(['1',input[1],'phoenix','phx_reply',{status:'ok',response:{seq:1}}])}));reply(ws,input,{status:'error',response:{reason:'terminal'}});
   const snapshot=ws.sent.find(f=>f[3]==='snapshot');reply(ws,snapshot,{status:'error',response:{reason:'terminal'}});await new Promise(r=>setTimeout(r,10));
   const canonical=window.__sockets[1];reply(canonical,canonical.sent[0],{status:'error',response:{reason:'terminal'}});await new Promise(r=>setTimeout(r,20));
   const rejected={sockets:window.__sockets.length,snapshots:window.__sockets.flatMap(w=>w.sent).filter(f=>f[3]==='snapshot').length,stats:window.__snakeProbe.report()};window.__snakeProbe.stop();return rejected;

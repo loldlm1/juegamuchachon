@@ -9,7 +9,7 @@ export function installSnakeObserver(){
  function fromDOM(){if(match)return;const root=document.querySelector('#authoritative-game');if(root){try{configure(root.dataset.userId,Object.keys(JSON.parse(root.dataset.playerNames)),root.dataset.matchId);}catch{stats.invalid++;}}}
  function receive(raw){fromDOM();if(!match)return;const decoded=decodeSnakeFrame(raw,match,ids);if(!decoded){stats.invalid++;return;}
  stats.received_bytes+=new TextEncoder().encode(raw).byteLength;
- if(decoded.ref&&pending.has(decoded.ref)){
+ if(decoded.ref&&pending.has(decoded.ref)&&pending.get(decoded.ref).topic===decoded.topic){
   const item=pending.get(decoded.ref);pending.delete(decoded.ref);clearTimeout(item.timer);
   if(decoded.reply?.seq===item.seq){const now=performance.now();if(stats.last_acked_at_ms!==null)stats.max_ack_gap_ms=Math.max(stats.max_ack_gap_ms,now-stats.last_acked_at_ms);stats.acked++;h.matched_ack_rtt.add(now-item.sent);stats.first_acked_at_ms??=now;stats.last_acked_at_ms=now;stats.first_acked_sequence??=item.seq;stats.last_acked_sequence=item.seq;if(item.event!==null)h.control_event_to_matching_ack.add(now-item.event);}
   else if(decoded.rejected)stats.rejected++;
@@ -27,7 +27,7 @@ export function installSnakeObserver(){
  if(pending.size>=4){stats.invalid++;return;}
  const now=performance.now(),own=current?.players?.find(p=>String(p.user_id)===ownId);stats.sent++;stats.sent_bytes+=new TextEncoder().encode(raw).byteLength;
  const event=lastEvent&&now-lastEvent.at<=300?lastEvent.at:null;lastEvent=null;if(event!==null){h.event_to_send.add(now-event);stats.matched_control_events++;}
- const item={seq:p.seq,requested_angle:p.angle,requested_boost:p.boost,sent:now,event,angle:own?.angle,boost:own?.boosting,deaths:own?.deaths};item.timer=setTimeout(()=>{pending.delete(String(f[1]));stats.timeouts++;},5000);pending.set(String(f[1]),item);stats.max_pending=Math.max(stats.max_pending,pending.size);
+ const item={topic:f[2],seq:p.seq,requested_angle:p.angle,requested_boost:p.boost,sent:now,event,angle:own?.angle,boost:own?.boosting,deaths:own?.deaths};item.timer=setTimeout(()=>{pending.delete(String(f[1]));stats.timeouts++;},5000);pending.set(String(f[1]),item);stats.max_pending=Math.max(stats.max_pending,pending.size);
  }
  for(const event of ['pointerdown','pointermove','pointerup','keydown','keyup','click'])document.addEventListener(event,e=>{
   const target=e.target,root=document.querySelector('#authoritative-game');if(!root||target?.closest?.('input,textarea,select,[contenteditable]'))return;
@@ -62,7 +62,7 @@ export function installSnakeObserver(){
    function rpc(event,payload,topic=`game:${matchId}`){
     if(ended||socket?.readyState!==1||socket.bufferedAmount>65536||calls.size>=4)return false;
     const id=String(++ref),timer=setTimeout(()=>{calls.delete(id);if(event==='input')inflight=false;stats.native_errors++;canonicalRead();},5000);
-    calls.set(id,{event,timer});socket.send(JSON.stringify([topic==='phoenix'?null:'1',id,topic,event,payload]));return true;
+    calls.set(id,{event,topic,seq:payload.seq,timer});socket.send(JSON.stringify([topic==='phoenix'?null:'1',id,topic,event,payload]));return true;
    }
    function canonicalRead(){
     if(ended)return;
@@ -75,7 +75,7 @@ export function installSnakeObserver(){
     ws.addEventListener('message',e=>{
      if(socket!==ws||ended)return;
      const d=decodeSnakeFrame(e.data,matchId,ids);if(!d){stats.native_errors++;return;}
-     const call=d.ref?calls.get(d.ref):null;
+     const candidate=d.ref?calls.get(d.ref):null;const call=candidate?.topic===d.topic?candidate:null;
      if(call){calls.delete(d.ref);clearTimeout(call.timer);if(call.event==='input')inflight=false;}
      if(d.state){
       if(d.state.status==='running'){
@@ -83,7 +83,7 @@ export function installSnakeObserver(){
        if(canonical){stats.native_errors++;ended=true;clearCalls();ws.close();}
       }else{ended=true;clearCalls();ws.close();}
      }
-     if(d.reply?.seq)seq=Math.max(seq,d.reply.seq);
+     if(d.reply?.seq&&call?.event==='input'){if(d.reply.seq===call.seq)seq=Math.max(seq,d.reply.seq);else{stats.native_errors++;canonicalRead();}}
      if(d.rejected&&call){
       if(call.event==='input'&&stats.recovery_requests<1){stats.recovery_requests++;rpc('snapshot',{});}
       else canonicalRead();
