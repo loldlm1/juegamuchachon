@@ -37,7 +37,9 @@ These boundaries follow [ADR 0001](../adr/0001-browser-rendered-games.md), [ADR 
 
 ## Incremental shared implementation
 
-The current integration selects explicit game keys, independent releases, fixed adapter/rule readers and per-game settings/statistics. Serpientes 0.1.0 uses these narrow seams, while older saved fixture and Snake contracts retain their original readers. Admission, aggregate capacity, settlement, recovery and ranking remain platform boundaries. Browser-local Práctica uses its guarded private worker and never creates competitive participants. These implemented seams do not imply a generic plugin system or ordinary production availability.
+The current integration selects explicit game keys, independent releases, fixed adapter/rule readers and per-game settings/statistics. Serpientes 0.2.0 adds a saved size-aware steering identity while earlier 0.1.0, fixture and Snake contracts retain their original readers. Admission, aggregate capacity, settlement, recovery and ranking remain platform boundaries. Browser-local Práctica uses its guarded private worker and never creates competitive participants. These implemented seams do not imply a generic plugin system or ordinary production availability.
+
+Reuse the bounded game-incident boundary in [ADR 0013](../adr/0013-bounded-game-incidents-independent-of-gameplay.md) when instrumenting another game. Derive game/release/match context from saved server conditions and keep browser observations separate from authoritative results. Preserve private access, retention/storage/queue/export limits and reporting-failure isolation; raw traffic, credentials and unnecessary personal identifiers do not belong in reports. Sentry delivery remains a separate future adapter.
 
 Reuse concrete code where the platform already owns the behavior; extract additional shared helpers when actual game requirements justify them. Do not build a generic plugin engine, independent game services, a new monitoring platform or permanent hosting of all old versions solely to satisfy this document.
 
