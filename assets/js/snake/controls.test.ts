@@ -5,7 +5,7 @@ import {controls} from './controls.ts'
 function fixture() {
   class Element extends EventTarget {
     dataset: Record<string, string> = {}
-    textContent = ''; disabled = false; editable = false
+    textContent = ''; disabled = false; editable = false; nativeAction = false
     parent: Element | null = null
     dispatchEvent(event: Event) {
       // Node EventTarget has no DOM tree; preserve the original target while
@@ -15,12 +15,13 @@ function fixture() {
       if (event.bubbles && !event.cancelBubble) this.parent?.dispatchEvent(event)
       return !event.defaultPrevented
     }
-    closest() {return this.editable ? this : null}
+    closest(selector: string) {return this.editable || (this.nativeAction && selector.includes('button')) ? this : null}
     setPointerCapture() {}
     getBoundingClientRect() {return {left: 0, top: 0, width: 100, height: 100}}
   }
   const document = new Element(), window = new Element(), canvas = new Element(), boost = new Element(), joystick = new Element(), feedback = new Element()
   boost.parent = document; joystick.parent = document; canvas.parent = document
+  const action = new Element(); action.nativeAction = true; action.parent = document
   const root = new Element() as any
   root.querySelectorAll = () => []
   root.querySelector = (selector: string) => ({'#snake-boost': boost, '#snake-joystick': joystick, '#snake-controls-feedback': feedback}[selector])
@@ -31,7 +32,7 @@ function fixture() {
   const control = controls(root, canvas as any, () => ({x: 0, y: 0, angle: 0}) as any,
     (angle, boost = false) => sent.push({angle, boost}), preferences as any)
   const fire = (element: EventTarget, type: string, fields = {}) => element.dispatchEvent(Object.assign(new Event(type, {cancelable: true, bubbles: true}), fields))
-  return {document, window, canvas, boost, joystick, feedback, root, control, sent, fire, close() {
+  return {document, window, canvas, boost, joystick, feedback, root, action, control, sent, fire, close() {
     control.dispose()
     for (const [i, key] of ['document', 'window', 'HTMLElement'].entries()) {
       if (original[i]) Object.defineProperty(globalThis, key, original[i]!); else delete globalThis[key]
@@ -178,4 +179,23 @@ test('a real joystick follows its local vector, owns one pointer, and cancels wi
     f.fire(f.boost, 'pointercancel', {pointerId: 3}); assert.equal(f.sent.at(-1)?.boost, false)
     assert.match(f.feedback.textContent, /Impulso suelto/)
   } finally {f.close()}
+})
+
+test('native action buttons retain Space activation without acquiring a desktop game hold', () => {
+  for (const binding of ['boost', 'left', 'right']) {
+    const f = fixture()
+    try {
+      f.control.configure({...f.control.preferences(), [binding]: 'Space'})
+      f.sent.length = 0
+      assert.equal(f.fire(f.action, 'keydown', {key: ' ', code: 'Space'}), true)
+      f.control.step(0.1)
+      assert.equal(f.sent.length, 0)
+      f.fire(f.action, 'keyup', {key: ' ', code: 'Space'})
+      f.sent.length = 0
+      for (const code of ['Enter', 'NumpadEnter']) {
+        assert.equal(f.fire(f.action, 'keydown', {key: 'Enter', code}), true)
+        assert.equal(f.sent.length, 0)
+      }
+    } finally {f.close()}
+  }
 })

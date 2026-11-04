@@ -108,6 +108,8 @@ defmodule JuegamuchachonWeb.Router do
 
   scope "/", JuegamuchachonWeb do
     pipe_through [:browser, :rooms_integration, :require_authenticated_user]
+    get "/practica/serpientes", PracticeController, :snake
+    get "/practica/serpientes/worker.js", PracticeController, :snake_worker
     get "/practica/integracion", PracticeController, :show
     get "/practica/integracion/worker.js", PracticeController, :worker
   end

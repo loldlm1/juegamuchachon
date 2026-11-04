@@ -85,12 +85,18 @@ defmodule Juegamuchachon.MixProject do
       setup: ["deps.get", "ecto.setup", "assets.setup", "assets.build"],
       "ecto.setup": ["ecto.create", "ecto.migrate", "run priv/repo/seeds.exs"],
       "ecto.reset": ["ecto.drop", "ecto.setup"],
-      test: ["ecto.create --quiet", "ecto.migrate --quiet", "test"],
+      test: ["esbuild snake_practice", "ecto.create --quiet", "ecto.migrate --quiet", "test"],
       "assets.setup": ["cmd npm ci --ignore-scripts --no-fund", "esbuild.install --if-missing"],
-      "assets.build": ["compile", "tailwind juegamuchachon", "esbuild juegamuchachon"],
+      "assets.build": [
+        "compile",
+        "tailwind juegamuchachon",
+        "esbuild juegamuchachon",
+        "esbuild snake_practice"
+      ],
       "assets.deploy": [
         "tailwind juegamuchachon --minify",
         "esbuild juegamuchachon --minify",
+        "esbuild snake_practice --minify",
         "phx.digest"
       ],
       precommit: ["compile --warnings-as-errors", "deps.unlock --unused", "format", "test"]

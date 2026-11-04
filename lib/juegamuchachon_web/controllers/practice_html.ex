@@ -1,6 +1,68 @@
 defmodule JuegamuchachonWeb.PracticeHTML do
   use JuegamuchachonWeb, :html
 
+  def snake(assigns) do
+    ~H"""
+    <Layouts.app flash={@flash} current_scope={@current_scope}>
+      <section
+        id="snake-practice"
+        class="space-y-5"
+        data-worker-src={~p"/practica/serpientes/worker.js"}
+        data-profile={Jason.encode!(@profile)}
+        data-status="idle"
+      >
+        <h1 class="text-3xl font-bold">Serpientes · Práctica local · 0.1.0</h1>
+        <p>Entrena con un bot local. Sin entrada, sin premios ni movimientos de saldo o ranking.</p>
+        <p>
+          Recoge comida para ganar masa; el impulso consume masa ganada. El borde y las otras serpientes provocan pérdida y reaparición protegida durante dos segundos. Tu propio cuerpo puede cruzarse.
+        </p>
+        <p>
+          Usa la duración y las reglas actuales de Serpientes. La práctica funciona en tu dispositivo, sin reservar plazas competitivas.
+        </p>
+        <p id="practice-status" role="status" aria-live="polite">Práctica detenida.</p>
+        <p id="practice-time">Tiempo de práctica: {div(@profile["duration_ms"], 1000)} segundos.</p>
+        <p id="practice-state" aria-live="off">Masa ganada: 0 puntos · Bot local: 0 puntos</p>
+        <canvas
+          id="practice-canvas"
+          width="880"
+          height="880"
+          class="w-full max-w-3xl border rounded touch-none"
+          aria-label="Arena de práctica con tu serpiente, un bot y comida"
+          aria-describedby="snake-controls-help practice-state"
+        />
+        <div class="snake-touch-controls" role="group" aria-label="Controles táctiles">
+          <button
+            id="snake-joystick"
+            type="button"
+            class="snake-joystick btn touch-none"
+            aria-label="Palanca de dirección: arrastra hacia donde quieres ir; también puedes usar las flechas"
+            aria-describedby="snake-controls-help"
+            disabled
+          ><span aria-hidden="true">↑<br />← Dirigir →<br />↓</span></button>
+          <button
+            id="snake-boost"
+            type="button"
+            class="snake-touch-boost btn touch-none"
+            aria-pressed="false"
+            disabled
+          >Mantener impulso</button>
+        </div>
+        <p id="snake-controls-help">
+          Apunta con el ratón o usa las flechas; mantén Espacio para el impulso. En táctil, arrastra la palanca.
+        </p>
+        <p id="snake-controls-feedback">Impulso suelto. Conservas la última dirección.</p>
+        <div class="flex gap-3 flex-wrap">
+          <button id="practice-start" class="btn btn-primary">Iniciar práctica</button>
+          <button id="practice-reset" class="btn">Reiniciar</button>
+          <button id="practice-exit" class="btn">Salir de práctica</button>
+        </div>
+        <JuegamuchachonWeb.SnakeControls.settings />
+        <.link href={~p"/"}>Volver al catálogo</.link>
+      </section>
+    </Layouts.app>
+    """
+  end
+
   def show(assigns) do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>

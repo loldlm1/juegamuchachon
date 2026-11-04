@@ -40,6 +40,19 @@ defmodule JuegamuchachonWeb.PageController do
     end
   end
 
+  def launch(conn, %{"slug" => "serpientes-preview", "mode" => "practica"}) do
+    cond do
+      not Catalog.available?(Catalog.snake_preview(), :practice) ->
+        conn |> put_status(:forbidden) |> html("Práctica no disponible para nuevos accesos.")
+
+      is_nil(conn.assigns.current_scope) ->
+        redirect(conn, to: ~p"/users/log-in")
+
+      true ->
+        redirect(conn, to: ~p"/practica/serpientes")
+    end
+  end
+
   def launch(conn, %{"slug" => "serpientes-preview", "mode" => "competicion"}) do
     scope = conn.assigns.current_scope
 
