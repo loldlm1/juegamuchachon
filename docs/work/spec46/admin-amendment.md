@@ -67,3 +67,26 @@ Initial live preflight is private under
 old59023/22/format3 healthy,4 users/one admin, no waiting/nonterminal/pending/held
 money, fake mail, new validated backup18:30:50UTC (58,866bytes). Recheck after
 closure and immediately before actual cutover; preserve the single-backup policy.
+
+## Approved low-cost friend QA access
+
+On2026-11-04 the owner chose12 pre-created staging player accounts instead of
+adding SMTP/public signup work, then requested simple login identities and one
+easy shared password. The existing login accepts usernames: use `amigo01`
+through `amigo12`, chosen at account creation, with separate synthetic
+`bench-<owned UUID>-<index>@example.test` protocol addresses. Generate the
+separate human-QA cohort only after the measured acceptance cohort has been
+cleaned. Preserve its exact ownership manifest and private credentials; do not
+include passwords in Git/public documents or reuse administrator credentials.
+Use existing account registration, dedicated isolated verification and simulated
+funding contexts; no raw proof/password SQL or public verification bypass.
+
+This adds no product patch, broad test cycle or second deployment. Keep the
+staging fake-mail/Mock guards and explicit `ROOMS_FIXTURE_ENABLED` plus
+`BENCHMARK_FIXTURES_ENABLED` enabled for these bounded synthetic identities,
+while restoring `BENCHMARK_ENABLED=false` and removing the temporary collector
+run. Keep the internal fixture game's ordinary availability closed. The owner
+and agents may use the retained QA accounts for normal game testing; retain
+their test history until separately requested cleanup. Genuine personal-email
+signup/delivery is outside this shortcut. The ordinary agent account remains
+independent with private normal MFA.
