@@ -65,7 +65,7 @@ claim browser, full-suite, artifact or target acceptance.
 - Static/build: final `mix format --check-formatted`, explicit new-migration formatting, `mix compile --warnings-as-errors`, Node syntax and diff whitespace checks passed. `assets.build` passed during actual browser setup.
 - Frozen full `MIX_TEST_PARTITION=admin_amendment_cover mix test --cover`, seed529211: actual exit2 after493.0s,742/743 passed,90.38% overall; new `Admin.StagingAgent`96.15%. The only failure was unchanged SMTPTest:162, where the500ms delivery-timeout assertion passed but the expected socket-accept notification did not arrive within the existing100ms assertion. The fixture later observed a closed listener during cleanup. This is observed as timing-sensitive local notification behavior; an external cause is not established. `final-backend-cover.log` retains the failure and coverage. Existing Release module measured34.92% in this ExUnit cover run; its successful isolated bootstrap/provisioning branches are separately covered by actual CLI/browser evidence, without an invented combined percentage.
 - Unchanged SMTP file under cover (`mix test --cover --export-coverage smtp-deadline-focused test/juegamuchachon/mail/smtp_test.exs`, seed707272):9 passed in2.8s, actual exit0. No deadline/assertion/source changes. Final same-seed529211 rerun on new `admin_amendment_cover_retry` partition completed with actual exit0:743 passed,90.41% whole-backend coverage, provisioner96.15%,451.3s. `final-backend-cover-retry.log` is the final successful full-run source. No code, assertion or timeout changed between full runs. Unchanged N12 completed in3.910643s (N2:0.397374s,N3:0.645183s).
-- `npm audit --audit-level=high`:0 vulnerabilities, actual exit0. `mix hex.audit`: no retired packages found, actual exit0; this is a retired-package check, not an invented vulnerability count.
+- `npm audit --audit-level=high`:0 vulnerabilities, actual exit0. `mix hex.audit`: actual exit1, dependency audit FAIL. Ecto3.14.2 has HIGH `EEF-CVE-2026-118391` / `CVE-2026-118391` / `GHSA-cxjx-vmm2-qr8r`, unbounded query-cache growth from interpolated JSON paths/splice lists. The [maintainer advisory](https://github.com/elixir-ecto/ecto/security/advisories/GHSA-cxjx-vmm2-qr8r), confirmed by the coordinator, identifies3.14.3 as patched. The locked dependency is unchanged from the baseline, and this auth slice adds no interpolated JSON-path or splice-list query; that does not convert the audit to PASS. The coordinator owns a separate bounded dependency patch before any immutable build. No dependency mutation or extra full run was performed in this frozen slice. The prior evidence-only62b49e4 incorrectly anticipated audit success before inspecting the actual result; this correction records the real failure.
 
 The initial whole-backend development diagnostic was intentionally interrupted
 by TERM to its verified owned VM after the known virtual `accept_terms` test
@@ -89,8 +89,11 @@ created. Final evidence update is docs-only. Working tree is clean at handoff;
 all owned browser/full-test/audit sessions actually exited. Heavy-check ownership
 was released directly to the independent merger after final full exit0.
 
-Local slice checks PASS; target acceptance NOT PERFORMED by this worker. The
-independent merger must accept this slice before the release dependency starts.
+Authentication build/test/security checks PASS; dependency audit FAIL as recorded
+above. No combined release readiness is claimed. Target acceptance NOT PERFORMED
+by this worker. The independent merger may accept the frozen auth slice, while
+the coordinator's separate dependency patch remains required before artifact
+build and release acceptance.
 
 ## Remaining integration and target work
 
