@@ -1,6 +1,7 @@
 import {controls} from './controls.ts'
 import {draw, interpolate, remainingTime} from './render.ts'
 import {createTransport} from './transport.ts'
+import {createPerformanceHud} from './performance.ts'
 import type {Running, Terminal} from './protocol.ts'
 
 type Root = HTMLElement & {gameCleanup?: () => void}
@@ -22,12 +23,14 @@ export function mountSnake(root: Root, Socket: any) {
   const name = (id: number) => names[id] || 'Jugador'
   const socket = new Socket('/game', {params: {_csrf_token: csrf}, reconnectAfterMs: (tries: number) => Math.min(tries * 1000, 5000)})
   const channel = socket.channel(`game:${matchId}`, {})
+  const hud = createPerformanceHud(root.querySelector('#snake-performance') || null, socket)
+  const score = root.querySelector<HTMLElement>('#snake-score')
   let previous: Running | null = null, current: Running | null = null, receivedAt = 0
   let frame = 0, lastFrame = performance.now(), disposed = false, active = false
   const transport = createTransport(channel, socket, Object.keys(names), userId, {
     sequence(value) {root.dataset.sequence = String(value)},
     connection(value) {
-      steering.reset()
+      steering.reset(); hud.reset()
       active = false; disable(true); root.dataset.status = value
       status.textContent = value === 'denied' ? 'Acceso no disponible. Confirma tu sesión y tu participación.' : 'Conexión interrumpida. Recuperando tu partida…'
     },
@@ -37,6 +40,7 @@ export function mountSnake(root: Root, Socket: any) {
       root.dataset.status = 'running'; root.dataset.elapsed = String(state.elapsed_ms)
       status.textContent = 'Partida en curso. Conectado al servidor.'; time.textContent = remainingTime(state.elapsed_ms, state.duration_ms)
       const own = state.players.find(player => String(player.user_id) === userId)!
+      if (score) score.textContent = `Masa ganada: ${own.score} puntos`
       stateText.textContent = `${name(own.user_id)} · Masa ganada: ${own.score} puntos · Jugadores: ${state.players.length}${own.deaths ? ` · Reaparición ${own.deaths}: perdiste ${own.last_loss} puntos; comida de colisión ${own.last_drop}` : ''}${own.protected_ms ? ` · Protección: ${(own.protected_ms / 1000).toFixed(1).replace('.', ',')} s · Puedes dirigir; sin recoger, dañar ni bloquear` : ''}${state.boost_enabled ? own.boosting ? ' · Impulso activo: gasta masa ganada' : ' · Impulso detenido' : ''}`
       roster.replaceChildren(...state.players.map(player => {
         const row = document.createElement('li')
@@ -46,7 +50,8 @@ export function mountSnake(root: Root, Socket: any) {
       disable(false)
     },
     terminal(state) {
-      active = false; disable(true); cancelAnimationFrame(frame); steering.dispose(); root.dataset.status = state.status
+      active = false; disable(true); cancelAnimationFrame(frame); steering.dispose(); hud.dispose(); root.dataset.status = state.status
+      const menu = root.querySelector<HTMLDetailsElement>('#snake-game-menu'); if (menu) menu.open = true
       if (state.status === 'pending_settlement' || state.status === 'settled') {
         time.textContent = 'Partida finalizada.'
         status.textContent = state.status === 'settled' ? 'Partida liquidada una vez. Consulta tu Premio y beneficio neto.' : 'Resultado guardado. Liquidación pendiente.'
@@ -59,16 +64,18 @@ export function mountSnake(root: Root, Socket: any) {
   const steering = controls(root, canvas, () => current?.players.find(player => String(player.user_id) === userId), (angle, boost) => transport.queue(angle, boost))
   function animate(now: number) {
     if (disposed) return
+    let drawn = false
     if (current && previous) {
-      draw(canvas!, interpolate(previous, current, (now - receivedAt) / 100), userId!, names)
+      drawn = draw(canvas!, interpolate(previous, current, (now - receivedAt) / 100), userId!, names)
       if (active) {steering.step((now - lastFrame) / 1000); transport.flush(performance.now())}
     }
+    hud.frame(now, drawn, document.visibilityState !== 'hidden')
     lastFrame = now; frame = requestAnimationFrame(animate)
   }
   frame = requestAnimationFrame(animate)
   root.gameCleanup = () => {
     if (disposed) return
     disposed = true; active = false; disable(true); cancelAnimationFrame(frame)
-    steering.dispose(); transport.dispose(); delete root.gameCleanup
+    steering.dispose(); hud.dispose(); transport.dispose(); delete root.gameCleanup
   }
 }

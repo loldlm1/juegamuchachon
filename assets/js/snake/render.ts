@@ -13,23 +13,50 @@ export function interpolate(previous: Running, current: Running, progress: numbe
 export function remainingTime(elapsed: number, duration = 300000) {
   return `Tiempo restante: ${((duration - elapsed) / 1000).toFixed(1).replace('.', ',')} s`
 }
+// The immersive camera uses one world scale on both axes. The short side stays
+// close enough to read the player's snake, while the long side reveals more arena.
+export const viewportWorldSpan = 520
+function cssScale(canvas: HTMLCanvasElement, rect: {width: number, height: number}) {
+  return canvas.dataset?.cameraSpan === String(viewportWorldSpan)
+    ? Math.min(rect.width, rect.height) / viewportWorldSpan : rect.width / 880
+}
 export function worldPoint(canvas: HTMLCanvasElement, clientX: number, clientY: number, center?: Point): Point {
   const rect = canvas.getBoundingClientRect()
   center ??= {x: Number(canvas.dataset?.cameraX || 0), y: Number(canvas.dataset?.cameraY || 0)}
+  if (canvas.dataset?.viewport === 'immersive') {
+    const scale = cssScale(canvas, rect)
+    if (!(scale > 0)) return {...center}
+    return {x: center.x + (clientX - rect.left - rect.width / 2) / scale,
+      y: center.y + (clientY - rect.top - rect.height / 2) / scale}
+  }
   return {x: center.x + ((clientX - rect.left) / rect.width - 0.5) * 880,
     y: center.y + ((clientY - rect.top) / rect.height - 0.5) * 880}
 }
 export function draw(canvas: HTMLCanvasElement, state: Running, ownId: string, names: Record<string, string>) {
   const context = canvas.getContext('2d')
-  if (!context) return
+  if (!context) return false
   const own = state.players.find(player => String(player.user_id) === ownId)
   const center = state.rules_version && own ? own : {x: 0, y: 0}
   canvas.dataset.cameraX = String(center.x); canvas.dataset.cameraY = String(center.y)
-  const size = canvas.width
-  context.clearRect(0, 0, size, size)
+  let scale = canvas.width / 880
+  if (canvas.dataset?.viewport === 'immersive') {
+    const rect = canvas.getBoundingClientRect()
+    if (!(rect.width > 0 && rect.height > 0)) return false
+    const requested = typeof window === 'undefined' ? 1 : Number(window.devicePixelRatio) || 1
+    // Finite backing store even on a high-DPR or very large desktop display.
+    const ratio = Math.min(Math.max(1, requested), 2, Math.sqrt(2_000_000 / (rect.width * rect.height)))
+    const width = Math.max(1, Math.floor(rect.width * ratio)), height = Math.max(1, Math.floor(rect.height * ratio))
+    if (canvas.width !== width) canvas.width = width
+    if (canvas.height !== height) canvas.height = height
+    scale = Math.min(width / rect.width, height / rect.height) * cssScale(canvas, rect)
+    canvas.dataset.cameraScale = String(scale)
+    canvas.dataset.cameraCssScale = String(cssScale(canvas, rect))
+  }
+  const height = canvas.height || canvas.width
+  context.clearRect(0, 0, canvas.width, height)
   context.save()
-  context.fillStyle = '#101e2b'; context.fillRect(0, 0, size, size)
-  context.translate(size / 2, size / 2); context.scale(size / 880, size / 880); context.translate(-center.x, -center.y)
+  context.fillStyle = '#101e2b'; context.fillRect(0, 0, canvas.width, height)
+  context.translate(canvas.width / 2, height / 2); context.scale(scale, scale); context.translate(-center.x, -center.y)
   context.fillStyle = '#173849'; context.strokeStyle = '#72c9c4'; context.lineWidth = 3
   context.beginPath(); context.arc(0, 0, state.arena_radius, 0, Math.PI * 2); context.fill(); context.stroke()
   state.food.forEach(food => {
@@ -68,4 +95,5 @@ export function draw(canvas: HTMLCanvasElement, state: Running, ownId: string, n
     context.globalAlpha = 1
   })
   context.restore()
+  return true
 }

@@ -221,18 +221,32 @@ defmodule JuegamuchachonWeb.RoomsLive do
   end
 
   def render(assigns) do
+    release =
+      case assigns[:room] do
+        %{game_key: "snake-primitive", game_release: value} ->
+          value
+
+        _ ->
+          case Juegamuchachon.Catalog.snake_preview() do
+            %{game_release: value} -> value
+            _ -> "0.1.0"
+          end
+      end
+
+    assigns = assign(assigns, :display_release, release)
+
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <section class="space-y-5">
         <h1 class="text-3xl font-bold">
           {if @snake_preview_view,
-            do: "Serpientes · candidata 0.1.0",
+            do: "Serpientes · candidata #{@display_release}",
             else: "Salas del ejemplo de staging"}
         </h1>
         <p>
           {if @snake_preview_view,
             do:
-              "Candidata 0.1.0 en pruebas para 2–12 jugadores. Elige una sala y revisa sus condiciones antes de entrar.",
+              "Candidata #{@display_release} en pruebas para 2–12 jugadores. Elige una sala y revisa sus condiciones antes de entrar.",
             else:
               "Juego temporal para probar partidas con otros jugadores. Elige una sala y revisa sus condiciones antes de entrar."}
         </p>

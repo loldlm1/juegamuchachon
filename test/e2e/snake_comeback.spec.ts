@@ -1,3 +1,4 @@
+import {steerButton} from './support/snake_ui';
 import {execFileSync} from 'node:child_process';
 import {renameSync, writeFileSync} from 'node:fs';
 import {expect, test, type Page} from './support/private';
@@ -63,13 +64,13 @@ test('boundary feedback shows exact collision food and steerable protection befo
     await expect(root).toHaveAttribute('data-status', 'running');
     await expect(page.locator('#snake-comeback-rules')).toContainText('dos segundos');
     await expect(page.locator('#game-state')).toContainText('Masa ganada: 9 puntos');
-    await page.locator('#snake-east').click();
+    await steerButton(page, '#snake-east');
     await expect(page.locator('#game-state')).toContainText('perdiste 9 puntos; comida de colisión 4', {timeout: 10_000});
     await expect(page.locator('#game-state')).toContainText('Protección:');
     await expect(page.locator('#game-state')).toContainText('sin recoger, dañar ni bloquear');
     expect(snapshots.some(state => state.food.some((food: any) => food.kind === 'collision' && food.value === 4))).toBe(true);
     const sequence = Number(await root.getAttribute('data-sequence'));
-    await page.locator('#snake-north').click();
+    await steerButton(page, '#snake-north');
     await expect.poll(async () => Number(await root.getAttribute('data-sequence'))).toBeGreaterThan(sequence);
     await expect(page.locator('#game-state')).not.toContainText('Protección:', {timeout: 5000});
     await expect(root).toHaveAttribute('data-status', 'running');

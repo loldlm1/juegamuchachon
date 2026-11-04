@@ -1,3 +1,4 @@
+import {steerButton} from './support/snake_ui';
 import {execFileSync} from 'node:child_process';
 import {renameSync, writeFileSync} from 'node:fs';
 import {expect, test, type Page} from './support/private';
@@ -96,7 +97,7 @@ test('isolated Canvas steering and earned food reach the saved five-minute resul
     await expect(second.locator('#authoritative-game')).toHaveAttribute('data-status', 'running');
     await expect(page.getByRole('heading', {name: 'Serpientes · candidata 0.1.0', exact: true})).toBeVisible();
     await expect(page.locator('#game-time')).toContainText('Tiempo restante: 29');
-    await page.locator('#snake-east').click(); await second.locator('#snake-south').tap();
+    await steerButton(page, '#snake-east'); await steerButton(second, '#snake-south', true);
     await expect.poll(() => inputs.length).toBeGreaterThan(0);
     await expect(second.locator('#authoritative-game')).toHaveAttribute('data-sequence', /^[1-9]\d*$/);
     await expect(page.locator('#game-state')).toContainText(/Masa ganada: [1-9]\d* puntos/);
@@ -122,7 +123,7 @@ test('isolated Canvas steering and earned food reach the saved five-minute resul
     await page.reload();
     await expect(root).toHaveAttribute('data-status', 'running');
     await expect.poll(async () => Number(await root.getAttribute('data-sequence'))).toBeGreaterThanOrEqual(previous);
-    await page.locator('#snake-east').click();
+    await steerButton(page, '#snake-east');
     await expect.poll(async () => Number(await root.getAttribute('data-sequence'))).toBeGreaterThan(previous);
     // Private owned harness advances authoritative time; saved duration stays 300000.
     const database = process.env.E2E_DATABASE!;

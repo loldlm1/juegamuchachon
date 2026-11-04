@@ -1,3 +1,4 @@
+import {steerButton} from './support/snake_ui';
 import {execFileSync} from 'node:child_process';
 import {renameSync, writeFileSync} from 'node:fs';
 import {expect,test,type Page} from './support/private';
@@ -37,7 +38,7 @@ test('three actual players see roster schedules, joint places and exact settleme
       await expect(p.locator('#authoritative-game')).toHaveAttribute('data-status','running');
       await expect(p.locator('#game-state')).toContainText('Jugadores: 3');
     }
-    await page.locator('#snake-east').click();
+    await steerButton(page, '#snake-east');
     await expect(page.locator('#game-state')).toContainText('Masa ganada: 1 puntos');
     await page.locator('#game-canvas').screenshot({path:test.info().outputPath('adaptive-three-arena.png')});
     const clock=`/tmp/${database}_snake_clock`,next=`${clock}.next-${process.pid}`;

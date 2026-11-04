@@ -17,6 +17,7 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
   let preferences = validatePreferences(initial) || defaults()
   let desired: number | null = null, target: Point | null = null, disposed = false
   let keyBoost = false, mouseBoost = false, boostPointer: number | null = null, stickPointer: number | null = null
+  const boundedTurning = root.dataset?.gameRelease === '0.2.0'
   const keys = new Set<string>(), nativeBoostKeys = new Set<string>(), listeners: (() => void)[] = []
   const boost = root.querySelector?.<HTMLButtonElement>('#snake-boost')
   const joystick = root.querySelector?.<HTMLButtonElement>('#snake-joystick')
@@ -45,11 +46,13 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
   const code = (event: KeyboardEvent) => event.code || (event.key === ' ' ? 'Space' : event.key)
   const editable = (event: Event) => event.target instanceof HTMLElement && event.target.closest('input,textarea,select,[contenteditable]')
   const nativeActivation = (event: KeyboardEvent) => event.key === ' ' && event.target instanceof HTMLElement && event.target.closest('button,summary,a[href],[role=button]')
+  const pointerTarget = (event: PointerEvent) => canvas.dataset?.viewport === 'immersive'
+    ? {x: event.clientX, y: event.clientY} : worldPoint(canvas, event.clientX, event.clientY)
   listen(canvas, 'pointermove', ((event: PointerEvent) => {
-    if (event.pointerType === 'mouse' || event.buttons) target = worldPoint(canvas, event.clientX, event.clientY)
+    if (event.pointerType === 'mouse' || event.buttons) target = pointerTarget(event)
   }) as EventListener)
   listen(canvas, 'pointerdown', ((event: PointerEvent) => {
-    event.preventDefault(); target = worldPoint(canvas, event.clientX, event.clientY)
+    event.preventDefault(); target = pointerTarget(event)
     canvas.setPointerCapture(event.pointerId)
     if (event.pointerType === 'mouse' && event.button === preferences.mouseBoost) {mouseBoost = true; emit()}
   }) as EventListener)
@@ -118,7 +121,10 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
   }) as EventListener)
   listen(document, 'keyup', ((event: KeyboardEvent) => {
     const binding = code(event)
-    keys.delete(binding)
+    const wasSteering = keys.delete(binding)
+    if (boundedTurning && wasSteering && keys.size === 0) {
+      const head = own(); desired = head ? normalizeAngle(head.angle) : null; emit()
+    }
     if (binding === preferences.boost) {keyBoost = false; emit()}
   }) as EventListener)
   for (const event of ['blur', 'resize', 'pagehide']) listen(window, event, reset)
@@ -130,8 +136,21 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
     step(seconds: number) {
       const head = own()
       if (disposed || !head) return
-      if (keys.size) desired = turnAngle(desired ?? head.angle, Number(keys.has(preferences.right)) - Number(keys.has(preferences.left)), seconds)
-      else if (target) desired = pointerAngle(target, head)
+      if (keys.size) {
+        const direction = Number(keys.has(preferences.right)) - Number(keys.has(preferences.left))
+        desired = turnAngle(desired ?? head.angle, direction, seconds)
+        if (boundedTurning) {
+          // A grown snake can turn slower than the keyboard request. Keep a
+          // small lead on the authoritative head so shortest-angle wrapping
+          // never turns a sustained key into its opposite direction.
+          const offset = normalizeAngle(desired - head.angle)
+          const lead = direction > 0 ? Math.min(.5, Math.max(0, offset))
+            : direction < 0 ? Math.max(-.5, Math.min(0, offset)) : 0
+          desired = normalizeAngle(head.angle + lead)
+        }
+      }
+      else if (target) desired = pointerAngle(canvas.dataset?.viewport === 'immersive'
+        ? worldPoint(canvas, target.x, target.y, canvas.dataset?.cameraMode === 'arena' ? undefined : head) : target, head)
       if (desired !== null || held()) emit()
     },
     reset, configure, preferences: () => ({...preferences}),

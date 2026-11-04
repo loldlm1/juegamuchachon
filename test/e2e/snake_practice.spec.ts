@@ -15,7 +15,7 @@ test('desktop local practice reuses preferences, steers/boosts, resets/exits/rec
  await page.goto('/');await page.locator('#game-serpientes-preview').getByRole('button',{name:'Iniciar práctica',exact:true}).click();await expect(page).toHaveURL(/\/practica\/serpientes$/);
  await page.locator('#snake-key-right').focus();await page.keyboard.press('KeyD');await page.locator('#snake-key-boost').focus();await page.keyboard.press('KeyW');
  await page.locator('#snake-joystick-hand').selectOption('right');await page.locator('#snake-boost-position').selectOption('upper');
- await page.locator('#practice-status').click();await running(page);await page.keyboard.down('KeyD');
+ await running(page);await page.keyboard.down('KeyD');
  await expect.poll(()=>page.evaluate(()=>(window as any).__localInputs.some((m:any)=>m.angle>0.2))).toBe(true);await page.keyboard.up('KeyD');
  await page.keyboard.down('KeyW');await expect.poll(()=>page.evaluate(()=>(window as any).__localInputs.at(-1)?.boost)).toBe(true);await page.keyboard.up('KeyW');await expect.poll(()=>page.evaluate(()=>(window as any).__localInputs.at(-1)?.boost)).toBe(false);
  await page.locator('#practice-reset').click();await expect.poll(()=>page.evaluate(()=>(window as any).__localWorkers.filter((w:any)=>w.live).length)).toBe(1);
