@@ -125,7 +125,7 @@ test('space and touch boost release on keyup, pointer cancellation, blur and cle
     setPointerCapture() {}
   }
   const document = new Element(), window = new Element(), canvas = new Element(), boost = new Element()
-  const root = {querySelectorAll: () => [], querySelector: () => boost}
+  const root = {querySelectorAll: () => [], querySelector: (selector: string) => selector === '#snake-boost' ? boost : null}
   const original = ['document', 'window', 'HTMLElement'].map(key => Object.getOwnPropertyDescriptor(globalThis, key))
   Object.assign(globalThis, {document, window, HTMLElement: Element})
   const fire = (element: EventTarget, name: string, fields = {}) => element.dispatchEvent(Object.assign(new Event(name, {cancelable: true}), fields))
