@@ -129,9 +129,18 @@ winners or initial food.
 Browser-clock histograms separately record actual game-Canvas clear-to-restore
 CPU, completed-draw intervals, observed control-event→send, matching ACK RTT and
 eligible configured-control event→next command/matching authoritative ACK, each
-event used once. Input→visible response and accepted-state→draw response remain
-explicitly unavailable: passive elapsed/ACK observations cannot isolate earlier
-turning, no-op repeated commands or prove exact incorporation into a draw.
+event used once. A separate bounded input→visible response probe follows an
+ordinary boost-on control from prior accepted/drawn false through that socket's
+exact topic/ref/sequence ACK, later own paid boost state and actual own halo draw.
+At least three of sixteen sampled pixels must change to halo color on the visible,
+unobscured canvas. Death/protection, release/new false intent, reconnect, hidden
+output, no-ops, previous motion and unrelated players disqualify candidates. Both
+renderers require a real sample for a successful baseline. Candidates expire
+after5s;64 events,16 samples and256 readbacks are finite measurement bounds, not
+a formal latency gate. Restore completion is stamped before readback; readback
+sum/max is separate. Baseline readback and small Canvas wrappers can affect
+instrumented input/draw timing. General accepted-state→draw attribution remains
+unavailable; passive elapsed/ACK observations cannot establish it.
 Geometry interpolates one snapshot behind. Draws are JavaScript observations,
 not display presentation or photon latency.
 The receipt discloses headless/emulation/visibility, viewport/DPR, renderer,

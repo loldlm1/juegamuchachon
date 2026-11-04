@@ -57,6 +57,13 @@ Final complete checks and current actual-image proof are recorded below after
 execution. Private raw evidence lives under
 `/home/loldlm/.codex/tmp/juegamuchachon-spec46/final-review-fix/`.
 
+The first whole native-helper check executed60 passing tests but failed loading
+the existing readiness fixture because this new worktree lacked its local
+`deps/phoenix_html` file. This is a setup failure, separate from intended RED.
+Copied the existing dependency tree privately into this isolated worktree; no
+dependency or lockfile changed. Application client82/82 passed with95.44% lines,
+91.01% branches and87.85% functions; Python benchmark30/30 passed.
+
 The Standards P3 duplicated geometry arithmetic is accepted as a nonblocking
 heuristic. This helper correction needs no backend geometry change; a speculative
 refactor would broaden mechanics risk without closing the measurement finding.
