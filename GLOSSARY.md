@@ -24,6 +24,10 @@ _Avoid_: Juego (como sinónimo de sala)
 El espacio delimitado en el que se desplazan los participantes y aparece la comida durante una partida. Se distingue de la sala que aloja la partida.
 _Avoid_: Sala, partida (como sinónimos)
 
+**Vista de juego**:
+La superficie visible dedicada a jugar una partida o Práctica, con la porción de la arena que observa el jugador, sus indicadores y sus controles. Se distingue de la arena completa y de la sala que aloja la partida.
+_Avoid_: Arena, sala (como sinónimos de vista de juego)
+
 **Comida natural**:
 El alimento que aparece en la arena como parte normal del juego y otorga un punto de masa ganada al recogerlo.
 _Avoid_: Premio, chapitas, comida de colisión (como sinónimos)
@@ -51,6 +55,10 @@ _Avoid_: Chapitas, premio, beneficio neto (como sinónimos de puntuación)
 **Empate de partida**:
 La igualdad de puntuación final entre dos o más participantes. Comparten posición y el importe conjunto de los premios correspondientes a los puestos que ocupan.
 _Avoid_: Desempate aleatorio, nueva partida (como sinónimos)
+
+**Incidencia de juego**:
+Un fallo o una degradación observable durante el acceso o desarrollo de una partida o Práctica, asociado a esa experiencia para su diagnóstico. La observación de una incidencia no establece por sí sola su causa.
+_Avoid_: Resultado de partida, causa verificada (como sinónimos de incidencia de juego)
 
 **Bot de práctica**:
 Un participante automatizado controlado por la plataforma para entrenar sin dinero real. Nunca es elegible para una partida con dinero.
