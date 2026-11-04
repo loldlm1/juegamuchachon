@@ -70,6 +70,13 @@ acceptance cleanup. This document records the pointer, never the credential.
 Actual account provisioning and initial enrollment occur only after the
 approved artifact reaches staging.
 
+If that default's ancestor is itself a Git repository, retain the helper's
+outside-Git rejection and select an explicit private `statePath`. On the current
+operator host the active Codex home is Git tracked, so the project instruction
+selects `/home/loldlm/.local/state/juegamuchachon/staging-agent.json` with a0700
+parent and0600 file. Pass that path to `withStagingAgent`, its lock and writer;
+no default-policy or login bypass is needed.
+
 The private state schema is `jm-staging-agent-v1`. Bind its `environment` to
 `staging`, `origin` to `https://juegamuchachon-staging.duckdns.org`, `email` and
 `username` to the identity above, positive `id` to the actually provisioned
