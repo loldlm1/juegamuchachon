@@ -59,7 +59,7 @@ defmodule Juegamuchachon.Catalog do
           gate.competition_enabled and settings.competition_enabled and GameRuntime.enabled?()
 
         :practice ->
-          key != "snake-primitive" and gate.practice_enabled and settings.practice_enabled
+          gate.practice_enabled and settings.practice_enabled
       end
     else
       _ -> false

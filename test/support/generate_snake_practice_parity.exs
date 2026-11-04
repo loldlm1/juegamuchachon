@@ -1,0 +1,79 @@
+# Regenerate supplementary numerical frames from the accepted Elixir implementation.
+# Run locally with: bin/mix-local run --no-start test/support/generate_snake_practice_parity.exs
+# These internal state fixtures are never loaded by a player request or release.
+alias Juegamuchachon.Games.{Snake, SnakeConfiguredProfile}
+{:ok, q} = SnakeConfiguredProfile.quote()
+{:ok, c} = SnakeConfiguredProfile.freeze(q)
+# Internal supplementary numerical fixtures: never loaded by the application or a request.
+cases =
+  for {name, tick, patches, inputs} <- [
+        {"ordinary growth", 0, %{}, [{1, 0.0, false}]},
+        {"prepaid turning boost", 0, %{1 => %{score: 5}}, [{1, 0.3, true}, {2, -2.0, false}]},
+        {"symmetric head contact", 0,
+         %{
+           1 => %{x: -10.0, y: 0.0, body: [{-10.0, 0.0}, {-58.0, 0.0}]},
+           2 => %{x: 10.0, y: 0.0, body: [{10.0, 0.0}, {58.0, 0.0}]}
+         }, []},
+        {"late retained boundary return", 4799,
+         %{
+           1 => %{
+             x: 391.0,
+             y: 0.0,
+             angle: 0.0,
+             target: 0.0,
+             score: 101,
+             body: [{391.0, 0.0}, {343.0, 0.0}]
+           }
+         }, []}
+      ] do
+    state = Snake.init([1, 2], c, 0)
+
+    food =
+      [%{id: 1, x: -140.0, y: 0.0, kind: :natural, value: 1}] ++
+        for(i <- 2..40, do: %{id: i, x: i * 2.0 - 40, y: -300.0, kind: :natural, value: 1})
+
+    players =
+      Map.new(state.players, fn {id, p} -> {id, Map.merge(p, Map.get(patches, id, %{}))} end)
+
+    state = %{state | tick: tick, elapsed_ms: tick * 50, food: food, players: players}
+
+    state =
+      Enum.reduce(inputs, state, fn {id, angle, boost}, s ->
+        Snake.input(s, id, %{angle: angle, boost: boost}, tick * 50)
+      end)
+
+    {frames, _} =
+      Enum.map_reduce(1..10, state, fn i, s ->
+        s = Snake.tick(s, (tick + i) * 50)
+        {Snake.snapshot(s), s}
+      end)
+
+    patches =
+      Map.new(patches, fn {id, p} ->
+        {id,
+         Map.update(p, :body, nil, fn body -> Enum.map(body, fn {x, y} -> %{x: x, y: y} end) end)
+         |> Enum.reject(fn {_, v} -> is_nil(v) end)
+         |> Map.new()}
+      end)
+
+    food_items = Map.new(Enum.flat_map(frames, & &1["food"]), &{&1["id"], &1})
+
+    frames =
+      Enum.map(
+        frames,
+        &Map.update!(&1, "food", fn items -> Enum.map(items, fn f -> f["id"] end) end)
+      )
+
+    %{
+      name: name,
+      tick: tick,
+      food: food,
+      food_items: food_items,
+      patches: patches,
+      inputs:
+        Enum.map(inputs, fn {id, angle, boost} -> %{id: id, angle: angle, boost: boost} end),
+      frames: frames
+    }
+  end
+
+File.write!("test/support/snake_practice_parity.json", Jason.encode!(%{profile: c, cases: cases}))

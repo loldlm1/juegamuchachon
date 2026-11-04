@@ -30,7 +30,7 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
     if (disposed) return
     if (head) send(normalizeAngle(desired ?? head.angle), held())
     if (boost) boost.setAttribute?.('aria-pressed', String(held()))
-    if (feedback) feedback.textContent = held() ? 'Impulso pulsado: el servidor aplica el coste de masa.' : 'Impulso suelto. Conservas la última dirección.'
+    if (feedback) feedback.textContent = held() ? 'Impulso pulsado: el juego aplica el coste de masa.' : 'Impulso suelto. Conservas la última dirección.'
   }
   function reset() {
     keys.clear(); nativeBoostKeys.clear(); target = null; desired = null; keyBoost = false; mouseBoost = false
@@ -39,11 +39,12 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
   function apply() {
     if (root.dataset) {root.dataset.joystickHand = preferences.joystick; root.dataset.boostPosition = preferences.boostPosition}
     const help = root.querySelector?.<HTMLElement>('#snake-controls-help')
-    if (help) help.textContent = `Apunta con el ratón o gira con ${keyLabel(preferences.left)} / ${keyLabel(preferences.right)}. Impulso: ${keyLabel(preferences.boost)}${preferences.mouseBoost < 0 ? '' : ` o botón ${['principal', 'central', 'secundario'][preferences.mouseBoost]} del ratón sobre la arena`}. En táctil, arrastra la palanca y mantén Impulso. Configura los controles en el lobby.`
+    if (help) help.textContent = `Apunta con el ratón o gira con ${keyLabel(preferences.left)} / ${keyLabel(preferences.right)}. Impulso: ${keyLabel(preferences.boost)}${preferences.mouseBoost < 0 ? '' : ` o botón ${['principal', 'central', 'secundario'][preferences.mouseBoost]} del ratón sobre la arena`}. En táctil, arrastra la palanca y mantén Impulso. Puedes personalizar los controles.`
   }
   function configure(value: unknown) {reset(); preferences = validatePreferences(value) || defaults(); apply()}
   const code = (event: KeyboardEvent) => event.code || (event.key === ' ' ? 'Space' : event.key)
   const editable = (event: Event) => event.target instanceof HTMLElement && event.target.closest('input,textarea,select,[contenteditable]')
+  const nativeActivation = (event: KeyboardEvent) => event.key === ' ' && event.target instanceof HTMLElement && event.target.closest('button,summary,a[href],[role=button]')
   listen(canvas, 'pointermove', ((event: PointerEvent) => {
     if (event.pointerType === 'mouse' || event.buttons) target = worldPoint(canvas, event.clientX, event.clientY)
   }) as EventListener)
@@ -110,7 +111,7 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
   }
   listen(document, 'keydown', ((event: KeyboardEvent) => {
     const binding = code(event)
-    if (editable(event) || event.altKey || event.ctrlKey || event.metaKey || ![preferences.left, preferences.right, preferences.boost].includes(binding)) return
+    if (editable(event) || nativeActivation(event) || event.altKey || event.ctrlKey || event.metaKey || ![preferences.left, preferences.right, preferences.boost].includes(binding)) return
     event.preventDefault()
     if (binding === preferences.boost) {if (!event.repeat) {keyBoost = true; emit()}}
     else {target = null; keys.add(binding)}
