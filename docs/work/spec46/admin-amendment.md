@@ -12,8 +12,10 @@ excluded. The human reports both old admission/practice gates closed.
 
 ## Selected checklist
 
-- Remove only the global one-admin unique index with a new additive migration
-  `20261104010000_allow_multiple_administrators.exs`; preserve all earlier
+- Remove the global one-admin unique index and narrowly extend the existing
+  email-provenance CHECK for the fixed staging technical identity with one migration
+  `20261104010000_allow_multiple_administrators.exs`; keep canonical byte equality
+  explicit despite PostgreSQL citext and preserve all earlier
   migration bytes and existing accounts/passwords/MFA/sessions/history. Keep
   player/admin role validation and all normal protected boundaries. Old binaries
   remain ineligible for the new forward policy; never drop the index ad hoc.
