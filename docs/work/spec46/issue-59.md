@@ -231,3 +231,46 @@ read-only lifecycle review passed the exact four-file source diff. The actual
 same-image terminal endpoint then produced leave send1/ACK1, unknown0, invalid0
 (`leave-repro-green.json`). Image/application inputs remain unchanged; final
 repeat must identify the separate clean helper revision.
+
+## Private setup budget, with the second failure retained
+
+The corrected-leave repeat on image990/helper5c4bc47 **FAILED**,285.66s/exit1,
+before the12-player workload/capture, at atomic cohort preparation. Earlier
+forward/history/authentication/drain/restart/Práctica phases passed again. The
+original child error was sanitized without a diagnostic class; its cause remains
+**UNCLASSIFIED**. Healthy containers, zero OOM, no committed cohort/manifest and
+all original3 users/zero held/pending/nonterminal state were verified. Two
+bounded diagnostic preparations passed near the default transaction budget;
+neither is presented as proof of the original cause. A private browser diagnostic
+first used the wrong catalog URL; that setup error was corrected before invoking
+its preparation. Original285.66s evidence remains unchanged.
+
+A separate deterministic owned setup probe proves a real boundary defect:
+exact scoped first-user INSERT waits16s in PostgreSQL. Under the actual outer
+15s lease, unchanged `Operator.execute(:snake_prepare, uuid)` raised Postgrex.Error
+at15.776s, with the fixed pool phrase `longer than15000ms`. Atomic rollback left
+owned users0, original users3, no manifest and zero pending/held/nonterminal
+state. This is an injected setup wait, never a game clock or workload result.
+
+Only the existing fixed `snake_prepare` local/remote wrappers now configure a
+finite60s Repo timeout in their fresh one-shot VM **before Repo starts**. Existing
+Repo/Supervisor names deny before configuration; no input timeout knob or running
+application/environment change is added. The same exact UUID,16s SQL wait and
+actual12 registration/password hash+verification/funding path then **passed**
+in33.337s, produced the private12-player manifest, verified12 ordinary verified
+players/12 completed10000 funding operations/12 funded unheld wallets, removed
+the injected trigger and passed normal scoped cleanup. Local and remote preludes
+are exactly equal; fresh Repo.init directly observed the60s budget as a safe
+boolean. Main PID/start time/environment bytes/image were unchanged. Direct live
+Repo configuration is unavailable with release distribution disabled; process
+isolation and unchanged inputs establish scope without adding debug access.
+
+The wrapper boundary produced intended missing-budget RED→GREEN. Native
+registered-name negatives deny existing Repo/Supervisor before changing private
+configuration. All other fixed commands retain their original expressions and
+budgets. Python benchmark **30/30 passed**; native helpers **54/54 passed**,17.524s;
+JS syntax and Git whitespace pass. A failed RPC observation setup is retained
+separately from the intended deadline RED. Original3 accounts and all probes then
+passed guarded terminal/pending/held/foreign cleanup; exact labelled second-run
+resources alone were removed. Full actual-image proof still must pass with the
+new clean helper, unchanged image990/game5s caller/prices/300s/caps/error gates.

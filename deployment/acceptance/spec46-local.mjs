@@ -44,7 +44,10 @@ function evalRelease(code,{image=current,offline=false,input}={}){
 function operator(command,id=runId){return evalRelease(`{:ok,result}=Juegamuchachon.Benchmarks.Verification.run(:${command},"${id}"); Map.put(result,:ok,true)`);}
 function cohortOperator(command,id){
   must(['snake_prepare','snake_open','snake_invariants','snake_cleanup','metrics'].includes(command)&&/^[a-f0-9-]{36}$/.test(id),'fixed_cohort_command');
-  const raw=docker(['exec',app,'/app/bin/juegamuchachon','eval',`Juegamuchachon.Benchmarks.Operator.run(:${command}, "${id}")`]);
+  // Bounded cryptographic cohort setup in this fresh eval VM; app/game Repo
+  // and every other fixed command retain their existing budgets.
+  const setup=command==='snake_prepare'?'Application.ensure_loaded(:juegamuchachon); if Process.whereis(Juegamuchachon.Supervisor) || Process.whereis(Juegamuchachon.Repo), do: raise("fresh_prepare_vm_required"); Application.put_env(:juegamuchachon,Juegamuchachon.Repo,Keyword.put(Application.fetch_env!(:juegamuchachon,Juegamuchachon.Repo),:timeout,60_000)); ':'';
+  const raw=docker(['exec',app,'/app/bin/juegamuchachon','eval',setup+`Juegamuchachon.Benchmarks.Operator.run(:${command}, "${id}")`]);
   const line=raw.split('\n').find(l=>l.startsWith('BENCHMARK_JSON:'));must(line,'cohort_result');const result=JSON.parse(line.slice(15));must(result.ok,'cohort_command_failed');return result;
 }
 function appOptions(){return ['--label',label,'--network',network,'--read-only','--cap-drop','ALL','--security-opt','no-new-privileges:true','--memory','512m','--cpus','1','--pids-limit','256','--tmpfs','/tmp:rw,noexec,nosuid,size=64m,uid=10002,gid=10002','--env-file',join(directory,'app.env')];}

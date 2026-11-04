@@ -157,6 +157,15 @@ def operator(command, run_id, scope, expected=None):
     if command not in COMMANDS or not UUID.fullmatch(run_id):
         raise ValueError("operator_scope")
     expression = f'Juegamuchachon.Benchmarks.Operator.run(:{command}, "{run_id}")'
+    if command == "snake_prepare":
+        # One fresh private VM only: twelve real password hashes/verifications
+        # share the atomic cohort transaction. Never change the running app Repo.
+        expression = (
+            'Application.ensure_loaded(:juegamuchachon); '
+            'if Process.whereis(Juegamuchachon.Supervisor) || Process.whereis(Juegamuchachon.Repo), do: raise("fresh_prepare_vm_required"); '
+            'Application.put_env(:juegamuchachon,Juegamuchachon.Repo,Keyword.put(Application.fetch_env!(:juegamuchachon,Juegamuchachon.Repo),:timeout,60_000)); '
+            + expression
+        )
     if scope == "clone-offline":
         identity = clone_image()
         if identity != expectation(expected)["docker_image_id"]:

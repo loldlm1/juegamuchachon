@@ -50,6 +50,23 @@ class AcceptanceScopeTest(unittest.TestCase):
             app.assert_not_called()
         self.assertTrue({"snake_prepare", "snake_open", "snake_invariants", "snake_cleanup", "metrics"}.issubset(remote.COMMANDS))
 
+    def test_only_fixed_snake_prepare_has_finite_isolated_setup_budget(self):
+        run = "00000000-0000-0000-0000-000000000001"
+        calls = []
+        def capture(args, **kwargs):
+            calls.append(args)
+            return b'BENCHMARK_JSON:{"ok":true}\n'
+        with patch.object(remote, "app", return_value=("owned", {})), patch.object(remote, "call", side_effect=capture):
+            remote.operator("snake_prepare", run, "source")
+            prepare = calls[-1][-1]
+            self.assertIn("60_000", prepare)
+            self.assertIn("Process.whereis(Juegamuchachon.Repo)", prepare)
+            self.assertLess(prepare.index("Application.put_env"), prepare.index("Operator.run"))
+            for command in remote.COMMANDS - {"snake_prepare"}:
+                remote.operator(command, run, "source")
+                self.assertNotIn("Application.put_env", calls[-1][-1])
+                self.assertNotIn("60_000", calls[-1][-1])
+
     def test_unknown_operator_commands_deny_before_docker(self):
         with self.assertRaises(ValueError):
             remote.operator("arbitrary_eval", "00000000-0000-0000-0000-000000000001", "source")
