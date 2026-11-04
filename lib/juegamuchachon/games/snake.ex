@@ -3,6 +3,7 @@ defmodule Juegamuchachon.Games.Snake do
   @behaviour Juegamuchachon.Games.Adapter
   alias Juegamuchachon.Games.{SnakeProfile, SnakeComeback}
   @pi :math.pi()
+  @food_cell_size 32
 
   @impl true
   def validate_input(attrs) when is_map(attrs) and not is_struct(attrs) do
@@ -224,7 +225,7 @@ defmodule Juegamuchachon.Games.Snake do
     # delayed ticks bounded without changing swept pickup/nearest-head semantics.
     radius = c["arena_radius"] + pickup
 
-    candidates =
+    heads =
       for {id, p} <- moved,
           old = before[id],
           not MapSet.member?(skipped, id),
@@ -234,21 +235,41 @@ defmodule Juegamuchachon.Games.Snake do
             {id, old, p, min(old.x, p.x) - pickup, max(old.x, p.x) + pickup,
              min(old.y, p.y) - pickup, max(old.y, p.y) + pickup}
 
+    # Index each eligible swept head box once per cell. A saved boosted step is
+    # at most 7.5 units, so its 22-unit-expanded box spans at most four 32-unit
+    # cells. Food queries one cell; exact distance/user-id ordering stays below.
+    candidates =
+      Enum.reduce(heads, %{}, fn {_, _, _, left, right, bottom, top} = head, index ->
+        for x <- floor(left / @food_cell_size)..floor(right / @food_cell_size),
+            y <- floor(bottom / @food_cell_size)..floor(top / @food_cell_size),
+            reduce: index do
+          index -> Map.update(index, {x, y}, [head], &[head | &1])
+        end
+      end)
+
     {food, scores} =
-      if candidates == [] do
+      if map_size(candidates) == 0 do
         {state.food, %{}}
       else
         Enum.reduce(state.food, {[], %{}}, fn f, {remaining, scores} ->
           contact =
-            Enum.reduce(candidates, nil, fn {id, old, p, left, right, bottom, top}, best ->
-              if f.x >= left and f.x <= right and f.y >= bottom and f.y <= top do
-                d = segment_distance({f.x, f.y}, {old.x, old.y}, {p.x, p.y})
-                candidate = {d, id}
-                if d <= pickup and (is_nil(best) or candidate < best), do: candidate, else: best
-              else
-                best
+            Enum.reduce(
+              Map.get(
+                candidates,
+                {floor(f.x / @food_cell_size), floor(f.y / @food_cell_size)},
+                []
+              ),
+              nil,
+              fn {id, old, p, left, right, bottom, top}, best ->
+                if f.x >= left and f.x <= right and f.y >= bottom and f.y <= top do
+                  d = segment_distance({f.x, f.y}, {old.x, old.y}, {p.x, p.y})
+                  candidate = {d, id}
+                  if d <= pickup and (is_nil(best) or candidate < best), do: candidate, else: best
+                else
+                  best
+                end
               end
-            end)
+            )
 
           case contact do
             nil ->
