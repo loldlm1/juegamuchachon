@@ -6,13 +6,15 @@ import {performance, monitorEventLoopDelay} from 'node:perf_hooks';
 import {cpus, totalmem} from 'node:os';
 import {randomUUID} from 'node:crypto';
 import {readFileSync,readdirSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+const clockTicks=Number(execFileSync('getconf',['CLK_TCK'],{encoding:'utf8'}).trim());
 import {snakeObserverSource} from '../benchmark/snake-source.mjs';
 import {amountMatches} from '../benchmark/amounts.mjs';
 import {waitConnected} from './bootstrap.mjs';
 const origin='https://juegamuchachon-staging.duckdns.org';
 function generatorChildren(){
- try{const rows=new Map();for(const id of readdirSync('/proc').filter(s=>/^\d+$/.test(s))){try{const raw=readFileSync(`/proc/${id}/stat`,'utf8'),f=raw.slice(raw.lastIndexOf(')')+2).split(' ');rows.set(Number(id),{parent:Number(f[1]),rss:Number(f[21])*4096});}catch{}}
- const owned=new Set([process.pid]);let changed=true;while(changed){changed=false;for(const [id,r]of rows)if(owned.has(r.parent)&&!owned.has(id)){owned.add(id);changed=true;}}const children=[...owned].filter(i=>i!==process.pid).map(i=>rows.get(i)).filter(Boolean);return {child_processes:children.length,child_rss_bytes_sum:children.reduce((n,r)=>n+r.rss,0),scope:'driver descendants, including browser; shared pages counted repeatedly; instantaneous, not peak'};
+ try{const rows=new Map();for(const id of readdirSync('/proc').filter(s=>/^\d+$/.test(s))){try{const raw=readFileSync(`/proc/${id}/stat`,'utf8'),f=raw.slice(raw.lastIndexOf(')')+2).split(' ');rows.set(Number(id),{parent:Number(f[1]),rss:Number(f[21])*4096,ticks:Number(f[11])+Number(f[12])});}catch{}}
+ const owned=new Set([process.pid]);let changed=true;while(changed){changed=false;for(const [id,r]of rows)if(owned.has(r.parent)&&!owned.has(id)){owned.add(id);changed=true;}}const children=[...owned].filter(i=>i!==process.pid).map(i=>rows.get(i)).filter(Boolean);return {child_processes:children.length,child_rss_bytes_sum:children.reduce((n,r)=>n+r.rss,0),child_cpu_ticks:children.reduce((n,r)=>n+r.ticks,0),clock_ticks_per_second:clockTicks,scope:'driver descendants, including browser and owned host reader; RSS shared pages counted repeatedly; instantaneous, not peak; process exits can lower cumulative totals'};
  }catch{return {unavailable:true};}
 }
 function must(v,code){if(!v)throw new Error(code);}

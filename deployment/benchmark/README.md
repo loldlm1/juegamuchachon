@@ -144,7 +144,8 @@ Scheduled update/step histograms retain their existing scope. Separate
 `session_advance_us` measure Session handler entry to reply construction, excluding
 GenServer queue, Channel and network RTT. `input_step_us` and `advance_step_us`
 measure the due simulation/save subset inside those handlers; do not add nested
-measurements. Snapshot/subscribe do not advance simulation. Global cumulative
+measurements. Each step invocation can process zero or multiple due50ms simulation
+ticks; invocation timings/counts are not individual physics-tick costs/cadence. Snapshot/subscribe do not advance simulation. Global cumulative
 collector metrics may include disclosed setup/readback; interval analysis keeps
 its strict inner window and reports whole-capture values separately.
 

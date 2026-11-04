@@ -12,14 +12,16 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
 
   setup do
     GameFixtures.runtime_setup()
-    original = Application.get_env(:juegamuchachon, :benchmark_fixture_enabled)
-    preview = Application.get_env(:juegamuchachon, :snake_preview_enabled)
+    keys = [:benchmark_fixture_enabled, :snake_preview_enabled]
+    old = Map.new(keys, &{&1, Application.fetch_env(:juegamuchachon, &1)})
     Application.put_env(:juegamuchachon, :benchmark_fixture_enabled, true)
     Application.put_env(:juegamuchachon, :snake_preview_enabled, true)
 
     on_exit(fn ->
-      Application.put_env(:juegamuchachon, :benchmark_fixture_enabled, original)
-      Application.put_env(:juegamuchachon, :snake_preview_enabled, preview)
+      Enum.each(old, fn
+        {key, {:ok, value}} -> Application.put_env(:juegamuchachon, key, value)
+        {key, :error} -> Application.delete_env(:juegamuchachon, key)
+      end)
     end)
 
     :ok

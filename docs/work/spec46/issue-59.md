@@ -76,3 +76,28 @@ application source, actual final immutable image/archive/manifest equality and
 N12/full300s workload/capture/financial preflight. Then root obtains independent
 assembly acceptance and final combined review before requesting a bounded target
 grant. Target workload remains **NOT PERFORMED** and blocks readiness.
+
+## First combined run: failed test isolation, corrected before retry
+
+Frozen application411309b ran full `test --cover --seed232443` on owned partition
+`spec46_59`, four schedulers, unchanged limits: **528/732 passed**, **204 failed**,
+**83.82% coverage**,318.02s command. The original covered N12 public catch-up
+passed in3,622,179µs. The first failure was the existing ordinary full-application
+restart case: new `SnakeCohortTest` had restored an originally absent
+`snake_preview_enabled` as explicitnil. The later integration capability then
+returnednil, causing strict boolean startup failure and203 cascading unavailable-
+Repo failures. This is an introduced test-isolation mistake; the failed run is
+retained as `backend-full-cover.log`, never counted as acceptance.
+
+The fixture now restores exact `Application.fetch_env` presence/value, deleting
+originally absent keys. No gameplay, financial code, timeout, caller, pool,
+assertion or coverage gate changed. Focused original restart plus cohort and the
+same fullseed must actually pass before the artifact build. A private off-host
+helper-only enhancement also records descendant CPU ticks alongside RSS; its
+revision will remain separate from frozen backend application inputs where
+needed. Session step timings describe invocations that may processzero or
+multiple due50ms simulation ticks, not cost/frequency of a single physics tick.
+
+Corrected focused cohort+unchanged application-restart command, seed232443:
+**7/7 passed**,12.8s (`cohort-restart-isolation-green.log`). Full rerun remains
+pending at this checkpoint; all application/image inputs still equal411309b.
