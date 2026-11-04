@@ -52,6 +52,6 @@ test('native rejected snapshots and terminal-before-ACK are bounded and release 
   ws.dispatchEvent(new MessageEvent('message',{data:JSON.stringify(['1',null,'game:m','state',{status:'pending_settlement',outcome:{version:1,elapsed_ms:300000,rules_version:'snake-configured-contact-rules-v1',payout_version:'snake-adaptive-v1',players:[{user_id:1,score:0,rank:1},{user_id:2,score:0,rank:1}]}}])}));
   await new Promise(r=>setTimeout(r,5100));const stats=window.__snakeProbe.report();window.__snakeProbe.stop();return stats;
  });
- assert.equal(terminal.interrupted_inputs,1);assert.equal(terminal.timeouts,0);assert.equal(terminal.native_errors,0);assert.equal(terminal.terminal_rejoins,0);
+ assert.equal(terminal.interrupted_inputs,1);assert.equal(terminal.timeouts,0);assert.equal(terminal.native_errors,0);assert.equal(terminal.terminal_rejoins,0);assert.equal(terminal.terminal,'pending_settlement');
  }finally{await browser.close();}
 });

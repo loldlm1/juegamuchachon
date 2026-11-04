@@ -1,0 +1,70 @@
+{
+  "image_source": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+  "helper_revision": "f9bc51830eb9616f050e5becc4d138157e4a14db",
+  "application_build_paths": [
+    "Dockerfile",
+    ".dockerignore",
+    "config",
+    "lib",
+    "priv",
+    "assets",
+    "rel",
+    "mix.exs",
+    "mix.lock",
+    "package.json",
+    "package-lock.json"
+  ],
+  "application_build_inputs_equal": true,
+  "new_public_app_seam": false,
+  "helper_code_sha256": {
+    "deployment/benchmark/snake-visible.mjs": "74dea6bc80a0851fec13f036b2128cc9f4716e3a0ae0e419ec6f7ae8300d92c5",
+    "deployment/benchmark/snake-observer.mjs": "6f36d65ebd61214976842188081ee1195b19f31d5c9b853d043b9da16da593a3",
+    "deployment/benchmark/snake-source.mjs": "0d48abcf92fde705bfbbbc995bbed7ddba9023e0ddcf545dd7677ac8492e88e9",
+    "deployment/acceptance/snake-workload.mjs": "f50ee87ed1d6f595575651dc42b2aa5c7d36d07e0cc763d67ffb209372ddb411",
+    "deployment/benchmark/snake-probe-plan.mjs": "5f5ad7d8d2bbb9dfc6a8f8c7f8924b72e6bc5477d38864ec0524e4909e7301e7",
+    "deployment/acceptance/private-diagnostic.mjs": "207b10b907e128be8b48c6ec4810d6dc4f1542cbef4e48b4d462e65e2ab95eb9",
+    "deployment/acceptance/spec46-local.mjs": "6e434fd60d444b26d5a76d698fe5d04423c0956c4796942f2b0305baff83cdd1",
+    "deployment/acceptance/snake-staging.mjs": "725c9bb4c4a82b19e5b5a3cff8f29861ee4c83f60f31ec5531c8fd5eaa34706f",
+    "deployment/acceptance/bootstrap.mjs": "4674ccfea252205da2c9508b2d3c7e8ea71308045584181dadac465dcbbded5e",
+    "deployment/acceptance/restore.mjs": "5f700bfc93034dea5552fc2131747b9d28f5643b47f6eb3fedf0154baba02973",
+    "deployment/benchmark/sampler.py": "e96e7e250717b5d4ee910f289bcec4a801082ea4993291a8e40a3a367306966d",
+    "deployment/benchmark/analyze.py": "e5f1f20494f4e26d5fbf4ede434fbadf037c0b5c3125188554baa038afa602e7"
+  },
+  "target_acceptance": "NOT PERFORMED",
+  "private_adapter_sha256": "76575ac8583f8ae91b59cf616380f83737b7c9fbb63c80ac85a18edec69fe8e0",
+  "proof_scope": "same-image real12/300s/360capture client response; original preservation proof separately inherited",
+  "inherited_preservation_helper": "32f4f9e6359cdfb71986bfd3b0b0301898c6c0b6",
+  "retained_original_fixture_actors": 3,
+  "actual_local_run_id": "d43386f0-da28-4e79-9294-736f41819726",
+  "real_game_run_id": "623284b0-1d97-4f86-aec6-3e3c3a943956",
+  "full_local_rehearsal": false,
+  "real_twelve_response_baseline": true,
+  "preservation_rehearsal_inherited_from_helper": "32f4f9e6359cdfb71986bfd3b0b0301898c6c0b6",
+  "both_renderers_have_attributed_canvas_samples": true,
+  "raw_private_receipts": {
+    "actual-rehearsal.json": {
+      "sha256": "4f46b0e3320bd5ba8a764a4e1164cb4f7027acfb1b070dc6200c234d34638725",
+      "bytes": 2953
+    },
+    "actual-rehearsal.json.baseline.json": {
+      "sha256": "ca943187d2cd2d3534ccfc9a8b9df672f3903605d31985051105a487f6bc2b2b",
+      "bytes": 544895
+    },
+    "actual-rehearsal.json.host.jsonl": {
+      "sha256": "e97e3b56db85783c364b1b5f2f38d63f659784b3a7b53cda2d3fef06e2115151",
+      "bytes": 1965466
+    },
+    "actual-rehearsal.json.analysis.json": {
+      "sha256": "cc40ef2e8931fc1a1cfae96317cf75fc0a6f601bfb1ef01bebf579bd2f36c4ab",
+      "bytes": 30733
+    },
+    "actual-rehearsal.log": {
+      "sha256": "d750082908bb99728d6370857806ec32cc58db3ccc74259de270e6604339f86a",
+      "bytes": 66557
+    }
+  },
+  "later_test_only_fixture_fix": {
+    "commit": "2567eab29eb3064d4e3323ed1ab8ec1eae800bbd",
+    "production_helper_image_bytes_equal_to_measured_f9": true
+  }
+}

@@ -11,6 +11,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {bootstrap, configure, totp, waitConnected} from './bootstrap.mjs';
 import {fingerprint, preservedRows} from './restore.mjs';
 import {captureReady,configureSnakeBaseline,restartSnakeCollector,runSnakeBaseline} from './snake-workload.mjs';
+import {writePrivateDiagnostic} from './private-diagnostic.mjs';
 
 if (process.env.SPEC46_LOCAL_REHEARSAL !== '1' || process.env.BASE_URL || process.env.ACCEPTANCE_TARGET_WINDOW) throw new Error('explicit_local_rehearsal_required');
 const root=resolve(new URL('../..',import.meta.url).pathname), oldRevision='59023d521c9e7320362565dcd49b3bac8c5878c5';
@@ -184,7 +185,7 @@ try {
     await restartSnakeCollector(owner,async()=>{stop();writeFileSync(join(directory,'app.env'),readFileSync(join(directory,'app.env'),'utf8')+`BENCHMARK_ENABLED=true\nBENCHMARK_RUN_ID=${cohortRun}\n`,{mode:0o600});await start(next);});
     cohortOperator('snake_open',cohortRun);cohortManifest=docker(['exec',app,'cat',`/tmp/jm-benchmark-${cohortRun}.json`]);
     const hostOutput=output+'.host.jsonl',baselineOutput=output+'.baseline.json',analysisOutput=output+'.analysis.json';let sampler,sampling;
-    const baseline=await runSnakeBaseline({browser,manifest:JSON.parse(cohortManifest),operator:async(c,id)=>cohortOperator(c,id),localFixture:true,expectedPeer:{port,revision:next.source_revision},reportProgress:value=>console.log(JSON.stringify(value)),beginCapture:async()=>{
+    const baseline=await runSnakeBaseline({browser,manifest:JSON.parse(cohortManifest),operator:async(c,id)=>cohortOperator(c,id),localFixture:true,expectedPeer:{port,revision:next.source_revision},reportProgress:value=>console.log(JSON.stringify(value)),onPrivateFailure:value=>writePrivateDiagnostic(output+'.failure.json',value),beginCapture:async()=>{
       const started=Date.now();sampler=spawn('python3',['deployment/benchmark/sampler.py','--local-task',task,'--seconds','360','--run-id',cohortRun,'--output',hostOutput],{cwd:root,env:localEnv,stdio:['ignore','ignore','pipe']});sampler.stderr.on('data',()=>{});sampling=new Promise(resolve=>{sampler.on('error',()=>resolve(false));sampler.on('close',code=>resolve(code===0));});
       for(let i=0;i<100;i++){try{if(captureReady(readFileSync(hostOutput,'utf8'),cohortRun,next.source_revision,next.docker_image_id))return {ready:true,remaining_seconds:360-(Date.now()-started)/1000};}catch{}if(sampler.exitCode!==null)break;await delay(100);}throw new Error('local_host_capture_not_ready');
     }});

@@ -6,6 +6,7 @@ export function snakeObserverSource(){
  const parser=stripTypeScriptTypes(readFileSync(new URL('../../assets/js/snake/protocol.ts',import.meta.url),'utf8'));
  const preferences=stripTypeScriptTypes(readFileSync(new URL('../../assets/js/snake/preferences.ts',import.meta.url),'utf8'));
  const protocol=readFileSync(new URL('./snake-protocol.mjs',import.meta.url),'utf8').replace(/^import .*;\n/m,'');
- const observer=readFileSync(new URL('./snake-observer.mjs',import.meta.url),'utf8');
- return `(()=>{${[parser,preferences,protocol,observer].join('\n').replace(/\bexport /g,'')}\ninstallSnakeObserver();})();`;
+ const visible=readFileSync(new URL('./snake-visible.mjs',import.meta.url),'utf8');
+ const observer=readFileSync(new URL('./snake-observer.mjs',import.meta.url),'utf8').replace(/^import .*;\n/m,'');
+ return `(()=>{${[parser,preferences,protocol,visible,observer].join('\n').replace(/\bexport /g,'')}\ninstallSnakeObserver();})();`;
 }

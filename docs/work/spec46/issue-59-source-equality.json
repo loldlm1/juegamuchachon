@@ -79,5 +79,14 @@
     "no_owned_networks": true,
     "owned_builder_stopped": true
   },
-  "target_acceptance": "NOT PERFORMED"
+  "target_acceptance": "NOT PERFORMED",
+  "later_final_review_measurement": {
+    "helper_revision": "f9bc51830eb9616f050e5becc4d138157e4a14db",
+    "source_equality": "final-review-source-equality.json",
+    "baseline": "final-review-baseline.json",
+    "new_application_image": false,
+    "old_local_proof_helper_equality_is_historical": true,
+    "both_renderers_have_attributed_canvas_samples": true,
+    "target_acceptance": "NOT PERFORMED"
+  }
 }

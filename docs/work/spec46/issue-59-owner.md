@@ -1,9 +1,10 @@
 # #59 owner review — concrete local candidate, target pending
 
-Local assembly and required local proof passed. Real twelve-player staging
-acceptance is **NOT PERFORMED**; the PR remains a candidate pending independent
-assembly/final combined review and a separate bounded target grant. No target
-action, production, external SMTP, cash, release or final merge occurred here.
+Local assembly and the current client-response proof passed. Real twelve-player
+staging acceptance is **NOT PERFORMED**. The PR remains a candidate pending fresh
+independent fix integration/final review closure and a separate bounded target
+grant. No target action, production, external SMTP, cash, release or final merge
+occurred here.
 
 The immutable candidate is source
 `990b8b202c27c5f95e7f3ff081d757fe41a610d8`, image
@@ -12,64 +13,97 @@ Archive SHA256
 `65198d0150fd2c8ea4d987e1663ef33384969f0dac9f730d268217591485ba4d`,
 47,120,164 bytes;27 migrations. The [artifact](issue-59-artifact.json),
 [format4 admission](issue-59-compatibility.json) and
-[source equality](issue-59-source-equality.json) provide full config/schema/source
-identities. Local proof used frozen helper32f4f9e; the later target-only human
-handoff is separately pinned. Application/image inputs remain equal to990.
+[original source attribution](issue-59-source-equality.json) retain full identities.
+The [current source equality](final-review-source-equality.json) proves all
+application/build inputs still equal990; this correction changes private off-host
+helpers only and creates no new application image or game release.
 
-Actual predecessor→candidate migration, preserved password/Authenticator/session
-and original whole/fractional payment history/replay, ordinary drain/completion,
-same-image restart and packaged Práctica worker all passed. The entire actual
-local rehearsal passed **687.52s/exit0**, with normal scoped cleanup and stopped
-owned builder. [Rehearsal](issue-59-actual-rehearsal.json),
-[actual image policy](issue-59-actual-policy.json),
-[forward evidence](issue-59-forward-evidence.json).
+The original helper32f4f9e preservation rehearsal passed687.52s/exit0:
+predecessor→candidate migration, original password/Authenticator/session,
+whole/fractional payment history/replay, ordinary drain/completion, same-image
+restart and packaged Práctica. Those [original receipts](issue-59-actual-rehearsal.json)
+remain historical evidence. They are not relabelled as the new response run.
 
-One ordinary full room ran N12/entry100 chapitas/15%/300s, configured-contact0.1.0.
-Saved base radius400 scales by √(N/2), yielding979.795897 at N12. All twelve normal
-terminal outcomes matched saved scores, independent exact ledger/receipts,
-result pages, wallets, weekly net and accepted original join replay. Gross1200,
-house180, pool1020 chapitas. Actual prizes:130/124/119; two fourth-place ties107;
-seven sixth-place ties split433 into five61.86 and two61.85, extra cents ordered
-by saved user ID. There were12 commits/settlements and zero held/pot balances.
+The latest [response-only proof](final-review-rehearsal.json) passed
+**463.25s/exit0**, using frozen helper
+`f9bc51830eb9616f050e5becc4d138157e4a14db` and private adapter SHA256
+`76575ac8583f8ae91b59cf616380f83737b7c9fbb63c80ac85a18edec69fe8e0`.
+It reused owned fixture `d43386f0-da28-4e79-9294-736f41819726`, with fresh game
+cohort `623284b0-1d97-4f86-aec6-3e3c3a943956`, ordinary existing-local-owner
+MFA login and a guarded fresh collector. It reran the actual N12/300s workload,
+all owned financial/UI/ranking/replay readbacks and360s analysis. It did not rerun
+the unchanged old→new preservation phases. Cohort cleanup removed12, original
+fixture cleanup removed3, final users/waiting/nonterminal/pending/held counts
+were all0, and owned containers/networks/private fixture directory were removed.
 
-[Baseline](issue-59-baseline.json):393–422 accepted inputs/player; minimum active
-span293.07s after a disclosed5.293s attachment gap; maximum accepted gap2.187s.
-All12 were fresh within1s in102/124 sampled observations. Offered5Hz is distinct
-from achieved acceptance (~1.3–1.4Hz/player). Actual food, prepaid boost spending,
-contact/collision food and protection were observed. All invalid/timeouts/native
-and unexpected browser error counters0; both visible-document Canvas renderers
-had real draw samples and intersected their viewports.
+[Current baseline](final-review-baseline.json): one full configured-contact0.1.0
+room, N12/entry100 chapitas/15%/300s. All twelve terminal results matched saved
+scores, exact ledger/receipts, owned result pages, wallets, weekly net and original
+accepted join replay. Gross1200=pool1020+house180 chapitas. Current awards were
+127 each for two first-place ties,119 for third,94.40 each for five fourth-place
+ties, and43.75 each for four ninth-place ties. There were12 commits/settlements,
+48 owned operations and108 checked ledger legs, with zero held/pot balances.
+
+Accepted inputs were309–445/player; minimum active span294.10s after a disclosed
+5.10s attachment gap; maximum accepted-input gap2.7894s. All12 were fresh within1s
+in99/122 observations. Offered5Hz differs from achieved acceptance. The off-host
+load used real observed food/earned mass and bounded ordinary boost probes;
+it changed no clock, mass, score, winner, mechanic or financial authority.
+All invalid/timeouts/native and page/console/request/HTTP error counters were0.
+Two input rejections were recorded separately (clients0 and11, one each); their
+timing/reasons are not established by these aggregates. The accepted gate never
+required zero rejections, and rejected commands cannot qualify response samples.
 
 Desktop1280×1000 and emulated Pixel5 393×727 used genuine mouse/Space and native
-touch controls; ten other browser pages used nonrendering WebSockets. Draw mean
-intervals69.96/74.20ms (~14/13.5Hz); matched ACK RTT means667/673ms, p95 bucket
-upper2s. Event→send and event→matching ACK use the same browser clock. Canvas
-completion is elapsed JavaScript work; input→visible/accepted-state→render are
-**unavailable**, with no physical-phone/photon or60-FPS claim.
+touch; ten other browser pages used nonrendering WebSockets. **Both real Canvas
+renderers qualified in this same game:** desktop1 sample at1202.4ms; touch2
+samples, mean1847.6ms/max1962.9ms. Each requires an actual boost-on event, prior
+accepted and drawn false state, exact socket/topic/ref/sequence ACK, later own
+paid boost state without death/protection, and actual own halo draw with changed
+canvas pixels visible and unobscured. These are conservative first-qualified
+JavaScript draw-completion observations; ACK/state validation can delay
+qualification. They are not physical display/phone measurements or a formal
+latency/FPS budget. General state→render attribution remains unavailable.
 
-[Analysis](issue-59-analysis.json): complete360s bracket,180 samples/149 strict
-inner samples, clock estimate−784±1015ms. Caps remain app512MiB/1CPU,
-DB384MiB/.5CPU, gateway96MiB/.25CPU. Inner CPU was77.3/54.4/20.5% of those quotas;
-no OOM. Whole-host CPU averaged99.48%, minimum available RAM2.534GB and maximum
-swap occupancy2.190GB (not paging rate or application-attributed memory).187 update overruns and8213 skipped snapshot recipients are disclosed.
-The local AMD A8-3850/4-core/7.26GB host also generated the load; headless browser,
-three support pages, shared-RSS double counting, sampler overhead and loopback
-TLS limit extrapolation. This is not measured staging capacity. Nested Session
-step timings are not additive or the cost/frequency of a single physics tick.
+Draw-interval means were73.01/76.61ms; matched ACK RTT means624.75/621.15ms.
+The response clock is browser `performance.now`; completion is stamped before
+validation readback. Observer baseline readback and small Canvas wrappers can
+still affect input/draw work. Separate readback sums/maxima were21.3/14.8ms
+(desktop,2 rounds) and57.5/35ms (touch,6 rounds). Small1/2 response sample counts
+must not be treated as a stable latency distribution. The corrected native touch
+actuator releases boost before restarting continuing steering.
 
-Backend732/732,90.61% coverage; client82/82,95.44% lines; established Python
-operators163/163,82.86% over seven modules; final native helpers59/59; separate
-Python benchmark30/30; strict builds/format/assets passed. Exact source attribution,
-RED/GREEN, inherited coverage gaps and both retained failed local runs are in
-[issue59](issue-59.md) and [local failures](issue-59-local-failures.json). The
-second failed preparation's cause remains unknown; the distinct controlled
-15s-deadline RED/same-wait60s setup GREEN does not relabel that failure.
-Incremental counts2–12 and controls/reconnect/recovery remain in
-[issue50](issue-50.md), [browser evidence](browser-heading-fix.md) and the
-[execution record](../spec-46.md).
+[Current analysis](final-review-analysis.json):180 samples over360s,149 strict
+inner samples, clock estimate−1052±1020ms. Caps remain app512MiB/1CPU,
+DB384MiB/.5CPU, gateway96MiB/.25CPU; inner CPU was80.3/55.8/21.5% of quota,
+no OOM. Whole-host CPU averaged99.49%, minimum available RAM1.509GB and maximum
+swap occupancy3.001GB (not paging rate or application-attributed memory).
+123 update overruns and7042 skipped snapshot recipients remain disclosed.
+The local AMD A8-3850/4-core/7.26GB host also generated the load; this run retained
+one support owner page versus three in the original proof. Headless/emulation,
+shared-RSS double counting, sampler overhead and loopback TLS limit extrapolation.
+This is not measured staging capacity. Session step timings are nested and do
+not describe a single physics-tick cost/frequency.
 
-Reproduce the local actual-image run from the proven helper (Node24.16.0),
-with the private retained final manifest/archive:
+Native helpers passed78/78 at measuredf9. The independent full077 run was77/78
+because its fixture assumed a0644 creation mode. After the test-only correction,
+the11 affected cases pass under both077 and022; no whole post-correction suite is
+claimed here. Helper browser coverage is60/67 code lines,89.55%. The bounded
+plan4/4 and private writer9/9 each have100% line/branch/function coverage.
+Application client82/82,95.44% lines and Python benchmark30/30 remain from exact
+unchanged sources. Accepted backend732/90.61% is attributed to a642 plus the six
+reviewed rendering views/focused3/public51; it is not a newly rerun backend suite.
+[Fix evidence](final-review-fixes.md) records actual RED/GREEN, coverage gaps,
+source review and all three [new failed receipts](final-review-failed-run.json)
+with separate normal recovery. Original #59 failures stay in
+[local failures](issue-59-local-failures.json). No prior failure is rewritten as
+PASS, and no timeout, activity, financial or response gate was weakened.
+
+For a future **combined** preservation+client-response reproduction, use the
+current helper with Node24.16.0, the private retained manifest/archive and a new
+current-owner0700 output directory. The latest463.25s receipt used the separately
+pinned response-only adapter on the retained fixture; the following command is a
+future combined reproduction:
 
 ```sh
 timeout --kill-after=30s 900s env -u BASE_URL -u ACCEPTANCE_TARGET_WINDOW \

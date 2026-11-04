@@ -1,0 +1,120 @@
+{
+  "kind": "final-local-verification",
+  "actual_helper": "f9bc51830eb9616f050e5becc4d138157e4a14db",
+  "node": "24.16.0",
+  "native": {
+    "tests": 78,
+    "passed": 78,
+    "failed": 0,
+    "log": "native-touch-final.log",
+    "at_revision": "f9bc51830eb9616f050e5becc4d138157e4a14db"
+  },
+  "helper_browser": {
+    "tests": 2,
+    "positive_setups": 3,
+    "adversarial_cases": 33,
+    "covered_code_lines": 60,
+    "code_lines": 67,
+    "line_percent": 89.55223880597015,
+    "branch_function_coverage": "not derived"
+  },
+  "native_touch_journey": {
+    "tests": 1,
+    "actual_controls_renderer_CDP": true,
+    "release_steer_second_paid_canvas_response": true
+  },
+  "probe_plan": {
+    "tests": 4,
+    "line_percent": 100,
+    "branch_percent": 100,
+    "function_percent": 100
+  },
+  "private_writer": {
+    "tests": 9,
+    "line_percent": 100,
+    "branch_percent": 100,
+    "function_percent": 100,
+    "fresh_fix": "7a1d75b4883fe2f578c4f7644ee4c2ffee899d0f"
+  },
+  "application_client": {
+    "tests": 82,
+    "line_percent": 95.44,
+    "branch_percent": 91.01,
+    "function_percent": 87.85,
+    "application_source_unchanged": true
+  },
+  "python_benchmark": {
+    "tests": 30,
+    "passed": 30,
+    "python_source_unchanged": true
+  },
+  "backend_attribution": {
+    "accepted_full_source": "a64295e67f7666884cb40d4f6da2b3e35f787106",
+    "tests": 732,
+    "line_percent": 90.61,
+    "later_rendering_views": 6,
+    "later_focused_tests": 3,
+    "later_public_tests": 51,
+    "new_full_backend_run": false
+  },
+  "source_security": {
+    "reviewed_changed_paths": 16,
+    "literal_secret_findings": [],
+    "new_public_routes_or_authority": false,
+    "new_dependencies": false,
+    "image_inputs_unchanged": true
+  },
+  "actual_response_proof": {
+    "ok": true,
+    "elapsed_seconds": 463.25,
+    "exit_code": 0,
+    "preservation_rehearsal_rerun": false,
+    "inherited_preservation_helper": "32f4f9e6359cdfb71986bfd3b0b0301898c6c0b6",
+    "resources_after": {
+      "task": "jm-spec46-d43386f0",
+      "no_owned_containers": true,
+      "no_owned_networks": true,
+      "no_owned_private_fixture_directory": true,
+      "final_counts": {
+        "users": 0,
+        "waiting": 0,
+        "nonterminal": 0,
+        "pending": 0,
+        "held": 0
+      }
+    },
+    "recorded_input_rejections": {
+      "0": 1,
+      "11": 1
+    },
+    "input_rejection_timing_reason": "not proven by aggregate counters",
+    "invalid_timeouts_native_browser_errors_zero": true
+  },
+  "target_acceptance": "NOT PERFORMED",
+  "native_private_umask_fixture_correction": {
+    "fresh_test_only_fix": "2567eab29eb3064d4e3323ed1ab8ec1eae800bbd",
+    "red077": "10/11, sole existing-file fixture mode assumption",
+    "green077": 11,
+    "green022": 11,
+    "writer_line_branch_function_percent": 100,
+    "production_helper_image_bytes_unchanged": true,
+    "merged_primary077": {
+      "passed": 11,
+      "exit_code": 0,
+      "log": "fixture-merged-077.log"
+    },
+    "merged_primary022": {
+      "passed": 11,
+      "exit_code": 0,
+      "log": "fixture-merged-022.log"
+    },
+    "independent_full_before_correction": {
+      "umask": "077",
+      "tests": 78,
+      "passed": 77,
+      "failed": 1,
+      "failure": "fixture creation mode600 versus assumed644"
+    },
+    "whole_suite_post_correction_claimed": false
+  }
+}
