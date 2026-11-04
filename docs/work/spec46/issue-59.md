@@ -1,0 +1,78 @@
+# #59 assembled local candidate — work in progress
+
+Scope is approved ticket13/#59 and spec46, with immutable original baseline
+`fca48744c6aab723843178d94300b40856eb6285`. This worker does not update the shared
+record or GitHub. All #47–#58 prerequisite slices are independently accepted.
+Staging deployment, real twelve-player target acceptance, release, final merge,
+production, external SMTP and cash are not authorized by this local work.
+
+Current assembly uses Serpientes0.1.0, one configured-contact room, twelve scoped
+dummy accounts, entry100 chapitas, fee15%, full300s and the ordinary fixed-roster
+start/finite settlement. The earlier fixture24+26 harness retains its identity.
+Current labels describe the assembled candidate; saved older conditions/readers
+and staging opt-in/production dormancy remain.
+
+Local support reuses the ordinary private operator, genuine password/verification
+contracts and platform funding/admission/settlement. Independent N12 readback
+uses the fixed audited `[13000,12400,11900,11100,10300,9500,8800,7500,6300,5000,
+3700,2500]` minor-unit schedule and derives tie groups from actual saved scores,
+allocating remaining cents by ascending saved user ID. It verifies each owner
+result/net/wallet, operation conservation and original identities, twelve commits
+and settlements, house18000, pool102000, gross120000 and zero held/pot balances.
+Scoped cleanup denies foreign/waiting participation, pending transfers,
+nonterminal receipts and held balances; failed runs retain private ownership.
+
+The real-game decoder reuses the actual client parsers, checks the complete
+Phoenix envelope before accepting state and bounds incoming bytes at400KiB.
+The64KiB outbound queue is separate. Browser generation uses two actual rendered
+control clients and ten nonrendering browser-page WebSockets on passive same-origin
+pages. Local traffic must prove the loopback gateway peer and candidate health in
+every context; host Node never resolves the staging game URL. No public debug
+route, owner-promotion path, fake mass/clock/outcome or competitive platform bot
+was introduced.
+
+Host sampling begins before final admission and has a narrow finite360s bound,
+with at least320s remaining. It captures the full300s game plus outer margin;
+the existing analyzer still fails closed on missing coverage/clock uncertainty.
+A fresh collector UUID/VM must have zero prior cohorts and remain active through
+readback. Accepted Session/Collector call timing (sourcecf6f1c5/evidencec99efe8) was
+merged via current integration4f2c776 before final combined validation/artifact
+freeze. Full-handler timings and nested step subsets remain separate.
+
+The browser observer uses actual game-Canvas clearRect/restore boundaries and
+one browser `performance.now` clock. Eligible configured-control events are used
+at most once for event→next-command and matching authoritative ACK timing.
+It separately reports draw intervals/CPU and send→matchedACK RTT. Input→visible
+and accepted-state→render response are explicitly **unavailable**: ACK/elapsed
+markers cannot isolate earlier turning, no-ops or exact draw incorporation.
+Geometry remains one snapshot behind. Reports disclose headless desktop/phone
+emulation, visibility, viewport/DPR/renderer, network, attachment gap, achieved
+inputs/concurrency and generator CPU/event loop/descendant RSS. No photon
+latency, formal60-FPS gate or capacity increase is claimed.
+
+Focused TDD so far: sampler missing360s validation produced intended RED→3GREEN;
+new snake12 profile/missing independent reader produced2 intended REDs→2GREEN;
+strict real-Snake module absence produced intended RED→3GREEN. Extended actual
+saved N12/cleanup tests exposed a real transaction result-shape error, corrected
+without weakening guards: **5GREEN**. The observer disabled-seam regression
+produced the intended missing-draw failure then GREEN; review added negative
+bounded-recovery/no-op/terminal-race/capture-readiness cases: **3GREEN**. The
+financial review then required exact48 operation IDs/kinds/amounts/currency/
+parents, every ledger leg and available/reserved reconciliation, plus saved-net
+weekly ranking. Final focused **9GREEN**,13.1s, includes deletion of both
+reservation legs, wrong account/amount, changed award and pending/foreign/held
+cleanup denial. Two restoration mistakes in the regression test (association
+field insertion and updating a stale struct) were setup errors, then corrected.
+The actual replay now requires the success redirect/flash before unchanged
+readback, and target artifact preflight precedes owner configuration. Initial
+whole native acceptance **49GREEN** and Python benchmark **26GREEN** precede
+review corrections and are not final evidence. Current raw logs/private material
+are under `/home/loldlm/.codex/tmp/juegamuchachon-spec46/issue59/`.
+
+Required remaining local work: final focused/review fixes, accepted timing merge,
+combined backend80% coverage/build/format/client/operator checks, clean committed
+application source, actual final immutable image/archive/manifest equality and
+59023→final auth/history/drain/restart/private-Práctica proof, and actual local
+N12/full300s workload/capture/financial preflight. Then root obtains independent
+assembly acceptance and final combined review before requesting a bounded target
+grant. Target workload remains **NOT PERFORMED** and blocks readiness.

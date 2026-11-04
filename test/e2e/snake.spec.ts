@@ -38,7 +38,7 @@ async function funded(page: Page, prefix: string) {
 async function enter(page: Page, id: string) {
   await page.goto('/');
   const game = page.locator('#game-serpientes-preview');
-  await expect(game).toContainText('vista previa incompleta');
+  await expect(game).toContainText('Candidata 0.1.0');
   await game.getByRole('button', {name: 'Entrar a competición', exact: true}).click();
   await expect(page).toHaveURL(/\/salas$/);
   await page.locator(`#room-${id}`).getByRole('link', {name: 'Ver condiciones antes de entrar', exact: true}).click();
@@ -94,7 +94,7 @@ test('isolated Canvas steering and earned food reach the saved five-minute resul
     await expect(root).toHaveAttribute('data-game-adapter', 'snake-preview-v1');
     await expect(root).toHaveAttribute('data-status', 'running');
     await expect(second.locator('#authoritative-game')).toHaveAttribute('data-status', 'running');
-    await expect(page.getByRole('heading', {name: 'Serpientes · vista previa incompleta', exact: true})).toBeVisible();
+    await expect(page.getByRole('heading', {name: 'Serpientes', exact: true})).toBeVisible();
     await expect(page.locator('#game-time')).toContainText('Tiempo restante: 29');
     await page.locator('#snake-east').click(); await second.locator('#snake-south').tap();
     await expect.poll(() => inputs.length).toBeGreaterThan(0);

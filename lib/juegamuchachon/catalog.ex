@@ -27,8 +27,8 @@ defmodule Juegamuchachon.Catalog do
     if Integration.enabled?("snake-primitive"),
       do: %Game{
         slug: "serpientes-preview",
-        title: "Serpientes · vista previa incompleta",
-        category: "Candidata 0.1.0 · desarrollo aislado",
+        title: "Serpientes",
+        category: "Candidata 0.1.0",
         game_release: "0.1.0"
       }
   end

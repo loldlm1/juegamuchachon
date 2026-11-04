@@ -2,7 +2,7 @@
 // Every Docker resource is uniquely labelled. Private material stays in memory
 // or the mode-0700 run directory; only redacted measurements leave this helper.
 import {chromium, expect} from '@playwright/test';
-import {execFileSync} from 'node:child_process';
+import {execFileSync,spawn} from 'node:child_process';
 import {randomUUID, randomBytes} from 'node:crypto';
 import {mkdtempSync, writeFileSync, readFileSync, chmodSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -10,6 +10,7 @@ import {resolve, join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {bootstrap, configure, totp, waitConnected} from './bootstrap.mjs';
 import {fingerprint, preservedRows} from './restore.mjs';
+import {captureReady,configureSnakeBaseline,runSnakeBaseline} from './snake-workload.mjs';
 
 if (process.env.SPEC46_LOCAL_REHEARSAL !== '1' || process.env.BASE_URL || process.env.ACCEPTANCE_TARGET_WINDOW) throw new Error('explicit_local_rehearsal_required');
 const root=resolve(new URL('../..',import.meta.url).pathname), oldRevision='59023d521c9e7320362565dcd49b3bac8c5878c5';
@@ -22,7 +23,7 @@ const network=task+'-net',gatewayNetwork=task+'-edge',db=task+'-db',app=task+'-a
 const host='juegamuchachon-staging.duckdns.org',origin='https://'+host;
 const localEnv=Object.fromEntries(Object.entries(process.env).filter(([key])=>!key.startsWith('DOCKER_')&&!key.startsWith('COMPOSE_')&&key!=='APP_IMAGE'));localEnv.DOCKER_HOST='unix:///var/run/docker.sock';
 const names=[],createdNetworks=[],report={kind:'local-actual-images-spec46-forward',run_id:runId,helper_revision:command(['git','-C',root,'rev-parse','HEAD']).trim(),old_revision:oldRevision,target_revision:next.source_revision,external_mail:false,production:false,phases:[],measurements:{}};
-let browser,bundle,current,ownedManifest,phase='identity';
+let browser,bundle,current,ownedManifest,cohortManifest,cohortRun,preserveRecovery=false,phase='identity';
 function command(args,input,timeout=180000){return execFileSync(args[0],args.slice(1),{input,env:localEnv,encoding:'utf8',stdio:['pipe','pipe','pipe'],timeout,maxBuffer:4*1024*1024});}
 const docker=(args,input,timeout)=>command(['docker',...args],input,timeout);
 function must(value,code){if(!value)throw new Error(code);}
@@ -41,8 +42,13 @@ function evalRelease(code,{image=current,offline=false,input}={}){
   const line=raw.split('\n').find(l=>l.startsWith('LOCAL_PRIVATE:'));must(line,'private_result_missing');return JSON.parse(line.slice(14));
 }
 function operator(command,id=runId){return evalRelease(`{:ok,result}=Juegamuchachon.Benchmarks.Verification.run(:${command},"${id}"); Map.put(result,:ok,true)`);}
+function cohortOperator(command,id){
+  must(['snake_prepare','snake_open','snake_invariants','snake_cleanup','metrics'].includes(command)&&/^[a-f0-9-]{36}$/.test(id),'fixed_cohort_command');
+  const raw=docker(['exec',app,'/app/bin/juegamuchachon','eval',`Juegamuchachon.Benchmarks.Operator.run(:${command}, "${id}")`]);
+  const line=raw.split('\n').find(l=>l.startsWith('BENCHMARK_JSON:'));must(line,'cohort_result');const result=JSON.parse(line.slice(15));must(result.ok,'cohort_command_failed');return result;
+}
 function appOptions(){return ['--label',label,'--network',network,'--read-only','--cap-drop','ALL','--security-opt','no-new-privileges:true','--memory','512m','--cpus','1','--pids-limit','256','--tmpfs','/tmp:rw,noexec,nosuid,size=64m,uid=10002,gid=10002','--env-file',join(directory,'app.env')];}
-async function start(image){current=image;docker(['run','-d','--name',app,'--network-alias','app',...appOptions(),image.docker_image_id]);if(!names.includes(app))names.push(app);for(let i=0;i<90;i++){try{const health=JSON.parse(docker(['exec',app,'curl','--fail','--silent','--max-time','2','http://127.0.0.1:4000/health']));if(health.revision===image.source_revision){if(ownedManifest)docker(['exec','-i',app,'sh','-ec',`umask 077; cat > /tmp/jm-verification-${runId}.json`],ownedManifest);return;}}catch{}await delay(1000);}throw new Error('local_app_health');}
+async function start(image){current=image;docker(['run','-d','--name',app,'--network-alias','app',...appOptions(),image.docker_image_id]);if(!names.includes(app))names.push(app);for(let i=0;i<90;i++){try{const health=JSON.parse(docker(['exec',app,'curl','--fail','--silent','--max-time','2','http://127.0.0.1:4000/health']));if(health.revision===image.source_revision){if(ownedManifest)docker(['exec','-i',app,'sh','-ec',`umask 077; cat > /tmp/jm-verification-${runId}.json`],ownedManifest);if(cohortManifest)docker(['exec','-i',app,'sh','-ec',`umask 077; cat > /tmp/jm-benchmark-${cohortRun}.json`],cohortManifest);return;}}catch{}await delay(1000);}throw new Error('local_app_health');}
 function stop(){
   ownedManifest=docker(['exec',app,'cat',`/tmp/jm-verification-${runId}.json`]);
   must(docker(['inspect','--format','{{index .Config.Labels "io.juegamuchachon.rehearsal"}}',app]).trim()===task,'stop_ownership');
@@ -160,12 +166,39 @@ try {
   report.measurements.snake={match:snake.id,adapter:snake.contract.adapter,duration_ms:snake.contract.duration_ms,game_release:snake.financial_receipt.game_release,gross_minor:2000,fee_minor:300,pool_minor:1700,ordinary_drain:true,real_clock:true,public_input:true};
   mark('same_new_immutable_artifact_restart');const final=snapshot();stop();await start(next);must(fingerprint(financial(snapshot()))===fingerprint(financial(final)),'restart_duplicate_effect');await owner.goto('/admin');await expect(owner.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();await player.goto(path+'/resultado');await expect(player.locator('#match-result')).toHaveAttribute('data-status','settled');
   report.measurements.restart={same_image:true,financial_sha256:fingerprint(financial(final)),retained_owner_session:true};
+  mark('assembled_private_practice_worker');
+  await configureSnakeBaseline(owner);
+  const beforePractice=financial(snapshot());
+  const workerResponse=player.waitForResponse(r=>new URL(r.url()).pathname==='/practica/serpientes/worker.js');
+  await player.goto('/practica/serpientes');await player.locator('#practice-start').click();await expect(player.locator('#snake-practice')).toHaveAttribute('data-status','running');
+  const worker=await workerResponse;must(worker.status()===200&&(await worker.body()).length>10000,'packaged_private_practice_worker');
+  await expect(player.locator('#practice-state')).toContainText('Masa ganada');await player.locator('#practice-exit').click();await expect(player.locator('#snake-practice')).toHaveAttribute('data-status','disposed');
+  must(fingerprint(financial(snapshot()))===fingerprint(beforePractice),'practice_financial_effect');
+  report.measurements.practice={packaged_private_worker:true,ordinary_authenticated_download:true,actual_worker_running:true,exit_disposed:true,financial_unchanged:true};
+  if(process.env.SPEC46_FULL_BASELINE==='1'){
+    mark('prepare_real_twelve_player_baseline');cohortRun=randomUUID();cohortOperator('snake_prepare',cohortRun);cohortManifest=docker(['exec',app,'cat',`/tmp/jm-benchmark-${cohortRun}.json`]);
+    // Provision before the fresh bounded collector VM; preserve genuine sessions.
+    stop();writeFileSync(join(directory,'app.env'),readFileSync(join(directory,'app.env'),'utf8')+`BENCHMARK_ENABLED=true\nBENCHMARK_RUN_ID=${cohortRun}\n`,{mode:0o600});await start(next);
+    cohortOperator('snake_open',cohortRun);cohortManifest=docker(['exec',app,'cat',`/tmp/jm-benchmark-${cohortRun}.json`]);
+    const hostOutput=output+'.host.jsonl',baselineOutput=output+'.baseline.json',analysisOutput=output+'.analysis.json';let sampler,sampling;
+    const baseline=await runSnakeBaseline({browser,manifest:JSON.parse(cohortManifest),operator:async(c,id)=>cohortOperator(c,id),localFixture:true,expectedPeer:{port,revision:next.source_revision},reportProgress:value=>console.log(JSON.stringify(value)),beginCapture:async()=>{
+      const started=Date.now();sampler=spawn('python3',['deployment/benchmark/sampler.py','--local-task',task,'--seconds','360','--run-id',cohortRun,'--output',hostOutput],{cwd:root,env:localEnv,stdio:['ignore','ignore','pipe']});sampler.stderr.on('data',()=>{});sampling=new Promise(resolve=>{sampler.on('error',()=>resolve(false));sampler.on('close',code=>resolve(code===0));});
+      for(let i=0;i<100;i++){try{if(captureReady(readFileSync(hostOutput,'utf8'),cohortRun,next.source_revision,next.docker_image_id))return {ready:true,remaining_seconds:360-(Date.now()-started)/1000};}catch{}if(sampler.exitCode!==null)break;await delay(100);}throw new Error('local_host_capture_not_ready');
+    }});
+    writeFileSync(baselineOutput,JSON.stringify(baseline,null,2)+'\n',{mode:0o600});
+    if(sampling)must(await sampling,'local_host_capture_failed');
+    report.measurements.baseline={ok:baseline.ok,run_id:cohortRun,match_id:baseline.match_id,artifact:identity(next),report:'actual-rehearsal.json.baseline.json',host_capture:'actual-rehearsal.json.host.jsonl',target_acceptance:false};
+    if(!baseline.ok){preserveRecovery=true;throw new Error('real_twelve_local_baseline_failed');}
+    command(['python3','deployment/benchmark/analyze.py',baselineOutput,hostOutput,analysisOutput]);report.measurements.baseline.analysis=true;
+    report.measurements.baseline.cleanup=cohortOperator('snake_cleanup',cohortRun);cohortManifest=null;
+  }
   report.ok=true;report.predecessor=identity(old);report.target=identity(next);
 }catch(error){report.ok=false;report.failed_phase=phase;report.error=/^[a-z_]+$/.test(error.message||'')?error.message:'local_rehearsal_assertion_failed';report.failure_location=String(error.stack||'').split('\n').filter(line=>line.includes('spec46-local.mjs:')).map(line=>line.match(/spec46-local\.mjs:\d+:\d+/)?.[0]).filter(Boolean);process.exitCode=1;}
 finally{
   let cleaned=true;try{await browser?.close();}catch{cleaned=false;}
-  for(const name of [app,gateway,db]){try{const actual=docker(['inspect','--format','{{index .Config.Labels "io.juegamuchachon.rehearsal"}}',name]).trim();must(actual===task,'cleanup_ownership');docker(['rm','-fv',name]);}catch{try{docker(['inspect',name]);cleaned=false;}catch{}}}
-  for(const ownedNetwork of createdNetworks.reverse()){try{must(docker(['network','inspect','--format','{{index .Labels "io.juegamuchachon.rehearsal"}}',ownedNetwork]).trim()===task,'cleanup_network');docker(['network','rm',ownedNetwork]);}catch{cleaned=false;}}
+  if(!preserveRecovery)for(const name of [app,gateway,db]){try{const actual=docker(['inspect','--format','{{index .Config.Labels "io.juegamuchachon.rehearsal"}}',name]).trim();must(actual===task,'cleanup_ownership');docker(['rm','-fv',name]);}catch{try{docker(['inspect',name]);cleaned=false;}catch{}}}
+  if(!preserveRecovery)for(const ownedNetwork of createdNetworks.reverse()){try{must(docker(['network','inspect','--format','{{index .Labels "io.juegamuchachon.rehearsal"}}',ownedNetwork]).trim()===task,'cleanup_network');docker(['network','rm',ownedNetwork]);}catch{cleaned=false;}}
+  if(preserveRecovery){cleaned=false;report.recovery_retained={task,run_id:cohortRun,private_directory_retained:true,normal_finite_recovery_required:true};}
   report.scoped_cleanup=cleaned;report.ok=report.ok===true&&cleaned;if(!report.ok)process.exitCode=1;writeFileSync(output,JSON.stringify(report,null,2)+'\n',{mode:0o600});if(cleaned)rmSync(directory,{recursive:true,force:true});
   console.log(JSON.stringify({ok:report.ok,phase,scoped_cleanup:cleaned,receipt:output}));
 }

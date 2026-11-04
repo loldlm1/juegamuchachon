@@ -1,6 +1,6 @@
 # Juegamuchachon
 
-Plataforma de juegos en español. Esta versión utiliza exclusivamente **Saldo de prueba** gratuito, sin valor monetario: no se compra, canjea, retira como dinero real ni se convierte posteriormente. El primer juego aún no está disponible.
+Plataforma de juegos en español. Esta versión utiliza exclusivamente **Saldo de prueba** gratuito, sin valor monetario: no se compra, canjea, retira como dinero real ni se convierte posteriormente. Serpientes 0.1.0 está ensamblado como candidato: competición de 2–12 jugadores, controles de escritorio/táctiles y Práctica local. Su aceptación de staging de doce jugadores permanece pendiente; la disponibilidad requiere las puertas de entorno y del administrador.
 
 ## Desarrollo local
 
@@ -33,11 +33,11 @@ Las pruebas utilizan PostgreSQL real con aislamiento SQL Sandbox. Los mensajes d
 
 Playwright inicia su servidor local en el puerto 4003 con la base separada `juegamuchachon_e2e`, compila los recursos y lo detiene al terminar. `BASE_URL` permite dirigir el mismo smoke a un servidor explícito sin iniciarlo. Tailwind 4.3.3 y daisyUI 5.5.20 se instalan desde npm con versiones exactas: el ejecutable standalone de Tailwind requiere SSE4.2 y no funciona en la CPU de desarrollo observada. Esta configuración conserva las mismas versiones y construye CSS/JS locales, sin CDN.
 
-La evidencia y el estado de las tareas viven en [el registro de ejecución](docs/plans/platform-architecture-discussion.md#execution-record) y [la evidencia de aceptación](docs/evidence/platform-foundation.md). La especificación aprobada es [#1](https://github.com/loldlm1/juegamuchachon/issues/1); su [grafo de dependencias](docs/tickets/platform-foundation/README.md) gobierna la implementación.
+La ejecución actual de Serpientes y la evidencia incremental viven en [spec46](docs/work/spec-46.md) y su [paquete de revisión](docs/work/spec46/issue-59-owner.md). La evidencia de la base de plataforma vive en [el registro de ejecución](docs/plans/platform-architecture-discussion.md#execution-record) y [la evidencia de aceptación](docs/evidence/platform-foundation.md). La especificación aprobada es [#1](https://github.com/loldlm1/juegamuchachon/issues/1); su [grafo de dependencias](docs/tickets/platform-foundation/README.md) gobierna la implementación.
 
 ## Límites del despliegue
 
-La aceptación operativa inicial es exclusiva de staging. Producción requiere aprobación separada de la versión exacta probada y autorización para promoverla. Los adaptadores internos de juego, práctica y premios no son un juego público ni están disponibles en producción. No se incluyen pagos reales, ROMs comerciales, colas automáticas ni espectadores.
+La aceptación operativa inicial es exclusiva de staging. Producción requiere aprobación separada de la versión exacta probada y autorización para promoverla. Serpientes permanece deshabilitado en producción y requiere habilitación explícita en staging. Los adaptadores de ejemplo siguen siendo privados. No se incluyen pagos reales, ROMs comerciales, colas automáticas ni espectadores.
 
 ## Fuentes de versiones
 

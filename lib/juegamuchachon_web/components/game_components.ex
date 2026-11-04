@@ -38,7 +38,12 @@ defmodule JuegamuchachonWeb.GameComponents do
 
     ~H"""
     <div class="space-y-2" id="game-instructions" data-payout-version={@contract["payout_version"]}>
-      <p>Serpientes · candidata 0.1.0 · vista previa incompleta.</p>
+      <p>
+        Serpientes · candidata 0.1.0 · {if @contract["rules_version"] ==
+                                             "snake-configured-contact-rules-v1",
+                                           do: "juego completo",
+                                           else: "condiciones guardadas de una versión anterior"}.
+      </p>
       <p>
         Duración: {div(@contract["duration_ms"], 1000)} segundos. Entrada: {Juegamuchachon.Money.format(
           @contract["entry_minor"]
@@ -99,11 +104,11 @@ defmodule JuegamuchachonWeb.GameComponents do
         En un empate se comparten solo los premios de los puestos ocupados; el siguiente puesto salta ese bloque. Las centésimas del empate siguen el orden guardado de participantes. Recibir Premio no garantiza recuperar la Entrada ni obtener beneficio neto.
       </p>
       <p>
-        Esta vista previa sigue confinada al desarrollo aislado.
+        Estas son las condiciones guardadas de esta Partida.
         <span :if={@contract["contact_version"]}>Incluye colisiones con cabezas, cuerpos y borde, pérdida de masa y Reaparición protegida.</span>
         <span :if={@contract["collision_version"] && !@contract["contact_version"]}>Incluye pérdida de masa y Reaparición protegida al cruzar el borde; los contactos con cuerpos y cabezas siguen pendientes en estas condiciones.</span>
         <span :if={!@contract["collision_version"]}>Los contactos con cuerpos y borde y la Reaparición siguen pendientes en estas condiciones.</span>
-        Práctica sigue pendiente de su entrega.
+        Práctica local permite aprender el juego actual contra bots, sin Entrada, premios ni cambios de saldo.
       </p>
     </div>
     """

@@ -1,0 +1,109 @@
+// Reusable private real-Snake baseline. Local callers must prove Chromium's
+// loopback peer first; target callers require the separate bounded grant.
+import {devices, expect} from '@playwright/test';
+import {setTimeout as delay} from 'node:timers/promises';
+import {performance, monitorEventLoopDelay} from 'node:perf_hooks';
+import {cpus, totalmem} from 'node:os';
+import {randomUUID} from 'node:crypto';
+import {readFileSync,readdirSync} from 'node:fs';
+import {snakeObserverSource} from '../benchmark/snake-source.mjs';
+import {amountMatches} from '../benchmark/amounts.mjs';
+import {waitConnected} from './bootstrap.mjs';
+const origin='https://juegamuchachon-staging.duckdns.org';
+function generatorChildren(){
+ try{const rows=new Map();for(const id of readdirSync('/proc').filter(s=>/^\d+$/.test(s))){try{const raw=readFileSync(`/proc/${id}/stat`,'utf8'),f=raw.slice(raw.lastIndexOf(')')+2).split(' ');rows.set(Number(id),{parent:Number(f[1]),rss:Number(f[21])*4096});}catch{}}
+ const owned=new Set([process.pid]);let changed=true;while(changed){changed=false;for(const [id,r]of rows)if(owned.has(r.parent)&&!owned.has(id)){owned.add(id);changed=true;}}const children=[...owned].filter(i=>i!==process.pid).map(i=>rows.get(i)).filter(Boolean);return {child_processes:children.length,child_rss_bytes_sum:children.reduce((n,r)=>n+r.rss,0),scope:'driver descendants, including browser; shared pages counted repeatedly; instantaneous, not peak'};
+ }catch{return {unavailable:true};}
+}
+function must(v,code){if(!v)throw new Error(code);}
+export function captureReady(text,runId,revision,image){
+ if(typeof text!=='string'||text.length>1048576)return false;
+ try{const lines=text.trim().split('\n');if(lines.length<2)return false;const h=JSON.parse(lines[0]),s=JSON.parse(lines[1]);
+  return h.schema==='jm-benchmark-host-v1'&&h.run_id===runId&&h.services.app.loaded_image_id===image&&
+   [['app',536870912,1000000000],['db',402653184,500000000],['gateway',100663296,250000000]].every(([name,memory,cpu])=>h.services[name].memory_limit_bytes===memory&&h.services[name].nano_cpus===cpu)&&
+   Number.isFinite(s.at)&&s.runtime.run_id===runId&&s.runtime.revision===revision&&s.runtime.active===true;
+ }catch{return false;}
+}
+export async function configureSnakeBaseline(owner){
+ await owner.goto('/admin/salas/configuracion?game=snake-primitive');
+ for(const [id,value] of [['room-count','2'],['maximum-players','12'],['future-entry','100'],['future-fee','15'],['future-duration','300']])await owner.locator('#'+id).fill(value);
+ await owner.getByRole('button',{name:'Guardar para nuevas ofertas',exact:true}).click();
+ await owner.locator('#competition-enabled').check();await owner.locator('#practice-enabled').check();await owner.getByRole('button',{name:'Guardar disponibilidad',exact:true}).click();
+ await owner.locator('#platform-competition-enabled').check();await owner.locator('#platform-practice-enabled').check();await owner.getByRole('button',{name:'Guardar puerta de la plataforma',exact:true}).click();
+}
+export async function runSnakeBaseline({browser,manifest,operator,localFixture=false,expectedPeer,beginCapture,reportProgress=()=>{}}){
+ must((localFixture&&process.env.ACCEPTANCE_LOCAL_FIXTURE==='1')||(!localFixture&&process.env.ACCEPTANCE_TARGET_WINDOW==='1'),'explicit_workload_window_required');
+ must(manifest.schema==='jm-benchmark-actors-v1'&&manifest.profile.name==='snake12'&&manifest.actors.length===12&&manifest.rooms.length===1,'cohort_identity');
+ must(typeof beginCapture==='function','whole_game_host_capture_required');
+ const report={schema:'jm-snake-baseline-v1',run_id:manifest.run_id,started_at:new Date().toISOString(),source:'actual configured-contact Snake 0.1.0',offered_input_hz:5,observations:[],clients:[],browser_errors:{page_errors:0,console_errors:0,failed_requests:0,http_errors:0},local_only:localFixture,automation:'12 scoped dummy accounts; 2 real rendered pages with ordinary mouse/keyboard/touch controls; 10 nonrendering browser-page WebSockets; no competitive platform bots',browser:await browser.version(),generator:{node:process.version,logical_cpus:cpus().length,cpu_model:cpus()[0]?.model,memory_bytes:totalmem(),headless:true,network:localFixture?'owned loopback TLS gateway, Chromium-only mapping; local CA exception limited to owned contexts':'ordinary trusted public HTTPS/TLS; no artificial shaping'},limits:['JavaScript Canvas completion is not physical display latency','headless desktop and emulated phone are not physical device measurements','native clients run in browser pages, not host Node and not background workers','generator competes for local host resources during local preflight; target generator is off-host','snapshot cadence, simulation work, draw cadence, input-to-send and matching ACK RTT are separate clocks/quantities']};
+ const pages=[],contexts=[],cdp=[],loop=monitorEventLoopDelay({resolution:20});loop.enable();const cpu=process.cpuUsage(),start=performance.now();let phase='login',capture;
+ try{
+  for(let index=0;index<12;index++){
+   const context=await browser.newContext({...(index===1?devices['Pixel 5']:{viewport:{width:1280,height:1000}}),baseURL:origin,locale:'es-VE',ignoreHTTPSErrors:localFixture});contexts.push(context);
+   await context.addInitScript({content:snakeObserverSource()});const page=await context.newPage();pages.push(page);
+   page.on('pageerror',()=>report.browser_errors.page_errors++);page.on('console',m=>{if(m.type()==='error')report.browser_errors.console_errors++;});page.on('requestfailed',()=>report.browser_errors.failed_requests++);page.on('response',r=>{if(r.status()>=400)report.browser_errors.http_errors++;});
+   const health=await page.goto('/health');const peer=await health.serverAddr();const body=await health.json();must(body.environment==='staging','staging_health_required');
+   if(localFixture)must(peer?.ipAddress==='127.0.0.1'&&String(peer.port)===String(expectedPeer.port)&&body.revision===expectedPeer.revision,'loopback_workload_peer');
+   const before=Date.now();const clock=await page.evaluate(async()=>{const r=await fetch('/health');return r.headers.get('date');});const after=Date.now();
+   report.clock_alignment={estimated_server_minus_driver_ms:Date.parse(clock)-(before+after)/2,uncertainty_ms:1000+(after-before)/2,source:'HTTP Date second precision plus half browser request/driver RTT'};
+   const a=manifest.actors[index];await page.goto('/users/log-in');await waitConnected(page);const f=page.locator('#login_form_password');await f.getByLabel('Usuario o correo',{exact:true}).fill(a.email);await f.getByLabel('Contraseña',{exact:true}).fill(a.password);await f.getByRole('button',{name:'Iniciar sesión',exact:true}).click();await expect(page.locator('a[href="/users/settings"]')).toBeVisible();
+  }
+  phase='admission';const room=manifest.rooms[0],identities=manifest.actors.map(()=>randomUUID());
+  async function join(index){const page=pages[index];await page.goto('/salas/'+room);await waitConnected(page);const form=page.locator('#room-join-form');const value=await form.locator('input[name="join[operation_id]"]').inputValue();identities[index]=value;await form.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();}
+  for(let index=0;index<11;index++)await join(index);
+  const metrics=(await operator('metrics',manifest.run_id)).metrics;must(metrics.run_id===manifest.run_id&&metrics.revision===expectedPeer.revision&&metrics.active&&metrics.matches.length===0&&metrics.counters.cohort_overflow===0,'fresh_collector_required');report.metrics_before=metrics;
+  capture=await beginCapture();must(capture?.ready===true&&capture.remaining_seconds>=320,'capture_outer_margin_required');
+  must(Math.abs(report.clock_alignment.estimated_server_minus_driver_ms)<=5000,'clock_offset_exceeds_bounded_window');
+  report.capture_priming_ms=Math.ceil(Math.abs(report.clock_alignment.estimated_server_minus_driver_ms)+report.clock_alignment.uncertainty_ms+2100);await delay(report.capture_priming_ms);
+  // Start measurement BEFORE ordinary final admission starts the live clock.
+  report.measured_started_at=new Date().toISOString();reportProgress({phase:'measurement_started',run_id:manifest.run_id,at:report.measured_started_at});await join(11);
+  await expect(pages[11].locator('#open-game')).toBeVisible();const path=await pages[11].locator('#open-game').getAttribute('href');const matchId=path.split('/').at(-1),roster=manifest.actors.map(a=>String(a.id));report.match_id=matchId;
+  phase='attach';
+  await Promise.all(pages.map(async(page,index)=>{
+   if(index<2){await page.goto(path);await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','running');if(index===1){await page.locator('#snake-joystick').scrollIntoViewIfNeeded();cdp[index]=await contexts[index].newCDPSession(page);}}
+   else{await page.goto('/saldo');const csrf=await page.locator('meta[name="csrf-token"]').getAttribute('content');await page.goto('/health');await page.evaluate(args=>window.__snakeProbe.startNative(args),{user:manifest.actors[index].id,roster,matchId,csrf,index});}
+  }));
+  report.attached_at=new Date().toISOString();report.attachment_gap_ms=Date.parse(report.attached_at)-Date.parse(report.measured_started_at);
+  report.renderers=[];for(let index=0;index<2;index++)report.renderers.push(await pages[index].evaluate(()=>{const c=document.querySelector('#game-canvas'),b=c.getBoundingClientRect();const gl=document.createElement('canvas').getContext('webgl');return {viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},user_agent:navigator.userAgent,visibility:document.visibilityState,canvas_intersects_viewport:b.bottom>0&&b.top<innerHeight,gpu:gl?.getParameter(gl.RENDERER),touch_points:navigator.maxTouchPoints};}));
+  phase='active_game';let boost=[false,false],touching=false;let nextSample=0,previousAcks=Array(12).fill(0);
+  const deadline=performance.now()+325000;
+  while(performance.now()<deadline){
+   const tick=performance.now();const states=await Promise.all(pages.slice(0,2).map((p,index)=>p.evaluate(i=>window.__snakeProbe.intent(i),index)));
+   if(states.every(s=>s&&s.status!=='running'))break;
+   for(let index=0;index<2;index++){
+    const s=states[index];if(s?.status!=='running')continue;const intent=s.intent,page=pages[index];
+    if(index===0){const box=await page.locator('#game-canvas').boundingBox();await page.mouse.move(box.x+box.width/2+Math.cos(intent.angle)*box.width*.35,box.y+box.height/2+Math.sin(intent.angle)*box.height*.35);if(intent.boost!==boost[0]){await page.keyboard[intent.boost?'down':'up']('Space');boost[0]=intent.boost;}}
+    else{
+     const stick=await page.locator('#snake-joystick').boundingBox(),button=await page.locator('#snake-boost').boundingBox();const points=[{id:1,x:stick.x+stick.width/2+Math.cos(intent.angle)*25,y:stick.y+stick.height/2+Math.sin(intent.angle)*25}];if(intent.boost)points.push({id:2,x:button.x+button.width/2,y:button.y+button.height/2});
+     await cdp[1].send('Input.dispatchTouchEvent',{type:!touching||(!boost[1]&&intent.boost)?'touchStart':boost[1]&&!intent.boost?'touchEnd':'touchMove',touchPoints:points});touching=true;boost[1]=intent.boost;
+    }
+   }
+   if(tick>=nextSample){const at=Date.now(),clients=await Promise.all(pages.map(p=>p.evaluate(()=>window.__snakeProbe.report())));report.observations.push({generator:generatorChildren(),at:new Date(at).toISOString(),observation_duration_ms:Date.now()-at,players:clients.map((c,index)=>({index,acked:c.acked,ack_delta:c.acked-previousAcks[index],last_ack_age_ms:c.last_ack_age_ms,elapsed_ms:c.last_state_elapsed_ms,status:c.terminal})),active_clients:clients.filter(c=>c.terminal==='running').length,fresh_clients:clients.filter(c=>c.last_ack_age_ms!==null&&c.last_ack_age_ms<=1000).length});previousAcks=clients.map(c=>c.acked);nextSample=tick+2000;reportProgress({phase:'active_game',elapsed_ms:states[0]?.elapsed_ms,clients:clients.filter(c=>c.terminal==='running').length});}
+   await delay(Math.max(0,200-(performance.now()-tick)));
+  }
+  report.measured_finished_at=new Date().toISOString();report.clients=await Promise.all(pages.map((p,index)=>p.evaluate(()=>window.__snakeProbe.report()).then(c=>({index,...c}))));
+  must(report.clients.every(c=>c.last_state_elapsed_ms>=295000&&c.acked>=100&&c.first_state_elapsed_ms<10000&&c.last_acked_at_ms-c.first_acked_at_ms>=285000&&c.max_ack_gap_ms<=5000&&c.invalid===0&&c.timeouts===0&&c.native_errors===0),'sustained_twelve_activity_required');
+  report.achieved_concurrency={samples:report.observations.length,full_fresh_samples:report.observations.filter(s=>s.fresh_clients===12).length,sample_interval_ms:2000,freshness_ms:1000,max_accepted_input_gap_ms:Math.max(...report.clients.map(c=>c.max_ack_gap_ms)),active_span_min_ms:Math.min(...report.clients.map(c=>c.last_acked_at_ms-c.first_acked_at_ms)),qualification:'each player active input span>=285s after disclosed attachment; no accepted-input gap>5s; timestamped2s freshness/deltas retained; no FPS/latency target'};
+  must(report.achieved_concurrency.full_fresh_samples>0,'twelve_fresh_overlap_required');
+  must(report.clients.slice(0,2).every(c=>c.visible_draws>=2&&c.histograms.draw_interval.count>=1),'actual_visible_canvas_evidence_required');
+  // Stop owned native transports before result navigation; the rendered
+  // clients have already observed their ordinary finite terminal transition.
+  await Promise.all(pages.map(p=>p.evaluate(()=>window.__snakeProbe.stop())));
+  const activity=report.clients.map(c=>c.activity);must(activity.some(a=>a.score_gain_observations>0)&&activity.some(a=>a.prepaid_boost_observations>0)&&activity.some(a=>a.death_increments>0&&a.protection_observations>0)&&activity.some(a=>a.collision_loss_observations>0&&a.collision_food_observations>0),'actual_food_boost_contact_protection_required');
+  phase='settlement';let checked;for(let n=0;n<40;n++){try{checked=await operator('snake_invariants',manifest.run_id);break;}catch{await delay(500);}}
+  must(checked?.ok&&checked.outcome.elapsed_ms===300000,'exact_full_deadline_settlement_required');report.invariants=checked;
+  for(let index=0;index<12;index++){
+   const p=pages[index],a=checked.players.find(a=>a.user_id===manifest.actors[index].id);must(a.join_operation_id===identities[index],'original_join_identity_mismatch');await p.goto(path+'/resultado');await expect(p.locator('#match-result')).toHaveAttribute('data-status','settled');const result=await p.content();must(amountMatches(result,'match-entry',10000)&&amountMatches(result,'match-prize',a.prize_minor)&&amountMatches(result,'match-net',a.net_minor),'owner_result_amounts');await p.goto('/saldo');must(amountMatches(await p.content(),'available-balance',a.available_minor)&&amountMatches(await p.content(),'reserved-balance',0),'owner_wallet_amounts');await p.goto('/ranking?period=weekly');const ranking=await p.locator('#ranking-own p').innerText();must(amountMatches('<p id="ranking-net">'+ranking.split(' · ').at(-1)+'</p>','ranking-net',a.net_minor),'owner_ranking_net');
+  }
+  const p=pages[0];await p.goto('/salas/'+room);const csrf=await p.locator('meta[name="csrf-token"]').getAttribute('content');const replayResponse=await p.evaluate(async({room,csrf,id})=>{const r=await fetch('/salas/'+room+'/entrar',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({_csrf_token:csrf,'join[quote_id]':room,'join[operation_id]':id})});return {status:r.status,path:new URL(r.url).pathname,body:await r.text()};},{room,csrf,id:identities[0]});must(replayResponse.status===200&&replayResponse.path==='/salas/'+room&&replayResponse.body.includes('Solicitud ya procesada; consulta tu participación. No se reservó una nueva plaza.'),'original_join_replay_not_accepted');
+  const replay=await operator('snake_invariants',manifest.run_id);must(JSON.stringify(replay)===JSON.stringify(checked),'original_join_replay_changed');report.original_join_identity_replay_unchanged=true;
+  report.metrics_after=(await operator('metrics',manifest.run_id)).metrics;must(report.metrics_after.active&&report.metrics_after.matches.length===1&&report.metrics_after.counters.cohort_overflow===0,'single_collector_cohort_required');
+  report.financial_readback_finished_at=new Date().toISOString();must(Object.values(report.browser_errors).every(n=>n===0),'unexpected_browser_errors');report.ok=true;
+ }catch(error){report.ok=false;report.failed_phase=phase;report.error=/^[a-z_]+$/.test(error.message||'')?error.message:'snake_baseline_assertion_failed';reportProgress({phase:'failed',step:phase,error:report.error});}
+ finally{
+  report.generator.final_children=generatorChildren();report.generator.cpu_us=process.cpuUsage(cpu);report.generator.elapsed_ms=performance.now()-start;report.generator.node_rss_bytes=process.memoryUsage().rss;report.generator.event_loop_ms={mean:loop.mean/1e6,max:loop.max/1e6,p95:loop.percentile(95)/1e6};loop.disable();
+  if(!report.clients.length)report.clients=await Promise.all(pages.map((p,index)=>p.evaluate(()=>window.__snakeProbe?.report()).then(c=>({index,...c})).catch(()=>({index,unavailable:true}))));
+  await Promise.allSettled(pages.map(p=>p.evaluate(()=>window.__snakeProbe?.stop())));await Promise.allSettled(contexts.map(c=>c.close()));report.finished_at=new Date().toISOString();
+ }
+ return report;
+}

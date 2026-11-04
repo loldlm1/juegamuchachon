@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {decodeSnakeFrame, MAX_SNAKE_FRAME_BYTES, steeringIntent, activity} from '../../deployment/benchmark/snake-protocol.mjs';
+const ids=Array.from({length:12},(_,i)=>String(i+1)),match='00000000-0000-4000-8000-000000000001';
+const radius=Math.round(400*Math.sqrt(6)*1000)/1000;
+function state(){return {status:'running',rules_version:'snake-configured-contact-rules-v1',elapsed_ms:0,duration_ms:300000,arena_radius:radius,natural_introduced:240,boost_enabled:true,sequences:Object.fromEntries(ids.map(i=>[i,0])),players:ids.map(i=>({user_id:Number(i),x:0,y:0,angle:0,score:0,body:[{x:0,y:0}],boosting:false,protected_ms:0,deaths:0,last_loss:0,last_drop:0,last_collision_ms:0})),food:[]};}
+const wire=s=>JSON.stringify(['1',null,'game:'+match,'state',s]);
+test('actual configured twelve-player state is decoded within a complete 400KiB Phoenix frame',()=>{
+ assert.equal(MAX_SNAKE_FRAME_BYTES,400*1024);assert.equal(decodeSnakeFrame(wire(state()),match,ids).state.status,'running');
+ const large=state();large.food=Array.from({length:1800},(_,i)=>({id:i+1,x:0,y:0,value:1,kind:'collision'}));large.elapsed_ms=300000;large.natural_introduced=3840;
+ const frame=wire(large);assert.ok(frame.length>65536);assert.ok(decodeSnakeFrame(frame,match,ids));
+ const exact=frame+' '.repeat(MAX_SNAKE_FRAME_BYTES-new TextEncoder().encode(frame).byteLength);assert.ok(decodeSnakeFrame(exact,match,ids));assert.equal(decodeSnakeFrame(exact+' ',match,ids),null);
+ for(const bad of [frame+' '.repeat(MAX_SNAKE_FRAME_BYTES), JSON.stringify([1,2,'game:'+match,'state',state()]),wire({...state(),rules_version:'snake-contact-rules-v1'}),wire({...state(),duration_ms:30000}),wire({...state(),players:state().players.slice(1)})])assert.equal(decodeSnakeFrame(bad,match,ids),null);
+});
+test('ACK frames require exact bounded envelope and response shapes',()=>{
+ const reply=p=>JSON.stringify(['1','2','game:'+match,'phx_reply',p]);
+ assert.equal(decodeSnakeFrame(reply({status:'ok',response:{seq:9}}),match,ids).reply.seq,9);
+ assert.equal(decodeSnakeFrame(reply({status:'ok',response:{seq:NaN}}),match,ids),null);
+ assert.equal(decodeSnakeFrame(reply({status:'oops',response:{}}),match,ids),null);
+});
+test('bounded steering offers typed food pursuit, prepaid boost and genuine boundary contact',()=>{
+ const s=state();s.players[0].score=8;s.food=[{id:1,x:10,y:20,value:1,kind:'natural'}];
+ assert.deepEqual(steeringIntent(s,1,0),{angle:Math.atan2(20,10),boost:false});
+ s.elapsed_ms=45000;assert.equal(steeringIntent(s,1,0).boost,true);
+ s.elapsed_ms=90000;s.players[0].x=100;assert.equal(steeringIntent(s,1,0).angle,0);
+ const a=activity();a.observe(s,1);s.players[0].score=9;a.observe(s,1);s.players[0].boosting=true;a.observe(s,1);s.players[0].deaths=1;s.players[0].last_loss=5;s.players[0].last_drop=2;s.players[0].protected_ms=2000;a.observe(s,1);
+ assert.equal(a.report().score_gain_observations,1);assert.ok(a.report().prepaid_boost_observations>0);assert.equal(a.report().death_increments,1);assert.ok(a.report().protection_observations>0);
+});

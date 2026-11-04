@@ -37,7 +37,7 @@ These boundaries follow [ADR 0001](../adr/0001-browser-rendered-games.md), [ADR 
 
 ## Incremental shared implementation
 
-The current runtime and contract selection support private fixtures; they are not already a general multi-game implementation. The catalog has no game-release field yet, and room settings still use the existing shared schema. Extend these narrow seams during authorized game implementation to meet the selected standard.
+The current integration selects explicit game keys, independent releases, fixed adapter/rule readers and per-game settings/statistics. Serpientes 0.1.0 uses these narrow seams, while older saved fixture and Snake contracts retain their original readers. Admission, aggregate capacity, settlement, recovery and ranking remain platform boundaries. Browser-local Práctica uses its guarded private worker and never creates competitive participants. These implemented seams do not imply a generic plugin system or ordinary production availability.
 
 Reuse concrete code where the platform already owns the behavior; extract additional shared helpers when actual game requirements justify them. Do not build a generic plugin engine, independent game services, a new monitoring platform or permanent hosting of all old versions solely to satisfy this document.
 
