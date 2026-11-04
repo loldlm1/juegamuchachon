@@ -9,8 +9,8 @@ Worker `worker/spec46-issue58`, persistent worktree
 2026-11-03 authorizes routine task commits/local integration. Root alone owns
 GitHub/PR/shared record. No target deployment, release, main merge, SMTP,
 production, cash activation or existing owner/password/MFA reset is authorized.
-Phase: **resumed verification; required backend pass complete, actual immutable
-image proof still pending**. Source265dc52; accepted integration
+Phase: **local implementation and actual-artifact verification complete;
+independent coordinator merge acceptance remains pending**. Source265dc52; accepted integration
 8a77b68 merged in1d9e632. This is not ticket completion or target readiness.
 
 `ecc:tdd-workflow` is the sole cycle replacing delegated Matt TDD; security,
@@ -257,3 +257,73 @@ is silently attributed to image source d13c77d.
 Next action: validate the actual loaded identities/new archive and pinned old
 execution exclusions, then execute the final helper on actual59023→d13c77d
 images. All actual-image and target claims remain pending at this checkpoint.
+
+
+## Actual immutable-image proof and admission
+
+The final clean external helper revision
+`17ce35e9bcebe60cd2a8fb9f42906e2bce70d42c` actually executed the retained59023
+image → [candidate d13c77d](issue-58-artifact.json) in **259.597s**, run
+`7e0cb605-695d-4a2a-828d-541b8dd2a3da`: **PASS**, including scoped cleanup.
+The [actual receipt](issue-58-actual-rehearsal.json) records each phase and
+redacted measurement. The application-input equality check covered Dockerfile,
+Docker ignore, Mix/npm manifests, config, priv, lib, assets and rel: no input
+changed between frozen backend012b899, image d13c77d and helper17ce35e.
+Acceptance helpers/tests/docs are outside the image and their revision remains
+explicit rather than being attributed to the old image source.
+
+- Public predecessor signup, ordinary cooldown, login and owner Authenticator;
+  both original signed sessions and the current password/authenticator survived.
+  All3 actor sessions were exercised, with a fresh normal password+TOTP challenge
+  on the candidate and byte-identical prior MFA/recovery ciphertext on migration.
+- Two old public fixture matches, including entry1034 and fee315 at1525bps;
+  a genuine old-image recharge1234 plus the original10000 recharge. The new
+  image successfully accepted both exact original identities through normal
+  authenticated recharge requests, requiring302→`/saldo` plus the success flash,
+  with no changed durable financial effect. The fractional result still rendered
+ 10,34 chapitas.
+- Actual22→27 migrations with the old app stopped: each original account,
+  financial and room row retained its actual identity/count and original columns.
+  Original global settings and the new copied fixture settings matched exactly.
+  Both stops held the restricted PostgreSQL row1 drain gate through shutdown.
+- Actual `snake-configured-contact-v1`, release0.1.0, two public players,
+  real30000ms clock and public directional input; ordinary owner child/master
+  admission draining allowed completion. Gross2000, fee300, pool1700; balanced
+  ledger and saved settled receipt. Same immutable candidate restart preserved
+  the entire financial projection and retained owner session without duplicate
+  effects.
+- App/database were internal-only, gateway published only on127.0.0.1, fake mail,
+  no production. All run-labelled containers/networks were removed and that
+  absence was separately rechecked; owned builder/cache is stopped/retained.
+
+[Actual-image policy receipt](issue-58-actual-policy.json) separately validates
+both loaded source/scope/image identities, actual candidate archive/config, and
+the new separately measured predecessor re-export/config. Its explicit local
+selection fixtures prove exact historical start, rollback, restore-image resolver,
+confirmation and defensive backend exclusion, preserving selection bytes; the
+new loaded candidate resolves while historical images remain excluded. Those
+state fixtures are not deployed retention history. The read-only deployed
+inventory and its known-good/retired records remain unchanged.
+
+[Bound forward evidence](issue-58-forward-evidence.json) combines only the
+successful actual phases/policy checks. Actual clean-source
+`compatibility.py --spec46-forward --floor fca48744…` admission **passed** for
+59023, retained1c2fb9c/ca74d41 and d13c77d. The resulting
+[format4 contract](issue-58-compatibility.json) binds schema6cf2b755… and evidence
+SHA256 `21eaeb44bf1bda80fc6e0be1eba674da32912e37eb048e651a55fd1a1a1ddace`.
+The exact historical original archive tuple remains pinned; the new predecessor
+re-export has its own true9bb6… digest and is never substituted into that tuple.
+
+Scoped security/diff review found no new public result selector, second financial
+boundary, plaintext credential/image secret, environment bypass or weakened
+caller/assertion/coverage gate. Peer wallet-identity findings are fixed and their
+focused/native/actual-artifact checks pass. Fresh independent coordinator merge
+acceptance is still required. The built artifact is a local58 candidate; after
+Práctica is assembled,59 needs its own final immutable artifact/rehearsal and real
+12-player staging evidence. This local pass is not target acceptance, deployment,
+SMTP/production/cash activation, release, main merge or issue closure.
+
+Next action: hand the clean task branch, exact artifact/receipt packet and raw-log
+context to the coordinator for independent58 integration. Root alone updates the
+shared record/GitHub and requests any later bounded target authorization after
+all scope/reviews/concrete packet are ready.
