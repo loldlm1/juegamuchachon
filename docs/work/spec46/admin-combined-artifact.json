@@ -1,0 +1,22 @@
+{
+  "source_revision": "7a9642fd0caa9e2b5b0253f0f916e2641621b55a",
+  "docker_image_id": "sha256:c954eb1b860194b36aa81c00194b1f7e4cedf3b23eef15ccca73d46e231c5ec1",
+  "image_config_digest": "sha256:1fa5611e0aec404b1557ca246f045761b4b397bac9d398b163479e7a948d0471",
+  "archive_sha256": "d828444a6cce43a756db8ca7b5d350d184c411b30d9c61de32e4eb23fae175e4",
+  "archive_bytes": 47121284,
+  "schema_sha256": "448bf53fed87cda32e2a8ff6028a23a727928f5bee63b7650c28128c3ecc4ee1",
+  "environment": "staging",
+  "build_exit_code": 0,
+  "schema_migration_count": 28,
+  "old_27_migration_bytes_preserved": true,
+  "measured_backend_source": "4c69bfb61c2babe9c9e271500d43ec6bec5208c7",
+  "application_build_inputs_equal_measured_source": true,
+  "backend_test_count": 743,
+  "backend_coverage_percent": 90.41,
+  "dependency_patch": "ecto3.14.3",
+  "private_artifact_directory": "/home/loldlm/.codex/tmp/juegamuchachon-spec46/admin-combined-candidate-7a9642f",
+  "actual_combined_preservation": "IN PROGRESS",
+  "staging_acceptance": "NOT PERFORMED",
+  "main_merge": false,
+  "external_smtp": false
+}
