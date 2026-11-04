@@ -32,6 +32,10 @@ defmodule JuegamuchachonWeb.GameHTML do
         <GameComponents.instructions contract={@contract} roster_count={map_size(@player_names)} />
         <p id="game-status" role="status" aria-live="polite">Conectando con la partida…</p>
         <p id="game-time"></p>
+        <p id="game-state" aria-live="polite"></p>
+        <p :if={@snake?} id="snake-controls-help">
+          Apunta con el ratón o usa las flechas. Configura tus controles en el lobby.
+        </p>
         <canvas
           id="game-canvas"
           width={if @snake?, do: "880", else: "1000"}
@@ -49,10 +53,31 @@ defmodule JuegamuchachonWeb.GameHTML do
               else: "w-full border rounded"
           }
         />
-        <ul id="game-roster" aria-label="Jugadores">
-          <li :for={{_id, name} <- Enum.sort(@player_names)}>{name}</li>
-        </ul>
-        <p id="game-state" aria-live="polite"></p>
+        <div :if={@snake?} class="snake-touch-controls" role="group" aria-label="Controles táctiles">
+          <button
+            id="snake-joystick"
+            type="button"
+            class="snake-joystick btn touch-none"
+            aria-label="Palanca de dirección: arrastra hacia donde quieres ir; también puedes usar las flechas"
+            aria-describedby="snake-controls-help"
+            disabled
+          >
+            <span aria-hidden="true">↑<br />← Dirigir →<br />↓</span>
+          </button>
+          <button
+            :if={@contract["boost_quantum_ms"]}
+            id="snake-boost"
+            type="button"
+            class="snake-touch-boost btn touch-none"
+            aria-pressed="false"
+            disabled
+          >
+            Mantener impulso
+          </button>
+        </div>
+        <p :if={@snake?} id="snake-controls-feedback">
+          Impulso suelto. Conservas la última dirección.
+        </p>
         <div
           :if={@snake?}
           class="flex flex-wrap gap-3"
@@ -69,14 +94,9 @@ defmodule JuegamuchachonWeb.GameHTML do
           <button id="game-stop" class="btn" disabled>Detener</button>
           <button id="game-right" class="btn" disabled>Derecha</button>
         </div>
-        <div :if={@snake? && @contract["boost_quantum_ms"]}>
-          <button id="snake-boost" class="btn min-h-12 touch-none" disabled>
-            Mantener impulso (Espacio)
-          </button>
-          <p>
-            El impulso gasta masa ganada. Suelta el botón o Espacio para volver a la velocidad normal.
-          </p>
-        </div>
+        <ul id="game-roster" aria-label="Jugadores">
+          <li :for={{_id, name} <- Enum.sort(@player_names)}>{name}</li>
+        </ul>
         <.link id="view-match-result" href={~p"/partidas/#{@match_id}/resultado"}>Ver Premio, Entrada y beneficio neto</.link>
         <.link href={~p"/salas"}>Volver a las salas</.link>
       </section>
