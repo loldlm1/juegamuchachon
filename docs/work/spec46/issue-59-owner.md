@@ -1,10 +1,10 @@
 # #59 owner review — concrete local candidate, target pending
 
-Local assembly and the current client-response proof passed. Real twelve-player
-staging acceptance is **NOT PERFORMED**. The PR remains a candidate pending fresh
-independent fix integration/final review closure and a separate bounded target
-grant. No target action, production, external SMTP, cash, release or final merge
-occurred here.
+Local assembly, the current client-response proof, independent integration and
+local P2 review closure passed. Real twelve-player staging acceptance is
+**NOT PERFORMED**; this is the only required Spec blocker and the PR stays draft
+pending the separate bounded target grant and actual target proof. No target
+action, production, external SMTP, cash, release or final merge occurred here.
 
 The immutable candidate is source
 `990b8b202c27c5f95e7f3ff081d757fe41a610d8`, image
@@ -149,5 +149,7 @@ analysis and normal terminal cohort cleanup. It performs no admin write,
 deploy/restart, owner bootstrap/promotion or forced result. Failure retains
 ownership for normal finite recovery; it authorizes no foreign cleanup/refund.
 The owner then closes/restores ordinary settings, and the operator restores
-bounded environment flags and performs required postchecks. Target acceptance,
-independent final review and any later main merge remain outstanding.
+bounded environment flags and performs required postchecks. Required target
+acceptance and any later main merge remain outstanding. Local integration and review closure
+are recorded in [the final review](final-review.md) and
+[independent evidence](merge-final-review-fix.md).
