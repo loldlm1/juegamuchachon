@@ -17,7 +17,7 @@ import signal
 
 UUID = re.compile(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\Z")
 DIGEST = re.compile(r"sha256:[a-f0-9]{64}\Z")
-COMMANDS = {"verify_links", "verify_owner", "verify_open", "verify_receipts", "verify_complete", "verify_snapshot", "verify_cleanup"}
+COMMANDS = {"snake_prepare", "snake_open", "snake_invariants", "snake_cleanup", "metrics", "verify_links", "verify_owner", "verify_open", "verify_receipts", "verify_complete", "verify_snapshot", "verify_cleanup"}
 ENV = {key: value for key, value in os.environ.items() if not key.startswith(("DOCKER_", "COMPOSE_")) and key != "APP_IMAGE"}
 ENV["DOCKER_HOST"] = "unix:///var/run/docker.sock"
 
@@ -157,6 +157,15 @@ def operator(command, run_id, scope, expected=None):
     if command not in COMMANDS or not UUID.fullmatch(run_id):
         raise ValueError("operator_scope")
     expression = f'Juegamuchachon.Benchmarks.Operator.run(:{command}, "{run_id}")'
+    if command == "snake_prepare":
+        # One fresh private VM only: twelve real password hashes/verifications
+        # share the atomic cohort transaction. Never change the running app Repo.
+        expression = (
+            'Application.ensure_loaded(:juegamuchachon); '
+            'if Process.whereis(Juegamuchachon.Supervisor) || Process.whereis(Juegamuchachon.Repo), do: raise("fresh_prepare_vm_required"); '
+            'Application.put_env(:juegamuchachon,Juegamuchachon.Repo,Keyword.put(Application.fetch_env!(:juegamuchachon,Juegamuchachon.Repo),:timeout,60_000)); '
+            + expression
+        )
     if scope == "clone-offline":
         identity = clone_image()
         if identity != expectation(expected)["docker_image_id"]:
@@ -198,14 +207,19 @@ def action(request):
     if kind == "manifest":
         if not UUID.fullmatch(run_id):
             raise ValueError("manifest_scope")
+        cohort = request.get("cohort", "verification")
+        if cohort not in ["verification", "snake12"]:
+            raise ValueError("manifest_cohort")
         name, _ = app(scope, expected, allow_candidate=True)
-        path = f"/tmp/jm-verification-{run_id}.json"
+        prefix = "benchmark" if cohort == "snake12" else "verification"
+        path = f"/tmp/jm-{prefix}-{run_id}.json"
         if call(["docker", "exec", name, "stat", "-c", "%a", path]).strip() != b"600":
             raise ValueError("private_manifest")
         if int(call(["docker", "exec", name, "stat", "-c", "%s", path])) > 65536:
             raise ValueError("private_manifest_bound")
         value = json.loads(call(["docker", "exec", name, "cat", path], maximum=65536))
-        if value.get("schema") != "jm-verification-v1" or value.get("run_id") != run_id:
+        expected_schema = "jm-benchmark-actors-v1" if cohort == "snake12" else "jm-verification-v1"
+        if value.get("schema") != expected_schema or value.get("run_id") != run_id:
             raise ValueError("manifest_identity")
         return value
     if kind == "ownership":

@@ -1,0 +1,602 @@
+{
+  "environment": "staging",
+  "kind": "owned-local-fake-mail-actual-images",
+  "target_mutations": false,
+  "transition": {
+    "kind": "spec46_snake_forward_v1",
+    "security_floor_revision": "fca48744c6aab723843178d94300b40856eb6285",
+    "base_schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0",
+    "schema_sha256": "6cf2b755ecbc72655569fbe47be6732c1db2eae6a03510293fbe3412c12a2a0d",
+    "predecessor_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+    "additions": {
+      "20261103010000_add_snake_candidate_identity.exs": "27ebcf05fa922727fcf2e827a9388c397ca6a53490233b2c341f879b125bedc9",
+      "20261103020000_allow_adaptive_snake_offers.exs": "10ee01a983debd9097ee18f22ed795f625d29964343c1140293c361ffc2c7eb7",
+      "20261103030000_allow_snake_comeback_offers.exs": "aad6e63a7f946450e0386529e1cf27197406e18f02269b875cc8e29c11ec33ff",
+      "20261103040000_scope_game_settings.exs": "0de53f6d62093b62128463fa749b69d4782eeea53c6ff01af8e03250eb9bb1f3",
+      "20261103050000_allow_snake_contact_offers.exs": "3ac5e95f855a9ba64a9f49276045659bbd91d3eb7057a451eaa48bdd44acc6f0"
+    },
+    "history": [
+      {
+        "source_revision": "1c2fb9cb1205faafeb9d2952ce34906c2ff7228d",
+        "docker_image_id": "sha256:4b750923ca0ed9570adde4adec5bdb0753539af4fca37b5b1801d34c911fe3bc",
+        "image_config_digest": "sha256:f3cf960d9c058fd361e76a9b0c248d047df21880be7a31916ba99d0479f55819",
+        "schema_sha256": "371707b07d6370f55617e813cbafbe4ba50c1027e3e3920b993b153f42c4d466"
+      },
+      {
+        "source_revision": "ca74d411f8d16f14b8cced8a780350c39f7686b9",
+        "docker_image_id": "sha256:c0c52e99f8cb212082494f6c1ac89061d4c63a878ff9547c1aa39a7a09065c2e",
+        "image_config_digest": "sha256:696fb4c992793b542bd26dd41dba21e15974edb6a0739a62a6a4fdad77c6a6d4",
+        "schema_sha256": "d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd"
+      },
+      {
+        "source_revision": "22ad261a26278c2bc9e6b61342f44bb70c55a4b6",
+        "docker_image_id": "sha256:e7c8a4856ca3a6e1cf41b33a12d5726a9dc0f8e16ee6d6a802a1d458e28a5e09",
+        "image_config_digest": "sha256:b73a5579674956a07d416c3d22c0afb57f514806426698686b93a541104dced6",
+        "schema_sha256": "d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd"
+      },
+      {
+        "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+        "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+        "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
+        "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0",
+        "archive_sha256": "92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a",
+        "archive_bytes": 46989225
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+      "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+      "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
+      "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0",
+      "archive_sha256": "92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a",
+      "archive_bytes": 46989225
+    },
+    {
+      "source_revision": "1c2fb9cb1205faafeb9d2952ce34906c2ff7228d",
+      "docker_image_id": "sha256:4b750923ca0ed9570adde4adec5bdb0753539af4fca37b5b1801d34c911fe3bc",
+      "image_config_digest": "sha256:f3cf960d9c058fd361e76a9b0c248d047df21880be7a31916ba99d0479f55819",
+      "schema_sha256": "371707b07d6370f55617e813cbafbe4ba50c1027e3e3920b993b153f42c4d466",
+      "archive_sha256": "5e9093158157dbe52fe46921e926f8a8729ce7795f17d03d0379e18c5bebb49a",
+      "archive_bytes": 46835948
+    },
+    {
+      "source_revision": "ca74d411f8d16f14b8cced8a780350c39f7686b9",
+      "docker_image_id": "sha256:c0c52e99f8cb212082494f6c1ac89061d4c63a878ff9547c1aa39a7a09065c2e",
+      "image_config_digest": "sha256:696fb4c992793b542bd26dd41dba21e15974edb6a0739a62a6a4fdad77c6a6d4",
+      "schema_sha256": "d6e365b1572b7f70515bc05023b2f3b0754304752331040ad2bf97ec7519eefd",
+      "archive_sha256": "6b9d09c5cd62a2daad13f18260e29346a0d3ac52f52e9853a2da2a0965fc607b",
+      "archive_bytes": 46831648
+    },
+    {
+      "source_revision": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+      "docker_image_id": "sha256:ea8cc1f9b5d18365ad214b6d400976ad9dfdbeab28c61475f02d24a83b357b4a",
+      "image_config_digest": "sha256:7d9b795a8b6eeeac7be2f42ac8ebde2984198207395d5e8d6486cb55bfe989f1",
+      "schema_sha256": "6cf2b755ecbc72655569fbe47be6732c1db2eae6a03510293fbe3412c12a2a0d",
+      "archive_sha256": "65198d0150fd2c8ea4d987e1663ef33384969f0dac9f730d268217591485ba4d",
+      "archive_bytes": 47120164
+    }
+  ],
+  "rehearsals": [
+    {
+      "predecessor": {
+        "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+        "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+        "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
+        "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0",
+        "archive_sha256": "92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a",
+        "archive_bytes": 46989225
+      },
+      "target": {
+        "source_revision": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+        "docker_image_id": "sha256:ea8cc1f9b5d18365ad214b6d400976ad9dfdbeab28c61475f02d24a83b357b4a",
+        "image_config_digest": "sha256:7d9b795a8b6eeeac7be2f42ac8ebde2984198207395d5e8d6486cb55bfe989f1",
+        "schema_sha256": "6cf2b755ecbc72655569fbe47be6732c1db2eae6a03510293fbe3412c12a2a0d",
+        "archive_sha256": "65198d0150fd2c8ea4d987e1663ef33384969f0dac9f730d268217591485ba4d",
+        "archive_bytes": 47120164
+      },
+      "checks": {
+        "restart": true,
+        "new_auth_mfa": true,
+        "financial_replay": true,
+        "old_auth_mfa": true,
+        "migration_data": true,
+        "old_execution_denied": true
+      },
+      "measurements": {
+        "isolation": {
+          "app_and_database_internal_only": true,
+          "gateway_only_external_bridge": true,
+          "published_gateway_host": "127.0.0.1",
+          "docker_local_unix_socket": true
+        },
+        "predecessor": {
+          "schema_versions": 22,
+          "accounts_sha256": "3d694b11b30ee4eb53cbb6df69d0dc7e147f2189910cf9db97348d6f6c903b32",
+          "financial_sha256": "11c8b47482fa0306df5bc9a1960521395baa15644f3bf2c5603b670e1b155ba2",
+          "fixture_match": "0568ae3f-2803-4146-b077-3131a1163c2e",
+          "fractional_match": "a0fd732a-8e87-4824-b5e3-a5c80d3491b1",
+          "fractional_entry_minor": 1034,
+          "fractional_fee_minor": 315,
+          "fractional_recharge_minor": 1234
+        },
+        "drain_stops": [
+          {
+            "gate_held_through_stop": true,
+            "versions": 22
+          },
+          {
+            "gate_held_through_stop": true,
+            "versions": 27
+          },
+          {
+            "gate_held_through_stop": true,
+            "versions": 27
+          }
+        ],
+        "migration": {
+          "versions": 27,
+          "original_account_and_financial_columns_exact": true,
+          "room_columns_exact": true,
+          "original_global_settings_columns_exact": true,
+          "game_settings_backfilled": true
+        },
+        "auth_replay": {
+          "retained_signed_sessions": 3,
+          "original_password_and_authenticator": true,
+          "recovery_ciphertext_preserved": true,
+          "original_recharge_identity_replayed_once": true,
+          "original_fractional_recharge_identity_replayed_once": true,
+          "replay_success_response_verified": true,
+          "old_fixture_result_readable": true,
+          "fractional_fixture_terms_and_receipt_preserved": true
+        },
+        "snake": {
+          "match": "446473c6-4f6b-4fe7-91d3-c65c16143861",
+          "adapter": "snake-configured-contact-v1",
+          "duration_ms": 30000,
+          "game_release": "0.1.0",
+          "gross_minor": 2000,
+          "fee_minor": 300,
+          "pool_minor": 1700,
+          "ordinary_drain": true,
+          "real_clock": true,
+          "public_input": true
+        },
+        "restart": {
+          "same_image": true,
+          "financial_sha256": "3fa676106e2b669d45016dd8ab7187659dc5122a81de590be1208b896f7fc702",
+          "retained_owner_session": true
+        },
+        "practice": {
+          "packaged_private_worker": true,
+          "ordinary_authenticated_download": true,
+          "actual_worker_running": true,
+          "exit_disposed": true,
+          "financial_unchanged": true
+        },
+        "baseline": {
+          "ok": true,
+          "run_id": "cad9f39d-7987-499a-8faa-939963811895",
+          "match_id": "d417f847-fda2-4441-90fa-caebaa2e980b",
+          "artifact": {
+            "source_revision": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+            "docker_image_id": "sha256:ea8cc1f9b5d18365ad214b6d400976ad9dfdbeab28c61475f02d24a83b357b4a",
+            "image_config_digest": "sha256:7d9b795a8b6eeeac7be2f42ac8ebde2984198207395d5e8d6486cb55bfe989f1",
+            "schema_sha256": "6cf2b755ecbc72655569fbe47be6732c1db2eae6a03510293fbe3412c12a2a0d",
+            "archive_sha256": "65198d0150fd2c8ea4d987e1663ef33384969f0dac9f730d268217591485ba4d",
+            "archive_bytes": 47120164
+          },
+          "report": "actual-rehearsal.json.baseline.json",
+          "host_capture": "actual-rehearsal.json.host.jsonl",
+          "target_acceptance": false,
+          "analysis": true,
+          "cleanup": {
+            "ok": true,
+            "removed_accounts": 12
+          }
+        },
+        "actual_local_run_id": "34e0be1f-843c-4192-8faa-4690893b70ac",
+        "actual_source": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+        "helper_revision": "32f4f9e6359cdfb71986bfd3b0b0301898c6c0b6",
+        "application_build_inputs_equal_to_image_source": {
+          "image_source": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+          "helper_revision": "32f4f9e6359cdfb71986bfd3b0b0301898c6c0b6",
+          "application_build_inputs_equal": true,
+          "application_build_paths": [
+            "Dockerfile",
+            ".dockerignore",
+            "config",
+            "lib",
+            "priv",
+            "assets",
+            "rel",
+            "mix.exs",
+            "mix.lock",
+            "package.json",
+            "package-lock.json"
+          ],
+          "helper_file_sha256": {
+            "deployment/benchmark/snake-protocol.mjs": "1d7f972cfc74a2bde1ec013c7c141347b4327a5419499486308db5dc7cb60184",
+            "deployment/benchmark/snake-observer.mjs": "edeb89d16302cf2b0c4c81c97f3e97e6600cb306a31ece27be3dcde720d51805",
+            "deployment/benchmark/snake-source.mjs": "215052d5c7fb75410405d7eccb03645f0f0fa9c654097a5ca3499a6371a48b4f",
+            "deployment/acceptance/spec46-local.mjs": "54ad5834e310f75cd50b761752f80cdd8adb4f7527fe6e8516b96e6f91cbd1a1",
+            "deployment/acceptance/remote.py": "398759de4cd1458101fe1f5b1c36f1c6d4a35f0c2cda70aae2ff24ba37751c2e"
+          },
+          "observer_equal_to_actual_leave_green_helper": true,
+          "setup_prepare_vm_timeout_ms": 60000,
+          "runtime_game_budgets_unchanged": true
+        },
+        "image_policy": {
+          "kind": "actual-image-identities-with-local-policy-fixtures",
+          "target_mutations": false,
+          "original_inventory_unchanged": true,
+          "candidate": {
+            "source_revision": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+            "docker_image_id": "sha256:ea8cc1f9b5d18365ad214b6d400976ad9dfdbeab28c61475f02d24a83b357b4a",
+            "image_config_digest": "sha256:7d9b795a8b6eeeac7be2f42ac8ebde2984198207395d5e8d6486cb55bfe989f1",
+            "schema_sha256": "6cf2b755ecbc72655569fbe47be6732c1db2eae6a03510293fbe3412c12a2a0d",
+            "archive_sha256": "65198d0150fd2c8ea4d987e1663ef33384969f0dac9f730d268217591485ba4d",
+            "archive_bytes": 47120164
+          },
+          "predecessor": {
+            "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+            "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+            "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
+            "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0",
+            "archive_sha256": "92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a",
+            "archive_bytes": 46989225
+          },
+          "checks": {
+            "actual_loaded_old_and_new_source_scope_image_ids": true,
+            "actual_new_archive_identity": true,
+            "separate_actual_old_reexport_config_identity": true,
+            "old_start_rollback_restore_confirm_and_backend_denied": true,
+            "denials_preserve_local_selection_bytes": true,
+            "new_loaded_image_resolves_and_old_stays_denied": true
+          },
+          "predecessor_local_reexport": {
+            "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+            "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+            "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
+            "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0",
+            "archive_sha256": "9bb6d1f0a19e4aa84447e21becf46c2766b2b430f60244eafc50aaeb774082b9",
+            "archive_bytes": 46992810
+          },
+          "denials": {
+            "old_start": "spec46_forward_only_historical_artifact",
+            "old_default_restore_image": "spec46_forward_only_historical_artifact",
+            "old_explicit_restore_image": "spec46_forward_only_historical_artifact",
+            "old_confirm": "spec46_forward_only_historical_artifact",
+            "historical_rollback_0": "spec46_forward_only_historical_artifact",
+            "historical_restore_0": "spec46_forward_only_historical_artifact",
+            "historical_rollback_1": "spec46_forward_only_historical_artifact",
+            "historical_restore_1": "spec46_forward_only_historical_artifact",
+            "defensive_old_backend_start": "spec46_forward_only_historical_artifact",
+            "old_previous_restore": "spec46_forward_only_historical_artifact",
+            "old_previous_rollback": "spec46_forward_only_historical_artifact"
+          },
+          "retired_cleanup_model": {
+            "fixture_only": true,
+            "observed_retired": [
+              "22ad261a26278c2bc9e6b61342f44bb70c55a4b6"
+            ],
+            "transition_history_retained": 4
+          },
+          "ok": true
+        },
+        "real_twelve_local_summary": {
+          "run_id": "cad9f39d-7987-499a-8faa-939963811895",
+          "match_id": "d417f847-fda2-4441-90fa-caebaa2e980b",
+          "elapsed_ms": 300000,
+          "clients": 12,
+          "food_prepaid_boost_contact_protection": true,
+          "invariants": {
+            "ok": true,
+            "contract": {
+              "game_release": "0.1.0",
+              "spawn_radius": 150,
+              "natural_per_player": 20,
+              "speed_per_second": 90,
+              "starter_length": 48,
+              "rules_version": "snake-configured-contact-rules-v1",
+              "camera": "own-follow-880",
+              "duration_ms": 300000,
+              "contact_version": "swept-head-body-v1",
+              "length_per_point": 4,
+              "fee_version": "snake-adaptive-fee-v1",
+              "entry_minor": 10000,
+              "collision_version": "boundary-retention-v1",
+              "payout_version": "snake-adaptive-v1",
+              "boost_speed_per_second": 150,
+              "boost_cost_mass": 1,
+              "adapter": "snake-configured-contact-v1",
+              "arena_scale": "area-per-starting-player-v1",
+              "max_players": 12,
+              "precision_minor": 100,
+              "min_players": 2,
+              "fee_basis_points": 1500,
+              "return_grid_step": 18,
+              "food_radius": 3,
+              "natural_per_player_second": 1,
+              "protection_ms": 2000,
+              "contact_radius": 14,
+              "game_key": "snake-primitive",
+              "tie_order": "saved-user-id-ascending-v1",
+              "head_contact_radius": 16,
+              "snapshot_ms": 100,
+              "head_radius": 8,
+              "arena_radius": 400,
+              "turn_milliradians_per_second": 3000,
+              "return_sample_step": 4.5,
+              "boost_quantum_ms": 250,
+              "tick_ms": 50
+            },
+            "outcome": {
+              "elapsed_ms": 300000,
+              "payout_version": "snake-adaptive-v1",
+              "players": [
+                {
+                  "rank": 1,
+                  "score": 4,
+                  "user_id": 11
+                },
+                {
+                  "rank": 2,
+                  "score": 3,
+                  "user_id": 15
+                },
+                {
+                  "rank": 3,
+                  "score": 2,
+                  "user_id": 14
+                },
+                {
+                  "rank": 4,
+                  "score": 1,
+                  "user_id": 12
+                },
+                {
+                  "rank": 4,
+                  "score": 1,
+                  "user_id": 13
+                },
+                {
+                  "rank": 6,
+                  "score": 0,
+                  "user_id": 4
+                },
+                {
+                  "rank": 6,
+                  "score": 0,
+                  "user_id": 5
+                },
+                {
+                  "rank": 6,
+                  "score": 0,
+                  "user_id": 6
+                },
+                {
+                  "rank": 6,
+                  "score": 0,
+                  "user_id": 7
+                },
+                {
+                  "rank": 6,
+                  "score": 0,
+                  "user_id": 8
+                },
+                {
+                  "rank": 6,
+                  "score": 0,
+                  "user_id": 9
+                },
+                {
+                  "rank": 6,
+                  "score": 0,
+                  "user_id": 10
+                }
+              ],
+              "rules_version": "snake-configured-contact-rules-v1",
+              "version": 1
+            },
+            "commits": 12,
+            "house_minor": 18000,
+            "incoming_minor": 0,
+            "players": [
+              {
+                "user_id": 4,
+                "available_minor": 6186,
+                "net_minor": -3814,
+                "prize_minor": 6186,
+                "join_operation_id": "7c80061c-4ac2-44b9-b186-71e1f7bbe5b4",
+                "commit_operation_id": "cc68f533-ed1f-4fbc-a9cb-4432eed47876",
+                "settlement_operation_id": "458cd40e-5790-47d8-817a-d68578d97981"
+              },
+              {
+                "user_id": 5,
+                "available_minor": 6186,
+                "net_minor": -3814,
+                "prize_minor": 6186,
+                "join_operation_id": "8b90cac5-2b7d-426a-98cc-18d10ffccebc",
+                "commit_operation_id": "58fb4418-75a3-45ef-9515-735022ee2cae",
+                "settlement_operation_id": "e9ab4edc-29f4-4099-82df-dbd596683a76"
+              },
+              {
+                "user_id": 6,
+                "available_minor": 6186,
+                "net_minor": -3814,
+                "prize_minor": 6186,
+                "join_operation_id": "4bf5ff76-0c94-4a11-9b73-1494e23dd866",
+                "commit_operation_id": "7dbfab49-a9a8-40a9-8e84-e2ea6ac4041c",
+                "settlement_operation_id": "fb24183a-97d7-43c0-8153-f3f6559022e8"
+              },
+              {
+                "user_id": 7,
+                "available_minor": 6186,
+                "net_minor": -3814,
+                "prize_minor": 6186,
+                "join_operation_id": "d1eccf97-bfd8-42e1-8814-53524ff042ed",
+                "commit_operation_id": "6cb71cc1-4e81-4cce-a5f6-887104fae977",
+                "settlement_operation_id": "bafc3673-f925-470e-8048-6a685b3ec78d"
+              },
+              {
+                "user_id": 8,
+                "available_minor": 6186,
+                "net_minor": -3814,
+                "prize_minor": 6186,
+                "join_operation_id": "e3c66768-c938-41c8-a897-41f9a6e2849c",
+                "commit_operation_id": "05e2fa79-7a9e-4451-8a28-1ff3f46a0f7a",
+                "settlement_operation_id": "1251b326-2a23-4075-92bb-6aa6fcccf183"
+              },
+              {
+                "user_id": 9,
+                "available_minor": 6185,
+                "net_minor": -3815,
+                "prize_minor": 6185,
+                "join_operation_id": "7b9d12b0-57ac-4a68-9464-3ddbf6668830",
+                "commit_operation_id": "b23450b7-1450-46bb-8a17-91c3fb7212bb",
+                "settlement_operation_id": "768c611a-0292-4cbc-a018-3f20e96830e0"
+              },
+              {
+                "user_id": 10,
+                "available_minor": 6185,
+                "net_minor": -3815,
+                "prize_minor": 6185,
+                "join_operation_id": "2d5a9268-eabe-42bc-9228-48b1f2490156",
+                "commit_operation_id": "62dd6d7f-4c66-4f9d-9c7f-73c293b41029",
+                "settlement_operation_id": "fb364bef-f2ac-4642-8d7c-fb2b24a1aadf"
+              },
+              {
+                "user_id": 11,
+                "available_minor": 13000,
+                "net_minor": 3000,
+                "prize_minor": 13000,
+                "join_operation_id": "66fbccd9-0932-40c2-b82d-aee88a2e241b",
+                "commit_operation_id": "1fd10154-a855-4edd-a6b9-76033cc5f12e",
+                "settlement_operation_id": "11102df8-1dd7-4870-a837-d573645aa76f"
+              },
+              {
+                "user_id": 12,
+                "available_minor": 10700,
+                "net_minor": 700,
+                "prize_minor": 10700,
+                "join_operation_id": "31f63dcf-9c79-471e-9945-e92c8facadaa",
+                "commit_operation_id": "1fa02615-d177-4d03-a2d8-6f1e88a47603",
+                "settlement_operation_id": "9f1cf1ec-37ff-4321-9d23-e9a552b44b71"
+              },
+              {
+                "user_id": 13,
+                "available_minor": 10700,
+                "net_minor": 700,
+                "prize_minor": 10700,
+                "join_operation_id": "2dc10e9a-9382-447e-be24-5f8a86ba1e04",
+                "commit_operation_id": "c305fa54-e4c5-450d-9304-2468bcd86974",
+                "settlement_operation_id": "0131cd70-c5b2-44ad-b984-08a984d0fc43"
+              },
+              {
+                "user_id": 14,
+                "available_minor": 11900,
+                "net_minor": 1900,
+                "prize_minor": 11900,
+                "join_operation_id": "7fecca2d-1262-4899-8fee-8f814b03f510",
+                "commit_operation_id": "3f24ed54-a9fb-45f4-9bfd-ded47afb79cb",
+                "settlement_operation_id": "47ab17d2-6aa7-4ea6-8c0d-ccffe932a656"
+              },
+              {
+                "user_id": 15,
+                "available_minor": 12400,
+                "net_minor": 2400,
+                "prize_minor": 12400,
+                "join_operation_id": "87abd1aa-64a3-47a6-8466-f60d08c8503e",
+                "commit_operation_id": "1e04ba5d-8a4f-490f-b4c6-4c7812c8d02b",
+                "settlement_operation_id": "a978f970-d970-419e-a7e1-3d61585155c6"
+              }
+            ],
+            "pot_minor": 0,
+            "reserved_minor": 0,
+            "settlements": 12,
+            "match_id": "d417f847-fda2-4441-90fa-caebaa2e980b",
+            "gross_minor": 120000,
+            "operation_ids": [
+              "0131cd70-c5b2-44ad-b984-08a984d0fc43",
+              "05e2fa79-7a9e-4451-8a28-1ff3f46a0f7a",
+              "11102df8-1dd7-4870-a837-d573645aa76f",
+              "1251b326-2a23-4075-92bb-6aa6fcccf183",
+              "1e04ba5d-8a4f-490f-b4c6-4c7812c8d02b",
+              "1fa02615-d177-4d03-a2d8-6f1e88a47603",
+              "1fd10154-a855-4edd-a6b9-76033cc5f12e",
+              "2d5a9268-eabe-42bc-9228-48b1f2490156",
+              "2dc10e9a-9382-447e-be24-5f8a86ba1e04",
+              "31f63dcf-9c79-471e-9945-e92c8facadaa",
+              "39c52298-404c-40be-b8bf-0abd99db7856",
+              "3f24ed54-a9fb-45f4-9bfd-ded47afb79cb",
+              "458cd40e-5790-47d8-817a-d68578d97981",
+              "47ab17d2-6aa7-4ea6-8c0d-ccffe932a656",
+              "49559362-5019-4c34-95d1-6d30d46327e0",
+              "4bf5ff76-0c94-4a11-9b73-1494e23dd866",
+              "54d0388a-6b30-4aeb-94b8-77a795815194",
+              "5612ec11-257c-4862-99ba-e4fa0c1d7b48",
+              "58fb4418-75a3-45ef-9515-735022ee2cae",
+              "62dd6d7f-4c66-4f9d-9c7f-73c293b41029",
+              "66fbccd9-0932-40c2-b82d-aee88a2e241b",
+              "6bb18574-c459-4a8a-a8ea-0256b8d44f69",
+              "6cb71cc1-4e81-4cce-a5f6-887104fae977",
+              "6cd5171a-92ee-4712-b73d-39b80894d3f6",
+              "768c611a-0292-4cbc-a018-3f20e96830e0",
+              "7b9d12b0-57ac-4a68-9464-3ddbf6668830",
+              "7c17e801-ff81-4e43-bbc0-50c495a52b72",
+              "7c80061c-4ac2-44b9-b186-71e1f7bbe5b4",
+              "7dbfab49-a9a8-40a9-8e84-e2ea6ac4041c",
+              "7fecca2d-1262-4899-8fee-8f814b03f510",
+              "87abd1aa-64a3-47a6-8466-f60d08c8503e",
+              "8b90cac5-2b7d-426a-98cc-18d10ffccebc",
+              "9124d047-e593-4e47-84de-e93e4807a648",
+              "9f1cf1ec-37ff-4321-9d23-e9a552b44b71",
+              "a978f970-d970-419e-a7e1-3d61585155c6",
+              "b23450b7-1450-46bb-8a17-91c3fb7212bb",
+              "b6266a8a-b3dd-481d-9a54-2b009830d48e",
+              "b8f561e0-4384-4605-bf09-3e791ee5b948",
+              "bafc3673-f925-470e-8048-6a685b3ec78d",
+              "c305fa54-e4c5-450d-9304-2468bcd86974",
+              "cc68f533-ed1f-4fbc-a9cb-4432eed47876",
+              "d1eccf97-bfd8-42e1-8814-53524ff042ed",
+              "d3db2ec5-97cd-4236-a96a-6c5f71b829dc",
+              "e3c66768-c938-41c8-a897-41f9a6e2849c",
+              "e9ab4edc-29f4-4099-82df-dbd596683a76",
+              "f2efeabe-391e-45a7-b1da-5247a3d75897",
+              "fb24183a-97d7-43c0-8153-f3f6559022e8",
+              "fb364bef-f2ac-4642-8d7c-fb2b24a1aadf"
+            ],
+            "pool_minor": 102000
+          },
+          "raw_receipts": {
+            "actual-rehearsal.json.baseline.json": {
+              "sha256": "022acf498333cd6da0ba4080585c0acce7191da9f9c197f206b35c25a9c79913",
+              "bytes": 522666
+            },
+            "actual-rehearsal.json.host.jsonl": {
+              "sha256": "d30a2317a1cd94b911743dd0569a188cb01094109f1d4ff6e8215f59a44db196",
+              "bytes": 1963716
+            },
+            "actual-rehearsal.json.analysis.json": {
+              "sha256": "2d361931ec0257910e0c10d75f5d6e5f9f0e18277a6c09d6bc5956ae87ee8fb2",
+              "bytes": 30758
+            }
+          }
+        }
+      }
+    }
+  ],
+  "limits": {
+    "not_target_acceptance": true,
+    "twelve_player_local_only": true,
+    "not_twelve_player_staging": true,
+    "production": false,
+    "external_mail": false,
+    "historical_original_archive_missing": true,
+    "new_predecessor_reexport_is_separate": true,
+    "retired_target_cleanup_requires_later_authorization": true
+  }
+}

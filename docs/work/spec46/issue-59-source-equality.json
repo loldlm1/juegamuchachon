@@ -1,0 +1,83 @@
+{
+  "image_source": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+  "local_full_rehearsal_helper": "32f4f9e6359cdfb71986bfd3b0b0301898c6c0b6",
+  "latest_accepted_root_merged": "a08cbaa7cc2ea251d32c6d00782d7449204813c6",
+  "application_build_paths": [
+    "Dockerfile",
+    ".dockerignore",
+    "config",
+    "lib",
+    "priv",
+    "assets",
+    "rel",
+    "mix.exs",
+    "mix.lock",
+    "package.json",
+    "package-lock.json"
+  ],
+  "application_build_inputs_equal_to_image": true,
+  "local_proof_helper_paths": [
+    "deployment/acceptance/spec46-local.mjs",
+    "deployment/acceptance/snake-workload.mjs",
+    "deployment/acceptance/bootstrap.mjs",
+    "deployment/acceptance/restore.mjs",
+    "deployment/acceptance/remote.py",
+    "deployment/acceptance/client.mjs",
+    "deployment/benchmark"
+  ],
+  "local_proof_helper_inputs_equal": true,
+  "post_full_backend_rendering_attribution": {
+    "backend_source": "a64295e67f7666884cb40d4f6da2b3e35f787106",
+    "application_input_diff_is_only_reviewed_rendering_files": true,
+    "rendering_component": "b8a4174d830bb3eca26e24393d66ad9bda4067ff",
+    "paths": [
+      "Dockerfile",
+      ".dockerignore",
+      "mix.exs",
+      "mix.lock",
+      "package.json",
+      "package-lock.json",
+      "config",
+      "priv",
+      "lib",
+      "assets",
+      "rel"
+    ],
+    "changed": [
+      "lib/juegamuchachon_web/components/game_components.ex",
+      "lib/juegamuchachon_web/controllers/admin_room_settings_html.ex",
+      "lib/juegamuchachon_web/controllers/game_html.ex",
+      "lib/juegamuchachon_web/controllers/page_html/home.html.heex",
+      "lib/juegamuchachon_web/live/admin_live/index.ex",
+      "lib/juegamuchachon_web/live/rooms_live.ex"
+    ],
+    "runtime_authority_financial_and_schema_inputs_unchanged": true,
+    "rendering_focused_combined_tests": 3,
+    "complete_application_input_equality_to_full_source": false
+  },
+  "later_target_only_manual_owner_seam": {
+    "paths": [
+      "deployment/acceptance/snake-staging.mjs",
+      "deployment/acceptance/snake-target.mjs",
+      "test/benchmark/snake_target.test.mjs"
+    ],
+    "sha256": {
+      "deployment/acceptance/snake-staging.mjs": "d743a3c28d8659d85de8237fbe82561f2313b77bbabfc17987b2dae2b37519fd",
+      "deployment/acceptance/snake-target.mjs": "180c2c9b597b4d8f4c7ecf53d49138ee092c89a24dc9c32e0bd3fd86c4a6ccf9",
+      "test/benchmark/snake_target.test.mjs": "9992a6d62cbbcb97c2570029b9fa893eb1ebe30ba225091894e4a443b4e2bc91"
+    },
+    "intended_missing_seam_red_then_five_green": true,
+    "full_native_tests": 59,
+    "target_actions_performed": false,
+    "ordinary_owner_ui_required": true,
+    "existing_owner_automation_state": "UNKNOWN",
+    "owner_credentials_or_new_auth_flow": false
+  },
+  "resources_postcheck": {
+    "run_id": "34e0be1f-843c-4192-8faa-4690893b70ac",
+    "no_owned_containers": true,
+    "no_owned_networks": true,
+    "owned_builder_stopped": true
+  },
+  "target_acceptance": "NOT PERFORMED"
+}

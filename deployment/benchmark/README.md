@@ -1,6 +1,6 @@
 # Private staging workload
 
-This measures the platform with a finite internal fixture. It does not establish real-game FPS, 50-active-player capacity, an SLA or permission to increase room capacity. Rerun representative acceptance when the real game exists. The generator runs off the VPS, using pinned Node 24.16.0 and the existing Playwright package/Chromium; it adds no dependency.
+The original `driver.mjs` documented below measures the platform with a finite internal fixture; the assembled Serpientes profile is documented at the end of this file. It does not establish real-game FPS, 50-active-player capacity, an SLA or permission to increase room capacity. Rerun representative acceptance when the real game exists. The generator runs off the VPS, using pinned Node 24.16.0 and the existing Playwright package/Chromium; it adds no dependency.
 
 ## Execution boundary
 
@@ -22,7 +22,7 @@ ROOMS_FIXTURE_ENABLED=true
 GAME_RUNTIME_ENABLED=true
 ```
 
-Keep the normal room, payment, settlement and recovery workers enabled in the live VM. Keep all resource caps unchanged: app 512 MiB / 1 CPU, PostgreSQL 384 MiB / 0.5 CPU, gateway 96 MiB / 0.25 CPU. Retain the exact trusted gateway address, private app/DB ports, HTTPS, public staging access, separate staging credentials and dormant production. The collector has a 600-second window from fresh VM startup and two match slots; the driver refuses an inactive/wrong run or previously used cohort. The separate 900-second off-host driver watchdog does not extend this window or the host reader's maximum 300-second capture. After terminal cleanup, restore the recorded three-flag state through the normal drain/restart procedure, with collection off. Retain the private fixture gate only for a subsequent authorized T20 journey; that handoff can require its prior value to remain true.
+Keep the normal room, payment, settlement and recovery workers enabled in the live VM. Keep all resource caps unchanged: app 512 MiB / 1 CPU, PostgreSQL 384 MiB / 0.5 CPU, gateway 96 MiB / 0.25 CPU. Retain the exact trusted gateway address, private app/DB ports, HTTPS, public staging access, separate staging credentials and dormant production. The collector has a 600-second window from fresh VM startup and two match slots; the driver refuses an inactive/wrong run or previously used cohort. The separate 900-second off-host driver watchdog does not extend this window or the host reader's finite360-second maximum capture (the fixture example below selects300s). After terminal cleanup, restore the recorded three-flag state through the normal drain/restart procedure, with collection off. Retain the private fixture gate only for a subsequent authorized T20 journey; that handoff can require its prior value to remain true.
 
 The fixed numeric snapshot is `/tmp/jm-benchmark-metrics.json` (mode 600, at most 64 KiB, atomic replacement, no history). It lives on the app's existing private tmpfs. It has no credentials, query text, parameters or player financial rows. Normal application logging remains bounded by the existing deployment.
 
@@ -97,3 +97,62 @@ The output path must be new; the analyzer writes it mode600. It makes no network
 Interval histogram counts/bins are differences. Percentiles remain bucket upper bounds; means reconstruct cumulative exported means with floating-point rounding uncertainty. A cumulative maximum cannot be subtracted to obtain an interval maximum. The legacy `whole_capture_histograms` field is explicitly the collector's cumulative window through financial readback and may include setup before host sampling began. Sampled interval memory maxima and cgroup lifetime peaks are separate; unavailable lifetime peak files remain null. CPU/traffic counter differences and host steal are observations over the reported subinterval, with reader overhead included.
 
 Read the driver's setup counts, timestamped population observations and their observation durations, churn period, effective sends/ACKs/coalescing, Node/browser CPU and event-loop delay alongside the numeric analysis. A sampled24+26 overlap is not uninterrupted fifty-client availability, nominal5Hz offers are not guaranteed achieved input rate, and RTT/snapshot arrival gaps are not FPS or one-way latency. Actual T19 acceptance still requires the completed target receipt and review; source/fixture tests establish no measured capacity.
+
+## Serpientes 0.1.0 assembled baseline (#59)
+
+The original driver above remains the explicitly separate 24+26 fixture harness.
+For the real game use [the owner packet](../../docs/work/spec46/issue-59-owner.md)
+and `deployment/acceptance/snake-staging.mjs` only during a separately granted
+window. The fixed profile is one room, twelve scoped dummy players, entry100
+chapitas, fee15%, 300s and `snake-configured-contact-v1`. Two pages render the
+actual Canvas and use ordinary desktop mouse/keyboard and emulated-phone native
+touch controls; ten nonrendering browser pages use authenticated typed angle/boost
+WebSockets. These clients are test generation, not platform bots.
+
+The sampler now has a **360-second maximum** so it can bracket the whole300s
+match plus admission/attachment and clock uncertainty. A flushed header and first
+sample precede final admission; at least320s must remain. The analyzer still
+rejects missing outer coverage. `--identity-file /private/key` selects an existing
+private SSH identity without changing trust or agent configuration. The optional
+`--local-task` reader accepts only explicitly labelled owned rehearsal containers
+under `SPEC46_LOCAL_REHEARSAL=1`; it cannot select arbitrary service names.
+
+The real-game incoming complete Phoenix frame is bounded at400KiB, including
+#52/#53's conservative geometry and16KiB envelope/player allowance. The outbound
+buffer remains64KiB, at most four pending inputs and one inflight input per native
+client. The real browser parser validates exact roster, rule, duration, bodies,
+food, sequences and terminal scores before activity observations are accepted.
+The generator pursues observed food, spends earned mass for prepaid boost and
+periodically approaches the real boundary; it does not set scores, mass, clocks,
+winners or initial food.
+
+Browser-clock histograms separately record actual game-Canvas clear-to-restore
+CPU, completed-draw intervals, observed control-event→send, matching ACK RTT and
+eligible configured-control event→next command/matching authoritative ACK, each
+event used once. Input→visible response and accepted-state→draw response remain
+explicitly unavailable: passive elapsed/ACK observations cannot isolate earlier
+turning, no-op repeated commands or prove exact incorporation into a draw.
+Geometry interpolates one snapshot behind. Draws are JavaScript observations,
+not display presentation or photon latency.
+The receipt discloses headless/emulation/visibility, viewport/DPR, renderer,
+network, achieved inputs, first/last accepted sequence, attachment gap,
+concurrent freshness, driver CPU/event loop and descendant RSS. No60-FPS gate or
+capacity expansion is implied.
+
+Scheduled update/step histograms retain their existing scope. Separate
+`session_input_us`, `session_snapshot_us`, `session_subscribe_us` and
+`session_advance_us` measure Session handler entry to reply construction, excluding
+GenServer queue, Channel and network RTT. `input_step_us` and `advance_step_us`
+measure the due simulation/save subset inside those handlers; do not add nested
+measurements. Each step invocation can process zero or multiple due50ms simulation
+ticks; invocation timings/counts are not individual physics-tick costs/cadence. Snapshot/subscribe do not advance simulation. Global cumulative
+collector metrics may include disclosed setup/readback; interval analysis keeps
+its strict inner window and reports whole-capture values separately.
+
+The independent fixed-N12 reader derives occupied tie awards from actual saved
+scores and ascending saved user IDs, then checks every positive prize/net,
+owned HTTP result/wallet, twelve commits/settlements, stable original operation
+IDs/replay, balanced ledger, zero pot/held balances and exact120000=102000+18000
+minor-unit conservation. Cleanup refuses foreign participation, waiting players,
+nonterminal receipts, pending payments or held balances. On failure retain the
+private ownership record/evidence and allow normal finite recovery.

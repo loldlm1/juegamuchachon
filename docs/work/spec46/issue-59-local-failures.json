@@ -1,0 +1,278 @@
+{
+  "failed_first_full_workload": {
+    "failed_run_remains_failed": true,
+    "cohort_run_id": "0656e5f8-b369-48b5-83f2-9e8532f886d5",
+    "actual_terminal_independent_readback": true,
+    "commits": 12,
+    "settlements": 12,
+    "reserved_minor": 0,
+    "incoming_minor": 0,
+    "pot_minor": 0,
+    "pre_cleanup_aggregates": {
+      "users": 15,
+      "waiting": 0,
+      "nonterminal": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "post_cleanup_aggregates": {
+      "users": 0,
+      "waiting": 0,
+      "nonterminal": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "scoped_cleanup": true,
+    "actual_leave_red": {
+      "kind": "actual-owned-settled-match-phoenix-leave-reply",
+      "source": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+      "financial_mutations": false,
+      "new_games": false,
+      "observation": {
+        "counters": {
+          "terminal_join": 1,
+          "correlated_empty_leave_reply": 1,
+          "unknown_empty_reply": 0
+        },
+        "probe_invalid": 1,
+        "terminal": "settled"
+      },
+      "ok": true
+    },
+    "actual_leave_green": {
+      "kind": "actual-owned-settled-match-phoenix-leave-reply",
+      "source": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+      "financial_mutations": false,
+      "new_games": false,
+      "helper_revision": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+      "observation": {
+        "counters": {
+          "terminal_join": 1,
+          "correlated_empty_leave_reply": 1,
+          "unknown_empty_reply": 0
+        },
+        "probe_invalid": 0,
+        "control_leave_sends": 1,
+        "control_leave_acks": 1,
+        "terminal": "settled"
+      },
+      "ok": true
+    },
+    "strict_helper_pin": {
+      "image_source": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+      "helper_revision": "5c4bc47dba7dce36ddf1b96a93cde0fdb169ec5c",
+      "application_build_inputs_equal": true,
+      "application_build_paths": [
+        "Dockerfile",
+        ".dockerignore",
+        "config",
+        "lib",
+        "priv",
+        "assets",
+        "rel",
+        "mix.exs",
+        "mix.lock",
+        "package.json",
+        "package-lock.json"
+      ],
+      "helper_file_sha256": {
+        "deployment/benchmark/snake-protocol.mjs": "1d7f972cfc74a2bde1ec013c7c141347b4327a5419499486308db5dc7cb60184",
+        "deployment/benchmark/snake-observer.mjs": "edeb89d16302cf2b0c4c81c97f3e97e6600cb306a31ece27be3dcde720d51805",
+        "deployment/benchmark/snake-source.mjs": "215052d5c7fb75410405d7eccb03645f0f0fa9c654097a5ca3499a6371a48b4f"
+      },
+      "actual_endpoint_green_observed_before_commit_on_identical_helper_files": true
+    },
+    "private_failed_receipts": {
+      "actual-rehearsal.json": {
+        "sha256": "3cc1635cade01f7a2d3483393b89dc7a5b77f2e8431060f92242ddfaafa49b7d",
+        "bytes": 4725
+      },
+      "actual-rehearsal.json.baseline.json": {
+        "sha256": "6a7c74cdad452bfb443ba45e226a88833c1d63bbd3999e29c1e6b733eded5f12",
+        "bytes": 451960
+      },
+      "actual-rehearsal.json.host.jsonl": {
+        "sha256": "62f3b2648d4fbf17aa98a900af44f54f4a1b09d38be88478ae7c494d67a79426",
+        "bytes": 1895268
+      },
+      "leave-codec-red.log": {
+        "sha256": "a171d53fbc8819fb47340f799fda97298fc29f90d3dda2fbd650014100b88974",
+        "bytes": 2146
+      },
+      "leave-codec-green.log": {
+        "sha256": "264264ce57efd3b7eb951d770d3fc0602ffbd1444eac69a6f6d7068ff7288658",
+        "bytes": 1450
+      },
+      "native-leave-final.log": {
+        "sha256": "875f7038d7d7cf043d32cff9aacb88000da080bd3426e7a67ded19c836576fb0",
+        "bytes": 5971
+      }
+    },
+    "actual_leave_green_source_scope": "Observed on reviewed dirty four-file patch at HEAD990, later committed unchanged in5c4bc47; strict helper pin/file hashes establish its identity. It was not the old990 observer."
+  },
+  "failed_second_preparation_and_controlled_setup_proof": {
+    "original_prepare_failure_cause": "UNCLASSIFIED",
+    "original_rehearsal_failed": true,
+    "controlled_setup_wait_seconds": 16,
+    "controlled_red": {
+      "ok": false,
+      "exception": "Postgrex.Error",
+      "stack": [
+        {
+          "arity": 1,
+          "function": "raise_sql_call_error",
+          "line": 1121,
+          "module": "Ecto.Adapters.SQL"
+        },
+        {
+          "arity": 4,
+          "function": "apply",
+          "line": 1060,
+          "module": "Ecto.Repo.Schema"
+        },
+        {
+          "arity": 17,
+          "function": "-do_insert/4-fun-3-",
+          "line": 505,
+          "module": "Ecto.Repo.Schema"
+        },
+        {
+          "arity": 2,
+          "function": "-prepare/2-fun-2-",
+          "line": 43,
+          "module": "Juegamuchachon.Benchmarks.Operator"
+        },
+        {
+          "arity": 2,
+          "function": "map",
+          "line": 4636,
+          "module": "Enum"
+        },
+        {
+          "arity": 3,
+          "function": "-prepare/2-fun-4-",
+          "line": 39,
+          "module": "Juegamuchachon.Benchmarks.Operator"
+        },
+        {
+          "arity": 3,
+          "function": "-transact/4-fun-1-",
+          "line": 11,
+          "module": "Ecto.Repo.Transaction"
+        },
+        {
+          "arity": 1,
+          "function": "__FILE__",
+          "line": 1,
+          "module": ":elixir_compiler"
+        }
+      ],
+      "classification": {
+        "closed": false,
+        "connection": false,
+        "timeout": false,
+        "transaction": false
+      },
+      "elapsed_ms": 15776,
+      "counts": {
+        "owned_users": 0,
+        "all_users": 3,
+        "waiting": 0,
+        "nonterminal": 0,
+        "pending": 0,
+        "held": 0
+      },
+      "manifest_absent": true,
+      "fixed_timeout_phrase": true
+    },
+    "controlled_green": {
+      "ok": true,
+      "controlled_wait_s": 16,
+      "run_id": "ad9b44c5-389a-413a-a218-52fe976f21a9",
+      "elapsed_s": 33.337140518000524,
+      "budget": {
+        "isolated_repo_timeout_60000": true
+      },
+      "exact_owned_prepared": {
+        "owned_users": 12,
+        "player_verified": 12,
+        "funding_operations": 12,
+        "funded_wallets": 12
+      },
+      "private_manifest_verified": true,
+      "main_process_pid_started_at_environment_image_unchanged": true,
+      "main_repo_scope_proof": "process-local Application.put_env only; direct live Repo value unavailable with distribution disabled",
+      "local_remote_prepare_preludes_equal": true,
+      "probe_trigger_removed": true,
+      "normal_scoped_cleanup": true,
+      "original285s_cause": "UNCLASSIFIED"
+    },
+    "cold_vm_negative": {
+      "ok": true,
+      "owned_eval_fake_registered_names_only": true,
+      "existing_repo_and_supervisor_denied_before_config": [
+        {
+          "denied_existing_name": true,
+          "configuration_unchanged": true
+        },
+        {
+          "denied_existing_name": true,
+          "configuration_unchanged": true
+        }
+      ],
+      "no_game_or_financial_mutation": true
+    },
+    "scoped_recovery": {
+      "ok": true,
+      "task": "jm-spec46-f6ea645d",
+      "before": {
+        "users": 3,
+        "waiting": 0,
+        "nonterminal": 0,
+        "pending": 0,
+        "held": 0,
+        "probe_triggers": 0
+      },
+      "after": {
+        "users": 0,
+        "waiting": 0,
+        "nonterminal": 0,
+        "pending": 0,
+        "held": 0,
+        "probe_triggers": 0
+      },
+      "normal_scoped_cleanup": {
+        "ok": true,
+        "removed_accounts": 3
+      },
+      "exact_labelled_resources_removed": true,
+      "original_run_remains_failed": true,
+      "original_cause": "UNCLASSIFIED"
+    },
+    "private_receipts": {
+      "actual-rehearsal.json": {
+        "sha256": "fb6c2dfd14f6bb23e751946c04f4b9a82a119cea0533818c827a5dcad34afdc6",
+        "bytes": 3901
+      },
+      "setup-deadline-red.json": {
+        "sha256": "3b7c46bf90ebc35f06ab493219ad19f11c0dff786b69e0b2942f31ebafff9a5e",
+        "bytes": 1395
+      },
+      "setup-deadline-green.json": {
+        "sha256": "446147c81a6aaa45313364e476e0a2c2c4a0b189587b1c887307b70c1cf5dc6f",
+        "bytes": 717
+      },
+      "setup-guard-negative.json": {
+        "sha256": "5ab31a3d5f3b12c1966e550c461bfeae7f5a22015770aa374dae3eed55cb0bef",
+        "bytes": 342
+      },
+      "recovered-preparation-failure.json": {
+        "sha256": "c1badbcb929e299249ed050dfad60d2e60b9535fe81a0c9e9ffeb44713ec9732",
+        "bytes": 507
+      }
+    },
+    "controlled_green_source_scope": "Observed on reviewed cbbb08833b69bf01dc77c3754862c558346362bbf70a05eb719b0843c2ecf43c helper patch, then committed unchanged in32f4f9e; application image remains990."
+  },
+  "failed_receipts_preserved": true,
+  "target_acceptance": "NOT PERFORMED"
+}

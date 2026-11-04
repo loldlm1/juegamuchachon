@@ -17,12 +17,12 @@ defmodule JuegamuchachonWeb.GameHTML do
         class="space-y-5"
       >
         <h1 class="text-3xl font-bold">
-          {if @snake?, do: "Serpientes · vista previa incompleta", else: "Partida de ejemplo"}
+          {if @snake?, do: "Serpientes · candidata 0.1.0", else: "Partida de ejemplo"}
         </h1>
         <p>
           {if @snake?,
             do:
-              "Candidata 0.1.0 en desarrollo aislado. Chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.",
+              "Candidata 0.1.0 en pruebas. Chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.",
             else:
               "Ejemplo temporal de staging con chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje."}
         </p>

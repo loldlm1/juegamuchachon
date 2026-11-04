@@ -1,0 +1,58 @@
+{
+  "kind": "actual-image-identities-with-local-policy-fixtures",
+  "target_mutations": false,
+  "original_inventory_unchanged": true,
+  "candidate": {
+    "source_revision": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+    "docker_image_id": "sha256:ea8cc1f9b5d18365ad214b6d400976ad9dfdbeab28c61475f02d24a83b357b4a",
+    "image_config_digest": "sha256:7d9b795a8b6eeeac7be2f42ac8ebde2984198207395d5e8d6486cb55bfe989f1",
+    "schema_sha256": "6cf2b755ecbc72655569fbe47be6732c1db2eae6a03510293fbe3412c12a2a0d",
+    "archive_sha256": "65198d0150fd2c8ea4d987e1663ef33384969f0dac9f730d268217591485ba4d",
+    "archive_bytes": 47120164
+  },
+  "predecessor": {
+    "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+    "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+    "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
+    "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0",
+    "archive_sha256": "92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a",
+    "archive_bytes": 46989225
+  },
+  "checks": {
+    "actual_loaded_old_and_new_source_scope_image_ids": true,
+    "actual_new_archive_identity": true,
+    "separate_actual_old_reexport_config_identity": true,
+    "old_start_rollback_restore_confirm_and_backend_denied": true,
+    "denials_preserve_local_selection_bytes": true,
+    "new_loaded_image_resolves_and_old_stays_denied": true
+  },
+  "predecessor_local_reexport": {
+    "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+    "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+    "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
+    "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0",
+    "archive_sha256": "9bb6d1f0a19e4aa84447e21becf46c2766b2b430f60244eafc50aaeb774082b9",
+    "archive_bytes": 46992810
+  },
+  "denials": {
+    "old_start": "spec46_forward_only_historical_artifact",
+    "old_default_restore_image": "spec46_forward_only_historical_artifact",
+    "old_explicit_restore_image": "spec46_forward_only_historical_artifact",
+    "old_confirm": "spec46_forward_only_historical_artifact",
+    "historical_rollback_0": "spec46_forward_only_historical_artifact",
+    "historical_restore_0": "spec46_forward_only_historical_artifact",
+    "historical_rollback_1": "spec46_forward_only_historical_artifact",
+    "historical_restore_1": "spec46_forward_only_historical_artifact",
+    "defensive_old_backend_start": "spec46_forward_only_historical_artifact",
+    "old_previous_restore": "spec46_forward_only_historical_artifact",
+    "old_previous_rollback": "spec46_forward_only_historical_artifact"
+  },
+  "retired_cleanup_model": {
+    "fixture_only": true,
+    "observed_retired": [
+      "22ad261a26278c2bc9e6b61342f44bb70c55a4b6"
+    ],
+    "transition_history_retained": 4
+  },
+  "ok": true
+}
