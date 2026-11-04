@@ -1,0 +1,98 @@
+# Runtime catch-up correction (#53 follow-up)
+
+Correct the repeated unchunked twelve-player five-minute public caller failure
+under the unchanged five-second limit. Scope/authority remain in
+[execution](../spec-46.md), [original #53](issue-53.md),
+[spec](../../specs/snake-primitive.md) and [contact ticket](../../tickets/snake-primitive/07-fair-snake-contact.md).
+No timeout, chunking, rules/release0.1.0, dependency, assertion or coverage
+reduction is selected. ECC TDD alone replaces delegated Matt TDD; ordinary task
+commits authorized, extra checkpoint commits not selected. Root owns shared
+record/GitHub. No deployment/release/main merge, SMTP or money activation grant.
+
+Resumed2026-11-04 on existing `worker/spec46-catchup-fix`, restored persistent
+`tmp/agent-worktrees/spec46-catchup-fix`, own build/deps/private `.env.dev` and
+PostgreSQL partition `spec46_catchup_resume`. Original review baseline remains
+`fca48744c6aab723843178d94300b40856eb6285`. Prior `b2ca621` fast-forwarded through
+record-only accepted39dac12/c2c1179. Lost `/tmp` work/logs are not current evidence.
+Raw diagnostics below live in
+`/home/loldlm/.codex/tmp/juegamuchachon-spec46/catchup-resume/`.
+Historical normal4.96s/cover4.98s narrow passes do not resolve repeatability;
+committed #58 at6ef6ca8 records705/706,90.39%, seed232443, with this caller failure.
+
+Current phase: **actual public GREEN; final compiler/full backend coverage and
+independent acceptance pending**. Target twelve-player staging is separate and
+has not been executed by this correction.
+
+## Changes and preserved behavior
+
+- Build a32-unit swept-head-box cell index once per tick. Each food queries one
+  cell, then retains the exact inclusive box and minimum `{distance,user_id}`
+  test. A maximum7.5 step plus twice11 pickup radius spans29.5 units per axis:
+  each head appears once in at most4 cells, at most4N stored entries. Dense
+  cells still admit at mostN candidates per food; this reduces sparse work.
+- Construct the exact rival list only for protected or returning actors, retaining
+  sorted resolution and the evolving placements map. Ordinary vulnerable actors
+  leave their already-moved entries unchanged.
+- Cache immutable `{id,old,moved}` actors and both fixed radii within the existing
+  contact call. Actor/filter/pair/victim/index order, all dying-body hazards,
+  continuous convex solver predicates and arithmetic remain unchanged. No cache
+  survives a call/tick.
+
+Original food list/order, whole bundles/once pickup, prepaid boost, current-mass
+retention/body budgets, collision-before-food/deadline, protection/return, natural
+replacement/RNG, saved readers and all platform financial boundaries are retained.
+The added six black-box geometry tests cover signed inclusive edges/endpoints,
+interior tangency/near miss, earned boost/bundle once, nearest-distance/tie,
+ordered remaining food/replacement and historical outside-arena motion across
+all10 fixed/configured reader-duration variants. They supplement the unchanged
+real authenticated HTTP/LiveView/Channel journey and settlement.
+
+## Actual RED/GREEN and diagnostic evidence
+
+All ExUnit commands use `ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=spec46_catchup_resume bin/mix-local test`.
+
+| Check / literal target | Actual result | Log |
+| --- | --- | --- |
+| Unchanged `test/juegamuchachon_web/snake_contact_journey_test.exs:47`, before production edits | **RED2/3**, seed235554,30.2s; N12 line83 expected terminal outcome, received unavailable. N2/N3 catch-up369941/582964us. Fresh compile/DB setup succeeded; no owned competing build/browser/image. | public-baseline.log |
+| First cell index, same unchanged public target | **Failed2/3**, seed951751,36.3s; N12 unavailable. N2/N3 592713/791719us. | public-green.log (intended target name, not passing claim) |
+| Cell index plus lazy rivals, same unchanged public target | **Failed2/3**, seed944997,37.7s; N12 unavailable. N2/N3 491991/731922us. | public-green2.log |
+| Final three changes, same unchanged public target | **GREEN3/3**, seed143559,37.2s; N12 **3923551us**, N2/N3 423286/700565us, ordinary exact settlement/retry passed. | public-green3.log |
+| `test/juegamuchachon/games/{snake_food,snake_contact,snake_boost,snake_comeback}_test.exs` (four actual paths) | Final **33 passed**, seed371345,5.8s. Earlier index33/33 and lazy33/33 also passed. | geometry-green3.log |
+| Strict original-model differential, all7 saved adapter readers×600 valid-input updates | **4200 complete state `===` equalities**, including food order, RNG, scores/body; original Snake/Comeback/Contact sources pinned from prechange integration, compiled only under private aliases. | differential-final.log |
+| Exact public-input N12 pure prefix and full catch-up, same-VM original/final | First76 updates (earned food, simultaneous first contact, protected input) exactly equal; entire terminal state strictly equal. Original4941203us/final4274985us (~13.5% sample gain). This is supplemental model evidence, not authenticated acceptance. | compare-before-after3.log |
+
+The first new bundle-body draft incorrectly expected immediate48→76 tail growth.
+Corrected to55.5 on the first accelerated update, then76 after later paid motion;
+pre-index six geometry tests passed (seed667758,1.0s). This setup correction is
+**not RED**; intended RED is the actual unchanged public caller failure above.
+
+Diagnostics distinguish call-tracing overhead from real time:
+
+- Original OTP local `call_time`:1151498 food visits,13817976 head candidates,
+  only1 exact distance; food closures23.033454s/42.423685s traced wall. Index
+  reduces candidate visits to645, exact distance remains1. However same-VM
+  untraced original/index5051158/4833923us gained only~4.3%; trace timings
+  substantially overweight repeated call dispatch. Lazy rivals alone added no
+  material gain in the next5031068/4815831us original/combined sample.
+- Untraced2ms stack sampler after index/lazy:51678731 reductions,4037ms VM CPU,
+  5217475us wall,1396 samples; Access.get top266 (~19%), food closure22. This
+  identified repeated immutable saved-player/radius reads in contact scans.
+- After per-call reuse:42440391 reductions,3493ms VM CPU,4007138us wall,
+  1109 samples (`sample-after3.log`). Sampler overhead and host load apply;
+  these are individual diagnostic samples, not an FPS/latency guarantee.
+- Four-CPU local host reported load9.67 with substantial existing user GUI/RDP/
+  browser CPU. Owned heavy phases were coordinated with the controls worker;
+  unrelated desktop processes were neither stopped nor modified. No image
+  build ran. No local sample establishes target resource-cap acceptance.
+
+## Verification / remaining evidence
+
+Final test warnings-as-errors compilation, repository formatter and whitespace
+checks **pass** (exit0, `compile-test.log`, `format.log`). Dev warnings-as-errors
+compilation and full applicable
+`test --cover` at the unchanged80% minimum remain required before handoff.
+No client code changed; no standalone semantic TS checker/linter is configured.
+Scoped security review: only server-owned bounded state participates in new local
+indexes/tuples; no new dispatch, raw input, credentials, public selectors,
+financial calls, persistent cache or external side effects. Final diff review
+and independent merger acceptance remain required.

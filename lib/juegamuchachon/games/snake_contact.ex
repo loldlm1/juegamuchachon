@@ -5,26 +5,33 @@ defmodule Juegamuchachon.Games.SnakeContact do
   @epsilon 1.0e-10
 
   def collisions(before, moved, c, previous) do
-    actors = Enum.reject(moved, fn {id, _} -> SnakeComeback.protected?(before[id], previous) end)
+    # Keep immutable trajectories beside each eligible actor for this one call;
+    # pair/index scans reuse them without repeated saved-player lookups.
+    actors =
+      for {id, p} <- moved,
+          old = before[id],
+          not SnakeComeback.protected?(old, previous),
+          do: {id, old, p}
+
     radius = c["contact_radius"]
+    head_radius = c["head_contact_radius"]
 
     heads =
-      for {id, p} <- actors,
-          {other, q} <- actors,
+      for {id, old, p} <- actors,
+          {other, qold, q} <- actors,
           id < other,
-          head_contact?(before[id], p, before[other], q, c["head_contact_radius"]),
+          head_contact?(old, p, qold, q, head_radius),
           reduce: MapSet.new() do
         hits -> hits |> MapSet.put(id) |> MapSet.put(other)
       end
 
-    victims = Enum.reject(actors, fn {id, _} -> MapSet.member?(heads, id) end)
-    index = if victims == [], do: %{}, else: index(actors, victims, before, c)
+    victims = Enum.reject(actors, fn {id, _, _} -> MapSet.member?(heads, id) end)
+    index = if victims == [], do: %{}, else: index(actors, victims, c)
 
-    for {id, p} <- victims,
-        old = before[id],
+    for {id, old, p} <- victims,
         old_contact?(id, old, p, index, radius) or
-          Enum.any?(actors, fn {other, q} ->
-            other != id and new_contact?(old, p, before[other], q, radius)
+          Enum.any?(actors, fn {other, qold, q} ->
+            other != id and new_contact?(old, p, qold, q, radius)
           end),
         reduce: heads do
       hits -> MapSet.put(hits, id)
@@ -34,22 +41,20 @@ defmodule Juegamuchachon.Games.SnakeContact do
   # Prior trail points stay stationary until the moving tail withdraws them.
   # A point u along a segment at arc s is occupied while D*t+s+length*u<=L.
   # Segments have admitted length <=7.5, including return lattice repeated edges.
-  defp index(actors, victims, before, c) do
-    Enum.reduce(actors, %{}, fn {id, p}, index ->
-      old = before[id]
+  defp index(actors, victims, c) do
+    radius = c["contact_radius"]
 
+    Enum.reduce(actors, %{}, fn {id, old, p}, index ->
       {left, right, bottom, top} =
         Enum.reduce(old.body, {old.x, old.x, old.y, old.y}, fn {x, y}, {l, r, b, t} ->
           {min(l, x), max(r, x), min(b, y), max(t, y)}
         end)
 
       relevant =
-        Enum.any?(victims, fn {other, q} ->
-          qold = before[other]
-
+        Enum.any?(victims, fn {other, qold, q} ->
           other != id and
-            max(min(qold.x, q.x), left) <= min(max(qold.x, q.x), right) + c["contact_radius"] and
-            max(min(qold.y, q.y), bottom) <= min(max(qold.y, q.y), top) + c["contact_radius"]
+            max(min(qold.x, q.x), left) <= min(max(qold.x, q.x), right) + radius and
+            max(min(qold.y, q.y), bottom) <= min(max(qold.y, q.y), top) + radius
         end)
 
       if relevant do

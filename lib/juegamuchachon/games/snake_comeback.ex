@@ -89,25 +89,30 @@ defmodule Juegamuchachon.Games.SnakeComeback do
         was_protected = protected?(state.players[id], previous)
         returning = MapSet.member?(collisions, id)
 
-        others =
-          for {other, q} <- players,
-              other != id,
-              not MapSet.member?(collisions, other),
-              not protected?(q, at),
-              do: q
+        # Ordinary vulnerable motion needs neither safety nor placement work.
+        # Keep the same sorted return order and resolved rivals when it does.
+        if was_protected or returning do
+          others =
+            for {other, q} <- players,
+                other != id,
+                not MapSet.member?(collisions, other),
+                not protected?(q, at),
+                do: q
 
-        exiting = was_protected and not protected?(p, at)
+          exiting = was_protected and not protected?(p, at)
 
-        relocate =
-          returning or
-            (was_protected and
-               (p.x * p.x + p.y * p.y > radius * radius or
-                  (exiting and not safe?(p, others, c))))
+          relocate =
+            returning or
+              (was_protected and
+                 (p.x * p.x + p.y * p.y > radius * radius or
+                    (exiting and not safe?(p, others, c))))
 
-        # At the endpoint only the resolved loss matters; no return extends the match.
-        p = if relocate and at < c["duration_ms"], do: place(p, others, c), else: p
-        skipped = if was_protected or returning, do: MapSet.put(skipped, id), else: skipped
-        {Map.put(players, id, p), skipped}
+          # At the endpoint only the resolved loss matters; no return extends the match.
+          p = if relocate and at < c["duration_ms"], do: place(p, others, c), else: p
+          {Map.put(players, id, p), MapSet.put(skipped, id)}
+        else
+          {players, skipped}
+        end
       end)
 
     {%{state | players: players}, skipped}
