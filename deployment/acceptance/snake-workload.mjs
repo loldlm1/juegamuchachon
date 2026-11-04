@@ -33,6 +33,13 @@ export async function configureSnakeBaseline(owner){
  await owner.locator('#competition-enabled').check();await owner.locator('#practice-enabled').check();await owner.getByRole('button',{name:'Guardar disponibilidad',exact:true}).click();
  await owner.locator('#platform-competition-enabled').check();await owner.locator('#platform-practice-enabled').check();await owner.getByRole('button',{name:'Guardar puerta de la plataforma',exact:true}).click();
 }
+export async function restartSnakeCollector(owner,restart){
+ await owner.goto('/admin/salas/configuracion?game=snake-primitive');
+ await owner.locator('#competition-enabled').uncheck();await owner.locator('#practice-enabled').uncheck();await owner.getByRole('button',{name:'Guardar disponibilidad',exact:true}).click();
+ await owner.locator('#platform-competition-enabled').uncheck();await owner.locator('#platform-practice-enabled').uncheck();await owner.getByRole('button',{name:'Guardar puerta de la plataforma',exact:true}).click();
+ await restart();
+ await configureSnakeBaseline(owner);
+}
 export async function runSnakeBaseline({browser,manifest,operator,localFixture=false,expectedPeer,beginCapture,reportProgress=()=>{}}){
  must((localFixture&&process.env.ACCEPTANCE_LOCAL_FIXTURE==='1')||(!localFixture&&process.env.ACCEPTANCE_TARGET_WINDOW==='1'),'explicit_workload_window_required');
  must(manifest.schema==='jm-benchmark-actors-v1'&&manifest.profile.name==='snake12'&&manifest.actors.length===12&&manifest.rooms.length===1,'cohort_identity');
@@ -41,7 +48,7 @@ export async function runSnakeBaseline({browser,manifest,operator,localFixture=f
  const pages=[],contexts=[],cdp=[],loop=monitorEventLoopDelay({resolution:20});loop.enable();const cpu=process.cpuUsage(),start=performance.now();let phase='login',capture;
  try{
   for(let index=0;index<12;index++){
-   const context=await browser.newContext({...(index===1?devices['Pixel 5']:{viewport:{width:1280,height:1000}}),baseURL:origin,locale:'es-VE',ignoreHTTPSErrors:localFixture});contexts.push(context);
+   const context=await browser.newContext({...(index===1?devices['Pixel 5']:{viewport:{width:1280,height:1000}}),baseURL:origin,locale:'es-VE',ignoreHTTPSErrors:localFixture});contexts.push(context);context.setDefaultTimeout(10000);context.setDefaultNavigationTimeout(20000);
    await context.addInitScript({content:snakeObserverSource()});const page=await context.newPage();pages.push(page);
    page.on('pageerror',()=>report.browser_errors.page_errors++);page.on('console',m=>{if(m.type()==='error')report.browser_errors.console_errors++;});page.on('requestfailed',()=>report.browser_errors.failed_requests++);page.on('response',r=>{if(r.status()>=400)report.browser_errors.http_errors++;});
    const health=await page.goto('/health');const peer=await health.serverAddr();const body=await health.json();must(body.environment==='staging','staging_health_required');

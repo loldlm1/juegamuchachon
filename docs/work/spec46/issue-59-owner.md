@@ -6,7 +6,9 @@ No production, external SMTP, cash, release or main merge is authorized.
 
 Selected baseline: one ordinary full room; N12; entry100 chapitas;15% single
 house fee; configured-contact rules;300s; gross120000, house18000, pool102000
-minor units. Actual scored outcomes determine positive prizes and net results.
+minor units. Saved base arena radius400 scales by √(N/2); at N12 the effective
+running radius is979.796 units, as required by the real-state parser. Actual
+scored outcomes determine positive prizes and net results.
 Two genuine rendered clients use desktop mouse/keyboard and emulated-phone
 native touch; ten passive same-origin browser pages generate typed input.
 The report identifies actual achieved inputs/overlap, food/prepaid boost/contact/
@@ -25,7 +27,7 @@ honest measurement limits are in [issue59](issue-59.md).
 Reproducible final LOCAL proof (from the clean frozen worker source, Node24.16):
 
 ```sh
-SPEC46_LOCAL_REHEARSAL=1 SPEC46_FULL_BASELINE=1 node \
+timeout --kill-after=30s 900s env SPEC46_LOCAL_REHEARSAL=1 SPEC46_FULL_BASELINE=1 node \
   deployment/acceptance/spec46-local.mjs /private/final/manifest.json \
   /private/issue59/actual-rehearsal.json
 python3 deployment/benchmark/analyze.py \
@@ -53,7 +55,7 @@ and the artifact-bound fixed-command bridge; do not bootstrap/promote an owner.
 Only after that grant, the off-host real-game command is:
 
 ```sh
-ACCEPTANCE_TARGET_WINDOW=1 node deployment/acceptance/snake-staging.mjs \
+timeout --kill-after=30s 900s env ACCEPTANCE_TARGET_WINDOW=1 node deployment/acceptance/snake-staging.mjs \
   /private/final/manifest.json /private/access.json /private/existing-owner.json \
   "$BENCHMARK_RUN_ID" /private/new-staging-baseline.json /private/existing-ssh-key
 python3 deployment/benchmark/analyze.py /private/new-staging-baseline.json \
@@ -63,8 +65,9 @@ python3 deployment/benchmark/analyze.py /private/new-staging-baseline.json \
 The command performs no deploy, restart, release, owner promotion or forced
 outcome. It needs the existing genuine owner password/MFA state, exact healthy
 artifact, fresh matching collector UUID, Local/Test mail and Mock payment gates,
-no foreign active participation, private new output paths and enough collector
-budget. Twelve scoped dummy players register/verify/fund through the existing
+no foreign active participation, private new output paths and a genuinely fresh
+600s collector startup with enough remaining budget through readback. Active
+plus matching UUID alone does not prove that remaining budget. Twelve scoped dummy players register/verify/fund through the existing
 private context contracts and log in normally. Every final owner result/wallet
 and exact saved-score accounting/replay is checked. Failed runs keep ownership
 and private evidence for ordinary finite recovery. Normal draining, scoped

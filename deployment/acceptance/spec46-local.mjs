@@ -10,7 +10,7 @@ import {resolve, join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {bootstrap, configure, totp, waitConnected} from './bootstrap.mjs';
 import {fingerprint, preservedRows} from './restore.mjs';
-import {captureReady,configureSnakeBaseline,runSnakeBaseline} from './snake-workload.mjs';
+import {captureReady,configureSnakeBaseline,restartSnakeCollector,runSnakeBaseline} from './snake-workload.mjs';
 
 if (process.env.SPEC46_LOCAL_REHEARSAL !== '1' || process.env.BASE_URL || process.env.ACCEPTANCE_TARGET_WINDOW) throw new Error('explicit_local_rehearsal_required');
 const root=resolve(new URL('../..',import.meta.url).pathname), oldRevision='59023d521c9e7320362565dcd49b3bac8c5878c5';
@@ -176,9 +176,9 @@ try {
   must(fingerprint(financial(snapshot()))===fingerprint(beforePractice),'practice_financial_effect');
   report.measurements.practice={packaged_private_worker:true,ordinary_authenticated_download:true,actual_worker_running:true,exit_disposed:true,financial_unchanged:true};
   if(process.env.SPEC46_FULL_BASELINE==='1'){
-    mark('prepare_real_twelve_player_baseline');cohortRun=randomUUID();cohortOperator('snake_prepare',cohortRun);cohortManifest=docker(['exec',app,'cat',`/tmp/jm-benchmark-${cohortRun}.json`]);
+    mark('prepare_real_twelve_player_baseline');preserveRecovery=true;cohortRun=randomUUID();cohortOperator('snake_prepare',cohortRun);cohortManifest=docker(['exec',app,'cat',`/tmp/jm-benchmark-${cohortRun}.json`]);
     // Provision before the fresh bounded collector VM; preserve genuine sessions.
-    stop();writeFileSync(join(directory,'app.env'),readFileSync(join(directory,'app.env'),'utf8')+`BENCHMARK_ENABLED=true\nBENCHMARK_RUN_ID=${cohortRun}\n`,{mode:0o600});await start(next);
+    await restartSnakeCollector(owner,async()=>{stop();writeFileSync(join(directory,'app.env'),readFileSync(join(directory,'app.env'),'utf8')+`BENCHMARK_ENABLED=true\nBENCHMARK_RUN_ID=${cohortRun}\n`,{mode:0o600});await start(next);});
     cohortOperator('snake_open',cohortRun);cohortManifest=docker(['exec',app,'cat',`/tmp/jm-benchmark-${cohortRun}.json`]);
     const hostOutput=output+'.host.jsonl',baselineOutput=output+'.baseline.json',analysisOutput=output+'.analysis.json';let sampler,sampling;
     const baseline=await runSnakeBaseline({browser,manifest:JSON.parse(cohortManifest),operator:async(c,id)=>cohortOperator(c,id),localFixture:true,expectedPeer:{port,revision:next.source_revision},reportProgress:value=>console.log(JSON.stringify(value)),beginCapture:async()=>{
@@ -190,7 +190,7 @@ try {
     report.measurements.baseline={ok:baseline.ok,run_id:cohortRun,match_id:baseline.match_id,artifact:identity(next),report:'actual-rehearsal.json.baseline.json',host_capture:'actual-rehearsal.json.host.jsonl',target_acceptance:false};
     if(!baseline.ok){preserveRecovery=true;throw new Error('real_twelve_local_baseline_failed');}
     command(['python3','deployment/benchmark/analyze.py',baselineOutput,hostOutput,analysisOutput]);report.measurements.baseline.analysis=true;
-    report.measurements.baseline.cleanup=cohortOperator('snake_cleanup',cohortRun);cohortManifest=null;
+    report.measurements.baseline.cleanup=cohortOperator('snake_cleanup',cohortRun);cohortManifest=null;preserveRecovery=false;
   }
   report.ok=true;report.predecessor=identity(old);report.target=identity(next);
 }catch(error){report.ok=false;report.failed_phase=phase;report.error=/^[a-z_]+$/.test(error.message||'')?error.message:'local_rehearsal_assertion_failed';report.failure_location=String(error.stack||'').split('\n').filter(line=>line.includes('spec46-local.mjs:')).map(line=>line.match(/spec46-local\.mjs:\d+:\d+/)?.[0]).filter(Boolean);process.exitCode=1;}

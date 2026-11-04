@@ -123,3 +123,42 @@ activity counters now retain net score gain, same-death score decreases proving
 actual boost spending, and observed collision loss/drop maxima. These are
 snapshot observations/lower bounds, not a new per-tick mass ledger. No application
 or ExUnit input changed after the exact environment-restoration fix.
+
+## Clean-partition combined verification
+
+Clean sourcea64295e (application/ExUnit inputs equal6807c03) ran the same command,
+partition, four schedulers,732 tests and seed232443: **732/732 passed**, **90.61%
+measured total coverage**,524.1s suite/548.48s command, process exit0. Original
+covered public N12 catch-up: **4,155,276µs**, unchanged5s caller. Both failed logs
+above remain; `backend-clean-cover.log` is the successful record. No production
+flag workaround, changed runner limits, weakened assertion or coverage gate.
+
+Current Node24.16 client command passed **82/82**, **95.44% lines /91.14% branches /
+87.85% functions**. Native benchmark/acceptance command passed **53/53**; separate
+Python benchmark command passed **29/29**. The latter is not the complete operator
+suite. The fresh established `test/operations` coverage command passed **163/163**,
+166.815s suite/170.36s command, **1160/1400 statements=82.86%** across seven Python
+operator modules (backup, configure-defaults, compatibility, generate-secrets,
+proxy_context, release, verify). Inherited configure-defaults66% and verify46%
+gaps remain; branch coverage was not measured. Private JS/browser helper checks
+are not folded into an invented application coverage percentage.
+
+Pre-image read-only audit caught the fresh-collector restart with open owner
+gates. The local helper now closes child/master competition/practice through
+ordinary owner forms, holds the existing guarded stop/restart boundary, then
+restores baseline settings/availability before opening the room. Focused missing-
+helper RED→**2GREEN** verifies closed gates through restart and closed recovery
+state on a failed restart. Failure retention begins before cohort preparation and
+ends only after sampler/analysis/terminal cleanup succeed. Context actions and
+navigation are finitely bounded. These are external helper changes, outside the
+frozen application/ExUnit inputs.
+
+Root assigned an isolated rendering-only follow-up for remaining current-preview
+labels and truthful competition/practice status using existing effective
+availability. Its public gate status test produced an intended RED0/1 here; the
+worker owns the final test/source. Per root's proportional testing decision,
+accepted rendering-only status/label corrections receive focused public checks
+and strict compile/assets, with the unchanged runtime/authority/financial full
+coverage above attributed to its exact source. No extra whole suite or claimed
+all-input equality is inferred for later rendering edits. Final image freeze
+waits for that accepted component.
