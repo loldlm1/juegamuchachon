@@ -104,3 +104,58 @@ The pending owner completes actual declarations and confirmation through the nor
 In the owner's browser, visit `/admin`, prepare Authenticator, add the displayed key to the owner's Authenticator app, enter its current code and privately save the eight once-shown recovery codes. No Google API key or OAuth setup is needed. The single “Iniciar sesión” action automatically keeps the normal persistent cookie.
 
 Routine administration remains approved for a fixed fourteen days from successful fresh authentication plus MFA. Automatic day-seven session renewal preserves that original deadline; logout, password/role/MFA changes or recovery can end it sooner. A new explicit login needs a new Authenticator challenge. New grants, enrollment/recovery and sensitive account settings retain their shorter freshness checks. Genuine proof is recorded only by the dedicated SMTP-origin verification protocol. The separate bounded acceptance window still establishes received final-artifact mail; historical fake/manual confirmations are not promoted during migration.
+
+### Private game incidents
+
+Game incident recording is independent of benchmark flags and game availability.
+The release uses `GAME_INCIDENT_DIR` (default
+`/var/lib/juegamuchachon/incidents` in staging/production). Compose binds only
+`${STAGING_DATA_DIR}/incidents` to that path; the rest of the application root
+remains read-only. Provision the host leaf as UID/GID `10002:10002`, mode `0700`;
+segments are `0600`. Existing hosts need this same narrowly scoped directory
+before the new Compose selection. Keep it outside release/container directories
+so replacement and deployment retain reports. Missing/unsafe/unwritable storage
+safely disables recording; it must not block boot, authentication, gameplay or
+settlement. This design does not authorize production deployment.
+
+One supervised journal is the sole writer. It retains safe `game-incident-v1`
+JSONL observations for up to seven days, prunes every ten seconds and on writes,
+and caps all report segments together at 50,000,000 bytes (oldest segments first,
+at most 512 segments). An export immediately excludes expired records. No
+credentials, session/CSRF/context tokens, emails, usernames, raw traffic, DOM,
+URLs, exception messages or stacks belong in these records. Browser observations
+are untrusted observations; they never establish a match result or a root cause.
+Browser `observed_at_ms` is **server ingestion** time, explicitly identified by
+`time_basis`; browser `duration_ms` is local elapsed time within that diagnostic
+connection/run. Do not subtract server/browser clocks as network latency.
+
+Retrieve through existing private operator access with the release's **eval**
+command, without starting an application or another journal. For example, inside
+the already selected app container as its ordinary UID10002:
+
+```elixir
+{:ok, events} = Juegamuchachon.Diagnostics.Journal.read(
+  match_id: "<saved-match-uuid>", limit: 200, max_bytes: 65_536
+)
+IO.puts(Jason.encode!(events))
+```
+
+`run_id:` selects an opaque diagnostic run instead; omit filters only for a small
+retained export. Defaults are 200 records/65,536 JSON bytes; hard maxima are 1,000
+records/1,000,000 bytes. Read-only inspection scans at most 50 MB of inspected
+segment bytes and never prunes or writes. It returns `:storage_unavailable` for
+missing/unsafe storage. For local code, use `mix run --no-start`, **not** the
+E2E `run` wrapper, which deliberately starts an application. The `auth_start`
+records precede match selection; use the socket ID linked by match stages to
+retrieve their corresponding diagnostic `run_id`, without using account/session
+identifiers.
+
+While attached to the existing running VM through already available private RPC,
+`Journal.export/1` flushes prior admitted journal messages and applies the same
+bounds. `Journal.trace_window(run_id, duration_ms, events)` enables a manual
+window of at most 30,000 ms/120 events; at most 64 windows coexist and detailed
+traces share 10 events/second. Never enable VM distribution or add public access
+just to use these helpers. Release eval retrieval uses `Journal.read/1` instead.
+Reporting is best-effort: a 256-message queue, 250-events/second journal budget,
+HTTP 100/second plus 30/minute per account and browser 20/minute/60 per mounted
+reporter bound overload. A reporting failure is never retried recursively.

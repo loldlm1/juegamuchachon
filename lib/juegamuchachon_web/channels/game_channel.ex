@@ -1,15 +1,39 @@
 defmodule JuegamuchachonWeb.GameChannel do
   @moduledoc false
   use Phoenix.Channel, log_join: false, log_handle_in: false
-  alias Juegamuchachon.{Games, GameRuntime}
+  alias Juegamuchachon.{Diagnostics, Games, GameRuntime}
   @impl true
-  def join("game:" <> id, payload, socket) when payload == %{} do
+  def join("game:" <> id, payload, socket) when is_map(payload) and map_size(payload) <= 1 do
     identity = Map.take(socket.assigns, [:user_id, :session_id])
+    diagnostic = diagnostic_context(socket, payload, id)
+    started = now()
 
-    with true <- GameRuntime.enabled?(),
-         {:ok, state} <- GameRuntime.subscribe(identity, id, self()) do
+    with true <- Map.keys(payload) -- ["diagnostic"] == [],
+         true <- GameRuntime.enabled?(),
+         {:ok, state} <- GameRuntime.subscribe(identity, id, self(), diagnostic) do
+      diagnostic = response_context(state, diagnostic)
       schedule(state)
-      {:ok, state, assign(socket, match_id: id, identity: identity, window: now(), requests: 0)}
+      Diagnostics.record(diagnostic, "reply_queued", %{duration_ms: max(now() - started, 0)})
+
+      state =
+        if diagnostic,
+          do:
+            Map.put(
+              state,
+              "diagnostic",
+              Map.take(diagnostic, [:run_id, :socket_id])
+              |> Map.new(fn {k, v} -> {Atom.to_string(k), v} end)
+            ),
+          else: state
+
+      {:ok, state,
+       assign(socket,
+         match_id: id,
+         identity: identity,
+         diagnostic: diagnostic,
+         window: now(),
+         requests: 0
+       )}
     else
       _ -> {:error, %{reason: "unauthorized"}}
     end
@@ -142,4 +166,43 @@ defmodule JuegamuchachonWeb.GameChannel do
   defp schedule(_), do: Process.send_after(self(), :terminal_close, 0)
 
   defp now, do: System.monotonic_time(:millisecond)
+
+  @impl true
+  def terminate(_reason, socket) do
+    Diagnostics.record(socket.assigns[:diagnostic], "channel_closed")
+    :ok
+  end
+
+  defp response_context(%{"diagnostic" => context}, _fallback) do
+    Map.new(
+      for key <- ~w(game game_release mode run_id match_id rules_version connection_id socket_id)a,
+          Map.has_key?(context, Atom.to_string(key)),
+          do: {key, context[Atom.to_string(key)]}
+    )
+  end
+
+  defp response_context(_, fallback), do: fallback
+
+  defp diagnostic_context(socket, payload, id) do
+    with %{"context" => token, "connection_id" => connection} = metadata <- payload["diagnostic"],
+         true <- Map.keys(metadata) -- ["context", "connection_id"] == [],
+         true <- Juegamuchachon.Diagnostics.Envelope.id?(connection),
+         {:ok, %{mode: "match"} = context} <-
+           Diagnostics.verify_context(token, socket.assigns.user_id, id) do
+      Map.merge(context, %{
+        connection_id: connection,
+        socket_id: socket.private[:diagnostic_socket_id]
+      })
+    else
+      _ ->
+        %{
+          mode: "match",
+          run_id: socket.private[:diagnostic_socket_id],
+          socket_id: socket.private[:diagnostic_socket_id],
+          match_id: id,
+          game: "pending",
+          game_release: "pending"
+        }
+    end
+  end
 end

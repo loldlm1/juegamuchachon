@@ -33,11 +33,44 @@ defmodule Juegamuchachon.GameRuntime.Session do
     }
 
     metric(:started, %{at_ms: now}, state)
+
+    Juegamuchachon.Diagnostics.record(
+      Juegamuchachon.Diagnostics.match_context(match),
+      "runtime_started"
+    )
+
     {:ok, schedule(state)}
   end
 
   @impl true
   def handle_call(request, from, state) do
+    started = System.monotonic_time(:millisecond)
+
+    try do
+      dispatch_call(request, from, state)
+    rescue
+      exception ->
+        Juegamuchachon.Diagnostics.record(
+          Juegamuchachon.Diagnostics.match_context(state.match),
+          "runtime_failed",
+          %{reason: "exception"}
+        )
+
+        reraise exception, __STACKTRACE__
+    after
+      duration = max(System.monotonic_time(:millisecond) - started, 0)
+
+      if duration >= 250,
+        do:
+          Juegamuchachon.Diagnostics.record(
+            Juegamuchachon.Diagnostics.match_context(state.match),
+            "runtime_slow",
+            %{duration_ms: min(duration, 3_600_000), reason: "slow"}
+          )
+    end
+  end
+
+  defp dispatch_call(request, from, state) do
     if Juegamuchachon.Benchmarks.enabled?() do
       source = call_source(request)
       started = System.monotonic_time()
@@ -152,6 +185,40 @@ defmodule Juegamuchachon.GameRuntime.Session do
 
   @impl true
   def handle_info(:tick, state) do
+    try do
+      tick(state)
+    rescue
+      exception ->
+        Juegamuchachon.Diagnostics.record(
+          Juegamuchachon.Diagnostics.match_context(state.match),
+          "runtime_failed",
+          %{reason: "exception"}
+        )
+
+        reraise exception, __STACKTRACE__
+    end
+  end
+
+  def handle_info({:DOWN, ref, :process, pid, _}, state) do
+    case Map.get(state.subscribers, pid) do
+      {_, ^ref} -> {:noreply, %{state | subscribers: Map.delete(state.subscribers, pid)}}
+      _ -> {:noreply, state}
+    end
+  end
+
+  @impl true
+  def terminate(reason, state) do
+    phase = if reason in [:normal, :shutdown], do: "runtime_stopped", else: "runtime_failed"
+
+    Juegamuchachon.Diagnostics.record(
+      Juegamuchachon.Diagnostics.match_context(state.match),
+      phase
+    )
+
+    :ok
+  end
+
+  defp tick(state) do
     started = System.monotonic_time()
     actual_ms = Clock.now()
     due = state.tick_due_ms
@@ -179,6 +246,15 @@ defmodule Juegamuchachon.GameRuntime.Session do
       end
 
     duration = System.monotonic_time() - started
+    duration_ms = System.convert_time_unit(duration, :native, :millisecond)
+
+    if duration_ms >= 250,
+      do:
+        Juegamuchachon.Diagnostics.record(
+          Juegamuchachon.Diagnostics.match_context(state.match),
+          "runtime_slow",
+          %{duration_ms: min(duration_ms, 3_600_000), reason: "slow"}
+        )
 
     metric(
       :update,
@@ -201,13 +277,6 @@ defmodule Juegamuchachon.GameRuntime.Session do
     )
 
     if terminal?, do: {:stop, :normal, state}, else: {:noreply, state}
-  end
-
-  def handle_info({:DOWN, ref, :process, pid, _}, state) do
-    case Map.get(state.subscribers, pid) do
-      {_, ^ref} -> {:noreply, %{state | subscribers: Map.delete(state.subscribers, pid)}}
-      _ -> {:noreply, state}
-    end
   end
 
   defp step(%{terminal: terminal} = state) when not is_nil(terminal), do: state
@@ -251,6 +320,12 @@ defmodule Juegamuchachon.GameRuntime.Session do
       })
 
   defp broadcast(state) do
+    Juegamuchachon.Diagnostics.trace(
+      Juegamuchachon.Diagnostics.match_context(state.match),
+      "snapshot_queued",
+      %{count: map_size(state.subscribers)}
+    )
+
     payload = snapshot(state)
     measured? = Juegamuchachon.Benchmarks.enabled?()
 

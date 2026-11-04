@@ -14,12 +14,22 @@ defmodule JuegamuchachonWeb.GameSocket do
   def handle_in(message, state), do: super(message, state)
   @impl true
   def connect(params, socket, %{session: session}) when is_map(session) and is_map(params) do
+    diagnostic = Juegamuchachon.Diagnostics.socket_context(Juegamuchachon.Diagnostics.id())
+    started = System.monotonic_time(:millisecond)
+    Juegamuchachon.Diagnostics.record(diagnostic, "auth_start")
+
     with true <- Map.keys(params) -- ["_csrf_token", "vsn"] == [],
          true <- Juegamuchachon.GameRuntime.enabled?(),
          {:ok, identity} <- Juegamuchachon.Games.authenticate(session["user_token"]) do
-      {:ok, assign(socket, identity)}
+      Juegamuchachon.Diagnostics.record(diagnostic, "auth_ok", %{
+        duration_ms: max(System.monotonic_time(:millisecond) - started, 0)
+      })
+
+      {:ok, put_in(assign(socket, identity).private[:diagnostic_socket_id], diagnostic.socket_id)}
     else
-      _ -> :error
+      _ ->
+        Juegamuchachon.Diagnostics.record(diagnostic, "auth_rejected", %{reason: "rejected"})
+        :error
     end
   rescue
     _ -> :error

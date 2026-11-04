@@ -2,10 +2,13 @@ defmodule JuegamuchachonWeb.PracticeHTML do
   use JuegamuchachonWeb, :html
 
   def snake(assigns) do
+    assigns = Map.put_new(assigns, :diagnostic, %{token: nil})
+
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope} immersive>
       <section
         id="snake-practice"
+        data-diagnostic-context={@diagnostic.token}
         data-game-release={@profile["game_release"]}
         class="snake-game snake-practice-game"
         data-worker-src={~p"/practica/serpientes/worker.js"}
