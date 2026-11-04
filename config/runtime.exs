@@ -28,6 +28,13 @@ case System.get_env("OWNER_EMAIL") do
     end
 end
 
+# A private technical identity is independent of SMTP and is never enabled by
+# copied production flags. Runtime predicates repeat these exact environment guards.
+config :juegamuchachon,
+  staging_agent_enabled:
+    environment == :staging and System.get_env("STAGING_AGENT_ENABLED") == "true",
+  staging_agent_email: System.get_env("STAGING_AGENT_EMAIL")
+
 # Only a pinned gateway address grants forwarding authority. Direct/local
 # execution defaults to no trusted proxies; never trust a private range.
 trusted_proxy_ips =

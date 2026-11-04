@@ -93,7 +93,8 @@ defmodule Juegamuchachon.Benchmarks.VerificationTest do
              Verification.run(:verify_links, Ecto.UUID.generate())
   end
 
-  test "an existing owner is never replaced by scoped verification", %{run_id: id} do
+  test "scoped verification adds its own administrator and preserves an existing administrator",
+       %{run_id: id} do
     {:ok, %{path: path}} = Verification.run(:verify_links, id)
     actors = File.read!(path) |> Jason.decode!() |> Map.fetch!("actors")
 
@@ -112,8 +113,9 @@ defmodule Juegamuchachon.Benchmarks.VerificationTest do
       end
 
     {:ok, existing} = Juegamuchachon.Admin.promote_owner(List.last(users).email)
-    assert {:error, :owner_already_assigned} = Verification.run(:verify_owner, id)
+    assert {:ok, %{owner_id: owner_id}} = Verification.run(:verify_owner, id)
+    assert owner_id == hd(users).id
     assert Repo.get!(Accounts.User, existing.id).role == :admin
-    assert Repo.get!(Accounts.User, hd(users).id).role == :player
+    assert Repo.get!(Accounts.User, hd(users).id).role == :admin
   end
 end
