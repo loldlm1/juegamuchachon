@@ -2,13 +2,14 @@
 
 Scope: [approved #58](https://github.com/loldlm1/juegamuchachon/issues/58),
 [parent](../../specs/snake-primitive.md), [game standard](../../agents/games.md).
-Worker `worker/spec46-issue58`, `/tmp/jm-spec46-issue58`; start
+Worker `worker/spec46-issue58`, persistent worktree
+`tmp/agent-worktrees/spec46-issue58`; original start
 `490e19e2a590fcb54fa4000bd19d85db97402e59`, immutable main review baseline
 `fca48744c6aab723843178d94300b40856eb6285`. The selected hybrid execution on
 2026-11-03 authorizes routine task commits/local integration. Root alone owns
 GitHub/PR/shared record. No target deployment, release, main merge, SMTP,
 production, cash activation or existing owner/password/MFA reset is authorized.
-Phase: **partial handoff; blocked on accepted #53 catch-up correction before
+Phase: **resumed preparation; awaiting accepted #53 catch-up correction before
 remaining backend/image verification**. Source265dc52; accepted integration
 8a77b68 merged in1d9e632. This is not ticket completion or target readiness.
 
@@ -94,9 +95,11 @@ settlement-trigger rollback case passes in the full run below.
 
 ## Exact predecessor and retained-state frontier
 
-The locally retained final predecessor manifest/archive at
+Before temporary-file loss, the final predecessor manifest/archive at
 `/tmp/jm-spec27-review-packet/target` passed actual `validate_manifest` and
-`validate_archive`: source59023d521c9e7320362565dcd49b3bac8c5878c5,
+`validate_archive`. That archive and its raw logs are gone; these original
+measured archive values remain historical metadata, never a claim that the old
+file is currently retained: source59023d521c9e7320362565dcd49b3bac8c5878c5,
 image`sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67`,
 config`sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b`,
 schema`86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0`,
@@ -105,16 +108,16 @@ archive`92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a`,
 explicitly rejected as the final predecessor choice. Local images56e55/9be4/dac1
 also exist; presence does not establish a deployed known-good record.
 
-Committed `spec27/staging-confirmation.json` and `staging-deployment.json`
-confirm59023 active/known-good at11:47 but omit full previous/retired arrays.
-`target-inventory.json`, `target-inventory-preapproval.json` and the local private
-inventory are earlier:1c2 current,ca74+22ad previous. A later full-state inventory
-has not been observed by this worker. Do not infer arrays from switch logic,
-reset state, drop known-good records or silently discard retirement. Coordinator
-is reconciling read-only evidence. Format4 continues to validate every retained
-manifest against its exact contract; its four-artifact bound may require normal
-reviewed retirement cleanup before contract installation/import in a separately
-authorized target window. No such cleanup or target action occurred here.
+The new actual read-only [inventory](target-inventory-readonly.json), observed
+2026-11-04T11:00:19Z, reconciles the full deployed format3 state: active/known-good
+59023, previous/known-good1c2fb9c and ca74d41, retired/known-good22ad261, no candidate,
+and the exact59023 image running. Earlier spec27 inventories and their historical
+facts remain preserved. Four retained records fill the contract/image bound:
+any future target window must first use the existing operator's ordinary scoped
+retirement cleanup for22ad, preserving its transition history. Format4 can then
+admit the candidate plus59023,1c2 and ca74; normal switching may retire ca74. No
+cleanup, install, import, start, stop or other target mutation occurred here.
+Reconcile live state again before a separately authorized target window.
 
 ## Resume pointers
 
@@ -127,10 +130,10 @@ comparison; preserved password/authenticator/session and payment-identity replay
 real-clock configured snake via public inputs/owner drain; same-image restart and
 scoped cleanup. It must actually run successfully before any check is attested.
 
-Private local preparations `/tmp/jm58-build-release.sh` (existing build script
+Historical private local preparations `/tmp/jm58-build-release.sh` (existing build script
 with only own builder name`jm-spec46-58` and cwd), and
 `/tmp/jm58-actual-operator-check.py` (actual-manifest policy/loaded-image checks)
-were created but **never executed**. There is no new builder/image to clean.
+were created but **never executed**, and are now gone. There is no new builder/image to clean.
 The operator policy checker is distinct from actual image/gameplay compatibility;
 its state is a local fixture and cannot establish deployed retention history.
 Keep private `.env.dev`, isolateddeps/_build and the worktree for continuation;
@@ -141,3 +144,33 @@ integration, reconcile full retained-state evidence, then resume required backen
 operator and actual committed-image validation. #59 still owns final assembled
 artifact and real12-active-player staging acceptance. No ticket/GitHub closure,
 target deployment, final main merge or release is claimed.
+
+
+## Resumed local frontier (2026-11-04)
+
+Recovered the clean preserved branch6ef6ca8, then merged accepted integration
+9cca2fb in87ea428 without conflicts. The immutable review baseline remains
+fca48744. Original RED/GREEN and failed705/706 coverage evidence above remains
+historical; disappeared `/tmp` paths are not current raw-log claims. Current raw
+material stays under `/home/loldlm/.codex/tmp/juegamuchachon-spec46/issue58/`.
+Owned deps/build and private `.env.dev` were copied once from quiescent main;
+Node dependencies use the existing read-only shared installation. No `.envrc`
+was sourced or copied.
+
+Static preparation: Node24.16 syntax for the rehearsal, Python AST syntax for
+changed operators/tests, and Git whitespace pass. No whole backend coverage,
+new-image build or actual-image rehearsal has run on this resumed branch yet.
+Those checks remain held until independent runtime correction acceptance. The
+loaded predecessor's Docker source label and exact image identity were inspected;
+a fresh local archive export is separate from its pinned historical admission
+manifest and does not replace that manifest's original archive facts.
+
+
+Fresh predecessor re-export: `validate_manifest` and `validate_archive` pass for
+actual loaded image5d71747d/configef0734ad, archive SHA256
+`9bb6d1f0a19e4aa84447e21becf46c2766b2b430f60244eafc50aaeb774082b9`,
+46,992,810 bytes. This new tagged export is retained privately as
+`predecessor-reexport/image-tagged.tar.gz` with its separate manifest. Its first
+local validation attempts rejected unsafe file permissions and a tagless image-ID
+export; both were setup errors, then corrected by a mode0600 exact-tag export.
+The original pinned historical92c4…/46,989,225-byte tuple remains unchanged.
