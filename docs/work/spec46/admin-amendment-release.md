@@ -47,14 +47,15 @@ compatibility92.553191%. Existing configure-defaults65.71% and public verifier45
 remain below80 individually; this worker changes neither. No skipped/failure
 summary was reported. Subsequent normal root mergee9a867c changes only accepted
 Ecto lock/evidence/canonical docs; measured operator/helper inputs remain exact.
-New image and actual preservation/admission remain pending at this checkpoint.
+New image and actual preservation/admission were pending at that checkpoint;
+the completed exact-image results follow below.
 No target action or Docker build was performed by this worker. Logs and coverage
 JSON are private0700/0600 under
 `/home/loldlm/.codex/tmp/juegamuchachon-spec46/admin-release/`.
 
-Root will supply the newly built accepted auth+Ecto3.14.3 manifest. This worker
-will run the single combined preservation rehearsal after actual artifact and
-operator checks are available; required targetN12 remains root-owned afterward.
+Root supplied the newly built accepted auth+Ecto3.14.3 manifest; its completed
+contiguous preservation proof and admission are recorded below. Required
+targetN12 remains root-owned afterward.
 
 ## First actual-image attempt and focused harness correction
 
@@ -86,3 +87,59 @@ route audit confirms the remaining connectivity waits target actual LiveViews
 (login, user detail, wallet and room); onboarding, MFA and settings controller
 pages use visible ordinary forms instead. No app/image/threshold changes.
 The next contiguous actual proof still must pass its ordinary fixture cleanup.
+
+## Completed actual combined artifact and admission
+
+Final contiguous command `SPEC46_LOCAL_REHEARSAL=1 node
+deployment/acceptance/spec46-local.mjs --spec46-admin-forward
+ACTUAL_COMBINED_MANIFEST PRIVATE_OUTPUT` at helper
+`4212b57b702af73655a2d3cf302cd2958111ae0f` actually exited0 after
+**332.824593s**. [Redacted exact receipt](admin-amendment-actual-rehearsal.json).
+Both earlier failed receipts remain separately attributed above; neither is
+converted into PASS. Controller-route waits now target actual visible forms,
+and the full actual journey passed including normal owned fixture cleanup.
+
+- Actual app source `7a9642fd0caa9e2b5b0253f0f916e2641621b55a`, immutable image
+  `sha256:c954eb1b860194b36aa81c00194b1f7e4cedf3b23eef15ccca73d46e231c5ec1`,
+  config `sha256:1fa5611e0aec404b1557ca246f045761b4b397bac9d398b163479e7a948d0471`.
+  Archive `d828444a6cce43a756db8ca7b5d350d184c411b30d9c61de32e4eb23fae175e4`,
+  **47,121,284bytes**, exact28 schema
+  `448bf53fed87cda32e2a8ff6028a23a727928f5bee63b7650c28128c3ecc4ee1`.
+  Helper and image have identical application/build inputs; helper/evidence
+  revisions remain distinct from the immutable image source.
+- Original3 account/password/MFA/session facts and whole/fractional financial
+  identity replay survive actual59023→28 migration. A separate second admin
+  completes ordinary terms and real TOTP; fresh login, owner/agent authority
+  preservation and matching agent/configured-owner bootstrap retries pass.
+- Real30-second public Snake input and settlement conserve2000minor:
+  300house +1700prizes. Same-image guarded restart preserves finances and both
+  admin sessions; another fresh agent password/TOTP login passes. Actual
+  packaged private Práctica worker runs/exits with no financial mutation.
+- Exact labelled local technical-agent cleanup removed1; normal fixed fixture
+  cleanup removed3. Final users/waiting/nonterminal/pending/held counts all0;
+  all owned containers/networks/private run files were removed. Persistent
+  target agents and the separately approved human-QA cohort were never touched.
+- [Actual image/archive and local policy checks](admin-amendment-actual-policy.json)
+  passed: loaded old/new source/scope/image identities, actual new archive,
+  separately attributed old9bb6 local reexport, all old start/restore/rollback/
+  confirm/defensive-backend denials and unchanged local selection bytes.
+  The old original92c4 historical archive tuple is preserved. These are
+  actual image checks with local operator-state fixtures, not target acceptance.
+- [Forward evidence](admin-amendment-forward-evidence.json) SHA256
+  `0c7e913754fc3d97643bd65a04d75361a2cf0b48aefc718cfed60b82c0f897ff`
+  binds every actual check/measurement and all four exact manifests. The
+  [new admin-forward admission](admin-amendment-compatibility.json) SHA256
+  `fc169fab2b6ed54f11cfb54383472f90cd7f7acd60e70cdb42070757e7beaa51`
+  was generated only after strict receipt assertions and clean committed-source
+  admission passed. It retains originalfca floor and complete historical tuples.
+
+Additional static checks compiled (without invoking) the local cleanup Ecto
+function and root's private friend-provisioning operator in this actual new
+image. Both exited0 without starting Repo or connecting to a database. They
+are syntax/macro checks, not claims that the target friend cohort was created.
+
+No full localN12 rerun is claimed. The new actual-artifact targetN12, dedicated
+target-agent enrollment, preserved existing target data and final restored
+configuration remain required and root-owned. No target/SMTP/production/main
+merge action was performed by this worker. Dependency/backend743 proof belongs
+to the separately accepted Ecto patch, not this off-image helper suite.
