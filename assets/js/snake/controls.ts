@@ -17,14 +17,14 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
   let preferences = validatePreferences(initial) || defaults()
   let desired: number | null = null, target: Point | null = null, disposed = false
   let keyBoost = false, mouseBoost = false, boostPointer: number | null = null, stickPointer: number | null = null
-  const keys = new Set<string>(), listeners: (() => void)[] = []
+  const keys = new Set<string>(), nativeBoostKeys = new Set<string>(), listeners: (() => void)[] = []
   const boost = root.querySelector?.<HTMLButtonElement>('#snake-boost')
   const joystick = root.querySelector?.<HTMLButtonElement>('#snake-joystick')
   const feedback = root.querySelector?.<HTMLElement>('#snake-controls-feedback')
   function listen(element: EventTarget, type: string, callback: EventListener) {
     element.addEventListener(type, callback); listeners.push(() => element.removeEventListener(type, callback))
   }
-  function held() {return keyBoost || mouseBoost || boostPointer !== null}
+  function held() {return keyBoost || nativeBoostKeys.size > 0 || mouseBoost || boostPointer !== null}
   function emit() {
     const head = own()
     if (disposed) return
@@ -33,7 +33,7 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
     if (feedback) feedback.textContent = held() ? 'Impulso pulsado: el servidor aplica el coste de masa.' : 'Impulso suelto. Conservas la última dirección.'
   }
   function reset() {
-    keys.clear(); target = null; desired = null; keyBoost = false; mouseBoost = false
+    keys.clear(); nativeBoostKeys.clear(); target = null; desired = null; keyBoost = false; mouseBoost = false
     boostPointer = null; stickPointer = null; emit()
   }
   function apply() {
@@ -73,11 +73,16 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
     }
     // A focused native button also works with Space/Enter, independent of the desktop binding.
     listen(boost, 'keydown', ((event: KeyboardEvent) => {
+      const binding = code(event)
       if (![' ', 'Enter'].includes(event.key)) return
-      event.preventDefault(); keyBoost = true; emit()
+      event.preventDefault(); event.stopPropagation()
+      if (!event.repeat) {nativeBoostKeys.add(binding); emit()}
     }) as EventListener)
     listen(boost, 'keyup', ((event: KeyboardEvent) => {
-      if ([' ', 'Enter'].includes(event.key)) {event.preventDefault(); keyBoost = false; emit()}
+      const binding = code(event)
+      if ([' ', 'Enter'].includes(event.key)) {event.preventDefault(); nativeBoostKeys.delete(binding); emit()}
+      // Let release reach the document: this key may have begun a desktop hold
+      // before focus moved onto the button.
     }) as EventListener)
     listen(boost, 'blur', reset)
   }

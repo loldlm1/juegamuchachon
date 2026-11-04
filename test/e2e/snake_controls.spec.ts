@@ -141,7 +141,7 @@ async function visiblePlayfield(page: Page) {
 
 test('device-local default and remapped desktop/touch play, persistence, fallback and cancellation keep server authority', async ({page, browser, baseURL}) => {
   const database = process.env.E2E_DATABASE!;
-  if (database !== 'juegamuchachon_e2e_spec46_54') throw new Error('Expected owned controls browser database');
+  if (database !== 'juegamuchachon_e2e_spec46_controls_fix') throw new Error('Expected owned controls browser database');
   const output = execFileSync('bin/e2e-mix', ['run', '-e', '{:ok,r}=Juegamuchachon.Rooms.open_game_room("snake-primitive"); IO.puts("SNAKE_ROOM:"<>r.id)'], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
   roomId = output.match(/SNAKE_ROOM:([a-f0-9-]{36})/)?.[1];
   if (!roomId) throw new Error('Owned controls room unavailable');
@@ -243,6 +243,54 @@ test('device-local default and remapped desktop/touch play, persistence, fallbac
     await page.reload(); await expect(root).toHaveAttribute('data-status', 'running'); await page.keyboard.up('KeyW');
     await expect(page.locator('#snake-boost')).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('#snake-controls-help')).toContainText('W');
+
+    // Native Space/Enter and the configured desktop key retain their own holds.
+    const nativeBoost = page.locator('#snake-boost'); await nativeBoost.focus();
+    await page.keyboard.down('KeyW'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
+    await expect(nativeBoost).toHaveAttribute('aria-pressed', 'true');
+    await expect.poll(() => desktopInputs.at(-1)?.boost).toBe(true);
+    await page.keyboard.up('KeyW'); await expect(nativeBoost).toHaveAttribute('aria-pressed', 'false');
+    await page.keyboard.down('Enter'); await page.keyboard.down('KeyW'); await page.keyboard.up('KeyW');
+    await expect(nativeBoost).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.up('Enter'); await expect(nativeBoost).toHaveAttribute('aria-pressed', 'false');
+    await page.keyboard.down('Space'); await page.keyboard.down('Enter'); await page.keyboard.up('Space');
+    await expect(nativeBoost).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.up('Enter'); await expect(nativeBoost).toHaveAttribute('aria-pressed', 'false');
+    // Preserve native Enter from either keyboard location and separate ownership.
+    await page.keyboard.down('NumpadEnter'); await expect(nativeBoost).toHaveAttribute('aria-pressed', 'true');
+    await page.keyboard.up('NumpadEnter'); await expect(nativeBoost).toHaveAttribute('aria-pressed', 'false');
+    for (const first of ['Enter', 'NumpadEnter']) {
+      await page.keyboard.down('Enter'); await page.keyboard.down('NumpadEnter'); await page.keyboard.up(first);
+      await expect(nativeBoost).toHaveAttribute('aria-pressed', 'true');
+      await expect.poll(() => desktopInputs.at(-1)?.boost).toBe(true);
+      await page.keyboard.up(first === 'Enter' ? 'NumpadEnter' : 'Enter');
+      await expect(nativeBoost).toHaveAttribute('aria-pressed', 'false');
+    }
+
+    // Map Space to steering through the public editor. Focused native activation
+    // must still preserve the heading, and release must clear a hold begun outside.
+    await lobby(page, roomId); await key(page, 'left', 'Space');
+    await page.goto(gameURL); await expect(root).toHaveAttribute('data-status', 'running');
+    await nativeBoost.focus(); const nativeStart = desktopInputs.length;
+    await page.keyboard.down('Space');
+    await expect.poll(() => desktopInputs.length).toBeGreaterThan(nativeStart + 3);
+    const nativeCommands = desktopInputs.slice(nativeStart);
+    expect(nativeCommands.every(input => input.boost)).toBe(true);
+    expect(nativeCommands.every(input => Math.abs(input.angle - nativeCommands[0].angle) < 1e-9)).toBe(true);
+    await page.keyboard.up('Space'); await expect(nativeBoost).toHaveAttribute('aria-pressed', 'false');
+    await page.locator('#snake-joystick').focus(); const outsideStart = desktopInputs.length;
+    await page.keyboard.down('Space'); await expect.poll(() => desktopInputs.length).toBeGreaterThan(outsideStart + 2);
+    expect(desktopInputs.at(-1)!.angle).not.toBe(desktopInputs[outsideStart].angle);
+    await nativeBoost.focus(); await page.keyboard.up('Space');
+    const releasedStart = desktopInputs.length, releasedElapsed = desktopStates.at(-1).elapsed_ms;
+    // Idle commands are deduplicated; observe real server time while verifying
+    // release produces at most the final queued heading, rather than more turns.
+    await expect.poll(() => desktopStates.at(-1).elapsed_ms).toBeGreaterThan(releasedElapsed + 600);
+    const releasedCommands = desktopInputs.slice(releasedStart);
+    expect(releasedCommands.length).toBeLessThanOrEqual(2);
+    expect(releasedCommands.every(input => Math.abs(input.angle - releasedCommands[0].angle) < 1e-9)).toBe(true);
+    await lobby(page, roomId); await key(page, 'left', 'KeyA');
+    await page.goto(gameURL); await expect(root).toHaveAttribute('data-status', 'running');
 
     await lobby(second, roomId);
     await expect(second.locator('#snake-key-boost')).toHaveValue('Espacio');
