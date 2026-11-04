@@ -223,3 +223,37 @@ copied fixture settings after migration before claiming backfill preservation.
 These are acceptance assertions awaiting actual artifact execution. Final helper
 syntax and whitespace pass. The candidate build must use a clean committed
 source including these reviewed assertions; it has not yet run.
+
+
+## Built candidate and corrected external rehearsal
+
+The clean committed source `d13c77dffab586502e56f0f78894cfe38bbaf5c4`
+actually built/exported in **1027.264s** using only owned local builder
+`jm-spec46-58-resumed` (two CPUs/two GiB). The first-use pinned Debian downloads
+and production dependency compilation account for the long build; pinned
+sources/dependencies were unchanged. The script stopped that builder and retained
+its owned cache for later assembled verification. [Exact candidate manifest](issue-58-artifact.json):
+image `sha256:1ecf54c36b3a00f37e919953f4b68f6dacc8a9fc961e1c2562c781fee20d9c3d`,
+config `sha256:f31a5e7af01159891141423300da527434171048fe9b313cdc2b0aa2727fed24`,
+archive `ca4c7958504059d2273fa50a37d25bf782cceb319c7d8167bfdbd6c9f98ab329`,
+47,095,842 bytes; exact27-migration schema6cf2b755…. This is a built candidate,
+not actual compatibility/gameplay or target acceptance.
+
+A peer read-only review then caught an existing acceptance-helper error:
+wallets use `user_id`, so finding every original row by `id` could misassociate
+the two funded wallets. The corrected comparison uses each table's actual key,
+requires exact row counts and all original columns, and permits new columns and
+row reordering. Focused native tests were **2 intended REDs** (missing row
+preservation function) → **2 GREEN** for reordered/distinct wallet identities,
+changed/missing/extra/duplicate rows and changed credential columns. Full native
+acceptance then passed **45/45** (8.250s); current helper syntax and whitespace
+pass. The focused RED/GREEN logs are `row-preservation-red.log` and
+`row-preservation-green.log` in the private context. No checkpoint series was
+added. This changes external acceptance helpers/tests only: the built image's
+application inputs remain exactly equal to the frozen712-test source. The final
+helper revision will be recorded by the actual rehearsal report; no helper edit
+is silently attributed to image source d13c77d.
+
+Next action: validate the actual loaded identities/new archive and pinned old
+execution exclusions, then execute the final helper on actual59023→d13c77d
+images. All actual-image and target claims remain pending at this checkpoint.

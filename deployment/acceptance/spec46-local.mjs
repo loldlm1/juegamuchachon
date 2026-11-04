@@ -9,7 +9,7 @@ import {tmpdir} from 'node:os';
 import {resolve, join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {bootstrap, configure, totp, waitConnected} from './bootstrap.mjs';
-import {fingerprint} from './restore.mjs';
+import {fingerprint, preservedRows} from './restore.mjs';
 
 if (process.env.SPEC46_LOCAL_REHEARSAL !== '1' || process.env.BASE_URL || process.env.ACCEPTANCE_TARGET_WINDOW) throw new Error('explicit_local_rehearsal_required');
 const root=resolve(new URL('../..',import.meta.url).pathname), oldRevision='59023d521c9e7320362565dcd49b3bac8c5878c5';
@@ -21,7 +21,7 @@ const directory=mkdtempSync(join(tmpdir(),task+'-'));chmodSync(directory,0o700);
 const network=task+'-net',gatewayNetwork=task+'-edge',db=task+'-db',app=task+'-app',gateway=task+'-gateway';
 const host='juegamuchachon-staging.duckdns.org',origin='https://'+host;
 const localEnv=Object.fromEntries(Object.entries(process.env).filter(([key])=>!key.startsWith('DOCKER_')&&!key.startsWith('COMPOSE_')&&key!=='APP_IMAGE'));localEnv.DOCKER_HOST='unix:///var/run/docker.sock';
-const names=[],createdNetworks=[],report={kind:'local-actual-images-spec46-forward',run_id:runId,old_revision:oldRevision,target_revision:next.source_revision,external_mail:false,production:false,phases:[],measurements:{}};
+const names=[],createdNetworks=[],report={kind:'local-actual-images-spec46-forward',run_id:runId,helper_revision:command(['git','-C',root,'rev-parse','HEAD']).trim(),old_revision:oldRevision,target_revision:next.source_revision,external_mail:false,production:false,phases:[],measurements:{}};
 let browser,bundle,current,ownedManifest,phase='identity';
 function command(args,input,timeout=180000){return execFileSync(args[0],args.slice(1),{input,env:localEnv,encoding:'utf8',stdio:['pipe','pipe','pipe'],timeout,maxBuffer:4*1024*1024});}
 const docker=(args,input,timeout)=>command(['docker',...args],input,timeout);
@@ -119,9 +119,9 @@ try {
   mark('new_repo_only_migration');stop();migrate(next);
   const migrated=snapshot();
   for(const [table,oldRows] of Object.entries(before)){
-    for(const row of oldRows){const after=migrated[table].find(r=>r.id===row.id);must(after&&Object.keys(row).every(k=>fingerprint(after[k])===fingerprint(row[k])),'original_columns_changed');}
+    must(preservedRows(oldRows,migrated[table],table==='wallets'?'user_id':'id'),'original_columns_changed');
   }
-  for(const row of beforeRooms){const after=rows('rooms').find(r=>r.id===row.id);must(after&&Object.keys(row).every(k=>fingerprint(after[k])===fingerprint(row[k])),'original_room_changed');}
+  must(preservedRows(beforeRooms,rows('rooms'),'id'),'original_room_changed');
   must(fingerprint(rows('room_settings'))===fingerprint(beforeSettings),'original_global_settings_changed');
   const fixtureSettings=rows('game_room_settings').find(s=>s.game_key==='internal-integration'),originalSettings=beforeSettings.find(s=>s.id===1);
   must(fixtureSettings&&originalSettings&&fixtureSettings.gate_id===1&&fixtureSettings.duration_seconds===10&&['max_active_rooms','practice_enabled','competition_enabled','min_players','max_players','entry_minor','fee_basis_points','fee_version','rules_version','inserted_at','updated_at'].every(key=>fingerprint(fixtureSettings[key])===fingerprint(originalSettings[key])),'game_settings_backfill_changed');
