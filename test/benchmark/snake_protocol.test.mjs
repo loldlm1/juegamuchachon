@@ -26,3 +26,12 @@ test('bounded steering offers typed food pursuit, prepaid boost and genuine boun
  const a=activity();a.observe(s,1);s.players[0].score=9;a.observe(s,1);s.players[0].boosting=true;s.players[0].score=8;a.observe(s,1);s.players[0].deaths=1;s.players[0].last_loss=5;s.players[0].last_drop=2;s.players[0].protected_ms=2000;a.observe(s,1);
  assert.equal(a.report().score_gain_observations,1);assert.ok(a.report().prepaid_boost_observations>0);assert.equal(a.report().boost_spend_observations,1);assert.equal(a.report().observed_boost_score_decrease,1);assert.equal(a.report().max_collision_drop,2);assert.equal(a.report().death_increments,1);assert.ok(a.report().protection_observations>0);
 });
+
+test('empty game replies qualify only a correlated expected leave lifecycle acknowledgement',()=>{
+ const leave=(ref='44',response={})=>JSON.stringify(['1',ref,'game:'+match,'phx_reply',{status:'ok',response}]);
+ assert.equal(decodeSnakeFrame(leave(),match,ids,'44')?.control_leave,true);
+ assert.equal(decodeSnakeFrame(leave(),match,ids),null);
+ assert.equal(decodeSnakeFrame(leave(),match,ids,'45'),null);
+ assert.equal(decodeSnakeFrame(leave(null),match,ids,null),null);
+ assert.equal(decodeSnakeFrame(leave('44',{unexpected:true}),match,ids,'44'),null);
+});

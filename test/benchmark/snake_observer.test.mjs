@@ -23,9 +23,9 @@ test('observer times actual game canvas draws and never calls an ACK a changed r
   // Continued turning from the earlier command, paired with a no-op repeated
   // request, must never become a causal input-to-visible response sample.
   s.elapsed_ms=100;s.sequences[1]=2;s.players[0].angle=.6;receive(['1',null,'game:m','state',s]);document.querySelector('#authoritative-game').dataset.elapsed='100';
-  c.clearRect(0,0,10,10);c.save();c.restore();const after=window.__snakeProbe.report();window.__snakeProbe.stop();return {wrongTopic,before,after};
+  c.clearRect(0,0,10,10);c.save();c.restore();const after=window.__snakeProbe.report();socket.send(JSON.stringify(['1','4','game:m','phx_leave',{}]));receive(['1','5','game:m','phx_reply',{status:'ok',response:{}}]);const unknownLeave=window.__snakeProbe.report();receive(['1','4','game:m','phx_reply',{status:'ok',response:{}}]);const knownLeave=window.__snakeProbe.report();receive(['1','4','game:m','phx_reply',{status:'ok',response:{}}]);const duplicateLeave=window.__snakeProbe.report();window.__snakeProbe.stop();return {wrongTopic,before,after,unknownLeave,knownLeave,duplicateLeave};
  });
- assert.equal(result.wrongTopic.acked,0);assert.equal(result.before.draws,1);assert.equal(result.before.acked,1);assert.equal(result.before.histograms.matched_ack_rtt.count,1);assert.equal(result.before.state_to_render_response.unavailable,true);
+ assert.equal(result.unknownLeave.invalid,1);assert.equal(result.knownLeave.invalid,1);assert.equal(result.knownLeave.control_leave_sends,1);assert.equal(result.knownLeave.control_leave_acks,1);assert.equal(result.duplicateLeave.invalid,2);assert.equal(result.wrongTopic.acked,0);assert.equal(result.before.draws,1);assert.equal(result.before.acked,1);assert.equal(result.before.histograms.matched_ack_rtt.count,1);assert.equal(result.before.state_to_render_response.unavailable,true);
  assert.equal(result.after.draws,3);assert.equal(result.after.histograms.control_event_to_matching_ack.count,1);assert.equal(result.after.input_to_visible_response.unavailable,true);assert.equal(result.after.histograms.draw_interval.count,2);assert.equal(result.after.histograms.event_to_send.count,1);assert.equal(result.after.histograms.matched_ack_rtt.count,2);
  }finally{await browser.close();}
 });

@@ -200,3 +200,34 @@ the focused/strict/actual-artifact checks above; complete application-input
 equality to the old full source is deliberately **not claimed**. Final immutable
 artifact, actual predecessor→candidate rehearsal and real local N12/full300s
 capture remain the next step. Staging acceptance remains NOTPERFORMED.
+
+## Actual immutable image and failed first local workload
+
+Clean image source990b8b202c27c5f95e7f3ff081d757fe41a610d8 produced actual image
+`sha256:ea8cc1f9b5d18365ad214b6d400976ad9dfdbeab28c61475f02d24a83b357b4a`,
+config7d9b795a…989f1, archive65198d01…ba4d (47,120,164 bytes), schema27.
+The capped owned builder completed443.37s and stopped afterward. Actual-image
+policy checks passed, retaining the historical predecessor tuple and its
+separate re-export rather than substituting archives.
+
+The first actual-image local forward rehearsal **FAILED**,681.99s/exit1. Actual
+old/new authentication, MFA, migrations, saved whole/fractional history/replay,
+ordinary draining/completion/restart and packaged Práctica worker passed. All12
+players then observed real300s terminal outcomes and sustained accepted inputs.
+However each rendered client recorded invalid1; native10 recorded0. The driver
+correctly rejected this. Downstream baseline finance, HTTP/ranking/replay,
+analysis and normal cleanup had not executed. Private failed receipts remain
+unchanged; this run is not local or target acceptance.
+
+A bounded actual-endpoint reproduction on the retained settled match confirmed
+one normal Phoenix `phx_leave` → `phx_reply ok {}` and old observer invalid1,
+without a new game or financial mutation (`leave-repro.json`). The off-host
+observer now retains one expected leave ref per WebSocket. Only the matching
+game topic/ref/ok empty response qualifies as a lifecycle reply, and acceptance
+consumes that slot. Unknown, malformed and duplicate replies still fail; input
+ACKs, queues, activity predicates and thresholds are unchanged. Intended focused
+codec RED →6GREEN, then full native helper **54/54GREEN**,16.989s. Independent
+read-only lifecycle review passed the exact four-file source diff. The actual
+same-image terminal endpoint then produced leave send1/ACK1, unknown0, invalid0
+(`leave-repro-green.json`). Image/application inputs remain unchanged; final
+repeat must identify the separate clean helper revision.

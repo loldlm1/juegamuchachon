@@ -4,11 +4,12 @@ export function installSnakeObserver(){
  const hist=()=>{const bounds=[.05,.1,.25,.5,1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,60000,Infinity];const bins=bounds.map(()=>0);let count=0,sum=0,max=0;return {add(n){if(!Number.isFinite(n)||n<0)return;const i=bounds.findIndex(b=>n<=b);bins[i<0?bins.length-1:i]++;count++;sum+=n;max=Math.max(max,n);},report(){const pct=p=>{let n=0;for(let i=0;i<bins.length;i++){n+=bins[i];if(n>=Math.ceil(count*p))return Number.isFinite(bounds[i])?bounds[i]:null;}return null;};return {count,mean_ms:count?sum/count:null,max_ms:count?max:null,p95_upper_ms:count?pct(.95):null,bucket_upper_ms:bounds.map(n=>Number.isFinite(n)?n:null),bucket_counts:[...bins]};}};};
  const h={draw_interval:hist(),draw_cpu:hist(),event_to_send:hist(),control_event_to_matching_ack:hist(),matched_ack_rtt:hist()};
  const pending=new Map();let lastEvent=null,lastDraw=null,drawing=null,current=null,ownId=null,ids=[],match=null,activityState=null,native=null;
- const stats={draws:0,visible_draws:0,hidden_draws:0,sent:0,acked:0,rejected:0,invalid:0,timeouts:0,snapshots:0,first_acked_at_ms:null,last_acked_at_ms:null,first_acked_sequence:null,last_acked_sequence:null,first_state_elapsed_ms:null,last_state_elapsed_ms:null,eligible_control_events:0,matched_control_events:0,received_bytes:0,sent_bytes:0,max_pending:0,terminal_rejoins:0,native_errors:0,recovery_requests:0,interrupted_inputs:0,native_offers:0,native_coalesced:0,max_ack_gap_ms:0,terminal_observed_at_ms:null};
+ const stats={draws:0,visible_draws:0,hidden_draws:0,sent:0,acked:0,rejected:0,invalid:0,timeouts:0,snapshots:0,first_acked_at_ms:null,last_acked_at_ms:null,first_acked_sequence:null,last_acked_sequence:null,first_state_elapsed_ms:null,last_state_elapsed_ms:null,eligible_control_events:0,matched_control_events:0,received_bytes:0,sent_bytes:0,max_pending:0,terminal_rejoins:0,native_errors:0,recovery_requests:0,interrupted_inputs:0,native_offers:0,native_coalesced:0,max_ack_gap_ms:0,terminal_observed_at_ms:null,control_leave_sends:0,control_leave_acks:0};
  function configure(user,roster,matchId){ownId=String(user);ids=roster.map(String);match=matchId;activityState=activity();}
  function fromDOM(){if(match)return;const root=document.querySelector('#authoritative-game');if(root){try{configure(root.dataset.userId,Object.keys(JSON.parse(root.dataset.playerNames)),root.dataset.matchId);}catch{stats.invalid++;}}}
- function receive(raw){fromDOM();if(!match)return;const decoded=decodeSnakeFrame(raw,match,ids);if(!decoded){stats.invalid++;return;}
+ function receive(raw,lifecycle){fromDOM();if(!match)return;const decoded=decodeSnakeFrame(raw,match,ids,lifecycle.leaveRef);if(!decoded){stats.invalid++;return;}
  stats.received_bytes+=new TextEncoder().encode(raw).byteLength;
+ if(decoded.control_leave){lifecycle.leaveRef=null;stats.control_leave_acks++;return;}
  if(decoded.ref&&pending.has(decoded.ref)&&pending.get(decoded.ref).topic===decoded.topic){
   const item=pending.get(decoded.ref);pending.delete(decoded.ref);clearTimeout(item.timer);
   if(decoded.reply?.seq===item.seq){const now=performance.now();if(stats.last_acked_at_ms!==null)stats.max_ack_gap_ms=Math.max(stats.max_ack_gap_ms,now-stats.last_acked_at_ms);stats.acked++;h.matched_ack_rtt.add(now-item.sent);stats.first_acked_at_ms??=now;stats.last_acked_at_ms=now;stats.first_acked_sequence??=item.seq;stats.last_acked_sequence=item.seq;if(item.event!==null)h.control_event_to_matching_ack.add(now-item.event);}
@@ -20,9 +21,11 @@ export function installSnakeObserver(){
  current=s;stats.snapshots++;stats.first_state_elapsed_ms??=s.elapsed_ms;stats.last_state_elapsed_ms=s.elapsed_ms;activityState.observe(s,ownId);
 
  }
- function sent(raw){fromDOM();if(!match||typeof raw!=='string'||raw.length>4096)return;
+ function sent(raw,lifecycle){fromDOM();if(!match||typeof raw!=='string'||raw.length>4096)return;
  let f;try{f=JSON.parse(raw);}catch{return;}
- if(!Array.isArray(f)||f.length!==5||f[2]!==`game:${match}`||f[3]!=='input')return;
+ if(!Array.isArray(f)||f.length!==5||f[2]!==`game:${match}`)return;
+ if(f[3]==='phx_leave'){if(typeof f[1]==='string'&&f[1].length>0&&f[1].length<=32&&f[4]&&typeof f[4]==='object'&&!Array.isArray(f[4])&&Object.keys(f[4]).length===0){lifecycle.leaveRef=f[1];stats.control_leave_sends++;}else stats.invalid++;return;}
+ if(f[3]!=='input')return;
  const p=f[4];if(!p||Object.keys(p).sort().join(',')!=='angle,boost,seq'||!Number.isFinite(p.angle)||Math.abs(p.angle)>Math.PI||typeof p.boost!=='boolean'||!Number.isInteger(p.seq)) {stats.invalid++;return;}
  if(pending.size>=4){stats.invalid++;return;}
  const now=performance.now(),own=current?.players?.find(p=>String(p.user_id)===ownId);stats.sent++;stats.sent_bytes+=new TextEncoder().encode(raw).byteLength;
@@ -43,7 +46,7 @@ export function installSnakeObserver(){
   if(eligible){lastEvent={at:performance.now()};stats.eligible_control_events++;}
  },true);
  const Original=WebSocket;window.WebSocket=new Proxy(Original,{construct(Target,args){const socket=Reflect.construct(Target,args);if(new URL(String(args[0]),location.href).pathname==='/game/websocket'){
- const send=socket.send;socket.send=function(raw){sent(raw);return send.call(this,raw);};socket.addEventListener('message',e=>{if(typeof e.data==='string')receive(e.data);});
+ const lifecycle={leaveRef:null};const send=socket.send;socket.send=function(raw){sent(raw,lifecycle);return send.call(this,raw);};socket.addEventListener('message',e=>{if(typeof e.data==='string')receive(e.data,lifecycle);});
  }return socket;}});
  const clear=CanvasRenderingContext2D.prototype.clearRect,restore=CanvasRenderingContext2D.prototype.restore;
  CanvasRenderingContext2D.prototype.clearRect=function(...args){if(this.canvas?.id==='game-canvas'){drawing=performance.now();if(document.visibilityState==='visible'){if(lastDraw!==null)h.draw_interval.add(drawing-lastDraw);lastDraw=drawing;}else stats.hidden_draws++;}return clear.apply(this,args);};
