@@ -82,7 +82,7 @@ function privateProvision(entry,payload){
   const result=JSON.parse(line.slice(prefix.length));must(result.ok===true,'private_provision_failed');return result.status;
 }
 async function closeSnake(owner){
-  await owner.goto('/admin/salas/configuracion?game=snake-primitive');await waitConnected(owner);
+  await owner.goto('/admin/salas/configuracion?game=snake-primitive');await expect(owner.locator('#future-room-settings')).toBeVisible();
   await owner.locator('#competition-enabled').uncheck();await owner.locator('#practice-enabled').uncheck();await owner.getByRole('button',{name:'Guardar disponibilidad',exact:true}).click();
   await owner.locator('#platform-competition-enabled').uncheck();await owner.locator('#platform-practice-enabled').uncheck();await owner.getByRole('button',{name:'Guardar puerta de la plataforma',exact:true}).click();
 }

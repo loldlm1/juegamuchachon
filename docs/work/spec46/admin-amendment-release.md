@@ -73,3 +73,16 @@ The focused correction waits for the actual `#owner_onboarding_form` instead
 of a nonexistent LiveView root. Node syntax passes; a new contiguous combined
 actual-image run is required before any preservation/admission PASS. No app,
 dependency, schema, budget or timeout changes and no new image/backend rerun.
+
+The second contiguous actual attempt (helper949e863) actually exited1 after
+323.355s. All account/agent/owner idempotence, real30s Snake settlement,
+same-image owner+agent restart, fresh agent TOTP and packaged Práctica checks
+passed. Cleanup then hit the same class of new harness error: `closeSnake`
+line85:77 awaited LiveView connectivity on `/admin/salas/configuracion`,
+which the router serves through `AdminRoomSettingsController` HTML. Its
+separate retry receipt/log/execution are retained; resource cleanup passed.
+The correction waits for the real `#future-room-settings` form. A complete
+route audit confirms the remaining connectivity waits target actual LiveViews
+(login, user detail, wallet and room); onboarding, MFA and settings controller
+pages use visible ordinary forms instead. No app/image/threshold changes.
+The next contiguous actual proof still must pass its ordinary fixture cleanup.
