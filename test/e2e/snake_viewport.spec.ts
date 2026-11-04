@@ -67,6 +67,16 @@ async function fundAndEnter(page: Page, id: string) {
 test('desktop, portrait and landscape fill the real playing viewport with overlaid controls and truthful meters in both modes', async ({page, browser, baseURL}) => {
   if (!/^juegamuchachon_e2e_stabilization_viewport(?:_merge)?$/.test(process.env.E2E_DATABASE || '')) throw new Error('Expected owned viewport database');
   await page.setViewportSize({width: 1280, height: 800});
+  let holdProbe = false, releaseProbe: (() => void) | undefined;
+  await page.routeWebSocket(/\/game\/websocket(?:\?|$)/, socket => {
+    const server = socket.connectToServer();
+    server.onMessage(message => {
+      const frame = JSON.parse(message.toString());
+      if (holdProbe && frame[2] === 'phoenix' && frame[3] === 'phx_reply') {
+        holdProbe = false; releaseProbe = () => socket.send(message);
+      } else socket.send(message);
+    });
+  });
   const mobile = await browser.newContext({baseURL, viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, deviceScaleFactor: 2});
   const errors: string[] = []; page.on('pageerror', e => errors.push(e.name));
   try {
@@ -98,6 +108,25 @@ test('desktop, portrait and landscape fill the real playing viewport with overla
       await expect(p.locator('#snake-performance')).toHaveText(/\d+ FPS · \d+ ms/);
       await fullView(p, '#game-canvas');
     }
+    // Keep the real heartbeat reply pending across deterministic DOM visibility
+    // transitions; no movement/snapshot or game-authority message is intercepted.
+    holdProbe = true;
+    await expect.poll(() => Boolean(releaseProbe), {timeout: 10_000}).toBe(true);
+    await page.evaluate(() => {
+      const old = Object.getOwnPropertyDescriptor(document, 'visibilityState');
+      try {
+        for (const state of ['hidden', 'visible']) {
+          Object.defineProperty(document, 'visibilityState', {configurable: true, value: state});
+          document.dispatchEvent(new Event('visibilitychange'));
+        }
+      } finally {
+        if (old) Object.defineProperty(document, 'visibilityState', old);
+        else delete (document as any).visibilityState;
+      }
+    });
+    releaseProbe!();
+    await expect(page.locator('#snake-performance')).toHaveText(/\d+ FPS · — ms/);
+    await expect(page.locator('#snake-performance')).toHaveText(/\d+ FPS · \d+ ms/, {timeout: 10_000});
     await phone.setViewportSize({width: 390, height: 844});
     await expect.poll(async () => phone.locator('#game-canvas').evaluate((c: HTMLCanvasElement) => c.width / c.height)).toBeLessThan(.5);
     await fullView(phone, '#game-canvas');
