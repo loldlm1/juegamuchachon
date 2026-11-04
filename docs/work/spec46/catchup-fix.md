@@ -19,8 +19,8 @@ Raw diagnostics below live in
 Historical normal4.96s/cover4.98s narrow passes do not resolve repeatability;
 committed #58 at6ef6ca8 records705/706,90.39%, seed232443, with this caller failure.
 
-Current phase: **actual public GREEN; final compiler/full backend coverage and
-independent acceptance pending**. Target twelve-player staging is separate and
+Current phase: **actual public GREEN and full backend coverage pass atc12836e;
+accepted-controls integration/affected recheck and independent acceptance pending**. Target twelve-player staging is separate and
 has not been executed by this correction.
 
 ## Changes and preserved behavior
@@ -58,6 +58,7 @@ All ExUnit commands use `ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=spec46_catchup_re
 | Cell index plus lazy rivals, same unchanged public target | **Failed2/3**, seed944997,37.7s; N12 unavailable. N2/N3 491991/731922us. | public-green2.log |
 | Final three changes, same unchanged public target | **GREEN3/3**, seed143559,37.2s; N12 **3923551us**, N2/N3 423286/700565us, ordinary exact settlement/retry passed. | public-green3.log |
 | `test/juegamuchachon/games/{snake_food,snake_contact,snake_boost,snake_comeback}_test.exs` (four actual paths) | Final **33 passed**, seed371345,5.8s. Earlier index33/33 and lazy33/33 also passed. | geometry-green3.log |
+| Full `--cover --seed 232443` at productionc12836e | **702/702 passed**, **90.36% total coverage**,560.3s (78.5s async/481.8s sync), exit0; N12 **3816624us**, N2/N3 430105/705538us. | backend-full-cover.log |
 | Strict original-model differential, all7 saved adapter readers×600 valid-input updates | **4200 complete state `===` equalities**, including food order, RNG, scores/body; original Snake/Comeback/Contact sources pinned from prechange integration, compiled only under private aliases. | differential-final.log |
 | Exact public-input N12 pure prefix and full catch-up, same-VM original/final | First76 updates (earned food, simultaneous first contact, protected input) exactly equal; entire terminal state strictly equal. Original4941203us/final4274985us (~13.5% sample gain). This is supplemental model evidence, not authenticated acceptance. | compare-before-after3.log |
 
@@ -87,12 +88,28 @@ Diagnostics distinguish call-tracing overhead from real time:
 
 ## Verification / remaining evidence
 
-Final test warnings-as-errors compilation, repository formatter and whitespace
-checks **pass** (exit0, `compile-test.log`, `format.log`). Dev warnings-as-errors
-compilation and full applicable
-`test --cover` at the unchanged80% minimum remain required before handoff.
+Final dev/test warnings-as-errors compilation, repository formatter and whitespace
+checks **pass** (exit0, `compile-dev.log`, `compile-test.log`, `format.log`).
+Full applicable backend coverage command above passes at the unchanged80% minimum:
+Snake96.95%, SnakeComeback98.59%, SnakeContact98.80%; inherited
+SnakeComebackProfile78.57% remains below the global target but total90.36% passes.
+Actual generated coverage gaps in changed modules are inherited initializer/seed
+fallbacks and degenerate segment handling (Snake126/132/139/144/355/366), exhausted
+return-walk cases (Comeback235/254), and old segments wholly beyond a shortened
+tail (Contact73). No gap was hidden by reducing thresholds or deleting tests.
+The existing helper-loader warning for `test/e2e/support/snake_harness.ex` and
+expected transactional-mail/injected-ledger failure logs remain; **all702 tests pass**.
+
 No client code changed; no standalone semantic TS checker/linter is configured.
-Scoped security review: only server-owned bounded state participates in new local
-indexes/tuples; no new dispatch, raw input, credentials, public selectors,
-financial calls, persistent cache or external side effects. Final diff review
-and independent merger acceptance remain required.
+Scoped security/diff review: only server-owned bounded state participates in new
+local indexes/tuples; no new dispatch, raw input, credentials, public selectors,
+financial calls, persistent cache or external side effects. The original5s caller
+and all game/monetary bounds remain unchanged. Independent merger acceptance is
+still required. Local timings are samples with about1.08s normal/1.18s cover
+margin in these runs, not repeatability/FPS/latency or target-cap guarantees.
+
+Next: merge the coordinator-accepted #54 client/template integration after its
+acceptance checks, rerun affected checks, commit final evidence and return clean
+branch/SHA for fresh independent runtime review. This702-test coverage result is
+explicitly atc12836e; do not claim it executed on a later merged revision. Real
+12-active-player staging and whole-spec final acceptance remain outstanding.
