@@ -8,23 +8,26 @@ import {mkdtempSync, writeFileSync, readFileSync, chmodSync, rmSync} from 'node:
 import {tmpdir} from 'node:os';
 import {resolve, join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
-import {bootstrap, configure, totp, waitConnected} from './bootstrap.mjs';
+import {bootstrap, configure, enroll, loginAdmin, totp, waitConnected} from './bootstrap.mjs';
 import {fingerprint, preservedRows} from './restore.mjs';
 import {captureReady,configureSnakeBaseline,restartSnakeCollector,runSnakeBaseline} from './snake-workload.mjs';
 import {writePrivateDiagnostic} from './private-diagnostic.mjs';
+import {localSnakeRehearsalArguments,assertLocalSnakeSchema} from './spec46-mode.mjs';
 
 if (process.env.SPEC46_LOCAL_REHEARSAL !== '1' || process.env.BASE_URL || process.env.ACCEPTANCE_TARGET_WINDOW) throw new Error('explicit_local_rehearsal_required');
 const root=resolve(new URL('../..',import.meta.url).pathname), oldRevision='59023d521c9e7320362565dcd49b3bac8c5878c5';
 const old=JSON.parse(readFileSync(join(root,'docs/work/spec27/issue-44-compatibility.json'))).artifacts.at(-1);
-const next=JSON.parse(readFileSync(process.argv[2]));
-const output=resolve(process.argv[3]);
+const selection=localSnakeRehearsalArguments(process.argv.slice(2));
+const next=JSON.parse(readFileSync(selection.manifestPath));
+assertLocalSnakeSchema(next,selection);
+const output=resolve(selection.output);
 const runId=randomUUID(),task='jm-spec46-'+runId.slice(0,8),label='io.juegamuchachon.rehearsal='+task;
 const directory=mkdtempSync(join(tmpdir(),task+'-'));chmodSync(directory,0o700);
 const network=task+'-net',gatewayNetwork=task+'-edge',db=task+'-db',app=task+'-app',gateway=task+'-gateway';
 const host='juegamuchachon-staging.duckdns.org',origin='https://'+host;
 const localEnv=Object.fromEntries(Object.entries(process.env).filter(([key])=>!key.startsWith('DOCKER_')&&!key.startsWith('COMPOSE_')&&key!=='APP_IMAGE'));localEnv.DOCKER_HOST='unix:///var/run/docker.sock';
-const names=[],createdNetworks=[],report={kind:'local-actual-images-spec46-forward',run_id:runId,helper_revision:command(['git','-C',root,'rev-parse','HEAD']).trim(),old_revision:oldRevision,target_revision:next.source_revision,external_mail:false,production:false,phases:[],measurements:{}};
-let browser,bundle,current,ownedManifest,cohortManifest,cohortRun,preserveRecovery=false,phase='identity';
+const names=[],createdNetworks=[],report={kind:selection.adminForward?'local-actual-images-spec46-admin-forward':'local-actual-images-spec46-forward',run_id:runId,helper_revision:command(['git','-C',root,'rev-parse','HEAD']).trim(),old_revision:oldRevision,target_revision:next.source_revision,external_mail:false,production:false,phases:[],measurements:{}};
+let browser,bundle,current,ownedManifest,cohortManifest,cohortRun,agent,agentSession,preserveRecovery=false,phase='identity';
 function command(args,input,timeout=180000){return execFileSync(args[0],args.slice(1),{input,env:localEnv,encoding:'utf8',stdio:['pipe','pipe','pipe'],timeout,maxBuffer:4*1024*1024});}
 const docker=(args,input,timeout)=>command(['docker',...args],input,timeout);
 function must(value,code){if(!value)throw new Error(code);}
@@ -35,6 +38,7 @@ function rows(table){return sql(`SELECT COALESCE(json_agg(t ORDER BY row_to_json
 function snapshot(){return Object.fromEntries(['users','users_tokens','admin_credentials','wallets','wallet_operations','ledger_entries','matches','room_participations','mock_transfer_receipts'].map(t=>[t,rows(t)]));}
 function accounts(s){return Object.fromEntries(['users','users_tokens','admin_credentials'].map(t=>[t,s[t]]));}
 function financial(s){return Object.fromEntries(['wallets','wallet_operations','ledger_entries','matches','room_participations','mock_transfer_receipts'].map(t=>[t,s[t].map(row=>Object.fromEntries(Object.entries(row).filter(([key])=>!['last_attempt_at','updated_at'].includes(key))))]));}
+function authority(s,id){return {users:s.users.filter(row=>row.id===id),tokens:s.users_tokens.filter(row=>row.user_id===id),mfa:s.admin_credentials.filter(row=>row.user_id===id)};}
 function versions(){return sql("SELECT json_agg(version::text ORDER BY version) FROM schema_migrations");}
 function evalRelease(code,{image=current,offline=false,input}={}){
   const prelude=`Logger.configure(level: :error); Application.ensure_loaded(:juegamuchachon); for a <- [:ssl,:ecto_sql,:postgrex,:swoosh,:bcrypt_elixir,:phoenix_pubsub], do: Application.ensure_all_started(a); Application.put_env(:juegamuchachon,Juegamuchachon.Repo,Keyword.put(Application.fetch_env!(:juegamuchachon,Juegamuchachon.Repo),:log,false)); {:ok,_}=Supervisor.start_link([{Phoenix.PubSub,name: Juegamuchachon.PubSub}],strategy: :one_for_one); {:ok,_}=Juegamuchachon.RateLimit.start_link([]); {:ok,result,_}=Ecto.Migrator.with_repo(Juegamuchachon.Repo, fn _ -> ${code} end); IO.puts("LOCAL_PRIVATE:"<>Jason.encode!(result))`;
@@ -70,6 +74,57 @@ print(json.dumps({'gate_held_through_stop':True,'versions':len(c['versions'])}))
 }
 function migrate(image){docker(['run','--rm',...appOptions(),image.docker_image_id,'/app/bin/migrate']);}
 function identity(m){return Object.fromEntries(['source_revision','docker_image_id','image_config_digest','schema_sha256','archive_sha256','archive_bytes'].map(k=>[k,m[k]]));}
+function privateProvision(entry,payload){
+  must(['provision_staging_agent','bootstrap_owner'].includes(entry),'fixed_private_provisioner');
+  const raw=docker(['exec','-i',app,'/app/bin/juegamuchachon','eval',`Juegamuchachon.Release.${entry}()`],JSON.stringify(payload));
+  const prefix=entry==='provision_staging_agent'?'STAGING_AGENT_BOOTSTRAP_JSON:':'OWNER_BOOTSTRAP_JSON:';
+  const line=raw.split('\n').find(value=>value.startsWith(prefix));must(line,'private_provision_result');
+  const result=JSON.parse(line.slice(prefix.length));must(result.ok===true,'private_provision_failed');return result.status;
+}
+async function closeSnake(owner){
+  await owner.goto('/admin/salas/configuracion?game=snake-primitive');await waitConnected(owner);
+  await owner.locator('#competition-enabled').uncheck();await owner.locator('#practice-enabled').uncheck();await owner.getByRole('button',{name:'Guardar disponibilidad',exact:true}).click();
+  await owner.locator('#platform-competition-enabled').uncheck();await owner.locator('#platform-practice-enabled').uncheck();await owner.getByRole('button',{name:'Guardar puerta de la plataforma',exact:true}).click();
+}
+async function createLocalAgent(ownerId){
+  const ownerBefore=fingerprint(authority(snapshot(),ownerId));
+  agent={email:'staging-agent@juegamuchachon.invalid',password:randomBytes(24).toString('base64url')};
+  privateFile('agent.json',JSON.stringify(agent));
+  must(privateProvision('provision_staging_agent',agent)==='created','new_agent_provision');
+  const user=rows('users').find(row=>row.email===agent.email);
+  must(user&&user.id!==ownerId&&user.username==='staging_agent'&&user.role==='admin'&&user.email_verification_source==='staging_agent'&&user.terms_version===null,'technical_identity_without_invented_terms');
+  agent.id=user.id;
+  const context=await browser.newContext({baseURL:origin,ignoreHTTPSErrors:true,locale:'es-VE'}),page=await context.newPage();
+  try{
+    await page.goto('/users/log-in');await waitConnected(page);const form=page.locator('#login_form_password');
+    await form.getByLabel('Usuario o correo',{exact:true}).fill(agent.email);await form.getByLabel('Contraseña',{exact:true}).fill(agent.password);
+    const [response]=await Promise.all([page.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname==='/users/log-in'),form.getByRole('button',{name:'Iniciar sesión',exact:true}).click()]);must(response.status()===302,'normal_agent_password');
+    await expect(page).toHaveURL(/\/users\/onboarding$/);await waitConnected(page);
+    await expect(page.getByLabel('Acepto los términos',{exact:true})).not.toBeChecked();await page.getByLabel('Acepto los términos',{exact:true}).check();await page.getByRole('button',{name:'Aceptar términos',exact:true}).click();
+    await expect(page).toHaveURL(/\/admin\/mfa\/enroll$/);await page.goto('/admin');await expect(page).toHaveURL(/\/admin\/mfa\/enroll$/);
+    Object.assign(agent,await enroll(page));must(agent.secret!==bundle.state.owner.secret,'independent_agent_authenticator');
+    writeFileSync(join(directory,'agent.json'),JSON.stringify(agent),{mode:0o600});
+  }finally{await context.close();}
+  // A new password session has no owner's MFA grant; it must answer this
+  // account's ordinary challenge with its own independently enrolled secret.
+  agentSession=await loginAdmin({browser,access:{url:origin},admin:agent,localFixture:true});
+  await agentSession.page.goto('/admin/usuarios/'+agent.id);await waitConnected(agentSession.page);
+  await expect(agentSession.page.locator('#user-verification')).toHaveText('Acceso técnico de staging');
+  const beforeRetry=snapshot();
+  must(privateProvision('provision_staging_agent',{email:agent.email,password:agent.password})==='unchanged','agent_retry');
+  must(privateProvision('bootstrap_owner',{email:bundle.state.owner.email,password:bundle.state.owner.password})==='unchanged','owner_bootstrap_with_multiple_admins');
+  const afterRetry=snapshot();
+  must(fingerprint(accounts(beforeRetry))===fingerprint(accounts(afterRetry)),'retry_changed_authority');
+  must(fingerprint(authority(afterRetry,ownerId))===ownerBefore,'original_owner_changed_by_agent');
+  report.measurements.agent={administrators:afterRetry.users.filter(row=>row.role==='admin').length,distinct_identity:true,technical_provenance:'staging_agent',mailbox_claim:false,normal_terms:true,pre_mfa_admin_denied:true,independent_secret:true,fresh_password_totp:true,owner_authority_preserved:true,matching_retry_unchanged:true,configured_owner_bootstrap_unchanged:true};
+}
+async function cleanupLocalAgent(){
+  await agentSession?.context.close();agentSession=null;
+  for(const resource of [app,db])must(docker(['inspect','--format','{{index .Config.Labels "io.juegamuchachon.rehearsal"}}',resource]).trim()===task,'local_agent_cleanup_ownership');
+  must(Number.isSafeInteger(agent.id)&&agent.id>0,'local_agent_cleanup_identity');
+  const result=evalRelease(`import Ecto.Query; true=Application.get_env(:juegamuchachon,:environment)==:staging; true=Juegamuchachon.Admin.StagingAgent.configured_email()=="staging-agent@juegamuchachon.invalid"; {:ok,result}=Juegamuchachon.Repo.transact(fn -> u=Juegamuchachon.Repo.get!(Juegamuchachon.Accounts.User,${agent.id}); true=u.email=="staging-agent@juegamuchachon.invalid" and u.username=="staging_agent" and u.role==:admin and u.email_verification_source=="staging_agent"; for query <- [from(p in Juegamuchachon.Rooms.Participation,where: p.user_id==^u.id),from(w in Juegamuchachon.Wallets.Wallet,where: w.user_id==^u.id),from(o in Juegamuchachon.Wallets.Operation,where: o.user_id==^u.id),from(r in Juegamuchachon.Payments.MockTransfer,where: r.user_id==^u.id)], do: false=Juegamuchachon.Repo.exists?(query); Juegamuchachon.Repo.delete!(u); {:ok,%{removed_local_technical_admin:1}} end); result`);
+  must(result.removed_local_technical_admin===1,'local_agent_cleanup_failed');return result;
+}
 // APIRequestContext bypasses Chromium's resolver, so every HTTP action must
 // stay inside this browser and its explicit loopback origin mapping.
 async function browserHTTP(page,path,form){
@@ -85,7 +140,7 @@ async function fund(page,amount='100'){await page.goto('/saldo');await waitConne
 async function playFixture(fractional=false){const opened=fractional?evalRelease(`{:ok,r}=Juegamuchachon.Rooms.open_fixture_room(); %{room_id: r.id}`):operator('verify_open');const [one,two]=bundle.pages.slice(1);for(const page of [one,two]){await page.goto('/salas/'+opened.room_id);await waitConnected(page);await page.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();}await expect(one.locator('#open-game')).toBeVisible();const path=await one.locator('#open-game').getAttribute('href');await one.goto(path);await expect(one.locator('#authoritative-game')).toHaveAttribute('data-status','running');await one.locator('#game-right').click();await expect(one.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');await one.goto(path+'/resultado');await expect(one.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:90000});return path.split('/').at(-1);}
 async function configureSnake(owner){await owner.goto('/admin/salas/configuracion?game=snake-primitive');await owner.locator('#room-count').fill('2');await owner.locator('#maximum-players').fill('2');await owner.locator('#future-entry').fill('10');await owner.locator('#future-fee').fill('15');await owner.locator('#future-duration').fill('30');await owner.getByRole('button',{name:'Guardar para nuevas ofertas',exact:true}).click();await owner.locator('#competition-enabled').check();await owner.locator('#practice-enabled').uncheck();await owner.getByRole('button',{name:'Guardar disponibilidad',exact:true}).click();await owner.locator('#platform-competition-enabled').check();await owner.locator('#platform-practice-enabled').uncheck();await owner.getByRole('button',{name:'Guardar puerta de la plataforma',exact:true}).click();}
 try {
-  must(old.source_revision===oldRevision&&Object.keys(next.schema_migrations).length===27,'exact_transition_images');
+  must(old.source_revision===oldRevision,'exact_transition_images');
   const password=randomBytes(24).toString('hex');
   const dbEnv=privateFile('db.env',`POSTGRES_USER=postgres\nPOSTGRES_PASSWORD=${randomBytes(24).toString('hex')}\nSTAGING_DATABASE_PASSWORD=${password}\n`);
   docker(['network','create','--internal','--label',label,network]);createdNetworks.push(network);
@@ -126,7 +181,9 @@ try {
   const before=snapshot(),beforeRooms=rows('rooms'),beforeSettings=rows('room_settings');
   must(before.matches.every(m=>['settled','refunded'].includes(m.status)),'terminal_cutover');
   report.measurements.predecessor={schema_versions:22,accounts_sha256:fingerprint(accounts(before)),financial_sha256:fingerprint(financial(before)),fixture_match:oldMatch,fractional_match:fractionalMatch,fractional_entry_minor:1034,fractional_fee_minor:315,fractional_recharge_minor:1234};
-  mark('new_repo_only_migration');stop();migrate(next);
+  mark('new_repo_only_migration');stop();
+  if(selection.adminForward)writeFileSync(join(directory,'app.env'),readFileSync(join(directory,'app.env'),'utf8')+`STAGING_AGENT_ENABLED=true\nSTAGING_AGENT_EMAIL=staging-agent@juegamuchachon.invalid\nOWNER_EMAIL=${bundle.state.owner.email}\n`,{mode:0o600});
+  migrate(next);
   const migrated=snapshot();
   for(const [table,oldRows] of Object.entries(before)){
     must(preservedRows(oldRows,migrated[table],table==='wallets'?'user_id':'id'),'original_columns_changed');
@@ -135,8 +192,8 @@ try {
   must(fingerprint(rows('room_settings'))===fingerprint(beforeSettings),'original_global_settings_changed');
   const fixtureSettings=rows('game_room_settings').find(s=>s.game_key==='internal-integration'),originalSettings=beforeSettings.find(s=>s.id===1);
   must(fixtureSettings&&originalSettings&&fixtureSettings.gate_id===1&&fixtureSettings.duration_seconds===10&&['max_active_rooms','practice_enabled','competition_enabled','min_players','max_players','entry_minor','fee_basis_points','fee_version','rules_version','inserted_at','updated_at'].every(key=>fingerprint(fixtureSettings[key])===fingerprint(originalSettings[key])),'game_settings_backfill_changed');
-  must(versions().length===27,'new_schema');
-  report.measurements.migration={versions:27,original_account_and_financial_columns_exact:true,room_columns_exact:true,original_global_settings_columns_exact:true,game_settings_backfilled:true};
+  must(versions().length===selection.versions,'new_schema');
+  report.measurements.migration={versions:selection.versions,schema_sha256:selection.schemaSha256,original_account_and_financial_columns_exact:true,room_columns_exact:true,original_global_settings_columns_exact:true,game_settings_backfilled:true};
   mark('new_preserved_auth_mfa_financial_replay');await start(next);
   await owner.goto('/admin');await expect(owner.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();
   await player.goto('/partidas/'+oldMatch+'/resultado');await expect(player.locator('#match-result')).toHaveAttribute('data-status','settled');
@@ -154,6 +211,7 @@ try {
   await fp.goto('/users/log-in');await waitConnected(fp);const form=fp.locator('#login_form_password');await form.getByLabel('Usuario o correo',{exact:true}).fill(bundle.state.actors[0].email);await form.getByLabel('Contraseña',{exact:true}).fill(bundle.state.actors[0].password);await form.getByRole('button',{name:'Iniciar sesión',exact:true}).click();await expect(fp.locator('a[href="/users/settings"]')).toBeVisible();await fp.goto('/admin');await expect(fp).toHaveURL(/\/admin\/mfa\/challenge$/);
   const step=rows('admin_credentials')[0].last_totp_step;await delay(Math.max(0,(step+1)*30000-Date.now()+150));await fp.getByLabel('Código de Authenticator',{exact:true}).fill(totp(bundle.state.owner.secret));await fp.getByRole('button',{name:'Verificar código',exact:true}).click();await expect(fp.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();await fresh.close();
   report.measurements.auth_replay={retained_signed_sessions:3,original_password_and_authenticator:true,recovery_ciphertext_preserved:true,original_recharge_identity_replayed_once:true,original_fractional_recharge_identity_replayed_once:true,replay_success_response_verified:true,old_fixture_result_readable:true,fractional_fixture_terms_and_receipt_preserved:true};
+  if(selection.adminForward){mark('independent_staging_agent_normal_terms_and_totp');await createLocalAgent(bundle.state.owner.id);}
   mark('ordinary_snake_offer_drain_and_completion');
   await configureSnake(owner);
   const opened=evalRelease(`{:ok,r}=Juegamuchachon.Rooms.open_game_room("snake-primitive"); %{room_id: r.id}`);
@@ -170,6 +228,13 @@ try {
   report.measurements.snake={match:snake.id,adapter:snake.contract.adapter,duration_ms:snake.contract.duration_ms,game_release:snake.financial_receipt.game_release,gross_minor:2000,fee_minor:300,pool_minor:1700,ordinary_drain:true,real_clock:true,public_input:true};
   mark('same_new_immutable_artifact_restart');const final=snapshot();stop();await start(next);must(fingerprint(financial(snapshot()))===fingerprint(financial(final)),'restart_duplicate_effect');await owner.goto('/admin');await expect(owner.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();await player.goto(path+'/resultado');await expect(player.locator('#match-result')).toHaveAttribute('data-status','settled');
   report.measurements.restart={same_image:true,financial_sha256:fingerprint(financial(final)),retained_owner_session:true};
+  if(selection.adminForward){
+    const checkpoint=fingerprint(accounts(snapshot()));
+    await agentSession.page.goto('/admin');await expect(agentSession.page.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();
+    must(fingerprint(accounts(snapshot()))===checkpoint,'restart_agent_session_changed_authority');
+    await agentSession.context.close();agentSession=await loginAdmin({browser,access:{url:origin},admin:agent,localFixture:true});
+    report.measurements.restart.retained_agent_session=true;report.measurements.restart.fresh_agent_password_totp=true;
+  }
   mark('assembled_private_practice_worker');
   await configureSnakeBaseline(owner);
   const beforePractice=financial(snapshot());
@@ -195,6 +260,13 @@ try {
     if(!baseline.ok){preserveRecovery=true;throw new Error('real_twelve_local_baseline_failed');}
     command(['python3','deployment/benchmark/analyze.py',baselineOutput,hostOutput,analysisOutput]);report.measurements.baseline.analysis=true;
     report.measurements.baseline.cleanup=cohortOperator('snake_cleanup',cohortRun);cohortManifest=null;preserveRecovery=false;
+  }
+  if(selection.adminForward){
+    mark('normal_owned_fixture_cleanup');await closeSnake(owner);
+    report.measurements.agent_cleanup=await cleanupLocalAgent();
+    report.measurements.fixture_cleanup=operator('verify_cleanup');
+    const counts=sql("SELECT json_build_object('users',(SELECT count(*) FROM users),'waiting',(SELECT count(*) FROM rooms WHERE status='waiting'),'nonterminal',(SELECT count(*) FROM matches WHERE status NOT IN ('settled','refunded')),'pending',(SELECT count(*) FROM wallet_operations WHERE status='pending'),'held',(SELECT count(*) FROM wallets WHERE reserved_minor<>0 OR incoming_capacity_minor<>0))");
+    must(Object.values(counts).every(value=>value===0),'owned_cleanup_not_empty');report.measurements.final_counts=counts;
   }
   report.ok=true;report.predecessor=identity(old);report.target=identity(next);
 }catch(error){report.ok=false;report.failed_phase=phase;report.error=/^[a-z_]+$/.test(error.message||'')?error.message:'local_rehearsal_assertion_failed';report.failure_location=String(error.stack||'').split('\n').filter(line=>line.includes('spec46-local.mjs:')).map(line=>line.match(/spec46-local\.mjs:\d+:\d+/)?.[0]).filter(Boolean);process.exitCode=1;}

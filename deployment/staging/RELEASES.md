@@ -109,7 +109,7 @@ Leave app/DB stopped when unused; keep protected gateway and latest backup. Befo
 
 ## Snake forward expansion (spec46)
 
-Format four admits only `spec46_snake_forward_v1`. It retains the spec27 policy
+The original format-four family admits `spec46_snake_forward_v1`. It retains the spec27 policy
 boundary and strengthens the source floor to accepted main
 `fca48744c6aab723843178d94300b40856eb6285`. The base is the exact final spec27
 22-migration schema; additions010000–050000 are filename/content pinned in
@@ -144,3 +144,39 @@ ACTUAL_TARGET_MANIFEST.json PRIVATE_REDACTED_REPORT.json`; it creates only owned
 synthetic fake-mail containers, loopback HTTPS and an ephemeral database, and
 cleans only its labelled resources. This local operation is not target admission,
 release/deployment permission,12-player capacity evidence or cash activation.
+
+## Combined Snake and administrator amendment
+
+`SPEC46_ADMIN_FORWARD` is a second exact format-four family,
+`spec46_snake_admin_forward_v1`. It preserves the original22-migration base,
+original five Snake migration hashes, immutable spec46 review floor and all
+four historical tuples. It additionally pins only
+`20261104010000_allow_multiple_administrators.exs` SHA256
+`6880223cdb7cd9a2f604b348c9c254c44bea5aa441f49b9ef2b9e4e5732b13a6`,
+producing exact28-migration schema
+`448bf53fed87cda32e2a8ff6028a23a727928f5bee63b7650c28128c3ecc4ee1`.
+The original `--spec46-forward` continues to admit only the original27 family;
+use mutually exclusive `--spec46-admin-forward` for this combined candidate.
+Unknown transitions, changed migrations and cross-family schemas fail closed.
+Historical binaries remain retention-only even before migration; partial
+recovery allows only the exact22 base plus an ordered prefix of these six
+additions. Known-good startup requires the entire28-migration schema.
+
+Build a new immutable combined artifact and perform its own actual predecessor
+preservation rehearsal before admission. Original990/f9 receipts do not identify
+this new image. Run the explicit local combined mode with private paths:
+
+```sh
+SPEC46_LOCAL_REHEARSAL=1 node deployment/acceptance/spec46-local.mjs \
+  --spec46-admin-forward ACTUAL_COMBINED_MANIFEST.json PRIVATE_REHEARSAL.json
+```
+
+This mode keeps the old account/MFA/financial replay and game checks, adds a
+separate staging technical administrator through bounded private stdin and
+ordinary terms/TOTP, proves idempotent owner/agent preservation and restart,
+then removes only the labelled local agent and normal owned fixtures. It never
+removes the persistent target agent. Follow [the staging-agent contract](../../docs/agents/staging-agent.md)
+for target configuration and persistent private credentials. Install the new
+operator and exact admitted contract together under the existing release lock;
+all prior drain, backup, identity, resource and target-verification requirements
+remain in force. Admission itself does not execute compatibility tests.
