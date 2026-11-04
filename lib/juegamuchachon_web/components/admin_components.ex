@@ -26,9 +26,17 @@ defmodule JuegamuchachonWeb.AdminComponents do
 
   def verification_label(user) do
     cond do
-      User.mailbox_verified?(user) -> "Verificado"
-      User.email_verified?(user) -> "Verificación de prueba"
-      true -> "Pendiente"
+      Juegamuchachon.Admin.StagingAgent.verified?(user) and User.email_verified?(user) ->
+        "Acceso técnico de staging"
+
+      User.mailbox_verified?(user) ->
+        "Verificado"
+
+      User.email_verified?(user) ->
+        "Verificación de prueba"
+
+      true ->
+        "Pendiente"
     end
   end
 end

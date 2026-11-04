@@ -23,3 +23,7 @@ Keep one committed execution record per specification in `docs/work/spec-<number
 ### Operator credential defaults
 
 Use a private, readable local `.envrc` as the allowlisted default source for owner and SMTP provisioning through `deployment/configure-defaults.py`; explicit selected-environment overrides take precedence. Follow `deployment/staging/README.md`. Never execute or deploy the raw file, expose its values, reset an existing owner's password/MFA, or infer permission to enable SMTP or production from credential presence. Missing local defaults preserve protected deployed configuration; malformed partial input fails safely. Database, signing and MFA encryption keys retain their separate provisioning.
+
+### Persistent staging agent
+
+Use the dedicated staging administrator `staging-agent@juegamuchachon.invalid` / `staging_agent` for authorized future staging work. Its password, Authenticator and recovery material belong only in the current operator's private `$CODEX_HOME/credentials/juegamuchachon/staging-agent.json` (fallback `$HOME/.codex/credentials/juegamuchachon/staging-agent.json`), outside Git. Follow [docs/agents/staging-agent.md](docs/agents/staging-agent.md) for provisioning, ordinary MFA login and serialized browser operations. Never expose credentials or use/reset the owner's identity.

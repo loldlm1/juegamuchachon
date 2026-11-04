@@ -43,7 +43,7 @@ The ignored local `.envrc` is an optional private source for owner and Gmail def
 
 | Local key | Selected target use |
 | --- | --- |
-| `ADMIN_USER`, `ADMIN_PASSWORD` | Complete pair for the sole owner bootstrap; maps email to nonsecret `OWNER_EMAIL` |
+| `ADMIN_USER`, `ADMIN_PASSWORD` | Complete pair for configured-owner bootstrap; maps email to nonsecret `OWNER_EMAIL` |
 | `GMAIL_SMTP_APP` | Gmail sender address, not the app password |
 | `STAGING_SMTP_PASSWORD_APP` | Staging-only Gmail app password |
 | `PRODUCTION_SMTP_PASSWORD_APP` | Separate production Gmail app password; staging credentials never serve as its fallback |
@@ -71,7 +71,13 @@ docker exec -i juegamuchachon-staging-app-1 /app/bin/juegamuchachon eval \
   'Juegamuchachon.Release.bootstrap_owner()' < /private/staging-prepared/bootstrap.json
 ```
 
-Require `OWNER_BOOTSTRAP_JSON:` with `ok:true` and `status:created` or `unchanged`. The helper reserves the sole owner role and hashes the initial password; it records no terms acceptance, adult declaration, confirmation or MFA enrollment. A repeated matching-owner call leaves password, MFA and sessions intact. An existing player email, competing owner or identity mismatch is refused. If setup is interrupted, the pending owner remains unable to play, move funds or enter administration; safely retry the matching bootstrap rather than resetting credentials. Delete the exact local payload after successful handoff. It is transient input, never persistent deployment configuration. No production setup or deployment is authorized by these instructions.
+Require `OWNER_BOOTSTRAP_JSON:` with `ok:true` and `status:created` or `unchanged`. The helper reserves the configured owner account and hashes the initial password; it records no terms acceptance, adult declaration, confirmation or MFA enrollment. A repeated matching-owner call leaves password, MFA and sessions intact. An existing player at the configured email or an identity mismatch is refused; other independent administrators are preserved. If setup is interrupted, the pending owner remains unable to play, move funds or enter administration; safely retry the matching bootstrap rather than resetting credentials. Delete the exact local payload after successful handoff. It is transient input, never persistent deployment configuration. No production setup or deployment is authorized by these instructions.
+
+The owner-approved dedicated staging agent uses a separate default-off private
+technical provisioner, its own password and ordinary TOTP enrollment. Its
+provenance never claims mailbox delivery. See [the persistent staging-agent
+contract](../../docs/agents/staging-agent.md) for the exact identity, configuration,
+private credential-file pointer and serialized login helper.
 
 ## Gmail staging acceptance and return to fake
 

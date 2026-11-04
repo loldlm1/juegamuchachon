@@ -127,3 +127,11 @@ _Avoid_: Autorización de entrada (como sinónimo del estado listo)
 **Devolución de entrada**:
 La restitución completa de una entrada ya comprometida cuando se anula la partida, sin comisión para la casa.
 _Avoid_: Premio, beneficio neto, liberación de reserva
+
+**Administrador**:
+Una cuenta promovida explícitamente por un operador autorizado que accede a la administración mediante su propia contraseña y MFA. Pueden coexistir varios administradores, con credenciales y sesiones independientes.
+_Avoid_: Propietario único (como sinónimo de administrador)
+
+**Agente de staging**:
+La identidad técnica dedicada y configurada para agentes en staging. Su acreditación privada de operador se distingue de la verificación de un buzón real; completa los términos y el MFA normales y nunca habilita producción.
+_Avoid_: Propietario, correo verificado por SMTP, omisión de MFA (como sinónimos)

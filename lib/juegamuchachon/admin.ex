@@ -1,5 +1,5 @@
 defmodule Juegamuchachon.Admin do
-  @moduledoc "Owner provisioning and database-backed administrator second-factor sessions."
+  @moduledoc "Administrator provisioning and database-backed administrator second-factor sessions."
   import Ecto.Query
   alias Juegamuchachon.{Accounts, Clock, Repo}
   alias Juegamuchachon.Accounts.{User, UserToken}
@@ -9,7 +9,7 @@ defmodule Juegamuchachon.Admin do
   @proof_seconds 14 * 86_400
   @recovery_seconds 300
 
-  @doc "Explicit operator bootstrap. Reserve the sole owner without inventing onboarding facts."
+  @doc "Explicit operator bootstrap. Reserve the configured owner without inventing onboarding facts."
   def bootstrap_owner(email, password) when is_binary(email) and is_binary(password) do
     configured = Application.get_env(:juegamuchachon, :owner_email)
 
@@ -19,19 +19,16 @@ defmodule Juegamuchachon.Admin do
            |> User.password_changeset(%{password: password}, hash_password: false),
          true <- changeset.valid? do
       Repo.transact(fn ->
-        # Setup is rare and the unique role index also arbitrates races with the
-        # older explicit promotion API. Never select the first public registrant.
+        # Setup is rare. Serialize private bootstrap operations and locate only
+        # the configured identity; other administrators are independent accounts.
         Repo.query!("SELECT pg_advisory_xact_lock($1::bigint)", [26_001])
-        owner = Repo.one(from u in User, where: u.role == :admin, lock: "FOR UPDATE")
+        owner = Repo.one(from u in User, where: u.email == ^email, lock: "FOR UPDATE")
 
         cond do
-          owner && owner.email == email ->
+          owner && owner.role == :admin ->
             {:ok, :unchanged}
 
           owner ->
-            {:error, :owner_already_assigned}
-
-          Repo.exists?(from u in User, where: u.email == ^email) ->
             {:error, :account_conflict}
 
           true ->
@@ -40,7 +37,6 @@ defmodule Juegamuchachon.Admin do
               |> User.password_changeset(%{password: password})
               |> Ecto.Changeset.put_change(:role, :admin)
               |> Ecto.Changeset.unique_constraint(:email)
-              |> Ecto.Changeset.unique_constraint(:role, name: :users_single_admin)
               |> Ecto.Changeset.check_constraint(:terms_version,
                 name: :users_declarations_or_pending_owner
               )
@@ -73,10 +69,7 @@ defmodule Juegamuchachon.Admin do
           if User.email_verified?(user), do: {:ok, user}, else: {:error, :unconfirmed}
 
         user ->
-          changeset =
-            user
-            |> Ecto.Changeset.change(role: :admin)
-            |> Ecto.Changeset.unique_constraint(:role, name: :users_single_admin)
+          changeset = Ecto.Changeset.change(user, role: :admin)
 
           case if(User.email_verified?(user),
                  do: Repo.update(changeset),
@@ -84,7 +77,7 @@ defmodule Juegamuchachon.Admin do
                ) do
             {:ok, owner} -> {:ok, owner}
             {:error, :unconfirmed} -> {:error, :unconfirmed}
-            {:error, _} -> {:error, :owner_already_assigned}
+            {:error, _} -> {:error, :promotion_failed}
           end
       end
     end)

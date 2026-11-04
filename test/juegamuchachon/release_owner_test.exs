@@ -12,7 +12,7 @@ defmodule Juegamuchachon.ReleaseOwnerTest do
     assert Release.promote_owner(owner.email) == :ok
     assert Release.promote_owner(owner.email) == :ok
     assert Repo.get!(Accounts.User, owner.id).role == :admin
-    assert Release.promote_owner(user_fixture().email) == {:error, :owner_already_assigned}
+    assert Release.promote_owner(user_fixture().email) == :ok
     refute Repo.exists?(Credential)
     assert Process.whereis(Juegamuchachon.Supervisor)
   end
