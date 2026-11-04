@@ -15,8 +15,13 @@
   "backend_coverage_percent": 90.41,
   "dependency_patch": "ecto3.14.3",
   "private_artifact_directory": "/home/loldlm/.codex/tmp/juegamuchachon-spec46/admin-combined-candidate-7a9642f",
-  "actual_combined_preservation": "IN PROGRESS",
+  "actual_combined_preservation": "VERIFIED",
   "staging_acceptance": "NOT PERFORMED",
   "main_merge": false,
-  "external_smtp": false
+  "external_smtp": false,
+  "actual_helper_revision": "4212b57b702af73655a2d3cf302cd2958111ae0f",
+  "actual_rehearsal_seconds": 332.824593,
+  "canonical_admission_sha256": "76534e06cfca40f8020bd27763dc93d8aee78f93c694cc5f9e079b568b89080d",
+  "forward_evidence_sha256": "0c7e913754fc3d97643bd65a04d75361a2cf0b48aefc718cfed60b82c0f897ff",
+  "independent_release_integration": "2b8b52b8c85f264485930158c0aee86e9ca94377"
 }
