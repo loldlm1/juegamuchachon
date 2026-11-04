@@ -41,14 +41,14 @@ The P2 is open until its fix and evidence are independently integrated.
 Measured application source `f53015ce69295a80804c785f68070a1f4efaf212` has identical
 application/build inputs to reviewed headff2f177; later differences are documents
 and review evidence only. Matching Ecto3.14.3 private dependencies, real local
-PostgreSQL, owned partition `_stab_combined`, `ERL_FLAGS='+S4:4'`, seed529211.
+PostgreSQL, owned partition `_stab_combined`, `ERL_FLAGS='+S 4:4'`, seed529211.
 
 - Forced warnings-as-errors compilation:exit0,22.336s.
 - Application assets and private worker build:exit0,5.953s.
 - Hex audit:no retired/security-advisory packages; npm audit:0 vulnerabilities;
   formatting and whitespace checks:exit0.
 - Whole backend `bin/mix-local test --cover --export-coverage stabilization
-  --seed529211`: **exit2;779/782 passed,3 failed**,437.609s command/413.1s tests.
+  --seed 529211`: **exit2;779/782 passed,3 failed**,437.609s command/413.1s tests.
   Two reconnect equality assertions include newly varying transient diagnostic
   correlation metadata; all authoritative-state equality must remain exact.
   The suspended256-record journal test received `:unavailable` from live export;
