@@ -88,6 +88,8 @@ not describe a single physics-tick cost/frequency.
 Native helpers passed78/78 at measuredf9; after the test-only fixture correction,
 the11 affected cases pass under both077 and022. Helper browser coverage is60/67
 code lines,89.55%;
+the independent full077 run before that correction was77/78 because its fixture
+assumed a0644 creation mode. No whole post-correction suite is claimed here.
 bounded plan4/4 and private writer9/9 each100% line/branch/function coverage.
 Application client82/82,95.44% lines and Python benchmark30/30 remain from exact
 unchanged sources. Accepted backend732/90.61% is attributed to a642 plus the six
@@ -98,8 +100,11 @@ with separate normal recovery. Original #59 failures stay in
 [local failures](issue-59-local-failures.json). No prior failure is rewritten as
 PASS, and no timeout, activity, financial or response gate was weakened.
 
-Reproduce the local actual-image run from the proven helper (Node24.16.0),
-with the private retained final manifest/archive:
+For a future **combined** preservation+client-response reproduction, use the
+current helper with Node24.16.0, the private retained manifest/archive and a new
+current-owner0700 output directory. The latest463.25s receipt used the separately
+pinned response-only adapter on the retained fixture; the following command is a
+future combined reproduction:
 
 ```sh
 timeout --kill-after=30s 900s env -u BASE_URL -u ACCEPTANCE_TARGET_WINDOW \

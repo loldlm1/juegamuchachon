@@ -107,6 +107,14 @@
       "passed": 11,
       "exit_code": 0,
       "log": "fixture-merged-022.log"
-    }
+    },
+    "independent_full_before_correction": {
+      "umask": "077",
+      "tests": 78,
+      "passed": 77,
+      "failed": 1,
+      "failure": "fixture creation mode600 versus assumed644"
+    },
+    "whole_suite_post_correction_claimed": false
   }
 }
