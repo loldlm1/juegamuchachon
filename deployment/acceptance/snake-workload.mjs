@@ -38,6 +38,10 @@ export function runSnakeAttachments(pages,attach,recordFailure=()=>{},diagnostic
   }
  }));
 }
+export async function dispatchSnakeMouse(page,box,intent){
+ const radius=Math.min(box.width,box.height)*.35;
+ await page.mouse.move(box.x+box.width/2+Math.cos(intent.angle)*radius,box.y+box.height/2+Math.sin(intent.angle)*radius);
+}
 export async function dispatchSnakeTouch(cdp,state,stick,button,intent){
  const points=[{id:1,x:stick.x+stick.width/2+Math.cos(intent.angle)*25,y:stick.y+stick.height/2+Math.sin(intent.angle)*25}];if(intent.boost)points.push({id:2,x:button.x+button.width/2,y:button.y+button.height/2});
  if(state.touching&&state.boost&&!intent.boost){await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});state.touching=false;}
@@ -73,9 +77,9 @@ export async function restartSnakeCollector(owner,restart){
 }
 export async function runSnakeBaseline({browser,manifest,operator,localFixture=false,expectedPeer,beginCapture,reportProgress=()=>{},onPrivateFailure=()=>{}}){
  must((localFixture&&process.env.ACCEPTANCE_LOCAL_FIXTURE==='1')||(!localFixture&&process.env.ACCEPTANCE_TARGET_WINDOW==='1'),'explicit_workload_window_required');
- must(manifest.schema==='jm-benchmark-actors-v1'&&manifest.profile.name==='snake12'&&manifest.actors.length===12&&manifest.rooms.length===1,'cohort_identity');
+ must(manifest.schema==='jm-benchmark-actors-v1'&&manifest.profile.name==='snake12'&&['snake-configured-contact-rules-v1','snake-configured-steering-rules-v1'].includes(manifest.profile.rules)&&manifest.actors.length===12&&manifest.rooms.length===1,'cohort_identity');
  must(typeof beginCapture==='function','whole_game_host_capture_required');
- const report={schema:'jm-snake-baseline-v1',run_id:manifest.run_id,started_at:new Date().toISOString(),source:'actual configured-contact Snake 0.1.0',offered_input_hz:5,observations:[],clients:[],browser_errors:{page_errors:0,console_errors:0,failed_requests:0,http_errors:0},local_only:localFixture,automation:'12 scoped dummy accounts; 2 real rendered pages with ordinary mouse/keyboard/touch controls; 10 nonrendering browser-page WebSockets; no competitive platform bots',browser:await browser.version(),generator:{node:process.version,logical_cpus:cpus().length,cpu_model:cpus()[0]?.model,memory_bytes:totalmem(),support_browser_contexts_at_start:browser.contexts().length,support_browser_pages_at_start:browser.contexts().reduce((n,c)=>n+c.pages().length,0),workload_contexts:12,headless:true,network:localFixture?'owned loopback TLS gateway, Chromium-only mapping; local CA exception limited to owned contexts':'ordinary trusted public HTTPS/TLS; no artificial shaping'},limits:['JavaScript Canvas completion is not physical display latency','headless desktop and emulated phone are not physical device measurements','native clients run in browser pages, not host Node and not background workers','generator competes for local host resources during local preflight; target generator is off-host','snapshot cadence, simulation work, draw cadence, input-to-send and matching ACK RTT are separate clocks/quantities']};
+ const report={schema:'jm-snake-baseline-v1',run_id:manifest.run_id,started_at:new Date().toISOString(),source:manifest.profile.rules==='snake-configured-steering-rules-v1'?'actual configured-steering Snake 0.2.0':'actual configured-contact Snake 0.1.0',offered_input_hz:5,observations:[],clients:[],browser_errors:{page_errors:0,console_errors:0,failed_requests:0,http_errors:0},local_only:localFixture,automation:'12 scoped dummy accounts; 2 real rendered pages with ordinary mouse/keyboard/touch controls; 10 nonrendering browser-page WebSockets; no competitive platform bots',browser:await browser.version(),generator:{node:process.version,logical_cpus:cpus().length,cpu_model:cpus()[0]?.model,memory_bytes:totalmem(),support_browser_contexts_at_start:browser.contexts().length,support_browser_pages_at_start:browser.contexts().reduce((n,c)=>n+c.pages().length,0),workload_contexts:12,headless:true,network:localFixture?'owned loopback TLS gateway, Chromium-only mapping; local CA exception limited to owned contexts':'ordinary trusted public HTTPS/TLS; no artificial shaping'},limits:['JavaScript Canvas completion is not physical display latency','headless desktop and emulated phone are not physical device measurements','native clients run in browser pages, not host Node and not background workers','generator competes for local host resources during local preflight; target generator is off-host','snapshot cadence, simulation work, draw cadence, input-to-send and matching ACK RTT are separate clocks/quantities']};
  const pages=[],contexts=[],cdp=[],probes=[createControlResponseProbe(),createControlResponseProbe()],loop=monitorEventLoopDelay({resolution:20});loop.enable();const cpu=process.cpuUsage(),start=performance.now();let phase='login',capture;
  try{
   for(let index=0;index<12;index++){
@@ -120,7 +124,7 @@ export async function runSnakeBaseline({browser,manifest,operator,localFixture=f
     const intent=probes[index].intent(s,performance.now());
     // Dispatch a real boost edge before any new steering event can race its
     // strictly observed accepted/drawn false baseline.
-    if(index===0){if(intent.boost!==boost[0]){await page.keyboard[intent.boost?'down':'up']('Space');boost[0]=intent.boost;}const box=await page.locator('#game-canvas').boundingBox();await page.mouse.move(box.x+box.width/2+Math.cos(intent.angle)*box.width*.35,box.y+box.height/2+Math.sin(intent.angle)*box.height*.35);}
+    if(index===0){if(intent.boost!==boost[0]){await page.keyboard[intent.boost?'down':'up']('Space');boost[0]=intent.boost;}const box=await page.locator('#game-canvas').boundingBox();await dispatchSnakeMouse(page,box,intent);}
     else{
      const stick=await page.locator('#snake-joystick').boundingBox(),button=await page.locator('#snake-boost').boundingBox();await dispatchSnakeTouch(cdp[1],touch,stick,button,intent);
     }

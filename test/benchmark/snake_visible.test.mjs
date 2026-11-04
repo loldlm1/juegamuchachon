@@ -25,25 +25,25 @@ test.after(()=>{
 });
 
 async function scenario(browser,mode='desktop',negative=null){
- const context=await browser.newContext(mode==='touch'?devices['Pixel 5']:{viewport:{width:1000,height:1000}});
+ const context=await browser.newContext(mode==='touch'?devices['Pixel 5']:{viewport:{width:1000,height:1000},deviceScaleFactor:mode==='portrait'?2:1});
  try{
   const page=await context.newPage();await page.goto('about:blank');
   if(process.env.SNAKE_OBSERVER_COVERAGE)await page.coverage.startJSCoverage({reportAnonymousScripts:true});
   await page.evaluate(()=>{window.WebSocket=class extends EventTarget{send(){};};});
   await page.evaluate(snakeObserverSource()+'\n//# sourceURL=private-snake-observer.js');
   await page.evaluate(`${renderer}\n${preferences}\n${controls}\nwindow.__draw=draw;window.__controls=controls;`);
-  await page.evaluate(negative=>{
+  await page.evaluate(({negative,mode})=>{
    document.body.style.margin='0';document.body.innerHTML='<div id="authoritative-game"><canvas id="game-canvas" width="880" height="880" style="width:320px;height:320px"></canvas><button id="snake-boost">Impulso</button><button id="snake-joystick">Palanca</button></div>';
    document.querySelector('#authoritative-game').dataset.playerNames=JSON.stringify({1:'Uno',2:'Dos'});
    const socket=new WebSocket('https://example.test/game/websocket');window.__snakeProbe.configure(1,['1','2'],'m');
    const s={status:'running',rules_version:'snake-configured-contact-rules-v1',elapsed_ms:0,duration_ms:300000,arena_radius:400,natural_introduced:40,boost_enabled:true,sequences:{1:0,2:0},players:[1,2].map(i=>({user_id:i,x:(i-1)*100,y:0,angle:0,score:5,body:[{x:(i-1)*100,y:0},{x:(i-1)*100-10,y:0}],boosting:false,protected_ms:0,deaths:0,last_loss:0,last_drop:0,last_collision_ms:0})),food:[]};
    const receive=(topic,ref,response,status='ok')=>socket.dispatchEvent(new MessageEvent('message',{data:JSON.stringify(['1',ref,topic,'phx_reply',{status,response}])}));
    const state=()=>socket.dispatchEvent(new MessageEvent('message',{data:JSON.stringify(['1',null,'game:m','state',s])}));
-   const canvas=document.querySelector('#game-canvas');let seq=0;
+   const canvas=document.querySelector('#game-canvas');if(['portrait','landscape'].includes(mode)){canvas.dataset.viewport='immersive';canvas.dataset.cameraSpan='520';canvas.style.width=mode==='portrait'?'260px':'640px';canvas.style.height=mode==='portrait'?'640px':'260px';s.rules_version='snake-configured-steering-rules-v1';}let seq=0;
    const steering=window.__controls(document.querySelector('#authoritative-game'),canvas,()=>s.players[0],(angle,boost)=>socket.send(JSON.stringify(['1',String(++seq),'game:m','input',{seq,angle,boost}])));
    window.__case={s,socket,receive,state,canvas,steering,paint:()=>window.__draw(canvas,s,'1',{1:'Uno',2:'Dos'}),sequence:()=>seq,offerFalse:()=>{socket.send(JSON.stringify(['1',String(++seq),'game:m','input',{seq,angle:0,boost:false}]));return seq;}};
    state();socket.send(JSON.stringify(['1',String(++seq),'game:m','input',{seq,angle:0,boost:false}]));if(negative!=='noaccepted')receive('game:m','1',{seq:1});s.sequences[1]=1;s.elapsed_ms=50;state();window.__case.paint();
-  },negative);
+  },{negative,mode});
   if(negative==='laggingfalse')await page.evaluate(()=>{const c=window.__case,seq=c.offerFalse();c.receive('game:m',String(seq),{seq});});
   if(negative==='caughtup')await page.evaluate(()=>{const c=window.__case,seq=c.offerFalse();c.receive('game:m',String(seq),{seq});c.s.sequences[1]=seq;c.state();if(window.__snakeProbe.intent(0).response_probe?.reason!=='draw_not_caught_up')throw new Error('lagging Canvas must not be ready');c.paint();if(window.__snakeProbe.intent(0).response_probe?.ready!==true)throw new Error('drawn accepted false must become ready');});
   if(negative==='offscreen')await page.evaluate(()=>document.querySelector('#game-canvas').style.marginLeft='2000px');
@@ -135,4 +135,8 @@ test('control response rejects noncausal acceptance, prior motion, unrelated pla
    if(negative==='laggingfalse')assert.equal(after.input_to_visible_response.denied.draw_not_caught_up,1);
   }
  }finally{await browser.close();}
+});
+
+test('rectangular immersive portrait DPR2 and landscape use actual uniform camera scale for own halo causality',async()=>{
+ const browser=await chromium.launch({headless:true});try{for(const mode of ['portrait','landscape']){const {after}=await scenario(browser,mode);assert.equal(after.input_to_visible_response.samples,1,mode);assert.equal(after.cleanup_pending,0);}}finally{await browser.close();}
 });

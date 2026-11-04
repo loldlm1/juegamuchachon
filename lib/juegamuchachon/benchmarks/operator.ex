@@ -176,7 +176,8 @@ defmodule Juegamuchachon.Benchmarks.Operator do
 
   defp command(:snake_open, run_id) do
     m = read_manifest(run_id)
-    :ok = policy(%{seats: 12, rules: "snake-configured-contact-rules-v1"})
+    :ok = policy(%{seats: 12, rules: "snake-configured-steering-rules-v1"})
+    true = m["profile"]["rules"] == "snake-configured-steering-rules-v1"
     true = m["profile"]["name"] == "snake12" and m["rooms"] == []
 
     {:ok, room} =
@@ -502,7 +503,7 @@ defmodule Juegamuchachon.Benchmarks.Operator do
          lobbies: 0,
          seats: 12,
          duration_ms: 300_000,
-         rules: "snake-configured-contact-rules-v1",
+         rules: "snake-configured-steering-rules-v1",
          input_hz: 5
        }}
 
@@ -535,14 +536,14 @@ defmodule Juegamuchachon.Benchmarks.Operator do
 
   defp profile(_), do: {:error, :invalid_profile}
 
-  defp policy(%{rules: "snake-configured-contact-rules-v1"}) do
+  defp policy(%{rules: "snake-configured-steering-rules-v1"}) do
     gate = Repo.get(Rooms.Settings, 1) || %Rooms.Settings{}
     s = Rooms.GameSettings.get("snake-primitive", gate)
 
     if Juegamuchachon.Games.Integration.enabled?("snake-primitive") and
          {s.min_players, s.max_players, s.entry_minor, s.fee_basis_points, s.duration_seconds,
           s.rules_version} ==
-           {2, 12, 10_000, 1500, 300, "snake-configured-contact-rules-v1"},
+           {2, 12, 10_000, 1500, 300, "snake-configured-steering-rules-v1"},
        do: :ok,
        else: {:error, :policy_mismatch}
   end
@@ -587,17 +588,32 @@ defmodule Juegamuchachon.Benchmarks.Operator do
     File.rename!(p <> ".next", p)
   end
 
+  @doc false
+  def valid_saved_profile?(saved) when is_map(saved) and not is_struct(saved) do
+    with {:ok, expected} <- profile(saved["name"]) do
+      current = Map.new(expected, fn {k, v} -> {Atom.to_string(k), v} end)
+      # Historical cohorts retain readback/cleanup. snake_open independently
+      # requires the current profile before it can create a new offer.
+      accepted =
+        if saved["name"] == "snake12",
+          do: [current, Map.put(current, "rules", "snake-configured-contact-rules-v1")],
+          else: [current]
+
+      Map.delete(saved, "name") in accepted
+    else
+      _ -> false
+    end
+  end
+
+  def valid_saved_profile?(_), do: false
+
   defp read_manifest(id) do
     p = path(id)
     %{size: size, mode: mode, type: :regular} = File.stat!(p)
     true = size <= 65_536 and Bitwise.band(mode, 0o077) == 0
     manifest = File.read!(p) |> Jason.decode!()
     true = manifest["run_id"] == id and manifest["schema"] == "jm-benchmark-actors-v1"
-    {:ok, expected} = profile(manifest["profile"]["name"])
-
-    true =
-      Map.new(expected, fn {k, v} -> {Atom.to_string(k), v} end) ==
-        Map.delete(manifest["profile"], "name")
+    true = valid_saved_profile?(manifest["profile"])
 
     manifest
   end

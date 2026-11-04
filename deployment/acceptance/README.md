@@ -42,3 +42,14 @@ python3 -m unittest discover -s test/benchmark -p '*_test.py'
 node --check deployment/acceptance/workflow.mjs
 node --check deployment/acceptance/restore.mjs
 ```
+
+The current steering0.2 local preservation mode is explicitly selected with
+`--spec46-steering-forward` on `spec46-local.mjs`; it pins actual7a/schema28 as
+predecessor and the exact29 schema. Historical fractional preparation on590 is
+reported separately and completes before the actual current-image baseline.
+Older unflagged27 and `--spec46-admin-forward`28 modes retain their pinned
+identities. See [the exact release procedure](../staging/RELEASES.md#steering02-current28--new29-admission).
+The measured `snake12` profile now selects steering0.2; saved contact0.1 cohort
+readback/cleanup remains supported with its original profile identity. Rectangular
+rendered probes use published camera scales and uniform desktop pointer radius;
+all pixel/ACK/paid-boost, visibility, financial, first-state and time gates remain.

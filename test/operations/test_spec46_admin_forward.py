@@ -70,7 +70,7 @@ class AdminForwardDockerTests(AdminFixture, snake.SnakeForwardDockerTests):
 
 
 class AdminForwardAdmissionTests(AdminFixture, snake.SnakeForwardAdmissionTests):
-    source_revision = 'HEAD'
+    source_revision = '7a9642fd0caa9e2b5b0253f0f916e2641621b55a'
     missing_target_error = 'reviewed_spec46_admin_forward_artifact_required'
 
     def prepare(self):

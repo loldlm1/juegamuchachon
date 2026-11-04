@@ -113,6 +113,28 @@ SPEC46_ADMIN_FORWARD = {
 }
 
 
+# Steering0.2 is a distinct exact current28 -> new29 family. Earlier families
+# remain immutable; all pinned predecessors are retained metadata only.
+SPEC46_STEERING_FORWARD = {
+    'kind': 'spec46_snake_steering_forward_v1',
+    'security_floor_revision': SPEC46_FORWARD['security_floor_revision'],
+    'base_schema_sha256': SPEC46_ADMIN_FORWARD['schema_sha256'],
+    'schema_sha256': '95e0515fb8dd28959b7247a907623cdbec59c68051fd896893f8f92837a5107e',
+    'predecessor_revision': '7a9642fd0caa9e2b5b0253f0f916e2641621b55a',
+    'additions': {
+        '20261104020000_allow_snake_steering_offers.exs': '7f0f83ddc316261cd9981351ab7b9a788fbf26a832ad5e250ca3ad8e8aa84b66',
+    },
+    'history': [*SPEC46_ADMIN_FORWARD['history'], {
+        'source_revision': '7a9642fd0caa9e2b5b0253f0f916e2641621b55a',
+        'docker_image_id': 'sha256:c954eb1b860194b36aa81c00194b1f7e4cedf3b23eef15ccca73d46e231c5ec1',
+        'image_config_digest': 'sha256:1fa5611e0aec404b1557ca246f045761b4b397bac9d398b163479e7a948d0471',
+        'schema_sha256': '448bf53fed87cda32e2a8ff6028a23a727928f5bee63b7650c28128c3ecc4ee1',
+        'archive_sha256': 'd828444a6cce43a756db8ca7b5d350d184c411b30d9c61de32e4eb23fae175e4',
+        'archive_bytes': 47121284,
+    }],
+}
+
+
 def historical_forward(manifest, contract):
     transition = contract['transition']
     return any(all(manifest.get(key) == value for key, value in item.items()) for item in transition['history'])
@@ -185,14 +207,15 @@ def validate_contract(value):
             if value['format'] == 3:
                 transition = SPEC27_FORWARD
             else:
-                transition = next((item for item in [SPEC46_FORWARD, SPEC46_ADMIN_FORWARD]
+                transition = next((item for item in [SPEC46_FORWARD, SPEC46_ADMIN_FORWARD, SPEC46_STEERING_FORWARD]
                                    if value['transition'] == item), None)
                 if transition is None: raise ValueError()
             if value['transition'] != transition or value['security_floor_revision'] != transition['security_floor_revision'] or value['schema_sha256'] != transition['schema_sha256']: raise ValueError()
             base = dict(value['schema_migrations'])
             for name, digest in transition['additions'].items():
                 if base.pop(name, None) != digest: raise ValueError()
-            if len(base) != (17 if value['format'] == 3 else 22) or schema_hash(base) != transition['base_schema_sha256']: raise ValueError()
+            base_count = 17 if value['format'] == 3 else 28 if transition == SPEC46_STEERING_FORWARD else 22
+            if len(base) != base_count or schema_hash(base) != transition['base_schema_sha256']: raise ValueError()
         identities = []; revisions = []; seen_schemas = set()
         for manifest in value['artifacts']:
             validate_manifest(manifest)
@@ -480,6 +503,14 @@ class Manager:
         current = state['current']
         return self.contract['format'] in [3, 4] and current and not current['known_good'] and not historical_forward(current['manifest'], self.contract)
 
+    def stopped_predecessor_repair(self, state):
+        # Import-only exception for the actually unconfirmed current28 selection.
+        # This never grants historical execution or broad partial-schema recovery.
+        current = state['current']
+        return (self.contract.get('transition') == SPEC46_STEERING_FORWARD and current
+                and not current['known_good'] and state['phase'] in ['stopped', 'stopped_forward_failure']
+                and artifact_identity(current['manifest']) == SPEC46_STEERING_FORWARD['history'][-1])
+
     def inspect_stopped(self, state):
         manifest = state['current']['manifest']
         if hasattr(self.backend, 'ensure_database'): self.backend.ensure_database(manifest)
@@ -499,7 +530,7 @@ class Manager:
     def import_candidate(self):
         with self.operation():
             state = self.state()
-            repair = self.forward_recovery(state) and state['phase'] in ['stopped', 'stopped_forward_failure']
+            repair = (self.forward_recovery(state) and state['phase'] in ['stopped', 'stopped_forward_failure']) or self.stopped_predecessor_repair(state)
             if state['candidate'] or state['retired'] or (state['current'] and (not state['current']['known_good'] or state['phase'] == 'awaiting_verification') and not repair): raise ReleaseError('finish_or_cleanup_previous_candidate')
             manifest = read_json(self.profile.incoming / 'manifest.json'); self.executable(manifest)
             if repair:

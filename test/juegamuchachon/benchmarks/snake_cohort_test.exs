@@ -29,6 +29,7 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
 
   test "fixed twelve-player profile provisions genuine confirmed dummy players and no owner or pending transfer" do
     assert {:ok, manifest} = Operator.prepare(Ecto.UUID.generate(), "snake12")
+    assert manifest.profile.rules == "snake-configured-steering-rules-v1"
     assert length(manifest.actors) == 12
     assert manifest.mixed == nil
     assert Repo.aggregate(Rooms.Room, :count) == 0
@@ -37,6 +38,53 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
       user = Accounts.get_user_by_email_and_password(actor.email, actor.password)
       assert user.role == :player and Accounts.User.email_verified?(user)
     end
+  end
+
+  test "saved contact0.1 reader preserves exact legacy contract while rejecting a current-profile mismatch" do
+    alias Juegamuchachon.{GameRuntime, Games, Settlements}
+    alias Juegamuchachon.Games.SnakeConfiguredProfile
+    {:ok, m} = Operator.prepare(Ecto.UUID.generate(), "snake12")
+    {:ok, quote} = SnakeConfiguredProfile.quote()
+    room = Repo.insert!(struct(Rooms.Room, quote))
+
+    identities =
+      for actor <- m.actors do
+        user = Accounts.get_user!(actor.id)
+
+        {:ok, _} =
+          Rooms.join(Accounts.Scope.for_user(user), room.id, %{
+            "operation_id" => Ecto.UUID.generate(),
+            "quote_id" => room.id
+          })
+
+        token = Accounts.generate_user_session_token(user)
+        {:ok, _} = Rooms.connect(token, room.id)
+        {:ok, identity} = Games.authenticate(token)
+
+        identity
+      end
+
+    match = Repo.get_by!(Rooms.Match, room_id: room.id)
+
+    for identity <- identities,
+        do:
+          {:ok, _} =
+            GameRuntime.input(identity, match.id, %{"seq" => 1, "angle" => 0.0, "boost" => false})
+
+    for _ <- 1..6 do
+      GameFixtures.Clock.advance(50_000)
+      {:ok, _} = GameRuntime.advance(match.id)
+    end
+
+    {:ok, _} = Settlements.settle(match.id)
+    saved = m |> Map.put(:rooms, [room.id]) |> Jason.encode!() |> Jason.decode!()
+    assert_raise MatchError, fn -> SnakeCohort.verify(saved) end
+    saved = put_in(saved, ["profile", "rules"], "snake-configured-contact-rules-v1")
+
+    assert %{
+             ok: true,
+             contract: %{"game_release" => "0.1.0", "adapter" => "snake-configured-contact-v1"}
+           } = SnakeCohort.verify(saved)
   end
 
   test "independent saved-score tie readback uses occupied positions and saved user ID cents order" do
@@ -92,13 +140,18 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
               })
           )
 
-    GameFixtures.Clock.advance(300_000)
-    assert {:ok, _} = GameRuntime.advance(match.id)
+    for _ <- 1..6 do
+      GameFixtures.Clock.advance(50_000)
+      assert {:ok, _} = GameRuntime.advance(match.id)
+    end
+
     assert {:ok, _} = Settlements.settle(match.id)
     saved = m |> Map.put(:rooms, [room.id]) |> Jason.encode!() |> Jason.decode!()
     result = SnakeCohort.verify(saved)
     assert result.commits == 12 and result.settlements == 12 and result.house_minor == 18000
     assert result.outcome["elapsed_ms"] == 300_000
+    assert result.contract["game_release"] == "0.2.0"
+    assert result.contract["movement_version"] == "size-aware-radius-v1"
     assert length(result.operation_ids) == length(Enum.uniq(result.operation_ids))
     p = Repo.get_by!(Rooms.Participation, user_id: hd(m.actors).id)
     import Ecto.Query

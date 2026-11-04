@@ -53,11 +53,24 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohort do
     true = Contracts.valid?(match.contract, room)
     c = match.contract
 
+    profile = {m["profile"]["rules"], c["rules_version"], c["adapter"], c["game_release"]}
+
     true =
-      {c["adapter"], c["game_release"], c["duration_ms"], c["entry_minor"], c["fee_basis_points"],
-       c["tie_order"]} ==
-        {"snake-configured-contact-v1", "0.1.0", 300_000, 10_000, 1500,
-         "saved-user-id-ascending-v1"}
+      profile in [
+        {"snake-configured-contact-rules-v1", "snake-configured-contact-rules-v1",
+         "snake-configured-contact-v1", "0.1.0"},
+        {"snake-configured-steering-rules-v1", "snake-configured-steering-rules-v1",
+         "snake-configured-steering-v1", "0.2.0"}
+      ]
+
+    true =
+      {c["duration_ms"], c["entry_minor"], c["fee_basis_points"], c["tie_order"]} ==
+        {300_000, 10_000, 1500, "saved-user-id-ascending-v1"}
+
+    if c["game_release"] == "0.2.0",
+      do:
+        true =
+          {c["movement_version"], c["camera"]} == {"size-aware-radius-v1", "own-follow-520"}
 
     :ok = Contracts.validate_outcome(match.outcome, c, ids)
     expected = prizes(match.outcome["players"])
