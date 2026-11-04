@@ -180,3 +180,48 @@ for target configuration and persistent private credentials. Install the new
 operator and exact admitted contract together under the existing release lock;
 all prior drain, backup, identity, resource and target-verification requirements
 remain in force. Admission itself does not execute compatibility tests.
+
+## Steering0.2 current28 → new29 admission
+
+`--spec46-steering-forward` selects the separate exact `SPEC46_STEERING_FORWARD`
+family. It pins current source `7a9642fd0caa9e2b5b0253f0f916e2641621b55a`, its
+image/config/archive tuple and its full28-migration base. The sole addition is
+`20261104020000_allow_snake_steering_offers.exs`, SHA256
+`7f0f83ddc316261cd9981351ab7b9a788fbf26a832ad5e250ca3ad8e8aa84b66`, producing
+schema29 `95e0515fb8dd28959b7247a907623cdbec59c68051fd896893f8f92837a5107e`.
+The immutable source floor remains `fca48744c6aab723843178d94300b40856eb6285`.
+All earlier family objects/selectors and historical tuples retain their original
+identities. Historical artifacts cannot execute; no28 binary runs against29.
+
+Admission still requires a separately measured actual7a/schema28→candidate29
+preservation report bound to both immutable artifacts and all existing forward
+checks. Source tests and historical990/f9/7a receipts do not provide that proof.
+Two-to-four-artifact admission, exact retained history, role/schema checks,
+archive/storage limits, drain/backup/time bounds and one-way recovery remain.
+
+The currently unconfirmed7a selection may import an independently admitted29
+candidate only after guarded stop establishes `stopped` or
+`stopped_forward_failure`, the exact pinned predecessor identity remains selected,
+no app is running, both admissions are closed, and the held financial drain guard
+observes exactly the28 versions. Import does not confirm7a. Activation retains it
+as unconfirmed retirement metadata. Other historical/unconfirmed selections,
+partial/extra schemas and active/unknown phases retain their existing refusals.
+A selected unconfirmed29 image may recover only from exact28 or exact29; normal
+known-good29 restarts require all29 versions.
+
+```sh
+SPEC46_LOCAL_REHEARSAL=1 node deployment/acceptance/spec46-local.mjs \
+  --spec46-steering-forward ACTUAL_NEW_MANIFEST.json PRIVATE_REHEARSAL.json
+```
+
+This new local mode genuinely seeds fractional historical operations on the
+exact590/schema22 image, upgrades and starts actual7a/schema28, and only then
+captures the admission preservation baseline. It completes ordinary owner and
+independent-agent password/terms/TOTP, a real saved0.1 match, and retained sessions
+before the actual28→29 transition. It verifies exact whole/fractional replay,
+history, a real30-second0.2 match, Práctica, same-image restart, and owned cleanup.
+Its owned mode0700 incident bind belongs to service10002:10002 and survives both
+same-container restart and container replacement. A synthetic storage sentinel
+is identified as such; live checks use bounded read-only `Journal.read/1`.
+`SPEC46_FULL_BASELINE=1` additionally runs the unchanged real N12/300-second game
+and360-second host capture. Target acceptance remains a separate required check.

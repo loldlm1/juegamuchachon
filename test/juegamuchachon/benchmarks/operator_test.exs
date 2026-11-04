@@ -16,6 +16,35 @@ defmodule Juegamuchachon.Benchmarks.OperatorTest do
     :ok
   end
 
+  @tag :saved_profile
+  test "saved current and historical cohort profiles preserve exact identities and reject altered bounds" do
+    current = %{
+      "name" => "snake12",
+      "competitors" => 12,
+      "lobbies" => 0,
+      "seats" => 12,
+      "duration_ms" => 300_000,
+      "rules" => "snake-configured-steering-rules-v1",
+      "input_hz" => 5
+    }
+
+    legacy = Map.put(current, "rules", "snake-configured-contact-rules-v1")
+    assert Operator.valid_saved_profile?(current)
+    assert Operator.valid_saved_profile?(legacy)
+
+    for invalid <- [
+          nil,
+          %{},
+          Map.put(current, "seats", 2),
+          Map.put(legacy, "duration_ms", 30_000),
+          Map.put(current, "rules", "unknown"),
+          Map.put(current, "extra", true),
+          Map.put(current, "name", "unknown")
+        ] do
+      refute Operator.valid_saved_profile?(invalid)
+    end
+  end
+
   test "scoped actors use consent, normal local confirmation and password contracts with no owner promotion" do
     assert {:ok, manifest} = Operator.prepare(Ecto.UUID.generate(), "local-smoke")
     assert length(manifest.actors) == 6

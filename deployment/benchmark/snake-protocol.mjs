@@ -10,8 +10,8 @@ export function decodeSnakeFrame(bytes,match,ids,expectedLeaveRef=null){
  if(topic==='phoenix')return event==='phx_reply'&&p.status==='ok'&&p.response&&typeof p.response==='object'?{join,ref,topic,event,reply:p.response}:null;
  if(['phx_close','phx_error'].includes(event))return {join,ref,topic,event};
  const check=value=>{
-  const s=parseRunning(value,ids);if(s&&s.rules_version==='snake-configured-contact-rules-v1'&&s.duration_ms===300000)return s;
-  const t=parseTerminal(value,ids);if(t&&t.outcome.rules_version==='snake-configured-contact-rules-v1'&&t.outcome.elapsed_ms===300000)return t;
+  const s=parseRunning(value,ids);if(s&&['snake-configured-contact-rules-v1','snake-configured-steering-rules-v1'].includes(s.rules_version)&&s.duration_ms===300000)return s;
+  const t=parseTerminal(value,ids);if(t&&['snake-configured-contact-rules-v1','snake-configured-steering-rules-v1'].includes(t.outcome.rules_version)&&t.outcome.elapsed_ms===300000)return t;
   if(value?.status==='interrupted'||value?.status==='refunded')return value;
   return null;
  };

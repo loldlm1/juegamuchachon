@@ -10,7 +10,9 @@ export function createVisibleBoostProbe({state,user,record}){
  function showing(canvas){
   if(document.visibilityState!=='visible'||!canvas?.isConnected)return false;
   const b=canvas.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2;
-  const rx=14.5*b.width/880,ry=14.5*b.height/880;
+  const cssScale=Number(canvas.dataset.cameraCssScale);
+  const rx=14.5*(canvas.dataset.viewport==='immersive'?cssScale:b.width/880),ry=14.5*(canvas.dataset.viewport==='immersive'?cssScale:b.height/880);
+  if(!Number.isFinite(rx)||!Number.isFinite(ry)||rx<=0||ry<=0)return false;
   if(!b.width||!b.height||x-rx<0||y-ry<0||x+rx>=innerWidth||y+ry>=innerHeight)return false;
   for(let e=canvas;e;e=e.parentElement){const s=getComputedStyle(e);if(s.visibility!=='visible'||s.display==='none'||Number(s.opacity)!==1)return false;}
   return document.elementFromPoint(x,y)===canvas&&Array.from({length:16},(_,i)=>i*Math.PI/8).every(a=>document.elementFromPoint(x+Math.cos(a)*rx,y+Math.sin(a)*ry)===canvas);
@@ -19,7 +21,8 @@ export function createVisibleBoostProbe({state,user,record}){
   if(counts.readbacks>=cap.readbacks)return null;
   counts.readbacks++;const started=performance.now();
   try{
-   const c=canvas.getContext('2d'),radius=13*canvas.width/880;
+   const c=canvas.getContext('2d'),scale=canvas.dataset.viewport==='immersive'?Number(canvas.dataset.cameraScale):canvas.width/880;
+   if(!Number.isFinite(scale)||scale<=0)return null;const radius=13*scale;
    return Array.from({length:16},(_,i)=>{const a=i*Math.PI/8,p=c.getImageData(Math.round(canvas.width/2+Math.cos(a)*radius),Math.round(canvas.height/2+Math.sin(a)*radius),1,1).data;
     return p[0]>=245&&p[1]>=230&&p[2]>=140&&p[2]<=190&&p[3]>=240;});
   }catch{counts.readback_errors++;return null;}finally{const elapsed=performance.now()-started;counts.readback_cpu_ms+=elapsed;counts.readback_max_ms=Math.max(counts.readback_max_ms,elapsed);}

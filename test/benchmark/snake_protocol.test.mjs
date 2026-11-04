@@ -35,3 +35,19 @@ test('empty game replies qualify only a correlated expected leave lifecycle ackn
  assert.equal(decodeSnakeFrame(leave(null),match,ids,null),null);
  assert.equal(decodeSnakeFrame(leave('44',{unexpected:true}),match,ids,'44'),null);
 });
+
+test('current steering snapshots retain exact baseline duration and structural validation while contact remains readable',()=>{
+ const current={...state(),rules_version:'snake-configured-steering-rules-v1'};
+ assert.equal(decodeSnakeFrame(wire(current),match,ids)?.state.rules_version,current.rules_version);
+ for(const bad of [{...current,rules_version:'unreviewed'}, {...current,duration_ms:30000}, {...current,players:current.players.slice(1)}])assert.equal(decodeSnakeFrame(wire(bad),match,ids),null);
+});
+
+test('contact and steering join replies retain optional safe correlation without weakening state or frame bounds',()=>{
+ for(const rules_version of ['snake-configured-contact-rules-v1','snake-configured-steering-rules-v1']){
+  const diagnostic={run_id:'abcdefghijklmnopqrstuvwx',socket_id:'ZYXWVUTSRQPONMLKJIHGFEDC'};
+  const response={...state(),rules_version,diagnostic},join=JSON.stringify(['1','1','game:'+match,'phx_reply',{status:'ok',response}]);
+  assert.deepEqual(decodeSnakeFrame(join,match,ids)?.state.diagnostic,diagnostic);
+  assert.equal(decodeSnakeFrame(join+' '.repeat(MAX_SNAKE_FRAME_BYTES),match,ids),null);
+  response.players.pop();assert.equal(decodeSnakeFrame(JSON.stringify(['1','1','game:'+match,'phx_reply',{status:'ok',response}]),match,ids),null);
+ }
+});
