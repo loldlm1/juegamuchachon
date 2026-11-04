@@ -37,9 +37,24 @@ defmodule Juegamuchachon.GameRuntime.Session do
   end
 
   @impl true
-  def handle_call(:snapshot, _from, state), do: {:reply, {:ok, snapshot(state)}, state}
+  def handle_call(request, from, state) do
+    if Juegamuchachon.Benchmarks.enabled?() do
+      source = call_source(request)
+      started = System.monotonic_time()
 
-  def handle_call({:subscribe, user, pid}, _from, state) do
+      try do
+        call(request, from, state, true)
+      after
+        call_timing(:call, System.monotonic_time() - started, source)
+      end
+    else
+      call(request, from, state, false)
+    end
+  end
+
+  defp call(:snapshot, _from, state, _measured?), do: {:reply, {:ok, snapshot(state)}, state}
+
+  defp call({:subscribe, user, pid}, _from, state, _measured?) do
     count = Enum.count(state.subscribers, fn {_, {owner, _}} -> owner == user end)
 
     cond do
@@ -57,8 +72,8 @@ defmodule Juegamuchachon.GameRuntime.Session do
     end
   end
 
-  def handle_call({:input, user, attrs}, _from, state) do
-    state = step(state)
+  defp call({:input, user, attrs}, _from, state, measured?) do
+    state = call_step(state, :input, measured?)
     now = Clock.now()
     {window, count} = Map.get(state.rates, user, {now, 0})
     {window, count} = if now - window >= 1000, do: {now, 0}, else: {window, count}
@@ -106,10 +121,34 @@ defmodule Juegamuchachon.GameRuntime.Session do
     end
   end
 
-  def handle_call(:advance, _from, state) do
-    state = step(state)
+  defp call(:advance, _from, state, measured?) do
+    state = call_step(state, :advance, measured?)
     {:reply, {:ok, snapshot(state)}, state}
   end
+
+  defp call_source(:snapshot), do: :snapshot
+  defp call_source({:subscribe, _, _}), do: :subscribe
+  defp call_source({:input, _, _}), do: :input
+  defp call_source(:advance), do: :advance
+
+  defp call_step(state, _source, false), do: step(state)
+
+  defp call_step(state, source, true) do
+    started = System.monotonic_time()
+
+    try do
+      step(state)
+    after
+      call_timing(:call_step, System.monotonic_time() - started, source)
+    end
+  end
+
+  # Full call body and its step subset overlap. Neither includes mailbox wait,
+  # caller authorization, Channel handling or transport. `after` also captures
+  # ordinary exceptions before the existing runtime failure handling takes over.
+  defp call_timing(event, duration, source),
+    do:
+      :telemetry.execute([:juegamuchachon, :game, event], %{duration: duration}, %{source: source})
 
   @impl true
   def handle_info(:tick, state) do
