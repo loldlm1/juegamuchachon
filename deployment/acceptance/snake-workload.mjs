@@ -26,6 +26,12 @@ export function captureReady(text,runId,revision,image){
    Number.isFinite(s.at)&&s.runtime.run_id===runId&&s.runtime.revision===revision&&s.runtime.active===true;
  }catch{return false;}
 }
+export function renderedResponseReady(clients){
+ return Array.isArray(clients)&&clients.length>=2&&clients.slice(0,2).every(c=>{
+  const response=c.input_to_visible_response,h=c.histograms?.control_event_to_visible_response;
+  return c.visible_draws>=2&&c.histograms?.draw_interval?.count>=1&&response?.unavailable===false&&response.samples>=1&&response.samples<=16&&h?.count===response.samples&&Number.isFinite(h.mean_ms)&&h.mean_ms>=0&&Number.isFinite(h.max_ms)&&h.max_ms>=h.mean_ms;
+ });
+}
 export async function configureSnakeBaseline(owner){
  await owner.goto('/admin/salas/configuracion?game=snake-primitive');
  for(const [id,value] of [['room-count','2'],['maximum-players','12'],['future-entry','100'],['future-fee','15'],['future-duration','300']])await owner.locator('#'+id).fill(value);
@@ -100,7 +106,7 @@ export async function runSnakeBaseline({browser,manifest,operator,localFixture=f
   must(report.clients.every(c=>c.last_state_elapsed_ms>=295000&&c.acked>=100&&c.first_state_elapsed_ms<10000&&c.last_acked_at_ms-c.first_acked_at_ms>=285000&&c.max_ack_gap_ms<=5000&&c.terminal_observed_at_ms-c.last_acked_at_ms<=5000&&c.invalid===0&&c.timeouts===0&&c.native_errors===0),'sustained_twelve_activity_required');
   report.achieved_concurrency={samples:report.observations.length,full_fresh_samples:report.observations.filter(s=>s.fresh_clients===12).length,sample_interval_ms:2000,freshness_ms:1000,max_accepted_input_gap_ms:Math.max(...report.clients.map(c=>c.max_ack_gap_ms)),max_terminal_input_gap_ms:Math.max(...report.clients.map(c=>c.terminal_observed_at_ms-c.last_acked_at_ms)),active_span_min_ms:Math.min(...report.clients.map(c=>c.last_acked_at_ms-c.first_acked_at_ms)),qualification:'each player active input span>=285s after disclosed attachment; no accepted-input gap>5s; timestamped2s freshness/deltas retained; no FPS/latency target'};
   must(report.achieved_concurrency.full_fresh_samples>0,'twelve_fresh_overlap_required');
-  must(report.clients.slice(0,2).every(c=>c.visible_draws>=2&&c.histograms.draw_interval.count>=1),'actual_visible_canvas_evidence_required');
+  must(renderedResponseReady(report.clients),'attributable_visible_response_on_both_renderers_required');
   // Stop owned native transports before result navigation; the rendered
   // clients have already observed their ordinary finite terminal transition.
   await Promise.all(pages.map(p=>p.evaluate(()=>window.__snakeProbe.stop())));

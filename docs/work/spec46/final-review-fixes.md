@@ -1,0 +1,64 @@
+# Final review correction — attributable client response
+
+Approved [specification](../../specs/snake-primitive.md):129/170 and
+[ticket13](../../tickets/snake-primitive/13-real-game-staging-acceptance.md):17
+require client input response separately from frame timing and delivery/RTT.
+The immutable review baseline remains `fca48744c6aab723843178d94300b40856eb6285`;
+this worker started from integrated `b67d75f` and applies ECC TDD as the sole
+implementation cycle under the existing hybrid authorization. No target action,
+release, deployment, final merge, SMTP or production operation is authorized here.
+
+The correction is private acceptance tooling only. Actual game code, authority,
+financial rules, assets, saved contracts and the five-second game caller are
+unchanged. A normal boost-on keyboard/mouse/touch control must follow an accepted
+and actually drawn false state with earned mass. Its first false→true command
+must receive its own socket/topic/ref/sequence ACK and later own paid boost state
+without death/protection. The actual renderer must draw that player's halo and
+label, and at least three of sixteen sampled canvas pixels must change to halo
+color. The halo and sampled positions must be visible and unobscured. Generic
+motion, ACKs, state arrival, unchanged requests and unrelated players do not count.
+
+The same browser clock stamps Canvas `restore` completion before pixel validation;
+readback sum/max is reported separately. Baseline readback and small draw wrappers
+can affect observed input/draw cost. These are instrumented JavaScript completion
+samples, not photons, physical phones or a formal latency/FPS budget. General
+state→render attribution remains unavailable. The reusable local/target workload
+now refuses success without a qualified sample on **both** rendered clients.
+
+One-use candidates expire after5s;64 armed events,16 samples and256 readbacks cap
+the probe. Visibility, cancellation, disconnect, terminal state and stop release
+candidates. A new socket resets accepted/drawn baselines and pending timers;
+stale socket ACK/state/close cannot affect the new socket. Context closure owns
+the injected private wrappers; no application route/flag/listener is published.
+
+## ECC TDD evidence
+
+| Behavior | Actual RED | Actual GREEN |
+| --- | --- | --- |
+| Ordinary desktop/native-touch input produces actual own Canvas response | `snake_visible.test.mjs`: desktop reported unavailable; expected false, actual true. | Both real controls and real renderer/pixel flows pass. |
+| Twelve-player success requires response samples from both renderers | `snake_capture.test.mjs`: newly exercised required export missing (intended missing gate). | Positive two-renderer sample and empty/missing/unavailable/invalid sample negatives pass. |
+| ACK cannot cross sockets with reused topic/ref/sequence | Independent review's reproducer failed: response count1 rather than0. | New socket and delayed stale-socket ACK/state/close negatives pass; current socket ACK then qualifies once. |
+
+Focused browser scenarios also reject old motion, held/no-op boosts, nonboost
+events, wrong topic/ref/sequence, rejection, unpaid/unchanged/wrong-player state,
+death/protection, new false intent, release/stop/disconnect, hidden/offscreen/
+covered output, absent baseline acceptance, readback errors, absent credit,
+preexisting halo pixels, unrelated/empty/clipped Canvas output and expired probes.
+The readback cap and pending cleanup are exercised. These controlled browser
+fixtures supplement the actual public twelve-player proof below.
+
+Chromium V8 executed-range coverage for the new helper is **49/53 code lines,
+92.45%**, merged across actual browser scenarios, with every non-indentation
+character required for a covered line; comments/blank/brace-only lines excluded.
+This is helper browser coverage, separate from the established application client
+and backend coverage. No checkpoint commit series was requested or created.
+
+Final complete checks and current actual-image proof are recorded below after
+execution. Private raw evidence lives under
+`/home/loldlm/.codex/tmp/juegamuchachon-spec46/final-review-fix/`.
+
+The Standards P3 duplicated geometry arithmetic is accepted as a nonblocking
+heuristic. This helper correction needs no backend geometry change; a speculative
+refactor would broaden mechanics risk without closing the measurement finding.
+No future issue or refinement story is created. Required real staging acceptance
+remains **NOT PERFORMED** until the separate bounded grant and actual target proof.
