@@ -34,12 +34,22 @@ commits only. Root alone owns target operations and shared GitHub progress.
 | Explicit local family rejects tampered or cross-family maps before resources exist | Intended missing helper-module API, exit1; this is an API seam RED, not a runtime schema rejection claim | Two mode/schema tests pass,100% scoped line/branch/function coverage |
 | Existing helper behavior remains compatible | Existing tests retained | Focused native19/19 pass in4.52s: mode, bootstrap, restart, target preparation and private staging state |
 
-Node syntax and diff whitespace checks pass. The policy suite reuses real
-filesystem/state/lock/archives plus injected Docker boundaries; it is not
-actual-image or target evidence. Full operator coverage, immutable-image local
-rehearsal/admission and actual target acceptance are **pending** at this source
-checkpoint. No build/browser/target job was started while the Ecto worker owns
-the exclusive full-backend window. Source logs are private0700/0600 under
+Node syntax, embedded local-cleanup Elixir parsing and diff whitespace checks
+pass. The focused policy suite reuses real filesystem/state/lock/archives plus
+injected Docker boundaries; it is not actual-image or target evidence.
+
+After the Ecto worker released its full-backend window, whole operator coverage
+actually exited0 at helper sourced2046cd: **194/194 PASS**,291.554s, including
+real bounded PostgreSQL drain and Caddy wire probes. `coverage run --source=deployment
+-m unittest discover -s test/operations` measured **82.918149%** overall
+(1165/1405lines), with its80%gate passing; release90.864600%,
+compatibility92.553191%. Existing configure-defaults65.71% and public verifier45.69%
+remain below80 individually; this worker changes neither. No skipped/failure
+summary was reported. Subsequent normal root mergee9a867c changes only accepted
+Ecto lock/evidence/canonical docs; measured operator/helper inputs remain exact.
+New image and actual preservation/admission remain pending at this checkpoint.
+No target action or Docker build was performed by this worker. Logs and coverage
+JSON are private0700/0600 under
 `/home/loldlm/.codex/tmp/juegamuchachon-spec46/admin-release/`.
 
 Root will supply the newly built accepted auth+Ecto3.14.3 manifest. This worker
