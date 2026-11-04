@@ -54,7 +54,7 @@ test('a missing parent is refused without creating a directory',t=>{
 
 test('real diagnostic storage refusal preserves the original attachment rejection',async t=>{
  const directory=fixture(t),path=join(directory,'failure.json'),original=new Error('original attachment failure');
- writeFileSync(path,'earlier evidence',{mode:0o644});
+ writeFileSync(path,'earlier evidence',{mode:0o644});chmodSync(path,0o644);
  await assert.rejects(runSnakeAttachments([0],async(page,index,stage)=>{stage('csrf_read');throw original;},failure=>writePrivateDiagnostic(path,failure.private)),error=>error===original);
  assert.equal(readFileSync(path,'utf8'),'earlier evidence');assert.equal(lstatSync(path).mode&0o777,0o644);
 });
