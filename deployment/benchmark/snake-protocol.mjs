@@ -32,12 +32,13 @@ export function steeringIntent(state,user,index=0){
  return {angle:Math.atan2(target.y-own.y,target.x-own.x),boost:own.score>=3&&phase>=40&&phase<70&&!own.protected_ms};
 }
 export function activity(){
- let previous=null;const counts={score_gain_observations:0,prepaid_boost_observations:0,death_increments:0,protection_observations:0,collision_loss_observations:0,collision_food_observations:0,max_score:0,first_elapsed_ms:null,last_elapsed_ms:null};
+ let previous=null;const counts={score_gain_observations:0,observed_net_score_gain:0,prepaid_boost_observations:0,boost_spend_observations:0,observed_boost_score_decrease:0,max_collision_loss:0,max_collision_drop:0,death_increments:0,protection_observations:0,collision_loss_observations:0,collision_food_observations:0,max_score:0,first_elapsed_ms:null,last_elapsed_ms:null};
  return {observe(s,user){const own=s.players.find(p=>p.user_id===Number(user));if(!own)return;
  counts.first_elapsed_ms??=s.elapsed_ms;counts.last_elapsed_ms=s.elapsed_ms;counts.max_score=Math.max(counts.max_score,own.score);
- if(previous&&own.score>previous.score&&own.deaths===previous.deaths)counts.score_gain_observations++;
+ if(previous&&own.score>previous.score&&own.deaths===previous.deaths){counts.score_gain_observations++;counts.observed_net_score_gain+=own.score-previous.score;}
+ if(previous&&own.score<previous.score&&own.deaths===previous.deaths){counts.boost_spend_observations++;counts.observed_boost_score_decrease+=previous.score-own.score;}
  if(own.boosting)counts.prepaid_boost_observations++;
- if(previous&&own.deaths>previous.deaths){counts.death_increments+=own.deaths-previous.deaths;if(own.last_loss>0)counts.collision_loss_observations++;}
+ if(previous&&own.deaths>previous.deaths){counts.death_increments+=own.deaths-previous.deaths;counts.max_collision_loss=Math.max(counts.max_collision_loss,own.last_loss);counts.max_collision_drop=Math.max(counts.max_collision_drop,own.last_drop);if(own.last_loss>0)counts.collision_loss_observations++;}
  if(own.protected_ms>0)counts.protection_observations++;
  if(s.food.some(f=>f.kind==='collision'))counts.collision_food_observations++;
  previous={score:own.score,deaths:own.deaths};},report(){return {...counts};}};

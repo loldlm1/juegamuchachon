@@ -83,7 +83,13 @@ export async function runSnakeBaseline({browser,manifest,operator,localFixture=f
    if(tick>=nextSample){const at=Date.now(),clients=await Promise.all(pages.map(p=>p.evaluate(()=>window.__snakeProbe.report())));report.observations.push({generator:generatorChildren(),at:new Date(at).toISOString(),observation_duration_ms:Date.now()-at,players:clients.map((c,index)=>({index,acked:c.acked,ack_delta:c.acked-previousAcks[index],last_ack_age_ms:c.last_ack_age_ms,elapsed_ms:c.last_state_elapsed_ms,status:c.terminal})),active_clients:clients.filter(c=>c.terminal==='running').length,fresh_clients:clients.filter(c=>c.last_ack_age_ms!==null&&c.last_ack_age_ms<=1000).length});previousAcks=clients.map(c=>c.acked);nextSample=tick+2000;reportProgress({phase:'active_game',elapsed_ms:states[0]?.elapsed_ms,clients:clients.filter(c=>c.terminal==='running').length});}
    await delay(Math.max(0,200-(performance.now()-tick)));
   }
-  report.measured_finished_at=new Date().toISOString();report.clients=await Promise.all(pages.map((p,index)=>p.evaluate(()=>window.__snakeProbe.report()).then(c=>({index,...c}))));
+  for(let attempt=0;attempt<75;attempt++){
+   report.clients=await Promise.all(pages.map((p,index)=>p.evaluate(()=>window.__snakeProbe.report()).then(c=>({index,...c}))));
+   if(report.clients.every(c=>['pending_settlement','settled'].includes(c.terminal)))break;
+   await delay(200);
+  }
+  must(report.clients.every(c=>['pending_settlement','settled'].includes(c.terminal)),'all_twelve_terminal_readbacks_required');
+  report.measured_finished_at=new Date().toISOString();
   must(report.clients.every(c=>c.last_state_elapsed_ms>=295000&&c.acked>=100&&c.first_state_elapsed_ms<10000&&c.last_acked_at_ms-c.first_acked_at_ms>=285000&&c.max_ack_gap_ms<=5000&&c.invalid===0&&c.timeouts===0&&c.native_errors===0),'sustained_twelve_activity_required');
   report.achieved_concurrency={samples:report.observations.length,full_fresh_samples:report.observations.filter(s=>s.fresh_clients===12).length,sample_interval_ms:2000,freshness_ms:1000,max_accepted_input_gap_ms:Math.max(...report.clients.map(c=>c.max_ack_gap_ms)),active_span_min_ms:Math.min(...report.clients.map(c=>c.last_acked_at_ms-c.first_acked_at_ms)),qualification:'each player active input span>=285s after disclosed attachment; no accepted-input gap>5s; timestamped2s freshness/deltas retained; no FPS/latency target'};
   must(report.achieved_concurrency.full_fresh_samples>0,'twelve_fresh_overlap_required');
@@ -91,9 +97,9 @@ export async function runSnakeBaseline({browser,manifest,operator,localFixture=f
   // Stop owned native transports before result navigation; the rendered
   // clients have already observed their ordinary finite terminal transition.
   await Promise.all(pages.map(p=>p.evaluate(()=>window.__snakeProbe.stop())));
-  const activity=report.clients.map(c=>c.activity);must(activity.some(a=>a.score_gain_observations>0)&&activity.some(a=>a.prepaid_boost_observations>0)&&activity.some(a=>a.death_increments>0&&a.protection_observations>0)&&activity.some(a=>a.collision_loss_observations>0&&a.collision_food_observations>0),'actual_food_boost_contact_protection_required');
+  const activity=report.clients.map(c=>c.activity);must(activity.some(a=>a.score_gain_observations>0)&&activity.some(a=>a.prepaid_boost_observations>0&&a.boost_spend_observations>0)&&activity.some(a=>a.death_increments>0&&a.protection_observations>0)&&activity.some(a=>a.collision_loss_observations>0&&a.collision_food_observations>0),'actual_food_boost_contact_protection_required');
   phase='settlement';let checked;for(let n=0;n<40;n++){try{checked=await operator('snake_invariants',manifest.run_id);break;}catch{await delay(500);}}
-  must(checked?.ok&&checked.outcome.elapsed_ms===300000,'exact_full_deadline_settlement_required');report.invariants=checked;
+  must(checked?.ok&&checked.outcome.elapsed_ms===300000,'exact_full_deadline_settlement_required');report.invariants=checked;const scores=rows=>JSON.stringify(rows.map(p=>[p.user_id,p.score,p.rank]).sort((a,b)=>a[0]-b[0]));must(report.clients.every(c=>c.terminal_outcome&&scores(c.terminal_outcome.players)===scores(checked.outcome.players)),'client_terminal_saved_outcome_mismatch');
   for(let index=0;index<12;index++){
    const p=pages[index],a=checked.players.find(a=>a.user_id===manifest.actors[index].id);must(a.join_operation_id===identities[index],'original_join_identity_mismatch');await p.goto(path+'/resultado');await expect(p.locator('#match-result')).toHaveAttribute('data-status','settled');const result=await p.content();must(amountMatches(result,'match-entry',10000)&&amountMatches(result,'match-prize',a.prize_minor)&&amountMatches(result,'match-net',a.net_minor),'owner_result_amounts');await p.goto('/saldo');must(amountMatches(await p.content(),'available-balance',a.available_minor)&&amountMatches(await p.content(),'reserved-balance',0),'owner_wallet_amounts');await p.goto('/ranking?period=weekly');const ranking=await p.locator('#ranking-own p').innerText();must(amountMatches('<p id="ranking-net">'+ranking.split(' · ').at(-1)+'</p>','ranking-net',a.net_minor),'owner_ranking_net');
   }

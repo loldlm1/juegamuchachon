@@ -101,3 +101,25 @@ multiple due50ms simulation ticks, not cost/frequency of a single physics tick.
 Corrected focused cohort+unchanged application-restart command, seed232443:
 **7/7 passed**,12.8s (`cohort-restart-isolation-green.log`). Full rerun remains
 pending at this checkpoint; all application/image inputs still equal411309b.
+
+Second unchanged-seed full at6807c03: **724/732 passed**, **8 failed**,
+**90.61% coverage**,507.12s command. The nil/restarter cascade was gone; the
+original N12 catch-up passed3,935,419µs. All eight failures observed one extra
+persisted account/token: the first failed application's unboxed account cleanup
+had also failed while Repo was stopped. Reusing that stale partition was a
+verification-setup oversight, not a pass. `backend-final-cover.log` is retained.
+
+Repo-only inspection of this worker's explicit partition reported users1,
+tokens1, matches0 without values. Only `juegamuchachon_testspec46_59` was recreated
+with canonical migrations. The exact local host/port/database guard and a fresh
+single-connection reader then require users/tokens/wallets0 and no other active
+client backend (`recreated-baseline.log`). Other databases, containers, sources,
+limits and assertions are unchanged. The same732/seed run remains required.
+
+Off-host helper proof was tightened before actual-artifact execution: all twelve
+clients must observe their normal terminal outcome before transports close, and
+all client scores/ranks must match the saved independent readback. Bounded
+activity counters now retain net score gain, same-death score decreases proving
+actual boost spending, and observed collision loss/drop maxima. These are
+snapshot observations/lower bounds, not a new per-tick mass ledger. No application
+or ExUnit input changed after the exact environment-restoration fix.

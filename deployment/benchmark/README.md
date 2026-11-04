@@ -1,6 +1,6 @@
 # Private staging workload
 
-This measures the platform with a finite internal fixture. It does not establish real-game FPS, 50-active-player capacity, an SLA or permission to increase room capacity. Rerun representative acceptance when the real game exists. The generator runs off the VPS, using pinned Node 24.16.0 and the existing Playwright package/Chromium; it adds no dependency.
+The original `driver.mjs` documented below measures the platform with a finite internal fixture; the assembled Serpientes profile is documented at the end of this file. It does not establish real-game FPS, 50-active-player capacity, an SLA or permission to increase room capacity. Rerun representative acceptance when the real game exists. The generator runs off the VPS, using pinned Node 24.16.0 and the existing Playwright package/Chromium; it adds no dependency.
 
 ## Execution boundary
 
@@ -22,7 +22,7 @@ ROOMS_FIXTURE_ENABLED=true
 GAME_RUNTIME_ENABLED=true
 ```
 
-Keep the normal room, payment, settlement and recovery workers enabled in the live VM. Keep all resource caps unchanged: app 512 MiB / 1 CPU, PostgreSQL 384 MiB / 0.5 CPU, gateway 96 MiB / 0.25 CPU. Retain the exact trusted gateway address, private app/DB ports, HTTPS, public staging access, separate staging credentials and dormant production. The collector has a 600-second window from fresh VM startup and two match slots; the driver refuses an inactive/wrong run or previously used cohort. The separate 900-second off-host driver watchdog does not extend this window or the host reader's maximum 300-second capture. After terminal cleanup, restore the recorded three-flag state through the normal drain/restart procedure, with collection off. Retain the private fixture gate only for a subsequent authorized T20 journey; that handoff can require its prior value to remain true.
+Keep the normal room, payment, settlement and recovery workers enabled in the live VM. Keep all resource caps unchanged: app 512 MiB / 1 CPU, PostgreSQL 384 MiB / 0.5 CPU, gateway 96 MiB / 0.25 CPU. Retain the exact trusted gateway address, private app/DB ports, HTTPS, public staging access, separate staging credentials and dormant production. The collector has a 600-second window from fresh VM startup and two match slots; the driver refuses an inactive/wrong run or previously used cohort. The separate 900-second off-host driver watchdog does not extend this window or the host reader's finite360-second maximum capture (the fixture example below selects300s). After terminal cleanup, restore the recorded three-flag state through the normal drain/restart procedure, with collection off. Retain the private fixture gate only for a subsequent authorized T20 journey; that handoff can require its prior value to remain true.
 
 The fixed numeric snapshot is `/tmp/jm-benchmark-metrics.json` (mode 600, at most 64 KiB, atomic replacement, no history). It lives on the app's existing private tmpfs. It has no credentials, query text, parameters or player financial rows. Normal application logging remains bounded by the existing deployment.
 

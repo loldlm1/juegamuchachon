@@ -23,6 +23,6 @@ test('bounded steering offers typed food pursuit, prepaid boost and genuine boun
  assert.deepEqual(steeringIntent(s,1,0),{angle:Math.atan2(20,10),boost:false});
  s.elapsed_ms=45000;assert.equal(steeringIntent(s,1,0).boost,true);
  s.elapsed_ms=90000;s.players[0].x=100;assert.equal(steeringIntent(s,1,0).angle,0);
- const a=activity();a.observe(s,1);s.players[0].score=9;a.observe(s,1);s.players[0].boosting=true;a.observe(s,1);s.players[0].deaths=1;s.players[0].last_loss=5;s.players[0].last_drop=2;s.players[0].protected_ms=2000;a.observe(s,1);
- assert.equal(a.report().score_gain_observations,1);assert.ok(a.report().prepaid_boost_observations>0);assert.equal(a.report().death_increments,1);assert.ok(a.report().protection_observations>0);
+ const a=activity();a.observe(s,1);s.players[0].score=9;a.observe(s,1);s.players[0].boosting=true;s.players[0].score=8;a.observe(s,1);s.players[0].deaths=1;s.players[0].last_loss=5;s.players[0].last_drop=2;s.players[0].protected_ms=2000;a.observe(s,1);
+ assert.equal(a.report().score_gain_observations,1);assert.ok(a.report().prepaid_boost_observations>0);assert.equal(a.report().boost_spend_observations,1);assert.equal(a.report().observed_boost_score_decrease,1);assert.equal(a.report().max_collision_drop,2);assert.equal(a.report().death_increments,1);assert.ok(a.report().protection_observations>0);
 });
