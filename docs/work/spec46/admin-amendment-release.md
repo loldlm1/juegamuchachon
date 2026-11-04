@@ -129,9 +129,11 @@ and the full actual journey passed including normal owned fixture cleanup.
   `0c7e913754fc3d97643bd65a04d75361a2cf0b48aefc718cfed60b82c0f897ff`
   binds every actual check/measurement and all four exact manifests. The
   [new admin-forward admission](admin-amendment-compatibility.json) SHA256
-  `fc169fab2b6ed54f11cfb54383472f90cd7f7acd60e70cdb42070757e7beaa51`
+  `76534e06cfca40f8020bd27763dc93d8aee78f93c694cc5f9e079b568b89080d`
   was generated only after strict receipt assertions and clean committed-source
-  admission passed. It retains originalfca floor and complete historical tuples.
+  admission passed. The explicit `compatibility.py --spec46-admin-forward`
+  command then actually exited0 at committed809caf3 and produced these
+  canonical contract bytes; its value exactly equals the prior API validation. It retains originalfca floor and complete historical tuples.
 
 Additional static checks compiled (without invoking) the local cleanup Ecto
 function and root's private friend-provisioning operator in this actual new
