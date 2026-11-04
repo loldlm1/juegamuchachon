@@ -129,7 +129,10 @@ either finish or retain a concrete failure without asserting the prior cause.
 
 Independent preflight found the local diagnostic writer still used an overwriting
 `writeFileSync` mode; an existing destination could be followed or overwritten.
-That finding is **pending**, and the coordinator is assigning its narrow fix to a
-fresh ECC worker. This frozen diagnostic revision is not approved for another
-actual run until exclusive creation/private-directory handling is corrected and
-reviewed. The original attachment error must remain primary if storage fails.
+At889 that finding was **pending**, and the coordinator assigned its narrow fix to
+a fresh ECC worker before another actual run. It is now resolved by normally
+merged `7a1d75b`: [private writer evidence](private-writer-fix.md), actual filesystem
+RED8 failures→GREEN11 combined tests,100% helper line/branch/function coverage.
+The sink requires a real current-owner0700 directory, uses exclusive `wx`, sets
+the new descriptor0600 and closes it. Existing files/symlinks remain unchanged;
+the original attachment error remains primary if storage fails.
