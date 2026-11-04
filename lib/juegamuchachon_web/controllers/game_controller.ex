@@ -11,6 +11,7 @@ defmodule JuegamuchachonWeb.GameController do
         match_id: id,
         contract: match.contract,
         user_id: identity.user_id,
+        diagnostic: Juegamuchachon.Diagnostics.browser_context(identity.user_id, match),
         player_names: Juegamuchachon.Games.public_roster(id)
       )
     else

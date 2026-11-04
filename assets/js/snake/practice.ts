@@ -4,16 +4,24 @@ import {draw, interpolate, remainingTime} from './render.ts'
 import {parsePractice} from './practice_protocol.ts'
 import {createPerformanceHud} from './performance.ts'
 import type {Running} from './protocol.ts'
+import {createGameDiagnostics} from '../game_diagnostics.ts'
+import type {IncidentPhase} from '../game_diagnostics.ts'
 
 export function mountPractice(root: HTMLElement) {
+  const diagnostics = createGameDiagnostics(root)
+  diagnostics.observe('mount')
   const find = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!
   const status = find('#practice-status'), stateText = find('#practice-state'), time = find('#practice-time')
   const canvas = find<HTMLCanvasElement>('#practice-canvas')
   const startButton = find<HTMLButtonElement>('#practice-start')
   const resetButton = find<HTMLButtonElement>('#practice-reset'), exitButton = find<HTMLButtonElement>('#practice-exit')
   let profile: {duration_ms: number, rules_version: string}
-  try {profile = JSON.parse(root.dataset.profile || '')} catch {return () => {}}
-  const settingsCleanup = mountSettings(find('#snake-control-settings'))
+  try {profile = JSON.parse(root.dataset.profile || '')} catch {diagnostics.observe('missing_mount'); return () => diagnostics.dispose()}
+  const settings = find('#snake-control-settings')
+  if (!status || !stateText || !time || !canvas || !startButton || !resetButton || !exitButton || !settings || !root.dataset.workerSrc || !profile || typeof profile !== 'object') {
+    diagnostics.observe('missing_mount'); return () => diagnostics.dispose()
+  }
+  const settingsCleanup = mountSettings(settings)
   const hud = createPerformanceHud(root.querySelector('#snake-performance') || null)
   const score = root.querySelector<HTMLElement>('#snake-score')
   const names: Record<number, string> = {1: 'Tú', 2: 'Bot local'}
@@ -47,13 +55,14 @@ export function mountPractice(root: HTMLElement) {
     if (sourceUrl) URL.revokeObjectURL(sourceUrl)
     sourceUrl = null; current = previous = null; queued = null
   }
-  function fail() {
+  function fail(phase: IncidentPhase = 'worker_failed') {
+    diagnostics.observe(phase)
     dispose()
     setStatus('error', 'La práctica se detuvo por un error. Puedes reiniciar sin afectar tu saldo.')
   }
   function arm() {
     if (deadline !== null) clearTimeout(deadline)
-    deadline = setTimeout(fail, 8000)
+    deadline = setTimeout(() => fail('worker_timeout'), 8000)
   }
   function exit() {
     dispose()
@@ -63,7 +72,10 @@ export function mountPractice(root: HTMLElement) {
     if (disposed || !worker) return
     let drawn = false
     if (current && previous) {
-      drawn = draw(canvas, interpolate(previous, current, (now - received) / 100), '1', names)
+      try {
+        drawn = draw(canvas, interpolate(previous, current, (now - received) / 100), '1', names)
+        if (drawn) diagnostics.observe('first_draw')
+      } catch {fail('render_failed'); return}
       steering?.step((now - last) / 1000)
       // Keep the latest command, including a quick release, until the bounded send slot.
       if (queued && run && now - lastSend >= 100) {
@@ -78,6 +90,7 @@ export function mountPractice(root: HTMLElement) {
   async function start() {
     dispose()
     if (disposed) return
+    diagnostics.localRun()
     let token: string | null = null
     try {
       token = crypto.randomUUID(); run = token
@@ -101,7 +114,8 @@ export function mountPractice(root: HTMLElement) {
       worker.onmessage = ({data}) => {
         if (run !== token || data?.run_id !== token) return
         const message = parsePractice(data, token!, profile, current?.elapsed_ms || 0)
-        if (!message || message.type === 'error') {fail(); return}
+        if (!message || message.type === 'error') {fail(!message ? 'invalid_state' : 'worker_failed'); return}
+        diagnostics.observe('valid_state')
         arm()
         if (message.type === 'completion') {
           const rows = message.state.players
@@ -121,8 +135,8 @@ export function mountPractice(root: HTMLElement) {
           (player.boosting ? ' · Impulso activo: gasta masa ganada' : ' · Impulso detenido')
       }
       worker.onerror = event => {event.preventDefault(); fail()}
-      worker.onmessageerror = fail
-      lifetime = setTimeout(fail, profile.duration_ms + 16000)
+      worker.onmessageerror = () => fail()
+      lifetime = setTimeout(() => fail('worker_timeout'), profile.duration_ms + 16000)
       last = performance.now(); frame = requestAnimationFrame(animate)
       stateText.textContent = 'Masa ganada: 0 puntos · Bot local: 0 puntos'
       time.textContent = remainingTime(0, profile.duration_ms)
@@ -135,7 +149,7 @@ export function mountPractice(root: HTMLElement) {
   setStatus('idle', 'Práctica detenida.')
   return () => {
     if (disposed) return
-    disposed = true; dispose(); hud.dispose(); settingsCleanup()
+    disposed = true; dispose(); hud.dispose(); settingsCleanup(); diagnostics.dispose()
     startButton.removeEventListener('click', start)
     resetButton.removeEventListener('click', start); exitButton.removeEventListener('click', exit)
   }

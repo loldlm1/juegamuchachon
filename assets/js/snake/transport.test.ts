@@ -146,3 +146,22 @@ for (const phase of ['terminal', 'disposed']) for (const stale of ['ok', 'error'
     assert.equal(h.events.length, before)
     assert.equal(h.sent.length, sent)
   })
+
+test('diagnostics distinguish reply arrival, valid state and recovery without recording raw payloads', () => {
+  const handlers: Record<string, Function> = {}, callbacks: Record<string, Function> = {}, observed: any[] = []
+  const reply = {receive(name, callback) {callbacks[name] = callback; return this}}
+  const channel = {on(name, cb) {handlers[name] = cb}, onError(cb) {handlers.error = cb}, onClose(cb) {handlers.close = cb},
+    join() {return reply}, push() {return reply}, leave() {}}
+  const transport = createTransport(channel, {connect() {}, disconnect() {}}, ['1', '2'], '1', {
+    running() {}, terminal() {}, sequence() {}, connection() {}, diagnostic: (phase, attrs) => observed.push({phase, attrs}),
+  })
+  callbacks.ok({cookie: 'secret', status: 'running'})
+  assert.deepEqual(observed.map(item => item.phase), ['reply_received', 'invalid_state'])
+  callbacks.ok({...state(), diagnostic: {socket_id: 'abcdefghijklmnopqrstuvwx'}})
+  handlers.error(); callbacks.ok(state())
+  assert.ok(observed.some(item => item.phase === 'valid_state'))
+  assert.ok(observed.some(item => item.phase === 'disconnected'))
+  assert.ok(observed.some(item => item.phase === 'recovered'))
+  assert.ok(!JSON.stringify(observed).includes('secret'))
+  transport.dispose(); const before = observed.length; callbacks.timeout(); assert.equal(observed.length, before)
+})

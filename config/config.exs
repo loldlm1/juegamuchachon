@@ -102,7 +102,8 @@ config :phoenix, :filter_parameters, [
   "code",
   "recovery",
   "session",
-  "_csrf"
+  "_csrf",
+  "context"
 ]
 
 # Import environment specific config. This must remain at the bottom

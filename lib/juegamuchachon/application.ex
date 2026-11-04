@@ -9,6 +9,7 @@ defmodule Juegamuchachon.Application do
   def start(_type, _args) do
     children = [
       JuegamuchachonWeb.Telemetry,
+      Juegamuchachon.Diagnostics.Journal,
       Juegamuchachon.Benchmarks.Collector,
       Juegamuchachon.Repo,
       Juegamuchachon.RateLimit,

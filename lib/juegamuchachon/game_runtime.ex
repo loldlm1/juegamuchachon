@@ -111,15 +111,58 @@ defmodule Juegamuchachon.GameRuntime do
 
   defp saved_view(_match, _identity), do: {:ok, %{"status" => "interrupted"}}
 
-  def subscribe(identity, id, owner) do
+  def subscribe(identity, id, owner, diagnostic \\ nil) do
+    started = System.monotonic_time(:millisecond)
+    Juegamuchachon.Diagnostics.record(diagnostic, "authorize_start")
+
     with {:ok, match} <- Games.authorize(identity, id),
+         _ <-
+           Juegamuchachon.Diagnostics.record(
+             Juegamuchachon.Diagnostics.match_context(match, diagnostic && diagnostic[:run_id])
+             |> Map.merge(Map.take(diagnostic || %{}, [:connection_id, :socket_id])),
+             "authorized",
+             %{duration_ms: max(System.monotonic_time(:millisecond) - started, 0)}
+           ),
          "running" <- match.status,
          pid when is_pid(pid) <- pid(id) do
-      runtime_read(identity, id, pid, {:subscribe, identity.user_id, owner})
+      context =
+        Juegamuchachon.Diagnostics.match_context(match, diagnostic && diagnostic[:run_id])
+        |> Map.merge(Map.take(diagnostic || %{}, [:connection_id, :socket_id]))
+
+      Juegamuchachon.Diagnostics.record(context, "subscribe_start")
+      call_started = System.monotonic_time(:millisecond)
+      result = runtime_read(identity, id, pid, {:subscribe, identity.user_id, owner})
+      phase = if match?({:ok, _}, result), do: "subscribed", else: "subscribe_failed"
+
+      Juegamuchachon.Diagnostics.record(context, phase, %{
+        duration_ms: max(System.monotonic_time(:millisecond) - call_started, 0)
+      })
+
+      case result do
+        {:ok, state} when not is_nil(diagnostic) ->
+          {:ok,
+           Map.put(
+             state,
+             "diagnostic",
+             Map.new(context, fn {key, value} -> {Atom.to_string(key), value} end)
+           )}
+
+        _ ->
+          result
+      end
     else
-      "pending_settlement" -> view(identity, id)
-      {:error, _} = error -> error
-      _ -> view(identity, id)
+      "pending_settlement" ->
+        view(identity, id)
+
+      {:error, _} = error ->
+        Juegamuchachon.Diagnostics.record(diagnostic, "authorization_rejected", %{
+          reason: "rejected"
+        })
+
+        error
+
+      _ ->
+        view(identity, id)
     end
   end
 

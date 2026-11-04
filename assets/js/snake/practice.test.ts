@@ -233,3 +233,8 @@ test('practice bootstrap is idempotent and page exit allows a fresh mounted docu
     assert.equal(f.timers.size, 0)
   } finally {f.close()}
 })
+
+test('an incomplete practice mount is reported safely without starting a worker', () => {
+  const root = {dataset: {profile: JSON.stringify(profile)}, querySelector: () => null, querySelectorAll: () => []} as any
+  assert.doesNotThrow(() => {const dispose = mountPractice(root); dispose()})
+})

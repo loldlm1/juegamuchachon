@@ -37,6 +37,9 @@ services:
         format: raw
     environment:
       TRUSTED_PROXY_IP: ${STAGING_GATEWAY_IP:?Set the reviewed exact gateway address}
+      GAME_INCIDENT_DIR: /var/lib/juegamuchachon/incidents
+    volumes:
+      - ${STAGING_DATA_DIR:-/var/lib/juegamuchachon/staging}/incidents:/var/lib/juegamuchachon/incidents
     networks: [proxy, database, mail_egress]
     depends_on:
       db: {condition: service_healthy}

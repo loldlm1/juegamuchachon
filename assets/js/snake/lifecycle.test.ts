@@ -14,6 +14,8 @@ test('a terminal result cancels animation and removes steering listeners before 
     replaceChildren() {}
   }
   const document = new Element(), window = new Element(), canvas = new Element(), button = new Element()
+  const context = Object.fromEntries(['clearRect', 'save', 'fillRect', 'translate', 'scale', 'beginPath', 'arc', 'fill', 'stroke', 'moveTo', 'lineTo', 'fillText', 'restore'].map(name => [name, () => {}]))
+  Object.assign(canvas, {width: 880, height: 880, getContext: () => context})
   button.dataset.snakeAngle = '0'
   const nodes = Object.fromEntries(['game-status', 'game-time', 'game-state', 'game-roster'].map(id => [`#${id}`, new Element()]))
   nodes['#game-canvas'] = canvas
@@ -26,7 +28,7 @@ test('a terminal result cancels animation and removes steering listeners before 
   let frameId = 0, leaves = 0
   const reply = {receive(status, callback) {joins[status] = callback; return this}}
   class Socket {
-    channel() {return {on(event, callback) {handlers[event] = callback}, onError() {}, onClose() {},
+    channel() {return {on(event, callback) {handlers[event] = callback}, onError(callback) {handlers.error = callback}, onClose() {},
       join: () => reply, push: () => reply, leave() {leaves++}}}
     connect() {}
     disconnect() {}
@@ -40,6 +42,16 @@ test('a terminal result cancels animation and removes steering listeners before 
     mountSnake(root, Socket)
     assert.equal(frames.size, 1)
     assert.ok(document.count() > 0 && canvas.count() > 0 && button.count() > 0)
+    const state = {status: 'running', elapsed_ms: 100, duration_ms: 300000, arena_radius: 400, natural_introduced: 40,
+      sequences: {'1': 0, '2': 0}, food: [], players: [1, 2].map(user_id => ({user_id, x: 0, y: 0, angle: 0, score: 0, body: [{x: 0, y: 0}]}))}
+    joins.ok(state)
+    assert.equal(root.dataset.status, 'running')
+    const frame = [...frames.values()][0]; frames.clear(); frame(performance.now() + 16)
+    assert.equal(frames.size, 1)
+    handlers.error()
+    assert.equal(root.dataset.status, 'connecting')
+    joins.ok(state)
+    assert.equal(root.dataset.status, 'running')
     const outcome = {version: 1, elapsed_ms: 300000, rules_version: 'snake-preview-rules-v1', payout_version: 'snake-duel-v1',
       players: [1, 2].map(user_id => ({user_id, score: 0, rank: 1}))}
     handlers.state({status: 'pending_settlement', outcome})
