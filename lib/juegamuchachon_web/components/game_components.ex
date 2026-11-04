@@ -8,7 +8,7 @@ defmodule JuegamuchachonWeb.GameComponents do
   def instructions(%{contract: %{"adapter" => "snake-preview-v1"}} = assigns) do
     ~H"""
     <div class="space-y-2" id="game-instructions" data-payout-version={@contract["payout_version"]}>
-      <p>Serpientes · candidata 0.1.0 · vista previa incompleta.</p>
+      <p>Serpientes · condiciones guardadas de la vista previa 0.1.0.</p>
       <p>
         Duración: {div(@contract["duration_ms"], 1000)} segundos. Entrada: 100 chapitas. Comisión: 15%.
       </p>
@@ -19,7 +19,7 @@ defmodule JuegamuchachonWeb.GameComponents do
         Premios: 120 y 50 chapitas; con puntuaciones iguales, incluidas dos puntuaciones cero, 85 chapitas para cada jugador. Comisión de la casa: 30 chapitas por partida.
       </p>
       <p>
-        Faltan impulso, colisiones con cuerpos y borde, reaparición, otros tamaños de sala y Práctica. Cruzar el borde aún no tiene consecuencia. Esta vista previa está confinada al desarrollo aislado.
+        Estas condiciones guardadas no incluyen impulso, colisiones con cuerpos y borde, Reaparición ni otros tamaños de sala. Cruzar el borde no tiene consecuencia en esta partida. Práctica local permite aprender el juego actual contra bots, sin Entrada, premios ni cambios de saldo.
       </p>
     </div>
     """
