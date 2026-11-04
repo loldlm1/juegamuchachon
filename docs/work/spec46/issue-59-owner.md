@@ -85,12 +85,11 @@ shared-RSS double counting, sampler overhead and loopback TLS limit extrapolatio
 This is not measured staging capacity. Session step timings are nested and do
 not describe a single physics-tick cost/frequency.
 
-Native helpers passed78/78 at measuredf9; after the test-only fixture correction,
-the11 affected cases pass under both077 and022. Helper browser coverage is60/67
-code lines,89.55%;
-the independent full077 run before that correction was77/78 because its fixture
-assumed a0644 creation mode. No whole post-correction suite is claimed here.
-bounded plan4/4 and private writer9/9 each100% line/branch/function coverage.
+Native helpers passed78/78 at measuredf9. The independent full077 run was77/78
+because its fixture assumed a0644 creation mode. After the test-only correction,
+the11 affected cases pass under both077 and022; no whole post-correction suite is
+claimed here. Helper browser coverage is60/67 code lines,89.55%. The bounded
+plan4/4 and private writer9/9 each have100% line/branch/function coverage.
 Application client82/82,95.44% lines and Python benchmark30/30 remain from exact
 unchanged sources. Accepted backend732/90.61% is attributed to a642 plus the six
 reviewed rendering views/focused3/public51; it is not a newly rerun backend suite.
