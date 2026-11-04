@@ -47,7 +47,7 @@ preexisting halo pixels, unrelated/empty/clipped Canvas output and expired probe
 The readback cap and pending cleanup are exercised. These controlled browser
 fixtures supplement the actual public twelve-player proof below.
 
-Chromium V8 executed-range coverage for the new helper is **49/53 code lines,
+Initial de3 Chromium V8 executed-range coverage for the helper was **49/53 code lines,
 92.45%**, merged across actual browser scenarios, with every non-indentation
 character required for a covered line; comments/blank/brace-only lines excluded.
 This is helper browser coverage, separate from the established application client
@@ -158,3 +158,78 @@ and second actual own-canvas response, then release. Application controls,
 mechanics, financial/resource limits and the strict response predicate are
 unchanged. This fixes a demonstrated driver release bug; prior failed runs stay
 failed and another current same-game two-renderer proof remains required.
+
+## Current actual proof and verification
+
+The current same-image response proof **PASSED463.25s, exit0** at frozen helper
+`f9bc51830eb9616f050e5becc4d138157e4a14db`, private adapter SHA256
+`76575ac8583f8ae91b59cf616380f83737b7c9fbb63c80ac85a18edec69fe8e0`.
+The new cohort is `623284b0-1d97-4f86-aec6-3e3c3a943956` on retained owned fixture
+`d43386f0-da28-4e79-9294-736f41819726`. Its kind is **response-only**, not a new
+old→new preservation rehearsal. Original helper32/image990 preservation evidence
+remains separately inherited. The [source equality](final-review-source-equality.json),
+[actual receipt](final-review-rehearsal.json), [baseline](final-review-baseline.json)
+and [analysis](final-review-analysis.json) bind raw receipt hashes and identities.
+
+Both genuine renderers qualified in this same realN12/full300s match. Desktop
+recorded1 first-qualified actual Canvas completion at1202.4ms; touch recorded2,
+mean1847.6ms/max1962.9ms. These conservative observations can include ACK/state
+qualification wait; they are not a physical display/phone measurement or a stable
+latency distribution from1/2 samples. Draw intervals and matching ACK RTT remain
+separate. Completion is stamped before readback; separately measured readback
+sums/maxima were21.3/14.8ms and57.5/35ms. General state→render remains unavailable.
+
+All12 sustained the full real game:309–445 accepted inputs/player, minimum
+active span294101.1ms after5100ms attachment, max accepted gap2789.4ms, and all12
+fresh within1s in99/122 samples. Protocol invalid/timeouts/native errors and
+page/console/request/HTTP errors were0. Two input rejections (clients0/11) remain
+recorded; timing/reason is not proven by aggregate counters and no unapproved
+zero-rejection gate is imposed. Saved scores/terminal outcomes,48 owned operations,
+108 ledger legs, owned result/wallet/weekly-net pages and original accepted join
+replay all passed, with120000=102000+18000 minor-unit conservation. Actual prizes
+are in the baseline, derived from the saved scores and tie policy.
+
+The360s capture has180 samples/149 strict inner samples, exact loaded990 image
+and unchanged app512MiB/1CPU, DB384MiB/.5CPU, gateway96MiB/.25CPU. No OOM occurred;
+123 overruns and7042 skipped snapshot recipients remain disclosed. This shared
+local host averaged99.49% busy; its generator used one support owner page. It
+does not establish target capacity or a formal FPS/latency result.
+
+Normal cohort cleanup removed12 and original fixture cleanup removed3. Measured
+final users/waiting/nonterminal/pending/held counts were all0, with no owned
+containers, networks or private fixture directory left. Earlier15→3 recovery
+receipts remain intermediate ownership evidence, distinct from this final0.
+The [owner packet](issue-59-owner.md) uses these current measurements and preserves
+the original migration/auth/MFA/history/Práctica source attribution.
+
+| Check | Actual result/source |
+| --- | --- |
+| Native helper suite, pinned Node24.16.0 |78/78 PASS atf9,33.73s; `native-touch-final.log`. |
+| Actual browser helper scenarios |2 tests:3 positive setups/33 adversarial cases;60/67 code lines,89.55% merged Chromium V8 range coverage. |
+| Actual CDP touch release/steer/second boost/Canvas |Runtime RED1→GREEN1, real production controls/renderer; included in78. |
+| Bounded control probe plan |4/4,100% lines/branches/functions. |
+| Private writer |9 filesystem cases plus2 correlation cases;100% writer coverage; fresh7a fix and separate test-only umask portability correction below. |
+| Application client |82/82,95.44% lines/91.01% branches/87.85% functions; exact unchanged application source. |
+| Python benchmark |30/30; Python source unchanged, actual numeric analyzer also passed this360s receipt. |
+| Backend/build attribution |Accepted732/90.61% at a642; only six reviewed rendering files followed, with focused3/public51 and browser evidence. This correction changes no application/build input versus990; no new whole backend/build run claimed. |
+| Syntax/security/equality |Affected modules/private adapter parse; changed-source review finds no literal secret, dependency, public route or new authority; current app/build paths exactly equal990. |
+
+The seven helper code lines not fully covered by the conservative V8 line method
+are a known gap; browser branch/function percentages were not derived. Existing
+application Práctica branch/helper-loader and Python operator coverage gaps remain
+in the original evidence. No JS linter or standalone semantic TS checker is
+configured; parsing/bundling are not claimed as type checking. All detailed raw
+commands, actual exit results, TDD failures and successful receipts are private
+under the context pointer above; structured check attribution is in
+[checks](final-review-checks.json).
+
+Independent private-umask077 verification exposed one test fixture expectation:
+requesting0644 at file creation actually created0600 under077. The writer correctly
+refused and preserved it. Fresh **test-only** correction `2567eab`, now normally
+merged, explicitly sets the intended fixture mode. Its [evidence](private-writer-fixture-fix.md)
+retains actual RED07710/11→GREEN077+02211/11 each, with100% writer coverage.
+All production/helper/image bytes remain identical to measured f9, so no new
+game run is claimed or required for this fixture correction. Latest coordinator
+record9666988 is also merged before handoff. Final readiness still requires
+independent fix integration/Spec closure and the unperformed real staging
+acceptance under its separate grant.

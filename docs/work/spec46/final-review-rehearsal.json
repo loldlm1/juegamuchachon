@@ -1,0 +1,87 @@
+{
+  "kind": "local-actual-image-spec46-response-only",
+  "run_id": "d43386f0-da28-4e79-9294-736f41819726",
+  "helper_revision": "f9bc51830eb9616f050e5becc4d138157e4a14db",
+  "inherited_preservation_proof": "docs/work/spec46/issue-59-actual-rehearsal.json",
+  "target_revision": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+  "external_mail": false,
+  "production": false,
+  "phases": [
+    {
+      "phase": "ordinary_existing_local_owner_login",
+      "at": "2026-11-04T17:37:28.974Z"
+    },
+    {
+      "phase": "prepare_real_twelve_player_baseline",
+      "at": "2026-11-04T17:37:31.021Z"
+    },
+    {
+      "phase": "normal_original_fixture_cleanup",
+      "at": "2026-11-04T17:45:02.316Z"
+    }
+  ],
+  "measurements": {
+    "retained_fixture_counts": {
+      "users": 3,
+      "waiting": 0,
+      "nonterminal": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "isolation": {
+      "app_and_database_internal_only": true,
+      "gateway_only_external_bridge": true,
+      "published_gateway_host": "127.0.0.1",
+      "docker_local_unix_socket": true
+    },
+    "drain_stops": [
+      {
+        "gate_held_through_stop": true,
+        "versions": 27
+      }
+    ],
+    "baseline": {
+      "ok": true,
+      "run_id": "623284b0-1d97-4f86-aec6-3e3c3a943956",
+      "match_id": "6bf7c972-f90c-42a7-844b-515f9757f46a",
+      "artifact": {
+        "source_revision": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+        "docker_image_id": "sha256:ea8cc1f9b5d18365ad214b6d400976ad9dfdbeab28c61475f02d24a83b357b4a",
+        "image_config_digest": "sha256:7d9b795a8b6eeeac7be2f42ac8ebde2984198207395d5e8d6486cb55bfe989f1",
+        "schema_sha256": "6cf2b755ecbc72655569fbe47be6732c1db2eae6a03510293fbe3412c12a2a0d",
+        "archive_sha256": "65198d0150fd2c8ea4d987e1663ef33384969f0dac9f730d268217591485ba4d",
+        "archive_bytes": 47120164
+      },
+      "report": "actual-rehearsal.json.baseline.json",
+      "host_capture": "actual-rehearsal.json.host.jsonl",
+      "target_acceptance": false,
+      "analysis": true,
+      "cleanup": {
+        "ok": true,
+        "removed_accounts": 12
+      }
+    },
+    "original_fixture_cleanup": {
+      "ok": true,
+      "removed_accounts": 3
+    },
+    "final_counts": {
+      "users": 0,
+      "waiting": 0,
+      "nonterminal": 0,
+      "pending": 0,
+      "held": 0
+    }
+  },
+  "private_adapter_sha256": "76575ac8583f8ae91b59cf616380f83737b7c9fbb63c80ac85a18edec69fe8e0",
+  "ok": true,
+  "target": {
+    "source_revision": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+    "docker_image_id": "sha256:ea8cc1f9b5d18365ad214b6d400976ad9dfdbeab28c61475f02d24a83b357b4a",
+    "image_config_digest": "sha256:7d9b795a8b6eeeac7be2f42ac8ebde2984198207395d5e8d6486cb55bfe989f1",
+    "schema_sha256": "6cf2b755ecbc72655569fbe47be6732c1db2eae6a03510293fbe3412c12a2a0d",
+    "archive_sha256": "65198d0150fd2c8ea4d987e1663ef33384969f0dac9f730d268217591485ba4d",
+    "archive_bytes": 47120164
+  },
+  "scoped_cleanup": true
+}
