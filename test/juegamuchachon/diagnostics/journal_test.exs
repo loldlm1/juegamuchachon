@@ -93,6 +93,8 @@ defmodule Juegamuchachon.Diagnostics.JournalTest do
     assert {:message_queue_len, count} = Process.info(journal, :message_queue_len)
     assert count <= 256
     :sys.resume(journal)
+    assert await_empty_queue(journal, 30_000)
+    assert Process.alive?(journal)
     assert {:ok, events} = Journal.export(journal, limit: 1000, max_bytes: 1_000_000)
     assert length(events) == 250
     GenServer.stop(journal)

@@ -247,3 +247,42 @@ extra writer remains. Source and local proof are ready for fresh independent
 security/Spec review. The coordinator must repeat the failed whole-backend gate
 and its coverage on the integrated revision; local focused success does not
 replace that required evidence or D2 actual-release/target verification.
+
+## Complete the bulk-queue fixture precondition
+
+The subsequent whole-suite repeat (root job39768) provided another actual RED:
+`test/juegamuchachon/diagnostics/journal_test.exs:83`, "bounded queue and global
+producer budget drop without waiting for filesystem", immediately exported its
+250 admitted records after resuming the deliberately suspended writer. At line96,
+`Journal.export(journal, limit: 1000, max_bytes: 1_000_000)` returned
+`{:error,:unavailable}`. The exact exit remains masked; no crash or timeout cause
+is asserted. The prior256-record case's completion wait had not been applied to
+this other bulk fixture. This is a fixture omission, not a production API change.
+
+The same existing bounded `await_empty_queue(journal, 30_000)` plus liveness
+assertion now runs after resume in both bulk fixtures. Exact250 accepted and250
+exported assertions, <=256 queue assertion, post-stop circuit drop, the original
+256-record assertion, and the production5-second export timeout are unchanged.
+Review covered every `:sys.suspend/resume` in tests and every intentional journal
+bulk producer: only these two Journal cases construct a large suspended report
+queue. Control fixtures hold one typed file request without a report backlog;
+Recovery suspensions coordinate lifecycle rather than journal batch IO. The
+retention fixture's eight-record loop is short ordinary work without suspension.
+
+The39768 repeat completed **789/790 passed**, exit2,465.235s command time /
+441.9s tests, with exactly this one fixture failure; all other control/reconnect
+regressions passed. It ran the accepted trace-control runtime introduced by
+ef95307 (the earlier437.609s RED was the pre-control f530 runtime). Both actual
+whole-suite RED receipts remain distinct, and neither establishes coverage GREEN.
+
+After merging latest accepted integration3177f65, actual focused command
+`ERL_FLAGS='+S 2:2' MIX_ENV=test MIX_TEST_PARTITION=_stab_diagnostics
+ MIX_BUILD_PATH=_build_stab_diagnostics bin/mix-local test
+ test/juegamuchachon/diagnostics/journal_test.exs` passed **9/9**, exit0,2.3s.
+Scoped format check and `git diff --check` passed. `git diff --exit-code
+3177f65 -- lib config assets deployment` exited0: all runtime, client,
+configuration and deployment bytes are unchanged. No new coverage claim or
+production timing guarantee is inferred from this test-only fix.
+Only this test fixture and this evidence file change relative to accepted
+integration3177f65. A full integrated backend/coverage GREEN remains required from
+the coordinator; the earlier actual whole-suite RED receipts remain preserved.
