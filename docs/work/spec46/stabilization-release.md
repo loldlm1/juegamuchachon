@@ -125,3 +125,47 @@ D2 still requires root's frozen reviewed image. Its later current28→new29 proo
 must also exercise the accepted private trace-control seam while the new30-second
 match is running and inspect actual runtime trace evidence; that pending API/hook
 is outside this narrowly authorized menu correction.
+
+## D2 helper preparation: private trace activation gate
+
+Recovered accepted root31382c8, read C APIef95307 as data while its review was
+pending, then fast-forwarded to independently accepted root28a2ad0 before handoff.
+This change prepares the private helper only; no immutable image was built and
+no actual-image rehearsal or receipt was executed.
+
+The current29 helper now supplies a one-time hook after its ordinary running
+state and exact first sequence. That hook uses the saved match UUID to request a
+10,000ms/two-event window from `Diagnostics.Control` through a separate release
+`eval` VM. It checks actual selected container ownership/image plus source,
+staging environment, distributionnone, app UID10002, private control directory
+0700 and published files0600. Every typed request/status/read program asserts
+that Supervisor, Repo and Journal are absent before and after; it does not use
+the generic Repo-starting eval prelude. Status polling is bounded and must reach
+the exact queued sequence/run with `result=applied` while the game remains running.
+Historical7a preparation has no hook and the trace adapter refuses old7a or a
+mismatched current selection before eval.
+
+Only after the ordinary30-second match settles does read-only `Journal.read/1`
+qualify exactly two server/runtime `snapshot_queued` observations for that saved
+match/run, steering0.2 rules, selected source and requested time window. The sole
+live journal remains the writer. Safe count/timing/permission summaries are added
+to the rehearsal report only after actual request, applied status and matching
+observations succeed. No raw report payload, private control nonce or token is
+included. Existing sentinel retention, owner/agent/history, finance, restart,
+Práctica and scoped cleanup gates remain.
+
+Focused ECC RED observed the missing new helper and orchestration exports; after
+implementation the synthetic contract suite covers queued/processing/applied
+ordering, legacy skip, missing/repeated hooks, mismatched match/source/run/sequence,
+unsafe no-start/UID/permissions/distribution contexts, rejection/expiry/deadline,
+trace count/window/rule denials and bounded output parsing. All fixtures are
+explicitly synthetic and do not assert actual-image acceptance. The focused native command
+`node --test --experimental-test-coverage --test-coverage-include='**/deployment/acceptance/snake-trace-control.mjs' test/benchmark/snake_trace_control.test.mjs test/benchmark/spec46_mode.test.mjs test/benchmark/snake_restart.test.mjs`
+passed15/15. Native Node coverage for this JavaScript helper measured100% lines/branches/functions; quoted
+Elixir programs were syntax-parsed only, not executed as release proof.
+
+No backend, compilation or browser jobs ran during root's exclusive full gate.
+Actual D2 still requires the frozen reviewed manifest and a passing combined gate;
+then execute the complete owned current28→new29 rehearsal and inspect real proof
+before preparing admission evidence. The staged N12 cause/acceptance remains a
+separate unresolved requirement.
