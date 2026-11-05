@@ -86,7 +86,7 @@ four schedulers, max_cases8 and the same owned PostgreSQL partition. Application
 and build inputs are byte-identical to28a2ad0, so passing compile/assets are
 reused. Both failed exports were preserved privately and removed from this
 owned run's coverage inputs; only its new export will be measured with
-`mix test.coverage`. A passing full-suite/coverage result is still pending.
+`mix test.coverage`. The completed result follows.
 
 ## Combined verification before the control correction
 
@@ -112,6 +112,35 @@ C's correction must close those regressions and the trace-control P2, then the
 coordinator repeats the failed combined suite and measures exported coverage
 with the actual Mix1.20 runner. Private logs/execution receipts remain outside
 Git; no raw report, credential or synthetic login ownership payload is published.
+
+## Completed combined verification and source freeze
+
+The third run at `60c4f8c0be48d40e7088af6ea908938b2f23f77c` actually exited0:
+**790 passed**,492.384s command/470.3s tests. Same seed529211, four schedulers,
+max_cases8 and real PostgreSQL partition `_stab_combined`; no timeout, resource,
+financial assertion or acceptance gate was relaxed. Both bulk fixtures now wait
+for their own asynchronous completion; original exact reconnect assertions pass.
+Unchanged public catch-up measurements: N2=0.419730s, N3=0.673495s,
+**N12=3.698944s**, below the original five-second caller.
+
+The separate actual `bin/mix-local test.coverage` command exited0 after30.209s:
+**90.75% whole-backend source-line coverage**, above80%. Only this run's export
+was imported. Steering/SteeringProfile100%, Control90%, Journal92.93%, Store93.04%,
+Envelope98.33%, Diagnostics88.24%. Existing Release34.92% and Operator58.56%
+remain measured module gaps; actual separate-process release/D2 journeys are
+required and will not be misrepresented as merged line coverage.
+
+Current application/build inputs equal measured60c4f8c (and compile/assets input
+28a2ad0). Matching locked Ecto3.14.3, forced warnings-as-errors compilation,
+application/private-worker assets, formatting/whitespace and dependency audits
+passed as recorded above. No separate semantic TypeScript checker/JS linter is
+configured; actual116 client tests, scoped95.37% lines/82.24% branches/88%functions
+and source-attributed desktop/touch/browser checks cover the existing seams.
+Helper policy/native coverage and independent acceptance retain their own exact
+sources. Both earlier whole-run failures remain failed evidence.
+
+Local implementation/review/checks now permit freezing and building the new
+immutable29 staging artifact. This is not target acceptance or PR readiness.
 
 ## Remaining operational gate
 
