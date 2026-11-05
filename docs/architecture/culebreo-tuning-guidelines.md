@@ -17,6 +17,8 @@ Use the [game standard](../agents/games.md), [glossary](../../GLOSSARY.md), [pri
 | Platform admission, balances, settlement and recovery | A valid saved result settles once. Platform interruption without a valid saved result follows the full-refund/no-fee policy; neither reconnect nor a display error determines a refund. |
 | Browser-local Práctica with local bots | No competitive seats, financial results or ranking records. Preserve the selected mechanics' local parity without moving practice simulation onto the VPS. |
 
+Preserve current access meanings: [Práctica](../../lib/juegamuchachon/practice.ex) requires a signed-in account and an enabled mode, without requiring competitive email proof. Competitive admission retains verified email and accepted terms, a public username, available entrada funds and the platform's existing participation/capacity checks; see the [route gates](../../lib/juegamuchachon_web/router.ex), [account eligibility](../../lib/juegamuchachon/accounts/user.ex) and [admission boundary](../../lib/juegamuchachon/rooms.ex). Reference guest access does not authorize anonymous play or a new access policy here.
+
 The existing per-game [settings](../../lib/juegamuchachon/rooms/game_settings.ex) expose future-offer conditions such as duration, entrada, fee, capacity and mode availability. Their existence is not a decision to change them here. Movement/world/boost/camera/spawn parameters belong to versioned gameplay profiles, rather than arbitrary browser overrides; the [0.2.0 profile](../../lib/juegamuchachon/games/snake_steering_profile.ex) already saves its movement identity. Any later mechanical experiment needs explicit scope and compatible readers.
 
 ## Measure the actual problem before selecting a change
