@@ -37,3 +37,33 @@ Wordmark and compact mark are original source geometry composed locally. Wordmar
 The font was retrieved from the official [Google Fonts Montserrat directory](https://github.com/google/fonts/tree/main/ofl/montserrat); exact resolved revision and source URLs are recorded in `fonts/SOURCE.json`. The retained full TTF and source metadata accompany the Latin/Latin-ext WOFF2 used by the specimen. The complete `fonts/OFL.txt` notice is bundled with only one upstream trailing space removed; every notice/license word and line is preserved. Both upstream and bundled license hashes and byte counts are recorded in `fonts/SOURCE.json`. Runtime does not contact Google Fonts or GitHub.
 
 The owner checkpoint reviews the selected master/cover, marks and actual catalog at its committed revision. The owner accepted candidate `a673820` (reviewed integration `1b95043`, presented PR head `b058043`) as the first direction. Later representative game samples and the final portable skill retain their own acceptance gates.
+
+## #66 — Gameplay head derivatives and native vectors
+
+Generated with the native built-in `image_gen__imagegen` on 2026-11-05, no CLI/API fallback, key, paid service or model installation. The two supplied local input images were inspected before use. Call 1 uses the accepted `masters/culebreo-cover-master-v1.png` as the identity reference and `references/neon-game-board.png` as the supporting original game-expression reference, neither as an edit target. It saves `masters/culebreo-head-focused-v1.png`. Exact prompt:
+
+```text
+Use case: stylized-concept. Asset: Culebreo transparent gameplay head master, derived from the OWNER-APPROVED snake cover (Image 1, identity reference). Image 2 is supporting original neon identity reference only. Create ONE isolated snake HEAD with a very short straight neck, pointing toward screen RIGHT, seen from a slightly elevated side/three-quarter view for a top-down arena sprite. Preserve the same blue/cyan/purple glossy character identity, large golden expressive eyes with focused playful brows, friendly confident grin and restrained short pink forked tongue. No long body. Compact readable rounded head silhouette with a dark edge, cyan highlights and subtle purple rim. Keep details clean enough to read at 48px, head centered with generous transparent margins and no clipped tongue. This is a gameplay derivative of the accepted cover, not a new character/skin. Genuine transparent background, no floor, no shadow plane, no backdrop, no UI, no lettering, no props, no power-ups, no watermark. Produce a high resolution raster master with preserved alpha.
+```
+
+Call 2 edits only that inspected local focused head, saved as the separate `masters/culebreo-head-relaxed-v1.png`; it is a bounded facial-expression sibling, not a cosmetic collection. Exact prompt:
+
+```text
+Use case: precise-object-edit. Edit target: the single Culebreo gameplay snake head. Create its relaxed/reappearance expression as a sibling asset. Change ONLY the facial expression: lift the focused brows slightly, widen the golden eyes into a friendly alert look, close the mouth into a small confident smile with the tongue retracted. Preserve the exact same blue/cyan/purple head design, proportions, short neck, facing screen right, elevated three-quarter view, glossy highlights, rim, framing and transparent background. No body, text, props, power-ups or baked backdrop. Genuine alpha. The character must clearly be the same as the supplied approved-derived head. Clean silhouette at 48px.
+```
+
+Both originals remain 1536×1024 RGBA, alpha 0–254, with soft low-alpha rim pixels; neither is an editable vector or a black-background image. Focused corner (0,0) has alpha 1, relaxed corner alpha 0. This very faint edge pixel is retained from generated source, not forcibly repainted. The proof displays the actual exports on navy and a light checkerboard; there is no visible rectangular matte at the displayed sizes. Master hashes, bytes and export relationships are measured in `assets.json`.
+
+The exports retain aspect ratio, all source alpha/margins and expression framing. Each 192×128 WebP is displayed at 96×64 CSSpx/scene units; each 96×64 small WebP at 48×32 CSSpx. The visible face occupies part of that frame, so these are frame dimensions, not a claim that the face itself fills96px. No manual bitmap painting, tracing or cropping was used. Exact repeatable export commands from the repository root, using existing ImageMagick:
+
+```sh
+convert design/identity/masters/culebreo-head-focused-v1.png -resize 192x128 -strip -quality 88 design/identity/exports/culebreo-head-focused.webp
+convert design/identity/masters/culebreo-head-focused-v1.png -resize 96x64 -strip -quality 88 design/identity/exports/culebreo-head-focused-small.webp
+convert design/identity/masters/culebreo-head-relaxed-v1.png -resize 192x128 -strip -quality 88 design/identity/exports/culebreo-head-relaxed.webp
+convert design/identity/masters/culebreo-head-relaxed-v1.png -resize 96x64 -strip -quality 88 design/identity/exports/culebreo-head-relaxed-small.webp
+cp design/identity/masters/culebreo-elements.svg design/identity/exports/culebreo-elements.svg
+```
+
+`masters/culebreo-elements.svg` is original locally authored native vector geometry, with editable paths/circles/text/symbols for body patterns, food and signals, and no embedded raster. Its text uses an explicit generic sans-serif stack and is descriptive, not a replacement for the bundled Montserrat product typography. The HTML/CSS controls, HUD and menu consume the canonical shared tokens. No new platform mascot/brand variant was generated. Future concepts retain only the original board's magnet/bolt/crown inspiration and remain separately labeled, without gameplay activation or ownership.
+
+The gameplay sample review is **pending owner approval**. Initial cover/mascot acceptance from #65 permits this derivative work but does not approve it. The exact delivered code/art revision, browser observations, screenshots and approval status are recorded in [ticket66 evidence](../../docs/work/spec64/issue-66.md); #74 must obtain actual representative-sample approval before finalizing the identity skill.

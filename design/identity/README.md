@@ -46,3 +46,17 @@ IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/id
 Set `IDENTITY_ROOMS_EVIDENCE_DIR` to choose a room-specific screenshot/contrast/coverage output directory. Opted-in runs require BASE_URL; normal application-mode runs skip this standalone target. [Room evidence](../../docs/work/spec64/issue-67.md) records actual checks, the arithmetic source verification and browser limitations. [COPY.md](COPY.md), [STATES.md](STATES.md), [GUIDELINES.md](GUIDELINES.md) and [assets.json](assets.json) have labeled #67 extensions; they do not imply completion of the later competition or account families.
 
 The [independent review](../../docs/work/spec64/merge-67.md) records the pre-reservation gameplay-rules correction and current expanded-rule layout evidence. The original worker captures remain retained as that delivery's evidence.
+
+## #66 — Culebreo practice review
+
+Open [practice.html](practice.html) and choose a synthetic account under “Revisar práctica”, or follow “A practicar” → “Explorar práctica” from a signed-in/unverified catalog fixture. Direct `practice.html?account=unverified` is a portable review convenience, never real authentication. Initial instructions, active scene/control feedback, menu arrangements, completed/reset and error/retry are connected. The crowded 12-participant illustration is explicitly separate from ordinary solo practice with one bot.
+
+The same page includes actual-size/alpha art proofs, editable body/food/signal vectors and a labeled future-reference sheet. Focused/relaxed heads are raster derivatives of the accepted cover; their own owner-sample approval remains pending. [practice-art.js](practice-art.js) exposes bounded `artSources`, `sceneSpecimens` and `renderScene` for the later competition/lab slices. It has no engine or application imports. [Ticket evidence](../../docs/work/spec64/issue-66.md) records checks/screenshots/coverage and current limitations.
+
+Run against an already running loopback static server, adjusting the port as needed:
+
+```sh
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4188 npm run test:e2e -- test/e2e/identity_practice.spec.ts --project=chromium --timeout=25000
+```
+
+New head exports can be reproduced with existing ImageMagick: for each `focused`/`relaxed` master `masters/culebreo-head-<expression>-v1.png`, resize to 192×128, strip export metadata and encode WebP quality88 for `exports/culebreo-head-<expression>.webp`; resize to 96×64 for the `-small.webp` export. Preserve the masters and alpha; these are resize exports, not new variants. `masters/culebreo-elements.svg` copies byte-for-byte to its SVG export. The #65 exporter still rebuilds its original assets only; the exact #66 commands and prompts are in [PROVENANCE.md](PROVENANCE.md). No package installation or generation API key is needed to view/re-export the files; fresh raster generation requires separate hosted-tool availability.

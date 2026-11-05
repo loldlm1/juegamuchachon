@@ -1,0 +1,433 @@
+{
+  "metric": "executed V8 function/block ranges; nested ranges counted individually, not line or byte coverage",
+  "covered": 59,
+  "total": 60,
+  "percent": 98.33333333333333,
+  "functionsCovered": 18,
+  "functionsTotal": 18,
+  "uncovered": [
+    {
+      "function": "",
+      "startOffset": 6741,
+      "endOffset": 6752,
+      "count": 0
+    }
+  ],
+  "entries": [
+    {
+      "url": "http://127.0.0.1:4188/catalog.js",
+      "scriptId": "20",
+      "source": "const byId = id => document.getElementById(id);\nconst accountChoice = byId('account-state');\nconst catalogChoice = byId('catalog-state');\nconst longChoice = byId('long-content');\nconst dialog = byId('local-dialog');\n\nfunction showDialog(title, copy, returnToGame = false) {\n  byId('practice-sample')?.remove();\n  byId('dialog-title').textContent = title;\n  byId('dialog-copy').textContent = copy;\n  byId('dialog-close').textContent = returnToGame ? 'Volver al juego' : 'Cerrar';\n  dialog.showModal();\n}\n\nfunction showAccount() {\n  if (accountChoice.value === 'signed-out') {\n    showDialog('Qué bueno verte por aquí', 'Inicia sesión para competir y practicar. Explora los juegos con calma y escoge tu próximo reto.');\n  } else if (accountChoice.value === 'unverified') {\n    showDialog(byId('account-button').textContent, 'Correo sin confirmar. Puedes explorar los juegos y practicar. Confirma tu correo para ver salas, competir y usar las operaciones con chapitas.');\n  } else {\n    showDialog(byId('account-button').textContent, 'Correo confirmado. Puedes explorar juegos, practicar y revisar las salas antes de reservar.');\n  }\n}\n\nfunction showPractice() {\n  const effects = 'a solas con bots, sin entrada, premios ni cambios en tus chapitas o ranking.';\n  const copy = accountChoice.value === 'signed-out'\n    ? `Inicia sesión para practicar ${effects}`\n    : accountChoice.value === 'unverified'\n      ? `Puedes practicar aunque tu correo siga sin confirmar: ${effects}`\n      : `Practica ${effects}`;\n  showDialog('Un rato para agarrarle el truco', copy, true);\n  if (accountChoice.value !== 'signed-out') {\n    const link = document.createElement('a');\n    link.id = 'practice-sample';\n    link.className = 'button secondary';\n    link.href = `./practice.html?account=${accountChoice.value}`;\n    link.textContent = 'Explorar práctica';\n    byId('dialog-close').before(link);\n  }\n}\n\nfunction showRooms() {\n  let copy = 'Elige una sala y revisa sus condiciones antes de reservar. Ver salas no reserva tu lugar ni mueve una entrada.';\n  if (accountChoice.value === 'unverified') {\n    copy = 'Confirma tu correo para competir y ver salas. Mientras tanto, puedes explorar los juegos y practicar.';\n  } else if (accountChoice.value === 'signed-out') {\n    copy = 'Inicia sesión con correo confirmado para ver las salas y competir. Antes de reservar podrás revisar las condiciones y la entrada.';\n  }\n  showDialog('Primero, conoce la sala', copy, true);\n}\n\nfunction renderAccount() {\n  const signedOut = accountChoice.value === 'signed-out';\n  const name = longChoice.checked ? 'ArepitaConQuesoYGuasacacaDelÁvila' : 'Arepita';\n  byId('account-button').textContent = signedOut ? 'Entrar ↗' : name;\n  byId('account-button').setAttribute('aria-label', signedOut ? 'Entrar' : `Perfil de ${name}`);\n  byId('account-notice').hidden = accountChoice.value !== 'unverified';\n  byId('welcome-copy').textContent = longChoice.checked\n    ? 'Una partidita para estirar los reflejos, compartir con la gente y disfrutar el rato, aunque tu nombre de jugador sea larguísimo.'\n    : 'Una partidita, un buen reto y ganas de pasarla bien.';\n  byId('game-description').textContent = longChoice.checked\n    ? 'Muévete con maña, recoge comida y encuentra tu espacio entre las serpientes de la arena. Si es tu primera vuelta, entra a Práctica y ve agarrándole el truco con calma.'\n    : 'Muévete con maña, recoge comida y encuentra tu espacio en la arena.';\n}\n\nconst messages = {\n  empty: ['Todavía no hay juegos por aquí', 'Aún no tenemos juegos para mostrar. Vuelve al catálogo y prueba de nuevo.', 'Ver todos los juegos', '⌕'],\n  error: ['No pudimos mostrar los juegos', 'Hubo un tropiezo al mostrar el catálogo. Intenta de nuevo para seguir explorando.', 'Volver a intentar', '!'],\n  loading: ['Buscando tu próxima partida…', 'Muestra fija del estado de carga. Puedes mostrar el catálogo cuando quieras; no hay una descarga en curso.', 'Mostrar catálogo', '…'],\n};\n\nfunction renderCatalog() {\n  const state = catalogChoice.value;\n  const message = messages[state];\n  byId('games-grid').hidden = Boolean(message);\n  byId('catalog-message').hidden = !message;\n  if (message) {\n    ['message-title', 'message-copy', 'catalog-recovery', 'message-icon'].forEach((id, index) => {\n      byId(id).textContent = message[index];\n    });\n  }\n  const unavailable = state === 'unavailable';\n  document.querySelectorAll('[data-action=\"practice\"], [data-action=\"rooms\"]').forEach(button => { button.disabled = unavailable; });\n  byId('availability-text').textContent = unavailable ? 'No disponible por ahora' : 'Para jugar';\n  byId('detail-unavailable').hidden = !unavailable;\n  byId('catalog-feedback').hidden = !['partial', 'success', 'unavailable'].includes(state);\n  byId('catalog-feedback').textContent = state === 'partial'\n    ? 'ⓘ Puedes explorar Culebreo. Las próximas propuestas siguen en proyecto.'\n    : state === 'success' ? '✓ Listo, ya puedes volver a explorar los juegos.' : 'ⓘ Culebreo no está disponible por ahora. Te esperamos de vuelta.';\n}\n\nfunction showView() {\n  const detail = location.hash === '#culebreo';\n  byId('catalog-view').hidden = detail;\n  byId('game-view').hidden = !detail;\n  document.title = detail ? 'Culebreo · Juegamuchachón' : 'Juegamuchachón · Juegos';\n  (detail ? byId('detail-title') : byId('main')).focus({ preventScroll: true });\n}\n\ndocument.querySelector('.skip-link').addEventListener('click', event => {\n  event.preventDefault();\n  byId('main').focus();\n});\nbyId('view-game').addEventListener('click', () => { location.hash = 'culebreo'; });\nbyId('back-to-games').addEventListener('click', () => { location.hash = 'juegos'; });\nbyId('catalog-recovery').addEventListener('click', () => {\n  catalogChoice.value = catalogChoice.value === 'error' ? 'success' : 'available';\n  renderCatalog();\n  byId('view-game').focus();\n});\nbyId('dialog-close').addEventListener('click', () => dialog.close());\naccountChoice.addEventListener('change', renderAccount);\ncatalogChoice.addEventListener('change', renderCatalog);\nlongChoice.addEventListener('change', renderAccount);\nwindow.addEventListener('hashchange', showView);\ndocument.querySelectorAll('[data-action]').forEach(button => {\n  button.addEventListener('click', () => {\n    const action = button.dataset.action;\n    if (action === 'account') showAccount();\n    if (action === 'practice') showPractice();\n    if (action === 'rooms') showRooms();\n    if (action === 'ranking') showDialog('El ranking viene más adelante', 'Aquí verás la clasificación de las partidas. Practicar no suma al ranking. Por ahora puedes volver a escoger un juego.');\n  });\n});\nrenderAccount();\nrenderCatalog();\n// Keep the skip link first in the initial keyboard order.\nif (location.hash === '#culebreo') showView();\n",
+      "functions": [
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 0,
+              "endOffset": 6753,
+              "count": 1
+            },
+            {
+              "startOffset": 6741,
+              "endOffset": 6752,
+              "count": 0
+            }
+          ]
+        },
+        {
+          "functionName": "byId",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 13,
+              "endOffset": 46,
+              "count": 185
+            }
+          ]
+        },
+        {
+          "functionName": "showDialog",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 217,
+              "endOffset": 502,
+              "count": 10
+            },
+            {
+              "startOffset": 299,
+              "endOffset": 307,
+              "count": 2
+            },
+            {
+              "startOffset": 447,
+              "endOffset": 466,
+              "count": 6
+            },
+            {
+              "startOffset": 467,
+              "endOffset": 477,
+              "count": 4
+            }
+          ]
+        },
+        {
+          "functionName": "showAccount",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 504,
+              "endOffset": 1132,
+              "count": 3
+            },
+            {
+              "startOffset": 573,
+              "endOffset": 721,
+              "count": 1
+            },
+            {
+              "startOffset": 721,
+              "endOffset": 1130,
+              "count": 2
+            },
+            {
+              "startOffset": 769,
+              "endOffset": 1130,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "showPractice",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 1134,
+              "endOffset": 1888,
+              "count": 3
+            },
+            {
+              "startOffset": 1314,
+              "endOffset": 1357,
+              "count": 1
+            },
+            {
+              "startOffset": 1362,
+              "endOffset": 1505,
+              "count": 2
+            },
+            {
+              "startOffset": 1407,
+              "endOffset": 1475,
+              "count": 1
+            },
+            {
+              "startOffset": 1482,
+              "endOffset": 1505,
+              "count": 1
+            },
+            {
+              "startOffset": 1612,
+              "endOffset": 1886,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "functionName": "showRooms",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 1890,
+              "endOffset": 2457,
+              "count": 3
+            },
+            {
+              "startOffset": 2084,
+              "endOffset": 2205,
+              "count": 1
+            },
+            {
+              "startOffset": 2205,
+              "endOffset": 2402,
+              "count": 2
+            },
+            {
+              "startOffset": 2253,
+              "endOffset": 2402,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "renderAccount",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 2459,
+              "endOffset": 3437,
+              "count": 6
+            },
+            {
+              "startOffset": 2578,
+              "endOffset": 2615,
+              "count": 1
+            },
+            {
+              "startOffset": 2616,
+              "endOffset": 2627,
+              "count": 5
+            },
+            {
+              "startOffset": 2678,
+              "endOffset": 2690,
+              "count": 4
+            },
+            {
+              "startOffset": 2691,
+              "endOffset": 2697,
+              "count": 2
+            },
+            {
+              "startOffset": 2761,
+              "endOffset": 2771,
+              "count": 4
+            },
+            {
+              "startOffset": 2772,
+              "endOffset": 2793,
+              "count": 2
+            },
+            {
+              "startOffset": 2928,
+              "endOffset": 3060,
+              "count": 1
+            },
+            {
+              "startOffset": 3065,
+              "endOffset": 3121,
+              "count": 5
+            },
+            {
+              "startOffset": 3187,
+              "endOffset": 3358,
+              "count": 1
+            },
+            {
+              "startOffset": 3363,
+              "endOffset": 3434,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "functionName": "renderCatalog",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 3948,
+              "endOffset": 5027,
+              "count": 11
+            },
+            {
+              "startOffset": 4155,
+              "endOffset": 4312,
+              "count": 3
+            },
+            {
+              "startOffset": 4548,
+              "endOffset": 4575,
+              "count": 1
+            },
+            {
+              "startOffset": 4576,
+              "endOffset": 4590,
+              "count": 10
+            },
+            {
+              "startOffset": 4801,
+              "endOffset": 4876,
+              "count": 1
+            },
+            {
+              "startOffset": 4881,
+              "endOffset": 5024,
+              "count": 10
+            },
+            {
+              "startOffset": 4903,
+              "endOffset": 4955,
+              "count": 2
+            },
+            {
+              "startOffset": 4956,
+              "endOffset": 5024,
+              "count": 8
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4239,
+              "endOffset": 4306,
+              "count": 12
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4447,
+              "endOffset": 4491,
+              "count": 33
+            }
+          ]
+        },
+        {
+          "functionName": "showView",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 5029,
+              "endOffset": 5344,
+              "count": 7
+            },
+            {
+              "startOffset": 5203,
+              "endOffset": 5232,
+              "count": 4
+            },
+            {
+              "startOffset": 5233,
+              "endOffset": 5260,
+              "count": 3
+            },
+            {
+              "startOffset": 5272,
+              "endOffset": 5294,
+              "count": 4
+            },
+            {
+              "startOffset": 5295,
+              "endOffset": 5309,
+              "count": 3
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 5409,
+              "endOffset": 5471,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 5518,
+              "endOffset": 5555,
+              "count": 4
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 5606,
+              "endOffset": 5641,
+              "count": 3
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 5695,
+              "endOffset": 5835,
+              "count": 3
+            },
+            {
+              "startOffset": 5759,
+              "endOffset": 5770,
+              "count": 1
+            },
+            {
+              "startOffset": 5771,
+              "endOffset": 5784,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 5885,
+              "endOffset": 5905,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 6176,
+              "endOffset": 6610,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 6223,
+              "endOffset": 6606,
+              "count": 10
+            },
+            {
+              "startOffset": 6303,
+              "endOffset": 6317,
+              "count": 3
+            },
+            {
+              "startOffset": 6349,
+              "endOffset": 6364,
+              "count": 3
+            },
+            {
+              "startOffset": 6393,
+              "endOffset": 6405,
+              "count": 3
+            },
+            {
+              "startOffset": 6436,
+              "endOffset": 6602,
+              "count": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

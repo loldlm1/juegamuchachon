@@ -262,6 +262,148 @@
       "source": null,
       "provenance": "Local factual provenance record",
       "approval": "reference-or-third-party-source-not-artwork-approval"
+    },
+    {
+      "ticket": 66,
+      "path": "masters/culebreo-head-focused-v1.png",
+      "role": "raster-master",
+      "purpose": "Focused expressive gameplay head, derived from accepted Culebreo cover",
+      "format": "PNG",
+      "bytes": 1217715,
+      "sha256": "9c5df3eaa1b768ac4f5cfe379e2f319e1766593dadf74b236d0977ce3af8dda5",
+      "source": "masters/culebreo-cover-master-v1.png",
+      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
+      "approval": "representative-game-sample-owner-review-pending",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "ticket": 66,
+      "path": "masters/culebreo-head-relaxed-v1.png",
+      "role": "raster-master",
+      "purpose": "Same gameplay head, relaxed facial expression",
+      "format": "PNG",
+      "bytes": 1211036,
+      "sha256": "d2669214a80b4500007f3bec23e1079fbef40b7cfd81e2bac41bfae9f4962852",
+      "source": "masters/culebreo-head-focused-v1.png",
+      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
+      "approval": "representative-game-sample-owner-review-pending",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "ticket": 66,
+      "path": "masters/culebreo-elements.svg",
+      "role": "editable-vector-master",
+      "purpose": "Original editable bodies, food and current-state signal geometry",
+      "format": "SVG",
+      "bytes": 2423,
+      "sha256": "605871f916ac63fef329229253ed3836d7c704e3dd739fd20f97a6358fc439f1",
+      "source": null,
+      "provenance": "Locally authored editable SVG geometry",
+      "approval": "representative-game-sample-owner-review-pending",
+      "viewBox": "0 0 440 180",
+      "hasEmbeddedRaster": false
+    },
+    {
+      "ticket": 66,
+      "path": "exports/culebreo-elements.svg",
+      "role": "display-export",
+      "purpose": "Self-contained SVG symbol sheet and actual-size proof",
+      "format": "SVG",
+      "bytes": 2423,
+      "sha256": "605871f916ac63fef329229253ed3836d7c704e3dd739fd20f97a6358fc439f1",
+      "source": "masters/culebreo-elements.svg",
+      "provenance": "Locally authored editable SVG geometry",
+      "approval": "representative-game-sample-owner-review-pending",
+      "viewBox": "0 0 440 180",
+      "hasEmbeddedRaster": false
+    },
+    {
+      "ticket": 66,
+      "path": "exports/culebreo-head-focused.webp",
+      "role": "display-export",
+      "purpose": "Focused head frame at 96×64 CSSpx; 2× source",
+      "format": "WEBP",
+      "bytes": 4592,
+      "sha256": "0259ab3ce50ee345a3e7aea54e46d55e4bca53e8618efe23381e9737308719e8",
+      "source": "masters/culebreo-head-focused-v1.png",
+      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
+      "approval": "representative-game-sample-owner-review-pending",
+      "width": 192,
+      "height": 128,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "ticket": 66,
+      "path": "exports/culebreo-head-focused-small.webp",
+      "role": "display-export",
+      "purpose": "Focused head frame at 48×32 CSSpx; 2× source",
+      "format": "WEBP",
+      "bytes": 2026,
+      "sha256": "dc14f85cc64eee52679b8bf0c3ace4572ff4d4cb53de79c5e0ca348cd8c1b8de",
+      "source": "masters/culebreo-head-focused-v1.png",
+      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
+      "approval": "representative-game-sample-owner-review-pending",
+      "width": 96,
+      "height": 64,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "ticket": 66,
+      "path": "exports/culebreo-head-relaxed.webp",
+      "role": "display-export",
+      "purpose": "Relaxed head frame at 96×64 CSSpx; 2× source",
+      "format": "WEBP",
+      "bytes": 4514,
+      "sha256": "6bd66c6e19cac00d499375efd83a08081b82f37b7b30e3969aa17cfca11d1140",
+      "source": "masters/culebreo-head-relaxed-v1.png",
+      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
+      "approval": "representative-game-sample-owner-review-pending",
+      "width": 192,
+      "height": 128,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "ticket": 66,
+      "path": "exports/culebreo-head-relaxed-small.webp",
+      "role": "display-export",
+      "purpose": "Relaxed head frame at 48×32 CSSpx; 2× source",
+      "format": "WEBP",
+      "bytes": 1922,
+      "sha256": "9b30808a2394931e4b79b0e8f479920171de5c52595e2d44fa54ba37a3b97021",
+      "source": "masters/culebreo-head-relaxed-v1.png",
+      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
+      "approval": "representative-game-sample-owner-review-pending",
+      "width": 96,
+      "height": 64,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
     }
   ],
   "deferredAssets": [
@@ -286,7 +428,7 @@
       "additionalMascotVariants": "Only after owner master approval, and only for actual later-slice needs; no new pose or variant delivered by #65."
     }
   ],
-  "regeneration": "python3 design/identity/tools/export-assets.py; update this measured inventory after deliberate source/export changes",
+  "regeneration": "python3 design/identity/tools/export-assets.py; update this measured inventory after deliberate source/export changes; #66 head resize and SVG-copy commands in PROVENANCE.md",
   "approvalEvidence": "../../docs/work/spec-64.md",
   "ticket67": {
     "status": "local-review-candidate",
@@ -326,5 +468,14 @@
     ],
     "artworkApproval": "Reuses owner-accepted #65 cover/mascot/marks without alteration; new room composition is a local review candidate",
     "evidence": "../../docs/work/spec64/issue-67.md"
-  }
+  },
+  "deliveredExtensions": [
+    {
+      "ticket": 66,
+      "status": "usable-practice-art-and-state-sample-owner-review-pending",
+      "entry": "practice.html",
+      "reusablePresentation": "practice-art.js",
+      "evidence": "../../docs/work/spec64/issue-66.md"
+    }
+  ]
 }

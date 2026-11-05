@@ -5,6 +5,7 @@ const longChoice = byId('long-content');
 const dialog = byId('local-dialog');
 
 function showDialog(title, copy, returnToGame = false) {
+  byId('practice-sample')?.remove();
   byId('dialog-title').textContent = title;
   byId('dialog-copy').textContent = copy;
   byId('dialog-close').textContent = returnToGame ? 'Volver al juego' : 'Cerrar';
@@ -29,6 +30,14 @@ function showPractice() {
       ? `Puedes practicar aunque tu correo siga sin confirmar: ${effects}`
       : `Practica ${effects}`;
   showDialog('Un rato para agarrarle el truco', copy, true);
+  if (accountChoice.value !== 'signed-out') {
+    const link = document.createElement('a');
+    link.id = 'practice-sample';
+    link.className = 'button secondary';
+    link.href = `./practice.html?account=${accountChoice.value}`;
+    link.textContent = 'Explorar práctica';
+    byId('dialog-close').before(link);
+  }
 }
 
 function showRooms() {

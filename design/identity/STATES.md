@@ -50,3 +50,23 @@ Implemented by [rooms.html](rooms.html); [ticket evidence](../../docs/work/spec6
 | Assets/motion/errors | Local bundle loads and reduced motion |Accepted cover/mascot/wordmark/font reused; inline editable seat SVG and numbered participant badges; no request writes, external assets or decorative animation. |
 
 No automatic network progress, server timing, persistence, actual login, reservation, game launch or balance operation is provided. Independent reviewer controls reset only their synthetic fixture. Post-start annulment/refund is explained but not simulated as a participant action; it belongs to actual platform outcomes, not a convenient lobby transition. Full competition destination remains pending #68.
+
+## #66 — Practice family
+
+| State / trigger | Visible feedback and next action | Evidence boundary |
+| --- | --- | --- |
+| Catalog signed out / A practicar | Existing sign-in explanation; no practice-sample link. | Browser-local fixture, no authentication. |
+| Catalog signed in or unverified / A practicar | Existing explanation plus “Explorar práctica” link. | Allowlisted synthetic account parameter only; unverified practice allowed. |
+| Direct practice without an accepted fixture | “Entra para practicar”; menu/state actions disabled, return to catalog. Reviewer can choose synthetic account. | A URL never establishes a real session. |
+| Initial instructions | Native modal: local solo+bot, growth/food/points/boost and protection explanations; “Ver la escena”. | Escape dismisses the panel to the fixed scene and focuses the menu; it does not reset or retry. Catalog return remains available. |
+| Active, default sparse | Owner-follow crop, compact points/HUD, body/food/identity legend and touch controls; textual control response. | Fixed synthetic art, not a playable engine. |
+| Menu | Native modal with left/right joystick, upper/lower opposite-side boost, scene/reset/catalog. Escape dismisses the panel and restores menu focus, retaining any completed/error status. | Preferences do not persist or touch application controls. |
+| Crowded/long-name art review | 12 participants, 70 natural,10 collision; name wraps, patterns/numbers, documented density. | Explicit art-only stress sheet; Práctica remains owner+one bot. |
+| Boost/protection review | Mutually exclusive trails/pressed state or dashed protection ring; text explains earned-mass cost or boost suppression. | Existing effects only; no pickups/new mechanics. |
+| Completed | “¡Buena vuelta!”,248 synthetic points, unchanged chapitas/ranking; “Volver a practicar”. | No result submission or wallet/ranking write. |
+| Reset |0 displayed points, normal effect, instructions or active state according to chosen return. | Resets local presentation only. |
+| Local error / retry | “La práctica tropezó”; no balance/ranking effects; retry returns to instructions. | Fixed error fixture, no deliberate worker crash or false network request. |
+
+The browser suite checks actual navigation/state feedback, labels/focus, rendered long-content fit, touch arrangements, local assets/fonts/GET-only effects, reduced motion and rendered contrast at 390×844,844×390,1280×800,320×812 and375×812. See [ticket evidence](../../docs/work/spec64/issue-66.md) for actual results, measured coverage and pending owner/device review.
+
+Escape dismisses presentation panels without reset/retry. Completed/error labels and the displayed score/effect remain until a deliberate reset/retry (or explicit reviewer state selection); the menu and catalog exit stay usable. The keyboard check also follows the skip link to the actual main element.
