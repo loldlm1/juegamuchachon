@@ -90,3 +90,38 @@ combined required checks and frozen immutable artifact/manifest. Then run the
 actual owned current28→new29 local rehearsal, inspect its complete results and
 bind real evidence for admission. Existing failed target N12 runs and990/f9/7a
 receipts retain their identities; the staging failure cause is still unproven.
+
+## D helper follow-up: native direction menu
+
+After recovery/fast-forward to root integration `7fbd0fe`, the coordinator found
+that `playSnake` clicked `#snake-north` directly although the current game places
+it inside a closed native `#snake-game-menu`. The actual7a layout exposes the
+button directly. This was a private-helper attachment error; no target failure
+cause or actual-image result is inferred from it.
+
+Extracted the existing direction click into `clickSnakeDirection` in the existing
+private workload module and applied the same ordinary summary-click pattern as
+`test/e2e/support/snake_ui.ts`. A closed menu is opened for the real button click
+and restored closed; an already-open menu stays open; a legacy page with no menu
+uses its direct button. The local helper still requires exact `data-sequence=1`
+and all existing real30-second, finance, preservation, drain and cleanup gates.
+No application UI, timeout, acceptance gate or image source was changed.
+
+ECC intended RED was observed in genuine Chromium: the closed-menu fixture
+failed with the button-not-visible timeout while open-menu and legacy fixtures
+passed. GREEN: the closed/open/legacy fixture scenarios all pass using the actual
+controls module and trusted browser clicks, with exactly one north command and
+the original menu state retained. Proportional regression command:
+
+```sh
+node --test test/benchmark/snake_direction.test.mjs test/benchmark/snake_mouse.test.mjs test/benchmark/snake_restart.test.mjs test/benchmark/spec46_mode.test.mjs
+```
+
+Result11/11 passed, no skips. JavaScript syntax checks for both changed helpers
+and `git diff --check` passed. Browser contexts/processes and owned tool jobs were
+closed. No target, credentials, actual artifact build or D2 operation was used.
+
+D2 still requires root's frozen reviewed image. Its later current28→new29 proof
+must also exercise the accepted private trace-control seam while the new30-second
+match is running and inspect actual runtime trace evidence; that pending API/hook
+is outside this narrowly authorized menu correction.

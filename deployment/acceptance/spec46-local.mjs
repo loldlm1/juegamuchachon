@@ -10,7 +10,7 @@ import {resolve, join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {bootstrap, configure, enroll, loginAdmin, totp, waitConnected} from './bootstrap.mjs';
 import {fingerprint, preservedRows} from './restore.mjs';
-import {captureReady,configureSnakeBaseline,restartSnakeCollector,runSnakeBaseline} from './snake-workload.mjs';
+import {captureReady,configureSnakeBaseline,restartSnakeCollector,runSnakeBaseline,clickSnakeDirection} from './snake-workload.mjs';
 import {writePrivateDiagnostic} from './private-diagnostic.mjs';
 import {localSnakeRehearsalArguments,assertLocalSnakeSchema,assertCurrentSnakePredecessor} from './spec46-mode.mjs';
 
@@ -160,7 +160,7 @@ async function playSnake(owner,player,other){
   for(const page of [player,other]){await page.goto('/salas/'+opened.room_id);await waitConnected(page);await page.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();}
   await expect(player.locator('#open-game')).toBeVisible();const path=await player.locator('#open-game').getAttribute('href');
   await Promise.all([player.goto(path),other.goto(path)]);await expect(player.locator('#authoritative-game')).toHaveAttribute('data-status','running');
-  await player.locator('#snake-north').click();await expect(player.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
+  await clickSnakeDirection(player,'#snake-north');await expect(player.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
   await closeSnake(owner);
   await player.goto(path+'/resultado');await expect(player.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:90000});
   return path;

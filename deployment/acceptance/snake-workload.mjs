@@ -38,6 +38,13 @@ export function runSnakeAttachments(pages,attach,recordFailure=()=>{},diagnostic
   }
  }));
 }
+export async function clickSnakeDirection(page,selector){
+ const menu=page.locator('#snake-game-menu');
+ const opened=await menu.count()>0&&!(await menu.evaluate(element=>element.open));
+ if(opened)await menu.locator('summary').click();
+ await page.locator(selector).click();
+ if(opened)await menu.locator('summary').click();
+}
 export async function dispatchSnakeMouse(page,box,intent){
  const radius=Math.min(box.width,box.height)*.35;
  await page.mouse.move(box.x+box.width/2+Math.cos(intent.angle)*radius,box.y+box.height/2+Math.sin(intent.angle)*radius);
