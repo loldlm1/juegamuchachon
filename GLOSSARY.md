@@ -132,9 +132,21 @@ _Avoid_: Entrada, premio, beneficio neto (como sinónimos)
 Una operación solicitada por un jugador para retirar chapitas disponibles de su saldo. Su importe puede ser entero o tener hasta dos decimales.
 _Avoid_: Premio, beneficio neto, devolución de entrada (como sinónimos)
 
+**Retiro pagado**:
+Un retiro cuya entrega de bolívares reales al jugador está confirmada. Se distingue de una solicitud de retiro, de su aprobación y de un retiro simulado; no implica por sí solo una ganancia de juego.
+_Avoid_: Premio, beneficio neto, retiro solicitado, retiro simulado (como sinónimos)
+
 **Ranking de ganancias**:
 Una clasificación de jugadores por la suma de sus beneficios netos de partidas, sin contar recargas ni retiros. La posición refleja los resultados de juego, no el saldo disponible de la cuenta.
 _Avoid_: Ranking de saldo, ranking de premios (como sinónimos de ranking de ganancias)
+
+**Ranking público de ganancias**:
+La vista del ranking de ganancias que muestra únicamente a jugadores con beneficio neto acumulado positivo en el período y juego indicados. El cálculo incluye los resultados favorables y desfavorables de todas sus partidas liquidadas.
+_Avoid_: Ranking de premios, suma de partidas ganadas (como sinónimos)
+
+**Participante con ganancia neta**:
+Un jugador cuyo beneficio neto acumulado de partidas liquidadas es positivo en el período y juego indicados.
+_Avoid_: Receptor de un premio, ganador de una sola partida (como sinónimos)
 
 **Reserva de entrada**:
 La parte del saldo apartada temporalmente para participar en una partida que todavía no ha comenzado. Mientras está reservada no está disponible para otra operación.

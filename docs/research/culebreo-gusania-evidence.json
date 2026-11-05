@@ -1,0 +1,236 @@
+{
+  "format": "culebreo-reference-observation-summary-v1",
+  "recorded_at": "2026-11-05",
+  "target": "https://juegagusania.com/",
+  "purpose": "Independent game-design research, not implementation reconstruction.",
+  "evidence_boundary": "Curated summary; raw captures remain outside Git. These observations do not verify hidden backend or bank payments.",
+  "observations": [
+    {
+      "evidence_id": "ev_5c867bb8dce35ebb245aedd108ce47c7c6d63449d8fca7fcf1a978aad358d669",
+      "operation": "capture_browser_scenario",
+      "started_at": "2026-11-05T21:17:02.166Z",
+      "environment": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "device_scale_factor": 1
+        },
+        "locale": "es-VE",
+        "timezone": "America/Caracas",
+        "color_scheme": "dark",
+        "reduced_motion": "no-preference",
+        "service_workers": "block"
+      },
+      "browser": {
+        "mode": "launch",
+        "process_ownership": "provider-owned",
+        "cleanup": "terminated-owned-process",
+        "product": "Chromium",
+        "version": "149.0.7827.55"
+      },
+      "analyst_actions": [
+        {
+          "step_id": "choose_free_practice",
+          "action": "click",
+          "selector": "#sala-gratis"
+        },
+        {
+          "step_id": "set_research_alias",
+          "action": "fill",
+          "selector": "#name"
+        },
+        {
+          "step_id": "start_free_practice",
+          "action": "click",
+          "selector": "#play"
+        },
+        {
+          "step_id": "observe_play",
+          "action": "wait_for_timeout",
+          "duration_ms": 8000
+        },
+        {
+          "step_id": "boost_input",
+          "action": "press",
+          "selector": "body",
+          "key": "Space"
+        },
+        {
+          "step_id": "observe_aftermath",
+          "action": "wait_for_timeout",
+          "duration_ms": 4000
+        }
+      ],
+      "steps": [
+        {
+          "step_id": "scenario_start",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "step_id": "choose_free_practice",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "step_id": "set_research_alias",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "step_id": "start_free_practice",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "step_id": "observe_play",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "step_id": "boost_input",
+          "status": "completed",
+          "error": null
+        },
+        {
+          "step_id": "observe_aftermath",
+          "status": "completed",
+          "error": null
+        }
+      ],
+      "observed_free_join": {
+        "room": "gratis",
+        "amount": 0,
+        "authenticated_account_created": false
+      },
+      "observed_result": {
+        "message_type": "dead",
+        "reason": "borde",
+        "length": 50,
+        "kills": 0
+      },
+      "boost_limit": "Space was pressed after the run had already ended; this scenario does not establish boost behavior.",
+      "screenshot_sha256": "772570a86dd8e29185b5b35d9015cd79d147ca7efb78f866c07b945deb395da1",
+      "dom_sha256": "75c9a6153e5789cfc6d8b5bdd9d5483a06b871518fb2e00b9fc4fcbe3b23f969",
+      "completeness": {
+        "status": "complete",
+        "equality_eligible": true,
+        "missing_sections": [],
+        "truncated_sections": []
+      },
+      "raw_export": "/tmp/jm-culebreo-gusania-2026-11-05-rea-practice.json"
+    },
+    {
+      "evidence_id": "ev_0bb70ade3afc4c30ab32826563dc995c018c49ff7c56b15434b1d4567aa65e61",
+      "operation": "inspect_web_page",
+      "capture_window": {
+        "started_at": "2026-11-05T21:19:10.263Z",
+        "ended_at": "2026-11-05T21:19:20.681Z",
+        "observation_ms": 10000
+      },
+      "input_actor": "Existing Playwright installation supplied ordinary pointer movement, Space holds and two free-room retries in one owned temporary browser.",
+      "observed_accessibility": {
+        "length": 71,
+        "rank": 17,
+        "population": 21,
+        "kill_counter": 0,
+        "elimination_announcement_present": true
+      },
+      "interpretation_limit": "Displayed rank/population are scene data, not verified human participant counts. Announcement and counter are not assumed atomic.",
+      "websocket_limit": "The socket opened before passive attachment; this capture retained no WebSocket connections or frames.",
+      "completeness": {
+        "status": "policy_filtered",
+        "conditions": [
+          "attach_limited",
+          "policy_filtered"
+        ],
+        "policy_filtered_sections": [
+          "console_text",
+          "json_body_shapes",
+          "metadata",
+          "resources",
+          "script_sources",
+          "scripts",
+          "storage_keys"
+        ],
+        "attach_limited_sections": [
+          "console_events",
+          "metadata",
+          "network_requests",
+          "websocket_connections",
+          "websocket_frames",
+          "workers"
+        ],
+        "truncated_sections": [],
+        "unavailable_sections": [],
+        "excluded": [
+          {
+            "section": "console_text",
+            "reason": "not_approved",
+            "count": null
+          },
+          {
+            "section": "json_body_shapes",
+            "reason": "not_approved",
+            "count": null
+          },
+          {
+            "section": "metadata",
+            "reason": "disallowed_origin",
+            "count": 5
+          },
+          {
+            "section": "resources",
+            "reason": "disallowed_origin",
+            "count": 3
+          },
+          {
+            "section": "script_sources",
+            "reason": "not_approved",
+            "count": 2
+          },
+          {
+            "section": "scripts",
+            "reason": "unattributed_origin",
+            "count": 148
+          },
+          {
+            "section": "storage_keys",
+            "reason": "not_approved",
+            "count": null
+          }
+        ],
+        "dropped_events": {
+          "scripts": 0,
+          "network_requests": 0,
+          "console_events": 0,
+          "websocket_connections": 0,
+          "websocket_frames": 0,
+          "webmcp_tools": 0,
+          "timeline_events": 0,
+          "total": 0
+        }
+      },
+      "raw_export": "/tmp/jm-culebreo-gusania-2026-11-05-rea-controlled.json"
+    }
+  ],
+  "published_rules": {
+    "url": "https://juegagusania.com/reglas",
+    "retrieved_at": "2026-11-05T21:16:46Z",
+    "method": "Unauthenticated HTTP GET",
+    "status": 200,
+    "evidence_type": "Publisher statements, not verified server mechanics",
+    "limitations": [
+      "Financial fields populated by client code were blank in raw HTML.",
+      "No conclusion about indefinite worlds or late entry."
+    ]
+  },
+  "unmeasured": [
+    "Latency",
+    "Frame-rate acceptance",
+    "Physical mobile behavior",
+    "Boost cost or speed ratio",
+    "Server collision algorithm",
+    "Payment delivery"
+  ]
+}

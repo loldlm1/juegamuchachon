@@ -1,0 +1,295 @@
+{
+  "repository": "loldlm1/juegamuchachon",
+  "parent_issue": 76,
+  "phase": "ticket publication complete; primary and independent verification passed",
+  "publication_authorized": true,
+  "approval": {
+    "source": "Current conversation, responding to the five-ticket breakdown and four blocking edges",
+    "owner_response": "Looks perfect!",
+    "scope": "Publish the five approved documentation tickets as native sub-issues of #76, with ready-for-agent and the approved native blocking edges. No execution selected."
+  },
+  "execution_selected": true,
+  "base_branch": "main",
+  "observed_head": "37b79f005547bb4852176cfb1f9a0a2ffeb03d07",
+  "source_specification": "../../specs/culebreo-reference-and-tuning.md",
+  "source_sha256": "de1acc4625d1cf2882c01143a41f19a334a4e2fb24beb13790b9d390bdba55cc",
+  "parent_snapshot": {
+    "title": "Document REA-informed Culebreo tuning and adult presentation",
+    "state": "OPEN",
+    "labels": [
+      "ready-for-agent"
+    ],
+    "body_sha256": "de1acc4625d1cf2882c01143a41f19a334a4e2fb24beb13790b9d390bdba55cc",
+    "comments": [
+      {
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/76#issuecomment-6670243444",
+        "sha256": "ffb524725a017330c8324d64115e7befc04501245d965161e29c356b3a4615d0"
+      },
+      {
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/76#issuecomment-6670245823",
+        "sha256": "f19aa329a0695c4193134b0be16cf3c7cde00addb14fc6c3671c3525e3dc405b"
+      }
+    ],
+    "native_subissue_numbers": []
+  },
+  "tickets": [
+    {
+      "key": "T01",
+      "title": "Preserve traceable public-reference findings",
+      "source_file": "01-reference-findings.md",
+      "blocked_by": [],
+      "source_user_stories": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "source_sha256": "a14c477633b3ce0b1ced0d14c498da291b7c7c641efd451bed019a4197b24c19",
+      "issue_number": 77,
+      "planned_label": "ready-for-agent",
+      "existing_material": "Q10-accepted artifacts and published snapshots; reconcile/verify rather than redo.",
+      "approved_source_sha256": "a14c477633b3ce0b1ced0d14c498da291b7c7c641efd451bed019a4197b24c19",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/77",
+      "published_blocker_numbers": [],
+      "published_body_sha256": "a14c477633b3ce0b1ced0d14c498da291b7c7c641efd451bed019a4197b24c19",
+      "verified_blocker_numbers": [],
+      "published_blocking_numbers": [
+        81
+      ],
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "execution_state": "integrated; issue closure pending authorized PR merge",
+      "task_commit": "e3339723d92ad7db011981674519dd45bc5573fe",
+      "reviewed_integration": "170769735d12a032b430478d9bc9846441c95ae9",
+      "execution_receipt": "../../work/spec76/issue-77.md"
+    },
+    {
+      "key": "T02",
+      "title": "Preserve game contracts in the tuning guide",
+      "source_file": "02-tuning-guide.md",
+      "blocked_by": [],
+      "source_user_stories": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        89
+      ],
+      "source_sha256": "8514c396a8806da650b169e2db4be5357d7ee4ee9b75a318bf163675e9bfe00d",
+      "issue_number": 78,
+      "planned_label": "ready-for-agent",
+      "existing_material": "Q10-accepted artifacts and published snapshots; reconcile/verify rather than redo.",
+      "approved_source_sha256": "8514c396a8806da650b169e2db4be5357d7ee4ee9b75a318bf163675e9bfe00d",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/78",
+      "published_blocker_numbers": [],
+      "published_body_sha256": "8514c396a8806da650b169e2db4be5357d7ee4ee9b75a318bf163675e9bfe00d",
+      "verified_blocker_numbers": [],
+      "published_blocking_numbers": [
+        81
+      ],
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "execution_state": "integrated; issue closure pending authorized PR merge",
+      "task_commit": "4bb648860116b908c668d603aeb57be09890d352",
+      "reviewed_integration": "170769735d12a032b430478d9bc9846441c95ae9",
+      "execution_receipt": "../../work/spec76/issue-78.md"
+    },
+    {
+      "key": "T03",
+      "title": "Explain positive-net rankings and confirmed Bs payments",
+      "source_file": "03-ranking-and-payments.md",
+      "blocked_by": [],
+      "source_user_stories": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "source_sha256": "506623fb4f9679e722938d376055b9453bcd643105f307b49d96c49499ad7f67",
+      "issue_number": 79,
+      "planned_label": "ready-for-agent",
+      "existing_material": "Q10-accepted artifacts and published snapshots; reconcile/verify rather than redo.",
+      "approved_source_sha256": "506623fb4f9679e722938d376055b9453bcd643105f307b49d96c49499ad7f67",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/79",
+      "published_blocker_numbers": [],
+      "published_body_sha256": "506623fb4f9679e722938d376055b9453bcd643105f307b49d96c49499ad7f67",
+      "verified_blocker_numbers": [],
+      "published_blocking_numbers": [
+        81
+      ],
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "execution_state": "integrated; issue closure pending authorized PR merge",
+      "task_commit": "bcbc4ef59b1d2e54b8cb949a573360cf609cfa0e",
+      "reviewed_integration": "e86358c98f5a1891f5028534d466db183b6bfc48",
+      "execution_receipt": "../../work/spec76/issue-79.md"
+    },
+    {
+      "key": "T04",
+      "title": "Review the adult-tone Culebreo presentation",
+      "source_file": "04-adult-presentation.md",
+      "blocked_by": [],
+      "source_user_stories": [
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87
+      ],
+      "source_sha256": "e247485440acad0d07c5b90c4c809ed8c91a4b6847e4d4a9058f879ad43ac30a",
+      "issue_number": 80,
+      "planned_label": "ready-for-agent",
+      "existing_material": "Q10-accepted artifacts and published snapshots; reconcile/verify rather than redo.",
+      "approved_source_sha256": "e247485440acad0d07c5b90c4c809ed8c91a4b6847e4d4a9058f879ad43ac30a",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/80",
+      "published_blocker_numbers": [],
+      "published_body_sha256": "e247485440acad0d07c5b90c4c809ed8c91a4b6847e4d4a9058f879ad43ac30a",
+      "verified_blocker_numbers": [],
+      "published_blocking_numbers": [
+        81
+      ],
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "execution_state": "integrated; issue closure pending authorized PR merge",
+      "task_commit": "50b9bd9c3ca0923ea993b95b1b41629fdc646bb6",
+      "reviewed_integration": "c40d641c9e450bf8dffcda333768caf395f44206",
+      "execution_receipt": "../../work/spec76/issue-80.md"
+    },
+    {
+      "key": "T05",
+      "title": "Reconcile and verify the accepted documentation package",
+      "source_file": "05-package-verification.md",
+      "blocked_by": [
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ],
+      "source_user_stories": [
+        1,
+        2,
+        3,
+        88,
+        90
+      ],
+      "source_sha256": "c6073672260edf92aa530fdceb433b48cb963c20af965769ab295422c4132e50",
+      "issue_number": 81,
+      "planned_label": "ready-for-agent",
+      "existing_material": "Q10-accepted artifacts and published snapshots; reconcile/verify rather than redo.",
+      "approved_source_sha256": "c6073672260edf92aa530fdceb433b48cb963c20af965769ab295422c4132e50",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/81",
+      "published_blocker_numbers": [
+        77,
+        78,
+        79,
+        80
+      ],
+      "published_body_sha256": "b91f51d17a28d96305e9ec757eaeb5f749dd8c74b1dc355039292706ff140fd5",
+      "verified_blocker_numbers": [
+        77,
+        78,
+        79,
+        80
+      ],
+      "published_blocking_numbers": [],
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "execution_state": "integrated; issue closure pending authorized PR merge",
+      "task_commit": "3da08cd63d9fcb332a5e7000982c8323301d3e7d",
+      "reviewed_integration": "3c785886280c7621c064dfc2ed6e2c327210169a",
+      "execution_receipt": "../../work/spec76/issue-81.md"
+    }
+  ],
+  "publication_verification": "publication-verification.json",
+  "independent_verification": "passed",
+  "execution_record": "../../work/spec-76.md",
+  "execution_authorization": "Owner explicitly selected mattpocock-skills:implement-spec after approved ticket publication; installed hybrid routine Git/PR authorization applies. No app implementation, final target merge, release or deployment selected.",
+  "execution_status": "all five documentation tickets integrated, reviewed and verified; PR82 ready, awaiting owner review; unmerged",
+  "integration_branch": "spec/76-culebreo-reference",
+  "integration_pr": "https://github.com/loldlm1/juegamuchachon/pull/82",
+  "combined_review": "../../work/spec76/combined-review.md",
+  "final_verification": "../../work/spec76/final-verification.md",
+  "task_worktrees_cleanup": "all9 clean/reachable task worktrees removed without force; unrelated worktrees preserved"
+}
