@@ -27,6 +27,12 @@ The Q10-accepted package and its source snapshots already exist. Each ticket rec
 
 All 90 specification stories have one primary ticket owner. The [manifest](manifest.json) records the exact mapping, approved source/published body digests, issue numbers, native dependencies, source specification and preserved parent state. The [publication verification](publication-verification.json) records actual GitHub readback evidence. The local source bodies retain approved T01–T04 references; #81 omits textual blockers because its blocking relationships are native.
 
+## Execution evidence
+
+All five selected documentation tickets are integrated locally with independent merger review; final combined review and readiness are tracked in the [execution record](../../work/spec-76.md). Issues remain OPEN until the eventual authorized PR merge.
+
+The [final package receipt](../../work/spec76/issue-81.md) and [90-story coverage map](../../work/spec76/story-coverage.md) link the complete criterion/story evidence. Individual receipts cover [reference findings](../../work/spec76/issue-77.md), [preserved game contracts](../../work/spec76/issue-78.md), [financial meaning](../../work/spec76/issue-79.md) and [adult presentation](../../work/spec76/issue-80.md). These are actual documentation checks, not new runtime, artwork or device acceptance.
+
 ## Why these dependencies
 
 - T01–T04 can start independently because the accepted research, glossary, financial semantics and identity sources already exist and are inspectable in the parent snapshots. They do not need invented research/glossary foundation tickets.

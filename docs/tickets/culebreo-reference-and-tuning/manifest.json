@@ -77,7 +77,11 @@
       "published_state": "OPEN",
       "published_labels": [
         "ready-for-agent"
-      ]
+      ],
+      "execution_state": "integrated; issue closure pending authorized PR merge",
+      "task_commit": "e3339723d92ad7db011981674519dd45bc5573fe",
+      "reviewed_integration": "170769735d12a032b430478d9bc9846441c95ae9",
+      "execution_receipt": "../../work/spec76/issue-77.md"
     },
     {
       "key": "T02",
@@ -123,7 +127,11 @@
       "published_state": "OPEN",
       "published_labels": [
         "ready-for-agent"
-      ]
+      ],
+      "execution_state": "integrated; issue closure pending authorized PR merge",
+      "task_commit": "4bb648860116b908c668d603aeb57be09890d352",
+      "reviewed_integration": "170769735d12a032b430478d9bc9846441c95ae9",
+      "execution_receipt": "../../work/spec76/issue-78.md"
     },
     {
       "key": "T03",
@@ -175,7 +183,11 @@
       "published_state": "OPEN",
       "published_labels": [
         "ready-for-agent"
-      ]
+      ],
+      "execution_state": "integrated; issue closure pending authorized PR merge",
+      "task_commit": "bcbc4ef59b1d2e54b8cb949a573360cf609cfa0e",
+      "reviewed_integration": "e86358c98f5a1891f5028534d466db183b6bfc48",
+      "execution_receipt": "../../work/spec76/issue-79.md"
     },
     {
       "key": "T04",
@@ -216,7 +228,11 @@
       "published_state": "OPEN",
       "published_labels": [
         "ready-for-agent"
-      ]
+      ],
+      "execution_state": "integrated; issue closure pending authorized PR merge",
+      "task_commit": "50b9bd9c3ca0923ea993b95b1b41629fdc646bb6",
+      "reviewed_integration": "c40d641c9e450bf8dffcda333768caf395f44206",
+      "execution_receipt": "../../work/spec76/issue-80.md"
     },
     {
       "key": "T05",
@@ -259,11 +275,18 @@
       "published_state": "OPEN",
       "published_labels": [
         "ready-for-agent"
-      ]
+      ],
+      "execution_state": "integrated; issue closure pending authorized PR merge",
+      "task_commit": "3da08cd63d9fcb332a5e7000982c8323301d3e7d",
+      "reviewed_integration": "3c785886280c7621c064dfc2ed6e2c327210169a",
+      "execution_receipt": "../../work/spec76/issue-81.md"
     }
   ],
   "publication_verification": "publication-verification.json",
   "independent_verification": "passed",
   "execution_record": "../../work/spec-76.md",
-  "execution_authorization": "Owner explicitly selected mattpocock-skills:implement-spec after approved ticket publication; installed hybrid routine Git/PR authorization applies. No app implementation, final target merge, release or deployment selected."
+  "execution_authorization": "Owner explicitly selected mattpocock-skills:implement-spec after approved ticket publication; installed hybrid routine Git/PR authorization applies. No app implementation, final target merge, release or deployment selected.",
+  "execution_status": "all five documentation tickets integrated; final combined review and verification pending",
+  "integration_branch": "spec/76-culebreo-reference",
+  "integration_pr": "https://github.com/loldlm1/juegamuchachon/pull/82"
 }
