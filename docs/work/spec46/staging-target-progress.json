@@ -778,7 +778,7 @@
     "source_revision": "a3c3afc0d47c325880185205b33cde8fa239c73b",
     "docker_image_id": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
     "helper_revision": "824934f",
-    "status": "IN PROGRESS",
+    "status": "FAILED",
     "actual_started_at": "2026-11-05T04:49:45Z",
     "original_gates_changed": false,
     "resource_caps_changed": false,
@@ -789,6 +789,15 @@
       "bytes_max_each": 131072,
       "scheduled_from_measurement_marker_seconds": 190,
       "scope_record": "docs/work/spec46/merge-63-transport-observation.md"
-    }
+    },
+    "error": "all_twelve_terminal_readbacks_required",
+    "finished_at": "2026-11-05T04:57:33.877722Z",
+    "exit_code": 1,
+    "elapsed_seconds": 470.328,
+    "financial_readback": "PASS separate normal postrun readback, not full acceptance",
+    "normal_owned_cleanup_removed": 12,
+    "baseline_config_restored": true,
+    "all_four_admission_gates_closed": true,
+    "evidence": "docs/work/spec46/issue-63-observation-3097ff1c.json"
   }
 }
