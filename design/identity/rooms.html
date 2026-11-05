@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es-VE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d25">
+  <title>Salas de Culebreo · Juegamuchachón</title>
+  <link rel="icon" href="./exports/compact-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./rooms.css">
+  <script type="module" src="./rooms.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar a las salas</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="./index.html#juegos" aria-label="Juegamuchachón, volver a juegos"><img src="./exports/wordmark.svg" width="280" height="68" alt="Juegamuchachón"></a>
+    <nav aria-label="Navegación principal"><a class="nav-link current" href="./index.html#juegos">Juegos</a><a class="nav-link" href="./index.html#culebreo">Culebreo</a></nav>
+    <span class="room-account" aria-label="Cuenta de muestra: Arepita, correo confirmado">Arepita <span aria-hidden="true">✓</span></span>
+  </div></header>
+  <main id="main" class="page rooms-page" tabindex="-1">
+    <p class="specimen-label">Vista previa local · chapitas y participantes de ejemplo</p>
+    <div class="room-heading"><div><a class="back-button room-back" href="./index.html#culebreo">← Volver al juego</a><p class="eyebrow">CULEBREO · COMPETENCIA POR SALAS</p><h1 id="view-title" tabindex="-1">Escoge tu sala</h1><p id="view-intro">Mira quiénes están y revisa las condiciones. Elegir una sala todavía no reserva nada.</p></div><img src="./exports/culebreo-cover-small.webp" width="640" height="360" alt="Serpiente azul y violeta de Culebreo" class="room-cover"></div>
+    <section class="wallet-strip" aria-label="Tus chapitas de prueba">
+      <div><span>Disponibles</span><strong data-testid="available-balance" id="available-balance">500 chapitas</strong><small>Para usar en otras operaciones</small></div>
+      <div><span>Reservadas</span><strong data-testid="reserved-balance" id="reserved-balance">0 chapitas</strong><small id="reserved-help">Todavía no apartaste una entrada</small></div>
+      <p id="committed-entry" hidden>Entrada comprometida: 100 chapitas.</p>
+    </section>
+    <section id="room-list" aria-label="Salas de Culebreo">
+      <div class="rooms-toolbar"><h2>Un lugar para la próxima</h2><span>Entrada de ejemplo: 100 chapitas</span></div>
+      <p id="list-feedback" class="notice" role="status" aria-label="Estado de las salas" hidden></p>
+      <div class="room-grid" id="room-grid"></div>
+      <div class="catalog-message" id="list-message" hidden><span class="message-icon" aria-hidden="true">⌕</span><h2 id="list-message-title"></h2><p id="list-message-copy"></p><button class="button primary" id="list-recovery" type="button">Volver a consultar</button></div>
+      <p class="room-footnote">Ver condiciones no aparta una plaza ni mueve chapitas. Solo puedes tener una participación competitiva a la vez.</p>
+    </section>
+    <section id="room-detail" aria-label="Revisión de la sala" hidden>
+      <button class="back-button" id="back-to-rooms" type="button"><span aria-hidden="true">←</span> Volver a salas</button>
+      <div class="conditions-layout"><section class="conditions-panel" aria-labelledby="conditions-title">
+        <p class="eyebrow" id="selected-room"></p><h2 id="conditions-title">Condiciones de esta sala</h2>
+        <p class="saved-label">Estas condiciones se mantienen para tu partida. Revisarlas no es una reserva.</p>
+        <dl class="condition-numbers"><div><dt>Entrada</dt><dd>100 chapitas</dd></div><div><dt>Comisión de la casa</dt><dd>15% del bote</dd></div><div><dt>Duración de la partida</dt><dd>5 minutos</dd></div><div><dt>Participantes</dt><dd>De 2 a 4</dd></div></dl>
+        <h3>Así empieza la partida</h3><p>El plazo de 180 segundos comienza al haber al menos 2 participantes conectados. Empieza antes si todos están listos o se llena la sala. No necesitas marcar Listo para que comience al vencer el plazo.</p><p>Nuevas entradas no alargan el plazo. Si baja del mínimo de personas conectadas, el plazo se reinicia.</p>
+        <h3>Tu reserva y tu conexión</h3><p>Reservar aparta 100 chapitas disponibles y una plaza. Autoriza comprometer esa entrada una sola vez al comenzar, bajo estas condiciones.</p><p>La primera conexión debe llegar en 30 segundos. Si no llega, se liberan plaza y reserva. Antes de comenzar, perder la última conexión de tu cuenta también libera la reserva; cerrar una pestaña no la libera si otra sigue conectada.</p><p>Después del inicio, el tiempo continúa aunque te desconectes. No se pausa, no se libera la entrada comprometida y no se abre una plaza de reemplazo.</p>
+        <details class="payout-details"><summary>Cómo se reparte el bote</summary><p>La masa ganada decide los puestos. Solo cuentan quienes participan al inicio; las plazas vacías no financian premios. La comisión se cobra una vez sobre el bote al liquidar una partida completada.</p>
+          <div class="payout-table"><table><caption>Chapitas de prueba · premios del primer al último puesto</caption><thead><tr><th scope="col">Personas al inicio</th><th scope="col">Premios</th><th scope="col">Comisión única</th></tr></thead><tbody><tr><th scope="row">2</th><td>120 / 50</td><td>30</td></tr><tr><th scope="row">3</th><td>121 / 86 / 48</td><td>45</td></tr><tr><th scope="row">4</th><td>122 / 98 / 75 / 45</td><td>60</td></tr></tbody></table></div>
+          <p>Los empates comparten solo los premios de los puestos ocupados; el siguiente puesto salta ese bloque. Las centésimas del empate siguen el orden guardado de participantes. Recibir un premio no garantiza recuperar la entrada ni obtener beneficio neto.</p>
+        </details>
+        <p class="financial-meaning">Salir antes del inicio libera la reserva sin comisión. Si una partida ya iniciada se anula, se devuelve la entrada comprometida completa, sin comisión. Esa devolución es distinta de un premio.</p>
+        
+      </section>
+      <aside class="reservation-panel" aria-label="Antes de confirmar la reserva"><span class="step-number" aria-hidden="true">01 → 02</span><h2>Primero revisa, después reserva</h2><p>Tu entrada se apartará de las chapitas disponibles. No se cobra comisión por reservar.</p><p id="room-availability" class="notice" role="status" aria-label="Disponibilidad de la sala"></p><p id="reservation-error" class="notice error-notice" role="alert" hidden>No se completó la reserva. En esta muestra no se apartaron chapitas ni plaza. Puedes volver a intentar.</p><button class="button primary" id="reserve" type="button">Reservar 100 chapitas y mi plaza</button><p class="small-copy">Al comenzar, la entrada reservada pasa al bote. Este botón solo demuestra el cambio con datos de ejemplo.</p></aside></div>
+    </section>
+    <section id="lobby" aria-label="Tu sala" hidden>
+      <div class="lobby-layout"><section class="lobby-panel" aria-labelledby="lobby-room"><div class="lobby-top"><p class="eyebrow" id="lobby-room">SALA 01 · CULEBREO</p><span class="status-chip" id="lobby-chip"></span></div><p id="lobby-status" class="lobby-status" role="status" aria-label="Momento de la sala"></p><p id="readiness-help" class="room-footnote">Listo puede adelantar el inicio; no autoriza otro cobro.</p><ol class="participant-list" id="participant-list" aria-label="Participantes de ejemplo"></ol><div class="lobby-actions"><button class="button primary" id="ready" type="button" aria-pressed="false">Marcar Listo</button><button class="button secondary" id="leave" type="button">Salir y liberar reserva</button><button class="button primary" id="rejoin" type="button" hidden>Volver a mi partida</button><button class="button primary" id="find-room" type="button" hidden>Buscar otra sala</button></div></section>
+      <aside class="lobby-aside"><img src="./exports/mascot-small.webp" width="160" height="107" alt="La mascota sonriente con gorra venezolana"><h2>Todo claro antes de jugar</h2><p id="lobby-note"></p><dl class="saved-summary"><div><dt>Entrada de esta sala</dt><dd>100 chapitas</dd></div><div><dt>Comisión de esta sala</dt><dd>15% del bote</dd></div><div><dt>Duración de esta sala</dt><dd>5 minutos</dd></div></dl><details><summary>Reserva, devolución y premio</summary><p>Liberar una reserva devuelve a disponibles las chapitas apartadas antes del inicio. Una devolución restituye una entrada ya comprometida por una partida anulada. Un premio depende del resultado; recibirlo no garantiza beneficio neto.</p></details></aside></div>
+    </section>
+    <div class="play-note"><span aria-hidden="true">✦</span><p>Chapitas de prueba: gratis, simuladas y sin valor monetario. No se canjean ni se convierten en dinero. Ninguna acción de esta vista cambia tu cuenta o una partida real.</p></div>
+  </main>
+  <footer class="site-footer"><span>Juega. Comparte. Pásala bien.</span><a class="footer-return" href="./index.html#juegos">Volver a juegos →</a></footer>
+  <aside class="review-tools" aria-label="Herramientas de revisión"><details><summary>Revisar estados</summary><div class="review-body"><p><strong>Muestra local de diseño.</strong> Cambiar de muestra restablece los datos del ejemplo. Los controles de abajo representan momentos independientes; no son acciones de un participante ni eventos de un servidor. El reloj de la muestra es fijo.</p><p>Identidad propuesta: Culebreo. Oferta sintética basada en Serpientes 0.2.0: entrada 100, comisión 15%, duración 300 segundos, mínimo 2 y máximo 4, reglas de giro/contacto y reparto adaptativo. No cambia la versión ni las condiciones de la aplicación.</p><div class="review-fields"><label>Lista de muestra<select id="list-state"><option value="available">Disponible</option><option value="empty">Sin salas</option><option value="loading">Cargando · muestra fija</option><option value="error">Error</option><option value="partial">Contenido parcial</option><option value="success">Recuperada</option></select></label><label>Momento de muestra<select id="phase-state"><option value="before">Antes de reservar</option><option value="waiting">Reservada · esperando mínimo</option><option value="countdown">Listo y cuenta regresiva</option><option value="started">Iniciada · reingreso</option><option value="cancelled">Sala cancelada antes del inicio</option><option value="released">Reserva liberada al salir</option></select></label><label>Resultado de reserva<select id="reservation-result"><option value="success">Completada</option><option value="error">Error sin reserva</option></select></label><label class="checkbox-label"><input id="long-content" type="checkbox">Texto largo</label></div></div></details></aside>
+  <dialog id="game-pending" aria-labelledby="pending-title" aria-describedby="pending-copy"><p class="eyebrow">VISTA PREVIA LOCAL</p><h2 id="pending-title">Tu partida sigue en curso</h2><p id="pending-copy">La vista de competencia está pendiente en esta entrega. En una partida real, el tiempo continúa durante la desconexión; regresar no cobra otra entrada ni pausa la partida.</p><button class="button primary" id="pending-close" type="button">Volver a la sala</button></dialog>
+</body>
+</html>
