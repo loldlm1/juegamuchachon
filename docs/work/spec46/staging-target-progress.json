@@ -1,13 +1,13 @@
 {
   "schema": "spec46-staging-progress-v1",
-  "observed_at": "2026-11-05T03:32:22.440899+00:00",
+  "observed_at": "2026-11-05T03:47:51.986155+00:00",
   "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
   "docker_image_id": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
   "schema_migration_count": 29,
   "release_phase": "awaiting_verification",
   "known_good": false,
   "release_confirmation_performed": false,
-  "required_target_acceptance": "PENDING correcteda3 realN12; previous distinct failure receipts retained",
+  "required_target_acceptance": "FAILED correcteda3 final browser-error assertion; actual gameplay/activity/response/finance/UI/replay passed; linked followup62 investigates before rerun",
   "target_runs": [
     {
       "run_id": "50b5b124-785a-4ff6-bee6-84346a05a1e1",
@@ -231,6 +231,66 @@
       },
       "private_report_sha256": "2144d63efca55c780e400a704562fbd3fc93c1d8c872d854985668c6aa5e9834",
       "private_forensic_sha256": "1e735df9808402f764a7b5db50fe6690a64feec8b0eca6ea502f947b037febb7"
+    },
+    {
+      "run_id": "f1dd192b-c74d-420f-a617-8ac549836c2f",
+      "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+      "docker_image_id": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
+      "helper_revision": "4e6f3c34f5a896f6c2911d050d675879837e9d42",
+      "target_acceptance": "FAILED",
+      "failed_phase": "settlement",
+      "error": "unexpected_browser_errors",
+      "driver_exit_code": 1,
+      "driver_elapsed_seconds": 470.888,
+      "measured_started_at": "2026-11-05T03:34:24.283Z",
+      "actual_terminal_elapsed_ms": 300000,
+      "attachment_gap_ms": 5305,
+      "achieved_concurrency": {
+        "samples": 136,
+        "full_fresh_samples": 135,
+        "sample_interval_ms": 2000,
+        "freshness_ms": 1000,
+        "max_accepted_input_gap_ms": 2046.2000000029802,
+        "max_terminal_input_gap_ms": 526.2000000029802,
+        "active_span_min_ms": 294366.30000000447,
+        "qualification": "each player active input span>=285s after disclosed attachment; no accepted-input gap>5s; timestamped2s freshness/deltas retained; no FPS/latency target"
+      },
+      "qualified_response_samples": [
+        3,
+        2
+      ],
+      "full_activity_mechanics_and_response_assertions_passed": true,
+      "financial": {
+        "gross_minor": 120000,
+        "pool_minor": 102000,
+        "house_minor": 18000,
+        "commits": 12,
+        "settlements": 12,
+        "reserved_minor": 0,
+        "incoming_minor": 0,
+        "pot_minor": 0
+      },
+      "all_twelve_result_wallet_ranking_readbacks_passed": true,
+      "original_join_identity_replay_unchanged": true,
+      "browser_errors_final_after_cleanup": {
+        "page_errors": 0,
+        "console_errors": 0,
+        "failed_requests": 10,
+        "http_errors": 0
+      },
+      "browser_error_counts_at_gate": "not separately frozen; final count may include context-close cancellations",
+      "runtime_counters": {
+        "accepted_inputs": 9401,
+        "rejected_inputs": 0,
+        "pg_errors": 0,
+        "snapshots_sent": 33381,
+        "snapshots_skipped": 0,
+        "overruns": 0
+      },
+      "capture_seconds": 360,
+      "owned_cleanup": "PENDING normal cleanup; settled cohort retained briefly for bounded nonfinancial request diagnostic",
+      "raw_receipt_sha256": "4f24128dbb08cb98345eb40054570d7aaf00d9df08a09ecd4bd948a7f8d4688f",
+      "followup_issue": "https://github.com/loldlm1/juegamuchachon/issues/62"
     }
   ],
   "collector_off": false,
@@ -375,7 +435,7 @@
   "main_merge": false,
   "smtp_enabled": false,
   "broad_tests_or_application_rebuild_for_friend_accounts": false,
-  "limitation": "Corrected a3 is deployed after independent actual preservation/admission acceptance. Protected rows/reports, HTTPS/isolation and normal agent MFA pass. Real corrected-target N12/300s/360s response/financial/UI/replay proof remains pending; no confirmation/readiness/mainmerge claim.",
+  "limitation": "Current corrected image preserves source/account/report boundaries and passes real N12 game/activity/mechanics/financial/UI/replay assertions, but overall target result remains FAILED for browser requests. Final counter10 is mutable during cleanup; cause and actual gate count unresolved. Keep PRdraft/releaseunconfirmed; bounded off-image evidence correction/control and required rerun next.",
   "friend_browser_script_sha256": "0248b1918a8b6cca1ddb3259b64c3c1da8dcfe898749a6224f04fd29d1de9ed2",
   "pre_stabilization_target_evidence": {
     "application_source": "7a9642fd0caa9e2b5b0253f0f916e2641621b55a",
@@ -395,7 +455,7 @@
     }
   },
   "game_release": "0.2.0",
-  "ordinary_snake_modes_open": true,
+  "ordinary_snake_modes_open": false,
   "stabilization_rollout": {
     "ok": true,
     "artifact_acceptance": "docs/work/spec46/merge-stabilization-actual-release.md",
@@ -597,14 +657,19 @@
     "restore_performed": false,
     "collector_temporary": true,
     "run_id": "f1dd192b-c74d-420f-a617-8ac549836c2f",
-    "required_target_acceptance": "PENDING"
+    "required_target_acceptance": "FAILED unexpected_browser_errors; see separatef1ddrun andfollowup62",
+    "gates_after_failure": {
+      "platform_competition": false,
+      "platform_practice": false,
+      "snake_competition": false,
+      "snake_practice": false
+    },
+    "new_match_incident_retention_before_restoration": {
+      "records": 86,
+      "event_set_sha256": "c9edfa04908702b29872652a1330ac80caf840db998942600584262ba7bc17b8",
+      "no_start_read_uid10002_distribution_none": true,
+      "scope": "bounded retained-disk snapshot; not completeness or causal proof"
+    }
   },
-  "pending_target_window": {
-    "run_id": "f1dd192b-c74d-420f-a617-8ac549836c2f",
-    "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
-    "status": "normaladminopenPASS; workloadnotyetstarted",
-    "all_original_limits_retained": true,
-    "supplemental_tcp_observer": false,
-    "accepted_all12_sanitized_cdp_observer": true
-  }
+  "bug_followup_issue": "https://github.com/loldlm1/juegamuchachon/issues/62"
 }
