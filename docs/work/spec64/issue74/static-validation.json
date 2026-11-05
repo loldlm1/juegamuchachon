@@ -1,0 +1,17 @@
+{
+  "assets": 39,
+  "assetHashesAndBytes": "39/39 unchanged; all recorded source relationships exist",
+  "localReferencesChecked": 347,
+  "missingReferences": [],
+  "fontFilesAndNotices": [
+    "Montserrat-wght.ttf",
+    "montserrat.woff2",
+    "OFL.txt",
+    "SOURCE.json",
+    "METADATA.pb"
+  ],
+  "skillResources": [
+    ".agents/skills/juegamuchachon-identity/SKILL.md"
+  ],
+  "scope": "canonical agent/docs local references and every top-level specimen HTML href/src/srcset; direct validation, not prose tests"
+}

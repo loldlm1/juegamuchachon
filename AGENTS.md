@@ -1,5 +1,7 @@
 ## Agent skills
 
+For relevant web sections and game presentation, use the discoverable repository [Juegamuchachón identity skill](.agents/skills/juegamuchachon-identity/SKILL.md). It routes to canonical identity sources, per-asset approvals and portable local review guidance.
+
 ### Issue tracker
 
 Issues and specs are tracked in GitHub Issues for `loldlm1/juegamuchachon`. See `docs/agents/issue-tracker.md`.

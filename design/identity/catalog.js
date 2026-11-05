@@ -38,6 +38,16 @@ function showAccount() {
   byId('dialog-close').before(link);
 }
 
+function addAccountNext() {
+  const link = document.createElement('a');
+  link.id = 'account-sample';
+  link.className = 'button secondary';
+  const unverified = accountChoice.value === 'unverified';
+  link.href = unverified ? './account.html?view=verification&account=unverified' : './account.html?view=login';
+  link.textContent = unverified ? 'Confirmar correo' : 'Explorar acceso';
+  byId('dialog-close').before(link);
+}
+
 function showPractice() {
   const effects = 'a solas con bots, sin entrada, premios ni cambios en tus chapitas o ranking.';
   const copy = accountChoice.value === 'signed-out'
@@ -53,6 +63,8 @@ function showPractice() {
     link.href = `./practice.html?account=${accountChoice.value}`;
     link.textContent = 'Explorar práctica';
     byId('dialog-close').before(link);
+  } else {
+    addAccountNext();
   }
 }
 
@@ -68,6 +80,7 @@ function showRooms() {
     copy = 'Inicia sesión con correo confirmado para ver las salas y competir. Antes de reservar podrás revisar las condiciones y la entrada.';
   }
   showDialog('Primero, conoce la sala', copy, true);
+  addAccountNext();
 }
 
 function showChapitas() {
@@ -78,13 +91,7 @@ function showChapitas() {
   showDialog('Tus chapitas, con acceso confirmado', accountChoice.value === 'unverified'
     ? 'Confirma tu correo para consultar el saldo y usar las operaciones con chapitas. Mientras tanto, puedes explorar los juegos y practicar.'
     : 'Inicia sesión con correo confirmado para consultar y usar tus chapitas de prueba. Puedes seguir explorando los juegos.');
-  const link = document.createElement('a');
-  link.id = 'account-sample';
-  link.className = 'button secondary';
-  const unverified = accountChoice.value === 'unverified';
-  link.href = unverified ? './account.html?view=verification&account=unverified' : './account.html?view=login';
-  link.textContent = unverified ? 'Confirmar correo' : 'Explorar acceso';
-  byId('dialog-close').before(link);
+  addAccountNext();
 }
 
 function renderAccount() {

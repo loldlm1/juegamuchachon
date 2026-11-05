@@ -1,0 +1,36 @@
+{
+  "candidate": "f1f5310dc28ad8a98c310370221fd5e420dc3851",
+  "source": "/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-74-identity-handoff",
+  "relocated": "/tmp/jm-spec64-74-relocated-f1f5310",
+  "archive": "git archive <candidate> | Python tarfile extraction (data filter); all tracked paths preserved",
+  "scratchGit": "git init --quiet; no model/native discovery invocation or Codex trust/hook/config changes",
+  "excluded": [
+    ".git original metadata",
+    ".envrc",
+    "node_modules",
+    "ignored credentials/browser profiles"
+  ],
+  "serverSupervisor": 2865760,
+  "server": "finite timeout2400 python3 -m http.server4200 loopback; exact owned source server stopped",
+  "browserCommand": [
+    "timeout",
+    "600",
+    "node",
+    "/home/loldlm/elixir_projects/juegamuchachon/node_modules/playwright/cli.js",
+    "test",
+    "--config=/tmp/jm-spec64-74-relocated-f1f5310/playwright.config.ts",
+    "/tmp/jm-spec64-74-relocated-f1f5310/test/e2e/identity_handoff.spec.ts",
+    "--project=chromium",
+    "--timeout=60000",
+    "--output=/tmp/jm-spec64-74-relocated-f1f5310/tmp/relocated-results"
+  ],
+  "browserEnvironment": {
+    "NODE_PATH": "/home/loldlm/elixir_projects/juegamuchachon/node_modules",
+    "IDENTITY_REVIEW": "1",
+    "BASE_URL": "http://127.0.0.1:4200",
+    "IDENTITY_HANDOFF_EVIDENCE_DIR": "/tmp/jm-spec64-74-relocated-f1f5310/tmp/relocated-ui"
+  },
+  "dependencyReuse": "Existing pinned project node_modules via process-only NODE_PATH/CLI; none copied or installed; runtime HTTP bundle is exclusively relocated",
+  "result": "10/10 passed44.4s; Chromium156.0.8078.4;12destinations/54local resources at each of five viewports;zero browser/network/off-origin/nonGET errors",
+  "cleanup": "Owned source and relocated server supervisors stopped by exact process group; root4174 and owner browser untouched"
+}

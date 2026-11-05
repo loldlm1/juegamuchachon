@@ -155,3 +155,5 @@ dialog .preview-note { margin-top: 1rem; padding-top: 1rem; border-top: 1px soli
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.review-entry a { display: inline-flex; align-items: center; min-height: var(--target-size); font-size: .875rem; text-decoration: underline; }

@@ -1,6 +1,20 @@
 # Juegamuchachón identity review package
 
-First representative delivery for [ticket #65](https://github.com/loldlm1/juegamuchachon/issues/65), within [specification #64](../../docs/specs/visual-identity-package.md). **Owner accepted this initial identity/catalog baseline on 2026-11-05.** The [execution record](../../docs/work/spec-64.md) ties that feedback to art/code candidate `a673820` and its independent review. Later design ideas are deferred; the full specification remains in progress.
+Assembled local package for [specification #64](../../docs/specs/visual-identity-package.md). Start at [the reviewer index](review.html), also linked below the catalog, for all six journeys, the account/chapita/ranking masters, artwork proofs and rendering lab. Each page identifies synthetic data and exposes its bounded review states. Local delivery is assembled; final acceptance remains open.
+
+**Owner approved the initial #65 identity/catalog (`a673820`) and the corrected #66 Culebreo game-art/Práctica sample (`7bd5c19`) on 2026-11-05.** [The execution record](../../docs/work/spec-64.md) retains exact approval evidence. New #72 covers/title treatments, later compositions, art-performance judgment and the whole package remain pending. Physical SM-T725 Chrome is unavailable now; phone model/browser and evidence remain unspecified. These limits are not waived by emulation or prior representative approval.
+
+| Review surface | Entry / connected next step |
+| --- | --- |
+| Welcome/catalog | [Catalog](index.html); Culebreo information; actual account/practice/room gates |
+| Room selection | [Rooms](rooms.html); “Ver condiciones” |
+| Conditions/lobby | Same room page; inspect saved terms/rules, reserve the synthetic offer, review readiness/release/start |
+| Práctica | [Unverified signed-in example](practice.html?account=unverified); instructions, active/menu, completed/reset/error |
+| Competition | [Connecting scene](competition.html); active/reconnect/end; later pending receipt |
+| Results | [Pending receipt](results.html?state=pending); distinct settled/tie/zero/review/refund fixtures |
+| Shared account | [Account](account.html); registration, single terms, login, verification, recovery, settings/name |
+| Shared chapitas/activity | [Chapitas](chapitas.html); exact amounts, access gates, requests and history |
+| Shared ranking/data | [Ranking](ranking.html); daily/weekly net standings and reading master |
 
 From the repository root:
 
@@ -8,7 +22,7 @@ From the repository root:
 python3 -m http.server 4173 --bind 127.0.0.1 --directory design/identity
 ```
 
-Open <http://127.0.0.1:4173/> for the catalog and <http://127.0.0.1:4173/asset-proof.html> for the master/mark proof sheet. The catalog's “Revisar estados” controls are synthetic review controls. They do not authenticate, send mail, join a room or alter a balance. Future games remain visibly conceptual and unavailable. Local GET requests are sufficient; the bundle has no Phoenix, PostgreSQL, CDN or external-font runtime requirement.
+Open <http://127.0.0.1:4173/review.html> for the reviewer index, <http://127.0.0.1:4173/> for the catalog and <http://127.0.0.1:4173/asset-proof.html> for the master/mark proof sheet. The catalog's “Revisar estados” controls are synthetic review controls. They do not authenticate, send mail, join a room or alter a balance. Future games remain visibly conceptual and unavailable. Local GET requests are sufficient; the bundle has no Phoenix, PostgreSQL, CDN or external-font runtime requirement.
 
 In another terminal, using the existing pinned project dependencies and Chromium:
 
@@ -21,13 +35,15 @@ Set both `IDENTITY_REVIEW=1` and `BASE_URL`: the flag opts into this separate re
 - [Canonical guide](GUIDELINES.md): reference observations and use rules.
 - [Token CSS](tokens.css): the single maintained role/value source consumed by the specimen.
 - [Asset inventory](assets.json), [provenance and prompts](PROVENANCE.md), [font provenance](fonts/SOURCE.json) and bundled [font license](fonts/OFL.txt).
-- [Copy inventory](COPY.md) and [family/state inventory](STATES.md): catalog complete here; subsequent tickets extend these records.
+- [Copy inventory](COPY.md) and [family/state inventory](STATES.md): current delivered families, source meanings and bounded synthetic states.
 - [Art/brand proof sheet](asset-proof.html): large/small rasters, alpha on light/dark, standalone vector marks.
-- [Ticket evidence](../../docs/work/spec64/issue-65.md): actual RED/GREEN, rendering, measured coverage and remaining full-package evidence gaps.
+- [Assembled handoff/review packet](../../docs/work/spec64/issue-74.md): revision, retained family evidence, RED/GREEN, portability/routing checks, approval status and target gaps. Earlier ticket evidence remains linked below.
 
 `masters/` retains detailed PNG illustration originals and editable vector sources. `exports/` contains the display assets. A WebP resized from the same master is an export, not a new mascot pose or variant. This master revision is accepted; any needed derivatives must preserve its approved design and stay within the bounded journey inventory. The illustrated mascot is raster art; the wordmark and compact mark are genuine vector shapes/paths. The live text SVG remains separately editable with the bundled Montserrat installed; the exported wordmark is self-contained outlines and requires no font load inside an image.
 
 To rebuild the existing display exports, run `python3 design/identity/tools/export-assets.py`. It uses the retained source files, Python FontTools/Brotli and ImageMagick `convert`; it neither downloads nor generates artwork. Vector masters are copied to their standalone exports, preserving manual source edits. The optional `--refresh-vectors` flag deliberately reconstructs all three vector masters from the editable geometry/lettering recipe in that script; it replaces manual edits and should only be used for a deliberate source revision. Update `assets.json` after changing sources/exports. Those host tools are prerequisites, not repository dependencies. Built-in hosted generation access is separate from cloning this repository, and no API credentials are included or required to review the package.
+
+The [repository identity skill](../../.agents/skills/juegamuchachon-identity/SKILL.md), linked from root `AGENTS.md`, routes relevant future web/game design to these maintained sources. Native Codex repository discovery uses `.agents/skills` with automatic selection enabled by default; no global installation or explicit-only policy is needed. If an existing session does not show an updated skill, restart it. Skill schema validation and dry routing are distinct from observing native automatic selection.
 
 The catalog uses the selected Culebreo display concept. The running application's Serpientes identifiers, releases, account rules, game mechanics and financial boundaries are unchanged. Subsequent ticket sections below extend this package within that boundary. Actual Opera/physical-tablet evidence is separate from local Chromium rendering.
 
@@ -43,7 +59,7 @@ Use the same loopback server, with the focused command:
 IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_rooms.spec.ts --project=chromium
 ```
 
-Set `IDENTITY_ROOMS_EVIDENCE_DIR` to choose a room-specific screenshot/contrast/coverage output directory. Opted-in runs require BASE_URL; normal application-mode runs skip this standalone target. [Room evidence](../../docs/work/spec64/issue-67.md) records actual checks, the arithmetic source verification and browser limitations. [COPY.md](COPY.md), [STATES.md](STATES.md), [GUIDELINES.md](GUIDELINES.md) and [assets.json](assets.json) have labeled #67 extensions; they do not imply completion of the later competition or account families.
+Set `IDENTITY_ROOMS_EVIDENCE_DIR` to choose a room-specific screenshot/contrast/coverage output directory. Opted-in runs require BASE_URL; normal application-mode runs skip this standalone target. [Room evidence](../../docs/work/spec64/issue-67.md) records actual checks, the arithmetic source verification and browser limitations. [COPY.md](COPY.md), [STATES.md](STATES.md), [GUIDELINES.md](GUIDELINES.md) and [assets.json](assets.json) include the delivered room/lobby family alongside the other current families; local checks do not imply final owner or target acceptance.
 
 The [independent review](../../docs/work/spec64/merge-67.md) records the pre-reservation gameplay-rules correction and current expanded-rule layout evidence. The original worker captures remain retained as that delivery's evidence.
 
@@ -51,7 +67,7 @@ The [independent review](../../docs/work/spec64/merge-67.md) records the pre-res
 
 Open [practice.html](practice.html) and choose a synthetic account under “Revisar práctica”, or follow “A practicar” → “Explorar práctica” from a signed-in/unverified catalog fixture. Direct `practice.html?account=unverified` is a portable review convenience, never real authentication. Initial instructions, active scene/control feedback, menu arrangements, completed/reset and error/retry are connected. The crowded 12-participant illustration is explicitly separate from ordinary solo practice with one bot.
 
-The same page includes actual-size/alpha art proofs, editable body/food/signal vectors and a labeled future-reference sheet. Focused/relaxed heads are raster derivatives of the accepted cover; the owner approved this initial game-art/practice sample on 2026-11-05 against corrected `7bd5c19` (see the execution record). [practice-art.js](practice-art.js) exposes bounded `artSources`, `sceneSpecimens` and `renderScene` for the later competition/lab slices. It has no engine or application imports. [Ticket evidence](../../docs/work/spec64/issue-66.md) records checks/screenshots/coverage and current limitations.
+The same page includes actual-size/alpha art proofs, editable body/food/signal vectors and a labeled future-reference sheet. Focused/relaxed heads are raster derivatives of the accepted cover; the owner approved this initial game-art/practice sample on 2026-11-05 against corrected `7bd5c19` (see the execution record). [practice-art.js](practice-art.js) exposes bounded `artSources`, `sceneSpecimens` and `renderScene` consumed by the delivered competition/lab slices. It has no engine or application imports. [Ticket evidence](../../docs/work/spec64/issue-66.md) records checks/screenshots/coverage and current limitations.
 
 The [independent integration review](../../docs/work/spec64/merge-66.md) records the combined room/practice checks and the correction that keeps opening dialog headings visible in short landscape windows.
 
@@ -136,3 +152,16 @@ IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4198 npm run test:e2e -- test/e2e/id
 Verified account settings offer **Explorar mis chapitas** at `chapitas.html?account=signed-in`. Unverified settings offer **Confirmar correo para usar chapitas**. Both the catalog Chapitas gate and standalone chapita gate lead to `account.html?view=login` or `account.html?view=verification&account=unverified` as appropriate. These links select synthetic illustrations and never authenticate. Catalog dialogs clear previous practice/account/chapita actions before showing a different context.
 
 For a combined replay, use separate evidence folders for each family. `IDENTITY_PRACTICE_EVIDENCE_DIR` overrides the older shared `IDENTITY_EVIDENCE_DIR` for Práctica, preserving the catalog and practice coverage records independently. [Utility integration review](../../docs/work/spec64/merge-69-70-71.md) records the assembled checks and remaining acceptance limits.
+
+## Portable setup, editing and export
+
+Copy or clone the repository tree, preserving `AGENTS.md`, `.agents/skills`, `design/identity`, `GLOSSARY.md`, `docs/agents`, `docs/adr`, specification/evidence links, root npm lockfile/config and `test/`. Copying only `design/identity` supports viewing specimens but leaves contributor references and checks incomplete. Never copy ignored credentials, `.envrc`, browser profiles or `node_modules` as part of this handoff. A clone supplies files; it does not install global tools, transfer credentials or grant hosted generation access.
+
+- **View:** Python 3 for the loopback server above, or an equivalent static HTTP server, plus a modern browser. Runtime fonts/assets are bundled. No npm, font installation or generation access is needed just to view.
+- **Browser checks:** Node `>=22 <27`, repository-selected npm `11.13.0`, the pinned lockfile dependencies (`npm ci`) and existing Chromium (`npm run test:e2e:install` when provisioning a fresh machine). Inspect those prerequisites before running; a clone has not installed them. Use `IDENTITY_REVIEW=1` plus explicit `BASE_URL` to avoid the ordinary application/database harness. Each slice's command below stays applicable. The focused assembly command is `IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_handoff.spec.ts --project=chromium --timeout=60000`.
+- **Re-export:** Python 3, FontTools with Brotli WOFF2 support and ImageMagick's actual `convert` executable with WebP read/write. The unchanged helpers call `convert`, so a `magick` executable alone is insufficient. Probe with `python3 -c 'from fontTools.ttLib import TTFont; import brotli'`, `convert -version` and `convert -list format` before exporting. Viewing existing exports requires none of these export tools. Do not silently install another optimizer/service/model.
+- **Edit lettering:** the retained TTF and OFL notice support live-text SVG editing. Outlined SVG masters/exports have editable paths, not live letters. Editing a `*-text.svg` does not automatically update its outlined sibling. Either edit the outlined source deliberately, or update the lettering recipe and intentionally use the applicable refresh flag; refresh reconstructs sources and replaces manual edits.
+
+From the repository root, `python3 design/identity/tools/export-assets.py` rebuilds #65 exports/font from retained sources; `python3 design/identity/tools/export-future-catalog.py` rebuilds #72 exports. Both resolve files relative to their own script, not personal paths. The #66 heads/elements use the five exact commands in [PROVENANCE.md](PROVENANCE.md#66--gameplay-head-derivatives-and-native-vectors), separately from these exporters. These are bounded recipes, not one general asset build. Preserve masters; after an intentional asset change reconcile measured bytes/dimensions/hashes and approval in `assets.json`. Refresh flags regenerate vector recipes and require deliberate source-edit intent. Review at actual display size, on light/dark backgrounds for alpha, and retain font notices.
+
+For new raster art, first discover the host's installed supported tools and native hosted-image capability. This session exposed native hosted generation; that availability, entitlement and remaining allowance do not transfer with the clone. Hosted generation consumes its applicable usage allowance and is neither unlimited nor guaranteed free. API generation has a separate billing boundary. If native access or an export prerequisite is missing, report the gap; do not silently fall back to a separately billed API, another paid design service or a local model install. Existing artwork needs no fresh generation to verify this handoff. Prompts document the process, not deterministic regeneration or independently established reference rights.
