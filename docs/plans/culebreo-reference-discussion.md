@@ -1,6 +1,6 @@
 # Culebreo reference research and design discussion
 
-Status: research/documentation stage complete; owner confirmed shared understanding and accepted the package in Q10 on 2026-11-05. The owner subsequently selected `mattpocock-skills:to-spec`; the documentation specification is published as [#76](https://github.com/loldlm1/juegamuchachon/issues/76). Decisions Q1–Q9, public-reference research and bounded free-gameplay observations are recorded. Application implementation, commits, game release and deployment remain unselected.
+Status: research/documentation stage complete and accepted in Q10 on 2026-11-05. The owner subsequently selected specification publication, ticket breakdown and documentation execution; follow [specification #76](https://github.com/loldlm1/juegamuchachon/issues/76) and the [execution record](../work/spec-76.md) for the current integration/PR state. Scoped documentation Git/PR operations are now authorized. Application implementation, production artwork, background design, game release and deployment remain unselected.
 
 Updated: 2026-11-05. Repository baseline inspected: `main` at `37b79f005547bb4852176cfb1f9a0a2ffeb03d07`; working tree clean before this note.
 
