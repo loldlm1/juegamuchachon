@@ -12,6 +12,7 @@ import {bootstrap, configure, enroll, loginAdmin, totp, waitConnected} from './b
 import {fingerprint, preservedRows} from './restore.mjs';
 import {captureReady,configureSnakeBaseline,restartSnakeCollector,runSnakeBaseline,clickSnakeDirection} from './snake-workload.mjs';
 import {writePrivateDiagnostic} from './private-diagnostic.mjs';
+import {runSnakeTraceProof,traceControlCode,parseTraceControlOutput} from './snake-trace-control.mjs';
 import {localSnakeRehearsalArguments,assertLocalSnakeSchema,assertCurrentSnakePredecessor} from './spec46-mode.mjs';
 
 if (process.env.SPEC46_LOCAL_REHEARSAL !== '1' || process.env.BASE_URL || process.env.ACCEPTANCE_TARGET_WINDOW) throw new Error('explicit_local_rehearsal_required');
@@ -89,6 +90,16 @@ function incidentSummary({seed=false}={}){
   const raw=docker([...args,'/app/bin/juegamuchachon','eval',code]);
   const line=raw.split('\n').find(value=>value.startsWith('LOCAL_INCIDENT:'));must(line,'incident_readback_missing');return JSON.parse(line.slice(15));
 }
+function traceReleaseEval(action,context){
+  must(selection.steeringForward&&current.source_revision===next.source_revision&&current.docker_image_id===next.docker_image_id,'trace_control_context');
+  const selected=docker(['inspect','--format','{{.Config.Image}} {{index .Config.Labels "io.juegamuchachon.rehearsal"}}',app]).trim().split(/\s+/);
+  must(selected[0]===next.docker_image_id&&selected[1]===task,'trace_control_context');
+  // Deliberately separate from evalRelease: this VM starts no services. The
+  // fixed program checks source/distribution/UID/private permissions and absence
+  // of Supervisor, Repo and Journal before and after each typed operation.
+  const raw=docker(['exec','--user','10002:10002',app,'/app/bin/juegamuchachon','eval',traceControlCode(action,context)],undefined,5000);
+  return parseTraceControlOutput(raw);
+}
 function identity(m){return Object.fromEntries(['source_revision','docker_image_id','image_config_digest','schema_sha256','archive_sha256','archive_bytes'].map(k=>[k,m[k]]));}
 function privateProvision(entry,payload){
   must(['provision_staging_agent','bootstrap_owner'].includes(entry),'fixed_private_provisioner');
@@ -154,13 +165,14 @@ async function browserHTTP(page,path,form){
 }
 async function fund(page,amount='100'){await page.goto('/saldo');await waitConnected(page);await page.locator('#recharge-amount').fill(amount);const [request]=await Promise.all([page.waitForRequest(r=>r.method()==='POST'&&new URL(r.url()).pathname==='/saldo/recargas'),page.getByRole('button',{name:'Recarga simulada gratuita',exact:true}).click()]);const id=new URLSearchParams(request.postData()||'').get('recharge[operation_id]');must(id,'recharge_identity_missing');await expect.poll(()=>rows('wallet_operations').find(o=>o.id===id)?.status).toBe('completed');if(amount==='100')await expect(page.locator('#available-balance')).toHaveText('100 chapitas');return id;}
 async function playFixture(fractional=false){const opened=fractional?evalRelease(`{:ok,r}=Juegamuchachon.Rooms.open_fixture_room(); %{room_id: r.id}`):operator('verify_open');const [one,two]=bundle.pages.slice(1);for(const page of [one,two]){await page.goto('/salas/'+opened.room_id);await waitConnected(page);await page.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();}await expect(one.locator('#open-game')).toBeVisible();const path=await one.locator('#open-game').getAttribute('href');await one.goto(path);await expect(one.locator('#authoritative-game')).toHaveAttribute('data-status','running');await one.locator('#game-right').click();await expect(one.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');await one.goto(path+'/resultado');await expect(one.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:90000});return path.split('/').at(-1);}
-async function playSnake(owner,player,other){
+async function playSnake(owner,player,other,{onRunning}={}){
   await configureSnake(owner);
   const opened=evalRelease(`{:ok,r}=Juegamuchachon.Rooms.open_game_room("snake-primitive"); %{room_id: r.id}`);
   for(const page of [player,other]){await page.goto('/salas/'+opened.room_id);await waitConnected(page);await page.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();}
   await expect(player.locator('#open-game')).toBeVisible();const path=await player.locator('#open-game').getAttribute('href');
   await Promise.all([player.goto(path),other.goto(path)]);await expect(player.locator('#authoritative-game')).toHaveAttribute('data-status','running');
   await clickSnakeDirection(player,'#snake-north');await expect(player.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
+  if(onRunning){await onRunning(path.split('/').at(-1));await expect(player.locator('#authoritative-game')).toHaveAttribute('data-status','running');}
   await closeSnake(owner);
   await player.goto(path+'/resultado');await expect(player.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:90000});
   return path;
@@ -260,7 +272,9 @@ try {
   if(selection.adminForward){mark('independent_staging_agent_normal_terms_and_totp');await createLocalAgent(bundle.state.owner.id);}
   if(selection.steeringForward){await player.goto('/partidas/'+oldSnakeMatch+'/resultado');await expect(player.locator('#match-result')).toHaveAttribute('data-status','settled');must(rows('matches').find(m=>m.id===oldSnakeMatch).financial_receipt.game_release==='0.1.0','saved_contact_result_changed');await agentSession.page.goto('/admin');await expect(agentSession.page.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();report.measurements.auth_replay.saved_snake01_result_readable=true;report.measurements.auth_replay.current_agent_session_preserved=true;}
   mark('ordinary_snake_offer_drain_and_completion');
-  const path=await playSnake(owner,player,other);
+  const played=await runSnakeTraceProof({enabled:selection.steeringForward,revision:current.source_revision,selectedRevision:next.source_revision,evaluate:traceReleaseEval,pause:delay,play:onRunning=>playSnake(owner,player,other,{onRunning})});
+  const path=played.path;
+  if(played.trace)report.measurements.diagnostics.trace_control=played.trace;
   const snake=snapshot().matches.find(m=>m.id===path.split('/').at(-1));must(snake&&snake.financial_receipt.game_key==='snake-primitive'&&snake.financial_receipt.gross_minor===2000&&snake.financial_receipt.fee_minor===300,'snake_settlement');
   must(sql('SELECT count(*) FROM (SELECT operation_id FROM ledger_entries GROUP BY operation_id HAVING sum(delta_minor)<>0) t')===0,'ledger_balance');
   if(selection.steeringForward)must(snake.contract.adapter==='snake-configured-steering-v1'&&snake.contract.game_release==='0.2.0'&&snake.contract.movement_version==='size-aware-radius-v1'&&snake.contract.camera==='own-follow-520'&&snake.contract.duration_ms===30000,'actual_new_steering_contract');
