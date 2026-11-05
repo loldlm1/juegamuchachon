@@ -122,3 +122,51 @@ Issue61/spec46 stay open and PR60 stays draft. Root records subsequent probe,
 restoration and cleanup evidence in the canonical execution record. This review
 performed no target, credential or GitHub operation; no main merge, production,
 cash or SMTP authorization is implied.
+
+## Independent twelve-context control review
+
+After normally merging rootdc23617, the reviewer inspected only
+`handshake-probe-12.json`, its command receipt and the already reviewed private
+helper source. The controlled probe **passed** with exit0 in70.585s, including
+ordinary sequential login/setup and cleanup. Its measured phase froze at19012ms
+and completed its bounded reads at19067ms, below20000ms; the whole command had an
+independent240-second outer timeout. Source before/after remains actual902b.
+
+All12 contexts reached `controls_started`: two renderer contexts navigated terms,
+and ten native contexts followed wallet→CSRF→health navigation before opening
+raw game WebSockets. Every game socket received HTTP101 by3738ms on the common
+phase clock; page-local open durations were496–1707ms. The sockets then closed
+as designed. Renderer health/asset controls returned200; asset bodies completed
+in331/344ms. Each document retained60 timer observations, with maximum observed
+gap356ms. All296 recorded events fit the existing caps, with0 dropped records.
+
+The independent receipt checks verified all12 indexes/roles, HTTP101/open
+outcomes, timing bounds, unchanged source, helper hash and strict exported event
+keys/path classes. No raw URL, credential/actor field, headers, cookies or payload
+appears in the export. The reviewed helper sends no game `phx_join`, frame or
+input, and closes on open; ordinary platform LiveView/session activity during
+normal login/wallet navigation is explicitly separate. The source does not call
+admission, funding, settlement or other financial mutation operations. These two
+control receipts are not a before/after financial snapshot or cleanup proof.
+
+| Additional inspected evidence | SHA256 |
+| --- | --- |
+| handshake-probe-12.json | `b1910902ebe49a3d68b6362bf153518b91437ec0f1d81e57f0f516ac80664609` |
+| handshake-probe-12.command.json | `6a0cffc54f2ea8a997f322d9e09bbb2f7ea4ab52356f5f1274366b58547d84f8` |
+| Reviewed private helper | `71ec5b8496685763bb8528a41cff2fe33645bedf41f521e9be7e9f54d6913036` |
+
+This strengthens the later-window evidence that the unchanged target and
+generator can complete concurrent generic HTTP/raw-WebSocket paths. It does not
+test match-page initialization, authenticated game-channel join/reply,
+subscription, first state/draw, competitive input or any N12 acceptance gate.
+It does not exclude an intermittent transport problem or establish a causal fix;
+the earlier failed run and its TCP evidence remain valid observations.
+
+The next scoped implementation is a minimal private/off-image HTTP/handshake
+observer for the actual N12 path under issue61, preserving application/runtime,
+artifact identities and every gate. No application correction has been selected.
+Root is performing normal invariants, owned-cohort cleanup and collector-off
+restoration with gameplay gates closed; their completion needs separate root
+receipts. The reviewer made no target, canonical or GitHub changes. Issue61 and
+target acceptance remain open; the original baseline and merge restrictions
+remain unchanged.
