@@ -21,6 +21,10 @@ Reviewed candidate `d210530` against immutable baseline `5dd1a6a`, after reading
 
 **Initial Standards: 2 findings; worst P2.**
 
+### Independent Standards follow-up
+
+At corrected candidate `026384ac9d3b4f6a10f58341c05d662f869e39da`, both findings are resolved: **0 open Standards findings, no new material findings**. The same independent Standards reviewer inspected the bounded correction diff. The proof uses Spanish `es-VE` throughout its rendered and accessible text; the lab maps displayed labels while retaining internal/export keys. The changes remain proportional. Recorded RED/GREEN,16 affected passes and82.68% V8 coverage were inspected, not independently rerun by that reviewer. Complete coordinator verification remains separate.
+
 ## Spec
 
 **Initial Spec: 3 findings: 1 fixable P2, 2 acceptance blockers.** Worst impact: whole-package acceptance remains blocked.
@@ -31,8 +35,14 @@ Reviewed candidate `d210530` against immutable baseline `5dd1a6a`, after reading
 
 No additional wrong domain behavior or scope expansion identified. Review covered pinned `d210530` against immutable `5dd1a6a`, actual presentation/model sources, canonical inventories and retained visual evidence. No browser runs, mutations or new physical measurements performed.
 
+### Independent Spec follow-up
+
+At corrected candidate `026384a`: **P2 resolved; 0 new implementation findings; 2 acceptance blockers remain**. The same independent Spec reviewer confirmed the proof accurately identifies the accepted initial #65 scope and candidate/review revisions, while retaining pending later-art/performance/final acceptance. Translation preserves meaning, and lab display changes preserve JSON keys/schema. No new wrong behavior or scope expansion was identified. Assets, approvals, tokens, renderer/model, protocol and archived timings remain unchanged. This was read-only follow-up, with no browser or physical measurement.
+
 ## Disposition
 
-The three fixable findings are corrected by scoped ECC worker `8e0ffe7868d58976e2a6b466d71bf57d4a18147f`; see [actual RED/GREEN, 16 affected passes and five-width proof review](final-review-fixes.md). Root inspected the changed source and the new 320px proof capture. Independent axis follow-up and the complete corrected replay follow. The two Spec acceptance blockers remain open, with their existing resolvers. The coordinator interrupted its initial whole-bundle replay to address those findings before the complete corrected replay; the interruption is not test RED evidence or a diagnosed behavior failure.
+The three fixable findings are corrected by scoped ECC worker `8e0ffe7868d58976e2a6b466d71bf57d4a18147f`; see [actual RED/GREEN, 16 affected passes and five-width proof review](final-review-fixes.md). Root inspected the changed source and the new 320px proof capture; both independent axes confirmed the fixes at `026384a`. The complete corrected replay passed124/124; see [final local verification](final-verification.md). The two Spec acceptance blockers remain open, with their existing resolvers. The coordinator interrupted its initial whole-bundle replay to address those findings before the complete corrected replay; the interruption is not test RED evidence or a diagnosed behavior failure.
 
-The original review baseline, initial owner approvals, stable JSON keys and archival measurements remain preserved. The complete final verification will be linked here before handoff. PR #75 remains draft; original issues stay open. No main merge, release or deployment is authorized.
+The original review baseline, initial owner approvals, stable JSON keys and archival measurements remain preserved. The [complete final verification](final-verification.md) passes locally and preserves the two outstanding acceptance blockers. PR #75 remains draft; original issues stay open. No main merge, release or deployment is authorized.
+
+Current axis summary: Standards 2 corrected,0 open; Spec 1 implementation finding corrected,2 acceptance blockers open. Worst remaining within Standards: none; within Spec: final human/required physical-target acceptance.

@@ -1,0 +1,27 @@
+(node:2907161) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/loldlm/elixir_projects/juegamuchachon/design/identity/practice-art.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/loldlm/elixir_projects/juegamuchachon/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ backing resolution preserves the renderer cap, floors pixels and allows sub-one ratios (12.24349ms)
+✔ fixtures reuse art counts with deterministic seed and meaningful long-body/value-label costs (6.181578ms)
+✔ motion is frame-indexed and returns an identical pose for every treatment (1.652593ms)
+✔ summaries preserve distributions and distinguish draw CPU, callback cadence and stalls (1.925706ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 328.962457
+ℹ start of coverage report
+ℹ -------------------------------------------------------------------
+ℹ file               | line % | branch % | funcs % | uncovered lines
+ℹ -------------------------------------------------------------------
+ℹ design             |        |          |         |
+ℹ  identity          |        |          |         |
+ℹ   render-model.mjs | 100.00 |   100.00 |  100.00 |
+ℹ -------------------------------------------------------------------
+ℹ all files          | 100.00 |   100.00 |  100.00 |
+ℹ -------------------------------------------------------------------
+ℹ end of coverage report
