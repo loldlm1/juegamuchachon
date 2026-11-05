@@ -129,6 +129,8 @@ test('new covers/titles/font are delivered locally without errors, requests or w
 
 for (const [width, height] of [[320, 812], [375, 812], [390, 844], [844, 390], [1280, 800]]) {
   test(`future concepts render at ${width}x${height}: crops, long copy, focus, touch and contrast`, async ({ page }) => {
+    // Multiple full-page captures need time on the older shared review host.
+    test.setTimeout(60_000);
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');

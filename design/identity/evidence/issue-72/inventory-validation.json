@@ -1,5 +1,5 @@
 {
-  "assetCount": 31,
+  "assetCount": 39,
   "new72AssetCount": 12,
   "accepted65InventoryEntriesUnchanged": 19,
   "allHashesBytesDimensionsValid": true,
@@ -13,5 +13,11 @@
   ],
   "svgNoEmbeddedRasterOrExternalReferences": true,
   "fontAndNoticesUnchanged": true,
-  "limits": "Direct validation of retained sources/exports, not a legal/trademark clearance or artwork acceptance"
+  "limits": "Direct validation of retained sources/exports, not a legal/trademark clearance or artwork acceptance",
+  "preserved66AssetRecords": 8,
+  "preserved67ComponentInventory": true,
+  "mixedApprovalStatus": "mixed-approval-see-per-asset-status-and-execution-record",
+  "preserved66Approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
+  "pending72AssetRecords": 12,
+  "comparedIntegration": "f745b15"
 }

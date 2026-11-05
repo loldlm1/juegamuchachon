@@ -1,6 +1,6 @@
 # Ticket #72 — future-game catalog identities
 
-Status: implemented local review candidate; focused browser checks pass. Integration c25a739 is merged; final shared #66 integration and combined regression evidence will be appended before handoff. New artwork awaits owner review; no whole-spec acceptance, application integration, issue closure, release or deployment is claimed.
+Status: implemented and locally verified future-catalog review candidate. All20 selected browser cases are verified across the final combined/affected runs below. Latest integration/approval metadata `f745b15` is merged. The two new #72 covers/title treatments await owner review. New artwork awaits owner review; no whole-spec acceptance, application integration, issue closure, release or deployment is claimed.
 
 Scope: [approved ticket](../../tickets/visual-identity-package/08-future-game-catalog.md), within [specification64](../../specs/visual-identity-package.md). Worker `worker/spec64-72-future-catalog` started from integration `67d747b`; immutable original review baseline remains `main` at `5dd1a6a0cfeb3efeb1784bfbbf9417a3796f0d00`. Explicit implement-spec authorization covers routine task commits/local integration; the coordinator alone owns shared tracker/execution updates. Accepted #65 art/marks/font are preserved. New covers are unavailable illustrative proposals, not mechanics/maps/avatars/abilities/tools or release commitments.
 
@@ -41,10 +41,35 @@ The retained [evidence folder](../../../design/identity/evidence/issue-72) conta
 
 Applied ECC frontend/e2e guidance and scoped ECC security/verification review: route keys are explicitly allowlisted with `Object.hasOwn`; content uses `textContent`; no dynamic HTML, credentials, storage, API, external runtime resource, fetch, socket or write action was introduced. No application/release/account/financial/dependency source changed. Runtime checks record no console/page/request errors, no off-origin requests and GET-only local delivery. This is local Chromium evidence; actual Opera/physical SM-T725/phone performance/accessibility and whole-game/final package acceptance remain separate work. The new art is still pending owner review.
 
-Next action: merge the current integration branch, preserve #66/#67 shared additions and rerun affected combined catalog checks before coordinator handoff.
+Next action: coordinator independently reviews/integrates this concrete #72 candidate and presents its covers/catalog concepts for the remaining owner review. No browser/export job remains running.
 
 ## Shared integration and source review
 
 Merged integration `c25a739` through `1fb1d4e`, preserving the complete #67 room redirect and canonical additions. Direct source/inventory checks validate all31 current records, preserve all19 original #65 records byte-for-byte and verify exact title text plus real glyph paths with no raster/external wrappers. [Frontend completeness record](../../../design/identity/evidence/issue-72/frontend-evidence.json) passes the installed ECC checker against five retained real viewport artifacts. This validates record completeness, not artwork approval. New ordinary-text ratios are8.59–14.07:1; new proposal links use the existing3px visible focus style and44px minimum targets. Root independently inspected both masters and representative1280px card/390px detail captures without a crop/concept-truthfulness blocker. These are independent review observations, not owner acceptance.
 
 To avoid old-host browser contention, the worker finished its finite9-test run and serialized the final browser window with the #66 reviewer. No unrelated process was stopped. #66 reports its combined35/35 pass separately; this worker awaits its integration SHA and will then run the affected existing-catalog11 plus future-catalog9 checks (including malicious/unknown hashes and proof-sheet delivery).
+
+## Final integration and local result
+
+Merged #66 source/art integration `ef09b807` through `e113cfa`, preserving its practice preview link and cleanup, static-heading modal focus guidance, eight asset records and all #67 room behavior/text. Then merged latest approval-only root `f745b15` through `f0a2ecc`: **all eight #66 records now retain their owner-accepted status, all nineteen original #65 records stay unchanged, and the twelve #72 records remain pending owner review**. The canonical umbrella remains mixed. No art/runtime source bytes changed for that later approval merge. Both merges preserve all appended canonical sections and retained sources.
+
+[Final browser record](../../../design/identity/evidence/issue-72/browser-validation.json) distinguishes the actual runs:
+
+- The final20-case combined command completed **16 passing cases**: all11 existing catalog checks plus future navigation/status, malformed/unknown/prototype hash fallback, local runtime/proof assets and320/390 layouts.375/844 exceeded their30s per-test capture budgets;1280 was interrupted by the finite300s supervisor; the final coverage case was not reached. The failures were deadlines/interruption, not failed geometry/focus/contrast/state assertions. User Opera/remote-desktop processes were left untouched.
+- Gave only the five screenshot-heavy future viewport cases an explicit60s test budget, preserving every assertion. Per coordinator instruction, replayed **only the affected375/844/1280 cases plus scoped coverage:4 passed, zero skipped,48.7s**, supervisor exit0 after53.27s. All20 unique selected cases are now verified across these runs; this is **not** a claim of one uninterrupted20/20 run. No unrelated passing cases were repeated solely for timeout/approval metadata.
+
+Affected replay command:
+
+```sh
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4192 IDENTITY_FUTURE_EVIDENCE_DIR=design/identity/evidence/issue-72 npm run test:e2e -- test/e2e/identity_future_catalog.spec.ts --project=chromium --grep '375x812|844x390|1280x800|measured V8' --output=tmp/spec64-72-deadline-results
+```
+
+The scoped new-navigation metric remains **23/23 V8 function/block ranges,100%,4/4 functions**. The separate existing-catalog coverage case passed **62/72 ranges,86.11%,20/21 functions**; that one measurement does not exercise future destinations, which have their own scoped100% case. Python exporter coverage remains37/37 starting lines100%, with direct byte-identical rebuild/manual-source-preservation checks; its failure-path gaps are recorded above. No percentage is assigned to art/CSS/SVG/prose.
+
+Final direct validation passes all39 inventory hashes/bytes, exact new SVG title text/path lettering, the eight current accepted #66 records and complete #67 component inventory.19 original reference/master/mark/font/notice records are unchanged. Node syntax, Python compilation, relative documentation links, the installed frontend completeness checker and complete immutable-baseline/working-tree whitespace checks pass. No package/lockfile/application source, account credentials, deployed service or financial boundary was changed.
+
+Rendered review inspected representative actual captures across all five target sizes, including long/unverified catalog, both proposed details and the [large/small proof sheet](../../../design/identity/evidence/issue-72/future-catalog-proof-1280x800.png). At288px the two faces, cobalt obstacles/colored-region motifs and title paths remain readable. Narrow actions stack and prose wraps; landscape has two columns with deliberate vertical scrolling; focused titles enter the viewport. The proof shows retained full compositions at large size and the same art/title exports small, without baked typography. Body copy stays on opaque navy, clock+text communicate unavailability, and the yellow next action opens existing Culebreo information. Text ratios remain8.59–14.07:1, targets at least44px, visible focus at least3px and reduced-motion animations zero. This is pointer/keyboard and target-size evidence, not physical touch/device certification.
+
+The six new display files (both cover sizes and title per game) total233,316bytes: Corredera63,762/28,078/4,588; Pinta la Zona95,342/36,866/4,680. This is a named disk-export subset, not whole-page transfer, decode cost, frame time or FPS evidence. Both opaque masters total3,961,504bytes and stay separate from display exports. Actual dimensions/relationships are in the canonical inventory; native prompts/reference roles and editable-source policy stay in provenance.
+
+The finite browser/server jobs closed only their owned processes, and the browser window was released immediately after the affected replay. No watcher or new repository machinery remains. Local implementation/checks are complete for this ticket; independent integration review and owner acceptance of the new future-game artwork remain the next step. Actual physical-device/performance and whole-spec/final-package acceptance remain outside this ticket's evidence.
