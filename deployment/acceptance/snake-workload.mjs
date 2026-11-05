@@ -87,7 +87,7 @@ export async function runSnakeBaseline({browser,manifest,operator,localFixture=f
  must(manifest.schema==='jm-benchmark-actors-v1'&&manifest.profile.name==='snake12'&&['snake-configured-contact-rules-v1','snake-configured-steering-rules-v1'].includes(manifest.profile.rules)&&manifest.actors.length===12&&manifest.rooms.length===1,'cohort_identity');
  must(typeof beginCapture==='function','whole_game_host_capture_required');
  const report={schema:'jm-snake-baseline-v1',run_id:manifest.run_id,started_at:new Date().toISOString(),source:manifest.profile.rules==='snake-configured-steering-rules-v1'?'actual configured-steering Snake 0.2.0':'actual configured-contact Snake 0.1.0',offered_input_hz:5,observations:[],clients:[],browser_errors:{page_errors:0,console_errors:0,failed_requests:0,http_errors:0},local_only:localFixture,automation:'12 scoped dummy accounts; 2 real rendered pages with ordinary mouse/keyboard/touch controls; 10 nonrendering browser-page WebSockets; no competitive platform bots',browser:await browser.version(),generator:{node:process.version,logical_cpus:cpus().length,cpu_model:cpus()[0]?.model,memory_bytes:totalmem(),support_browser_contexts_at_start:browser.contexts().length,support_browser_pages_at_start:browser.contexts().reduce((n,c)=>n+c.pages().length,0),workload_contexts:12,headless:true,network:localFixture?'owned loopback TLS gateway, Chromium-only mapping; local CA exception limited to owned contexts':'ordinary trusted public HTTPS/TLS; no artificial shaping'},limits:['JavaScript Canvas completion is not physical display latency','headless desktop and emulated phone are not physical device measurements','native clients run in browser pages, not host Node and not background workers','generator competes for local host resources during local preflight; target generator is off-host','snapshot cadence, simulation work, draw cadence, input-to-send and matching ACK RTT are separate clocks/quantities']};
- const pages=[],contexts=[],cdp=[],probes=[createControlResponseProbe(),createControlResponseProbe()],loop=monitorEventLoopDelay({resolution:20});loop.enable();const cpu=process.cpuUsage(),start=performance.now();let phase='login',capture;
+ const pages=[],contexts=[],cdp=[],probes=[createControlResponseProbe(),createControlResponseProbe()],loop=monitorEventLoopDelay({resolution:20});loop.enable();const cpu=process.cpuUsage(),start=performance.now();let phase='login',capture,attachmentDiagnostics;
  try{
   for(let index=0;index<12;index++){
    const context=await browser.newContext({...(index===1?devices['Pixel 5']:{viewport:{width:1280,height:1000}}),baseURL:origin,locale:'es-VE',ignoreHTTPSErrors:localFixture});contexts.push(context);context.setDefaultTimeout(10000);context.setDefaultNavigationTimeout(20000);
@@ -102,6 +102,15 @@ export async function runSnakeBaseline({browser,manifest,operator,localFixture=f
   phase='admission';const room=manifest.rooms[0],identities=manifest.actors.map(()=>randomUUID());
   async function join(index){const page=pages[index];await page.goto('/salas/'+room);await waitConnected(page);const form=page.locator('#room-join-form');const value=await form.locator('input[name="join[operation_id]"]').inputValue();identities[index]=value;await form.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();}
   for(let index=0;index<11;index++)await join(index);
+  // Prepare observation before final admission starts the finite match. This
+  // adds no wait/reset to the original attachment/readiness/first-state gates.
+  try{
+   attachmentDiagnostics=createSnakeAttachDiagnostics(pages,{origin,armed:false});
+   report.attachment_diagnostics_setup={phase:'before_final_admission',...await attachmentDiagnostics.prepare()};
+  }catch{
+   report.attachment_diagnostics_setup={unavailable:true};
+   await attachmentDiagnostics?.detach().catch(()=>{});attachmentDiagnostics=undefined;
+  }
   const metrics=(await operator('metrics',manifest.run_id)).metrics;must(metrics.run_id===manifest.run_id&&metrics.revision===expectedPeer.revision&&metrics.active&&metrics.matches.length===0&&metrics.counters.cohort_overflow===0,'fresh_collector_required');report.metrics_before=metrics;
   capture=await beginCapture();must(capture?.ready===true&&capture.remaining_seconds>=320,'capture_outer_margin_required');
   must(Math.abs(report.clock_alignment.estimated_server_minus_driver_ms)<=5000,'clock_offset_exceeds_bounded_window');
@@ -110,11 +119,11 @@ export async function runSnakeBaseline({browser,manifest,operator,localFixture=f
   report.measured_started_at=new Date().toISOString();reportProgress({phase:'measurement_started',run_id:manifest.run_id,at:report.measured_started_at});await join(11);
   await expect(pages[11].locator('#open-game')).toBeVisible();const path=await pages[11].locator('#open-game').getAttribute('href');const matchId=path.split('/').at(-1),roster=manifest.actors.map(a=>String(a.id));report.match_id=matchId;
   phase='attach';
-  const attachmentDiagnostics=createSnakeAttachDiagnostics(pages,{origin});
+  attachmentDiagnostics?.start();
   try{await runSnakeAttachments(pages,async(page,index,stage)=>{
    if(index<2){stage('rendered_navigation');await page.goto(path);stage('rendered_status');await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','running');if(index===0){stage('canvas_scroll');await page.locator('#game-canvas').scrollIntoViewIfNeeded();}if(index===1){stage('touch_scroll');await page.locator('#snake-joystick').scrollIntoViewIfNeeded();stage('touch_cdp');cdp[index]=await contexts[index].newCDPSession(page);}}
    else{stage('wallet_navigation');await page.goto('/saldo');stage('csrf_read');const csrf=await page.locator('meta[name="csrf-token"]').getAttribute('content');stage('health_navigation');await page.goto('/health');stage('start_native');await page.evaluate(args=>window.__snakeProbe.startNative(args),{user:manifest.actors[index].id,roster,matchId,csrf,index});}
-  },detail=>{report.attachment_failure=detail.public;const d=detail.private.attachment_diagnostics;if(d?.schema)report.attachment_failure.diagnostics={schema:d.schema,rendered_pages:d.rendered_pages.length,events:d.rendered_pages.reduce((n,p)=>n+p.events.length,0),events_dropped:d.rendered_pages.reduce((n,p)=>n+p.events_dropped,0),stages:d.stages.length};return onPrivateFailure(detail.private);},attachmentDiagnostics);}finally{attachmentDiagnostics.detach();}
+  },detail=>{report.attachment_failure=detail.public;const d=detail.private.attachment_diagnostics;if(d?.schema)report.attachment_failure.diagnostics={schema:d.schema,rendered_pages:d.rendered_pages.length,events:d.rendered_pages.reduce((n,p)=>n+p.events.length,0),events_dropped:d.rendered_pages.reduce((n,p)=>n+p.events_dropped,0),stages:d.stages.length,network_pages:d.network?.pages.length||0,network_events:d.network?.pages.reduce((n,p)=>n+p.events.length,0)||0,network_events_dropped:d.network?.pages.reduce((n,p)=>n+p.events_dropped,0)||0};return onPrivateFailure(detail.private);},attachmentDiagnostics);}finally{if(attachmentDiagnostics)report.attachment_diagnostics_teardown=await attachmentDiagnostics.detach();}
   report.attached_at=new Date().toISOString();report.attachment_gap_ms=Date.parse(report.attached_at)-Date.parse(report.measured_started_at);
   report.renderers=[];for(let index=0;index<2;index++)report.renderers.push(await pages[index].evaluate(()=>{const c=document.querySelector('#game-canvas'),b=c.getBoundingClientRect();const gl=document.createElement('canvas').getContext('webgl');return {viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},user_agent:navigator.userAgent,visibility:document.visibilityState,canvas_intersects_viewport:b.bottom>0&&b.top<innerHeight,gpu:gl?.getParameter(gl.RENDERER),touch_points:navigator.maxTouchPoints};}));
   phase='active_game';let boost=[false,false];const touch={touching:false,boost:false};let nextSample=0,previousAcks=Array(12).fill(0);
@@ -165,6 +174,7 @@ export async function runSnakeBaseline({browser,manifest,operator,localFixture=f
   report.financial_readback_finished_at=new Date().toISOString();must(Object.values(report.browser_errors).every(n=>n===0),'unexpected_browser_errors');report.ok=true;
  }catch(error){report.ok=false;report.failed_phase=phase;report.error=/^[a-z_]+$/.test(error.message||'')?error.message:'snake_baseline_assertion_failed';reportProgress({phase:'failed',step:phase,error:report.error});}
  finally{
+  if(attachmentDiagnostics)report.attachment_diagnostics_teardown=await attachmentDiagnostics.detach();
   report.generator.final_children=generatorChildren();report.generator.cpu_us=process.cpuUsage(cpu);report.generator.elapsed_ms=performance.now()-start;report.generator.node_rss_bytes=process.memoryUsage().rss;report.generator.event_loop_ms={mean:loop.mean/1e6,max:loop.max/1e6,p95:loop.percentile(95)/1e6};loop.disable();
   report.control_response_probes=probes.map(p=>p.report());
   if(!report.clients.length)report.clients=await Promise.all(pages.map((p,index)=>p.evaluate(()=>window.__snakeProbe?.report()).then(c=>({index,...c})).catch(()=>({index,unavailable:true}))));

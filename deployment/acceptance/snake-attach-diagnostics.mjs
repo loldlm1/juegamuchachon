@@ -1,4 +1,4 @@
-// Attachment-only observation on the two existing renderers. No raw URLs,
+// Attachment-only observation on existing pages. No raw URLs,
 // headers, bodies, error text, identifiers or frame payloads enter the record.
 import {performance} from 'node:perf_hooks';
 
@@ -66,15 +66,97 @@ function boundedPredicates(page){
  return Promise.race([page.evaluate(readAttachPredicates),new Promise(resolve=>{timer=setTimeout(()=>resolve({unavailable:true}),750);})]).catch(()=>({unavailable:true})).finally(()=>clearTimeout(timer));
 }
 
-export function createSnakeAttachDiagnostics(pages,{origin,now=()=>performance.now()}={}){
- const began=now(),limit=64,socketLimit=4,disposers=[],stages=pages.slice(0,12).map((_,index)=>({index,stage:'start',at_ms:0}));
- const rendered=[];let detached=false,failureSnapshot;
+// CDP setup/teardown may fail independently of the workload. Late completions
+// still retire their owned session; no diagnostic wait can remain unbounded.
+async function bounded(task,milliseconds){
+ let timer;
+ return Promise.race([Promise.resolve().then(task).then(()=>true,()=>false),new Promise(resolve=>{timer=setTimeout(()=>resolve(false),milliseconds);})]).finally(()=>clearTimeout(timer));
+}
+
+export function createSnakeAttachDiagnostics(pages,{origin,now=()=>performance.now(),armed=true}={}){
+ let began=now();const limit=64,socketLimit=4,requestLimit=64,setupLimit=750,cleanupLimit=250,disposers=[],stages=pages.slice(0,12).map((_,index)=>({index,stage:'start',at_ms:0}));
+ const rendered=[],network=pages.slice(0,12).map((page,index)=>({page,row:{index,status:'not_prepared',duration_ms:0,events:[],events_seen:0,events_dropped:0,requests_tracked:0,requests_ignored:0,sockets_tracked:0,sockets_ignored:0},disposers:[],session:null,retired:false}));
+ let detached=false,failureSnapshot,preparation,preparationMs=0,cleanup;
  const at=()=>Math.max(0,Math.round(now()-began));
- const listen=(emitter,name,listener)=>{emitter.on(name,listener);disposers.push(()=>emitter.off(name,listener));};
+ const listen=(emitter,name,listener,owned=disposers)=>{
+  const safe=value=>{if(!detached&&armed){try{listener(value);}catch{/* Observation never controls workload. */}}};
+  emitter.on(name,safe);owned.push(()=>emitter.off(name,safe));
+ };
+ const dispose=owned=>{for(const remove of owned){try{remove();}catch{/* Keep removing the remaining listeners. */}}owned.length=0;};
+ const retire=control=>{
+  control.retired=true;dispose(control.disposers);
+  if(control.session&&!control.cleanup)control.cleanup=bounded(()=>control.session.detach(),cleanupLimit);
+  return control.cleanup||Promise.resolve(null);
+ };
+ const setupSummary=()=>({setup_limit_ms:setupLimit,preparation_ms:preparationMs,ready:network.filter(c=>c.row.status==='ready').length,unavailable:network.filter(c=>c.row.status!=='ready').length,pages:network.map(c=>({index:c.row.index,status:c.row.status,duration_ms:c.row.duration_ms}))});
+ const stamp=value=>Number.isFinite(value)&&value>=0&&value*1000<=Number.MAX_SAFE_INTEGER?{network_ms:Math.round(value*1000)}:{};
+ const status=value=>Number.isInteger(value)&&value>=100&&value<=599?value:null;
+ const handshakeError=value=>{
+  // Chromium omits HandshakeResponseReceived for a rejected upgrade. Retain
+  // only its exact HTTP-status grammar, with provenance distinct from101.
+  const match=typeof value==='string'&&value.length<=100?/^Error during WebSocket handshake: Unexpected response code: ([1-5][0-9]{2})$/.exec(value):null;
+  return match?{failure:'handshake_http_status',status:Number(match[1]),status_source:'chromium_handshake_error'}:{failure:'websocket_transport_error'};
+ };
+ const validID=value=>typeof value==='string'&&value.length>0&&value.length<=256;
+ function observeNetwork(control){
+  const {page,row,session}=control,requests=new Map(),sockets=new Map();
+  const add=event=>{if(detached||!armed||control.retired)return;row.events_seen++;if(row.events.length===limit){row.events.shift();row.events_dropped++;}row.events.push({at_ms:at(),...event});};
+  const on=(name,listener)=>listen(session,name,listener,control.disposers);
+  on('Network.requestWillBeSent',value=>{
+   if(!validID(value.requestId)){row.requests_ignored++;return;}
+   const previous=requests.get(value.requestId);
+   if(!previous&&requests.size===requestLimit){row.requests_ignored++;return;}
+   const type=typeof value.type==='string'?value.type.toLowerCase():'other';
+   // Chromium reuses requestId across redirects. Keep the alias, but classify
+   // the current URL/type so a login redirect cannot masquerade as health200.
+   requests.set(value.requestId,{request:previous?.request||++row.requests_tracked,path:attachPathClass(value.request?.url,origin),type:resourceTypes.has(type)?type:'other'});
+   add({event:'request',...requests.get(value.requestId),...stamp(value.timestamp)});
+  });
+  on('Network.responseReceived',value=>{
+   const request=requests.get(value.requestId);if(!request)return;
+   add({event:'response',...request,status:status(value.response?.status),protocol:['h2','http/1.1','h3'].includes(value.response?.protocol)?value.response.protocol:'other',...stamp(value.timestamp)});
+  });
+  on('Network.loadingFinished',value=>{
+   const request=requests.get(value.requestId);if(!request)return;
+   add({event:'body_finished',...request,...(Number.isSafeInteger(value.encodedDataLength)&&value.encodedDataLength>=0?{bytes:value.encodedDataLength}:{}),...stamp(value.timestamp)});
+  });
+  on('Network.loadingFailed',value=>{
+   const request=requests.get(value.requestId);if(request)add({event:'request_failed',...request,failure:attachFailureClass(value.errorText),canceled:value.canceled===true,...stamp(value.timestamp)});
+  });
+  on('Network.webSocketCreated',value=>{
+   const path=attachPathClass(value.url,origin);if(!['game_socket','live_socket'].includes(path))return;
+   if(!validID(value.requestId)||sockets.size===socketLimit){row.sockets_ignored++;return;}
+   if(sockets.has(value.requestId))return;
+   const socket={socket:++row.sockets_tracked,path};sockets.set(value.requestId,socket);add({event:'socket_created',...socket});
+  });
+  for(const [name,event]of [['Network.webSocketWillSendHandshakeRequest','handshake_sent'],['Network.webSocketHandshakeResponseReceived','handshake_response'],['Network.webSocketFrameError','socket_error'],['Network.webSocketClosed','socket_closed']]){
+   on(name,value=>{const socket=sockets.get(value.requestId);if(socket)add({event,...socket,...stamp(value.timestamp),...(event==='handshake_response'?{status:status(value.response?.status)}:{}),...(event==='socket_error'?handshakeError(value.errorMessage):{})});});
+  }
+  for(const event of ['domcontentloaded','load'])listen(page,event,()=>add({event}),control.disposers);
+ }
+ function prepare(){
+  if(preparation)return preparation;
+  const started=now();
+  preparation=Promise.all(network.map(async control=>{
+   const pageStarted=now();
+   if(!detached){
+    const ready=await bounded(async()=>{
+     control.session=await control.page.context().newCDPSession(control.page);
+     if(control.retired||detached){void retire(control);return;}
+     observeNetwork(control);await control.session.send('Network.enable');
+     if(control.retired||detached){void retire(control);return;}
+     control.row.status='ready';
+    },setupLimit);
+    if(!ready||control.row.status!=='ready'){control.row.status='unavailable';void retire(control);}
+   }else control.row.status='unavailable';
+   control.row.duration_ms=Math.max(0,Math.round(now()-pageStarted));
+  })).then(()=>{preparationMs=Math.max(0,Math.round(now()-started));return setupSummary();});
+  return preparation;
+ }
  for(const [index,page]of pages.slice(0,2).entries()){
   const row={index,events:[],events_seen:0,events_dropped:0,sockets_seen:0,sockets_ignored:0},requests=new WeakMap();let nextRequest=0;
   rendered.push(row);
-  const add=event=>{if(detached)return;row.events_seen++;if(row.events.length===limit){row.events.shift();row.events_dropped++;}row.events.push({at_ms:at(),...event});};
+  const add=event=>{if(detached||!armed)return;row.events_seen++;if(row.events.length===limit){row.events.shift();row.events_dropped++;}row.events.push({at_ms:at(),...event});};
   const requestData=request=>{if(!requests.has(request))requests.set(request,++nextRequest);return {request:requests.get(request),path:attachPathClass(request.url(),origin),type:resourceTypes.has(request.resourceType())?request.resourceType():'other'};};
   listen(page,'request',request=>add({event:'request',...requestData(request)}));
   listen(page,'requestfinished',request=>add({event:'request_finished',...requestData(request)}));
@@ -93,15 +175,24 @@ export function createSnakeAttachDiagnostics(pages,{origin,now=()=>performance.n
    for(const [name,direction]of [['framesent','sent'],['framereceived','received']])listen(socket,name,frame=>{const envelope=attachEnvelope(frame.payload);if(envelope){const {event:phoenix_event,...fields}=envelope;add({event:'phoenix',socket:id,path,direction,phoenix_event,...fields});}});
   });
  }
- function detach(){if(detached)return;detached=true;for(const dispose of disposers)dispose();disposers.length=0;}
+ function detach(){
+  if(cleanup)return cleanup;
+  detached=true;dispose(disposers);const started=now();
+  cleanup=Promise.all(network.map(retire)).then(results=>({cleanup_limit_ms:cleanupLimit,duration_ms:Math.max(0,Math.round(now()-started)),detached:results.filter(value=>value===true).length,unavailable:results.filter(value=>value===false).length}));
+  return cleanup;
+ }
  return {
-  stage(index,value){if(!detached&&stages[index]&&attachmentStages.has(value))stages[index]={index,stage:value,at_ms:at()};},
+  prepare,
+  // Workload prepares CDP before final admission, then arms synchronously at
+  // the original attachment point. Only the diagnostic clock starts here.
+  start(){if(!detached&&!armed){began=now();armed=true;}},
+  stage(index,value){if(!detached&&armed&&stages[index]&&attachmentStages.has(value))stages[index]={index,stage:value,at_ms:at()};},
   detach,
   failure(index,stage){
    if(failureSnapshot)return failureSnapshot;
-   const frozen_at_ms=at();detach();
-   const snapshot={schema:'jm-snake-attach-diagnostics-v1',failure_index:index,failure_stage:attachmentStages.has(stage)?stage:'start',frozen_at_ms,event_limit_per_page:limit,socket_limit_per_page:socketLimit,rendered_pages:rendered.map(row=>({...row,events:row.events.map(event=>({...event}))})),stages:stages.map(row=>({...row})),capture_boundary:'listeners frozen before failure DOM reads and context cleanup; DOM reads are subsequent bounded predicates',handshake_evidence:'socket creation is not handshake success; sent/received Phoenix envelopes prove usable transport'};
-   failureSnapshot=Promise.all(pages.slice(0,2).map(boundedPredicates)).then(predicates=>{for(let i=0;i<predicates.length;i++)snapshot.rendered_pages[i].predicates=predicates[i];return snapshot;});
+   const frozen_at_ms=at(),teardown=detach();
+   const snapshot={schema:'jm-snake-attach-diagnostics-v1',failure_index:index,failure_stage:attachmentStages.has(stage)?stage:'start',frozen_at_ms,event_limit_per_page:limit,socket_limit_per_page:socketLimit,rendered_pages:rendered.map(row=>({...row,events:row.events.map(event=>({...event}))})),stages:stages.map(row=>({...row})),capture_boundary:'listeners frozen before failure DOM reads and context cleanup; DOM reads are subsequent bounded predicates',handshake_evidence:'socket creation is not handshake success; HTTP101 or sent/received Phoenix envelopes establish later transport milestones',network:{schema:'jm-snake-attach-network-v1',clock:'at_ms is driver elapsed since attachment start; network_ms is Chromium monotonic milliseconds, not one-way latency',event_limit_per_page:limit,request_limit_per_page:requestLimit,socket_limit_per_page:socketLimit,setup:setupSummary(),pages:network.map(({row})=>({...row,events:row.events.map(event=>({...event}))}))}};
+   failureSnapshot=Promise.all([Promise.all(pages.slice(0,2).map(boundedPredicates)),teardown]).then(([predicates,summary])=>{for(let i=0;i<predicates.length;i++)snapshot.rendered_pages[i].predicates=predicates[i];snapshot.network.cleanup=summary;return snapshot;});
    return failureSnapshot;
   }
  };
