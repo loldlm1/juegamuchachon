@@ -1,0 +1,82 @@
+
+> test:e2e
+> playwright test test/e2e/identity_account.spec.ts test/e2e/identity_results.spec.ts --grep account forms and long identity remain readable at 320x812|results and rankings fit long content at 320x812 --project=chromium --timeout=60000 --output=/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/tmp/spec64-utility-typography-red/test-output
+
+
+Running 2 tests using 1 worker
+
+(node:2807365) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [chromium] › test/e2e/identity_account.spec.ts:268:7 › account forms and long identity remain readable at 320x812 (3.1s)
+(node:2807576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [chromium] › test/e2e/identity_results.spec.ts:155:7 › results and rankings fit long content at 320x812 (3.2s)
+
+
+  1) [chromium] › test/e2e/identity_account.spec.ts:268:7 › account forms and long identity remain readable at 320x812
+
+    Error: #username-help: essential copy follows the shared body minimum
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 14
+    Received:    13
+
+      280 |     }
+      281 |     for (const selector of ['#username-help', '#password-help', '#register-username-error', '.sample-banner']) {
+    > 282 |       expect(await page.locator(selector).evaluate(node => parseFloat(getComputedStyle(node).fontSize)), `${selector}: essential copy follows the shared body minimum`).toBeGreaterThanOrEqual(14);
+          |                                                                                                                                                                         ^
+      283 |     }
+      284 |     measured.inputBorder = await contrast(page, '#register-email', 'borderTopColor');
+      285 |     expect(measured.inputBorder).toBeGreaterThanOrEqual(3);
+        at /home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/test/e2e/identity_account.spec.ts:282:169
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp/spec64-utility-typography-red/test-output/identity_account-account-f-2f217--remain-readable-at-320x812-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tmp/spec64-utility-typography-red/test-output/identity_account-account-f-2f217--remain-readable-at-320x812-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    tmp/spec64-utility-typography-red/test-output/identity_account-account-f-2f217--remain-readable-at-320x812-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace tmp/spec64-utility-typography-red/test-output/identity_account-account-f-2f217--remain-readable-at-320x812-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › test/e2e/identity_results.spec.ts:155:7 › results and rankings fit long content at 320x812
+
+    Error: Essential financial explanations follow the shared body minimum
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      164 |       const explanation = route === 'results' ? '#result-explanation, #conditions-copy, .table-explanation' : '.ranking-rules p';
+      165 |       const bodySizes = await page.locator(explanation).evaluateAll(nodes => nodes.map(node => parseFloat(getComputedStyle(node).fontSize)));
+    > 166 |       expect(bodySizes.every(size => size >= 14), 'Essential financial explanations follow the shared body minimum').toBe(true);
+          |                                                                                                                      ^
+      167 |       if (route === 'results') {
+      168 |         const netLines = await page.getByTestId('net').evaluate(node => node.clientHeight / parseFloat(getComputedStyle(node).lineHeight));
+      169 |         expect(netLines, 'The complete long net amount stays on one readable line').toBeLessThan(1.1);
+        at /home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/test/e2e/identity_results.spec.ts:166:118
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp/spec64-utility-typography-red/test-output/identity_results-results-a-c5774-fit-long-content-at-320x812-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tmp/spec64-utility-typography-red/test-output/identity_results-results-a-c5774-fit-long-content-at-320x812-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    tmp/spec64-utility-typography-red/test-output/identity_results-results-a-c5774-fit-long-content-at-320x812-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace tmp/spec64-utility-typography-red/test-output/identity_results-results-a-c5774-fit-long-content-at-320x812-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › test/e2e/identity_account.spec.ts:268:7 › account forms and long identity remain readable at 320x812
+    [chromium] › test/e2e/identity_results.spec.ts:155:7 › results and rankings fit long content at 320x812

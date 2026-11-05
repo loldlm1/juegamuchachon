@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "startedAt": "2026-11-05T15:36:12.686Z",
+  "protocol": {
+    "warmupFrames": 30,
+    "sampleFrames": 90,
+    "repeats": 3,
+    "seed": 64
+  },
+  "surface": {
+    "cssWidth": 1070,
+    "cssHeight": 695.5,
+    "requestedDpr": 1,
+    "width": 1070,
+    "height": 695,
+    "ratio": 1,
+    "worldWidth": 1000,
+    "worldHeight": 650,
+    "backingWorldScale": 1.0692307692307692
+  },
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "visibility": "visible",
+    "hardwareConcurrency": 4
+  },
+  "quality": {
+    "geometry": "Reduced-detail current-style approximation; not unchanged runtime",
+    "direct": "Kit heads + repeated SVG/body detail; no blur/glow",
+    "cached": "Same source/detail cached at backing scale; subpixel filtering can differ"
+  },
+  "initialization": {
+    "assets": [
+      {
+        "url": "./exports/culebreo-head-focused.webp",
+        "bytes": 4592,
+        "fetchBodyMs": 35,
+        "decodeOrParseMs": 63.69999998807907
+      },
+      {
+        "url": "./exports/culebreo-head-relaxed.webp",
+        "bytes": 4514,
+        "fetchBodyMs": 48.80000001192093,
+        "decodeOrParseMs": 75
+      },
+      {
+        "url": "./exports/culebreo-elements.svg",
+        "bytes": 2423,
+        "fetchBodyMs": 144.8999999910593,
+        "decodeOrParseMs": 9.700000002980232
+      }
+    ],
+    "decodedRasterPixels": 49152,
+    "cacheBuildMs": 17.400000005960464,
+    "cachePixels": 214148,
+    "totalReadyMs": 180.3999999910593
+  },
+  "attempts": [
+    {
+      "density": "sparse",
+      "mode": "geometry",
+      "repeat": 1,
+      "counts": {
+        "participants": 2,
+        "natural": 12,
+        "collision": 2,
+        "longBodies": 1,
+        "bodyPoints": 104,
+        "valueLabels": 2,
+        "playerLabels": 2
+      },
+      "status": "interrupted",
+      "cpuMsRaw": [],
+      "rafMsRaw": [],
+      "reason": "Solicitud de revisión",
+      "framesIncludingWarmup": 4,
+      "stats": null
+    }
+  ],
+  "finishedAt": "2026-11-05T15:36:13.018Z",
+  "stopReason": "Solicitud de revisión"
+}

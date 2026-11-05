@@ -1,0 +1,29 @@
+%{
+  entry_minor: 10000,
+  ordinary: [12200, 9800, 7500, 4500],
+  tied: [12200, 8650, 8650, 4500],
+  ranks: [1, 2, 2, 4],
+  pool_minor: 34000
+}
+%{
+  entry_minor: 750000000000,
+  ordinary: [915000000000, 734567901200, 562932098800, 337500000000],
+  tied: [915000000000, 648750000000, 648750000000, 337500000000],
+  ranks: [1, 2, 2, 4],
+  pool_minor: 2550000000000
+}
+%{zero_fee_tie_minor: [10000, 10000], net_minor: [0, 0]}
+    warning: Juegamuchachon.Games.SnakePreview.quote/0 is undefined (module Juegamuchachon.Games.SnakePreview is not available or is yet to be defined)
+    │
+  6 │     if Enum.all?(SnakePreview.quote(), fn {key, value} -> Map.get(room, key) == value end) do
+    │                               ~
+    │
+    └─ lib/juegamuchachon/games/snake_profile.ex:6:31: Juegamuchachon.Games.SnakeProfile.freeze/1
+    └─ lib/juegamuchachon/games/snake_profile.ex:40:35: Juegamuchachon.Games.SnakeProfile.valid_contract?/1
+
+    warning: Juegamuchachon.Games.SnakePreview.quote/0 is undefined (module Juegamuchachon.Games.SnakePreview is not available or is yet to be defined)
+    │
+ 55 │       {:ok, legacy} = SnakeProfile.freeze(SnakePreview.quote())
+    │                                                        ~
+    │
+    └─ lib/juegamuchachon/games/snake_adaptive_profile.ex:55:56: Juegamuchachon.Games.SnakeAdaptiveProfile.freeze/1

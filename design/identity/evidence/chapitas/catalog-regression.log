@@ -1,0 +1,22 @@
+
+> test:e2e
+> playwright test test/e2e/identity_catalog.spec.ts --project=chromium --timeout=60000 --output=tmp/spec64-71-final-catalog --reporter=list,json
+
+
+Running 11 tests using 1 worker
+
+(node:2774710) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › test/e2e/identity_catalog.spec.ts:59:5 › catalog navigation presents truthful room and practice choices and returns to games (4.3s)
+  ✓   2 [chromium] › test/e2e/identity_catalog.spec.ts:86:5 › practice requires sign-in but accepts an unverified account without financial effects (2.5s)
+  ✓   3 [chromium] › test/e2e/identity_catalog.spec.ts:98:5 › synthetic account states preserve unverified browsing and practice (3.3s)
+  ✓   4 [chromium] › test/e2e/identity_catalog.spec.ts:119:5 › empty, loading, partial, unavailable and error states offer safe recovery (3.8s)
+  ✓   5 [chromium] › test/e2e/identity_catalog.spec.ts:151:5 › local assets, font and browser effects stay inside the review bundle (2.6s)
+  ✓   6 [chromium] › test/e2e/identity_catalog.spec.ts:180:7 › rendered 390x844: usable geometry, keyboard, contrast and reduced motion (6.6s)
+  ✓   7 [chromium] › test/e2e/identity_catalog.spec.ts:180:7 › rendered 844x390: usable geometry, keyboard, contrast and reduced motion (9.6s)
+  ✓   8 [chromium] › test/e2e/identity_catalog.spec.ts:180:7 › rendered 1280x800: usable geometry, keyboard, contrast and reduced motion (11.4s)
+  ✓   9 [chromium] › test/e2e/identity_catalog.spec.ts:180:7 › rendered 320x812: usable geometry, keyboard, contrast and reduced motion (5.9s)
+  ✓  10 [chromium] › test/e2e/identity_catalog.spec.ts:180:7 › rendered 375x812: usable geometry, keyboard, contrast and reduced motion (6.8s)
+  ✓  11 [chromium] › test/e2e/identity_catalog.spec.ts:231:5 › catalog demonstrations have measured Chromium V8 function and block coverage (10.5s)
+
+  11 passed (1.2m)

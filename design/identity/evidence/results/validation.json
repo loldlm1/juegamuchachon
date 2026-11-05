@@ -1,0 +1,90 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "test:e2e",
+    "--",
+    "test/e2e/identity_results.spec.ts",
+    "test/e2e/identity_catalog.spec.ts",
+    "test/e2e/identity_competition.spec.ts",
+    "--project=chromium",
+    "--grep",
+    "identity_results|catalog navigation presents|catalog demonstrations|competition keeps connection|competitive local controls",
+    "--timeout=30000",
+    "--output=tmp/spec64-69-final"
+  ],
+  "exit": 0,
+  "startUtc": "2026-11-05T16:24:52.890754+00:00",
+  "elapsed": 87.96915340423584,
+  "tests": {
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browser": "Chromium156.0.8078.4",
+  "playwright": "1.64.1",
+  "environment": {
+    "IDENTITY_REVIEW": "1",
+    "BASE_URL": "http://127.0.0.1:4195",
+    "IDENTITY_RESULTS_EVIDENCE_DIR": "design/identity/evidence/results",
+    "IDENTITY_EVIDENCE_DIR": "tmp/spec64-69-final-catalog",
+    "IDENTITY_COMPETITION_EVIDENCE_DIR": "tmp/spec64-69-final-competition"
+  },
+  "guards": {
+    "disabledWithExternalBaseUrl": "14 skipped, exit0,3.85s",
+    "enabledMissingBaseUrlList": "explicit requiresBASE_URL collection failure, exit1,3.86s; no app/browser launched"
+  },
+  "competitionNavigationRed": {
+    "command": [
+      "npm",
+      "run",
+      "test:e2e",
+      "--",
+      "test/e2e/identity_results.spec.ts",
+      "--project=chromium",
+      "-g",
+      "competition end opens",
+      "--timeout=30000",
+      "--output=tmp/spec64-69-competition-red"
+    ],
+    "exit": 1,
+    "elapsed": 14.578718662261963
+  },
+  "serverCleanup": "Owned4195child stopped after run; port confirmed closed",
+  "rankingReadabilityRed": {
+    "command": [
+      "npm",
+      "run",
+      "test:e2e",
+      "--",
+      "test/e2e/identity_results.spec.ts",
+      "--project=chromium",
+      "-g",
+      "at 320x812",
+      "--timeout=30000",
+      "--output=tmp/spec64-69-ranking-red"
+    ],
+    "exit": 1,
+    "elapsed": 10.810245752334595
+  },
+  "finalRankingRefinement": {
+    "command": [
+      "npm",
+      "run",
+      "test:e2e",
+      "--",
+      "test/e2e/identity_results.spec.ts",
+      "--project=chromium",
+      "--timeout=30000",
+      "--output=tmp/spec64-69-ranking-green"
+    ],
+    "exit": 0,
+    "startUtc": "2026-11-05T16:30:50.890915+00:00",
+    "elapsed": 57.19110345840454,
+    "tests": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

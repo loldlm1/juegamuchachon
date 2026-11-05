@@ -1,5 +1,7 @@
 ## Agent skills
 
+For relevant web sections and game presentation, use the discoverable repository [Juegamuchachón identity skill](.agents/skills/juegamuchachon-identity/SKILL.md). It routes to canonical identity sources, per-asset approvals and portable local review guidance.
+
 ### Issue tracker
 
 Issues and specs are tracked in GitHub Issues for `loldlm1/juegamuchachon`. See `docs/agents/issue-tracker.md`.
@@ -18,7 +20,7 @@ For every new game or game update, follow `docs/agents/games.md`: independent ga
 
 ### Execution records
 
-Keep one committed execution record per specification in `docs/work/spec-<number>.md`, with ticket evidence linked from that record. Reconcile its scope, original review baseline, Git/PR state and validation before resuming work. Current snake primitive execution: `docs/work/spec-46.md`. Prior QA improvement execution: `docs/work/spec-27.md`.
+Keep one committed execution record per specification in `docs/work/spec-<number>.md`, with ticket evidence linked from that record. Reconcile its scope, original review baseline, Git/PR state and validation before resuming work. Visual identity execution: `docs/work/spec-64.md`. Prior snake primitive execution: `docs/work/spec-46.md`. Prior QA improvement execution: `docs/work/spec-27.md`.
 
 ### Operator credential defaults
 

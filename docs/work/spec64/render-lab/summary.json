@@ -1,0 +1,691 @@
+{
+  "schema": 1,
+  "judgment": "pending-art-performance-acceptance",
+  "reason": "Local lab verified, including18complete actual headed-Opera attempts; callbacks/CPU/cache benefits vary and physical SM-T725/unknown phone evidence remains pending. Headless Opera had zero post-warmup samples and remains a separate failed seam.",
+  "environments": {
+    "chromium": {
+      "status": "complete",
+      "productVersion": null,
+      "engineVersion": "156.0.8078.4",
+      "source": "raw/chromium.json",
+      "surface": {
+        "cssWidth": 1070,
+        "cssHeight": 695.5,
+        "requestedDpr": 1,
+        "width": 1070,
+        "height": 695,
+        "ratio": 1,
+        "worldWidth": 1000,
+        "worldHeight": 650,
+        "backingWorldScale": 1.0692307692307692
+      },
+      "rows": [
+        {
+          "density": "sparse",
+          "mode": "geometry",
+          "complete": 3,
+          "failedOrInterrupted": 0,
+          "framesIncludingWarmup": [
+            120,
+            120,
+            120
+          ],
+          "cpuP50Ms": [
+            0.6,
+            0.5,
+            0.6
+          ],
+          "cpuP95Ms": [
+            1.6,
+            2.3,
+            1.6
+          ],
+          "rafP50Ms": [
+            16.7,
+            16.7,
+            16.7
+          ],
+          "rafP95Ms": [
+            33.2,
+            33.4,
+            16.8
+          ],
+          "rafMaxMs": [
+            50,
+            66.7,
+            33.4
+          ],
+          "drawsPerSecond": [
+            56.25352,
+            44.26302,
+            57.44925
+          ],
+          "intervalsOver50ms": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "density": "sparse",
+          "mode": "direct",
+          "complete": 3,
+          "failedOrInterrupted": 0,
+          "framesIncludingWarmup": [
+            120,
+            120,
+            120
+          ],
+          "cpuP50Ms": [
+            0.8,
+            0.7,
+            0.6
+          ],
+          "cpuP95Ms": [
+            3,
+            2.8,
+            2.2
+          ],
+          "rafP50Ms": [
+            16.7,
+            16.7,
+            16.7
+          ],
+          "rafP95Ms": [
+            33.3,
+            33.4,
+            16.8
+          ],
+          "rafMaxMs": [
+            49.9,
+            50.1,
+            33.3
+          ],
+          "drawsPerSecond": [
+            53.99892,
+            47.79099,
+            57.44925
+          ],
+          "intervalsOver50ms": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "density": "sparse",
+          "mode": "cached",
+          "complete": 3,
+          "failedOrInterrupted": 0,
+          "framesIncludingWarmup": [
+            120,
+            120,
+            120
+          ],
+          "cpuP50Ms": [
+            0.7,
+            0.6,
+            0.7
+          ],
+          "cpuP95Ms": [
+            2.1,
+            2.5,
+            2
+          ],
+          "rafP50Ms": [
+            16.7,
+            16.7,
+            16.7
+          ],
+          "rafP95Ms": [
+            16.8,
+            33.4,
+            16.8
+          ],
+          "rafMaxMs": [
+            33.3,
+            50,
+            33.4
+          ],
+          "drawsPerSecond": [
+            58.70076,
+            41.54166,
+            57.44925
+          ],
+          "intervalsOver50ms": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "density": "crowded",
+          "mode": "geometry",
+          "complete": 3,
+          "failedOrInterrupted": 0,
+          "framesIncludingWarmup": [
+            120,
+            120,
+            120
+          ],
+          "cpuP50Ms": [
+            1.8,
+            1.5,
+            1.5
+          ],
+          "cpuP95Ms": [
+            4,
+            4.2,
+            3.1
+          ],
+          "rafP50Ms": [
+            16.7,
+            16.7,
+            16.7
+          ],
+          "rafP95Ms": [
+            16.8,
+            33.4,
+            16.8
+          ],
+          "rafMaxMs": [
+            33.4,
+            50,
+            33.3
+          ],
+          "drawsPerSecond": [
+            58.06452,
+            51.42857,
+            58.06826
+          ],
+          "intervalsOver50ms": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "density": "crowded",
+          "mode": "direct",
+          "complete": 3,
+          "failedOrInterrupted": 0,
+          "framesIncludingWarmup": [
+            120,
+            120,
+            120
+          ],
+          "cpuP50Ms": [
+            2.1,
+            1.9,
+            1.7
+          ],
+          "cpuP95Ms": [
+            5.8,
+            3.5,
+            3.7
+          ],
+          "rafP50Ms": [
+            33.3,
+            16.7,
+            33.2
+          ],
+          "rafP95Ms": [
+            49.9,
+            33.4,
+            33.4
+          ],
+          "rafMaxMs": [
+            50.1,
+            49.9,
+            50.1
+          ],
+          "drawsPerSecond": [
+            36.98681,
+            40.00178,
+            39.13384
+          ],
+          "intervalsOver50ms": [
+            2,
+            0,
+            1
+          ]
+        },
+        {
+          "density": "crowded",
+          "mode": "cached",
+          "complete": 3,
+          "failedOrInterrupted": 0,
+          "framesIncludingWarmup": [
+            120,
+            120,
+            120
+          ],
+          "cpuP50Ms": [
+            2.1,
+            1.9,
+            1.9
+          ],
+          "cpuP95Ms": [
+            6.5,
+            4.4,
+            4.3
+          ],
+          "rafP50Ms": [
+            16.7,
+            16.7,
+            16.7
+          ],
+          "rafP95Ms": [
+            33.4,
+            33.4,
+            33.4
+          ],
+          "rafMaxMs": [
+            66.7,
+            50,
+            66.7
+          ],
+          "drawsPerSecond": [
+            45.37891,
+            46.95571,
+            45.00225
+          ],
+          "intervalsOver50ms": [
+            1,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "opera": {
+      "status": "partial-or-failed",
+      "productVersion": "139.0.6053.22",
+      "engineVersion": "155.0.8059.85",
+      "source": "raw/opera.json",
+      "surface": {
+        "cssWidth": 1070,
+        "cssHeight": 695.5,
+        "requestedDpr": 1,
+        "width": 1070,
+        "height": 695,
+        "ratio": 1,
+        "worldWidth": 1000,
+        "worldHeight": 650,
+        "backingWorldScale": 1.0692307692307692
+      },
+      "rows": [
+        {
+          "density": "sparse",
+          "mode": "geometry",
+          "complete": 0,
+          "failedOrInterrupted": 3,
+          "framesIncludingWarmup": [
+            7,
+            8,
+            8
+          ]
+        },
+        {
+          "density": "sparse",
+          "mode": "direct",
+          "complete": 0,
+          "failedOrInterrupted": 3,
+          "framesIncludingWarmup": [
+            8,
+            8,
+            7
+          ]
+        },
+        {
+          "density": "sparse",
+          "mode": "cached",
+          "complete": 0,
+          "failedOrInterrupted": 3,
+          "framesIncludingWarmup": [
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "density": "crowded",
+          "mode": "geometry",
+          "complete": 0,
+          "failedOrInterrupted": 3,
+          "framesIncludingWarmup": [
+            8,
+            8,
+            7
+          ]
+        },
+        {
+          "density": "crowded",
+          "mode": "direct",
+          "complete": 0,
+          "failedOrInterrupted": 3,
+          "framesIncludingWarmup": [
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "density": "crowded",
+          "mode": "cached",
+          "complete": 0,
+          "failedOrInterrupted": 3,
+          "framesIncludingWarmup": [
+            8,
+            8,
+            8
+          ]
+        }
+      ]
+    },
+    "opera-headed": {
+      "status": "complete",
+      "productVersion": "139.0.6053.22",
+      "engineVersion": "155.0.8059.85",
+      "source": "raw/opera-headed.json",
+      "surface": {
+        "cssWidth": 1070,
+        "cssHeight": 695.5,
+        "requestedDpr": 1,
+        "width": 1070,
+        "height": 695,
+        "ratio": 1,
+        "worldWidth": 1000,
+        "worldHeight": 650,
+        "backingWorldScale": 1.0692307692307692
+      },
+      "graphics": {
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0",
+        "hardwareConcurrency": 4,
+        "visibility": "visible",
+        "hasFocus": true,
+        "renderer": "ANGLE (Mesa, AMD SUMO, OpenGL 4.5)",
+        "vendor": "Google Inc. (Mesa)"
+      },
+      "headless": false,
+      "rows": [
+        {
+          "density": "sparse",
+          "mode": "geometry",
+          "complete": 3,
+          "failedOrInterrupted": 0,
+          "framesIncludingWarmup": [
+            120,
+            120,
+            120
+          ],
+          "cpuP50Ms": [
+            0.6,
+            0.6,
+            0.6
+          ],
+          "cpuP95Ms": [
+            4.7,
+            2.3,
+            1.8
+          ],
+          "rafP50Ms": [
+            16.7,
+            16.7,
+            16.7
+          ],
+          "rafP95Ms": [
+            50.4,
+            16.8,
+            16.8
+          ],
+          "rafMaxMs": [
+            133.4,
+            16.9,
+            16.9
+          ],
+          "drawsPerSecond": [
+            41.43646,
+            59.84838,
+            59.84838
+          ],
+          "intervalsOver50ms": [
+            7,
+            0,
+            0
+          ]
+        },
+        {
+          "density": "sparse",
+          "mode": "direct",
+          "complete": 3,
+          "failedOrInterrupted": 0,
+          "framesIncludingWarmup": [
+            120,
+            120,
+            120
+          ],
+          "cpuP50Ms": [
+            0.9,
+            0.7,
+            0.8
+          ],
+          "cpuP95Ms": [
+            4,
+            2,
+            4.2
+          ],
+          "rafP50Ms": [
+            16.7,
+            16.7,
+            16.7
+          ],
+          "rafP95Ms": [
+            33.4,
+            16.8,
+            16.8
+          ],
+          "rafMaxMs": [
+            33.5,
+            16.8,
+            16.9
+          ],
+          "drawsPerSecond": [
+            53.33649,
+            59.84838,
+            59.84838
+          ],
+          "intervalsOver50ms": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "density": "sparse",
+          "mode": "cached",
+          "complete": 3,
+          "failedOrInterrupted": 0,
+          "framesIncludingWarmup": [
+            120,
+            120,
+            120
+          ],
+          "cpuP50Ms": [
+            0.7,
+            0.7,
+            0.7
+          ],
+          "cpuP95Ms": [
+            2.1,
+            1.8,
+            2.3
+          ],
+          "rafP50Ms": [
+            16.7,
+            16.7,
+            16.7
+          ],
+          "rafP95Ms": [
+            33.4,
+            16.8,
+            16.8
+          ],
+          "rafMaxMs": [
+            33.5,
+            16.9,
+            16.9
+          ],
+          "drawsPerSecond": [
+            53.33017,
+            59.84838,
+            59.84838
+          ],
+          "intervalsOver50ms": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "density": "crowded",
+          "mode": "geometry",
+          "complete": 3,
+          "failedOrInterrupted": 0,
+          "framesIncludingWarmup": [
+            120,
+            120,
+            120
+          ],
+          "cpuP50Ms": [
+            2.3,
+            1.7,
+            1.6
+          ],
+          "cpuP95Ms": [
+            7.3,
+            3.6,
+            3.9
+          ],
+          "rafP50Ms": [
+            16.7,
+            16.7,
+            16.7
+          ],
+          "rafP95Ms": [
+            16.8,
+            16.8,
+            16.8
+          ],
+          "rafMaxMs": [
+            33.5,
+            33.4,
+            16.8
+          ],
+          "drawsPerSecond": [
+            59.19106,
+            59.19106,
+            59.85236
+          ],
+          "intervalsOver50ms": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "density": "crowded",
+          "mode": "direct",
+          "complete": 3,
+          "failedOrInterrupted": 0,
+          "framesIncludingWarmup": [
+            120,
+            120,
+            120
+          ],
+          "cpuP50Ms": [
+            3,
+            2.5,
+            2.5
+          ],
+          "cpuP95Ms": [
+            6.2,
+            6.7,
+            5.4
+          ],
+          "rafP50Ms": [
+            16.7,
+            16.7,
+            16.7
+          ],
+          "rafP95Ms": [
+            33.4,
+            33.5,
+            33.5
+          ],
+          "rafMaxMs": [
+            50,
+            50.2,
+            33.5
+          ],
+          "drawsPerSecond": [
+            48.52798,
+            48.09234,
+            47.25154
+          ],
+          "intervalsOver50ms": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "density": "crowded",
+          "mode": "cached",
+          "complete": 3,
+          "failedOrInterrupted": 0,
+          "framesIncludingWarmup": [
+            120,
+            120,
+            120
+          ],
+          "cpuP50Ms": [
+            2.9,
+            2.1,
+            1.9
+          ],
+          "cpuP95Ms": [
+            8.1,
+            4.1,
+            4.2
+          ],
+          "rafP50Ms": [
+            16.7,
+            16.7,
+            16.7
+          ],
+          "rafP95Ms": [
+            16.8,
+            16.8,
+            16.8
+          ],
+          "rafMaxMs": [
+            33.4,
+            33.3,
+            16.9
+          ],
+          "drawsPerSecond": [
+            58.54801,
+            59.19106,
+            59.84838
+          ],
+          "intervalsOver50ms": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  }
+}

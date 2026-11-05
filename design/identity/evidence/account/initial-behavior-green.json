@@ -1,0 +1,17 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "test:e2e",
+    "--",
+    "test/e2e/identity_account.spec.ts",
+    "--grep-invert",
+    "readable|union|registration retains|password boundaries",
+    "--project=chromium",
+    "--timeout=60000",
+    "--output=tmp/spec64-70-behavior-green-output"
+  ],
+  "exit": 1,
+  "elapsed": 43.81144070625305,
+  "utc": "2026-11-05T16:37:18Z"
+}

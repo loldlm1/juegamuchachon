@@ -1,0 +1,131 @@
+{
+  "baseURL": "http://127.0.0.1:4201",
+  "reports": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "browser": "156.0.8078.4",
+      "destinations": [
+        "./index.html",
+        "./rooms.html",
+        "./rooms.html",
+        "./practice.html?account=unverified",
+        "./competition.html",
+        "./results.html?state=pending",
+        "./account.html",
+        "./chapitas.html",
+        "./ranking.html",
+        "./asset-proof.html",
+        "./future-catalog-proof.html",
+        "./render-lab.html"
+      ],
+      "resources": 54,
+      "errors": [],
+      "font": "Local Montserrat loaded; images decoded on every destination"
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 812
+      },
+      "browser": "156.0.8078.4",
+      "destinations": [
+        "./index.html",
+        "./rooms.html",
+        "./rooms.html",
+        "./practice.html?account=unverified",
+        "./competition.html",
+        "./results.html?state=pending",
+        "./account.html",
+        "./chapitas.html",
+        "./ranking.html",
+        "./asset-proof.html",
+        "./future-catalog-proof.html",
+        "./render-lab.html"
+      ],
+      "resources": 54,
+      "errors": [],
+      "font": "Local Montserrat loaded; images decoded on every destination"
+    },
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "browser": "156.0.8078.4",
+      "destinations": [
+        "./index.html",
+        "./rooms.html",
+        "./rooms.html",
+        "./practice.html?account=unverified",
+        "./competition.html",
+        "./results.html?state=pending",
+        "./account.html",
+        "./chapitas.html",
+        "./ranking.html",
+        "./asset-proof.html",
+        "./future-catalog-proof.html",
+        "./render-lab.html"
+      ],
+      "resources": 54,
+      "errors": [],
+      "font": "Local Montserrat loaded; images decoded on every destination"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "browser": "156.0.8078.4",
+      "destinations": [
+        "./index.html",
+        "./rooms.html",
+        "./rooms.html",
+        "./practice.html?account=unverified",
+        "./competition.html",
+        "./results.html?state=pending",
+        "./account.html",
+        "./chapitas.html",
+        "./ranking.html",
+        "./asset-proof.html",
+        "./future-catalog-proof.html",
+        "./render-lab.html"
+      ],
+      "resources": 54,
+      "errors": [],
+      "font": "Local Montserrat loaded; images decoded on every destination"
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "browser": "156.0.8078.4",
+      "destinations": [
+        "./index.html",
+        "./rooms.html",
+        "./rooms.html",
+        "./practice.html?account=unverified",
+        "./competition.html",
+        "./results.html?state=pending",
+        "./account.html",
+        "./chapitas.html",
+        "./ranking.html",
+        "./asset-proof.html",
+        "./future-catalog-proof.html",
+        "./render-lab.html"
+      ],
+      "resources": 54,
+      "errors": [],
+      "font": "Local Montserrat loaded; images decoded on every destination"
+    }
+  ],
+  "visualInspection": [
+    "1280x800",
+    "390x844",
+    "320x812"
+  ],
+  "captures": "tmp/merge-74/ui in preserved review worktree; same runtime as committed worker captures"
+}

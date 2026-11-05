@@ -1,0 +1,695 @@
+{
+  "metric": "executed V8 function/block ranges; nested ranges counted individually, not line or byte coverage",
+  "covered": 79,
+  "total": 92,
+  "percent": 85.86956521739131,
+  "functionsCovered": 22,
+  "functionsTotal": 23,
+  "uncovered": [
+    {
+      "function": "",
+      "startOffset": 11120,
+      "endOffset": 11131,
+      "count": 0
+    },
+    {
+      "function": "showAccount",
+      "startOffset": 1844,
+      "endOffset": 1855,
+      "count": 0
+    },
+    {
+      "function": "showRooms",
+      "startOffset": 3260,
+      "endOffset": 3313,
+      "count": 0
+    },
+    {
+      "function": "showChapitas",
+      "startOffset": 3949,
+      "endOffset": 4023,
+      "count": 0
+    },
+    {
+      "function": "renderFutureConcept",
+      "startOffset": 8276,
+      "endOffset": 8297,
+      "count": 0
+    },
+    {
+      "function": "renderFutureConcept",
+      "startOffset": 8335,
+      "endOffset": 8523,
+      "count": 0
+    },
+    {
+      "function": "renderFutureConcept",
+      "startOffset": 8524,
+      "endOffset": 8539,
+      "count": 0
+    },
+    {
+      "function": "renderFutureConcept",
+      "startOffset": 8801,
+      "endOffset": 8888,
+      "count": 0
+    },
+    {
+      "function": "renderFutureConcept",
+      "startOffset": 8893,
+      "endOffset": 8967,
+      "count": 0
+    },
+    {
+      "function": "showView",
+      "startOffset": 9302,
+      "endOffset": 9338,
+      "count": 0
+    },
+    {
+      "function": "showView",
+      "startOffset": 9410,
+      "endOffset": 9439,
+      "count": 0
+    },
+    {
+      "function": "returnFromFutureConcept",
+      "startOffset": 9706,
+      "endOffset": 9770,
+      "count": 0
+    },
+    {
+      "function": "",
+      "startOffset": 10891,
+      "endOffset": 10924,
+      "count": 0
+    }
+  ],
+  "entries": [
+    {
+      "url": "http://127.0.0.1:4200/catalog.js",
+      "scriptId": "20",
+      "source": "const byId = id => document.getElementById(id);\nconst accountChoice = byId('account-state');\nconst catalogChoice = byId('catalog-state');\nconst longChoice = byId('long-content');\nconst dialog = byId('local-dialog');\n\nfunction showDialog(title, copy, returnToGame = false) {\n  byId('practice-sample')?.remove();\n  byId('account-sample')?.remove();\n  byId('chapitas-sample')?.remove();\n  byId('dialog-title').textContent = title;\n  byId('dialog-copy').textContent = copy;\n  byId('dialog-close').textContent = returnToGame ? 'Volver al juego' : 'Cerrar';\n  dialog.showModal();\n  byId('dialog-title').focus();\n}\n\nfunction showAccount() {\n  if (accountChoice.value === 'signed-out') {\n    showDialog('Qu\u00e9 bueno verte por aqu\u00ed', 'Inicia sesi\u00f3n para competir y practicar. Explora los juegos con calma y escoge tu pr\u00f3ximo reto.');\n  } else if (accountChoice.value === 'unverified') {\n    showDialog(byId('account-button').textContent, 'Correo sin confirmar. Puedes explorar los juegos y practicar. Confirma tu correo para ver salas, competir y usar las operaciones con chapitas.');\n  } else {\n    showDialog(byId('account-button').textContent, 'Correo confirmado. Puedes explorar juegos, practicar y revisar las salas antes de reservar.');\n    const link = document.createElement('a');\n    link.id = 'chapitas-sample';\n    link.className = 'button secondary';\n    link.href = './chapitas.html?account=signed-in';\n    link.textContent = 'Ver mis chapitas';\n    byId('dialog-close').before(link);\n  }\n  const link = document.createElement('a');\n  link.id = 'account-sample';\n  link.className = 'button secondary';\n  const signedOut = accountChoice.value === 'signed-out';\n  link.href = signedOut ? './account.html?view=login' : `./account.html?view=settings&account=${accountChoice.value === 'unverified' ? 'unverified' : 'verified'}${longChoice.checked ? '&long=1' : ''}`;\n  link.textContent = signedOut ? 'Explorar acceso' : 'Explorar mi cuenta';\n  byId('dialog-close').before(link);\n}\n\nfunction addAccountNext() {\n  const link = document.createElement('a');\n  link.id = 'account-sample';\n  link.className = 'button secondary';\n  const unverified = accountChoice.value === 'unverified';\n  link.href = unverified ? './account.html?view=verification&account=unverified' : './account.html?view=login';\n  link.textContent = unverified ? 'Confirmar correo' : 'Explorar acceso';\n  byId('dialog-close').before(link);\n}\n\nfunction showPractice() {\n  const effects = 'a solas con bots, sin entrada, premios ni cambios en tus chapitas o ranking.';\n  const copy = accountChoice.value === 'signed-out'\n    ? `Inicia sesi\u00f3n para practicar ${effects}`\n    : accountChoice.value === 'unverified'\n      ? `Puedes practicar aunque tu correo siga sin confirmar: ${effects}`\n      : `Practica ${effects}`;\n  showDialog('Un rato para agarrarle el truco', copy, true);\n  if (accountChoice.value !== 'signed-out') {\n    const link = document.createElement('a');\n    link.id = 'practice-sample';\n    link.className = 'button secondary';\n    link.href = `./practice.html?account=${accountChoice.value}`;\n    link.textContent = 'Explorar pr\u00e1ctica';\n    byId('dialog-close').before(link);\n  } else {\n    addAccountNext();\n  }\n}\n\nfunction showRooms() {\n  if (accountChoice.value === 'signed-in') {\n    location.href = './rooms.html';\n    return;\n  }\n  let copy = 'Elige una sala y revisa sus condiciones antes de reservar. Ver salas no reserva tu lugar ni mueve una entrada.';\n  if (accountChoice.value === 'unverified') {\n    copy = 'Confirma tu correo para competir y ver salas. Mientras tanto, puedes explorar los juegos y practicar.';\n  } else if (accountChoice.value === 'signed-out') {\n    copy = 'Inicia sesi\u00f3n con correo confirmado para ver las salas y competir. Antes de reservar podr\u00e1s revisar las condiciones y la entrada.';\n  }\n  showDialog('Primero, conoce la sala', copy, true);\n  addAccountNext();\n}\n\nfunction showChapitas() {\n  if (accountChoice.value === 'signed-in') {\n    location.href = './chapitas.html?account=signed-in';\n    return;\n  }\n  showDialog('Tus chapitas, con acceso confirmado', accountChoice.value === 'unverified'\n    ? 'Confirma tu correo para consultar el saldo y usar las operaciones con chapitas. Mientras tanto, puedes explorar los juegos y practicar.'\n    : 'Inicia sesi\u00f3n con correo confirmado para consultar y usar tus chapitas de prueba. Puedes seguir explorando los juegos.');\n  addAccountNext();\n}\n\nfunction renderAccount() {\n  const signedOut = accountChoice.value === 'signed-out';\n  const name = longChoice.checked ? 'ArepitaConQuesoYGuasacacaDel\u00c1vila' : 'Arepita';\n  byId('account-button').textContent = signedOut ? 'Entrar \u2197' : name;\n  byId('account-button').setAttribute('aria-label', signedOut ? 'Entrar' : `Perfil de ${name}`);\n  byId('account-notice').hidden = accountChoice.value !== 'unverified';\n  byId('welcome-copy').textContent = longChoice.checked\n    ? 'Una partidita para estirar los reflejos, compartir con la gente y disfrutar el rato, aunque tu nombre de jugador sea largu\u00edsimo.'\n    : 'Una partidita, un buen reto y ganas de pasarla bien.';\n  byId('game-description').textContent = longChoice.checked\n    ? 'Mu\u00e9vete con ma\u00f1a, recoge comida y encuentra tu espacio entre las serpientes de la arena. Si es tu primera vuelta, entra a Pr\u00e1ctica y ve agarr\u00e1ndole el truco con calma.'\n    : 'Mu\u00e9vete con ma\u00f1a, recoge comida y encuentra tu espacio en la arena.';\n}\n\nconst messages = {\n  empty: ['Todav\u00eda no hay juegos por aqu\u00ed', 'A\u00fan no tenemos juegos para mostrar. Vuelve al cat\u00e1logo y prueba de nuevo.', 'Ver todos los juegos', '\u2315'],\n  error: ['No pudimos mostrar los juegos', 'Hubo un tropiezo al mostrar el cat\u00e1logo. Intenta de nuevo para seguir explorando.', 'Volver a intentar', '!'],\n  loading: ['Buscando tu pr\u00f3xima partida\u2026', 'Muestra fija del estado de carga. Puedes mostrar el cat\u00e1logo cuando quieras; no hay una descarga en curso.', 'Mostrar cat\u00e1logo', '\u2026'],\n};\n\nfunction renderCatalog() {\n  const state = catalogChoice.value;\n  const message = messages[state];\n  byId('games-grid').hidden = Boolean(message);\n  byId('catalog-message').hidden = !message;\n  if (message) {\n    ['message-title', 'message-copy', 'catalog-recovery', 'message-icon'].forEach((id, index) => {\n      byId(id).textContent = message[index];\n    });\n  }\n  const unavailable = state === 'unavailable';\n  document.querySelectorAll('[data-action=\"practice\"], [data-action=\"rooms\"]').forEach(button => { button.disabled = unavailable; });\n  byId('availability-text').textContent = unavailable ? 'No disponible por ahora' : 'Para jugar';\n  byId('detail-unavailable').hidden = !unavailable;\n  byId('catalog-feedback').hidden = !['partial', 'success', 'unavailable'].includes(state);\n  byId('catalog-feedback').textContent = state === 'partial'\n    ? '\u24d8 Puedes explorar Culebreo. Las pr\u00f3ximas propuestas siguen en proyecto.'\n    : state === 'success' ? '\u2713 Listo, ya puedes volver a explorar los juegos.' : '\u24d8 Culebreo no est\u00e1 disponible por ahora. Te esperamos de vuelta.';\n}\n\nconst futureConcepts = {\n  corredera: {\n    title: 'Corredera', genre: 'Carreras de obst\u00e1culos',\n    short: 'Una propuesta con ganas de carrera. Todav\u00eda estamos d\u00e1ndole forma.',\n    long: 'Una propuesta de carreras de obst\u00e1culos con energ\u00eda para compartir. La estamos pensando con calma; por ahora puedes conocer su ilustraci\u00f3n y volver a los juegos disponibles.',\n    alt: 'Personaje coral y dorado entre formas azules: ilustraci\u00f3n conceptual de Corredera',\n  },\n  'pinta-la-zona': {\n    title: 'Pinta la Zona', genre: 'Captura de territorio',\n    short: 'Una propuesta para darle color al encuentro. Por ahora, sigue en proyecto.',\n    long: 'Una propuesta de captura de territorio para darle color al encuentro. La estamos pensando con calma; por ahora puedes conocer su ilustraci\u00f3n y volver a los juegos disponibles.',\n    alt: 'Personaje turquesa entre regiones abstractas de colores: ilustraci\u00f3n conceptual de Pinta la Zona',\n  },\n};\n\nfunction renderFutureConcept() {\n  document.querySelectorAll('[data-future-description]').forEach(element => {\n    const concept = futureConcepts[element.dataset.futureDescription];\n    element.textContent = longChoice.checked ? concept.long : concept.short;\n  });\n  const key = location.hash.slice(1);\n  const concept = Object.hasOwn(futureConcepts, key) ? futureConcepts[key] : null;\n  if (!concept) return false;\n  byId('future-detail-title').textContent = concept.title;\n  byId('future-genre').textContent = concept.genre;\n  byId('future-description').textContent = longChoice.checked ? concept.long : concept.short;\n  byId('future-cover').src = `./exports/${key}-cover.webp`;\n  byId('future-cover-small').srcset = `./exports/${key}-cover-small.webp`;\n  byId('future-cover').alt = concept.alt;\n  byId('future-next-copy').textContent = catalogChoice.value === 'unavailable'\n    ? 'Culebreo tampoco est\u00e1 disponible por ahora. Puedes conocerlo y volver m\u00e1s adelante.'\n    : 'Mientras esta idea toma forma, puedes conocer Culebreo y sus opciones.';\n  return concept;\n}\n\nfunction showView() {\n  const detail = location.hash === '#culebreo';\n  const future = renderFutureConcept();\n  byId('catalog-view').hidden = detail || Boolean(future);\n  byId('game-view').hidden = !detail;\n  byId('future-view').hidden = !future;\n  document.title = detail ? 'Culebreo \u00b7 Juegamuchach\u00f3n' : future ? `${future.title} \u00b7 Juegamuchach\u00f3n` : 'Juegamuchach\u00f3n \u00b7 Juegos';\n  (detail ? byId('detail-title') : future ? byId('future-detail-title') : byId('main')).focus({ preventScroll: !future });\n}\n\ndocument.querySelector('.skip-link').addEventListener('click', event => {\n  event.preventDefault();\n  byId('main').focus();\n});\nbyId('view-game').addEventListener('click', () => { location.hash = 'culebreo'; });\nfunction returnFromFutureConcept() { location.hash = 'juegos'; }\nbyId('future-back').addEventListener('click', returnFromFutureConcept);\nbyId('back-to-games').addEventListener('click', () => { location.hash = 'juegos'; });\nbyId('catalog-recovery').addEventListener('click', () => {\n  catalogChoice.value = catalogChoice.value === 'error' ? 'success' : 'available';\n  renderCatalog();\n  byId('view-game').focus();\n});\nbyId('dialog-close').addEventListener('click', () => dialog.close());\naccountChoice.addEventListener('change', renderAccount);\ncatalogChoice.addEventListener('change', renderCatalog);\ncatalogChoice.addEventListener('change', renderFutureConcept);\nlongChoice.addEventListener('change', renderAccount);\nlongChoice.addEventListener('change', renderFutureConcept);\nwindow.addEventListener('hashchange', showView);\ndocument.querySelectorAll('[data-action]').forEach(button => {\n  button.addEventListener('click', () => {\n    const action = button.dataset.action;\n    if (action === 'account') showAccount();\n    if (action === 'chapitas') showChapitas();\n    if (action === 'practice') showPractice();\n    if (action === 'rooms') showRooms();\n    if (action === 'ranking') location.href = './ranking.html';\n  });\n});\nrenderAccount();\nrenderCatalog();\n// Keep the skip link first in the initial keyboard order.\nif (location.hash === '#culebreo' || Object.hasOwn(futureConcepts, location.hash.slice(1))) showView();\n",
+      "functions": [
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 0,
+              "endOffset": 11132,
+              "count": 1
+            },
+            {
+              "startOffset": 11120,
+              "endOffset": 11131,
+              "count": 0
+            }
+          ]
+        },
+        {
+          "functionName": "byId",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 13,
+              "endOffset": 46,
+              "count": 236
+            }
+          ]
+        },
+        {
+          "functionName": "showDialog",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 217,
+              "endOffset": 607,
+              "count": 10
+            },
+            {
+              "startOffset": 299,
+              "endOffset": 307,
+              "count": 2
+            },
+            {
+              "startOffset": 335,
+              "endOffset": 343,
+              "count": 7
+            },
+            {
+              "startOffset": 372,
+              "endOffset": 380,
+              "count": 1
+            },
+            {
+              "startOffset": 520,
+              "endOffset": 539,
+              "count": 5
+            },
+            {
+              "startOffset": 540,
+              "endOffset": 550,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "functionName": "showAccount",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 609,
+              "endOffset": 1977,
+              "count": 3
+            },
+            {
+              "startOffset": 678,
+              "endOffset": 826,
+              "count": 1
+            },
+            {
+              "startOffset": 826,
+              "endOffset": 1490,
+              "count": 2
+            },
+            {
+              "startOffset": 874,
+              "endOffset": 1490,
+              "count": 1
+            },
+            {
+              "startOffset": 1686,
+              "endOffset": 1715,
+              "count": 1
+            },
+            {
+              "startOffset": 1716,
+              "endOffset": 1862,
+              "count": 2
+            },
+            {
+              "startOffset": 1795,
+              "endOffset": 1809,
+              "count": 1
+            },
+            {
+              "startOffset": 1810,
+              "endOffset": 1822,
+              "count": 1
+            },
+            {
+              "startOffset": 1844,
+              "endOffset": 1855,
+              "count": 0
+            },
+            {
+              "startOffset": 1895,
+              "endOffset": 1914,
+              "count": 1
+            },
+            {
+              "startOffset": 1915,
+              "endOffset": 1937,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "functionName": "addAccountNext",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 1979,
+              "endOffset": 2403,
+              "count": 5
+            },
+            {
+              "startOffset": 2204,
+              "endOffset": 2259,
+              "count": 2
+            },
+            {
+              "startOffset": 2260,
+              "endOffset": 2289,
+              "count": 3
+            },
+            {
+              "startOffset": 2323,
+              "endOffset": 2343,
+              "count": 2
+            },
+            {
+              "startOffset": 2344,
+              "endOffset": 2363,
+              "count": 3
+            }
+          ]
+        },
+        {
+          "functionName": "showPractice",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 2405,
+              "endOffset": 3192,
+              "count": 3
+            },
+            {
+              "startOffset": 2585,
+              "endOffset": 2628,
+              "count": 1
+            },
+            {
+              "startOffset": 2633,
+              "endOffset": 2776,
+              "count": 2
+            },
+            {
+              "startOffset": 2678,
+              "endOffset": 2746,
+              "count": 1
+            },
+            {
+              "startOffset": 2753,
+              "endOffset": 2776,
+              "count": 1
+            },
+            {
+              "startOffset": 2883,
+              "endOffset": 3157,
+              "count": 2
+            },
+            {
+              "startOffset": 3157,
+              "endOffset": 3190,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "showRooms",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 3194,
+              "endOffset": 3878,
+              "count": 2
+            },
+            {
+              "startOffset": 3260,
+              "endOffset": 3313,
+              "count": 0
+            },
+            {
+              "startOffset": 3485,
+              "endOffset": 3803,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "showChapitas",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 3880,
+              "endOffset": 4407,
+              "count": 2
+            },
+            {
+              "startOffset": 3949,
+              "endOffset": 4023,
+              "count": 0
+            },
+            {
+              "startOffset": 4117,
+              "endOffset": 4256,
+              "count": 1
+            },
+            {
+              "startOffset": 4261,
+              "endOffset": 4383,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "renderAccount",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4409,
+              "endOffset": 5387,
+              "count": 6
+            },
+            {
+              "startOffset": 4528,
+              "endOffset": 4565,
+              "count": 1
+            },
+            {
+              "startOffset": 4566,
+              "endOffset": 4577,
+              "count": 5
+            },
+            {
+              "startOffset": 4628,
+              "endOffset": 4640,
+              "count": 4
+            },
+            {
+              "startOffset": 4641,
+              "endOffset": 4647,
+              "count": 2
+            },
+            {
+              "startOffset": 4711,
+              "endOffset": 4721,
+              "count": 4
+            },
+            {
+              "startOffset": 4722,
+              "endOffset": 4743,
+              "count": 2
+            },
+            {
+              "startOffset": 4878,
+              "endOffset": 5010,
+              "count": 1
+            },
+            {
+              "startOffset": 5015,
+              "endOffset": 5071,
+              "count": 5
+            },
+            {
+              "startOffset": 5137,
+              "endOffset": 5308,
+              "count": 1
+            },
+            {
+              "startOffset": 5313,
+              "endOffset": 5384,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "functionName": "renderCatalog",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 5898,
+              "endOffset": 6977,
+              "count": 11
+            },
+            {
+              "startOffset": 6105,
+              "endOffset": 6262,
+              "count": 3
+            },
+            {
+              "startOffset": 6498,
+              "endOffset": 6525,
+              "count": 1
+            },
+            {
+              "startOffset": 6526,
+              "endOffset": 6540,
+              "count": 10
+            },
+            {
+              "startOffset": 6751,
+              "endOffset": 6826,
+              "count": 1
+            },
+            {
+              "startOffset": 6831,
+              "endOffset": 6974,
+              "count": 10
+            },
+            {
+              "startOffset": 6853,
+              "endOffset": 6905,
+              "count": 2
+            },
+            {
+              "startOffset": 6906,
+              "endOffset": 6974,
+              "count": 8
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 6189,
+              "endOffset": 6256,
+              "count": 12
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 6397,
+              "endOffset": 6441,
+              "count": 33
+            }
+          ]
+        },
+        {
+          "functionName": "renderFutureConcept",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 7920,
+              "endOffset": 8988,
+              "count": 17
+            },
+            {
+              "startOffset": 8276,
+              "endOffset": 8297,
+              "count": 0
+            },
+            {
+              "startOffset": 8335,
+              "endOffset": 8523,
+              "count": 0
+            },
+            {
+              "startOffset": 8524,
+              "endOffset": 8539,
+              "count": 0
+            },
+            {
+              "startOffset": 8801,
+              "endOffset": 8888,
+              "count": 0
+            },
+            {
+              "startOffset": 8893,
+              "endOffset": 8967,
+              "count": 0
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 8018,
+              "endOffset": 8182,
+              "count": 34
+            },
+            {
+              "startOffset": 8147,
+              "endOffset": 8161,
+              "count": 2
+            },
+            {
+              "startOffset": 8162,
+              "endOffset": 8177,
+              "count": 32
+            }
+          ]
+        },
+        {
+          "functionName": "showView",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 8990,
+              "endOffset": 9492,
+              "count": 8
+            },
+            {
+              "startOffset": 9139,
+              "endOffset": 9157,
+              "count": 4
+            },
+            {
+              "startOffset": 9263,
+              "endOffset": 9292,
+              "count": 4
+            },
+            {
+              "startOffset": 9293,
+              "endOffset": 9366,
+              "count": 4
+            },
+            {
+              "startOffset": 9302,
+              "endOffset": 9338,
+              "count": 0
+            },
+            {
+              "startOffset": 9378,
+              "endOffset": 9400,
+              "count": 4
+            },
+            {
+              "startOffset": 9401,
+              "endOffset": 9454,
+              "count": 4
+            },
+            {
+              "startOffset": 9410,
+              "endOffset": 9439,
+              "count": 0
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 9557,
+              "endOffset": 9619,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 9666,
+              "endOffset": 9703,
+              "count": 4
+            }
+          ]
+        },
+        {
+          "functionName": "returnFromFutureConcept",
+          "isBlockCoverage": false,
+          "ranges": [
+            {
+              "startOffset": 9706,
+              "endOffset": 9770,
+              "count": 0
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 9891,
+              "endOffset": 9926,
+              "count": 3
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 9980,
+              "endOffset": 10120,
+              "count": 3
+            },
+            {
+              "startOffset": 10044,
+              "endOffset": 10055,
+              "count": 1
+            },
+            {
+              "startOffset": 10056,
+              "endOffset": 10069,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 10170,
+              "endOffset": 10190,
+              "count": 10
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 10584,
+              "endOffset": 10932,
+              "count": 6
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 10631,
+              "endOffset": 10928,
+              "count": 10
+            },
+            {
+              "startOffset": 10711,
+              "endOffset": 10725,
+              "count": 3
+            },
+            {
+              "startOffset": 10757,
+              "endOffset": 10772,
+              "count": 2
+            },
+            {
+              "startOffset": 10804,
+              "endOffset": 10819,
+              "count": 3
+            },
+            {
+              "startOffset": 10848,
+              "endOffset": 10860,
+              "count": 2
+            },
+            {
+              "startOffset": 10891,
+              "endOffset": 10924,
+              "count": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

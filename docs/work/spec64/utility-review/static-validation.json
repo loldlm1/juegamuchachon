@@ -1,0 +1,96 @@
+{
+  "assetRecords": 39,
+  "assetRecordsAndApprovalsUnchanged": true,
+  "html": {
+    "render-lab.html": {
+      "issues": [],
+      "namedFields": []
+    },
+    "rooms.html": {
+      "issues": [],
+      "namedFields": []
+    },
+    "account.html": {
+      "issues": [],
+      "namedFields": []
+    },
+    "future-catalog-proof.html": {
+      "issues": [],
+      "namedFields": []
+    },
+    "ranking.html": {
+      "issues": [],
+      "namedFields": []
+    },
+    "asset-proof.html": {
+      "issues": [],
+      "namedFields": []
+    },
+    "results.html": {
+      "issues": [],
+      "namedFields": []
+    },
+    "practice.html": {
+      "issues": [],
+      "namedFields": []
+    },
+    "index.html": {
+      "issues": [],
+      "namedFields": []
+    },
+    "competition.html": {
+      "issues": [],
+      "namedFields": []
+    },
+    "chapitas.html": {
+      "issues": [],
+      "namedFields": [
+        "recharge-amount",
+        "withdrawal-amount"
+      ]
+    }
+  },
+  "syntax": [
+    {
+      "path": "design/identity/account.js",
+      "exit": 0
+    },
+    {
+      "path": "design/identity/catalog.js",
+      "exit": 0
+    },
+    {
+      "path": "design/identity/chapitas.js",
+      "exit": 0
+    },
+    {
+      "path": "design/identity/competition.js",
+      "exit": 0
+    },
+    {
+      "path": "design/identity/practice-art.js",
+      "exit": 0
+    },
+    {
+      "path": "design/identity/practice.js",
+      "exit": 0
+    },
+    {
+      "path": "design/identity/render-lab.js",
+      "exit": 0
+    },
+    {
+      "path": "design/identity/results.js",
+      "exit": 0
+    },
+    {
+      "path": "design/identity/rooms.js",
+      "exit": 0
+    },
+    {
+      "path": "design/identity/render-model.mjs",
+      "exit": 0
+    }
+  ],
+  "issues": []
+}

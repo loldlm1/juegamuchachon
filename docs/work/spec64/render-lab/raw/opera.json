@@ -1,0 +1,483 @@
+{
+  "target": "opera",
+  "startedAt": "2026-11-05T15:38:05.151Z",
+  "host": {
+    "cpu": "AMD A8-3850 APU with Radeon(tm) HD Graphics",
+    "visibleMemoryBytes": 7263371264,
+    "os": "linux 7.1.1-76070101-generic",
+    "node": "v24.16.0",
+    "loadAverageAtStart": [
+      6.63,
+      7.33,
+      7.97
+    ],
+    "loadAverageAtEnd": [
+      4.33,
+      6.13,
+      7.42
+    ]
+  },
+  "conditions": {
+    "headless": true,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "deviceScaleFactor": 1,
+    "extraLaunchFlags": [
+      "--disable-background-networking",
+      "--disable-component-update",
+      "--disable-sync",
+      "--no-first-run",
+      "--no-default-browser-check"
+    ],
+    "profile": "Playwright isolated temporary profile; never owner profile",
+    "contention": "Sequential agent browser window. No functional tests, screenshots, coverage or own source checks during these final measurements. Owner normal Opera and remote-desktop activity left running and uncontrolled; no user process stopped. Headless graphics observed separately; no quiet-host or physical-display claim."
+  },
+  "status": "partial-or-failed",
+  "sourceSha256": {
+    "render-lab.js": "4720107eaccbb58de6a4d1b350b8d897cda5af03f9a54e531db32ee1a3866278",
+    "render-model.mjs": "7e25030e1d53805c0e9a8de49b6021512cf3b28953932e40c510bec83fd397af",
+    "practice-art.js": "d28cd0c7ab5692fde85fc9540bb6d524a064053099aec1474508dc410146b352",
+    "exports/culebreo-head-focused.webp": "0259ab3ce50ee345a3e7aea54e46d55e4bca53e8618efe23381e9737308719e8",
+    "exports/culebreo-head-relaxed.webp": "6bd66c6e19cac00d499375efd83a08081b82f37b7b30e3969aa17cfca11d1140",
+    "exports/culebreo-elements.svg": "605871f916ac63fef329229253ed3836d7c704e3dd739fd20f97a6358fc439f1"
+  },
+  "engineVersion": "155.0.8059.85",
+  "productVersion": "139.0.6053.22",
+  "graphics": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0",
+    "hardwareConcurrency": 4,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)"
+  },
+  "lab": {
+    "schema": 1,
+    "startedAt": "2026-11-05T15:38:12.473Z",
+    "protocol": {
+      "warmupFrames": 30,
+      "sampleFrames": 90,
+      "repeats": 3,
+      "seed": 64
+    },
+    "surface": {
+      "cssWidth": 1070,
+      "cssHeight": 695.5,
+      "requestedDpr": 1,
+      "width": 1070,
+      "height": 695,
+      "ratio": 1,
+      "worldWidth": 1000,
+      "worldHeight": 650,
+      "backingWorldScale": 1.0692307692307692
+    },
+    "environment": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "visibility": "visible",
+      "hardwareConcurrency": 4
+    },
+    "quality": {
+      "geometry": "Reduced-detail current-style approximation; not unchanged runtime",
+      "direct": "Kit heads + repeated SVG/body detail; no blur/glow",
+      "cached": "Same source/detail cached at backing scale; subpixel filtering can differ"
+    },
+    "initialization": {
+      "assets": [
+        {
+          "url": "./exports/culebreo-head-focused.webp",
+          "bytes": 4592,
+          "fetchBodyMs": 215.90000000596046,
+          "decodeOrParseMs": 30.399999991059303
+        },
+        {
+          "url": "./exports/culebreo-elements.svg",
+          "bytes": 2423,
+          "fetchBodyMs": 225.80000001192093,
+          "decodeOrParseMs": 39.79999999701977
+        },
+        {
+          "url": "./exports/culebreo-head-relaxed.webp",
+          "bytes": 4514,
+          "fetchBodyMs": 226.09999999403954,
+          "decodeOrParseMs": 50.20000000298023
+        }
+      ],
+      "decodedRasterPixels": 49152,
+      "cacheBuildMs": 67,
+      "cachePixels": 214148,
+      "totalReadyMs": 851
+    },
+    "attempts": [
+      {
+        "density": "sparse",
+        "mode": "geometry",
+        "repeat": 1,
+        "counts": {
+          "participants": 2,
+          "natural": 12,
+          "collision": 2,
+          "longBodies": 1,
+          "bodyPoints": 104,
+          "valueLabels": 2,
+          "playerLabels": 2
+        },
+        "status": "failed",
+        "cpuMsRaw": [],
+        "rafMsRaw": [],
+        "reason": "Límite de 8 s por intento",
+        "framesIncludingWarmup": 7,
+        "stats": null
+      },
+      {
+        "density": "sparse",
+        "mode": "direct",
+        "repeat": 1,
+        "counts": {
+          "participants": 2,
+          "natural": 12,
+          "collision": 2,
+          "longBodies": 1,
+          "bodyPoints": 104,
+          "valueLabels": 2,
+          "playerLabels": 2
+        },
+        "status": "failed",
+        "cpuMsRaw": [],
+        "rafMsRaw": [],
+        "reason": "Límite de 8 s por intento",
+        "framesIncludingWarmup": 8,
+        "stats": null
+      },
+      {
+        "density": "sparse",
+        "mode": "cached",
+        "repeat": 1,
+        "counts": {
+          "participants": 2,
+          "natural": 12,
+          "collision": 2,
+          "longBodies": 1,
+          "bodyPoints": 104,
+          "valueLabels": 2,
+          "playerLabels": 2
+        },
+        "status": "failed",
+        "cpuMsRaw": [],
+        "rafMsRaw": [],
+        "reason": "Límite de 8 s por intento",
+        "framesIncludingWarmup": 8,
+        "stats": null
+      },
+      {
+        "density": "sparse",
+        "mode": "direct",
+        "repeat": 2,
+        "counts": {
+          "participants": 2,
+          "natural": 12,
+          "collision": 2,
+          "longBodies": 1,
+          "bodyPoints": 104,
+          "valueLabels": 2,
+          "playerLabels": 2
+        },
+        "status": "failed",
+        "cpuMsRaw": [],
+        "rafMsRaw": [],
+        "reason": "Límite de 8 s por intento",
+        "framesIncludingWarmup": 8,
+        "stats": null
+      },
+      {
+        "density": "sparse",
+        "mode": "cached",
+        "repeat": 2,
+        "counts": {
+          "participants": 2,
+          "natural": 12,
+          "collision": 2,
+          "longBodies": 1,
+          "bodyPoints": 104,
+          "valueLabels": 2,
+          "playerLabels": 2
+        },
+        "status": "failed",
+        "cpuMsRaw": [],
+        "rafMsRaw": [],
+        "reason": "Límite de 8 s por intento",
+        "framesIncludingWarmup": 8,
+        "stats": null
+      },
+      {
+        "density": "sparse",
+        "mode": "geometry",
+        "repeat": 2,
+        "counts": {
+          "participants": 2,
+          "natural": 12,
+          "collision": 2,
+          "longBodies": 1,
+          "bodyPoints": 104,
+          "valueLabels": 2,
+          "playerLabels": 2
+        },
+        "status": "failed",
+        "cpuMsRaw": [],
+        "rafMsRaw": [],
+        "reason": "Límite de 8 s por intento",
+        "framesIncludingWarmup": 8,
+        "stats": null
+      },
+      {
+        "density": "sparse",
+        "mode": "cached",
+        "repeat": 3,
+        "counts": {
+          "participants": 2,
+          "natural": 12,
+          "collision": 2,
+          "longBodies": 1,
+          "bodyPoints": 104,
+          "valueLabels": 2,
+          "playerLabels": 2
+        },
+        "status": "failed",
+        "cpuMsRaw": [],
+        "rafMsRaw": [],
+        "reason": "Límite de 8 s por intento",
+        "framesIncludingWarmup": 8,
+        "stats": null
+      },
+      {
+        "density": "sparse",
+        "mode": "geometry",
+        "repeat": 3,
+        "counts": {
+          "participants": 2,
+          "natural": 12,
+          "collision": 2,
+          "longBodies": 1,
+          "bodyPoints": 104,
+          "valueLabels": 2,
+          "playerLabels": 2
+        },
+        "status": "failed",
+        "cpuMsRaw": [],
+        "rafMsRaw": [],
+        "reason": "Límite de 8 s por intento",
+        "framesIncludingWarmup": 8,
+        "stats": null
+      },
+      {
+        "density": "sparse",
+        "mode": "direct",
+        "repeat": 3,
+        "counts": {
+          "participants": 2,
+          "natural": 12,
+          "collision": 2,
+          "longBodies": 1,
+          "bodyPoints": 104,
+          "valueLabels": 2,
+          "playerLabels": 2
+        },
+        "status": "failed",
+        "cpuMsRaw": [],
+        "rafMsRaw": [],
+        "reason": "Límite de 8 s por intento",
+        "framesIncludingWarmup": 7,
+        "stats": null
+      },
+      {
+        "density": "crowded",
+        "mode": "geometry",
+        "repeat": 1,
+        "counts": {
+          "participants": 12,
+          "natural": 70,
+          "collision": 10,
+          "longBodies": 3,
+          "bodyPoints": 456,
+          "valueLabels": 10,
+          "playerLabels": 12
+        },
+        "status": "failed",
+        "cpuMsRaw": [],
+        "rafMsRaw": [],
+        "reason": "Límite de 8 s por intento",
+        "framesIncludingWarmup": 8,
+        "stats": null
+      },
+      {
+        "density": "crowded",
+        "mode": "direct",
+        "repeat": 1,
+        "counts": {
+          "participants": 12,
+          "natural": 70,
+          "collision": 10,
+          "longBodies": 3,
+          "bodyPoints": 456,
+          "valueLabels": 10,
+          "playerLabels": 12
+        },
+        "status": "failed",
+        "cpuMsRaw": [],
+        "rafMsRaw": [],
+        "reason": "Límite de 8 s por intento",
+        "framesIncludingWarmup": 8,
+        "stats": null
+      },
+      {
+        "density": "crowded",
+        "mode": "cached",
+        "repeat": 1,
+        "counts": {
+          "participants": 12,
+          "natural": 70,
+          "collision": 10,
+          "longBodies": 3,
+          "bodyPoints": 456,
+          "valueLabels": 10,
+          "playerLabels": 12
+        },
+        "status": "failed",
+        "cpuMsRaw": [],
+        "rafMsRaw": [],
+        "reason": "Límite de 8 s por intento",
+        "framesIncludingWarmup": 8,
+        "stats": null
+      },
+      {
+        "density": "crowded",
+        "mode": "direct",
+        "repeat": 2,
+        "counts": {
+          "participants": 12,
+          "natural": 70,
+          "collision": 10,
+          "longBodies": 3,
+          "bodyPoints": 456,
+          "valueLabels": 10,
+          "playerLabels": 12
+        },
+        "status": "failed",
+        "cpuMsRaw": [],
+        "rafMsRaw": [],
+        "reason": "Límite de 8 s por intento",
+        "framesIncludingWarmup": 8,
+        "stats": null
+      },
+      {
+        "density": "crowded",
+        "mode": "cached",
+        "repeat": 2,
+        "counts": {
+          "participants": 12,
+          "natural": 70,
+          "collision": 10,
+          "longBodies": 3,
+          "bodyPoints": 456,
+          "valueLabels": 10,
+          "playerLabels": 12
+        },
+        "status": "failed",
+        "cpuMsRaw": [],
+        "rafMsRaw": [],
+        "reason": "Límite de 8 s por intento",
+        "framesIncludingWarmup": 8,
+        "stats": null
+      },
+      {
+        "density": "crowded",
+        "mode": "geometry",
+        "repeat": 2,
+        "counts": {
+          "participants": 12,
+          "natural": 70,
+          "collision": 10,
+          "longBodies": 3,
+          "bodyPoints": 456,
+          "valueLabels": 10,
+          "playerLabels": 12
+        },
+        "status": "failed",
+        "cpuMsRaw": [],
+        "rafMsRaw": [],
+        "reason": "Límite de 8 s por intento",
+        "framesIncludingWarmup": 8,
+        "stats": null
+      },
+      {
+        "density": "crowded",
+        "mode": "cached",
+        "repeat": 3,
+        "counts": {
+          "participants": 12,
+          "natural": 70,
+          "collision": 10,
+          "longBodies": 3,
+          "bodyPoints": 456,
+          "valueLabels": 10,
+          "playerLabels": 12
+        },
+        "status": "failed",
+        "cpuMsRaw": [],
+        "rafMsRaw": [],
+        "reason": "Límite de 8 s por intento",
+        "framesIncludingWarmup": 8,
+        "stats": null
+      },
+      {
+        "density": "crowded",
+        "mode": "geometry",
+        "repeat": 3,
+        "counts": {
+          "participants": 12,
+          "natural": 70,
+          "collision": 10,
+          "longBodies": 3,
+          "bodyPoints": 456,
+          "valueLabels": 10,
+          "playerLabels": 12
+        },
+        "status": "failed",
+        "cpuMsRaw": [],
+        "rafMsRaw": [],
+        "reason": "Límite de 8 s por intento",
+        "framesIncludingWarmup": 7,
+        "stats": null
+      },
+      {
+        "density": "crowded",
+        "mode": "direct",
+        "repeat": 3,
+        "counts": {
+          "participants": 12,
+          "natural": 70,
+          "collision": 10,
+          "longBodies": 3,
+          "bodyPoints": 456,
+          "valueLabels": 10,
+          "playerLabels": 12
+        },
+        "status": "failed",
+        "cpuMsRaw": [],
+        "rafMsRaw": [],
+        "reason": "Límite de 8 s por intento",
+        "framesIncludingWarmup": 8,
+        "stats": null
+      }
+    ],
+    "finishedAt": "2026-11-05T15:40:36.597Z",
+    "stopReason": null
+  },
+  "presentedStatus": "Comparación terminada: 18 intentos; 18 incompletos o fallidos.",
+  "renderedRows": 18,
+  "pageErrors": [],
+  "finishedAt": "2026-11-05T15:40:36.867Z"
+}

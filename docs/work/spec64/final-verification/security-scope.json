@@ -1,0 +1,7 @@
+{
+  "candidate": "026384ac9d3b4f6a10f58341c05d662f869e39da",
+  "changedFiles": 556,
+  "scopeExceptions": [],
+  "credentialPatternFindings": [],
+  "limits": "Pattern scan plus manual source/boundary review; no comprehensive dependency or deployed security audit. No dependency changes. Fixed local render-lab fetches/blob exports and constant room markup are intentional; synthetic form values use text/DOM and are not sent or stored."
+}

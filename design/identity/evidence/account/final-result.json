@@ -1,0 +1,17 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "test:e2e",
+    "--",
+    "test/e2e/identity_account.spec.ts",
+    "test/e2e/identity_catalog.spec.ts",
+    "test/e2e/identity_future_catalog.spec.ts",
+    "--project=chromium",
+    "--timeout=60000",
+    "--output=tmp/spec64-70-final-green-output"
+  ],
+  "exit": 0,
+  "elapsed": 338.50521063804626,
+  "utc": "2026-11-05T16:54:42Z"
+}

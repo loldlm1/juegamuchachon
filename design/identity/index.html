@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es-VE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d25">
+  <title>Juegamuchachón · Juegos</title>
+  <link rel="icon" href="./exports/compact-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./catalog.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar a los juegos</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#juegos" aria-label="Juegamuchachón, volver a juegos"><img src="./exports/wordmark.svg" width="280" height="68" alt="Juegamuchachón"></a>
+      <nav aria-label="Navegación principal">
+        <a class="nav-link current" href="#juegos" aria-current="page">Juegos</a>
+        <button class="nav-link" type="button" data-action="ranking">Ranking</button>
+        <button class="nav-link" type="button" data-action="chapitas">Chapitas</button>
+      </nav>
+      <button class="account-button" id="account-button" type="button" data-action="account">Entrar <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <main id="main" class="page" tabindex="-1">
+    <aside class="notice" id="account-notice" role="status" aria-label="Estado de la cuenta" hidden><span aria-hidden="true">ⓘ</span><p>Confirma tu correo para competir. Mientras tanto, puedes explorar y practicar.</p></aside>
+    <section id="catalog-view" aria-labelledby="catalog-title">
+      <div class="welcome">
+        <div><p class="eyebrow">TU RATO DE JUEGO EMPIEZA AQUÍ</p><h1 id="catalog-title">¿A qué jugamos?</h1><p id="welcome-copy">Una partidita, un buen reto y ganas de pasarla bien.</p></div>
+        <img class="mascot" src="./exports/mascot.webp" width="160" height="160" alt="Nuestra mascota: un control sonriente con gorra tricolor venezolana">
+      </div>
+      <div class="catalog-toolbar"><h2>Los juegos</h2><span class="quiet-label">A tu ritmo. A tu manera.</span></div>
+      <p class="notice catalog-feedback" id="catalog-feedback" role="status" aria-label="Estado del catálogo" hidden></p>
+      <div id="games-grid" class="games-grid">
+        <article class="featured-game" aria-labelledby="game-title">
+          <div class="game-art"><img src="./exports/culebreo-cover.webp" width="960" height="640" alt="Una serpiente azul y violeta recorre una arena de neón"><span class="art-label">ARENA DE SERPIENTES</span></div>
+          <div class="game-info"><span class="availability"><span aria-hidden="true">●</span> <span id="availability-text">Para jugar</span></span><h3 id="game-title">Culebreo<span class="title-dot" aria-hidden="true">.</span></h3><p id="game-description">Muévete con maña, recoge comida y encuentra tu espacio en la arena.</p><ul class="game-tags" aria-label="Modalidades"><li>Práctica a solas</li><li>Competencia por salas</li></ul><div class="game-actions"><button class="button primary" id="view-game" type="button">Ver juego <span aria-hidden="true">→</span></button><button class="button secondary" type="button" data-action="practice">A practicar</button></div><p class="small-copy">Prueba tus reflejos antes de buscar sala.</p></div>
+        </article>
+        <article class="future-game future-corredera" aria-labelledby="corredera-title">
+          <picture class="future-art"><source media="(max-width: 760px)" srcset="./exports/corredera-cover-small.webp"><img src="./exports/corredera-cover.webp" width="1120" height="630" alt="Un personaje coral y dorado avanza entre formas azules; ilustración conceptual de Corredera"></picture>
+          <div class="future-info"><span class="concept-label"><span aria-hidden="true">◷</span> En proyecto</span><p class="concept-genre">Carreras de obstáculos</p><h3 id="corredera-title"><img src="./exports/corredera-title.svg" width="490" height="132" alt="Corredera"></h3><p data-future-description="corredera">Una propuesta con ganas de carrera. Todavía estamos dándole forma.</p><div class="future-actions"><a class="button secondary" href="#corredera" aria-label="Ver propuesta de Corredera">Ver propuesta <span aria-hidden="true">→</span></a><button class="unavailable-button" type="button" aria-label="Aún no disponible" disabled>Aún no disponible</button></div></div>
+        </article>
+        <article class="future-game future-pinta" aria-labelledby="pinta-title">
+          <picture class="future-art"><source media="(max-width: 760px)" srcset="./exports/pinta-la-zona-cover-small.webp"><img src="./exports/pinta-la-zona-cover.webp" width="1120" height="630" alt="Un personaje turquesa entre regiones abstractas de colores; ilustración conceptual de Pinta la Zona"></picture>
+          <div class="future-info"><span class="concept-label"><span aria-hidden="true">◷</span> En proyecto</span><p class="concept-genre">Captura de territorio</p><h3 id="pinta-title"><img src="./exports/pinta-la-zona-title.svg" width="627" height="132" alt="Pinta la Zona"></h3><p data-future-description="pinta-la-zona">Una propuesta para darle color al encuentro. Por ahora, sigue en proyecto.</p><div class="future-actions"><a class="button secondary" href="#pinta-la-zona" aria-label="Ver propuesta de Pinta la Zona">Ver propuesta <span aria-hidden="true">→</span></a><button class="unavailable-button" type="button" aria-label="Aún no disponible" disabled>Aún no disponible</button></div></div>
+        </article>
+      </div>
+      <div class="catalog-message" id="catalog-message" hidden><span class="message-icon" id="message-icon" aria-hidden="true">⌕</span><h2 id="message-title"></h2><p id="message-copy"></p><button class="button primary" id="catalog-recovery" type="button">Ver todos los juegos</button></div>
+    </section>
+    <section id="game-view" aria-labelledby="detail-title" hidden>
+      <button class="back-button" id="back-to-games" type="button"><span aria-hidden="true">←</span> Volver a juegos</button>
+      <div class="detail-layout"><div class="detail-art"><img src="./exports/culebreo-cover.webp" width="960" height="640" alt="Serpiente de Culebreo en una arena de neón"></div><div class="detail-copy"><p class="eyebrow">ARENA DE SERPIENTES</p><h1 id="detail-title" tabindex="-1">Culebreo</h1><p>Un poquito de maña, otro de reflejos. Recoge comida, crece y cuida por dónde pasas.</p><div class="detail-modes"><h2>A tu ritmo</h2><p>Práctica es a solas, en tu navegador, con bots. Inicia sesión; no necesitas confirmar el correo. Sin entrada, premios ni cambios en tus chapitas o ranking.</p><button class="button secondary" type="button" data-action="practice">A practicar</button><h2>Con la gente</h2><p>Primero eliges una sala y revisas sus condiciones. Ver salas no reserva tu lugar ni una entrada.</p><button class="button primary" type="button" data-action="rooms">Ver salas para jugar <span aria-hidden="true">→</span></button></div><p id="detail-unavailable" class="notice" hidden>Por ahora Culebreo no está disponible. Puedes volver al catálogo.</p></div></div>
+    </section>
+    <section id="future-view" aria-labelledby="future-detail-title" hidden>
+      <button class="back-button" id="future-back" type="button"><span aria-hidden="true">←</span> Volver a juegos</button>
+      <div class="future-detail-layout"><picture class="future-detail-art"><source id="future-cover-small" media="(max-width: 760px)" srcset="./exports/corredera-cover-small.webp"><img id="future-cover" src="./exports/corredera-cover.webp" width="1120" height="630" alt="Ilustración conceptual de Corredera"></picture><div class="future-detail-copy"><p class="concept-label"><span aria-hidden="true">◷</span> En proyecto</p><p id="future-genre" class="concept-genre"></p><h1 id="future-detail-title" tabindex="-1"></h1><p id="future-description"></p><p id="future-status" class="future-status" role="status"><span aria-hidden="true">◷</span> Aún no disponible. Esta propuesta todavía se está preparando.</p><p class="future-art-note">Esta es una ilustración de la propuesta. Los detalles del juego quedan por definir.</p><p id="future-next-copy"></p><a class="button primary" id="future-culebreo-link" href="#culebreo">Ver Culebreo <span aria-hidden="true">→</span></a></div></div>
+    </section>
+    <div class="play-note"><span aria-hidden="true">✦</span><p>Por aquí jugamos con <strong>chapitas de prueba</strong>: gratis, simuladas y sin valor monetario. No se canjean ni se convierten en dinero.</p></div>
+  </main>
+  <footer class="site-footer"><span>Juega. Comparte. Pásala bien.</span><span>Hecho para encontrarnos jugando.</span></footer>
+  <aside class="review-tools" aria-label="Herramientas de revisión">
+    <p class="review-entry"><a href="./review.html">Revisar paquete visual</a></p>
+    <details><summary>Revisar estados</summary><div class="review-body"><p><strong>Muestra local de diseño.</strong> Datos de ejemplo; ninguna acción crea cuentas, envía correos, reserva entradas o inicia partidas.</p><div class="review-fields"><label>Cuenta de muestra<select id="account-state"><option value="signed-out">Sin sesión</option><option value="signed-in">Con sesión · correo confirmado</option><option value="unverified">Con sesión · correo sin confirmar</option></select></label><label>Catálogo de muestra<select id="catalog-state"><option value="available">Disponible</option><option value="empty">Vacío</option><option value="unavailable">No disponible</option><option value="error">Error</option><option value="loading">Cargando · muestra fija</option><option value="partial">Contenido parcial</option><option value="success">Recuperado</option></select></label><label class="checkbox-label"><input id="long-content" type="checkbox">Texto largo</label></div></div></details>
+  </aside>
+  <dialog id="local-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-copy"><p class="eyebrow">VISTA PREVIA LOCAL</p><h2 id="dialog-title" tabindex="-1"></h2><p id="dialog-copy"></p><p class="preview-note">Esta vista previa muestra la propuesta. No inicia partidas ni operaciones.</p><button class="button primary" id="dialog-close" type="button">Cerrar</button></dialog>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "reviewCandidate": "282563d72c53180b59b1da9b92006592cc2848ca",
+  "runtimeCandidate": "f1f5310dc28ad8a98c310370221fd5e420dc3851",
+  "assetsVerified": 39,
+  "assetMetadataAndApproval": "39/39 identical to integration baseline ab4af210",
+  "approvalCounts": {
+    "reference-or-third-party-source-not-artwork-approval": 7,
+    "initial-baseline-owner-accepted": 12,
+    "initial-culebreo-game-sample-owner-accepted-2026-11-05": 8,
+    "pending-owner-review-concept-only": 12
+  },
+  "localReferencesChecked": 310,
+  "missingReferences": [],
+  "skillReferencesVerified": 10,
+  "relocatedTrackedFilesCompared": 1353,
+  "relocatedDifferentFiles": [],
+  "relocatedIgnoredInputsAbsent": [
+    ".envrc",
+    ".env",
+    "node_modules"
+  ],
+  "retainedFontFilesAndNotices": [
+    "Montserrat-wght.ttf",
+    "montserrat.woff2",
+    "OFL.txt",
+    "SOURCE.json",
+    "METADATA.pb"
+  ]
+}

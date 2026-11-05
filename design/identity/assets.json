@@ -1,0 +1,842 @@
+{
+  "schemaVersion": 1,
+  "designVersion": "0.1.0",
+  "ticket": 65,
+  "status": "design-0.1.0-owner-accepted-see-per-asset-and-target-status",
+  "assetRoot": "design/identity",
+  "generatedOn": "2026-11-05",
+  "sourcePolicy": "Detailed raster masters are distinct from optimized exports. SVG paths/shapes are editable vectors; live-text source requires bundled Montserrat installed. Runtime assets are all local.",
+  "assets": [
+    {
+      "path": "references/platform-board.png",
+      "role": "owner-reference",
+      "purpose": "Strongest platform identity reference, unchanged portable copy",
+      "format": "PNG",
+      "bytes": 2201241,
+      "sha256": "226474c4ce7291f54658f4ef3e077f8aa53d31f6b3451e4be69a0996bc863e75",
+      "source": null,
+      "provenance": "Owner-supplied reference; rights not independently established",
+      "approval": "reference-or-third-party-source-not-artwork-approval",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB"
+    },
+    {
+      "path": "references/neon-game-board.png",
+      "role": "owner-reference",
+      "purpose": "Strongest Culebreo art reference, unchanged portable copy",
+      "format": "PNG",
+      "bytes": 2447167,
+      "sha256": "b7703887ff47eab4b0684dd10af136040652db6ba31cf73d0a56449981b250c7",
+      "source": null,
+      "provenance": "Owner-supplied reference; rights not independently established",
+      "approval": "reference-or-third-party-source-not-artwork-approval",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB"
+    },
+    {
+      "path": "masters/mascot-master-v2.png",
+      "role": "raster-master",
+      "purpose": "Corrected eight-star controller master; alpha retained",
+      "format": "PNG",
+      "bytes": 1475026,
+      "sha256": "c0585b7c173e2c4a228bd3fde5be160cf97a3d8de7b5090e481c4a679dc1e556",
+      "source": null,
+      "provenance": "Native hosted generated artwork; initial baseline owner accepted 2026-11-05",
+      "approval": "initial-baseline-owner-accepted",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "path": "masters/culebreo-cover-master-v1.png",
+      "role": "raster-master",
+      "purpose": "Text-free Culebreo wide catalog cover master",
+      "format": "PNG",
+      "bytes": 1578997,
+      "sha256": "35ae94977cdcc557cf9fc52f9bd2c69a5371973f92799d2c540259eb22f85dd4",
+      "source": null,
+      "provenance": "Native hosted generated artwork; initial baseline owner accepted 2026-11-05",
+      "approval": "initial-baseline-owner-accepted",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "masters/wordmark-text.svg",
+      "role": "editable-live-text-source",
+      "purpose": "Change lettering using installed bundled Montserrat, then regenerate/outline for standalone use",
+      "format": "SVG",
+      "bytes": 656,
+      "sha256": "203a7f799efd8b938a390d2d31f2732ef500ed64801c0e6114fc8f2f3fb3f531",
+      "source": "fonts/Montserrat-wght.ttf",
+      "provenance": "Locally composed brand vector with Montserrat glyphs under OFL",
+      "approval": "initial-baseline-owner-accepted",
+      "viewBox": "0 0 726 117",
+      "hasEmbeddedRaster": false
+    },
+    {
+      "path": "masters/wordmark-outlined.svg",
+      "role": "editable-vector-master",
+      "purpose": "Per-glyph outlined paths plus separate underline strokes; self-contained",
+      "format": "SVG",
+      "bytes": 7438,
+      "sha256": "adf86417bd6df3d75cadd776a889402b7450d97b6a090255afd17e4e39cdd1af",
+      "source": "fonts/Montserrat-wght.ttf",
+      "provenance": "Locally composed brand vector with Montserrat glyphs under OFL",
+      "approval": "initial-baseline-owner-accepted",
+      "viewBox": "0 0 726 117",
+      "hasEmbeddedRaster": false
+    },
+    {
+      "path": "masters/compact-mark.svg",
+      "role": "editable-vector-master",
+      "purpose": "Geometric compact J mark; editable shapes and outlined glyph",
+      "format": "SVG",
+      "bytes": 1023,
+      "sha256": "080952fce6865b34b7658826527e6213f25866ad3a0f8e141bd08973d773debf",
+      "source": "fonts/Montserrat-wght.ttf",
+      "provenance": "Locally composed brand vector with Montserrat glyph under OFL",
+      "approval": "initial-baseline-owner-accepted",
+      "viewBox": "0 0 64 64",
+      "hasEmbeddedRaster": false
+    },
+    {
+      "path": "exports/mascot.webp",
+      "role": "display-export",
+      "purpose": "Welcome artwork at up to 320 CSS px, 640 px source for 2× display",
+      "format": "WEBP",
+      "bytes": 33142,
+      "sha256": "97e612386e0fcd7c40d8bd08c7036dd3cf7cff8fb585dc1e6b17cf5e0bfc79c0",
+      "source": "masters/mascot-master-v2.png",
+      "provenance": "Same generated master; no new pose or variant",
+      "approval": "initial-baseline-owner-accepted",
+      "width": 640,
+      "height": 427,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "exports/mascot-small.webp",
+      "role": "display-export",
+      "purpose": "Small illustration proof/export at 80–160 CSS px",
+      "format": "WEBP",
+      "bytes": 5886,
+      "sha256": "13f1200a9af54863ee1aa4a5cc2f297c243d1e93a992d3fed0c75f2af1241178",
+      "source": "masters/mascot-master-v2.png",
+      "provenance": "Same generated master; no new pose or variant",
+      "approval": "initial-baseline-owner-accepted",
+      "width": 160,
+      "height": 107,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "exports/culebreo-cover.webp",
+      "role": "display-export",
+      "purpose": "Wide desktop catalog cover at up to 560 CSS px for 2× display",
+      "format": "WEBP",
+      "bytes": 57298,
+      "sha256": "82ecd0bf0cc1fc28c5c43549c10897a0709e4098b3cc8f55de44206a135a2c6c",
+      "source": "masters/culebreo-cover-master-v1.png",
+      "provenance": "Same generated cover master",
+      "approval": "initial-baseline-owner-accepted",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGB"
+    },
+    {
+      "path": "exports/culebreo-cover-small.webp",
+      "role": "display-export",
+      "purpose": "Mobile catalog cover at up to 320 CSS px for 2× display",
+      "format": "WEBP",
+      "bytes": 26386,
+      "sha256": "0f9c7e069e91d15f5323b8accc1250ce966d291cbc1d6e5cf761cc335e796b5c",
+      "source": "masters/culebreo-cover-master-v1.png",
+      "provenance": "Same generated cover master",
+      "approval": "initial-baseline-owner-accepted",
+      "width": 640,
+      "height": 360,
+      "mode": "RGB"
+    },
+    {
+      "path": "exports/wordmark.svg",
+      "role": "display-export",
+      "purpose": "Self-contained navigation/header wordmark, outlined and truly vector",
+      "format": "SVG",
+      "bytes": 7438,
+      "sha256": "adf86417bd6df3d75cadd776a889402b7450d97b6a090255afd17e4e39cdd1af",
+      "source": "masters/wordmark-outlined.svg",
+      "provenance": "Locally composed candidate brand vector",
+      "approval": "initial-baseline-owner-accepted",
+      "viewBox": "0 0 726 117",
+      "hasEmbeddedRaster": false
+    },
+    {
+      "path": "exports/compact-mark.svg",
+      "role": "display-export",
+      "purpose": "Compact identity at 32/64 px",
+      "format": "SVG",
+      "bytes": 1023,
+      "sha256": "080952fce6865b34b7658826527e6213f25866ad3a0f8e141bd08973d773debf",
+      "source": "masters/compact-mark.svg",
+      "provenance": "Locally composed candidate brand vector",
+      "approval": "initial-baseline-owner-accepted",
+      "viewBox": "0 0 64 64",
+      "hasEmbeddedRaster": false
+    },
+    {
+      "path": "exports/favicon.svg",
+      "role": "display-export",
+      "purpose": "Favicon/identity at 16/32 px",
+      "format": "SVG",
+      "bytes": 1023,
+      "sha256": "080952fce6865b34b7658826527e6213f25866ad3a0f8e141bd08973d773debf",
+      "source": "masters/compact-mark.svg",
+      "provenance": "Locally composed candidate brand vector",
+      "approval": "initial-baseline-owner-accepted",
+      "viewBox": "0 0 64 64",
+      "hasEmbeddedRaster": false
+    },
+    {
+      "path": "fonts/Montserrat-wght.ttf",
+      "role": "font-master",
+      "purpose": "Full original upstream upright variable font, weights 100–900",
+      "format": "TTF",
+      "bytes": 744936,
+      "sha256": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "source": null,
+      "provenance": "SIL Open Font License 1.1; fonts/OFL.txt",
+      "approval": "reference-or-third-party-source-not-artwork-approval"
+    },
+    {
+      "path": "fonts/montserrat.woff2",
+      "role": "font-display-export",
+      "purpose": "Local upright variable Latin/Latin-ext subset, weights 100–900",
+      "format": "WOFF2",
+      "bytes": 61764,
+      "sha256": "5992fdacdd745edc93d48a89bdeb5de0e68100fc85f5b0da73563e0dbcf5c87d",
+      "source": "fonts/Montserrat-wght.ttf",
+      "provenance": "SIL Open Font License 1.1; fonts/OFL.txt",
+      "approval": "reference-or-third-party-source-not-artwork-approval"
+    },
+    {
+      "path": "fonts/OFL.txt",
+      "role": "license",
+      "purpose": "Complete actual upstream redistribution notice",
+      "format": "TXT",
+      "bytes": 4399,
+      "sha256": "fa036c290600f85c9c7747dbd2bd3ac26d28de0ac0582ff9320c53161765e19b",
+      "source": null,
+      "provenance": "SIL Open Font License 1.1; complete upstream words/lines, trailing whitespace normalized; both hashes in fonts/SOURCE.json",
+      "approval": "reference-or-third-party-source-not-artwork-approval"
+    },
+    {
+      "path": "fonts/METADATA.pb",
+      "role": "font-provenance",
+      "purpose": "Official upstream metadata retained with source font",
+      "format": "PB",
+      "bytes": 6727,
+      "sha256": "c48dbcaee013b8f6a33e7e6a79191adbf098a36839367d9750598594ff664e5f",
+      "source": null,
+      "provenance": "Google Fonts metadata",
+      "approval": "reference-or-third-party-source-not-artwork-approval"
+    },
+    {
+      "path": "fonts/SOURCE.json",
+      "role": "font-provenance",
+      "purpose": "Resolved repository revision/source relationship",
+      "format": "JSON",
+      "bytes": 1529,
+      "sha256": "586738041adbca6ab6d2588658f37f23392b054fb83eabec225b0c61e6c37218",
+      "source": null,
+      "provenance": "Local factual provenance record",
+      "approval": "reference-or-third-party-source-not-artwork-approval"
+    },
+    {
+      "ticket": 66,
+      "path": "masters/culebreo-head-focused-v1.png",
+      "role": "raster-master",
+      "purpose": "Focused expressive gameplay head, derived from accepted Culebreo cover",
+      "format": "PNG",
+      "bytes": 1217715,
+      "sha256": "9c5df3eaa1b768ac4f5cfe379e2f319e1766593dadf74b236d0977ce3af8dda5",
+      "source": "masters/culebreo-cover-master-v1.png",
+      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "ticket": 66,
+      "path": "masters/culebreo-head-relaxed-v1.png",
+      "role": "raster-master",
+      "purpose": "Same gameplay head, relaxed facial expression",
+      "format": "PNG",
+      "bytes": 1211036,
+      "sha256": "d2669214a80b4500007f3bec23e1079fbef40b7cfd81e2bac41bfae9f4962852",
+      "source": "masters/culebreo-head-focused-v1.png",
+      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "ticket": 66,
+      "path": "masters/culebreo-elements.svg",
+      "role": "editable-vector-master",
+      "purpose": "Original editable bodies, food and current-state signal geometry",
+      "format": "SVG",
+      "bytes": 2423,
+      "sha256": "605871f916ac63fef329229253ed3836d7c704e3dd739fd20f97a6358fc439f1",
+      "source": null,
+      "provenance": "Locally authored editable SVG geometry",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
+      "viewBox": "0 0 440 180",
+      "hasEmbeddedRaster": false
+    },
+    {
+      "ticket": 66,
+      "path": "exports/culebreo-elements.svg",
+      "role": "display-export",
+      "purpose": "Self-contained SVG symbol sheet and actual-size proof",
+      "format": "SVG",
+      "bytes": 2423,
+      "sha256": "605871f916ac63fef329229253ed3836d7c704e3dd739fd20f97a6358fc439f1",
+      "source": "masters/culebreo-elements.svg",
+      "provenance": "Locally authored editable SVG geometry",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
+      "viewBox": "0 0 440 180",
+      "hasEmbeddedRaster": false
+    },
+    {
+      "ticket": 66,
+      "path": "exports/culebreo-head-focused.webp",
+      "role": "display-export",
+      "purpose": "Focused head frame at 96×64 CSSpx; 2× source",
+      "format": "WEBP",
+      "bytes": 4592,
+      "sha256": "0259ab3ce50ee345a3e7aea54e46d55e4bca53e8618efe23381e9737308719e8",
+      "source": "masters/culebreo-head-focused-v1.png",
+      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
+      "width": 192,
+      "height": 128,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "ticket": 66,
+      "path": "exports/culebreo-head-focused-small.webp",
+      "role": "display-export",
+      "purpose": "Focused head frame at 48×32 CSSpx; 2× source",
+      "format": "WEBP",
+      "bytes": 2026,
+      "sha256": "dc14f85cc64eee52679b8bf0c3ace4572ff4d4cb53de79c5e0ca348cd8c1b8de",
+      "source": "masters/culebreo-head-focused-v1.png",
+      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
+      "width": 96,
+      "height": 64,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "ticket": 66,
+      "path": "exports/culebreo-head-relaxed.webp",
+      "role": "display-export",
+      "purpose": "Relaxed head frame at 96×64 CSSpx; 2× source",
+      "format": "WEBP",
+      "bytes": 4514,
+      "sha256": "6bd66c6e19cac00d499375efd83a08081b82f37b7b30e3969aa17cfca11d1140",
+      "source": "masters/culebreo-head-relaxed-v1.png",
+      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
+      "width": 192,
+      "height": 128,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "ticket": 66,
+      "path": "exports/culebreo-head-relaxed-small.webp",
+      "role": "display-export",
+      "purpose": "Relaxed head frame at 48×32 CSSpx; 2× source",
+      "format": "WEBP",
+      "bytes": 1922,
+      "sha256": "9b30808a2394931e4b79b0e8f479920171de5c52595e2d44fa54ba37a3b97021",
+      "source": "masters/culebreo-head-relaxed-v1.png",
+      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
+      "width": 96,
+      "height": 64,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "masters/corredera-cover-master-v1.png",
+      "ticket": 72,
+      "role": "raster-master",
+      "purpose": "Corredera: Native generated text-free opaque concept illustration master",
+      "format": "PNG",
+      "bytes": 1827714,
+      "sha256": "fcd177144b8c7f676070e9a8b83c1fdcf900efa0110c7f082d508d7b85b5537c",
+      "source": null,
+      "provenance": "Native image_gen__imagegen; owner boards visually consulted, not attached to these calls",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alpha": "opaque; no cutout/transparency intended"
+    },
+    {
+      "path": "exports/corredera-cover.webp",
+      "ticket": 72,
+      "role": "display-export",
+      "purpose": "Corredera: Large1120px cover for approximately560–600CSSpx cards/details (roughly2×)",
+      "format": "WEBP",
+      "bytes": 63762,
+      "sha256": "ebd576fa5b178c4b3e4b7a8b5f157da889b2cdc8906b2e050d233aff8a2f93d9",
+      "source": "masters/corredera-cover-master-v1.png",
+      "provenance": "Native image_gen__imagegen; owner boards visually consulted, not attached to these calls",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGB",
+      "alpha": "opaque; no cutout/transparency intended"
+    },
+    {
+      "path": "exports/corredera-cover-small.webp",
+      "ticket": 72,
+      "role": "display-export",
+      "purpose": "Corredera: Small cover at up to320CSSpx/2×",
+      "format": "WEBP",
+      "bytes": 28078,
+      "sha256": "301b94b19109fafec3eb755d99611212f2de2834ad629a02ad7675f96520f1b8",
+      "source": "masters/corredera-cover-master-v1.png",
+      "provenance": "Native image_gen__imagegen; owner boards visually consulted, not attached to these calls",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "width": 640,
+      "height": 360,
+      "mode": "RGB",
+      "alpha": "opaque; no cutout/transparency intended"
+    },
+    {
+      "path": "masters/corredera-title-text.svg",
+      "ticket": 72,
+      "role": "live-text-vector-source",
+      "purpose": "Corredera: Live editable exact title; install retained Montserrat before editing",
+      "format": "SVG",
+      "bytes": 493,
+      "sha256": "77b529c3e60ee075e13505c02586467bb816e3779143b972da5f18a1acc8b3b6",
+      "source": "fonts/Montserrat-wght.ttf",
+      "provenance": "Original local geometry and retained Montserrat Black900; no raster wrapper",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "viewBox": "0 0 490 132",
+      "exactTitle": "Corredera"
+    },
+    {
+      "path": "masters/corredera-title-outlined.svg",
+      "ticket": 72,
+      "role": "editable-vector-source",
+      "purpose": "Corredera: Editable per-glyph path title with separate simple underline path",
+      "format": "SVG",
+      "bytes": 4588,
+      "sha256": "f25c54b8c739c025e925d1b42517b354b75efff338fd9999ab8d7331d4e8a570",
+      "source": "masters/corredera-title-text.svg",
+      "provenance": "Original local geometry and retained Montserrat Black900; no raster wrapper",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "viewBox": "0 0 490 132",
+      "exactTitle": "Corredera"
+    },
+    {
+      "path": "exports/corredera-title.svg",
+      "ticket": 72,
+      "role": "display-export",
+      "purpose": "Corredera: Self-contained outlined title; no runtime font inside SVG",
+      "format": "SVG",
+      "bytes": 4588,
+      "sha256": "f25c54b8c739c025e925d1b42517b354b75efff338fd9999ab8d7331d4e8a570",
+      "source": "masters/corredera-title-outlined.svg",
+      "provenance": "Original local geometry and retained Montserrat Black900; no raster wrapper",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "viewBox": "0 0 490 132",
+      "exactTitle": "Corredera"
+    },
+    {
+      "path": "masters/pinta-la-zona-cover-master-v1.png",
+      "ticket": 72,
+      "role": "raster-master",
+      "purpose": "Pinta la Zona: Native generated text-free opaque concept illustration master",
+      "format": "PNG",
+      "bytes": 2133790,
+      "sha256": "88a6fe3abeeef7444c8bfce27627a1ed9096d726c88b6c68c118f5c69f24a6a9",
+      "source": null,
+      "provenance": "Native image_gen__imagegen; owner boards visually consulted, not attached to these calls",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alpha": "opaque; no cutout/transparency intended"
+    },
+    {
+      "path": "exports/pinta-la-zona-cover.webp",
+      "ticket": 72,
+      "role": "display-export",
+      "purpose": "Pinta la Zona: Large1120px cover for approximately560–600CSSpx cards/details (roughly2×)",
+      "format": "WEBP",
+      "bytes": 95342,
+      "sha256": "48e922dce4db8d6d3e38344c9c977bdfc27e9e1e23934de82d5aadc466c9bf4e",
+      "source": "masters/pinta-la-zona-cover-master-v1.png",
+      "provenance": "Native image_gen__imagegen; owner boards visually consulted, not attached to these calls",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGB",
+      "alpha": "opaque; no cutout/transparency intended"
+    },
+    {
+      "path": "exports/pinta-la-zona-cover-small.webp",
+      "ticket": 72,
+      "role": "display-export",
+      "purpose": "Pinta la Zona: Small cover at up to320CSSpx/2×",
+      "format": "WEBP",
+      "bytes": 36866,
+      "sha256": "9f1a738864b058f33cc174ccde521d05de0aa48f77c8d5b324734c6551ce3228",
+      "source": "masters/pinta-la-zona-cover-master-v1.png",
+      "provenance": "Native image_gen__imagegen; owner boards visually consulted, not attached to these calls",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "width": 640,
+      "height": 360,
+      "mode": "RGB",
+      "alpha": "opaque; no cutout/transparency intended"
+    },
+    {
+      "path": "masters/pinta-la-zona-title-text.svg",
+      "ticket": 72,
+      "role": "live-text-vector-source",
+      "purpose": "Pinta la Zona: Live editable exact title; install retained Montserrat before editing",
+      "format": "SVG",
+      "bytes": 507,
+      "sha256": "92254c36d67dbb5d928c273e074a8381a254cb16f044e5c35ffc7269a41c1942",
+      "source": "fonts/Montserrat-wght.ttf",
+      "provenance": "Original local geometry and retained Montserrat Black900; no raster wrapper",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "viewBox": "0 0 627 132",
+      "exactTitle": "Pinta la Zona"
+    },
+    {
+      "path": "masters/pinta-la-zona-title-outlined.svg",
+      "ticket": 72,
+      "role": "editable-vector-source",
+      "purpose": "Pinta la Zona: Editable per-glyph path title with separate simple underline path",
+      "format": "SVG",
+      "bytes": 4680,
+      "sha256": "36fc7bee700216733f7e78d5d61d90bcfed5a7b0b959f4b035abfb8e52bff70c",
+      "source": "masters/pinta-la-zona-title-text.svg",
+      "provenance": "Original local geometry and retained Montserrat Black900; no raster wrapper",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "viewBox": "0 0 627 132",
+      "exactTitle": "Pinta la Zona"
+    },
+    {
+      "path": "exports/pinta-la-zona-title.svg",
+      "ticket": 72,
+      "role": "display-export",
+      "purpose": "Pinta la Zona: Self-contained outlined title; no runtime font inside SVG",
+      "format": "SVG",
+      "bytes": 4680,
+      "sha256": "36fc7bee700216733f7e78d5d61d90bcfed5a7b0b959f4b035abfb8e52bff70c",
+      "source": "masters/pinta-la-zona-title-outlined.svg",
+      "provenance": "Original local geometry and retained Montserrat Black900; no raster wrapper",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "viewBox": "0 0 627 132",
+      "exactTitle": "Pinta la Zona"
+    }
+  ],
+  "deferredAssets": [],
+  "regeneration": "python3 design/identity/tools/export-assets.py; update this measured inventory after deliberate source/export changes; #66 head resize and SVG-copy commands in PROVENANCE.md; #72 python3 design/identity/tools/export-future-catalog.py",
+  "approvalEvidence": "../../docs/work/spec-64.md",
+  "ticket67": {
+    "status": "local-design-0.1.0-owner-accepted",
+    "entry": "rooms.html",
+    "styles": [
+      "tokens.css",
+      "styles.css",
+      "rooms.css"
+    ],
+    "behavior": "rooms.js",
+    "reusedAssets": [
+      "exports/wordmark.svg",
+      "exports/compact-mark.svg",
+      "exports/culebreo-cover-small.webp",
+      "exports/mascot-small.webp",
+      "fonts/montserrat.woff2"
+    ],
+    "newRasterAssets": [],
+    "components": [
+      {
+        "source": "rooms.js",
+        "role": "inline-native-svg",
+        "purpose": "Decorative four-seat room diagram; textual occupancy/status remain authoritative",
+        "viewBox": "0 0 44 44",
+        "hasEmbeddedRaster": false
+      },
+      {
+        "source": "rooms.js",
+        "role": "html-css-component",
+        "purpose": "Numbered participant badge, own-player label and textual connected/ready state"
+      },
+      {
+        "source": "rooms.html",
+        "role": "html-css-component",
+        "purpose": "Available/reserved wallet strip; offer terms, saved gameplay rules disclosure, prize table, reserve action; waiting/countdown/rejoin/release feedback"
+      }
+    ],
+    "artworkApproval": "Reuses owner-accepted #65 cover/mascot/marks without alteration; room composition accepted within local design 0.1.0",
+    "evidence": "../../docs/work/spec64/issue-67.md"
+  },
+  "deliveredExtensions": [
+    {
+      "ticket": 66,
+      "status": "initial-practice-art-and-state-sample-owner-accepted",
+      "entry": "practice.html",
+      "reusablePresentation": "practice-art.js",
+      "evidence": "../../docs/work/spec64/issue-66.md",
+      "approvalCandidate": "7bd5c19e764f20cd776d961c61205f072c708513"
+    },
+    {
+      "ticket": 68,
+      "status": "competitive-presentation-design-0.1.0-owner-accepted",
+      "entry": "competition.html",
+      "evidence": "../../docs/work/spec64/issue-68.md",
+      "resultDestination": "results.html?state=pending; later synthetic saved-result moment, no clock-triggered confirmation or settlement"
+    },
+    {
+      "ticket": 73,
+      "status": "local-lab-verified-target-performance-pending",
+      "entry": "render-lab.html",
+      "reusablePresentation": [
+        "render-model.mjs",
+        "render-lab.js"
+      ],
+      "reusedArt": [
+        "exports/culebreo-head-focused.webp",
+        "exports/culebreo-head-relaxed.webp",
+        "exports/culebreo-elements.svg"
+      ],
+      "evidence": "../../docs/work/spec64/issue-73.md",
+      "protocol": "../../docs/work/spec64/render-lab/protocol.md",
+      "boundary": "Actual isolated headed Opera locally measured; physical SM-T725 Chrome and unspecified phone remain pending. Normal owner profile and whole game not tested; no app/release changes."
+    },
+    {
+      "ticket": 74,
+      "status": "assembled-local-design-0.1.0-owner-accepted-target-acceptance-pending",
+      "entry": "review.html",
+      "skill": "../../.agents/skills/juegamuchachon-identity/SKILL.md",
+      "evidence": "../../docs/work/spec64/issue-74.md",
+      "assetChanges": "None; all39 retained assets byte-identical. Per-asset approvals remain authoritative."
+    }
+  ],
+  "futureCatalog72": {
+    "status": "initial-design-0.1.0-owner-accepted-concepts-only",
+    "scope": "Illustrative unavailable catalog proposals only; no mechanics, maps, avatars or availability/release claims",
+    "provenance": "PROVENANCE.md#ticket-72--future-game-catalog-concepts",
+    "exportRecipe": "python3 design/identity/tools/export-future-catalog.py",
+    "proof": "future-catalog-proof.html",
+    "tickets": [
+      72
+    ]
+  },
+  "ticket68": {
+    "status": "local-design-0.1.0-owner-accepted",
+    "entry": "competition.html",
+    "styles": [
+      "tokens.css",
+      "practice.css",
+      "competition.css"
+    ],
+    "behavior": "competition.js",
+    "reusablePresentation": "practice-art.js",
+    "reusedAssets": [
+      "exports/compact-mark.svg",
+      "exports/culebreo-head-focused.webp",
+      "exports/culebreo-head-relaxed.webp",
+      "exports/culebreo-elements.svg",
+      "fonts/montserrat.woff2"
+    ],
+    "newRasterAssets": [],
+    "components": [
+      {
+        "source": "competition.html",
+        "role": "html-svg-css-composition",
+        "purpose": "Own-follow arena with existing sparse art, own diamond/bands, rival dots/number, food meanings, compact clock/points/effect indicators and safe-area touch controls"
+      },
+      {
+        "source": "competition.js",
+        "role": "bounded-presentation-state",
+        "purpose": "Fixed connecting/active/reconnecting/partial/unavailable/end states; context menu, unsaved existing control arrangements, preserved terminal Escape feedback and local pending-result transition"
+      },
+      {
+        "source": "rooms.js",
+        "role": "local-navigation",
+        "purpose": "Started participant rejoin now navigates to the actual local competition specimen; original provisional dialog retired"
+      }
+    ],
+    "artworkApproval": "Reuses owner-accepted #66 art without alteration; competitive composition accepted within local design 0.1.0; physical/art-performance acceptance pending",
+    "evidence": "../../docs/work/spec64/issue-68.md"
+  },
+  "ticket69": {
+    "status": "local-design-0.1.0-owner-accepted",
+    "entries": [
+      "results.html",
+      "ranking.html"
+    ],
+    "styles": [
+      "tokens.css",
+      "styles.css",
+      "results.css"
+    ],
+    "behavior": "results.js",
+    "reusedAssets": [
+      "exports/wordmark.svg",
+      "exports/compact-mark.svg",
+      "exports/mascot-small.webp",
+      "fonts/montserrat.woff2"
+    ],
+    "newRasterAssets": [],
+    "newVectorAssets": [],
+    "components": [
+      {
+        "source": "results.html",
+        "role": "html-css-component",
+        "purpose": "Entry/prize/net/refund receipt, full standings, pending/review feedback and long-form disclosure"
+      },
+      {
+        "source": "ranking.html",
+        "role": "html-css-component",
+        "purpose": "Period controls, ranking table, own position, empty/partial/recovered data feedback and prose"
+      }
+    ],
+    "artworkApproval": "Reuses accepted65 assets unchanged; data compositions accepted within local design 0.1.0",
+    "evidence": "../../docs/work/spec64/issue-69.md"
+  },
+  "ticket70": {
+    "status": "local-design-0.1.0-owner-accepted",
+    "entry": "account.html",
+    "styles": [
+      "tokens.css",
+      "styles.css",
+      "account.css"
+    ],
+    "behavior": "account.js",
+    "reusedAssets": [
+      "exports/wordmark.svg",
+      "exports/compact-mark.svg",
+      "exports/mascot-small.webp",
+      "fonts/montserrat.woff2"
+    ],
+    "newRasterAssets": [],
+    "components": [
+      {
+        "source": "account.html",
+        "role": "html-css-form-family",
+        "purpose": "Registration, login, verification/resend, recovery/reset, account settings and incomplete username; one terms checkbox and distinct accepted/latest terms metadata"
+      },
+      {
+        "source": "account.js",
+        "role": "bounded-presentation-state",
+        "purpose": "Synthetic retained-input validation, fixed submitting, requested/expired/confirmation/error samples; no transmission, storage or authentication"
+      },
+      {
+        "source": "catalog.js",
+        "role": "local-navigation",
+        "purpose": "Preserved full-name information dialog now links to actual local access/account specimens"
+      }
+    ],
+    "artworkApproval": "Reuses accepted #65 assets unchanged; account composition accepted within local design 0.1.0",
+    "evidence": "../../docs/work/spec64/issue-70.md"
+  },
+  "ticket71": {
+    "status": "local-design-0.1.0-owner-accepted",
+    "entry": "chapitas.html",
+    "styles": [
+      "tokens.css",
+      "styles.css",
+      "chapitas.css"
+    ],
+    "behavior": "chapitas.js",
+    "reusedAssets": [
+      "exports/wordmark.svg",
+      "exports/compact-mark.svg",
+      "exports/mascot-small.webp",
+      "fonts/montserrat.woff2"
+    ],
+    "newRasterAssets": [],
+    "newVectorAssets": [],
+    "components": [
+      {
+        "source": "chapitas.html",
+        "role": "semantic-html-css-composition",
+        "purpose": "Available/reserved cards with nonwrapping exact numeric tokens and wrapping units; labeled native amount forms; request status/heading feedback and stacked labeled history movements"
+      },
+      {
+        "source": "chapitas.js",
+        "role": "bounded-synthetic-state",
+        "purpose": "Exact BigInt hundredths, existing whole recarga/exact withdrawal and capacity policies, pending/completed/failed snapshots, retained input, access/history recovery fixtures; no storage or requests"
+      },
+      {
+        "source": "catalog.js",
+        "role": "local-navigation",
+        "purpose": "Confirmed-only chapitas navigation; signed-out and unverified access explanations; existing catalog/game/future/account/ranking routes preserved"
+      }
+    ],
+    "artworkApproval": "Existing owner-accepted identity reused without alteration; utility composition accepted within local design 0.1.0",
+    "evidence": "../../docs/work/spec64/issue-71.md"
+  }
+}

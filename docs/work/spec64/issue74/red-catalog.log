@@ -1,0 +1,153 @@
+
+> test:e2e
+> playwright test test/e2e/identity_handoff.spec.ts --project=chromium --grep gate connects its actual --timeout=20000 --output=tmp/spec64-74-red-corrected
+
+
+Running 3 tests using 1 worker
+
+(node:2853316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out A practicar gate connects its actual account next step (20.7s)
+(node:2853854) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out Ver salas para jugar gate connects its actual account next step (7.0s)
+(node:2854117) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › unverified Ver salas para jugar gate connects its actual account next step (7.1s)
+
+
+  1) [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out A practicar gate connects its actual account next step
+
+    Test timeout of 20000ms exceeded.
+
+    Error: locator.click: Test timeout of 20000ms exceeded.
+    Browser logs:
+
+    <launching> /home/loldlm/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,AvoidCorsURLLoaderRestartOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-Lto3lQ --remote-debugging-pipe --no-startup-window
+    <launched> pid=2853365
+    [pid=2853365][err] [1105/133908.081023:WARNING:components/dbus/xdg/portal.cc:126] Failed to register with org.freedesktop.host.portal.Registry
+    [pid=2853365][err] [1105/133908.122128:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+    [pid=2853365] <gracefully close start>
+    Call log:
+      - waiting for getByRole('button', { name: 'A practicar', exact: true })
+        - locator resolved to <button type="button" data-action="practice" class="button secondary">A practicar</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is not stable
+      - retrying click action
+        - waiting for element to be visible, enabled and stable
+        - element is not visible
+      - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        37 × waiting for element to be visible, enabled and stable
+           - element is not visible
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      19 |     await page.getByRole('combobox', { name: 'Cuenta de muestra', exact: true }).selectOption(account);
+      20 |     await page.getByRole('button', { name: 'Ver juego', exact: true }).click();
+    > 21 |     await page.getByRole('button', { name: action, exact: true }).click();
+         |                                                                   ^
+      22 |     const link = page.getByRole('dialog').getByRole('link', { name: account === 'unverified' ? 'Confirmar correo' : 'Explorar acceso', exact: true });
+      23 |     await expect(link).toHaveAttribute('href', target);
+      24 |     await link.focus();
+        at /home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-74-identity-handoff/test/e2e/identity_handoff.spec.ts:21:67
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp/spec64-74-red-corrected/identity_handoff-signed-ou-5107b-ts-actual-account-next-step-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tmp/spec64-74-red-corrected/identity_handoff-signed-ou-5107b-ts-actual-account-next-step-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    tmp/spec64-74-red-corrected/identity_handoff-signed-ou-5107b-ts-actual-account-next-step-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace tmp/spec64-74-red-corrected/identity_handoff-signed-ou-5107b-ts-actual-account-next-step-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out Ver salas para jugar gate connects its actual account next step
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('dialog').getByRole('link', { name: 'Explorar acceso', exact: true })
+    Expected: "./account.html?view=login"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('dialog').getByRole('link', { name: 'Explorar acceso', exact: true }) with timeout 5000ms
+      - waiting for getByRole('dialog').getByRole('link', { name: 'Explorar acceso', exact: true })
+
+
+      21 |     await page.getByRole('button', { name: action, exact: true }).click();
+      22 |     const link = page.getByRole('dialog').getByRole('link', { name: account === 'unverified' ? 'Confirmar correo' : 'Explorar acceso', exact: true });
+    > 23 |     await expect(link).toHaveAttribute('href', target);
+         |                        ^
+      24 |     await link.focus();
+      25 |     await page.keyboard.press('Enter');
+      26 |     await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+        at /home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-74-identity-handoff/test/e2e/identity_handoff.spec.ts:23:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp/spec64-74-red-corrected/identity_handoff-signed-ou-0ed95-ts-actual-account-next-step-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tmp/spec64-74-red-corrected/identity_handoff-signed-ou-0ed95-ts-actual-account-next-step-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    tmp/spec64-74-red-corrected/identity_handoff-signed-ou-0ed95-ts-actual-account-next-step-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace tmp/spec64-74-red-corrected/identity_handoff-signed-ou-0ed95-ts-actual-account-next-step-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › unverified Ver salas para jugar gate connects its actual account next step
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: getByRole('dialog').getByRole('link', { name: 'Confirmar correo', exact: true })
+    Expected: "./account.html?view=verification&account=unverified"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('dialog').getByRole('link', { name: 'Confirmar correo', exact: true }) with timeout 5000ms
+      - waiting for getByRole('dialog').getByRole('link', { name: 'Confirmar correo', exact: true })
+
+
+      21 |     await page.getByRole('button', { name: action, exact: true }).click();
+      22 |     const link = page.getByRole('dialog').getByRole('link', { name: account === 'unverified' ? 'Confirmar correo' : 'Explorar acceso', exact: true });
+    > 23 |     await expect(link).toHaveAttribute('href', target);
+         |                        ^
+      24 |     await link.focus();
+      25 |     await page.keyboard.press('Enter');
+      26 |     await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+        at /home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-74-identity-handoff/test/e2e/identity_handoff.spec.ts:23:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp/spec64-74-red-corrected/identity_handoff-unverifie-795d5-ts-actual-account-next-step-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tmp/spec64-74-red-corrected/identity_handoff-unverifie-795d5-ts-actual-account-next-step-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    tmp/spec64-74-red-corrected/identity_handoff-unverifie-795d5-ts-actual-account-next-step-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace tmp/spec64-74-red-corrected/identity_handoff-unverifie-795d5-ts-actual-account-next-step-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out A practicar gate connects its actual account next step
+    [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out Ver salas para jugar gate connects its actual account next step
+    [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › unverified Ver salas para jugar gate connects its actual account next step

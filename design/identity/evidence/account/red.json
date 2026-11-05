@@ -1,0 +1,7 @@
+{
+  "exit": 1,
+  "elapsed": 12.276881694793701,
+  "utc": "2026-11-05T16:29:16Z",
+  "behavior": "Existing200catalog -> Entrar dialog -> intended missing Explorar acceso link",
+  "failure": "locator.click timeout3000ms; no404/setup failure"
+}

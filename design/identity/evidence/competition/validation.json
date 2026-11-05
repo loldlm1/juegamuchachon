@@ -1,0 +1,155 @@
+{
+  "ticket": 68,
+  "date": "2026-11-05",
+  "baseline": "5dd1a6a0cfeb3efeb1784bfbbf9417a3796f0d00",
+  "initialIntegration": "1eeac44",
+  "environment": {
+    "node": "24.16.0",
+    "npm": "11.13.0",
+    "playwright": "1.64.1",
+    "chromiumHeadlessShell": "156.0.8078.4",
+    "standalonePort": 4194
+  },
+  "red": {
+    "started": "2026-11-05T15:41:54.585114+00:00",
+    "ended": "2026-11-05T15:42:06.282803+00:00",
+    "exitCode": 1,
+    "command": [
+      "npm",
+      "run",
+      "test:e2e",
+      "--",
+      "test/e2e/identity_competition.spec.ts",
+      "-g",
+      "started room rejoin",
+      "--timeout=15000",
+      "--project=chromium",
+      "--output=tmp/spec64-68-red-output"
+    ],
+    "environment": {
+      "IDENTITY_REVIEW": "1",
+      "BASE_URL": "http://127.0.0.1:4194",
+      "IDENTITY_COMPETITION_EVIDENCE_DIR": "tmp/spec64-68-red-evidence",
+      "IDENTITY_ROOMS_EVIDENCE_DIR": "tmp/spec64-68-red-rooms"
+    }
+  },
+  "focusedGreen": {
+    "started": "2026-11-05T15:43:43.435876+00:00",
+    "ended": "2026-11-05T15:43:52.280447+00:00",
+    "exitCode": 0,
+    "command": [
+      "npm",
+      "run",
+      "test:e2e",
+      "--",
+      "test/e2e/identity_competition.spec.ts",
+      "-g",
+      "started room rejoin",
+      "--timeout=15000",
+      "--project=chromium",
+      "--output=tmp/spec64-68-focused-green-output"
+    ],
+    "environment": {
+      "IDENTITY_REVIEW": "1",
+      "BASE_URL": "http://127.0.0.1:4194",
+      "IDENTITY_COMPETITION_EVIDENCE_DIR": "tmp/spec64-68-focused-green-evidence",
+      "IDENTITY_ROOMS_EVIDENCE_DIR": "tmp/spec64-68-focused-green-rooms"
+    }
+  },
+  "combinedGreen": {
+    "started": "2026-11-05T15:46:58.695783+00:00",
+    "ended": "2026-11-05T15:49:36.240336+00:00",
+    "exitCode": 0,
+    "command": [
+      "npm",
+      "run",
+      "test:e2e",
+      "--",
+      "test/e2e/identity_competition.spec.ts",
+      "test/e2e/identity_rooms.spec.ts",
+      "--timeout=60000",
+      "--project=chromium",
+      "--output=tmp/spec64-68-green-output"
+    ],
+    "environment": {
+      "IDENTITY_REVIEW": "1",
+      "BASE_URL": "http://127.0.0.1:4194",
+      "IDENTITY_COMPETITION_EVIDENCE_DIR": "tmp/spec64-68-green-evidence",
+      "IDENTITY_ROOMS_EVIDENCE_DIR": "tmp/spec64-68-green-rooms"
+    }
+  },
+  "result": {
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0,
+    "competitionCases": 9,
+    "roomCases": 12
+  },
+  "sourceSha256": {
+    "design/identity/competition.html": "af58fb0a270096605c7ed5e00499a6f2334fdb55b702c8d19b01b4cef1d6f863",
+    "design/identity/competition.css": "6c349d6f07a065a6fdc4ac6ebfaa56e0b62669004f9f7beeab125f60e3f829b0",
+    "design/identity/competition.js": "c9fa7d1ce243f4b77000e9c4564bcc0c59bf2100c83fd36254799b2f04a62309",
+    "design/identity/rooms.html": "1980da3086ebed8fdf16638c07c70bf43ec6b4e118cfa30277e3df57df2214e6",
+    "design/identity/rooms.js": "190258b0de2f19d4c48c09df65b2e41dd7a70aa900039fb41e574e53bd6784df",
+    "design/identity/practice-art.js": "d28cd0c7ab5692fde85fc9540bb6d524a064053099aec1474508dc410146b352",
+    "design/identity/practice.css": "bd6bee74c69da365a4b9dca2972f76e5e2e407e00c79ebeffb5e23520d96aefb",
+    "test/e2e/identity_competition.spec.ts": "de6992bd7b412655034187e0b6af375d3ea010e046b8a092d94365060e31ead6",
+    "test/e2e/identity_rooms.spec.ts": "3a349df7831170fbc8d005d5f2e1ae9a3bbc47887ca1465e8a302ff79fcf1ce5"
+  },
+  "checks": {
+    "inventoryAssetHashes": 27,
+    "uniqueHtmlIdsAndLocalLinks": true,
+    "nodeCheck": [
+      "competition.js",
+      "rooms.js"
+    ],
+    "gitDiffCheck": true,
+    "defaultMode": "9 skipped; no browser launched",
+    "selectedWithoutBaseURL": "collection failed exit1 as required",
+    "newRuntimeSource": "no transport, storage or write APIs",
+    "browserEffects": "no page/console/request/HTTP errors, external requests or non-GET requests in measured local-controls journey"
+  },
+  "coverage": {
+    "metric": "executed V8 function/block ranges; nested ranges counted individually, not line/branch/byte coverage",
+    "covered": 57,
+    "total": 60,
+    "percent": 95,
+    "functionsCovered": 21,
+    "functionsTotal": 21,
+    "uncovered": [
+      {
+        "function": "showPanel",
+        "startOffset": 2046,
+        "endOffset": 2061,
+        "count": 0
+      },
+      {
+        "function": "showPanel",
+        "startOffset": 2263,
+        "endOffset": 2285,
+        "count": 0
+      },
+      {
+        "function": "setMoment",
+        "startOffset": 2927,
+        "endOffset": 2941,
+        "count": 0
+      }
+    ]
+  },
+  "roomCoverage": {
+    "metric": "executed V8 function/block ranges; nested ranges counted individually, not line/branch/byte coverage",
+    "covered": 71,
+    "total": 73,
+    "percent": 97.26027397260275,
+    "functionsCovered": 23,
+    "functionsTotal": 24
+  },
+  "limits": [
+    "Presentation only; no live transport, simulation, settlement, account or financial operation",
+    "V8 nested function/block ranges are not line/branch/byte coverage",
+    "Actual Opera/physical phone/tablet and performance acceptance are separate",
+    "End destination is bounded same-page pending state until results69/final74 integration"
+  ],
+  "auxiliaryVersionProbe": "Default full-Chrome executable path was absent (ENOENT); installed pinned headless-shell --version returned 156.0.8078.4. This was not a test failure or RED."
+}

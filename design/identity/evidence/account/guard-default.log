@@ -1,0 +1,28 @@
+
+> test:e2e
+> playwright test test/e2e/identity_account.spec.ts --output=tmp/spec64-70-final-guard-output
+
+
+Running 19 tests using 1 worker
+
+  -   1 [chromium] › test/e2e/identity_account.spec.ts:11:5 › catalog account action reaches the local login specimen and keeps profile information
+  -   2 [chromium] › test/e2e/identity_account.spec.ts:36:5 › registration retains input, associates errors and accepts only one terms decision
+  -   3 [chromium] › test/e2e/identity_account.spec.ts:61:5 › password boundaries preserve byte limits without inventing a complexity policy
+  -   4 [chromium] › test/e2e/identity_account.spec.ts:79:5 › login failure retains identifier and unverified access stays separate from verification
+  -   5 [chromium] › test/e2e/identity_account.spec.ts:95:5 › verification resend, failure, expired and confirmation never imply password reset or login
+  -   6 [chromium] › test/e2e/identity_account.spec.ts:111:5 › recovery uses a verified address and distinct fifteen minute link with safe generic feedback
+  -   7 [chromium] › test/e2e/identity_account.spec.ts:127:5 › settings distinguish accepted terms, immutable username, email confirmation and sensitive access
+  -   8 [chromium] › test/e2e/identity_account.spec.ts:150:5 › incomplete username validates public immutable choice without repeating consent
+  -   9 [chromium] › test/e2e/identity_account.spec.ts:164:5 › submitting fixtures are fixed, disabled, keyboard recoverable and retain input
+  -  10 [chromium] › test/e2e/identity_account.spec.ts:180:5 › review validation keeps valid representative input without inventing a field error
+  -  11 [chromium] › test/e2e/identity_account.spec.ts:198:5 › explicit new-email confirmation verifies the selected destination for an unverified sample
+  -  12 [chromium] › test/e2e/identity_account.spec.ts:208:5 › login identifier enforces the actual UTF-8 byte ceiling
+  -  13 [chromium] › test/e2e/identity_account.spec.ts:219:5 › registration email uses the source character limit separately from login identifier bytes
+  -  14 [chromium] › test/e2e/identity_account.spec.ts:245:7 › account forms and long identity remain readable at 320x812
+  -  15 [chromium] › test/e2e/identity_account.spec.ts:245:7 › account forms and long identity remain readable at 375x812
+  -  16 [chromium] › test/e2e/identity_account.spec.ts:245:7 › account forms and long identity remain readable at 390x844
+  -  17 [chromium] › test/e2e/identity_account.spec.ts:245:7 › account forms and long identity remain readable at 844x390
+  -  18 [chromium] › test/e2e/identity_account.spec.ts:245:7 › account forms and long identity remain readable at 1280x800
+  -  19 [chromium] › test/e2e/identity_account.spec.ts:304:5 › local account controls never transmit or store fields and union per-document V8 coverage
+
+  19 skipped

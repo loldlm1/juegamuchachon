@@ -1,0 +1,463 @@
+{
+  "metric": "executed V8 function/block ranges; nested ranges counted individually, not line/branch/byte coverage",
+  "covered": 57,
+  "total": 60,
+  "percent": 95,
+  "functionsCovered": 21,
+  "functionsTotal": 21,
+  "uncovered": [
+    {
+      "function": "showPanel",
+      "startOffset": 2046,
+      "endOffset": 2061,
+      "count": 0
+    },
+    {
+      "function": "showPanel",
+      "startOffset": 2263,
+      "endOffset": 2285,
+      "count": 0
+    },
+    {
+      "function": "setMoment",
+      "startOffset": 2927,
+      "endOffset": 2941,
+      "count": 0
+    }
+  ],
+  "entries": [
+    {
+      "url": "http://127.0.0.1:4194/competition.js",
+      "scriptId": "7",
+      "source": "import { renderScene } from './practice-art.js';\n\n// Fixed presentation moments only: no transport, clock, simulation or settlement.\nconst byId = id => document.getElementById(id);\nconst dialog = byId('competition-dialog');\nconst stage = byId('competition-stage');\nconst choice = byId('sample-state');\nconst moments = {\n  connecting: ['↻ Conectando · muestra fija', 'Volviendo a tu partida'],\n  active: ['● En curso · muestra fija', 'Tu partida sigue'],\n  reconnecting: ['↻ Reconectando · última vista', 'Se perdió la conexión'],\n  partial: ['ⓘ Datos parciales · última vista', 'Tu partida sigue'],\n  error: ['⊘ Vista no disponible · última vista', 'No pudimos recuperar la vista'],\n  ended: ['■ Tiempo terminado · resultado pendiente', 'El tiempo llegó a cero'],\n};\nlet moment = 'connecting';\n\nfunction drawEffect() {\n  const effect = byId('effect').value;\n  stage.dataset.effect = effect;\n  byId('owner-protection').toggleAttribute('hidden', effect !== 'protected');\n  byId('owner-trail').toggleAttribute('hidden', effect !== 'boost');\n  byId('effect-label').textContent = effect === 'protected' ? '◌ Reaparición protegida' : effect === 'boost' ? '» Impulso · gasta masa' : '● Sin efecto';\n  byId('boost').setAttribute('aria-pressed', String(effect === 'boost'));\n  byId('control-feedback').textContent = effect === 'protected' ? 'Reaparición protegida: no hay impulso durante la protección. Señal de muestra.' : effect === 'boost' ? 'Impulso: consume masa ganada, nunca chapitas. Señal de muestra.' : 'Prueba los controles: solo muestran su respuesta visual.';\n  if (!['active', 'partial'].includes(moment)) byId('control-feedback').textContent = moment === 'ended' ? 'Tiempo terminado. Los controles ya no están disponibles.' : 'Controles no disponibles mientras vuelve la conexión.';\n  renderScene({ participants: byId('participants'), food: byId('food-layer'), density: 'sparse', relaxed: effect === 'protected' });\n}\n\nfunction closePanel() {\n  dialog.close();\n  byId('menu-open').focus();\n}\n\nfunction showPanel(panel) {\n  if (dialog.open) dialog.close();\n  for (const name of ['connecting', 'reconnecting', 'error', 'ended', 'menu']) byId(`${name}-panel`).hidden = name !== panel;\n  byId('dialog-title').textContent = panel === 'menu' ? moment === 'ended' ? 'Tu partida terminó' : 'Tu partida sigue' : moments[panel][1];\n  byId('menu-note').textContent = moment === 'ended' ? 'El tiempo llegó a cero. Revisa el estado del resultado; aún no hay premio ni saldo confirmado.' : 'El tiempo de la partida continúa mientras revisas el menú. No hay pausa. Desconectarte no garantiza devolución ni reemplazo por un bot.';\n  byId('menu-retry').hidden = !['connecting', 'reconnecting', 'error'].includes(moment);\n  byId('menu-result').hidden = moment !== 'ended';\n  dialog.showModal();\n  byId('dialog-title').focus();\n}\n\nfunction setMoment(next) {\n  if (dialog.open) dialog.close();\n  moment = Object.hasOwn(moments, next) ? next : 'connecting';\n  choice.value = moment;\n  stage.dataset.state = moment;\n  stage.setAttribute('aria-busy', String(moment === 'connecting'));\n  byId('competition-status').textContent = moments[moment][0];\n  byId('data-notice').textContent = moment === 'ended' ? 'Reloj cerrado en esta muestra. El resultado y su liquidación aún no están confirmados.' : moment === 'active' ? 'Datos de muestra · 02:14 y 248 puntos son un instante fijo; no hay reloj ni servidor conectado.' : 'Datos de la última vista de muestra. No podemos confirmar el estado actual; el tiempo real seguiría en el servidor.';\n  if (moment === 'ended' || moment === 'active') {\n    byId('score').textContent = moment === 'ended' ? '312' : '248';\n    byId('match-clock').textContent = moment === 'ended' ? '00:00' : '02:14';\n  }\n  const unavailable = !['active', 'partial'].includes(moment);\n  byId('joystick').disabled = unavailable;\n  byId('boost').disabled = unavailable;\n  byId('result-transition').hidden = moment !== 'ended';\n  drawEffect();\n  if (!['active', 'partial'].includes(moment)) showPanel(moment);\n}\n\nbyId('see-active').addEventListener('click', () => setMoment('active'));\nbyId('menu-open').addEventListener('click', () => showPanel('menu'));\nbyId('resume').addEventListener('click', closePanel);\ndocument.querySelectorAll('.retry').forEach(button => button.addEventListener('click', () => setMoment('connecting')));\ndialog.addEventListener('cancel', event => { event.preventDefault(); closePanel(); });\nchoice.addEventListener('change', () => setMoment(choice.value));\nbyId('hand').addEventListener('change', event => { stage.dataset.hand = event.target.value; });\nbyId('boost-position').addEventListener('change', event => { stage.dataset.boostPosition = event.target.value; });\nbyId('effect').addEventListener('change', drawEffect);\nbyId('long-names').addEventListener('change', event => {\n  byId('player-name').textContent = event.target.checked ? 'TÚ · ArepitaConQuesoYGuasacacaDelÁvila' : 'TÚ · Arepita';\n});\nbyId('boost').addEventListener('click', () => {\n  if (byId('effect').value === 'protected') {\n    byId('control-feedback').textContent = 'Reaparición protegida: no hay impulso durante la protección. Señal de muestra.';\n    return;\n  }\n  byId('effect').value = byId('effect').value === 'boost' ? 'normal' : 'boost';\n  drawEffect();\n});\nbyId('joystick').addEventListener('click', () => { byId('control-feedback').textContent = 'Dirección: derecha. Señal de muestra; la escena sigue fija.'; });\nbyId('joystick').addEventListener('keydown', event => {\n  const directions = { ArrowUp: 'arriba', ArrowDown: 'abajo', ArrowLeft: 'izquierda', ArrowRight: 'derecha' };\n  if (!Object.hasOwn(directions, event.key)) return;\n  event.preventDefault();\n  byId('control-feedback').textContent = `Dirección: ${directions[event.key]}. Señal de muestra; la escena sigue fija.`;\n});\ndocument.querySelectorAll('.result-link').forEach(link => link.addEventListener('click', event => {\n  event.preventDefault();\n  closePanel();\n  byId('result-title').focus();\n  byId('result-transition').scrollIntoView({ behavior: 'instant', block: 'start' });\n}));\ndocument.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); byId('competition-main').focus(); });\nsetMoment('connecting');\n",
+      "functions": [
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 0,
+              "endOffset": 6212,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "byId",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 146,
+              "endOffset": 179,
+              "count": 344
+            }
+          ]
+        },
+        {
+          "functionName": "drawEffect",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 795,
+              "endOffset": 1923,
+              "count": 17
+            },
+            {
+              "startOffset": 1098,
+              "endOffset": 1125,
+              "count": 1
+            },
+            {
+              "startOffset": 1126,
+              "endOffset": 1190,
+              "count": 16
+            },
+            {
+              "startOffset": 1147,
+              "endOffset": 1173,
+              "count": 11
+            },
+            {
+              "startOffset": 1174,
+              "endOffset": 1190,
+              "count": 5
+            },
+            {
+              "startOffset": 1330,
+              "endOffset": 1412,
+              "count": 1
+            },
+            {
+              "startOffset": 1413,
+              "endOffset": 1562,
+              "count": 16
+            },
+            {
+              "startOffset": 1434,
+              "endOffset": 1501,
+              "count": 11
+            },
+            {
+              "startOffset": 1502,
+              "endOffset": 1562,
+              "count": 5
+            },
+            {
+              "startOffset": 1611,
+              "endOffset": 1788,
+              "count": 7
+            },
+            {
+              "startOffset": 1669,
+              "endOffset": 1729,
+              "count": 1
+            },
+            {
+              "startOffset": 1730,
+              "endOffset": 1787,
+              "count": 6
+            }
+          ]
+        },
+        {
+          "functionName": "closePanel",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 1925,
+              "endOffset": 1997,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "functionName": "showPanel",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 1999,
+              "endOffset": 2816,
+              "count": 10
+            },
+            {
+              "startOffset": 2046,
+              "endOffset": 2061,
+              "count": 0
+            },
+            {
+              "startOffset": 2141,
+              "endOffset": 2187,
+              "count": 50
+            },
+            {
+              "startOffset": 2242,
+              "endOffset": 2306,
+              "count": 3
+            },
+            {
+              "startOffset": 2263,
+              "endOffset": 2285,
+              "count": 0
+            },
+            {
+              "startOffset": 2307,
+              "endOffset": 2326,
+              "count": 7
+            },
+            {
+              "startOffset": 2381,
+              "endOffset": 2479,
+              "count": 1
+            },
+            {
+              "startOffset": 2480,
+              "endOffset": 2619,
+              "count": 9
+            }
+          ]
+        },
+        {
+          "functionName": "setMoment",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 2818,
+              "endOffset": 4007,
+              "count": 10
+            },
+            {
+              "startOffset": 2864,
+              "endOffset": 2879,
+              "count": 3
+            },
+            {
+              "startOffset": 2927,
+              "endOffset": 2941,
+              "count": 0
+            },
+            {
+              "startOffset": 3186,
+              "endOffset": 3276,
+              "count": 1
+            },
+            {
+              "startOffset": 3277,
+              "endOffset": 3518,
+              "count": 9
+            },
+            {
+              "startOffset": 3299,
+              "endOffset": 3398,
+              "count": 2
+            },
+            {
+              "startOffset": 3399,
+              "endOffset": 3518,
+              "count": 7
+            },
+            {
+              "startOffset": 3545,
+              "endOffset": 3567,
+              "count": 9
+            },
+            {
+              "startOffset": 3569,
+              "endOffset": 3720,
+              "count": 3
+            },
+            {
+              "startOffset": 3622,
+              "endOffset": 3629,
+              "count": 1
+            },
+            {
+              "startOffset": 3630,
+              "endOffset": 3637,
+              "count": 2
+            },
+            {
+              "startOffset": 3696,
+              "endOffset": 3705,
+              "count": 1
+            },
+            {
+              "startOffset": 3706,
+              "endOffset": 3715,
+              "count": 2
+            },
+            {
+              "startOffset": 3987,
+              "endOffset": 4005,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4054,
+              "endOffset": 4079,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4126,
+              "endOffset": 4149,
+              "count": 3
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4250,
+              "endOffset": 4323,
+              "count": 3
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4293,
+              "endOffset": 4322,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4360,
+              "endOffset": 4410,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4447,
+              "endOffset": 4476,
+              "count": 6
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4519,
+              "endOffset": 4572,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4625,
+              "endOffset": 4687,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4791,
+              "endOffset": 4921,
+              "count": 2
+            },
+            {
+              "startOffset": 4859,
+              "endOffset": 4901,
+              "count": 1
+            },
+            {
+              "startOffset": 4902,
+              "endOffset": 4918,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4964,
+              "endOffset": 5256,
+              "count": 5
+            },
+            {
+              "startOffset": 5016,
+              "endOffset": 5158,
+              "count": 1
+            },
+            {
+              "startOffset": 5158,
+              "endOffset": 5217,
+              "count": 4
+            },
+            {
+              "startOffset": 5217,
+              "endOffset": 5227,
+              "count": 2
+            },
+            {
+              "startOffset": 5228,
+              "endOffset": 5237,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 5302,
+              "endOffset": 5413,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 5461,
+              "endOffset": 5784,
+              "count": 5
+            },
+            {
+              "startOffset": 5628,
+              "endOffset": 5635,
+              "count": 1
+            },
+            {
+              "startOffset": 5635,
+              "endOffset": 5783,
+              "count": 4
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 5837,
+              "endOffset": 6048,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 5876,
+              "endOffset": 6047,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 6114,
+              "endOffset": 6184,
+              "count": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

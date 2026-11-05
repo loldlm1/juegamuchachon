@@ -1,0 +1,460 @@
+{
+  "started": "2026-11-05T18:08:27.758820+00:00",
+  "baseline": "5dd1a6a0cfeb3efeb1784bfbbf9417a3796f0d00",
+  "head": "026384ac9d3b4f6a10f58341c05d662f869e39da",
+  "checks": {
+    "assets": {
+      "count": 39,
+      "mismatches": []
+    },
+    "pythonSyntax": {
+      "files": [
+        "design/identity/tools/export-assets.py",
+        "design/identity/tools/export-future-catalog.py"
+      ],
+      "pass": true
+    },
+    "staticPaths": {
+      "htmlPages": 12,
+      "localReferences": 187,
+      "missing": 0,
+      "duplicateIds": 0
+    },
+    "syntax-account": {
+      "command": [
+        "node",
+        "--check",
+        "design/identity/account.js"
+      ],
+      "started": "2026-11-05T18:08:28.344519+00:00",
+      "pid": 2907034,
+      "exit": 0,
+      "seconds": 0.12,
+      "finished": "2026-11-05T18:08:28.461624+00:00"
+    },
+    "syntax-catalog": {
+      "command": [
+        "node",
+        "--check",
+        "design/identity/catalog.js"
+      ],
+      "started": "2026-11-05T18:08:28.463351+00:00",
+      "pid": 2907041,
+      "exit": 0,
+      "seconds": 0.12,
+      "finished": "2026-11-05T18:08:28.581392+00:00"
+    },
+    "syntax-chapitas": {
+      "command": [
+        "node",
+        "--check",
+        "design/identity/chapitas.js"
+      ],
+      "started": "2026-11-05T18:08:28.583973+00:00",
+      "pid": 2907049,
+      "exit": 0,
+      "seconds": 0.17,
+      "finished": "2026-11-05T18:08:28.756012+00:00"
+    },
+    "syntax-competition": {
+      "command": [
+        "node",
+        "--check",
+        "design/identity/competition.js"
+      ],
+      "started": "2026-11-05T18:08:28.758312+00:00",
+      "pid": 2907056,
+      "exit": 0,
+      "seconds": 0.22,
+      "finished": "2026-11-05T18:08:28.980399+00:00"
+    },
+    "syntax-practice-art": {
+      "command": [
+        "node",
+        "--check",
+        "design/identity/practice-art.js"
+      ],
+      "started": "2026-11-05T18:08:28.994347+00:00",
+      "pid": 2907063,
+      "exit": 0,
+      "seconds": 0.17,
+      "finished": "2026-11-05T18:08:29.163705+00:00"
+    },
+    "syntax-practice": {
+      "command": [
+        "node",
+        "--check",
+        "design/identity/practice.js"
+      ],
+      "started": "2026-11-05T18:08:29.166149+00:00",
+      "pid": 2907090,
+      "exit": 0,
+      "seconds": 0.12,
+      "finished": "2026-11-05T18:08:29.288304+00:00"
+    },
+    "syntax-render-lab": {
+      "command": [
+        "node",
+        "--check",
+        "design/identity/render-lab.js"
+      ],
+      "started": "2026-11-05T18:08:29.290341+00:00",
+      "pid": 2907101,
+      "exit": 0,
+      "seconds": 0.17,
+      "finished": "2026-11-05T18:08:29.459964+00:00"
+    },
+    "syntax-render-model": {
+      "command": [
+        "node",
+        "--check",
+        "design/identity/render-model.mjs"
+      ],
+      "started": "2026-11-05T18:08:29.462399+00:00",
+      "pid": 2907110,
+      "exit": 0,
+      "seconds": 0.12,
+      "finished": "2026-11-05T18:08:29.582027+00:00"
+    },
+    "syntax-results": {
+      "command": [
+        "node",
+        "--check",
+        "design/identity/results.js"
+      ],
+      "started": "2026-11-05T18:08:29.583763+00:00",
+      "pid": 2907118,
+      "exit": 0,
+      "seconds": 0.17,
+      "finished": "2026-11-05T18:08:29.754581+00:00"
+    },
+    "syntax-rooms": {
+      "command": [
+        "node",
+        "--check",
+        "design/identity/rooms.js"
+      ],
+      "started": "2026-11-05T18:08:29.756882+00:00",
+      "pid": 2907125,
+      "exit": 0,
+      "seconds": 0.17,
+      "finished": "2026-11-05T18:08:29.926776+00:00"
+    },
+    "syntax-measure-render-lab": {
+      "command": [
+        "node",
+        "--check",
+        "design/identity/tools/measure-render-lab.mjs"
+      ],
+      "started": "2026-11-05T18:08:29.934916+00:00",
+      "pid": 2907133,
+      "exit": 0,
+      "seconds": 0.17,
+      "finished": "2026-11-05T18:08:30.106086+00:00"
+    },
+    "whitespace": {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "5dd1a6a0cfeb3efeb1784bfbbf9417a3796f0d00...HEAD"
+      ],
+      "started": "2026-11-05T18:08:30.108610+00:00",
+      "pid": 2907141,
+      "exit": 0,
+      "seconds": 0.72,
+      "finished": "2026-11-05T18:08:30.830819+00:00"
+    },
+    "skill-schema": {
+      "command": [
+        "/home/loldlm/.asdf/installs/python/3.12.11/bin/python3",
+        "/home/loldlm/.codex/skills/.system/skill-creator/scripts/quick_validate.py",
+        ".agents/skills/juegamuchachon-identity"
+      ],
+      "started": "2026-11-05T18:08:30.832711+00:00",
+      "pid": 2907149,
+      "exit": 0,
+      "seconds": 0.27,
+      "finished": "2026-11-05T18:08:31.102320+00:00"
+    },
+    "model": {
+      "command": [
+        "node",
+        "--test",
+        "--experimental-test-coverage",
+        "--test-coverage-include=**/render-model.mjs",
+        "test/benchmark/identity_render_lab.test.mjs"
+      ],
+      "started": "2026-11-05T18:08:31.104826+00:00",
+      "pid": 2907151,
+      "exit": 0,
+      "seconds": 0.57,
+      "finished": "2026-11-05T18:08:31.678758+00:00"
+    },
+    "collection": {
+      "command": [
+        "npm",
+        "run",
+        "test:e2e",
+        "--",
+        "test/e2e/identity_account.spec.ts",
+        "test/e2e/identity_catalog.spec.ts",
+        "test/e2e/identity_chapitas.spec.ts",
+        "test/e2e/identity_competition.spec.ts",
+        "test/e2e/identity_future_catalog.spec.ts",
+        "test/e2e/identity_handoff.spec.ts",
+        "test/e2e/identity_practice.spec.ts",
+        "test/e2e/identity_render_lab.spec.ts",
+        "test/e2e/identity_results.spec.ts",
+        "test/e2e/identity_rooms.spec.ts",
+        "--project=chromium",
+        "--list"
+      ],
+      "started": "2026-11-05T18:08:32.033318+00:00",
+      "pid": 2907175,
+      "exit": 0,
+      "seconds": 4.15,
+      "finished": "2026-11-05T18:08:36.181265+00:00"
+    },
+    "browser": {
+      "command": [
+        "npm",
+        "run",
+        "test:e2e",
+        "--",
+        "test/e2e/identity_account.spec.ts",
+        "test/e2e/identity_catalog.spec.ts",
+        "test/e2e/identity_chapitas.spec.ts",
+        "test/e2e/identity_competition.spec.ts",
+        "test/e2e/identity_future_catalog.spec.ts",
+        "test/e2e/identity_handoff.spec.ts",
+        "test/e2e/identity_practice.spec.ts",
+        "test/e2e/identity_render_lab.spec.ts",
+        "test/e2e/identity_results.spec.ts",
+        "test/e2e/identity_rooms.spec.ts",
+        "--project=chromium",
+        "--timeout=60000",
+        "--reporter=list,json",
+        "--output=/home/loldlm/elixir_projects/juegamuchachon/tmp/spec64-final-verification/test-output"
+      ],
+      "started": "2026-11-05T18:08:36.183461+00:00",
+      "pid": 2907344,
+      "exit": 0,
+      "seconds": 623.92,
+      "finished": "2026-11-05T18:19:00.109663+00:00"
+    },
+    "guard-default": {
+      "command": [
+        "npm",
+        "run",
+        "test:e2e",
+        "--",
+        "test/e2e/identity_account.spec.ts",
+        "test/e2e/identity_catalog.spec.ts",
+        "test/e2e/identity_chapitas.spec.ts",
+        "test/e2e/identity_competition.spec.ts",
+        "test/e2e/identity_future_catalog.spec.ts",
+        "test/e2e/identity_handoff.spec.ts",
+        "test/e2e/identity_practice.spec.ts",
+        "test/e2e/identity_render_lab.spec.ts",
+        "test/e2e/identity_results.spec.ts",
+        "test/e2e/identity_rooms.spec.ts",
+        "--project=chromium",
+        "--reporter=list,json",
+        "--output=/home/loldlm/elixir_projects/juegamuchachon/tmp/spec64-final-verification/default-output"
+      ],
+      "started": "2026-11-05T18:19:00.136544+00:00",
+      "pid": 2923781,
+      "exit": 0,
+      "seconds": 4.27,
+      "finished": "2026-11-05T18:19:04.404751+00:00"
+    },
+    "guard-missing-url": {
+      "command": [
+        "npm",
+        "run",
+        "test:e2e",
+        "--",
+        "test/e2e/identity_account.spec.ts",
+        "test/e2e/identity_catalog.spec.ts",
+        "test/e2e/identity_chapitas.spec.ts",
+        "test/e2e/identity_competition.spec.ts",
+        "test/e2e/identity_future_catalog.spec.ts",
+        "test/e2e/identity_handoff.spec.ts",
+        "test/e2e/identity_practice.spec.ts",
+        "test/e2e/identity_render_lab.spec.ts",
+        "test/e2e/identity_results.spec.ts",
+        "test/e2e/identity_rooms.spec.ts",
+        "--project=chromium",
+        "--list"
+      ],
+      "started": "2026-11-05T18:19:04.414777+00:00",
+      "pid": 2924065,
+      "exit": 1,
+      "seconds": 4.13,
+      "finished": "2026-11-05T18:19:08.548443+00:00"
+    }
+  },
+  "sourceHashes": {
+    "design/identity/account.css": "e7869b562676f15312db348d4f77589133522c3cd3798ca59a47f79ec51d7baa",
+    "design/identity/account.html": "342770365d4364b0efaf30accbe330479fe6767cd4ddebcb10fd6aed42d23f29",
+    "design/identity/account.js": "0b41dad265e863edd7663d4d5dd83b8abe8d8cd6ce7441b89e1953979c81d253",
+    "design/identity/asset-proof.html": "b8360e489c25e54d566f4876a7c96912c90b718d040f18a126d822b7166a2931",
+    "design/identity/catalog.js": "e08fd08570631d59a39535c3ab56fb97d947d31508c7fe3978c6a6426b50f4b9",
+    "design/identity/chapitas.css": "a3f5b60359ceb31b008897789ffdf8f85ffc66bb60ff98b4f297e1077ed1949b",
+    "design/identity/chapitas.html": "043ba2c74f9450078d938df3ab2cebbd9040cba7756df38b3d4f53fabf6ab90f",
+    "design/identity/chapitas.js": "ee72627142c7fb496f974d86cfa90b4a6eb4900a6d21ba67e70f2c3668de7ad5",
+    "design/identity/competition.css": "6c349d6f07a065a6fdc4ac6ebfaa56e0b62669004f9f7beeab125f60e3f829b0",
+    "design/identity/competition.html": "fa38ea607686981ce5e370796477f20edc6c454f6ce962423aa96b1d913d6f6b",
+    "design/identity/competition.js": "9e4fe18f8e5530456ff40f0460bffa80afc68b80f647700c33301245272ca7c7",
+    "design/identity/future-catalog-proof.html": "cbac6f1c6fc64023bb3c888bc3fba3cf086b8994b7d3e7bb99dbfe023d199d26",
+    "design/identity/index.html": "b2c0aa4d1850990f1c54343a86371cbb6ff5195d4442ffaff305a660558fe77e",
+    "design/identity/practice-art.js": "d28cd0c7ab5692fde85fc9540bb6d524a064053099aec1474508dc410146b352",
+    "design/identity/practice.css": "bd6bee74c69da365a4b9dca2972f76e5e2e407e00c79ebeffb5e23520d96aefb",
+    "design/identity/practice.html": "eb282dcae220f8e7e5bb6fc2d91b3ca55b0dffc606e75efbd82f59d43f94f125",
+    "design/identity/practice.js": "11f57b62568e6d0312a9027fd8b751c4dfad479cee8ab0cdadd24764decaed54",
+    "design/identity/ranking.html": "af9b9c70148215b20990559b2c20d69cb3516d761301eb30a1fee5ba528c1f65",
+    "design/identity/render-lab.css": "d3c9400b9d747a9c828c7ebb3fce12e29f0153aa30fd6de571b86c5f64bf76de",
+    "design/identity/render-lab.html": "3293912ef6327cc448c1479a7c87f08071f2e4e4735a28992ec12f067006f86e",
+    "design/identity/render-lab.js": "041f8d8a8a1c6591c4af8c652d98c0891d2144fa20cf5760abcdff4e592c67dd",
+    "design/identity/render-model.mjs": "7e25030e1d53805c0e9a8de49b6021512cf3b28953932e40c510bec83fd397af",
+    "design/identity/results.css": "3835b799cf403f9be0ff60446885f03acc6a2a7f1e5f366fef216f1107e919bc",
+    "design/identity/results.html": "5f37f876453c924ee35e586239ce0b7d81968dcc0f4c26164c083c0b1f738a1b",
+    "design/identity/results.js": "2158cd8d74f620f70a5905ffdaf6ba3f0279a4afef2384f29d5ff027b0adac84",
+    "design/identity/review.css": "926b1c8d30125711e2850d47896c146f9a7af04a16734ff7139aff1bec9f5491",
+    "design/identity/review.html": "24ef871fe336698ce83e9ea1f622102b28e689a999f324de9ba38e3f6dc9ca39",
+    "design/identity/rooms.css": "7e7e08de13942e5a335badfbcd88151029fc9bc20af8e72e8a08747c8313894d",
+    "design/identity/rooms.html": "778ae475e0887f762049549a0a16409a39ac692b910160f9f1b4fcbe1023e73d",
+    "design/identity/rooms.js": "190258b0de2f19d4c48c09df65b2e41dd7a70aa900039fb41e574e53bd6784df",
+    "design/identity/styles.css": "cdbe67969124a08bfb7d160c69c0673284f05e1c30762eb5be75b45760836078",
+    "design/identity/tokens.css": "4cd113b816c6ee26e80411cf7a343938e768b05db6907080bfd8b1fd19cc7c33",
+    "design/identity/tools/export-assets.py": "e5e2482ba7eecfe03cf061840a01caa3228c95464ec9f60d83e3217cecc2549b",
+    "design/identity/tools/export-future-catalog.py": "2f4446f60acdd5bc29f08a04e36746cf95845f9e19d6fdfa80489723401659e9",
+    "design/identity/tools/measure-render-lab.mjs": "361f0a51f6e772c10141a1b5d6cc0bc800d4ee95fbc2eff6428f50c7418520f2"
+  },
+  "suites": [
+    "test/e2e/identity_account.spec.ts",
+    "test/e2e/identity_catalog.spec.ts",
+    "test/e2e/identity_chapitas.spec.ts",
+    "test/e2e/identity_competition.spec.ts",
+    "test/e2e/identity_future_catalog.spec.ts",
+    "test/e2e/identity_handoff.spec.ts",
+    "test/e2e/identity_practice.spec.ts",
+    "test/e2e/identity_render_lab.spec.ts",
+    "test/e2e/identity_results.spec.ts",
+    "test/e2e/identity_rooms.spec.ts"
+  ],
+  "serverPid": 2907172,
+  "browserStats": {
+    "startTime": "2026-11-05T18:08:39.055Z",
+    "duration": 620943.953,
+    "expected": 124,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "coverage": {
+    "catalog": {
+      "metric": "executed V8 function/block ranges; nested ranges counted individually, not line or byte coverage",
+      "covered": 79,
+      "total": 92,
+      "percent": 85.86956521739131,
+      "functionsCovered": 22,
+      "functionsTotal": 23
+    },
+    "account": {
+      "metric": "union of identical-source V8 function/block offsets across separately captured documents; not line/branch/byte coverage",
+      "covered": 74,
+      "total": 90,
+      "percent": 82.22222222222221,
+      "functionsCovered": 21,
+      "functionsTotal": 21
+    },
+    "chapitas": [
+      {
+        "file": "chapitas.js",
+        "covered": 103,
+        "total": 106,
+        "percent": 97.16981132075472,
+        "functionsCovered": 26,
+        "functionsTotal": 26
+      }
+    ],
+    "competition": {
+      "metric": "executed V8 function/block ranges; nested ranges counted individually, not line/branch/byte coverage",
+      "covered": 55,
+      "total": 58,
+      "percent": 94.82758620689656,
+      "functionsCovered": 19,
+      "functionsTotal": 19
+    },
+    "future": {
+      "metric": "executed Chromium V8 function/block ranges, nested ranges counted separately; not line/byte coverage",
+      "scope": [
+        "renderFutureConcept",
+        "showView",
+        "nested card-description callback",
+        "returnFromFutureConcept"
+      ],
+      "covered": 23,
+      "total": 23,
+      "percent": 100,
+      "functionsCovered": 4,
+      "functionsTotal": 4
+    },
+    "practice": {
+      "metric": "Executed V8 function/block ranges; nested ranges counted individually, not line/branch/byte coverage",
+      "covered": 87,
+      "total": 94,
+      "percent": 92.5531914893617,
+      "functionsCovered": 26,
+      "functionsTotal": 27
+    },
+    "render": [
+      {
+        "file": "render-lab.js",
+        "covered": 105,
+        "total": 127,
+        "percent": 82.67716535433071,
+        "functionsCovered": 33,
+        "functionsTotal": 37
+      },
+      {
+        "file": "render-model.mjs",
+        "covered": 18,
+        "total": 22,
+        "percent": 81.81818181818183,
+        "functionsCovered": 10,
+        "functionsTotal": 11
+      }
+    ],
+    "results": {
+      "metric": "Union of source-identical V8 nested function/block offsets from separate receipt and ranking sessions; not line, branch or byte coverage",
+      "browserVersion": "156.0.8078.4",
+      "executedRanges": 140,
+      "totalRanges": 154,
+      "executedFunctions": 18,
+      "totalFunctions": 18
+    },
+    "rooms": {
+      "metric": "executed V8 function/block ranges; nested ranges counted individually, not line/branch/byte coverage",
+      "covered": 71,
+      "total": 73,
+      "percent": 97.26027397260275,
+      "functionsCovered": 23,
+      "functionsTotal": 24
+    }
+  },
+  "defaultStats": {
+    "startTime": "2026-11-05T18:19:03.565Z",
+    "duration": 675.8289999999997,
+    "expected": 0,
+    "skipped": 124,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "headAfter": "026384ac9d3b4f6a10f58341c05d662f869e39da",
+  "status": "passed-local",
+  "serverStopped": true,
+  "finished": "2026-11-05T18:19:08.567747+00:00"
+}

@@ -1,0 +1,28 @@
+
+> test:e2e
+> playwright test test/e2e/identity_chapitas.spec.ts --project=chromium --timeout=60000 --output=tmp/spec64-71-delivery --reporter=list,json
+
+
+Running 17 tests using 1 worker
+
+(node:2784736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › test/e2e/identity_chapitas.spec.ts:42:5 › confirmed catalog exposes a chapitas journey through its current account action (2.9s)
+  ✓   2 [chromium] › test/e2e/identity_chapitas.spec.ts:52:5 › catalog wallet gate preserves signed-out, unverified and confirmed fixture meaning (4.8s)
+  ✓   3 [chromium] › test/e2e/identity_chapitas.spec.ts:71:7 › direct signed-out fixture cannot operate or see a balance (2.1s)
+  ✓   4 [chromium] › test/e2e/identity_chapitas.spec.ts:71:7 › direct unverified fixture cannot operate or see a balance (2.1s)
+  ✓   5 [chromium] › test/e2e/identity_chapitas.spec.ts:83:5 › whole recarga input, exact withdrawal and wallet bounds reject without losing correctable text (7.9s)
+  ✓   6 [chromium] › test/e2e/identity_chapitas.spec.ts:112:7 › recharge request and separate outcome fixtures keep exact accounting and request meaning (7.1s)
+  ✓   7 [chromium] › test/e2e/identity_chapitas.spec.ts:112:7 › withdrawal request and separate outcome fixtures keep exact accounting and request meaning (6.3s)
+  ✓   8 [chromium] › test/e2e/identity_chapitas.spec.ts:138:5 › empty wallet permits the exact maximum recarga and a fractional maximum withdrawal (5.1s)
+  ✓   9 [chromium] › test/e2e/identity_chapitas.spec.ts:154:5 › activity empty/loading/error/unavailable/partial/recovered states have meaningful recovery (3.2s)
+  ✓  10 [chromium] › test/e2e/identity_chapitas.spec.ts:168:7 › long amounts, labels, statuses and touch controls remain readable at 320x812 (4.8s)
+  ✓  11 [chromium] › test/e2e/identity_chapitas.spec.ts:168:7 › long amounts, labels, statuses and touch controls remain readable at 375x812 (5.8s)
+  ✓  12 [chromium] › test/e2e/identity_chapitas.spec.ts:168:7 › long amounts, labels, statuses and touch controls remain readable at 390x844 (5.5s)
+  ✓  13 [chromium] › test/e2e/identity_chapitas.spec.ts:168:7 › long amounts, labels, statuses and touch controls remain readable at 844x390 (4.4s)
+  ✓  14 [chromium] › test/e2e/identity_chapitas.spec.ts:168:7 › long amounts, labels, statuses and touch controls remain readable at 1280x800 (4.9s)
+  ✓  15 [chromium] › test/e2e/identity_chapitas.spec.ts:208:5 › keyboard form feedback is associated, recovers and retains input across both forms (7.6s)
+  ✓  16 [chromium] › test/e2e/identity_chapitas.spec.ts:226:5 › all request outcomes stay local without storage, cookies, real requests or script injection (3.8s)
+  ✓  17 [chromium] › test/e2e/identity_chapitas.spec.ts:244:5 › connected browser journeys measure the new controller with separate same-source coverage sessions (11.2s)
+
+  17 passed (1.6m)

@@ -1,0 +1,279 @@
+{
+  "baseline": "d210530f4f1e3f4f86d6202a98b488af0606e974",
+  "assetsVerified": 39,
+  "assetMetadataAndApproval": "39/39 identical to starting integration",
+  "approvalCounts": {
+    "reference-or-third-party-source-not-artwork-approval": 7,
+    "initial-baseline-owner-accepted": 12,
+    "initial-culebreo-game-sample-owner-accepted-2026-11-05": 8,
+    "pending-owner-review-concept-only": 12
+  },
+  "preservedSources": [
+    "design/identity/tokens.css",
+    "design/identity/render-model.mjs",
+    "design/identity/practice-art.js",
+    ".agents/skills/juegamuchachon-identity/SKILL.md"
+  ],
+  "timedArtifacts": "Unchanged; no new performance measurement or claim",
+  "scope": "Proof HTML, lab display mapping, focused existing browser expectations and worker evidence only",
+  "date": "2026-11-05",
+  "browser": "156.0.8078.4",
+  "node": "24.16.0",
+  "npm": "11.13.0",
+  "tests": {
+    "red": {
+      "exit": 1,
+      "tests": 1,
+      "failed": 1,
+      "cause": "Expected Spanish running-density display; actual Midiendo sparse",
+      "duration": "7.5s test"
+    },
+    "green": {
+      "exit": 0,
+      "passed": 1,
+      "duration": "12.4s suite"
+    },
+    "finalAffected": {
+      "exit": 0,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "retries": 0,
+      "duration": "1.0m reported by Playwright"
+    }
+  },
+  "coverage": {
+    "source": "design/identity/render-lab.js",
+    "sourceSha256": "041f8d8a8a1c6591c4af8c652d98c0891d2144fa20cf5760abcdff4e592c67dd",
+    "exactSource": true,
+    "ranges": 127,
+    "executed": 105,
+    "percent": 82.68,
+    "functions": 37,
+    "executedFunctions": 33,
+    "unit": "nested V8 function/block ranges; not line/branch/byte coverage",
+    "unexecutedRanges": [
+      {
+        "function": "fetchAsset",
+        "startOffset": 926,
+        "endOffset": 981,
+        "count": 0
+      },
+      {
+        "function": "finish",
+        "startOffset": 9561,
+        "endOffset": 9568,
+        "count": 0
+      },
+      {
+        "function": "finish",
+        "startOffset": 9701,
+        "endOffset": 9708,
+        "count": 0
+      },
+      {
+        "function": "finish",
+        "startOffset": 9795,
+        "endOffset": 9842,
+        "count": 0
+      },
+      {
+        "function": "",
+        "startOffset": 9914,
+        "endOffset": 10008,
+        "count": 0
+      },
+      {
+        "function": "callback",
+        "startOffset": 10288,
+        "endOffset": 10364,
+        "count": 0
+      },
+      {
+        "function": "callback",
+        "startOffset": 10473,
+        "endOffset": 10492,
+        "count": 0
+      },
+      {
+        "function": "showResults",
+        "startOffset": 11017,
+        "endOffset": 11021,
+        "count": 0
+      },
+      {
+        "function": "showResults",
+        "startOffset": 11037,
+        "endOffset": 11094,
+        "count": 0
+      },
+      {
+        "function": "showResults",
+        "startOffset": 11125,
+        "endOffset": 11210,
+        "count": 0
+      },
+      {
+        "function": "showResults",
+        "startOffset": 11241,
+        "endOffset": 11274,
+        "count": 0
+      },
+      {
+        "function": "showResults",
+        "startOffset": 11288,
+        "endOffset": 11317,
+        "count": 0
+      },
+      {
+        "function": "run",
+        "startOffset": 11522,
+        "endOffset": 11529,
+        "count": 0
+      },
+      {
+        "function": "run",
+        "startOffset": 13442,
+        "endOffset": 13449,
+        "count": 0
+      },
+      {
+        "function": "run",
+        "startOffset": 13809,
+        "endOffset": 13907,
+        "count": 0
+      },
+      {
+        "function": "run",
+        "startOffset": 14040,
+        "endOffset": 14112,
+        "count": 0
+      },
+      {
+        "function": "",
+        "startOffset": 14537,
+        "endOffset": 14864,
+        "count": 0
+      },
+      {
+        "function": "",
+        "startOffset": 14915,
+        "endOffset": 15011,
+        "count": 0
+      },
+      {
+        "function": "",
+        "startOffset": 15012,
+        "endOffset": 15048,
+        "count": 0
+      },
+      {
+        "function": "",
+        "startOffset": 15050,
+        "endOffset": 15145,
+        "count": 0
+      },
+      {
+        "function": "",
+        "startOffset": 15211,
+        "endOffset": 15281,
+        "count": 0
+      },
+      {
+        "function": "",
+        "startOffset": 15303,
+        "endOffset": 15408,
+        "count": 0
+      }
+    ]
+  },
+  "proofReview": {
+    "language": "es-VE",
+    "viewports": [
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "overflow": false,
+        "imagesDecoded": 10,
+        "fontLoaded": true,
+        "linksHTTP200": 10,
+        "focusOutline": "3px",
+        "errors": [],
+        "offOriginRequests": []
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "overflow": false,
+        "imagesDecoded": 10,
+        "fontLoaded": true,
+        "linksHTTP200": 10,
+        "focusOutline": "3px",
+        "errors": [],
+        "offOriginRequests": []
+      },
+      {
+        "viewport": {
+          "width": 844,
+          "height": 390
+        },
+        "overflow": false,
+        "imagesDecoded": 10,
+        "fontLoaded": true,
+        "linksHTTP200": 10,
+        "focusOutline": "3px",
+        "errors": [],
+        "offOriginRequests": []
+      },
+      {
+        "viewport": {
+          "width": 320,
+          "height": 812
+        },
+        "overflow": false,
+        "imagesDecoded": 10,
+        "fontLoaded": true,
+        "linksHTTP200": 10,
+        "focusOutline": "3px",
+        "errors": [],
+        "offOriginRequests": []
+      },
+      {
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "overflow": false,
+        "imagesDecoded": 10,
+        "fontLoaded": true,
+        "linksHTTP200": 10,
+        "focusOutline": "3px",
+        "errors": [],
+        "offOriginRequests": []
+      }
+    ],
+    "observations": [
+      "All five full-page captures inspected; Spanish heading, approval notice and captions wrap without clipping.",
+      "Same original mascot on navy and light checkerboard, with intentional violet edge alpha; no new artwork.",
+      "320px stacks the two small mascot exports; marks and editable lettering retain aspect ratios.",
+      "Keyboard catalog return has the existing visible 3px focus ring.",
+      "Lab completed/interrupted result rows use Spanish and preserve readable reasons."
+    ],
+    "retainedCaptures": [
+      "proof-1280x800.png",
+      "proof-320x812.png"
+    ],
+    "otherCaptures": "Preserved worker worktree ignored tmp/final-review-fixes/{ui,lab,handoff}."
+  },
+  "cleanup": {
+    "serverPID": 2897332,
+    "serverExit": 143,
+    "port4203": "closed after owned Python server stopped",
+    "browserJobs": "all finite jobs completed and browser.close called; no watcher",
+    "root4174": "untouched"
+  }
+}

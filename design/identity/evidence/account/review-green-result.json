@@ -1,0 +1,17 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "test:e2e",
+    "--",
+    "test/e2e/identity_account.spec.ts",
+    "--grep",
+    "review validation|explicit new-email|login identifier enforces|registration email uses",
+    "--project=chromium",
+    "--timeout=60000",
+    "--output=tmp/spec64-70-review-green-output"
+  ],
+  "exit": 0,
+  "elapsed": 13.875454664230347,
+  "utc": "2026-11-05T16:47:55Z"
+}

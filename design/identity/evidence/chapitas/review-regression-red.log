@@ -1,0 +1,87 @@
+
+> test:e2e
+> playwright test test/e2e/identity_chapitas.spec.ts --grep direct signed-out|at 320x812 --timeout=30000 --output=tmp/spec64-71-gate-red
+
+
+Running 2 tests using 1 worker
+
+(node:2782554) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [chromium] › test/e2e/identity_chapitas.spec.ts:71:7 › direct signed-out fixture cannot operate or see a balance (7.6s)
+(node:2783076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [chromium] › test/e2e/identity_chapitas.spec.ts:168:7 › long amounts, labels, statuses and touch controls remain readable at 320x812 (4.3s)
+
+
+  1) [chromium] › test/e2e/identity_chapitas.spec.ts:71:7 › direct signed-out fixture cannot operate or see a balance
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('#wallet-content')
+    Expected: hidden
+    Received: visible
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeHidden" locator('#wallet-content') with timeout 5000ms
+      - waiting for locator('#wallet-content')
+        13 × locator resolved to <div id="wallet-content">…</div>
+           - unexpected value "visible"
+
+
+      72 |     await open(page, `?account=${account}`);
+      73 |     await page.getByRole('link', { name: 'Chapitas', exact: true }).click();
+    > 74 |     await expect(page.locator('#wallet-content')).toBeHidden();
+         |                                                   ^
+      75 |     await expect(page.locator('#access-panel')).toBeVisible();
+      76 |     await expect(page.locator('#access-next')).toHaveAttribute('href', './index.html#juegos');
+      77 |     await review(page);
+        at /home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-71-chapitas/test/e2e/identity_chapitas.spec.ts:74:51
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp/spec64-71-gate-red/identity_chapitas-direct-s-f1b89-ot-operate-or-see-a-balance-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tmp/spec64-71-gate-red/identity_chapitas-direct-s-f1b89-ot-operate-or-see-a-balance-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    tmp/spec64-71-gate-red/identity_chapitas-direct-s-f1b89-ot-operate-or-see-a-balance-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace tmp/spec64-71-gate-red/identity_chapitas-direct-s-f1b89-ot-operate-or-see-a-balance-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › test/e2e/identity_chapitas.spec.ts:168:7 › long amounts, labels, statuses and touch controls remain readable at 320x812
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 14
+    Received:    13
+
+      186 |     for (const item of layout.numeric) { expect(item.lines).toBe(1); expect(item.whiteSpace).toBe('nowrap'); expect(item.left).toBeGreaterThanOrEqual(0); expect(item.right).toBeLessThanOrEqual(width); }
+      187 |     for (const selector of ['#request-copy', 'label[for=recharge-amount]', '.wallet-help']) {
+    > 188 |       expect(await page.locator(selector).first().evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(14);
+          |                                                                                                              ^
+      189 |     }
+      190 |     const readings: Record<string,number> = {};
+      191 |     for (const selector of ['#available-balance','#request-status','#request-copy','#activity-feedback','label[for=recharge-amount]','.wallet-help']) {
+        at /home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-71-chapitas/test/e2e/identity_chapitas.spec.ts:188:110
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp/spec64-71-gate-red/identity_chapitas-long-amo-a1b21--remain-readable-at-320x812-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tmp/spec64-71-gate-red/identity_chapitas-long-amo-a1b21--remain-readable-at-320x812-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    tmp/spec64-71-gate-red/identity_chapitas-long-amo-a1b21--remain-readable-at-320x812-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace tmp/spec64-71-gate-red/identity_chapitas-long-amo-a1b21--remain-readable-at-320x812-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › test/e2e/identity_chapitas.spec.ts:71:7 › direct signed-out fixture cannot operate or see a balance
+    [chromium] › test/e2e/identity_chapitas.spec.ts:168:7 › long amounts, labels, statuses and touch controls remain readable at 320x812

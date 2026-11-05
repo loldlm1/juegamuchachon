@@ -1,0 +1,72 @@
+{
+  "sourceIntegration": "e113cfa (includes ef09b807 and #67 c25a739)",
+  "approvalMetadataIntegration": "f0a2ecc (includes f745b15; source/art unchanged)",
+  "browser": "locked Playwright1.64.1 / Chromium156.0.8078.4, standalone loopback4192",
+  "selectedUniqueCases": 20,
+  "combinedRunCompletedCases": 16,
+  "combinedRun": {
+    "error": "Command '['npm', 'run', 'test:e2e', '--', 'test/e2e/identity_catalog.spec.ts', 'test/e2e/identity_future_catalog.spec.ts', '--project=chromium', '--output=tmp/spec64-72-final-results']' timed out after 300 seconds",
+    "seconds": 300.57
+  },
+  "combinedRunDeadlines": [
+    {
+      "viewport": "375x812",
+      "result": "30s per-test capture deadline, no failed behavior assertion"
+    },
+    {
+      "viewport": "844x390",
+      "result": "30s per-test capture deadline, no failed behavior assertion"
+    },
+    {
+      "viewport": "1280x800",
+      "result": "interrupted by300s supervisor bound"
+    },
+    {
+      "target": "scoped V8 coverage",
+      "result": "not reached before supervisor bound"
+    }
+  ],
+  "affectedFocusedReplay": {
+    "command": [
+      "npm",
+      "run",
+      "test:e2e",
+      "--",
+      "test/e2e/identity_future_catalog.spec.ts",
+      "--project=chromium",
+      "--grep",
+      "375x812|844x390|1280x800|measured V8",
+      "--output=tmp/spec64-72-deadline-results"
+    ],
+    "exitCode": 0,
+    "seconds": 53.27
+  },
+  "focusedReplayResult": "4passed, zero skipped,48.7s (supervisor53.27s)",
+  "viewportBudget": "Only five multi-state screenshot-heavy future viewport cases now use60s; all assertions unchanged. User Opera/remote-desktop processes were not touched.",
+  "all20SelectedCasesVerifiedAcrossRuns": true,
+  "futureCoverage": {
+    "metric": "executed Chromium V8 function/block ranges, nested ranges counted separately; not line/byte coverage",
+    "scope": [
+      "renderFutureConcept",
+      "showView",
+      "nested card-description callback",
+      "returnFromFutureConcept"
+    ],
+    "covered": 23,
+    "total": 23,
+    "percent": 100,
+    "functionsCovered": 4,
+    "functionsTotal": 4
+  },
+  "existingCatalogCoverage": {
+    "metric": "executed V8 function/block ranges; nested ranges counted individually, not line or byte coverage",
+    "covered": 62,
+    "total": 72,
+    "percent": 86.11111111111111,
+    "functionsCovered": 20,
+    "functionsTotal": 21
+  },
+  "runtime": "Both cards/destinations and proof sheet: every image decoded, local Montserrat loaded, zero errors/non2xx/off-origin requests, GET-only. Malformed/prototype hashes fall back to catalog.",
+  "lifecycle": "Finite supervisors closed only their owned browser/server; browser window released to root/#73 immediately after affected replay",
+  "limits": "Local Chromium behavior/rendering only; new #72 artwork owner approval and whole-spec/device/performance acceptance remain separate."
+}

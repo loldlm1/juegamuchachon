@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "filesVerified": 19,
+  "sha256AndBytesMatch": true,
+  "svgIdsUnique": true,
+  "noSvgEmbeddedRasters": true,
+  "standaloneExportsHaveNoFontDependentText": true,
+  "fontNoticeRetained": true,
+  "fontNoticeTrailingWhitespaceNormalizedOnly": true,
+  "licenseWordsAndLineCountPreserved": true
+}

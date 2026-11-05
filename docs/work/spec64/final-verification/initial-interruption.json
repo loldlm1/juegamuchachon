@@ -1,0 +1,7 @@
+{
+  "time": "2026-11-05T18:00:52.884159+00:00",
+  "reason": "Coordinator intentionally interrupts initial whole-bundle replay to fix final-review Spanish reviewer presentation and stale proof approval before the complete final replay. This is not intended RED evidence or a diagnosed application failure.",
+  "ownedProcessGroup": 2891903,
+  "candidate": "d210530f4f1e3f4f86d6202a98b488af0606e974",
+  "actualBrowserExit": -15
+}

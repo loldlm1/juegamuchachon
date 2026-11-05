@@ -1,0 +1,161 @@
+
+> test:e2e
+> playwright test test/e2e/identity_handoff.spec.ts test/e2e/identity_catalog.spec.ts test/e2e/identity_practice.spec.ts --project=chromium --timeout=60000 --output=tmp/spec64-74-affected-results
+
+
+Running 33 tests using 1 worker
+
+(node:2857650) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › test/e2e/identity_catalog.spec.ts:59:5 › catalog navigation presents truthful room and practice choices and returns to games (3.2s)
+  ✓   2 [chromium] › test/e2e/identity_catalog.spec.ts:86:5 › practice requires sign-in but accepts an unverified account without financial effects (2.0s)
+  ✓   3 [chromium] › test/e2e/identity_catalog.spec.ts:98:5 › synthetic account states preserve unverified browsing and practice (2.9s)
+  ✓   4 [chromium] › test/e2e/identity_catalog.spec.ts:119:5 › empty, loading, partial, unavailable and error states offer safe recovery (4.3s)
+  ✓   5 [chromium] › test/e2e/identity_catalog.spec.ts:151:5 › local assets, font and browser effects stay inside the review bundle (2.2s)
+  ✓   6 [chromium] › test/e2e/identity_catalog.spec.ts:180:7 › rendered 390x844: usable geometry, keyboard, contrast and reduced motion (4.7s)
+  ✓   7 [chromium] › test/e2e/identity_catalog.spec.ts:180:7 › rendered 844x390: usable geometry, keyboard, contrast and reduced motion (7.2s)
+  ✓   8 [chromium] › test/e2e/identity_catalog.spec.ts:180:7 › rendered 1280x800: usable geometry, keyboard, contrast and reduced motion (6.3s)
+  ✓   9 [chromium] › test/e2e/identity_catalog.spec.ts:180:7 › rendered 320x812: usable geometry, keyboard, contrast and reduced motion (3.9s)
+  ✓  10 [chromium] › test/e2e/identity_catalog.spec.ts:180:7 › rendered 375x812: usable geometry, keyboard, contrast and reduced motion (4.2s)
+  ✓  11 [chromium] › test/e2e/identity_catalog.spec.ts:231:5 › catalog demonstrations have measured Chromium V8 function and block coverage (6.5s)
+  ✘  12 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out A practicar gate connects its actual account next step (1.0m)
+(node:2860585) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out Ver salas para jugar gate connects its actual account next step (2.1s)
+  ✓  14 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › unverified Ver salas para jugar gate connects its actual account next step (1.8s)
+  ✓  15 [chromium] › test/e2e/identity_handoff.spec.ts:31:5 › standalone practice gate connects login without enabling the scene (1.3s)
+  ✓  16 [chromium] › test/e2e/identity_handoff.spec.ts:40:5 › changing catalog dialogs clears the previous gated next step (1.6s)
+  ✓  17 [chromium] › test/e2e/identity_handoff.spec.ts:53:7 › review entry and assembled local destinations at 1280x800 (7.1s)
+  ✓  18 [chromium] › test/e2e/identity_handoff.spec.ts:53:7 › review entry and assembled local destinations at 390x844 (5.5s)
+  ✓  19 [chromium] › test/e2e/identity_handoff.spec.ts:53:7 › review entry and assembled local destinations at 844x390 (5.5s)
+  ✓  20 [chromium] › test/e2e/identity_handoff.spec.ts:53:7 › review entry and assembled local destinations at 320x812 (5.6s)
+  ✓  21 [chromium] › test/e2e/identity_handoff.spec.ts:53:7 › review entry and assembled local destinations at 375x812 (5.4s)
+  ✓  22 [chromium] › test/e2e/identity_practice.spec.ts:18:5 › catalog opens the practice sample only for signed-in fixtures, including unverified accounts (1.9s)
+  ✓  23 [chromium] › test/e2e/identity_practice.spec.ts:41:5 › practice gives instructions, control feedback, menu, completion, reset and error recovery (5.9s)
+  ✓  24 [chromium] › test/e2e/identity_practice.spec.ts:78:5 › access fixture is allowlisted and can return safely to the catalog (2.0s)
+  ✓  25 [chromium] › test/e2e/identity_practice.spec.ts:89:5 › scene density, ownership, food values and current effects stay distinct from future concepts (3.9s)
+  ✓  26 [chromium] › test/e2e/identity_practice.spec.ts:119:7 › practice rendered 390x844: fit, labels, focus, controls and reduced motion (4.7s)
+  ✓  27 [chromium] › test/e2e/identity_practice.spec.ts:119:7 › practice rendered 844x390: fit, labels, focus, controls and reduced motion (5.9s)
+  ✓  28 [chromium] › test/e2e/identity_practice.spec.ts:119:7 › practice rendered 1280x800: fit, labels, focus, controls and reduced motion (7.8s)
+  ✓  29 [chromium] › test/e2e/identity_practice.spec.ts:119:7 › practice rendered 320x812: fit, labels, focus, controls and reduced motion (4.7s)
+  ✓  30 [chromium] › test/e2e/identity_practice.spec.ts:119:7 › practice rendered 375x812: fit, labels, focus, controls and reduced motion (5.1s)
+  ✓  31 [chromium] › test/e2e/identity_practice.spec.ts:185:5 › practice keeps all browser effects local and measures Chromium V8 executable ranges (6.1s)
+  ✓  32 [chromium] › test/e2e/identity_practice.spec.ts:246:5 › Escape dismisses every practice panel and returns focus to the menu (1.8s)
+  ✓  33 [chromium] › test/e2e/identity_practice.spec.ts:265:5 › short landscape instructions open with their heading visible before scrolling (975ms)
+
+
+  1) [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out A practicar gate connects its actual account next step
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Browser logs:
+
+    <launching> /home/loldlm/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,AvoidCorsURLLoaderRestartOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-YjYbqO --remote-debugging-pipe --no-startup-window
+    <launched> pid=2857699
+    [pid=2857699][err] [1105/134133.987083:WARNING:components/dbus/xdg/portal.cc:126] Failed to register with org.freedesktop.host.portal.Registry
+    [pid=2857699][err] [1105/134134.055139:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+    [pid=2857699][err] [1105/134151.182841:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134151.226500:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134151.259532:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134151.312894:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134151.353667:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134151.383382:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134151.418910:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134151.456512:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134151.485879:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134151.517482:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134151.547889:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134157.442845:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134157.482609:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134157.526302:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134157.563631:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134157.591539:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134157.635123:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134157.669547:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134157.702378:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134157.760758:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134157.791449:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134157.826670:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134203.213042:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134203.245494:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134203.275596:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134203.307341:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134203.344030:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134203.370599:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134203.404665:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134203.433780:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134203.464951:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134203.493344:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134203.523388:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134209.336674:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134209.366976:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134209.402633:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134209.439832:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134209.468898:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134209.502994:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134209.532602:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134209.558638:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134209.586929:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134209.620759:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134209.648599:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134213.240840:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134213.274521:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134213.308150:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134213.340957:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134213.370252:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134213.404045:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134213.442841:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134213.476520:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134213.514697:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134213.543453:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699][err] [1105/134213.572984:INFO:CONSOLE:7] "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently", source:  (7)
+    [pid=2857699] <gracefully close start>
+    Call log:
+      - waiting for getByRole('button', { name: 'A practicar', exact: true })
+        - locator resolved to <button type="button" data-action="practice" class="button secondary">A practicar</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is not stable
+      - retrying click action
+        - waiting for element to be visible, enabled and stable
+        - element is not visible
+      - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        115 × waiting for element to be visible, enabled and stable
+            - element is not visible
+          - retrying click action
+            - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      19 |     await page.getByRole('combobox', { name: 'Cuenta de muestra', exact: true }).selectOption(account);
+      20 |     await page.getByRole('button', { name: 'Ver juego', exact: true }).click();
+    > 21 |     await page.getByRole('button', { name: action, exact: true }).click();
+         |                                                                   ^
+      22 |     const link = page.getByRole('dialog').getByRole('link', { name: account === 'unverified' ? 'Confirmar correo' : 'Explorar acceso', exact: true });
+      23 |     await expect(link).toHaveAttribute('href', target);
+      24 |     await link.focus();
+        at /home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-74-identity-handoff/test/e2e/identity_handoff.spec.ts:21:67
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp/spec64-74-affected-results/identity_handoff-signed-ou-5107b-ts-actual-account-next-step-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tmp/spec64-74-affected-results/identity_handoff-signed-ou-5107b-ts-actual-account-next-step-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    tmp/spec64-74-affected-results/identity_handoff-signed-ou-5107b-ts-actual-account-next-step-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace tmp/spec64-74-affected-results/identity_handoff-signed-ou-5107b-ts-actual-account-next-step-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out A practicar gate connects its actual account next step
+  32 passed (3.4m)

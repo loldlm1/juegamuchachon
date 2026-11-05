@@ -1,0 +1,540 @@
+{
+  "metric": "executed V8 function/block ranges; nested ranges counted individually, not line/branch/byte coverage",
+  "covered": 71,
+  "total": 73,
+  "percent": 97.26027397260275,
+  "functionsCovered": 23,
+  "functionsTotal": 24,
+  "uncovered": [
+    {
+      "function": "",
+      "startOffset": 7330,
+      "endOffset": 7367,
+      "count": 0
+    },
+    {
+      "function": "",
+      "startOffset": 9430,
+      "endOffset": 9477,
+      "count": 0
+    }
+  ],
+  "entries": [
+    {
+      "url": "http://127.0.0.1:4199/rooms.js",
+      "scriptId": "7",
+      "source": "// Bounded design fixtures only. No requests, persistence, money or game runtime.\nconst byId = id => document.getElementById(id);\nconst rooms = [\n  { id: '01', name: 'Una vuelta con la gente', state: 'available', label: 'Disponible · 0 de 4', copy: 'Hay espacio para sumarte. Revisa la entrada y las reglas antes de reservar.' },\n  { id: '02', name: 'La mesa está completa', state: 'full', label: 'Llena · 4 de 4', copy: 'Todas las plazas están ocupadas. Puedes revisar sus condiciones o escoger otra sala.' },\n  { id: '03', name: 'Nos vemos en la próxima', state: 'unavailable', label: 'No disponible', copy: 'Esta oferta no admite nuevas reservas. Las condiciones siguen visibles para consultarlas.' },\n];\nlet selected = rooms[0];\nlet phase = 'before';\nlet view = 'list';\nlet ready = false;\nconst phaseChoice = byId('phase-state');\nconst listChoice = byId('list-state');\nconst longChoice = byId('long-content');\nconst messages = {\n  empty: ['Todavía no hay salas', 'No hay salas para mostrar en este momento. Puedes volver a consultar o regresar a Culebreo.', 'Volver a consultar'],\n  loading: ['Buscando sala para ti…', 'Muestra fija de carga; no hay una consulta en curso. Puedes mostrar las salas de ejemplo cuando quieras.', 'Mostrar salas'],\n  error: ['No pudimos mostrar las salas', 'Hubo un tropiezo al cargar esta lista de ejemplo. Vuelve a intentar para consultar las salas.', 'Volver a intentar'],\n};\nconst moments = {\n  waiting: ['Tu plaza está reservada', 'En espera', 'Falta otra persona conectada para alcanzar el mínimo de 2. Tu entrada sigue reservada.', 'Puedes marcar Listo o salir y liberar la reserva antes del inicio.'],\n  countdown: ['Nos estamos preparando', 'Cuenta regresiva', 'Inicio en 02:35 · 2 participantes conectados de un máximo de 4. Tu entrada sigue reservada.', 'El plazo ya empezó. Listo puede adelantar el inicio; al vencer el plazo, la partida comienza aunque no todos estén listos.'],\n  started: ['La partida ya comenzó', 'En curso · plantel cerrado', 'La entrada se comprometió una sola vez. Ya no se admiten nuevas entradas ni reemplazos.', 'El tiempo continúa aunque te desconectes. Volver a tu partida no cobra otra entrada y no garantiza devolución.'],\n  cancelled: ['La sala fue cancelada', 'Cancelada antes del inicio', 'La sala se canceló antes de comenzar. Se liberaron tu plaza y las 100 chapitas reservadas, sin comisión. No es un premio ni una devolución de entrada comprometida.', 'Tus 500 chapitas de ejemplo vuelven a estar disponibles. Puedes buscar otra sala.'],\n  released: ['Reserva liberada', 'Saliste antes del inicio', 'Se liberaron tu plaza y las 100 chapitas reservadas, sin comisión. No es un premio ni una devolución de entrada comprometida.', 'Tus 500 chapitas de ejemplo vuelven a estar disponibles. Puedes buscar otra sala.'],\n};\n\nfunction roomName(room) {\n  return `Sala ${room.id} · ${longChoice.checked ? 'Una vuelta larguísima con ArepitaConQuesoYGuasacacaDelÁvila y toda la gente del barrio' : room.name}`;\n}\n\nfunction renderList() {\n  const message = messages[listChoice.value];\n  byId('room-grid').hidden = Boolean(message);\n  byId('list-message').hidden = !message;\n  if (message) {\n    ['list-message-title', 'list-message-copy', 'list-recovery'].forEach((id, index) => { byId(id).textContent = message[index]; });\n  }\n  byId('list-feedback').hidden = !['partial', 'success'].includes(listChoice.value);\n  byId('list-feedback').textContent = listChoice.value === 'partial'\n    ? 'ⓘ Solo pudimos mostrar parte de las salas. Puedes revisar la oferta visible o volver a consultar.'\n    : '✓ Lista de ejemplo recuperada. Revisa las condiciones antes de reservar.';\n  byId('room-grid').replaceChildren();\n  const visibleRooms = listChoice.value === 'partial' ? rooms.slice(0, 1) : rooms;\n  visibleRooms.forEach(room => {\n    const card = document.createElement('article');\n    card.className = 'room-card';\n    card.setAttribute('aria-labelledby', `room-${room.id}-title`);\n    // Only fixed, source-controlled SVG/markup enters this template. Names use textContent.\n    card.innerHTML = `<div class=\"room-card-top\"><span class=\"room-number\" aria-hidden=\"true\">${room.id}</span><svg class=\"room-seat-art\" viewBox=\"0 0 44 44\" fill=\"none\" aria-hidden=\"true\"><rect x=\"14\" y=\"14\" width=\"16\" height=\"16\" rx=\"5\" stroke=\"currentColor\" stroke-width=\"2\"/><circle cx=\"22\" cy=\"6\" r=\"3\" fill=\"currentColor\"/><circle cx=\"38\" cy=\"22\" r=\"3\" fill=\"currentColor\"/><circle cx=\"22\" cy=\"38\" r=\"3\" fill=\"currentColor\"/><circle cx=\"6\" cy=\"22\" r=\"3\" fill=\"currentColor\"/></svg></div><h3 id=\"room-${room.id}-title\"></h3><span class=\"status-chip\"></span><p></p><button class=\"button secondary\" type=\"button\">Ver condiciones</button>`;\n    card.querySelector('h3').textContent = roomName(room);\n    card.querySelector('.status-chip').textContent = room.label;\n    card.querySelector('p').textContent = room.copy;\n    card.querySelector('button').addEventListener('click', () => { selected = room; setView('detail'); });\n    byId('room-grid').append(card);\n  });\n}\n\nfunction renderBalance() {\n  const held = ['waiting', 'countdown'].includes(phase);\n  const committed = phase === 'started';\n  byId('available-balance').textContent = `${held || committed ? 400 : 500} chapitas`;\n  byId('reserved-balance').textContent = `${held ? 100 : 0} chapitas`;\n  byId('reserved-help').textContent = held ? 'Apartadas para esta sala; todavía no van al bote' : committed ? 'Esta entrada ya pasó al bote' : 'No hay entradas apartadas en este ejemplo';\n  byId('committed-entry').hidden = !committed;\n}\n\nfunction renderDetail() {\n  byId('selected-room').textContent = roomName(selected);\n  byId('reserve').disabled = selected.state !== 'available';\n  byId('room-availability').textContent = selected.state === 'full'\n    ? '⊘ Sala llena. No quedan plazas; vuelve a salas para elegir otra.'\n    : selected.state === 'unavailable' ? '⊘ No admite nuevas reservas. Vuelve a salas para consultar otra oferta.'\n      : '✓ Hay plaza disponible en esta muestra. Revisar las condiciones todavía no reserva tu entrada.';\n}\n\nfunction renderLobby() {\n  const moment = moments[phase];\n  byId('lobby-chip').textContent = moment[1];\n  byId('lobby-room').textContent = roomName(selected);\n  byId('lobby-status').textContent = moment[2];\n  byId('lobby-note').textContent = moment[3];\n  const held = ['waiting', 'countdown'].includes(phase);\n  byId('ready').hidden = !held;\n  byId('leave').hidden = !held;\n  byId('readiness-help').hidden = !held;\n  byId('rejoin').hidden = phase !== 'started';\n  byId('find-room').hidden = held || phase === 'started';\n  byId('ready').textContent = ready ? 'Quitar Listo' : 'Marcar Listo';\n  byId('ready').setAttribute('aria-pressed', String(ready));\n  byId('participant-list').replaceChildren();\n  const names = phase === 'waiting' ? ['Arepita'] : ['Arepita', 'Guayoyo'];\n  if (held || phase === 'started') names.forEach((name, index) => {\n    const participant = document.createElement('li');\n    const badge = document.createElement('span');\n    badge.className = 'participant-badge'; badge.textContent = String(index + 1).padStart(2, '0'); badge.setAttribute('aria-hidden', 'true');\n    const text = document.createElement('div'); text.className = 'participant-text';\n    const title = document.createElement('strong');\n    title.textContent = `${index === 0 && longChoice.checked ? 'ArepitaConQuesoYGuasacacaDelÁvila' : name}${index === 0 ? ' · Tú' : ''}`;\n    const status = document.createElement('span');\n    status.textContent = phase === 'started' ? 'Participante del plantel fijado' : index === 0 && ready ? '✓ Listo · conectado' : '○ Sin marcar Listo · conectado';\n    text.append(title, status); participant.append(badge, text); byId('participant-list').append(participant);\n  });\n}\n\nfunction render() {\n  byId('room-list').hidden = view !== 'list';\n  byId('room-detail').hidden = view !== 'detail';\n  byId('lobby').hidden = view !== 'lobby';\n  byId('view-title').textContent = view === 'list' ? 'Escoge tu sala' : view === 'detail' ? 'Antes de reservar' : moments[phase][0];\n  byId('view-intro').textContent = view === 'list' ? 'Mira quiénes están y revisa las condiciones. Elegir una sala todavía no reserva nada.'\n    : view === 'detail' ? 'Conoce la entrada, el plazo y el reparto. Tú decides después de revisarlos.' : 'Tu entrada y estas condiciones siguen visibles en cada momento.';\n  renderBalance(); renderList(); renderDetail();\n  if (view === 'lobby') renderLobby();\n}\n\nfunction setView(next) {\n  view = next;\n  if (next !== 'lobby') { phase = 'before'; phaseChoice.value = 'before'; ready = false; }\n  byId('reservation-error').hidden = true;\n  render();\n  byId('view-title').focus({ preventScroll: true });\n  byId('main').scrollIntoView({ behavior: 'instant', block: 'start' });\n}\n\nfunction setMoment(next) {\n  phase = next; ready = false; selected = rooms[0]; phaseChoice.value = next;\n  setView(next === 'before' ? 'detail' : 'lobby');\n}\n\nbyId('back-to-rooms').addEventListener('click', () => setView('list'));\nbyId('find-room').addEventListener('click', () => setView('list'));\nbyId('reserve').addEventListener('click', () => {\n  if (byId('reservation-result').value === 'error') { byId('reservation-error').hidden = false; return; }\n  setMoment('waiting');\n});\nbyId('ready').addEventListener('click', () => { ready = !ready; renderLobby(); });\nbyId('leave').addEventListener('click', () => setMoment('released'));\nbyId('rejoin').addEventListener('click', () => { location.href = './competition.html'; });\nphaseChoice.addEventListener('change', () => setMoment(phaseChoice.value));\nlistChoice.addEventListener('change', () => setView('list'));\nlongChoice.addEventListener('change', render);\nbyId('list-recovery').addEventListener('click', () => { listChoice.value = 'success'; setView('list'); });\ndocument.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); byId('main').focus(); });\nrender();\n",
+      "functions": [
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 0,
+              "endOffset": 9906,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "byId",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 95,
+              "endOffset": 128,
+              "count": 772
+            }
+          ]
+        },
+        {
+          "functionName": "roomName",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 2801,
+              "endOffset": 2983,
+              "count": 119
+            },
+            {
+              "startOffset": 2876,
+              "endOffset": 2966,
+              "count": 4
+            },
+            {
+              "startOffset": 2967,
+              "endOffset": 2978,
+              "count": 115
+            }
+          ]
+        },
+        {
+          "functionName": "renderList",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 2985,
+              "endOffset": 5011,
+              "count": 28
+            },
+            {
+              "startOffset": 3159,
+              "endOffset": 3297,
+              "count": 3
+            },
+            {
+              "startOffset": 3456,
+              "endOffset": 3557,
+              "count": 1
+            },
+            {
+              "startOffset": 3562,
+              "endOffset": 3638,
+              "count": 27
+            },
+            {
+              "startOffset": 3733,
+              "endOffset": 3752,
+              "count": 1
+            },
+            {
+              "startOffset": 3753,
+              "endOffset": 3760,
+              "count": 27
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 3234,
+              "endOffset": 3291,
+              "count": 9
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 3785,
+              "endOffset": 5007,
+              "count": 82
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4920,
+              "endOffset": 4965,
+              "count": 4
+            }
+          ]
+        },
+        {
+          "functionName": "renderBalance",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 5013,
+              "endOffset": 5532,
+              "count": 28
+            },
+            {
+              "startOffset": 5188,
+              "endOffset": 5200,
+              "count": 25
+            },
+            {
+              "startOffset": 5201,
+              "endOffset": 5206,
+              "count": 4
+            },
+            {
+              "startOffset": 5207,
+              "endOffset": 5212,
+              "count": 24
+            },
+            {
+              "startOffset": 5274,
+              "endOffset": 5279,
+              "count": 3
+            },
+            {
+              "startOffset": 5280,
+              "endOffset": 5283,
+              "count": 25
+            },
+            {
+              "startOffset": 5339,
+              "endOffset": 5391,
+              "count": 3
+            },
+            {
+              "startOffset": 5392,
+              "endOffset": 5482,
+              "count": 25
+            },
+            {
+              "startOffset": 5404,
+              "endOffset": 5436,
+              "count": 1
+            },
+            {
+              "startOffset": 5437,
+              "endOffset": 5482,
+              "count": 24
+            }
+          ]
+        },
+        {
+          "functionName": "renderDetail",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 5534,
+              "endOffset": 6042,
+              "count": 28
+            },
+            {
+              "startOffset": 5751,
+              "endOffset": 5819,
+              "count": 2
+            },
+            {
+              "startOffset": 5824,
+              "endOffset": 6039,
+              "count": 26
+            },
+            {
+              "startOffset": 5859,
+              "endOffset": 5934,
+              "count": 2
+            },
+            {
+              "startOffset": 5941,
+              "endOffset": 6039,
+              "count": 24
+            }
+          ]
+        },
+        {
+          "functionName": "renderLobby",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 6044,
+              "endOffset": 7740,
+              "count": 9
+            },
+            {
+              "startOffset": 6540,
+              "endOffset": 6562,
+              "count": 4
+            },
+            {
+              "startOffset": 6600,
+              "endOffset": 6616,
+              "count": 1
+            },
+            {
+              "startOffset": 6617,
+              "endOffset": 6633,
+              "count": 8
+            },
+            {
+              "startOffset": 6778,
+              "endOffset": 6791,
+              "count": 4
+            },
+            {
+              "startOffset": 6792,
+              "endOffset": 6816,
+              "count": 5
+            },
+            {
+              "startOffset": 6829,
+              "endOffset": 6851,
+              "count": 4
+            },
+            {
+              "startOffset": 6853,
+              "endOffset": 7738,
+              "count": 6
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 6867,
+              "endOffset": 7736,
+              "count": 8
+            },
+            {
+              "startOffset": 7308,
+              "endOffset": 7329,
+              "count": 6
+            },
+            {
+              "startOffset": 7330,
+              "endOffset": 7367,
+              "count": 0
+            },
+            {
+              "startOffset": 7389,
+              "endOffset": 7398,
+              "count": 6
+            },
+            {
+              "startOffset": 7399,
+              "endOffset": 7403,
+              "count": 2
+            },
+            {
+              "startOffset": 7503,
+              "endOffset": 7538,
+              "count": 2
+            },
+            {
+              "startOffset": 7539,
+              "endOffset": 7620,
+              "count": 6
+            },
+            {
+              "startOffset": 7553,
+              "endOffset": 7561,
+              "count": 5
+            },
+            {
+              "startOffset": 7562,
+              "endOffset": 7585,
+              "count": 1
+            },
+            {
+              "startOffset": 7586,
+              "endOffset": 7620,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "functionName": "render",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 7742,
+              "endOffset": 8437,
+              "count": 28
+            },
+            {
+              "startOffset": 7952,
+              "endOffset": 7970,
+              "count": 16
+            },
+            {
+              "startOffset": 7971,
+              "endOffset": 8032,
+              "count": 12
+            },
+            {
+              "startOffset": 7991,
+              "endOffset": 8012,
+              "count": 5
+            },
+            {
+              "startOffset": 8013,
+              "endOffset": 8032,
+              "count": 7
+            },
+            {
+              "startOffset": 8085,
+              "endOffset": 8174,
+              "count": 16
+            },
+            {
+              "startOffset": 8179,
+              "endOffset": 8346,
+              "count": 12
+            },
+            {
+              "startOffset": 8199,
+              "endOffset": 8278,
+              "count": 5
+            },
+            {
+              "startOffset": 8279,
+              "endOffset": 8346,
+              "count": 7
+            },
+            {
+              "startOffset": 8421,
+              "endOffset": 8435,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "functionName": "setView",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 8439,
+              "endOffset": 8751,
+              "count": 25
+            },
+            {
+              "startOffset": 8503,
+              "endOffset": 8569,
+              "count": 18
+            }
+          ]
+        },
+        {
+          "functionName": "setMoment",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 8753,
+              "endOffset": 8910,
+              "count": 8
+            },
+            {
+              "startOffset": 8886,
+              "endOffset": 8896,
+              "count": 1
+            },
+            {
+              "startOffset": 8897,
+              "endOffset": 8906,
+              "count": 7
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 8960,
+              "endOffset": 8981,
+              "count": 3
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 9028,
+              "endOffset": 9049,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 9094,
+              "endOffset": 9233,
+              "count": 2
+            },
+            {
+              "startOffset": 9154,
+              "endOffset": 9232,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 9276,
+              "endOffset": 9316,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 9359,
+              "endOffset": 9386,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": false,
+          "ranges": [
+            {
+              "startOffset": 9430,
+              "endOffset": 9477,
+              "count": 0
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 9519,
+              "endOffset": 9553,
+              "count": 6
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 9594,
+              "endOffset": 9615,
+              "count": 6
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 9713,
+              "endOffset": 9769,
+              "count": 3
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 9835,
+              "endOffset": 9893,
+              "count": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

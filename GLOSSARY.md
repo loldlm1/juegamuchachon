@@ -8,6 +8,22 @@ Vocabulario del catálogo y de las modalidades de juego de la plataforma.
 Una experiencia jugable ofrecida en el catálogo de la plataforma. Un juego puede disponer de varias salas simultáneas.
 _Avoid_: Sala, partida (como sinónimos de juego)
 
+**Identidad visual de juego**:
+La expresión visual propia de un juego, alineada con la marca compartida de Juegamuchachón. Se distingue de la versión del juego y de las condiciones de sus partidas.
+_Avoid_: Identidad de toda la plataforma, versión de juego (como sinónimos)
+
+**Culebreo**:
+El juego de arena de serpientes de Juegamuchachón, conocido inicialmente como Serpientes.
+_Avoid_: Serpientes (como nombre de marca definitivo)
+
+**Corredera**:
+La propuesta de juego de carreras de obstáculos de Juegamuchachón.
+_Avoid_: Culebreo, Pinta la Zona (como sinónimos)
+
+**Pinta la Zona**:
+La propuesta de juego de captura de territorio de Juegamuchachón.
+_Avoid_: Culebreo, Corredera (como sinónimos)
+
 **Versión de juego**:
 Una revisión identificada de un juego, con numeración propia e independiente de la de otros juegos. Identifica la experiencia ofrecida sin sustituir las condiciones particulares de cada partida.
 _Avoid_: Versión de la plataforma, configuración de juego (como sinónimos)

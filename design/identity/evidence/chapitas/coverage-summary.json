@@ -1,0 +1,31 @@
+{
+  "source": "chapitas.js",
+  "sourceSha256": "e0fc146c3cc9a27bc8662d41797aa7fbb66167665fd55668f1ed59e3746615a0",
+  "sourceMatchesWorkingFile": true,
+  "sameSourceSessions": 1,
+  "v8Ranges": {
+    "covered": 99,
+    "total": 102,
+    "percent": 97.06
+  },
+  "v8Functions": {
+    "covered": 26,
+    "total": 26,
+    "percent": 100.0
+  },
+  "note": "Chromium V8 block/function coverage from connected browser journeys, not line/statement/application coverage. Single document/source session; no cross-document union needed.",
+  "uncovered": [
+    {
+      "function": "",
+      "text": "? requestedAccount"
+    },
+    {
+      "function": "parse",
+      "text": "return null;"
+    },
+    {
+      "function": "",
+      "text": "return;"
+    }
+  ]
+}

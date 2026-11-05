@@ -1,0 +1,173 @@
+{
+  "checked_at_utc": "2026-11-05T13:09:48.098699+00:00",
+  "repository": "loldlm1/juegamuchachon",
+  "parent": 64,
+  "result": "PASS",
+  "ticket_count": 10,
+  "native_parent_links": 10,
+  "native_blocking_edges": 15,
+  "verified_reverse_edges": 15,
+  "parent_body_title_state_labels_comments_unchanged": true,
+  "parent_child_set_exact": true,
+  "approved_local_sources_unchanged": true,
+  "source_stories_covered": 126,
+  "initial_frontier": [
+    65
+  ],
+  "tickets": [
+    {
+      "key": "T01",
+      "number": 65,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/65",
+      "exact_body_title_label_state_parent": "PASS",
+      "blocked_by": [],
+      "blocking": [
+        66,
+        67,
+        69,
+        70,
+        71,
+        72
+      ],
+      "normalized_body_sha256": "a6d1725d544765d5fd3b5b920932c45707cd5f693e6c4a728b21fdf706a50f26"
+    },
+    {
+      "key": "T02",
+      "number": 66,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/66",
+      "exact_body_title_label_state_parent": "PASS",
+      "blocked_by": [
+        65
+      ],
+      "blocking": [
+        68,
+        73
+      ],
+      "normalized_body_sha256": "d24bc5125277a9b45b55c826965881ffccd65b649a912cc73d3fa3213f7731bc"
+    },
+    {
+      "key": "T03",
+      "number": 67,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/67",
+      "exact_body_title_label_state_parent": "PASS",
+      "blocked_by": [
+        65
+      ],
+      "blocking": [
+        74
+      ],
+      "normalized_body_sha256": "d623b3516ea87f1cc2f595d67c23fbe17ab52ec4e8dbc535f64d46c3892491dd"
+    },
+    {
+      "key": "T04",
+      "number": 68,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/68",
+      "exact_body_title_label_state_parent": "PASS",
+      "blocked_by": [
+        66
+      ],
+      "blocking": [
+        74
+      ],
+      "normalized_body_sha256": "0c3896ba291c2d87a6af0bc85943e8442e6ea5d374152fd7e5a6e5c6ac1c5f19"
+    },
+    {
+      "key": "T05",
+      "number": 69,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/69",
+      "exact_body_title_label_state_parent": "PASS",
+      "blocked_by": [
+        65
+      ],
+      "blocking": [
+        74
+      ],
+      "normalized_body_sha256": "67d07cbf87daa55dc9788be3abcb02781eeb0c702028f3bd6fdd2ee52c37e7d9"
+    },
+    {
+      "key": "T06",
+      "number": 70,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/70",
+      "exact_body_title_label_state_parent": "PASS",
+      "blocked_by": [
+        65
+      ],
+      "blocking": [
+        74
+      ],
+      "normalized_body_sha256": "87620e3e93f3bf95f631a64a63eecaa557ebdfb222f2a972f8ab221480b51f5e"
+    },
+    {
+      "key": "T07",
+      "number": 71,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/71",
+      "exact_body_title_label_state_parent": "PASS",
+      "blocked_by": [
+        65
+      ],
+      "blocking": [
+        74
+      ],
+      "normalized_body_sha256": "6de66fc905c4528a3dda2da927a64ea706720f012fba46585cc479453bd92eda"
+    },
+    {
+      "key": "T08",
+      "number": 72,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/72",
+      "exact_body_title_label_state_parent": "PASS",
+      "blocked_by": [
+        65
+      ],
+      "blocking": [
+        74
+      ],
+      "normalized_body_sha256": "fae603fb6db7a068730c557ebad11f5ed5c5a6ee3fc4d092b3ecd0a4c93b19af"
+    },
+    {
+      "key": "T09",
+      "number": 73,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/73",
+      "exact_body_title_label_state_parent": "PASS",
+      "blocked_by": [
+        66
+      ],
+      "blocking": [
+        74
+      ],
+      "normalized_body_sha256": "cc090693c09588da4f966a4da9bbec69b6f2fd81952643709737d25190aeccb1"
+    },
+    {
+      "key": "T10",
+      "number": 74,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/74",
+      "exact_body_title_label_state_parent": "PASS",
+      "blocked_by": [
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "blocking": [],
+      "normalized_body_sha256": "fe0028f619b0301db4087805b5e6ed074c76b28fd7310325687a094566d83fc6"
+    }
+  ],
+  "independent_audit": {
+    "result": "PASS",
+    "checked_live_issues": 11,
+    "exact_child_bodies_titles_labels_states": 10,
+    "native_parent_links": 10,
+    "native_blocking_edges": 15,
+    "verified_reverse_edges": 15,
+    "parent_body_title_state_labels_comments_unchanged": true,
+    "parent_child_set_exact": true,
+    "canonical_manifest_numbers_urls_match": true,
+    "findings": [],
+    "mode": "Independent Codex agent read live GitHub and retained pre-publication source/snapshot; no writes."
+  },
+  "application_tests_run": false,
+  "implementation_started": false,
+  "verification_completed_at_utc": "2026-11-05T13:11:22.986892+00:00"
+}
