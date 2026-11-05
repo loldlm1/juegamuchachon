@@ -143,8 +143,8 @@ gap356ms. All296 recorded events fit the existing caps, with0 dropped records.
 The independent receipt checks verified all12 indexes/roles, HTTP101/open
 outcomes, timing bounds, unchanged source, helper hash and strict exported event
 keys/path classes. No raw URL, credential/actor field, headers, cookies or payload
-appears in the export. The reviewed helper sends no game `phx_join`, frame or
-input, and closes on open; ordinary platform LiveView/session activity during
+appears in the export. The reviewed helper sends no game `phx_join`, application
+payload or competitive input, and closes on open; ordinary platform LiveView/session activity during
 normal login/wallet navigation is explicitly separate. The source does not call
 admission, funding, settlement or other financial mutation operations. These two
 control receipts are not a before/after financial snapshot or cleanup proof.
