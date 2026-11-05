@@ -1,0 +1,16 @@
+
+> test:e2e
+> playwright test test/e2e/identity_handoff.spec.ts --project=chromium --grep gate connects|clears the previous --timeout=30000 --output=tmp/spec64-74-green-gates
+
+
+Running 5 tests using 1 worker
+
+(node:2855936) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out A practicar gate connects its actual account next step (2.3s)
+  ✓  2 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out Ver salas para jugar gate connects its actual account next step (1.9s)
+  ✓  3 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › unverified Ver salas para jugar gate connects its actual account next step (2.2s)
+  ✓  4 [chromium] › test/e2e/identity_handoff.spec.ts:31:5 › standalone practice gate connects login without enabling the scene (2.0s)
+  ✓  5 [chromium] › test/e2e/identity_handoff.spec.ts:40:5 › changing catalog dialogs clears the previous gated next step (2.5s)
+
+  5 passed (13.5s)

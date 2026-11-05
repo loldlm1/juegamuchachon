@@ -27,7 +27,7 @@ Status: initial catalog copy accepted with #65 on 2026-11-05; later families rem
 | catalog.long | Existing long candidate description, lines 67–70 | “Una partidita para estirar los reflejos” plus extended synthetic descriptive text | Stress specimen, no gameplay parameter or reward promise. |
 | catalog.return | No separate current game-information navigation | “Volver a juegos” / “Volver al juego” | Stable return action from detail/dialog. |
 
-The final rendered catalog is the source for exact visible punctuation and microcopy in this candidate. This table records the traceable editorial decision; follow-up slices append their own context/current/proposed/meaning entries and reconcile any wording changes. Do not infer that account access, room review, ranking, chapita activity or gameplay screen wording is complete because those families are listed here.
+The final rendered catalog is the source for exact visible punctuation and microcopy in this candidate. This table records the traceable editorial decision; the family sections below record the delivered context/current/proposed/meaning decisions. Their actual local pages are linked from the reviewer index; final owner/target acceptance remains separate.
 
 ## #67 — rooms, conditions and lobby
 
@@ -183,3 +183,15 @@ Current source is the unchanged account schema/controllers/live views at the imm
 | wallet.reset | Reviewer-only local sample boundary | “Preparar otra muestra” | Explicit demonstration reset retaining input; not cancelling/retrying a real pending operation. |
 
 Integrated account/settings actions: **Explorar mis chapitas** opens the confirmed local wallet specimen; **Confirmar correo para usar chapitas** opens the unverified confirmation specimen. The catalog gate retains **Explorar acceso** / **Confirmar correo**. These actions do not sign in, verify an inbox, change consent or move chapitas.
+
+## #74 — assembled navigation and reviewer copy
+
+| Context | Previous local context | Proposed Spanish | Preserved meaning |
+| --- | --- | --- | --- |
+| Signed-out practice/rooms gate | Truthful explanation with only return/close | “Explorar acceso” | Opens the actual local login specimen; no automatic login, practice or competitive access. |
+| Unverified rooms gate | Confirmation explanation with only return | “Confirmar correo” | Opens the actual unverified confirmation specimen; no verification, mail or room admission. Unverified Práctica stays available. |
+| Direct practice gate | Catalog return only | “Explorar acceso” plus “Volver al juego” | Sign-in next step without enabling the sample scene or requiring email confirmation for practice. |
+| Reviewer entry | Per-family reviewer controls | “Revisar paquete visual” / “Una mirada al paquete completo” | Reviewer-only index for six journeys, three shared masters, proofs and lab. No player feature or operation. |
+| Review status | Separate ticket acceptance records | “Qué está aprobado y qué falta revisar” | Distinguishes #65/#66 representative approvals from #72, later compositions, art-performance, unavailable/unspecified physical targets and final package acceptance. |
+
+Financial pending/review states are real domain meanings illustrated with synthetic data, not unfinished implementation destinations. Consultation never confirms settlement or repeats an operation. Exact reviewer paragraphs live in [review.html](review.html); current source meanings and earlier editorial evidence above remain applicable.

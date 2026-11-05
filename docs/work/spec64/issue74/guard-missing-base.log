@@ -1,0 +1,23 @@
+
+> test:e2e
+> playwright test test/e2e/identity_handoff.spec.ts --project=chromium --list
+
+Listing tests:
+Total: 0 tests in 0 files
+
+Error: IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.
+
+   at identity_handoff.spec.ts:6
+
+  4 |
+  5 | const identityReview = process.env.IDENTITY_REVIEW === '1';
+> 6 | if (identityReview && !process.env.BASE_URL) throw new Error('IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.');
+    |                                                    ^
+  7 | test.skip(!identityReview, 'Standalone identity bundle only; opt in with IDENTITY_REVIEW=1 and BASE_URL.');
+  8 | const evidence = resolve(process.env.IDENTITY_HANDOFF_EVIDENCE_DIR || 'tmp/spec64-74-ui');
+  9 | if (identityReview) mkdirSync(evidence, { recursive: true });
+    at Object.<anonymous> (/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-74-identity-handoff/test/e2e/identity_handoff.spec.ts:6:52)
+
+Error: No tests found.
+Make sure that arguments are regular expressions matching test files.
+You may need to escape symbols like "$" or "*" and quote the arguments.

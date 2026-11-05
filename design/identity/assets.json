@@ -598,21 +598,7 @@
       "exactTitle": "Pinta la Zona"
     }
   ],
-  "deferredAssets": [
-    {
-      "ticket": 66,
-      "roles": [
-        "Culebreo game heads/bodies/food/controls/states"
-      ]
-    },
-    {
-      "ticket": 74,
-      "roles": [
-        "portable identity skill"
-      ],
-      "additionalMascotVariants": "Only after owner master approval, and only for actual later-slice needs; no new pose or variant delivered by #65."
-    }
-  ],
+  "deferredAssets": [],
   "regeneration": "python3 design/identity/tools/export-assets.py; update this measured inventory after deliberate source/export changes; #66 head resize and SVG-copy commands in PROVENANCE.md; #72 python3 design/identity/tools/export-future-catalog.py",
   "approvalEvidence": "../../docs/work/spec-64.md",
   "ticket67": {
@@ -686,6 +672,14 @@
       "evidence": "../../docs/work/spec64/issue-73.md",
       "protocol": "../../docs/work/spec64/render-lab/protocol.md",
       "boundary": "Actual isolated headed Opera locally measured; physical SM-T725 Chrome and unspecified phone remain pending. Normal owner profile and whole game not tested; no app/release changes."
+    },
+    {
+      "ticket": 74,
+      "status": "assembled-local-handoff-final-acceptance-pending",
+      "entry": "review.html",
+      "skill": "../../.agents/skills/juegamuchachon-identity/SKILL.md",
+      "evidence": "../../docs/work/spec64/issue-74.md",
+      "assetChanges": "None; all39 retained assets byte-identical. Per-asset approvals remain authoritative."
     }
   ],
   "futureCatalog72": {
