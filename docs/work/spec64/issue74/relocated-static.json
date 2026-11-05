@@ -1,0 +1,47 @@
+{
+  "candidate": "f1f5310dc28ad8a98c310370221fd5e420dc3851",
+  "relocated": "/tmp/jm-spec64-74-relocated-f1f5310",
+  "trackedFilesCompared": 1353,
+  "differentFiles": [],
+  "assetsVerified": 39,
+  "skillReferences": [
+    "/tmp/jm-spec64-74-relocated-f1f5310/design/identity/GUIDELINES.md",
+    "/tmp/jm-spec64-74-relocated-f1f5310/design/identity/tokens.css",
+    "/tmp/jm-spec64-74-relocated-f1f5310/design/identity/COPY.md",
+    "/tmp/jm-spec64-74-relocated-f1f5310/design/identity/STATES.md",
+    "/tmp/jm-spec64-74-relocated-f1f5310/design/identity/review.html",
+    "/tmp/jm-spec64-74-relocated-f1f5310/design/identity/assets.json",
+    "/tmp/jm-spec64-74-relocated-f1f5310/design/identity/PROVENANCE.md",
+    "/tmp/jm-spec64-74-relocated-f1f5310/docs/agents/games.md",
+    "/tmp/jm-spec64-74-relocated-f1f5310/GLOSSARY.md",
+    "/tmp/jm-spec64-74-relocated-f1f5310/design/identity/README.md"
+  ],
+  "nativeDiscovery": "Documented repository .agents/skills path; no exposed native list endpoint/model invocation",
+  "excludedPresent": {
+    ".envrc": false,
+    ".env": false,
+    "node_modules": false
+  },
+  "fontNotices": [
+    [
+      "Montserrat-wght.ttf",
+      true
+    ],
+    [
+      "montserrat.woff2",
+      true
+    ],
+    [
+      "OFL.txt",
+      true
+    ],
+    [
+      "SOURCE.json",
+      true
+    ],
+    [
+      "METADATA.pb",
+      true
+    ]
+  ]
+}
