@@ -772,5 +772,23 @@
     "retained_event_count": 94,
     "new_full_N12_required": true
   },
-  "bug_transport_followup_issue": "https://github.com/loldlm1/juegamuchachon/issues/63"
+  "bug_transport_followup_issue": "https://github.com/loldlm1/juegamuchachon/issues/63",
+  "issue63_observation_window": {
+    "run_id": "3097ff1c-ba54-4484-a30f-67b68b6f5389",
+    "source_revision": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+    "docker_image_id": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
+    "helper_revision": "824934f",
+    "status": "IN PROGRESS",
+    "actual_started_at": "2026-11-05T04:49:45Z",
+    "original_gates_changed": false,
+    "resource_caps_changed": false,
+    "supplemental_passive_observers": {
+      "seconds_max": 30,
+      "sample_hz": 2,
+      "samples_max": 60,
+      "bytes_max_each": 131072,
+      "scheduled_from_measurement_marker_seconds": 190,
+      "scope_record": "docs/work/spec46/merge-63-transport-observation.md"
+    }
+  }
 }
