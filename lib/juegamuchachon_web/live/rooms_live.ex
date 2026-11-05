@@ -11,7 +11,8 @@ defmodule JuegamuchachonWeb.RoomsLive do
           Map.merge(socket.private, %{
             room_session_token: session["user_token"],
             room_connection_id: nil,
-            room_participation_id: nil
+            room_participation_id: nil,
+            room_mount_participation_id: :unloaded
           })
     }
 
@@ -113,6 +114,21 @@ defmodule JuegamuchachonWeb.RoomsLive do
 
     case result do
       {:ok, data} ->
+        # A reservation POST broadcasts before redirecting the browser. Its old
+        # preview must not acquire a lease that its imminent unload will release.
+        # Only a view mounted with this server-read participation may connect.
+        socket =
+          if socket.private.room_mount_participation_id == :unloaded,
+            do:
+              put_in(
+                socket.private.room_mount_participation_id,
+                case Map.get(data, :participation) do
+                  %{id: id} -> id
+                  _ -> nil
+                end
+              ),
+            else: socket
+
         preview_view =
           case Map.get(data, :room) do
             %{game_key: "snake-primitive"} ->
@@ -164,6 +180,9 @@ defmodule JuegamuchachonWeb.RoomsLive do
         socket
 
       is_nil(p) ->
+        clear_connection(socket)
+
+      p.id != socket.private.room_mount_participation_id ->
         clear_connection(socket)
 
       p.status not in ["waiting", "running"] ->
