@@ -1,0 +1,13 @@
+{
+  "focus": {
+    "foreground": "rgb(145, 245, 255)",
+    "background": "rgb(16, 26, 59)",
+    "width": "3px",
+    "ratio": 13.55205539283855
+  },
+  "controlBorder": {
+    "foreground": "rgb(96, 119, 166)",
+    "background": "rgb(23, 38, 76)",
+    "ratio": 3.3050778389615876
+  }
+}

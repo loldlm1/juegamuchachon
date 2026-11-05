@@ -482,5 +482,44 @@
     "tickets": [
       72
     ]
+  },
+  "ticket67": {
+    "status": "local-review-candidate",
+    "entry": "rooms.html",
+    "styles": [
+      "tokens.css",
+      "styles.css",
+      "rooms.css"
+    ],
+    "behavior": "rooms.js",
+    "reusedAssets": [
+      "exports/wordmark.svg",
+      "exports/compact-mark.svg",
+      "exports/culebreo-cover-small.webp",
+      "exports/mascot-small.webp",
+      "fonts/montserrat.woff2"
+    ],
+    "newRasterAssets": [],
+    "components": [
+      {
+        "source": "rooms.js",
+        "role": "inline-native-svg",
+        "purpose": "Decorative four-seat room diagram; textual occupancy/status remain authoritative",
+        "viewBox": "0 0 44 44",
+        "hasEmbeddedRaster": false
+      },
+      {
+        "source": "rooms.js",
+        "role": "html-css-component",
+        "purpose": "Numbered participant badge, own-player label and textual connected/ready state"
+      },
+      {
+        "source": "rooms.html",
+        "role": "html-css-component",
+        "purpose": "Available/reserved wallet strip; offer terms, saved gameplay rules disclosure, prize table, reserve action; waiting/countdown/rejoin/release feedback"
+      }
+    ],
+    "artworkApproval": "Reuses owner-accepted #65 cover/mascot/marks without alteration; new room composition is a local review candidate",
+    "evidence": "../../docs/work/spec64/issue-67.md"
   }
 }

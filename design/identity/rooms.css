@@ -1,0 +1,87 @@
+/* #67 consumes the accepted shell/tokens without changing catalog styling. */
+.rooms-page { padding-top: 1rem; }
+.specimen-label { color: var(--color-muted); font-size: .75rem; border-left: 3px solid var(--color-action); padding-left: .75rem; }
+.room-account { margin-left: auto; color: var(--color-muted); font-size: .8125rem; font-weight: 700; }
+.room-account span { color: var(--color-cyan); }
+.room-heading { display: flex; gap: 2rem; justify-content: space-between; align-items: center; margin: .5rem 0 1.5rem; }
+.room-heading > div { max-width: 47rem; min-width: 0; }
+.room-back { display: inline-flex; align-items: center; margin: .25rem 0 .75rem; }
+.room-heading p:last-child { color: var(--color-muted); font-size: .875rem; }
+.room-cover { width: 200px; height: 130px; flex: 0 0 auto; object-fit: cover; object-position: right center; border-radius: var(--radius-card); border: 1px solid var(--color-border); }
+.wallet-strip { display: flex; flex-wrap: wrap; gap: 1rem 2rem; padding: 1rem 1.5rem; margin-bottom: 2rem; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }
+.wallet-strip > div { display: grid; gap: .125rem; min-width: 0; flex: 1; }
+.wallet-strip span, .wallet-strip small { color: var(--color-muted); font-size: .75rem; }
+.wallet-strip strong { font-size: 1.25rem; }
+.wallet-strip > p { flex-basis: 100%; color: var(--color-action); font-size: .875rem; border-top: 1px solid var(--color-border); padding-top: .75rem; }
+.rooms-toolbar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+.rooms-toolbar h2 { font-size: 1rem; }
+.rooms-toolbar > span { color: var(--color-muted); font-size: .75rem; }
+.room-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.room-card { min-width: 0; padding: 1.5rem; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); display: flex; flex-direction: column; align-items: start; }
+.room-card-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 1rem; }
+.room-number { display: grid; place-items: center; font-weight: 850; font-size: 1.25rem; color: var(--color-action); width: 3rem; height: 3rem; background: var(--color-raised); border-radius: var(--radius-control); }
+.room-seat-art { width: 44px; height: 44px; color: var(--color-muted); }
+.room-card h3 { font-size: 1.125rem; line-height: 1.35; margin: 1rem 0 .625rem; }
+.status-chip { display: inline-block; padding: .25rem .625rem; color: var(--color-cyan); background: var(--color-raised); border: 1px solid var(--color-border); border-radius: var(--radius-pill); font-size: .75rem; font-weight: 700; }
+.room-card > p { color: var(--color-muted); font-size: .875rem; margin: .75rem 0 1rem; }
+.room-card .button { margin-top: auto; width: 100%; }
+.room-footnote { margin-top: 1rem; font-size: .8125rem; color: var(--color-muted); }
+.conditions-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.conditions-panel, .reservation-panel, .lobby-panel, .lobby-aside { min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 1.5rem; background: var(--color-surface); }
+.conditions-panel h2, .reservation-panel h2, .lobby-aside h2 { font-size: 1.25rem; line-height: 1.35; }
+.conditions-panel h2 { margin: .5rem 0; }
+.conditions-panel h3 { font-size: .9375rem; margin: 1.5rem 0 .5rem; }
+.conditions-panel p, .reservation-panel p, .lobby-aside p { color: var(--color-muted); font-size: .875rem; }
+.conditions-panel p + p { margin-top: .75rem; }
+.conditions-panel .saved-label { font-size: .75rem; }
+.condition-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1rem 0; margin: 1rem 0 0; border-block: 1px solid var(--color-border); }
+dt { color: var(--color-muted); font-size: .75rem; }
+dd { margin: .25rem 0 0; font-weight: 750; }
+.step-number { display: block; color: var(--color-action); font-weight: 800; margin-bottom: 1rem; }
+.reservation-panel > p { margin-top: 1rem; }
+.reservation-panel .notice { margin-top: 1rem; }
+.reservation-panel .button { margin-top: 1.5rem; width: 100%; }
+.reservation-panel .small-copy { font-size: .75rem; }
+.error-notice { border-color: var(--color-danger); }
+.payout-details { margin: 1.5rem 0; }
+.payout-details summary, .lobby-aside summary { font-size: .875rem; }
+.payout-table { margin: 1rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: .8125rem; text-align: left; table-layout: fixed; }
+caption { color: var(--color-muted); font-size: .75rem; text-align: left; padding-bottom: .5rem; }
+th, td { overflow-wrap: anywhere; padding: .625rem .375rem; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+.conditions-panel .financial-meaning { color: var(--color-text); border-left: 3px solid var(--color-cyan); padding-left: .875rem; margin-bottom: 1rem; }
+.lobby-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.lobby-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+.lobby-status { font-size: 1rem; margin: 1.5rem 0 .5rem; max-width: 50ch; }
+.participant-list { padding: 0; margin: 1.5rem 0; list-style: none; }
+.participant-list li { display: flex; gap: 1rem; align-items: center; padding: 1rem 0; border-top: 1px solid var(--color-border); }
+.participant-badge { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: 0 0 auto; color: var(--color-action); background: var(--color-raised); font-weight: 800; border-radius: 50%; border: 1px solid var(--color-border); }
+.participant-text { min-width: 0; }
+.participant-text strong { display: block; overflow-wrap: anywhere; font-size: .875rem; }
+.participant-text span { display: block; color: var(--color-muted); font-size: .75rem; }
+.lobby-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.lobby-aside img { width: 120px; height: auto; margin: -.25rem 0 1rem; }
+.lobby-aside > p { margin-top: .75rem; }
+.saved-summary { display: grid; gap: .75rem; padding: 1rem 0; margin: 1rem 0; border-block: 1px solid var(--color-border); }
+.saved-summary div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; }
+.saved-summary dd { font-size: .875rem; }
+.footer-return { min-height: 44px; display: inline-flex; align-items: center; }
+.rooms-page + .site-footer { align-items: center; }
+@media (max-width: 900px) { .room-grid { grid-template-columns: 1fr; } .room-card { padding: 1.25rem; } .room-card-top { justify-content: start; } .room-card .button { width: auto; } .room-cover { width: 160px; height: 120px; } }
+@media (max-width: 760px) {
+  .room-heading { gap: 1rem; align-items: flex-start; }
+  .room-cover { display: none; }
+  .room-account { font-size: .75rem; }
+  .wallet-strip { padding: 1rem; gap: 1rem; }
+  .wallet-strip strong { font-size: 1rem; }
+  .wallet-strip > div { flex-basis: 8rem; }
+  .rooms-toolbar { flex-direction: column; gap: .25rem; }
+  .conditions-layout, .lobby-layout { grid-template-columns: 1fr; gap: 1rem; }
+  .conditions-panel, .reservation-panel, .lobby-panel, .lobby-aside { padding: 1.25rem; }
+  .reservation-panel { grid-row: 2; }
+  .room-grid { gap: .875rem; }
+  .room-card .button { width: 100%; }
+  .lobby-actions .button { width: 100%; }
+  table { font-size: .75rem; }
+}
+@media (max-width: 370px) { .conditions-panel, .reservation-panel, .lobby-panel, .lobby-aside { padding: 1rem; } .condition-numbers { grid-template-columns: 1fr; } }

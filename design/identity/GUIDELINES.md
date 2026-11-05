@@ -65,6 +65,18 @@ No nonessential motion is required to understand this catalog. Keep decorative e
 
 Review the catalog and art proof beside both original boards. Approve or request a focused revision of the eight-star mascot master, separate snake cover, editable wordmark/compact mark, guide/token roles and Spanish catalog copy. That decision is recorded against candidate `a673820`, independently reviewed at `1b95043`: the owner accepted the first direction and deferred additional design ideas. Successors inherit this accepted baseline; unseen game samples still require their own review. Browser GREEN proves the local specimen's observable behavior; it does not approve artwork.
 
+## #67 — rooms and lobby components
+
+[rooms.html](rooms.html) extends the accepted shell with an overview, readable offer terms and a lobby. Yellow belongs to reserving, declaring readiness or returning to an existing match; inspecting an offer uses an outlined action. A room's four-seat SVG is editable native geometry, decorative beside textual occupancy. Numbered participant badges and explicit “Tú”, connected and ready labels make roster meaning independent of hue. Reuse the accepted cover and mascot exports; this slice needs no new generated illustration or mascot variant.
+
+Keep available chapitas, held entradas and the committed entrada visibly distinct. In this example the same 100 moves from 500 available to 400 available/100 held; at start 400 available/0 held remains, with100 already committed to the bote. Before-start release returns 500/0. Never label that release a prize or a refund of a committed entrada. Show commission as 15% of the bote at settlement, not a fee for reserving; display entrant-dependent prize examples before reservation.
+
+The room list and offer are different steps. A full or unavailable room can be inspected but has an explained disabled reservation action. Keep the terms, start/connection behavior and distinct reserve action readable on 320px pages. Permit vertical scrolling and wrapping; do not horizontally scroll the whole page. Payout details use a native disclosure and a wrapping three-column table. The lobby makes waiting, fixed countdown, running/rejoin and pre-start cancellation visibly different through headings, text and controls. Reviewer moment selectors sit outside the player flow and do not pretend to be game events or participant powers.
+
+Offer a nearby native disclosure for the saved gameplay rules before reservation: score/growth, wider turns with length, paid boost, collisions and protected reappearance. Explain their player-visible effects without internal adapter keys or a new acknowledgement checkbox. Keep full source/version provenance in the reviewer controls.
+
+Use warm player-facing headings (“Escoge tu sala”, “Tu plaza está reservada”, “Nos estamos preparando”). Explain retained conditions in supporting copy rather than presenting internal persistence labels as the invitation. Preserve that Listo can accelerate the start but is not needed at the deadline, and never implies a second payment consent. A competitive disconnect neither pauses time nor automatically refunds. Technical source/version provenance belongs in the review controls and documentation.
+
 ## Ticket #72 — individual future-game catalog expression
 
 Corredera and Pinta la Zona now have finished **proposed catalog identities**, replacing #65's provisional named entries. These new covers/title treatments await owner review; #65's accepted marks, mascot, cover, font and hashes remain unchanged. See [the #72 evidence](../../docs/work/spec64/issue-72.md) and per-asset approval fields in [assets.json](assets.json).

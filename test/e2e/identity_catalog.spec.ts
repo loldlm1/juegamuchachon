@@ -164,6 +164,7 @@ test('local assets, font and browser effects stay inside the review bundle', asy
   await page.reload();
   await decoded(page);
   await page.getByRole('button', { name: 'Ver juego', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Culebreo', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'A practicar', exact: true }).click();
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Ver salas para jugar', exact: true }).click();
@@ -240,7 +241,9 @@ test('catalog demonstrations have measured Chromium V8 function and block covera
     await page.locator('#account-button').click();
     await page.getByRole('button', { name: 'Cerrar', exact: true }).click();
     await page.getByRole('button', { name: 'Ver juego', exact: true }).click();
-    for (const action of ['Ver salas para jugar', 'A practicar']) {
+    // Confirmed room navigation is exercised by identity_rooms; keep this
+    // coverage session within the catalog document for truthful V8 accounting.
+    for (const action of account === 'signed-in' ? ['A practicar'] : ['Ver salas para jugar', 'A practicar']) {
       await page.getByRole('button', { name: action, exact: true }).click();
       await page.getByRole('button', { name: 'Volver al juego', exact: true }).click();
     }
