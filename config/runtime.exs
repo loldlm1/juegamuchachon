@@ -22,6 +22,12 @@ config :juegamuchachon,
        System.get_env("GAME_INCIDENT_DIR") ||
          if(environment in [:staging, :production], do: "/var/lib/juegamuchachon/incidents")
 
+# Ephemeral typed control files are separate from the capped durable reports.
+config :juegamuchachon,
+       :game_incident_control_directory,
+       System.get_env("GAME_INCIDENT_CONTROL_DIR") ||
+         if(environment in [:staging, :production], do: "/tmp/jm-game-incident-control")
+
 # Public identity only; plaintext bootstrap passwords are transient operator stdin.
 case System.get_env("OWNER_EMAIL") do
   nil ->

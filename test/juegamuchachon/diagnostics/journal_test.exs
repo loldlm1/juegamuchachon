@@ -191,6 +191,10 @@ defmodule Juegamuchachon.Diagnostics.JournalTest do
 
     assert {:message_queue_len, 256} = Process.info(journal, :message_queue_len)
     :sys.resume(journal)
+    # Admission is asynchronous. Wait for this deliberately suspended fixture's
+    # bounded queue to drain before exercising the unchanged 5-second export API.
+    assert await_empty_queue(journal, 30_000)
+    assert Process.alive?(journal)
     assert {:ok, events} = Journal.export(journal, limit: 1000)
     assert length(events) <= 256
     assert :ok = Journal.trace_window(journal, context.run_id, 1, 1)
@@ -226,6 +230,20 @@ defmodule Juegamuchachon.Diagnostics.JournalTest do
     assert {:ok, []} = Journal.export(journal)
     assert Process.alive?(journal)
     GenServer.stop(journal)
+  end
+
+  defp await_empty_queue(journal, remaining) do
+    case Process.info(journal, :message_queue_len) do
+      {:message_queue_len, 0} ->
+        true
+
+      {:message_queue_len, _} when remaining > 0 ->
+        Process.sleep(10)
+        await_empty_queue(journal, remaining - 10)
+
+      _ ->
+        false
+    end
   end
 
   defp total_bytes(directory),
