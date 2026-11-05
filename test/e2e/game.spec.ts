@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { createConnection } from 'node:net';
 import { randomBytes } from 'node:crypto';
+import { constants, deflateRawSync, inflateRawSync } from 'node:zlib';
 import { expect, test, type Page } from './support/private';
 import { registerAndConfirm } from './support/player';
 
@@ -135,6 +136,83 @@ async function fragmentedProbe(page:Page) {
   });
 }
 
+// Raw bytes, cookies and CSRF stay inside this owned loopback-only fixture.
+// Only bounded decoded states and numeric/boolean transport metadata return.
+async function gameWireProbe(page:Page,{compress=false,payload,fragmented=false,match}:{compress?:boolean,payload?:Buffer,fragmented?:boolean,match?:string}={}) {
+  const address=new URL(page.url());
+  if(address.protocol!=='http:'||!['127.0.0.1','localhost'].includes(address.hostname))throw new Error('Game wire probe requires owned loopback.');
+  const csrf=await page.locator('meta[name="csrf-token"]').getAttribute('content');
+  const cookies=(await page.context().cookies()).map(cookie=>`${cookie.name}=${cookie.value}`).join('; ');
+  return new Promise<{negotiated:boolean,close:number|null,data_frames:number,states:Record<string,string>,wire_bytes:number,decoded_bytes:number}>((resolve,reject)=>{
+    let received=Buffer.alloc(0),upgraded=false;
+    const result={negotiated:false,close:null as number|null,data_frames:0,states:{} as Record<string,string>,wire_bytes:0,decoded_bytes:0};
+    const client=createConnection({host:address.hostname,port:Number(address.port)||80});
+    const timer=setTimeout(()=>{client.destroy();reject(new Error('Game wire probe timed out'));},5000);
+    const done=()=>{clearTimeout(timer);client.destroy();resolve(result);};
+    const send=(data:Buffer,compressed=false,fragment=false)=>{
+      const bytes=compressed?deflateRawSync(data,{finishFlush:constants.Z_SYNC_FLUSH}).subarray(0,-4):data;
+      const width=fragment?Math.max(1,Math.ceil(bytes.length/2)):bytes.length;
+      for(let offset=0;offset<bytes.length;offset+=width){
+        const part=bytes.subarray(offset,offset+width),mask=randomBytes(4),header=part.length<126?6:8,frame=Buffer.alloc(header+part.length);
+        frame[0]=(offset+width>=bytes.length?0x80:0)|(offset===0?1:0)|(compressed&&offset===0?0x40:0);
+        frame[1]=0x80|(header===8?126:part.length);if(header===8)frame.writeUInt16BE(part.length,2);mask.copy(frame,header-4);
+        for(let n=0;n<part.length;n++)frame[header+n]=part[n]^mask[n%4];client.write(frame);
+      }
+    };
+    client.on('error',()=>{clearTimeout(timer);reject(new Error('Game wire fixture failed'));});
+    client.on('connect',()=>client.write(`GET /game/websocket?vsn=2.0.0&_csrf_token=${encodeURIComponent(csrf!)} HTTP/1.1\r\nHost: ${address.host}\r\nOrigin: ${address.origin}\r\nCookie: ${cookies}\r\nConnection: Upgrade\r\nUpgrade: websocket\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: ${randomBytes(16).toString('base64')}\r\n${compress?'Sec-WebSocket-Extensions: permessage-deflate; server_no_context_takeover; client_no_context_takeover\r\n':''}\r\n`));
+    client.on('data',chunk=>{
+      try{
+        received=Buffer.concat([received,chunk]);if(received.length>131072)throw new Error('Game wire fixture bound');
+        if(!upgraded){
+          const end=received.indexOf('\r\n\r\n');if(end<0)return;
+          const headers=received.subarray(0,end).toString();if(!headers.startsWith('HTTP/1.1 101'))throw new Error('Game wire handshake rejected');
+          result.negotiated=/\r\nsec-websocket-extensions:\s*permessage-deflate(?:;|\r|$)/i.test(headers);
+          received=received.subarray(end+4);upgraded=true;
+          if(payload)send(payload,compress,fragmented);
+          else if(match)send(Buffer.from(JSON.stringify(['1','1',`game:${match}`,'phx_join',{}])),compress);
+          else{done();return;}
+        }
+        while(received.length>=2){
+          const opcode=received[0]&15,compressed=Boolean(received[0]&0x40),size=received[1]&127,header=size===126?4:size===127?10:2;
+          if(received.length<header)return;const length=size===126?received.readUInt16BE(2):size===127?Number(received.readBigUInt64BE(2)):size;
+          if(length>65536)throw new Error('Game wire frame bound');if(received.length<header+length)return;
+          let data=received.subarray(header,header+length);received=received.subarray(header+length);
+          if(opcode===8){result.close=data.length>=2?data.readUInt16BE():0;done();return;}
+          if(opcode!==1)continue;result.data_frames++;result.wire_bytes+=data.length;
+          if(compressed)data=inflateRawSync(Buffer.concat([data,Buffer.from([0,0,255,255])]),{finishFlush:constants.Z_SYNC_FLUSH,maxOutputLength:65536});
+          result.decoded_bytes+=data.length;const frame=JSON.parse(data.toString());
+          if(payload){done();return;}
+          if(frame[3]==='state'&&frame[4]?.status==='running')result.states[String(frame[4].elapsed_ms)]=JSON.stringify(frame[4]);
+          if(Object.keys(result.states).length>=5){done();return;}
+        }
+      }catch{clearTimeout(timer);client.destroy();reject(new Error('Game wire fixture decoding failed'));}
+    });
+  });
+}
+
+test('game transport negotiates compression and accepts an uncompressed authenticated peer',async({page})=>{
+  fixture(false);emails.push(await registerAndConfirm(page,'game-one'));
+  expect((await gameWireProbe(page,{compress:true})).negotiated).toBe(true);
+  expect((await gameWireProbe(page)).negotiated).toBe(false);
+});
+
+test('compressed and plain authenticated game broadcasts decode to the same state',async({page,browser,baseURL})=>{
+  const room=fixture(false),context=await browser.newContext({baseURL,locale:'es-VE'});
+  try{
+    const second=await context.newPage();await player(page,'game-one');await player(second,'game-two');
+    await enter(page,room);await enter(second,room);await expect(page.locator('#open-game')).toBeVisible();
+    await page.locator('#open-game').click();await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','running');
+    const match=(await page.locator('#authoritative-game').getAttribute('data-match-id'))!;
+    const [compressed,plain]=await Promise.all([gameWireProbe(page,{compress:true,match}),gameWireProbe(page,{match})]);
+    expect(compressed.negotiated).toBe(true);expect(plain.negotiated).toBe(false);
+    const common=Object.keys(compressed.states).filter(at=>Object.hasOwn(plain.states,at));
+    expect(common.length).toBeGreaterThan(0);
+    expect(common.every(at=>compressed.states[at]===plain.states[at])).toBe(true);
+    expect(compressed.wire_bytes).toBeLessThan(compressed.decoded_bytes);
+  }finally{await context.close();}
+});
+
 test('authoritative WS rejects replay and reconnects without seat or charge',async({page,browser,baseURL})=>{
   const room=fixture(false);const errors:string[]=[];page.on('pageerror',e=>errors.push(e.name));
   const context=await browser.newContext({baseURL,locale:'es-VE'});
@@ -200,4 +278,11 @@ test('fragmented gameplay messages are bounded before channel dispatch',async({p
   fixture(false);
   emails.push(await registerAndConfirm(page,'game-one'));
   expect(await fragmentedProbe(page)).toBe('closed_1009');
+  const payload=Buffer.from(JSON.stringify(['1','1',`game:${crypto.randomUUID()}`,'phx_join',{padding:randomBytes(2800).toString('base64')+'x'.repeat(1800)}]));
+  const compressed=deflateRawSync(payload,{finishFlush:constants.Z_SYNC_FLUSH}).subarray(0,-4);
+  expect(payload.length).toBeGreaterThan(4096);expect(compressed.length).toBeLessThan(4096);expect(payload.length/compressed.length).toBeLessThan(25);
+  for(const fragmented of [false,true]){
+    const result=await gameWireProbe(page,{compress:true,payload,fragmented});
+    expect(result.negotiated).toBe(true);expect(result.close).toBe(1009);expect(result.data_frames).toBe(0);
+  }
 });
