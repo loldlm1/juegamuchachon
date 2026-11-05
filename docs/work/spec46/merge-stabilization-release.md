@@ -122,3 +122,38 @@ current28→new29 rehearsal and inspect the complete source-bound report before
 admission. Only later may root use its existing guarded staging window and
 unchangedN12/300s/360s target gates. Historical990/f9/7a receipts and both failed
 target attempts keep their identities. Final main merge remains unauthorized.
+
+## Independent helper follow-up: native direction menu
+
+The same review branch normally merged root integration
+`7fbd0fe7fe2f7b7cc32dc377309053e73f9e07d8` as `882d64a`, then primary
+`d81d3e0ffcc9210830d3b0e196c06831e8f1e62d` as
+`7c793dc03a53bffa12a426debd038dce8ae1ca98`. Original baseline, same draft PR,
+authorization and ownership remain unchanged. This is the narrow helper review,
+not actual-imageD2 or a renewed review of C's pending private control correction.
+
+No findings. The current competitive template places `#snake-north` inside a
+closed native details menu. The new private `clickSnakeDirection` follows the
+existing browser-support pattern: it reads the initial menu state, opens only a
+closed menu through its ordinary summary click, clicks the actual control, and
+restores only the menu it opened. Already-open menus and legacy direct controls
+keep their original behavior. There is no forced click, DOM-state mutation,
+operator import of test helpers or new framework. `playSnake` still asserts
+exact sequence1; real30s, preservation, finance and fullN12 gates are unchanged.
+
+Fresh `node --test test/benchmark/snake_direction.test.mjs
+test/benchmark/snake_mouse.test.mjs test/benchmark/snake_restart.test.mjs
+test/benchmark/spec46_mode.test.mjs`: exit0, **11 passed**, no skips,5.653s.
+Genuine Chromium closed/open/legacy cases use the actual controls module and
+assert trusted summary/control clicks, exactly one north command and restored
+native menu state. Rectangular mouse, drained restart/recovery and exact
+rehearsal selector checks also pass. `node --check` for both changed helper
+modules and `git diff 7fbd0fe --check` exited0. Browser/pages and tool jobs closed;
+no database, credentials, artifact build, target or shared issue/PR operation.
+
+The primary's intended hidden-button timeout RED remains attributed to its
+linked evidence; this reviewer performed fresh GREEN checks and authored no
+helper fix. No backend/Python suite or coverage rerun was needed for this
+helper-only follow-up. Root must still independently close C's private control
+fix, repeat the failed combined backend gate and freeze the new artifact before
+the actual-image preservation/control proof and unchanged target acceptance.
