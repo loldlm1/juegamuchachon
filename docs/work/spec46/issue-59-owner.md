@@ -1,6 +1,6 @@
 # #59 owner review — staging deployed, required N12 blocked
 
-Current amended source7a/imagec954/schema28 is deployed under the owner's staging grant. Agent MFA and the separate requested friend-account access passed, while both real targetN12 attempts failed attachment. Their300s outcomes/accounting/owned cleanup passed. [Current target evidence and limits](staging-deployment.md) supersede this packet's old operational status. P1 remains open, PR60 stays draft and managed release confirmation has not occurred. No main merge/production/cash/SMTP is authorized.
+Current stabilized source902b/image4f0/schema29 is deployed under the owner's staging grant; initial protected-row/access/MFA checks pass. Agent MFA and the separate requested friend-account access passed, while both real targetN12 attempts failed attachment. Their300s outcomes/accounting/owned cleanup passed. [Current target evidence and limits](staging-deployment.md) supersede this packet's old operational status. P1 remains open, PR60 stays draft and managed release confirmation has not occurred. No main merge/production/cash/SMTP is authorized.
 
 The remainder preserves the pre-amendment local990/f9 packet and its original source identities; it is historical local proof, not evidence of current target acceptance.
 
