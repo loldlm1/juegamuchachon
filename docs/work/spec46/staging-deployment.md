@@ -1,4 +1,12 @@
-# Actual staging rollout and requested friend access
+# Current staging stabilization rollout
+
+Source902b5e0, immutable image4f0be627/schema29 (Serpientes0.2.0), was deployed through the independently accepted exact forward route. [Artifact/admission proof](merge-stabilization-actual-release.md) and [current target receipt](staging-target-progress.json) retain full identities. Normal agent MFA closed both platform/Snake gates. No waiting/nonterminal matches, pending operations or held wallets remained. The fresh pre29/schema28 single-latest backup completed at2026-11-05T01:17:42Z (71,774 bytes; dump SHA37be9a053a0fffd69444dc6ffc2d7dc8e055881ed5b8c7af5f7f3a03924b06ea).
+
+Ordinary retiredca74 cleanup ran under the old policy before guarded stop. The reviewed stopped installer preserved selection/history bytes and unconfirmed7a, then normal import/activate selected902. All original rows across nine protected tables are unchanged immediately after startup:17 accounts,2 administrator credentials/MFA,17 sessions,14 wallets,19 operations and38 ledger entries. Prior migration bytes, owner/friends, protected configuration, caps and private networks remain intact. The private incident bind is UID/GID10002/0700. Actual source/schema/restricted role, trusted TLS/assets/private ports and fresh normal agent MFA passed; ordinary conditions remain100-entry/15%/300seconds/max12.
+
+**Required target evidence remains pending.** Both earlier7a failures below retain their identities; their cause is unproven. The new collector is initially off and normal game gates remain closed while preparing one fresh N12/5s-attachment/300s-game/360s-capture window. Managed state remains awaiting_verification/known_good:false; no confirmation, readiness or main merge is claimed.
+
+## Earlier7a deployment and friend-access evidence
 
 Application `7a9642f`, image `c954eb1b`, schema28 was deployed under the owner's
 explicit staging grant. The exact image, archive, preservation rehearsal and
