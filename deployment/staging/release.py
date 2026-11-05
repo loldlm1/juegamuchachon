@@ -155,6 +155,26 @@ SPEC61_ROOM_HANDOFF_FORWARD = {
 }
 
 
+# The game transport mitigation preserves every schema and saved game byte.
+# Only a newly reviewed artifact may execute; all seven predecessors are history.
+SPEC63_GAME_TRANSPORT_FORWARD = {
+    'kind': 'spec63_game_transport_forward_v1',
+    'security_floor_revision': SPEC46_FORWARD['security_floor_revision'],
+    'base_schema_sha256': SPEC61_ROOM_HANDOFF_FORWARD['schema_sha256'],
+    'schema_sha256': SPEC61_ROOM_HANDOFF_FORWARD['schema_sha256'],
+    'predecessor_revision': 'a3c3afc0d47c325880185205b33cde8fa239c73b',
+    'additions': {},
+    'history': [*SPEC61_ROOM_HANDOFF_FORWARD['history'], {
+        'source_revision': 'a3c3afc0d47c325880185205b33cde8fa239c73b',
+        'docker_image_id': 'sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534',
+        'image_config_digest': 'sha256:8c4416f4a4605dbe1c38d6fa20129abf4dab5b05e59cde9e900013f629f0b0b3',
+        'schema_sha256': '95e0515fb8dd28959b7247a907623cdbec59c68051fd896893f8f92837a5107e',
+        'archive_sha256': 'c15730d375b43cedffe7e8f42749e889fb8b1b27592aef6d62e6f433d09bd43b',
+        'archive_bytes': 47179651,
+    }],
+}
+
+
 def historical_forward(manifest, contract):
     transition = contract['transition']
     return any(all(manifest.get(key) == value for key, value in item.items()) for item in transition['history'])
@@ -227,15 +247,19 @@ def validate_contract(value):
             if value['format'] == 3:
                 transition = SPEC27_FORWARD
             else:
-                transition = next((item for item in [SPEC46_FORWARD, SPEC46_ADMIN_FORWARD, SPEC46_STEERING_FORWARD, SPEC61_ROOM_HANDOFF_FORWARD]
+                transition = next((item for item in [SPEC46_FORWARD, SPEC46_ADMIN_FORWARD, SPEC46_STEERING_FORWARD, SPEC61_ROOM_HANDOFF_FORWARD, SPEC63_GAME_TRANSPORT_FORWARD]
                                    if value['transition'] == item), None)
                 if transition is None: raise ValueError()
             if value['transition'] != transition or value['security_floor_revision'] != transition['security_floor_revision'] or value['schema_sha256'] != transition['schema_sha256']: raise ValueError()
             base = dict(value['schema_migrations'])
             for name, digest in transition['additions'].items():
                 if base.pop(name, None) != digest: raise ValueError()
-            base_count = 17 if value['format'] == 3 else 29 if transition == SPEC61_ROOM_HANDOFF_FORWARD else 28 if transition == SPEC46_STEERING_FORWARD else 22
+            base_count = 17 if value['format'] == 3 else 29 if transition in [SPEC61_ROOM_HANDOFF_FORWARD, SPEC63_GAME_TRANSPORT_FORWARD] else 28 if transition == SPEC46_STEERING_FORWARD else 22
             if len(base) != base_count or schema_hash(base) != transition['base_schema_sha256']: raise ValueError()
+            if transition == SPEC63_GAME_TRANSPORT_FORWARD:
+                retained = [transition['predecessor_revision'], SPEC46_FORWARD['predecessor_revision'], SPEC27_FORWARD['predecessor_revision']]
+                if len(value['artifacts']) != 4 or [item['source_revision'] for item in value['artifacts'][:3]] != retained: raise ValueError()
+                if historical_forward(value['artifacts'][3], value): raise ValueError()
         identities = []; revisions = []; seen_schemas = set()
         for manifest in value['artifacts']:
             validate_manifest(manifest)
@@ -528,7 +552,7 @@ class Manager:
         # This never grants historical execution or broad partial-schema recovery.
         current = state['current']
         transition = self.contract.get('transition')
-        return (transition in [SPEC46_STEERING_FORWARD, SPEC61_ROOM_HANDOFF_FORWARD] and current
+        return (transition in [SPEC46_STEERING_FORWARD, SPEC61_ROOM_HANDOFF_FORWARD, SPEC63_GAME_TRANSPORT_FORWARD] and current
                 and not current['known_good'] and state['phase'] in ['stopped', 'stopped_forward_failure']
                 and artifact_identity(current['manifest']) == transition['history'][-1])
 

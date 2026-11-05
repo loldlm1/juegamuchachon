@@ -13,18 +13,20 @@ import {fingerprint, preservedRows} from './restore.mjs';
 import {captureReady,configureSnakeBaseline,restartSnakeCollector,runSnakeBaseline,clickSnakeDirection} from './snake-workload.mjs';
 import {writePrivateDiagnostic} from './private-diagnostic.mjs';
 import {runSnakeTraceProof,traceControlCode,parseTraceControlOutput} from './snake-trace-control.mjs';
-import {localSnakeRehearsalArguments,assertLocalSnakeSchema,assertCurrentSnakePredecessor,assertLocalSnakeImage,completeLocalRoomHandoff} from './spec46-mode.mjs';
+import {localSnakeRehearsalArguments,assertLocalSnakeSchema,assertCurrentSnakePredecessor,assertLocalSnakeImage,completeLocalRoomHandoff,localSnakePreservationImages,localRoomHandoffRequired} from './spec46-mode.mjs';
 
 if (process.env.SPEC46_LOCAL_REHEARSAL !== '1' || process.env.BASE_URL || process.env.ACCEPTANCE_TARGET_WINDOW) throw new Error('explicit_local_rehearsal_required');
 const root=resolve(new URL('../..',import.meta.url).pathname);
 const selection=localSnakeRehearsalArguments(process.argv.slice(2));
-const preservationForward=selection.steeringForward||selection.roomHandoffForward;
+const sameSchemaForward=selection.roomHandoffForward||selection.gameTransportForward;
+const preservationForward=selection.steeringForward||sameSchemaForward;
 const historicalSeed=JSON.parse(readFileSync(join(root,'docs/work/spec27/issue-44-compatibility.json'))).artifacts.at(-1);
 const oldRevision=selection.predecessorRevision;
 // Fractional historical operations are genuinely seeded by the original22
 // image. Contact0.1 preparation on7a precedes the actual current-image baseline.
 const contactPredecessor=preservationForward?JSON.parse(readFileSync(join(root,'docs/work/spec46/admin-combined-artifact.json'))):historicalSeed;
-const old=selection.roomHandoffForward?JSON.parse(readFileSync(join(root,'docs/work/spec46/stabilization-compatibility.json'))).artifacts.find(manifest=>manifest.source_revision===oldRevision):contactPredecessor;
+const preparation=preservationForward?localSnakePreservationImages(selection,{contact:contactPredecessor,steering:sameSchemaForward?JSON.parse(readFileSync(join(root,'docs/work/spec46/stabilization-compatibility.json'))).artifacts.at(-1):undefined,handoff:selection.gameTransportForward?JSON.parse(readFileSync(join(root,'docs/work/spec46/issue-61-room-handoff-compatibility.json'))).artifacts.at(-1):undefined}):null;
+const old=preparation?.current??contactPredecessor;
 const next=JSON.parse(readFileSync(selection.manifestPath));
 assertLocalSnakeSchema(next,selection);
 if(preservationForward){assertCurrentSnakePredecessor(contactPredecessor);assertCurrentSnakePredecessor(old,selection);}
@@ -34,7 +36,7 @@ const directory=mkdtempSync(join(tmpdir(),task+'-'));chmodSync(directory,0o700);
 const network=task+'-net',gatewayNetwork=task+'-edge',db=task+'-db',app=task+'-app',gateway=task+'-gateway';
 const host='juegamuchachon-staging.duckdns.org',origin='https://'+host;
 const localEnv=Object.fromEntries(Object.entries(process.env).filter(([key])=>!key.startsWith('DOCKER_')&&!key.startsWith('COMPOSE_')&&key!=='APP_IMAGE'));localEnv.DOCKER_HOST='unix:///var/run/docker.sock';
-const names=[],createdNetworks=[],report={kind:selection.roomHandoffForward?'local-actual-images-spec61-room-handoff-forward':preservationForward?'local-actual-images-spec46-steering-forward':selection.adminForward?'local-actual-images-spec46-admin-forward':'local-actual-images-spec46-forward',run_id:runId,helper_revision:command(['git','-C',root,'rev-parse','HEAD']).trim(),old_revision:oldRevision,target_revision:next.source_revision,external_mail:false,production:false,phases:[],measurements:{}};
+const names=[],createdNetworks=[],report={kind:selection.gameTransportForward?'local-actual-images-spec63-game-transport-forward':selection.roomHandoffForward?'local-actual-images-spec61-room-handoff-forward':preservationForward?'local-actual-images-spec46-steering-forward':selection.adminForward?'local-actual-images-spec46-admin-forward':'local-actual-images-spec46-forward',run_id:runId,helper_revision:command(['git','-C',root,'rev-parse','HEAD']).trim(),old_revision:oldRevision,target_revision:next.source_revision,external_mail:false,production:false,phases:[],measurements:{}};
 let browser,bundle,current,ownedManifest,cohortManifest,cohortRun,agent,agentSession,preserveRecovery=false,incidentPrepared=false,phase='identity',oldSnakeMatch;
 const incidentDirectory=join(directory,'incidents'),diagnosticRun=randomBytes(18).toString('base64url');
 function command(args,input,timeout=180000){return execFileSync(args[0],args.slice(1),{input,env:localEnv,encoding:'utf8',stdio:['pipe','pipe','pipe'],timeout,maxBuffer:4*1024*1024});}
@@ -172,7 +174,7 @@ async function playSnake(owner,player,other,{onRunning}={}){
   const opened=evalRelease(`{:ok,r}=Juegamuchachon.Rooms.open_game_room("snake-primitive"); %{room_id: r.id}`);
   for(const [index,page] of [player,other].entries()){
     await page.goto('/salas/'+opened.room_id);await waitConnected(page);
-    const verifyHandoff=selection.roomHandoffForward&&current.source_revision===next.source_revision&&index===0;
+    const verifyHandoff=localRoomHandoffRequired(selection,current.source_revision,next.source_revision,index);
     const joinOperationId=verifyHandoff?await page.locator('#room-join-form input[name="join[operation_id]"]').inputValue():null;
     await page.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();
     if(verifyHandoff){
@@ -195,11 +197,11 @@ async function playSnake(owner,player,other,{onRunning}={}){
 async function configureSnake(owner){await owner.goto('/admin/salas/configuracion?game=snake-primitive');await owner.locator('#room-count').fill('2');await owner.locator('#maximum-players').fill('2');await owner.locator('#future-entry').fill('10');await owner.locator('#future-fee').fill('15');await owner.locator('#future-duration').fill('30');await owner.getByRole('button',{name:'Guardar para nuevas ofertas',exact:true}).click();await owner.locator('#competition-enabled').check();await owner.locator('#practice-enabled').uncheck();await owner.getByRole('button',{name:'Guardar disponibilidad',exact:true}).click();await owner.locator('#platform-competition-enabled').check();await owner.locator('#platform-practice-enabled').uncheck();await owner.getByRole('button',{name:'Guardar puerta de la plataforma',exact:true}).click();}
 try {
   must(old.source_revision===oldRevision,'exact_transition_images');
-  if(selection.roomHandoffForward){
+  if(sameSchemaForward){
     // Only the new reviewed descendant may be the target. All historical-image
     // execution below is ordered before its supported schema expansion.
     command(['git','-C',root,'merge-base','--is-ancestor',oldRevision,next.source_revision]);
-    for(const manifest of [historicalSeed,contactPredecessor,old,next])assertLocalSnakeImage(manifest,JSON.parse(docker(['image','inspect','--format','{{json .}}',manifest.docker_image_id])));
+    for(const manifest of [historicalSeed,contactPredecessor,...(selection.gameTransportForward?[preparation.preparation]:[]),old,next])assertLocalSnakeImage(manifest,JSON.parse(docker(['image','inspect','--format','{{json .}}',manifest.docker_image_id])));
   }
   if(preservationForward){
     must(historicalSeed.source_revision==='59023d521c9e7320362565dcd49b3bac8c5878c5'&&contactPredecessor.schema_sha256==='448bf53fed87cda32e2a8ff6028a23a727928f5bee63b7650c28128c3ecc4ee1'&&contactPredecessor.docker_image_id==='sha256:c954eb1b860194b36aa81c00194b1f7e4cedf3b23eef15ccca73d46e231c5ec1','exact_current_predecessor');
@@ -253,27 +255,38 @@ try {
     mark('actual_current28_owner_agent_and_saved_snake');await createLocalAgent(bundle.state.owner.id);
     oldSnakeMatch=(await playSnake(owner,player,other)).split('/').at(-1);
     const saved=rows('matches').find(m=>m.id===oldSnakeMatch);must(saved.contract.game_release==='0.1.0'&&saved.contract.adapter==='snake-configured-contact-v1','saved_contact_reader_fixture');
-    if(selection.roomHandoffForward){
-      const contact=snapshot();stop();migrate(old);
+    if(sameSchemaForward){
+      const contact=snapshot();stop();migrate(preparation.preparation);
       must(fingerprint(versions())===fingerprint(Object.keys(old.schema_migrations).map(name=>name.slice(0,14)).sort()),'current29_schema');
       const prepared=snapshot();for(const [table,oldRows] of Object.entries(contact))must(preservedRows(oldRows,prepared[table],table==='wallets'?'user_id':'id'),'current29_preparation_changed');
-      mark('actual_current29_preservation_baseline');
-      report.measurements.diagnostics={probe:'owned synthetic storage sentinel seeded before actual current29 app; no claimed gameplay incident cause',run_id:diagnosticRun,before_start:incidentSummary({seed:true,image:old}),read_only_live_export:true,byte_budget:65536,seeded_before_predecessor_start:true};
-      await start(old);const retained=incidentSummary();must(fingerprint(retained)===fingerprint(report.measurements.diagnostics.before_start),'predecessor_incident_changed');report.measurements.diagnostics.predecessor_live=retained;
+      mark(selection.gameTransportForward?'actual_902_fixture_preparation':'actual_current29_preservation_baseline');
+      report.measurements.diagnostics={probe:'owned synthetic storage sentinel seeded before actual current29 app; no claimed gameplay incident cause',run_id:diagnosticRun,before_start:incidentSummary({seed:true,image:preparation.preparation}),read_only_live_export:true,byte_budget:65536,seeded_before_predecessor_start:true};
+      await start(preparation.preparation);const retained=incidentSummary();must(fingerprint(retained)===fingerprint(report.measurements.diagnostics.before_start),'predecessor_incident_changed');
+      if(selection.gameTransportForward){
+        const steering=snapshot(),settings=rows('game_room_settings');
+        report.measurements.diagnostics.steering_preparation_live=retained;
+        stop();migrate(old);
+        must(fingerprint(versions())===fingerprint(Object.keys(old.schema_migrations).map(name=>name.slice(0,14)).sort()),'actual_a3_schema');
+        must(fingerprint(snapshot())===fingerprint(steering)&&fingerprint(rows('game_room_settings'))===fingerprint(settings),'a3_noop_preparation_changed');
+        mark('actual_a3_current29_preservation_baseline');await start(old);
+        must(fingerprint(incidentSummary())===fingerprint(retained),'a3_predecessor_incident_changed');
+        report.measurements.handoff_preparation={artifact:identity(preparation.preparation),actual_baseline:identity(old),schema_versions:29,all_original_rows_exact:true,game_settings_exact:true};
+      }
+      report.measurements.diagnostics.predecessor_live=incidentSummary();
       for(const page of [owner,agentSession.page]){await page.goto('/admin');await expect(page.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();}
     }
-    report.measurements.historical_fixture_preparation={seed:identity(historicalSeed),upgraded_to:identity(old),actual_current_schema_versions:selection.roomHandoffForward?29:28,fractional_operations_genuine:true,never_executed_seed_after_expansion:true,saved_snake_match:oldSnakeMatch};
-    if(selection.roomHandoffForward)report.measurements.historical_fixture_preparation.contact_preparation=identity(contactPredecessor);
-    if(selection.roomHandoffForward)report.measurements.historical_fixture_preparation.current_owner_agent_sessions_verified=true;
+    report.measurements.historical_fixture_preparation={seed:identity(historicalSeed),upgraded_to:identity(old),actual_current_schema_versions:sameSchemaForward?29:28,fractional_operations_genuine:true,never_executed_seed_after_expansion:true,saved_snake_match:oldSnakeMatch};
+    if(sameSchemaForward)report.measurements.historical_fixture_preparation.contact_preparation=identity(contactPredecessor);
+    if(sameSchemaForward)report.measurements.historical_fixture_preparation.current_owner_agent_sessions_verified=true;
   }
   const before=snapshot(),beforeRooms=rows('rooms'),beforeSettings=rows('room_settings'),beforeGameSettings=preservationForward?rows('game_room_settings'):null;
   must(before.matches.every(m=>['settled','refunded'].includes(m.status)),'terminal_cutover');
-  report.measurements.predecessor={schema_versions:selection.roomHandoffForward?29:preservationForward?28:22,accounts_sha256:fingerprint(accounts(before)),financial_sha256:fingerprint(financial(before)),fixture_match:oldMatch,fractional_match:fractionalMatch,fractional_entry_minor:1034,fractional_fee_minor:315,fractional_recharge_minor:1234};
+  report.measurements.predecessor={schema_versions:sameSchemaForward?29:preservationForward?28:22,accounts_sha256:fingerprint(accounts(before)),financial_sha256:fingerprint(financial(before)),fixture_match:oldMatch,fractional_match:fractionalMatch,fractional_entry_minor:1034,fractional_fee_minor:315,fractional_recharge_minor:1234};
   mark('new_repo_only_migration');stop();
   if(selection.adminForward)writeFileSync(join(directory,'app.env'),readFileSync(join(directory,'app.env'),'utf8')+`STAGING_AGENT_ENABLED=true\nSTAGING_AGENT_EMAIL=staging-agent@juegamuchachon.invalid\nOWNER_EMAIL=${bundle.state.owner.email}\n`,{mode:0o600});
   migrate(next);
   const migrated=snapshot();
-  if(selection.roomHandoffForward)must(fingerprint(migrated)===fingerprint(before),'same_schema_rows_changed');
+  if(sameSchemaForward)must(fingerprint(migrated)===fingerprint(before),'same_schema_rows_changed');
   for(const [table,oldRows] of Object.entries(before)){
     must(preservedRows(oldRows,migrated[table],table==='wallets'?'user_id':'id'),'original_columns_changed');
   }
@@ -283,10 +296,10 @@ try {
   if(!preservationForward)must(fixtureSettings&&originalSettings&&fixtureSettings.gate_id===1&&fixtureSettings.duration_seconds===10&&['max_active_rooms','practice_enabled','competition_enabled','min_players','max_players','entry_minor','fee_basis_points','fee_version','rules_version','inserted_at','updated_at'].every(key=>fingerprint(fixtureSettings[key])===fingerprint(originalSettings[key])),'game_settings_backfill_changed');
   must(versions().length===selection.versions,'new_schema');
   if(preservationForward){must(fingerprint(versions())===fingerprint(Object.keys(next.schema_migrations).map(name=>name.slice(0,14)).sort()),'exact_new_schema');const omitUpdated=values=>values.map(({updated_at,...row})=>row);const expected=beforeGameSettings.map(row=>row.game_key==='snake-primitive'?{...row,rules_version:'snake-configured-steering-rules-v1'}:row);must(fingerprint(omitUpdated(rows('game_room_settings')))===fingerprint(omitUpdated(expected)),'future_settings_migration_changed');}
-  if(selection.roomHandoffForward)must(fingerprint(rows('game_room_settings'))===fingerprint(beforeGameSettings),'same_schema_game_settings_changed');
+  if(sameSchemaForward)must(fingerprint(rows('game_room_settings'))===fingerprint(beforeGameSettings),'same_schema_game_settings_changed');
   report.measurements.migration={versions:selection.versions,schema_sha256:selection.schemaSha256,original_account_and_financial_columns_exact:true,room_columns_exact:true,original_global_settings_columns_exact:true,game_settings_backfilled:!preservationForward,future_settings_only_advanced:selection.steeringForward};
-  if(selection.roomHandoffForward)report.measurements.migration.same_schema_all_original_rows_exact=true;
-  if(preservationForward){mark('owned_durable_incident_sentinel');if(!selection.roomHandoffForward)report.measurements.diagnostics={probe:'owned synthetic storage sentinel; no claimed gameplay incident cause',run_id:diagnosticRun,before_start:incidentSummary({seed:true}),read_only_live_export:true,byte_budget:65536};}
+  if(sameSchemaForward)report.measurements.migration.same_schema_all_original_rows_exact=true;
+  if(preservationForward){mark('owned_durable_incident_sentinel');if(!sameSchemaForward)report.measurements.diagnostics={probe:'owned synthetic storage sentinel; no claimed gameplay incident cause',run_id:diagnosticRun,before_start:incidentSummary({seed:true}),read_only_live_export:true,byte_budget:65536};}
   mark('new_preserved_auth_mfa_financial_replay');await start(next);
   if(preservationForward)must(fingerprint(incidentSummary())===fingerprint(report.measurements.diagnostics.before_start),'incident_initial_app_start_changed');
   await owner.goto('/admin');await expect(owner.getByRole('heading',{name:'Resumen',exact:true})).toBeVisible();
