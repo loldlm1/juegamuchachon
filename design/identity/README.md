@@ -1,6 +1,6 @@
 # Juegamuchachón identity review package
 
-First representative delivery for [ticket #65](https://github.com/loldlm1/juegamuchachon/issues/65), within [specification #64](../../docs/specs/visual-identity-package.md). **Owner review is pending.** These files are a concrete review candidate, not an approved identity baseline or an application release.
+First representative delivery for [ticket #65](https://github.com/loldlm1/juegamuchachon/issues/65), within [specification #64](../../docs/specs/visual-identity-package.md). **Owner accepted this initial identity/catalog baseline on 2026-11-05.** The [execution record](../../docs/work/spec-64.md) ties that feedback to art/code candidate `a673820` and its independent review. Later design ideas are deferred; the full specification remains in progress.
 
 From the repository root:
 
@@ -23,9 +23,9 @@ Set both `IDENTITY_REVIEW=1` and `BASE_URL`: the flag opts into this separate re
 - [Asset inventory](assets.json), [provenance and prompts](PROVENANCE.md), [font provenance](fonts/SOURCE.json) and bundled [font license](fonts/OFL.txt).
 - [Copy inventory](COPY.md) and [family/state inventory](STATES.md): catalog complete here; subsequent tickets extend these records.
 - [Art/brand proof sheet](asset-proof.html): large/small rasters, alpha on light/dark, standalone vector marks.
-- [Ticket evidence](../../docs/work/spec64/issue-65.md): actual RED/GREEN, rendering, measured coverage and remaining approval gaps.
+- [Ticket evidence](../../docs/work/spec64/issue-65.md): actual RED/GREEN, rendering, measured coverage and remaining full-package evidence gaps.
 
-`masters/` retains detailed PNG illustration originals and editable vector sources. `exports/` contains the display assets. A WebP resized from the same master is an export, not a new mascot pose or variant. No additional mascot variants may be derived until the owner approves this master revision. The illustrated mascot is raster art; the wordmark and compact mark are genuine vector shapes/paths. The live text SVG remains separately editable with the bundled Montserrat installed; the exported wordmark is self-contained outlines and requires no font load inside an image.
+`masters/` retains detailed PNG illustration originals and editable vector sources. `exports/` contains the display assets. A WebP resized from the same master is an export, not a new mascot pose or variant. This master revision is accepted; any needed derivatives must preserve its approved design and stay within the bounded journey inventory. The illustrated mascot is raster art; the wordmark and compact mark are genuine vector shapes/paths. The live text SVG remains separately editable with the bundled Montserrat installed; the exported wordmark is self-contained outlines and requires no font load inside an image.
 
 To rebuild the existing display exports, run `python3 design/identity/tools/export-assets.py`. It uses the retained source files, Python FontTools/Brotli and ImageMagick `convert`; it neither downloads nor generates artwork. Vector masters are copied to their standalone exports, preserving manual source edits. The optional `--refresh-vectors` flag deliberately reconstructs all three vector masters from the editable geometry/lettering recipe in that script; it replaces manual edits and should only be used for a deliberate source revision. Update `assets.json` after changing sources/exports. Those host tools are prerequisites, not repository dependencies. Built-in hosted generation access is separate from cloning this repository, and no API credentials are included or required to review the package.
 

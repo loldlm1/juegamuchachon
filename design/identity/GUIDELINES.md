@@ -1,6 +1,6 @@
 # Canonical identity guide — review candidate 1
 
-Status: representative guideline/mascot/cover/catalog approval pending for #65. Owner interview/specification approval selected the direction; it did not approve these newly produced assets. Do not use this candidate as an accepted dependency for later tickets until the review is recorded in the execution record.
+Status: the owner accepted the initial representative guideline/mascot/cover/catalog baseline for #65 on 2026-11-05. See the [execution record](../../docs/work/spec-64.md) for the exact candidate and approval scope. Later game samples and final package acceptance remain outstanding.
 
 ## Purpose and visible hierarchy
 
@@ -63,4 +63,4 @@ No nonessential motion is required to understand this catalog. Keep decorative e
 
 ## Owner checkpoint
 
-Review the catalog and art proof beside both original boards. Approve or request a focused revision of the eight-star mascot master, separate snake cover, editable wordmark/compact mark, guide/token roles and Spanish catalog copy. Capture that decision against the exact reviewed commit. Until then, #65 remains waiting for owner review and successors do not inherit an approved identity baseline. Browser GREEN proves the local specimen's observable behavior; it does not approve artwork.
+Review the catalog and art proof beside both original boards. Approve or request a focused revision of the eight-star mascot master, separate snake cover, editable wordmark/compact mark, guide/token roles and Spanish catalog copy. That decision is recorded against candidate `a673820`, independently reviewed at `1b95043`: the owner accepted the first direction and deferred additional design ideas. Successors inherit this accepted baseline; unseen game samples still require their own review. Browser GREEN proves the local specimen's observable behavior; it does not approve artwork.

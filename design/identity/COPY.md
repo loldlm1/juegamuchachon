@@ -1,6 +1,6 @@
 # Canonical Spanish copy inventory
 
-Status: catalog copy candidate, owner approval pending. Agent documentation is English; all player-facing proposed text is Spanish. Source pointers below refer to the unchanged application at the original review baseline `5dd1a6a0cfeb3efeb1784bfbbf9417a3796f0d00`. This record proposes later integration wording; it does not change application labels or routes. [ADR 0008](../../docs/adr/0008-registration-verification-and-consent.md) remains authoritative for verification and one terms acceptance.
+Status: initial catalog copy accepted with #65 on 2026-11-05; later families remain subject to their own review. Agent documentation is English; all player-facing proposed text is Spanish. Source pointers below refer to the unchanged application at the original review baseline `5dd1a6a0cfeb3efeb1784bfbbf9417a3796f0d00`. This record proposes later integration wording; it does not change application labels or routes. [ADR 0008](../../docs/adr/0008-registration-verification-and-consent.md) remains authoritative for verification and one terms acceptance.
 
 | ID / context | Current source / current text | Proposed catalog wording | Preserved meaning |
 | --- | --- | --- | --- |
