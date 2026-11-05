@@ -1,0 +1,120 @@
+
+> test:e2e
+> playwright test test/e2e/identity_account.spec.ts test/e2e/identity_catalog.spec.ts test/e2e/identity_chapitas.spec.ts test/e2e/identity_competition.spec.ts test/e2e/identity_future_catalog.spec.ts test/e2e/identity_practice.spec.ts test/e2e/identity_render_lab.spec.ts test/e2e/identity_results.spec.ts test/e2e/identity_rooms.spec.ts --list --project=chromium
+
+Listing tests:
+  [chromium] › identity_account.spec.ts:11:5 › catalog account action reaches the local login specimen and keeps profile information
+  [chromium] › identity_account.spec.ts:36:5 › registration retains input, associates errors and accepts only one terms decision
+  [chromium] › identity_account.spec.ts:61:5 › password boundaries preserve byte limits without inventing a complexity policy
+  [chromium] › identity_account.spec.ts:79:5 › login failure retains identifier and unverified access stays separate from verification
+  [chromium] › identity_account.spec.ts:95:5 › verification resend, failure, expired and confirmation never imply password reset or login
+  [chromium] › identity_account.spec.ts:111:5 › recovery uses a verified address and distinct fifteen minute link with safe generic feedback
+  [chromium] › identity_account.spec.ts:127:5 › settings distinguish accepted terms, immutable username, email confirmation and sensitive access
+  [chromium] › identity_account.spec.ts:150:5 › incomplete username validates public immutable choice without repeating consent
+  [chromium] › identity_account.spec.ts:164:5 › submitting fixtures are fixed, disabled, keyboard recoverable and retain input
+  [chromium] › identity_account.spec.ts:180:5 › review validation keeps valid representative input without inventing a field error
+  [chromium] › identity_account.spec.ts:198:5 › explicit new-email confirmation verifies the selected destination for an unverified sample
+  [chromium] › identity_account.spec.ts:208:5 › account settings connect verified chapitas and route unverified access to confirmation
+  [chromium] › identity_account.spec.ts:231:5 › login identifier enforces the actual UTF-8 byte ceiling
+  [chromium] › identity_account.spec.ts:242:5 › registration email uses the source character limit separately from login identifier bytes
+  [chromium] › identity_account.spec.ts:268:7 › account forms and long identity remain readable at 320x812
+  [chromium] › identity_account.spec.ts:268:7 › account forms and long identity remain readable at 375x812
+  [chromium] › identity_account.spec.ts:268:7 › account forms and long identity remain readable at 390x844
+  [chromium] › identity_account.spec.ts:268:7 › account forms and long identity remain readable at 844x390
+  [chromium] › identity_account.spec.ts:268:7 › account forms and long identity remain readable at 1280x800
+  [chromium] › identity_account.spec.ts:330:5 › local account controls never transmit or store fields and union per-document V8 coverage
+  [chromium] › identity_catalog.spec.ts:59:5 › catalog navigation presents truthful room and practice choices and returns to games
+  [chromium] › identity_catalog.spec.ts:86:5 › practice requires sign-in but accepts an unverified account without financial effects
+  [chromium] › identity_catalog.spec.ts:98:5 › synthetic account states preserve unverified browsing and practice
+  [chromium] › identity_catalog.spec.ts:119:5 › empty, loading, partial, unavailable and error states offer safe recovery
+  [chromium] › identity_catalog.spec.ts:151:5 › local assets, font and browser effects stay inside the review bundle
+  [chromium] › identity_catalog.spec.ts:180:7 › rendered 390x844: usable geometry, keyboard, contrast and reduced motion
+  [chromium] › identity_catalog.spec.ts:180:7 › rendered 844x390: usable geometry, keyboard, contrast and reduced motion
+  [chromium] › identity_catalog.spec.ts:180:7 › rendered 1280x800: usable geometry, keyboard, contrast and reduced motion
+  [chromium] › identity_catalog.spec.ts:180:7 › rendered 320x812: usable geometry, keyboard, contrast and reduced motion
+  [chromium] › identity_catalog.spec.ts:180:7 › rendered 375x812: usable geometry, keyboard, contrast and reduced motion
+  [chromium] › identity_catalog.spec.ts:231:5 › catalog demonstrations have measured Chromium V8 function and block coverage
+  [chromium] › identity_chapitas.spec.ts:42:5 › confirmed catalog exposes a chapitas journey through its current account action
+  [chromium] › identity_chapitas.spec.ts:52:5 › catalog utility dialogs clear previous actions and lead to actual access
+  [chromium] › identity_chapitas.spec.ts:94:7 › chapita access gates reach actual account flow for signed-out
+  [chromium] › identity_chapitas.spec.ts:94:7 › chapita access gates reach actual account flow for unverified
+  [chromium] › identity_chapitas.spec.ts:111:5 › whole recarga input, exact withdrawal and wallet bounds reject without losing correctable text
+  [chromium] › identity_chapitas.spec.ts:140:7 › recharge request and separate outcome fixtures keep exact accounting and request meaning
+  [chromium] › identity_chapitas.spec.ts:140:7 › withdrawal request and separate outcome fixtures keep exact accounting and request meaning
+  [chromium] › identity_chapitas.spec.ts:166:5 › empty wallet permits the exact maximum recarga and a fractional maximum withdrawal
+  [chromium] › identity_chapitas.spec.ts:182:5 › activity empty/loading/error/unavailable/partial/recovered states have meaningful recovery
+  [chromium] › identity_chapitas.spec.ts:196:7 › long amounts, labels, statuses and touch controls remain readable at 320x812
+  [chromium] › identity_chapitas.spec.ts:196:7 › long amounts, labels, statuses and touch controls remain readable at 375x812
+  [chromium] › identity_chapitas.spec.ts:196:7 › long amounts, labels, statuses and touch controls remain readable at 390x844
+  [chromium] › identity_chapitas.spec.ts:196:7 › long amounts, labels, statuses and touch controls remain readable at 844x390
+  [chromium] › identity_chapitas.spec.ts:196:7 › long amounts, labels, statuses and touch controls remain readable at 1280x800
+  [chromium] › identity_chapitas.spec.ts:236:5 › keyboard form feedback is associated, recovers and retains input across both forms
+  [chromium] › identity_chapitas.spec.ts:254:5 › all request outcomes stay local without storage, cookies, real requests or script injection
+  [chromium] › identity_chapitas.spec.ts:272:5 › connected browser journeys measure the new controller with separate same-source coverage sessions
+  [chromium] › identity_competition.spec.ts:17:5 › started room rejoin opens the competitive connecting specimen
+  [chromium] › identity_competition.spec.ts:29:5 › competition keeps connection, menu and result meanings truthful across local moments
+  [chromium] › identity_competition.spec.ts:86:7 › competition renders 320x812 with safe controls and long names
+  [chromium] › identity_competition.spec.ts:86:7 › competition renders 375x812 with safe controls and long names
+  [chromium] › identity_competition.spec.ts:86:7 › competition renders 390x844 with safe controls and long names
+  [chromium] › identity_competition.spec.ts:86:7 › competition renders 844x390 with safe controls and long names
+  [chromium] › identity_competition.spec.ts:86:7 › competition renders 1280x800 with safe controls and long names
+  [chromium] › identity_competition.spec.ts:156:5 › touch taps reach existing controls and contextual settings in portrait and landscape
+  [chromium] › identity_competition.spec.ts:178:5 › competitive local controls and recoveries stay local and have measured V8 coverage
+  [chromium] › identity_future_catalog.spec.ts:46:5 › each finished cover opens an honest concept and returns through available Culebreo
+  [chromium] › identity_future_catalog.spec.ts:67:5 › direct links, history, account and unavailable/empty demonstrations keep concept boundaries
+  [chromium] › identity_future_catalog.spec.ts:100:5 › new covers/titles/font are delivered locally without errors, requests or writes outside the bundle
+  [chromium] › identity_future_catalog.spec.ts:131:7 › future concepts render at 320x812: crops, long copy, focus, touch and contrast
+  [chromium] › identity_future_catalog.spec.ts:131:7 › future concepts render at 375x812: crops, long copy, focus, touch and contrast
+  [chromium] › identity_future_catalog.spec.ts:131:7 › future concepts render at 390x844: crops, long copy, focus, touch and contrast
+  [chromium] › identity_future_catalog.spec.ts:131:7 › future concepts render at 844x390: crops, long copy, focus, touch and contrast
+  [chromium] › identity_future_catalog.spec.ts:131:7 › future concepts render at 1280x800: crops, long copy, focus, touch and contrast
+  [chromium] › identity_future_catalog.spec.ts:179:5 › future-concept navigation has measured V8 function/block range coverage
+  [chromium] › identity_practice.spec.ts:18:5 › catalog opens the practice sample only for signed-in fixtures, including unverified accounts
+  [chromium] › identity_practice.spec.ts:41:5 › practice gives instructions, control feedback, menu, completion, reset and error recovery
+  [chromium] › identity_practice.spec.ts:78:5 › access fixture is allowlisted and can return safely to the catalog
+  [chromium] › identity_practice.spec.ts:89:5 › scene density, ownership, food values and current effects stay distinct from future concepts
+  [chromium] › identity_practice.spec.ts:119:7 › practice rendered 390x844: fit, labels, focus, controls and reduced motion
+  [chromium] › identity_practice.spec.ts:119:7 › practice rendered 844x390: fit, labels, focus, controls and reduced motion
+  [chromium] › identity_practice.spec.ts:119:7 › practice rendered 1280x800: fit, labels, focus, controls and reduced motion
+  [chromium] › identity_practice.spec.ts:119:7 › practice rendered 320x812: fit, labels, focus, controls and reduced motion
+  [chromium] › identity_practice.spec.ts:119:7 › practice rendered 375x812: fit, labels, focus, controls and reduced motion
+  [chromium] › identity_practice.spec.ts:185:5 › practice keeps all browser effects local and measures Chromium V8 executable ranges
+  [chromium] › identity_practice.spec.ts:246:5 › Escape dismisses every practice panel and returns focus to the menu
+  [chromium] › identity_practice.spec.ts:265:5 › short landscape instructions open with their heading visible before scrolling
+  [chromium] › identity_render_lab.spec.ts:11:5 › reviewer can change matched scenes, start, stop and retain an interrupted attempt
+  [chromium] › identity_render_lab.spec.ts:34:5 › all fixture/mode previews use local assets and publish actual initialization and coverage
+  [chromium] › identity_render_lab.spec.ts:64:7 › lab fits 1280x800 with focus, controls and distinct quality wording
+  [chromium] › identity_render_lab.spec.ts:64:7 › lab fits 390x844 with focus, controls and distinct quality wording
+  [chromium] › identity_render_lab.spec.ts:64:7 › lab fits 844x390 with focus, controls and distinct quality wording
+  [chromium] › identity_render_lab.spec.ts:64:7 › lab fits 320x640 with focus, controls and distinct quality wording
+  [chromium] › identity_render_lab.spec.ts:64:7 › lab fits 375x667 with focus, controls and distinct quality wording
+  [chromium] › identity_render_lab.spec.ts:94:5 › surface changes preserve partial work and touch controls remain usable with reduced motion
+  [chromium] › identity_render_lab.spec.ts:108:5 › a missing local asset leaves a visible preparation error and no fabricated results
+  [chromium] › identity_render_lab.spec.ts:117:5 › a recurring drawing exception retains failed attempts and restores export and setup
+  [chromium] › identity_results.spec.ts:28:5 › catalog Ranking opens the real local ranking master
+  [chromium] › identity_results.spec.ts:36:5 › competition end opens the later pending receipt without confirming settlement
+  [chromium] › identity_results.spec.ts:50:5 › receipt reconciles entry prize net and the complete source payout
+  [chromium] › identity_results.spec.ts:70:5 › occupied tie prizes and a valid zero-fee tie keep exact hundredths
+  [chromium] › identity_results.spec.ts:86:5 › pending review and interruption refund never impersonate a settled prize
+  [chromium] › identity_results.spec.ts:109:5 › receipt and ranking data states offer bounded recovery without fake settlement
+  [chromium] › identity_results.spec.ts:129:5 › daily weekly tied ranks own position and empty periods preserve ranking meaning
+  [chromium] › identity_results.spec.ts:155:7 › results and rankings fit long content at 320x812
+  [chromium] › identity_results.spec.ts:155:7 › results and rankings fit long content at 375x812
+  [chromium] › identity_results.spec.ts:155:7 › results and rankings fit long content at 390x844
+  [chromium] › identity_results.spec.ts:155:7 › results and rankings fit long content at 844x390
+  [chromium] › identity_results.spec.ts:155:7 › results and rankings fit long content at 1280x800
+  [chromium] › identity_results.spec.ts:195:5 › keyboard touch status contrasts and local GET-only behavior are observable
+  [chromium] › identity_results.spec.ts:235:5 › new shared results script has measured V8 executable coverage
+  [chromium] › identity_rooms.spec.ts:58:5 › confirmed catalog visitor browses room conditions without reserving
+  [chromium] › identity_rooms.spec.ts:76:5 › saved gameplay rules can be inspected before reserving an entry
+  [chromium] › identity_rooms.spec.ts:93:5 › full and unavailable rooms explain the boundary before offering another room
+  [chromium] › identity_rooms.spec.ts:106:5 › reservation, readiness and release preserve the accounting and start rules
+  [chromium] › identity_rooms.spec.ts:130:5 › started/rejoin and cancellation distinguish committed entry from released hold
+  [chromium] › identity_rooms.spec.ts:147:5 › loading, empty, error, partial and reservation failure have truthful local recovery
+  [chromium] › identity_rooms.spec.ts:171:5 › rooms stay local with loaded assets and no browser errors or writes
+  [chromium] › identity_rooms.spec.ts:192:7 › rooms render 320x812 with long content, keyboard focus and touch targets
+  [chromium] › identity_rooms.spec.ts:192:7 › rooms render 390x844 with long content, keyboard focus and touch targets
+  [chromium] › identity_rooms.spec.ts:192:7 › rooms render 844x390 with long content, keyboard focus and touch targets
+  [chromium] › identity_rooms.spec.ts:192:7 › rooms render 1280x800 with long content, keyboard focus and touch targets
+  [chromium] › identity_rooms.spec.ts:231:5 › room demonstrations measure meaningful Chromium V8 ranges
+Total: 114 tests in 9 files

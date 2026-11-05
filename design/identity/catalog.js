@@ -78,6 +78,13 @@ function showChapitas() {
   showDialog('Tus chapitas, con acceso confirmado', accountChoice.value === 'unverified'
     ? 'Confirma tu correo para consultar el saldo y usar las operaciones con chapitas. Mientras tanto, puedes explorar los juegos y practicar.'
     : 'Inicia sesión con correo confirmado para consultar y usar tus chapitas de prueba. Puedes seguir explorando los juegos.');
+  const link = document.createElement('a');
+  link.id = 'account-sample';
+  link.className = 'button secondary';
+  const unverified = accountChoice.value === 'unverified';
+  link.href = unverified ? './account.html?view=verification&account=unverified' : './account.html?view=login';
+  link.textContent = unverified ? 'Confirmar correo' : 'Explorar acceso';
+  byId('dialog-close').before(link);
 }
 
 function renderAccount() {

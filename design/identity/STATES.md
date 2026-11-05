@@ -163,7 +163,7 @@ Empty lists, live sessions, true mail/availability, real verification/reset toke
 | State / trigger | Feedback and connected next action | Boundary |
 | --- | --- | --- |
 | Confirmed/default | Available/reserved summary, exact labeled history, recarga/retiro forms; rooms and games links | Synthetic account only, no session. |
-| Signed out / unverified | Access heading/explanation plus catalog return; wallet content hidden | Same confirmed-account balance/operation gate as router; practice remains accessible through games. |
+| Signed out / unverified | Access heading/explanation plus actual login/verification destination; wallet content hidden | Same confirmed-account balance/operation gate as router; practice remains accessible through games. |
 | Invalid input / insufficient / capacity exceeded | Associated visible alert, rejected value retained, field focus; correct and submit | Whole positive recarga; exact 1–2 decimal withdrawal; source 90.000.000.000 total bound and available balance. |
 | Pending request | Pending symbol/text, amount and held/uncredited explanation; both submit actions disabled | Request never means credited balance, completed withdrawal, payment or collected premio. |
 | Completed request, reviewer switch | Explicit completed label and exact credit/removal of withdrawal hold | Independent fixed outcome; never a player-selected provider result. |
@@ -176,3 +176,7 @@ Empty lists, live sessions, true mail/availability, real verification/reset toke
 | Long amounts/content | Exact large numeric tokens including final cent digits remain unbroken; labels/units stack | Layout stress uses a consistent alternate history, existing max, local assets and no new money policy. |
 
 No new artwork, mail, backend, provider selection, wallet mutation, persistence or runtime remote resources. Layout/browser evidence is local emulation, not physical-target or whole-package acceptance. See [ticket evidence](../../docs/work/spec64/issue-71.md).
+
+## Integrated account/chapita transitions
+
+Verified settings (including the older-terms metadata fixture) reach the confirmed chapita specimen. Unverified settings and chapita gates reach the actual verification view with the unverified fixture retained; signed-out gates reach login. Explicit confirmed new-email selection updates the local settings link with the verified destination. These are local sample transitions, with no authentication or financial authorization. Ranking and the competition-to-pending-receipt route remain unchanged.

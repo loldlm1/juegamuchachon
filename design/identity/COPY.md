@@ -179,5 +179,7 @@ Current source is the unchanged account schema/controllers/live views at the imm
 | wallet.loading | Fixed reviewer fixture | “Buscando tus movimientos…” | Immediately says fixed sample, no query in progress; local recovery exists. |
 | wallet.error/partial | History query/partial display | “El error de consulta no confirma ni repite una operación.” / “Solo se muestra parte del historial.” | No fake success, implied retry debit or sum of incomplete rows. |
 | wallet.unavailable/success | Local state demonstration | “El historial no está disponible por ahora.” / “Ya puedes revisar los movimientos otra vez.” | Query availability does not change operation state or promise funds. |
-| wallet.access | Router confirmed-user gate | “Primero, entra a tu cuenta” / “Un pasito más: confirma tu correo” | Browsing/practice access preserved; balance/operations require confirmation. |
+| wallet.access | Router confirmed-user gate | “Primero, entra a tu cuenta” / “Un pasito más: confirma tu correo” / “Iniciar sesión” / “Confirmar correo” | Actual local login/verification destination; browsing/practice access preserved, balance/operations require confirmation. |
 | wallet.reset | Reviewer-only local sample boundary | “Preparar otra muestra” | Explicit demonstration reset retaining input; not cancelling/retrying a real pending operation. |
+
+Integrated account/settings actions: **Explorar mis chapitas** opens the confirmed local wallet specimen; **Confirmar correo para usar chapitas** opens the unverified confirmation specimen. The catalog gate retains **Explorar acceso** / **Confirmar correo**. These actions do not sign in, verify an inbox, change consent or move chapitas.

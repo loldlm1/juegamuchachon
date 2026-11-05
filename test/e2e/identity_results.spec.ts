@@ -161,12 +161,24 @@ for (const viewport of [{ width: 320, height: 812 }, { width: 375, height: 812 }
       await review(page);
       await page.getByLabel('Texto y cifras largas', { exact: true }).check();
       await decoded(page);
+      const explanation = route === 'results' ? '#result-explanation, #conditions-copy, .table-explanation' : '.ranking-rules p';
+      const bodySizes = await page.locator(explanation).evaluateAll(nodes => nodes.map(node => parseFloat(getComputedStyle(node).fontSize)));
+      expect(bodySizes.every(size => size >= 14), 'Essential financial explanations follow the shared body minimum').toBe(true);
       if (route === 'results') {
         const netLines = await page.getByTestId('net').evaluate(node => node.clientHeight / parseFloat(getComputedStyle(node).lineHeight));
         expect(netLines, 'The complete long net amount stays on one readable line').toBeLessThan(1.1);
       } else {
         const lines = await page.locator('#ranking-table tbody td:last-child').evaluateAll(nodes => nodes.map(node => { const range = document.createRange(); range.selectNodeContents(node.firstChild!); return range.getClientRects().length; }));
         expect(lines.every(count => count === 1), 'Ranking amounts keep their complete hundredths on one line').toBe(true);
+        const tieLabels = await page.locator('#ranking-table tbody th').evaluateAll(nodes => nodes.filter(node => node.textContent!.includes('empate')).map(node => {
+          const text = node.firstChild!;
+          const start = text.textContent!.indexOf('empate');
+          const range = document.createRange();
+          range.setStart(text, start); range.setEnd(text, start + 6);
+          return range.getClientRects().length;
+        }));
+        expect(tieLabels).toHaveLength(2);
+        expect(tieLabels.every(count => count === 1), 'The tie label stays readable as a complete word').toBe(true);
       }
       await expect(page.getByRole('heading', { name: route === 'results' ? 'Cada chapita, clara' : 'Ranking de ganancias', exact: true })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

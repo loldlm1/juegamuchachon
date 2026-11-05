@@ -1,0 +1,127 @@
+
+> test:e2e
+> playwright test test/e2e/identity_account.spec.ts test/e2e/identity_catalog.spec.ts test/e2e/identity_chapitas.spec.ts test/e2e/identity_competition.spec.ts test/e2e/identity_future_catalog.spec.ts test/e2e/identity_practice.spec.ts test/e2e/identity_render_lab.spec.ts test/e2e/identity_results.spec.ts test/e2e/identity_rooms.spec.ts --project=chromium --list
+
+Listing tests:
+Total: 0 tests in 0 files
+
+Error: IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.
+
+   at identity_account.spec.ts:6
+
+  4 |
+  5 | const enabled = process.env.IDENTITY_REVIEW === '1';
+> 6 | if (enabled && !process.env.BASE_URL) throw new Error('IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.');
+    |                                             ^
+  7 | test.skip(!enabled, 'Standalone identity bundle only; opt in with IDENTITY_REVIEW=1 and BASE_URL.');
+  8 | const evidence = resolve(process.env.IDENTITY_ACCOUNT_EVIDENCE_DIR || 'tmp/spec64-70-evidence');
+  9 | if (enabled) mkdirSync(evidence, { recursive: true });
+    at Object.<anonymous> (/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/test/e2e/identity_account.spec.ts:6:45)
+
+Error: IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.
+
+   at identity_catalog.spec.ts:7
+
+   5 | const identityReview = process.env.IDENTITY_REVIEW === '1';
+   6 | if (identityReview && !process.env.BASE_URL) {
+>  7 |   throw new Error('IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.');
+     |         ^
+   8 | }
+   9 | test.skip(!identityReview, 'Standalone identity bundle only; opt in with IDENTITY_REVIEW=1 and BASE_URL.');
+  10 |
+    at Object.<anonymous> (/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/test/e2e/identity_catalog.spec.ts:7:9)
+
+Error: IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.
+
+   at identity_chapitas.spec.ts:5
+
+  3 | import { resolve } from 'node:path';
+  4 | const identityReview = process.env.IDENTITY_REVIEW === '1';
+> 5 | if (identityReview && !process.env.BASE_URL) throw new Error('IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.');
+    |                                                    ^
+  6 | test.skip(!identityReview, 'Standalone identity bundle only; opt in with IDENTITY_REVIEW=1 and BASE_URL.');
+  7 | const evidence = resolve(process.env.IDENTITY_CHAPITAS_EVIDENCE_DIR || 'tmp/spec64-71-evidence');
+  8 | if (identityReview) mkdirSync(evidence, { recursive: true });
+    at Object.<anonymous> (/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/test/e2e/identity_chapitas.spec.ts:5:52)
+
+Error: IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.
+
+   at identity_competition.spec.ts:6
+
+  4 |
+  5 | const enabled = process.env.IDENTITY_REVIEW === '1';
+> 6 | if (enabled && !process.env.BASE_URL) throw new Error('IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.');
+    |                                             ^
+  7 | test.skip(!enabled, 'Standalone identity bundle only; set IDENTITY_REVIEW=1 and BASE_URL.');
+  8 | const evidence = resolve(process.env.IDENTITY_COMPETITION_EVIDENCE_DIR || 'tmp/spec64-68-evidence');
+  9 | if (enabled) mkdirSync(evidence, { recursive: true });
+    at Object.<anonymous> (/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/test/e2e/identity_competition.spec.ts:6:45)
+
+Error: IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.
+
+   at identity_future_catalog.spec.ts:6
+
+  4 |
+  5 | const enabled = process.env.IDENTITY_REVIEW === '1';
+> 6 | if (enabled && !process.env.BASE_URL) throw new Error('IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.');
+    |                                             ^
+  7 | test.skip(!enabled, 'Standalone identity bundle only; opt in with IDENTITY_REVIEW=1 and BASE_URL.');
+  8 | const evidence = resolve(process.env.IDENTITY_FUTURE_EVIDENCE_DIR || 'tmp/spec64-72-ui-evidence');
+  9 | if (enabled) mkdirSync(evidence, { recursive: true });
+    at Object.<anonymous> (/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/test/e2e/identity_future_catalog.spec.ts:6:45)
+
+Error: IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.
+
+   at identity_practice.spec.ts:6
+
+  4 |
+  5 | const identityReview = process.env.IDENTITY_REVIEW === '1';
+> 6 | if (identityReview && !process.env.BASE_URL) throw new Error('IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.');
+    |                                                    ^
+  7 | test.skip(!identityReview, 'Standalone identity bundle only; opt in with IDENTITY_REVIEW=1 and BASE_URL.');
+  8 | const evidence = resolve(process.env.IDENTITY_PRACTICE_EVIDENCE_DIR || process.env.IDENTITY_EVIDENCE_DIR || 'tmp/spec64-66-evidence');
+  9 | if (identityReview) mkdirSync(evidence, { recursive: true });
+    at Object.<anonymous> (/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/test/e2e/identity_practice.spec.ts:6:52)
+
+Error: IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.
+
+   at identity_render_lab.spec.ts:6
+
+  4 |
+  5 | const enabled = process.env.IDENTITY_REVIEW === '1';
+> 6 | if (enabled && !process.env.BASE_URL) throw new Error('IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.');
+    |                                             ^
+  7 | test.skip(!enabled, 'Standalone identity bundle; requires IDENTITY_REVIEW=1 and BASE_URL.');
+  8 | const evidence = resolve(process.env.IDENTITY_RENDER_EVIDENCE_DIR || 'tmp/spec64-73-evidence');
+  9 | if (enabled) mkdirSync(evidence, { recursive: true });
+    at Object.<anonymous> (/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/test/e2e/identity_render_lab.spec.ts:6:45)
+
+Error: IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.
+
+   at identity_results.spec.ts:6
+
+  4 |
+  5 | const enabled = process.env.IDENTITY_REVIEW === '1';
+> 6 | if (enabled && !process.env.BASE_URL) throw new Error('IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.');
+    |                                             ^
+  7 | test.skip(!enabled, 'Standalone identity bundle only; set IDENTITY_REVIEW=1 and BASE_URL.');
+  8 | const evidence = resolve(process.env.IDENTITY_RESULTS_EVIDENCE_DIR || 'tmp/spec64-69-evidence');
+  9 | if (enabled) mkdirSync(evidence, { recursive: true });
+    at Object.<anonymous> (/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/test/e2e/identity_results.spec.ts:6:45)
+
+Error: IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.
+
+   at identity_rooms.spec.ts:6
+
+  4 |
+  5 | const enabled = process.env.IDENTITY_REVIEW === '1';
+> 6 | if (enabled && !process.env.BASE_URL) throw new Error('IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.');
+    |                                             ^
+  7 | test.skip(!enabled, 'Standalone identity bundle only; set IDENTITY_REVIEW=1 and BASE_URL.');
+  8 | const evidence = resolve(process.env.IDENTITY_ROOMS_EVIDENCE_DIR || 'tmp/spec64-67-ui-evidence');
+  9 | if (enabled) mkdirSync(evidence, { recursive: true });
+    at Object.<anonymous> (/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/test/e2e/identity_rooms.spec.ts:6:45)
+
+Error: No tests found.
+Make sure that arguments are regular expressions matching test files.
+You may need to escape symbols like "$" or "*" and quote the arguments.

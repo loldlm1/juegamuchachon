@@ -1,0 +1,372 @@
+{
+  "reviewBaseline": "5dd1a6a0cfeb3efeb1784bfbbf9417a3796f0d00",
+  "integrationMetadata": "8e10c90",
+  "candidateCommits": {
+    "69": "d9297fbc6ca9290507118e51570231237d98db26",
+    "70": "2769d38e2275bc37295d2b40d725f982291913e9",
+    "71": "5530af73d799ebb5b5de1677c700efc5f15e8ad8"
+  },
+  "checks": {
+    "red": {
+      "mode": "red",
+      "started": "2026-11-05T17:11:28.697388+00:00",
+      "command": [
+        "npm",
+        "run",
+        "test:e2e",
+        "--",
+        "test/e2e/identity_account.spec.ts",
+        "test/e2e/identity_chapitas.spec.ts",
+        "test/e2e/identity_catalog.spec.ts",
+        "--grep",
+        "account settings connect|chapita access gates reach|catalog utility dialogs clear",
+        "--project=chromium",
+        "--timeout=60000",
+        "--output=/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/tmp/spec64-utility-red/test-output"
+      ],
+      "pid": 2800469,
+      "childPid": 2800494,
+      "exit": 1,
+      "finished": "2026-11-05T17:12:10.794517+00:00",
+      "seconds": 42.1
+    },
+    "green": {
+      "mode": "green",
+      "started": "2026-11-05T17:12:50.912958+00:00",
+      "command": [
+        "npm",
+        "run",
+        "test:e2e",
+        "--",
+        "test/e2e/identity_account.spec.ts",
+        "test/e2e/identity_chapitas.spec.ts",
+        "test/e2e/identity_catalog.spec.ts",
+        "--grep",
+        "account settings connect|chapita access gates reach|catalog utility dialogs clear",
+        "--project=chromium",
+        "--timeout=60000",
+        "--output=/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/tmp/spec64-utility-green/test-output"
+      ],
+      "pid": 2804208,
+      "childPid": 2804275,
+      "exit": 0,
+      "finished": "2026-11-05T17:13:24.951117+00:00",
+      "seconds": 34.03
+    },
+    "typography-red": {
+      "mode": "typography-red",
+      "started": "2026-11-05T17:13:44.902476+00:00",
+      "command": [
+        "npm",
+        "run",
+        "test:e2e",
+        "--",
+        "test/e2e/identity_account.spec.ts",
+        "test/e2e/identity_results.spec.ts",
+        "--grep",
+        "account forms and long identity remain readable at 320x812|results and rankings fit long content at 320x812",
+        "--project=chromium",
+        "--timeout=60000",
+        "--output=/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/tmp/spec64-utility-typography-red/test-output"
+      ],
+      "pid": 2806696,
+      "childPid": 2806727,
+      "exit": 1,
+      "finished": "2026-11-05T17:14:10.048919+00:00",
+      "seconds": 25.15
+    },
+    "typography-green": {
+      "mode": "typography-green",
+      "started": "2026-11-05T17:14:32.656607+00:00",
+      "command": [
+        "npm",
+        "run",
+        "test:e2e",
+        "--",
+        "test/e2e/identity_account.spec.ts",
+        "test/e2e/identity_results.spec.ts",
+        "--grep",
+        "account forms and long identity remain readable at 320x812|results and rankings fit long content at 320x812",
+        "--project=chromium",
+        "--timeout=60000",
+        "--output=/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/tmp/spec64-utility-typography-green/test-output"
+      ],
+      "pid": 2809244,
+      "childPid": 2809256,
+      "exit": 0,
+      "finished": "2026-11-05T17:14:58.916277+00:00",
+      "seconds": 26.26
+    },
+    "full": {
+      "mode": "full",
+      "started": "2026-11-05T17:15:37.477969+00:00",
+      "command": [
+        "npm",
+        "run",
+        "test:e2e",
+        "--",
+        "test/e2e/identity_account.spec.ts",
+        "test/e2e/identity_catalog.spec.ts",
+        "test/e2e/identity_chapitas.spec.ts",
+        "test/e2e/identity_competition.spec.ts",
+        "test/e2e/identity_future_catalog.spec.ts",
+        "test/e2e/identity_practice.spec.ts",
+        "test/e2e/identity_render_lab.spec.ts",
+        "test/e2e/identity_results.spec.ts",
+        "test/e2e/identity_rooms.spec.ts",
+        "--project=chromium",
+        "--timeout=60000",
+        "--output=/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/tmp/spec64-utility-full/test-output"
+      ],
+      "pid": 2812300,
+      "childPid": 2812350,
+      "exit": 0,
+      "finished": "2026-11-05T17:25:40.861041+00:00",
+      "seconds": 603.37
+    },
+    "rank-red": {
+      "mode": "rank-red",
+      "started": "2026-11-05T17:26:14.230115+00:00",
+      "command": [
+        "npm",
+        "run",
+        "test:e2e",
+        "--",
+        "test/e2e/identity_results.spec.ts",
+        "--grep",
+        "results and rankings fit long content at 320x812",
+        "--project=chromium",
+        "--timeout=60000",
+        "--output=/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/tmp/spec64-utility-rank-red/test-output"
+      ],
+      "pid": 2832845,
+      "childPid": 2832855,
+      "exit": 1,
+      "finished": "2026-11-05T17:26:24.887631+00:00",
+      "seconds": 10.66
+    },
+    "rank-green": {
+      "mode": "rank-green",
+      "started": "2026-11-05T17:26:56.732100+00:00",
+      "command": [
+        "npm",
+        "run",
+        "test:e2e",
+        "--",
+        "test/e2e/identity_results.spec.ts",
+        "--project=chromium",
+        "--timeout=60000",
+        "--output=/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-69-70-71-review/tmp/spec64-utility-rank-green/test-output"
+      ],
+      "pid": 2834256,
+      "childPid": 2834263,
+      "exit": 0,
+      "finished": "2026-11-05T17:27:51.445284+00:00",
+      "seconds": 54.71
+    }
+  },
+  "coverageMetric": "Executed V8 nested function/block ranges; exact-source offset union where applicable, not line/branch/byte coverage.",
+  "coverage": {
+    "account": {
+      "executedRanges": 74,
+      "totalRanges": 90,
+      "rangePercent": 82.22,
+      "executedFunctions": 21,
+      "totalFunctions": 21,
+      "observedUnhitRanges": 16,
+      "sourceHashes": {},
+      "rawReport": "docs/work/spec64/utility-review/account-coverage.json",
+      "rawSha256": "0060fbd54338f5c4a628dd8ad6dad8940941c93cb32712a982bc9c4c014dfecb"
+    },
+    "catalog": {
+      "executedRanges": 77,
+      "totalRanges": 90,
+      "rangePercent": 85.56,
+      "executedFunctions": 21,
+      "totalFunctions": 22,
+      "observedUnhitRanges": 13,
+      "sourceHashes": {},
+      "rawReport": "docs/work/spec64/utility-review/catalog-coverage.json",
+      "rawSha256": "5825f78ea32e74996e6056dbf5ce30bfc1ecf8944dbdf9c15014a6249b8f2af5"
+    },
+    "chapitas": {
+      "executedRanges": 103,
+      "totalRanges": 106,
+      "rangePercent": 97.17,
+      "executedFunctions": 26,
+      "totalFunctions": 26,
+      "observedUnhitRanges": 3,
+      "sourceHashes": {},
+      "rawReport": "docs/work/spec64/utility-review/chapitas-coverage.json",
+      "rawSha256": "4720f2296c98e97931e2634cf2928e318909cf3ea2ee347f4f26d0ee21e47d8c"
+    },
+    "competition": {
+      "executedRanges": 55,
+      "totalRanges": 58,
+      "rangePercent": 94.83,
+      "executedFunctions": 19,
+      "totalFunctions": 19,
+      "observedUnhitRanges": 3,
+      "sourceHashes": {},
+      "rawReport": "docs/work/spec64/utility-review/competition-coverage.json",
+      "rawSha256": "211be27f1bcc61fcd56d72f366d059006dc41b675333b4b35a82c39b5d60e61c"
+    },
+    "future": {
+      "executedRanges": 23,
+      "totalRanges": 23,
+      "rangePercent": 100.0,
+      "executedFunctions": 4,
+      "totalFunctions": 4,
+      "observedUnhitRanges": 0,
+      "sourceHashes": {},
+      "rawReport": "docs/work/spec64/utility-review/future-coverage.json",
+      "rawSha256": "6d2bb9f4977c8da8be54e80cba0db676d39f992cdf1590e5a10bb2256034972d"
+    },
+    "practice": {
+      "executedRanges": 87,
+      "totalRanges": 94,
+      "rangePercent": 92.55,
+      "executedFunctions": 26,
+      "totalFunctions": 27,
+      "observedUnhitRanges": 7,
+      "sourceHashes": {},
+      "rawReport": "docs/work/spec64/utility-review/practice-coverage.json",
+      "rawSha256": "fa39beb4251ec99e030c876868d2642f8b28283382d4d3cebfaa689c7d35920e"
+    },
+    "render-lab": {
+      "executedRanges": 123,
+      "totalRanges": 149,
+      "rangePercent": 82.55,
+      "executedFunctions": 43,
+      "totalFunctions": 48,
+      "observedUnhitRanges": 26,
+      "sourceHashes": {},
+      "rawReport": "docs/work/spec64/utility-review/render-lab-coverage.json",
+      "rawSha256": "2b1e059d5ad79d10e16f1a011d606aa1687c6400902ccae7a4eff59ebde430b7"
+    },
+    "results": {
+      "executedRanges": 140,
+      "totalRanges": 154,
+      "rangePercent": 90.91,
+      "executedFunctions": 18,
+      "totalFunctions": 18,
+      "observedUnhitRanges": 14,
+      "sourceHashes": {},
+      "rawReport": "docs/work/spec64/utility-review/results-coverage.json",
+      "rawSha256": "77f1091ba0fa3720a1d3016cc10c209424483b06af5860ba0f399bfd6fcfcda0"
+    },
+    "rooms": {
+      "executedRanges": 71,
+      "totalRanges": 73,
+      "rangePercent": 97.26,
+      "executedFunctions": 23,
+      "totalFunctions": 24,
+      "observedUnhitRanges": 2,
+      "sourceHashes": {},
+      "rawReport": "docs/work/spec64/utility-review/rooms-coverage.json",
+      "rawSha256": "9e5533ecbc2b4e9ce4806c23ad5459b9891c27ff22dda409f36ee9b65942c5aa"
+    }
+  },
+  "runtimeSourceHashes": {
+    "design/identity/account.css": "e7869b562676f15312db348d4f77589133522c3cd3798ca59a47f79ec51d7baa",
+    "design/identity/account.html": "342770365d4364b0efaf30accbe330479fe6767cd4ddebcb10fd6aed42d23f29",
+    "design/identity/account.js": "0b41dad265e863edd7663d4d5dd83b8abe8d8cd6ce7441b89e1953979c81d253",
+    "design/identity/asset-proof.html": "1886fefe0a2ed1778ddc4b104b10b58b7607d63e049da9e52078b4bc3b0adc40",
+    "design/identity/catalog.js": "27dc2c02d3e153fa679404d6c5c8ca5bc00448b994dd6b4a534c8d368df7713e",
+    "design/identity/chapitas.css": "a3f5b60359ceb31b008897789ffdf8f85ffc66bb60ff98b4f297e1077ed1949b",
+    "design/identity/chapitas.html": "043ba2c74f9450078d938df3ab2cebbd9040cba7756df38b3d4f53fabf6ab90f",
+    "design/identity/chapitas.js": "ee72627142c7fb496f974d86cfa90b4a6eb4900a6d21ba67e70f2c3668de7ad5",
+    "design/identity/competition.css": "6c349d6f07a065a6fdc4ac6ebfaa56e0b62669004f9f7beeab125f60e3f829b0",
+    "design/identity/competition.html": "fa38ea607686981ce5e370796477f20edc6c454f6ce962423aa96b1d913d6f6b",
+    "design/identity/competition.js": "9e4fe18f8e5530456ff40f0460bffa80afc68b80f647700c33301245272ca7c7",
+    "design/identity/future-catalog-proof.html": "cbac6f1c6fc64023bb3c888bc3fba3cf086b8994b7d3e7bb99dbfe023d199d26",
+    "design/identity/index.html": "c44e0e42671acb6aa39631e512d2342216bb6688cbc348a494a8d2222778f7a9",
+    "design/identity/practice-art.js": "d28cd0c7ab5692fde85fc9540bb6d524a064053099aec1474508dc410146b352",
+    "design/identity/practice.css": "bd6bee74c69da365a4b9dca2972f76e5e2e407e00c79ebeffb5e23520d96aefb",
+    "design/identity/practice.html": "08d47f04843e48795a470e7c39e186a2764a224f8aa2f41b271f8348d4b0bb8e",
+    "design/identity/practice.js": "11f57b62568e6d0312a9027fd8b751c4dfad479cee8ab0cdadd24764decaed54",
+    "design/identity/ranking.html": "af9b9c70148215b20990559b2c20d69cb3516d761301eb30a1fee5ba528c1f65",
+    "design/identity/render-lab.css": "d3c9400b9d747a9c828c7ebb3fce12e29f0153aa30fd6de571b86c5f64bf76de",
+    "design/identity/render-lab.html": "3293912ef6327cc448c1479a7c87f08071f2e4e4735a28992ec12f067006f86e",
+    "design/identity/render-lab.js": "4720107eaccbb58de6a4d1b350b8d897cda5af03f9a54e531db32ee1a3866278",
+    "design/identity/render-model.mjs": "7e25030e1d53805c0e9a8de49b6021512cf3b28953932e40c510bec83fd397af",
+    "design/identity/results.css": "3835b799cf403f9be0ff60446885f03acc6a2a7f1e5f366fef216f1107e919bc",
+    "design/identity/results.html": "5f37f876453c924ee35e586239ce0b7d81968dcc0f4c26164c083c0b1f738a1b",
+    "design/identity/results.js": "2158cd8d74f620f70a5905ffdaf6ba3f0279a4afef2384f29d5ff027b0adac84",
+    "design/identity/rooms.css": "7e7e08de13942e5a335badfbcd88151029fc9bc20af8e72e8a08747c8313894d",
+    "design/identity/rooms.html": "778ae475e0887f762049549a0a16409a39ac692b910160f9f1b4fcbe1023e73d",
+    "design/identity/rooms.js": "190258b0de2f19d4c48c09df65b2e41dd7a70aa900039fb41e574e53bd6784df",
+    "design/identity/styles.css": "a4eff718905a831178d16a541e7abc49a6f2e0d082ce1ae506e87e886b198a57",
+    "design/identity/tokens.css": "4cd113b816c6ee26e80411cf7a343938e768b05db6907080bfd8b1fd19cc7c33"
+  },
+  "security": {
+    "design/identity/account.js": {
+      "networkPersistenceHtmlEvalLoggingHits": []
+    },
+    "design/identity/chapitas.js": {
+      "networkPersistenceHtmlEvalLoggingHits": []
+    },
+    "design/identity/catalog.js": {
+      "networkPersistenceHtmlEvalLoggingHits": []
+    },
+    "design/identity/results.js": {
+      "networkPersistenceHtmlEvalLoggingHits": []
+    }
+  },
+  "selectedScreenshots": [
+    {
+      "path": "design/identity/evidence/utility-review/account-settings-long-320x812.png",
+      "sha256": "6892dbf6378e7fef63aca4e7cca283e790d50be3e4b19576aa0e55cfaa1fbb6c"
+    },
+    {
+      "path": "design/identity/evidence/utility-review/account-register-errors-320x812.png",
+      "sha256": "93a55a685921330e5485912124a5e6a7b813882ce61f7fe3d09f830ebae6f05f"
+    },
+    {
+      "path": "design/identity/evidence/utility-review/account-terms-844x390.png",
+      "sha256": "f8d561c3e4d6e756d94ae2aa3a32e809b9fa9f5fa92073234c208089dd623cbe"
+    },
+    {
+      "path": "design/identity/evidence/utility-review/chapitas-chapitas-long-320x812.png",
+      "sha256": "40c98f41f6600f5d3cac8b8fbc0df6538b608c5f032287c63b51a089d258deba"
+    },
+    {
+      "path": "design/identity/evidence/utility-review/results-results-long-320x812.png",
+      "sha256": "ac9a57c1eadbc39da7670f622d386b70deb2a2249785f41da0c0c875a6830e5f"
+    },
+    {
+      "path": "design/identity/evidence/utility-review/results-ranking-long-320x812.png",
+      "sha256": "b5465ce3ca281a27947a073d99ddf9191ac85f42bc31eb5e1eabc888d43378c3"
+    }
+  ],
+  "versions": {
+    "node": "v24.16.0",
+    "npm": "11.13.0",
+    "chromium": "156.0.8078.4"
+  },
+  "finalRefinement": "After the 114-case replay, the only runtime change is a 4px wider narrow ranking column in results.css; its entire 14-case result/ranking suite passes again. All other runtime files are unchanged.",
+  "remainingLimits": [
+    "No final whole-spec Standards/Spec review before #74.",
+    "Final owner/package acceptance remains pending.",
+    "SM-T725 Chrome unavailable; phone model/browser/evidence pending.",
+    "Art-performance judgment and new #72 artwork acceptance remain pending.",
+    "No new Opera utility, application/backend, deployment or whole-game acceptance claim."
+  ],
+  "modelUnit": {
+    "command": "node --test --experimental-test-coverage test/benchmark/identity_render_lab.test.mjs",
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "renderModel": {
+      "lines": 100,
+      "branches": 100,
+      "functions": 100
+    },
+    "aggregateLineCoverage": 63.21,
+    "gap": "This command also loads practice-art.js drawing code not exercised by model unit tests; its drawing behavior has separate browser evidence. Existing typeless-package warning retained."
+  },
+  "markdownLinkCheck": {
+    "localLinks": 79,
+    "issues": []
+  }
+}

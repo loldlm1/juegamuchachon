@@ -240,6 +240,12 @@ test('catalog demonstrations have measured Chromium V8 function and block covera
     await page.getByRole('combobox', { name: 'Cuenta de muestra', exact: true }).selectOption(account);
     await page.locator('#account-button').click();
     await page.getByRole('button', { name: 'Cerrar', exact: true }).click();
+    if (account !== 'signed-in') {
+      await page.getByRole('button', { name: 'Chapitas', exact: true }).click();
+      const access = page.getByRole('dialog').getByRole('link');
+      await expect(access).toHaveAttribute('href', account === 'unverified' ? './account.html?view=verification&account=unverified' : './account.html?view=login');
+      await page.getByRole('button', { name: 'Cerrar', exact: true }).click();
+    }
     await page.getByRole('button', { name: 'Ver juego', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Culebreo', exact: true, level: 1 })).toBeVisible();
     // Confirmed room navigation is exercised by identity_rooms; keep this

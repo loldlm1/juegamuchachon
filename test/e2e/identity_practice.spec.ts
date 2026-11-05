@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 const identityReview = process.env.IDENTITY_REVIEW === '1';
 if (identityReview && !process.env.BASE_URL) throw new Error('IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.');
 test.skip(!identityReview, 'Standalone identity bundle only; opt in with IDENTITY_REVIEW=1 and BASE_URL.');
-const evidence = resolve(process.env.IDENTITY_EVIDENCE_DIR || 'tmp/spec64-66-evidence');
+const evidence = resolve(process.env.IDENTITY_PRACTICE_EVIDENCE_DIR || process.env.IDENTITY_EVIDENCE_DIR || 'tmp/spec64-66-evidence');
 if (identityReview) mkdirSync(evidence, { recursive: true });
 
 async function ready(page: Page) {

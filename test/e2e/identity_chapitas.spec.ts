@@ -49,16 +49,39 @@ test('confirmed catalog exposes a chapitas journey through its current account a
   await expect(page.getByRole('heading', { name: 'Tus chapitas, bien claras', exact: true })).toBeVisible();
 });
 
-test('catalog wallet gate preserves signed-out, unverified and confirmed fixture meaning', async ({ page }) => {
+test('catalog utility dialogs clear previous actions and lead to actual access', async ({ page }) => {
   await page.goto('/');
+  await page.getByText('Revisar estados', { exact: true }).click();
+  await page.getByLabel('Cuenta de muestra').selectOption('signed-in');
+  const profile = page.getByRole('button', { name: 'Perfil de Arepita', exact: true });
+  await profile.click();
+  await expect(page.getByRole('dialog').getByRole('heading')).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Ver mis chapitas', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Explorar mi cuenta', exact: true })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(profile).toBeFocused();
+  await page.getByRole('button', { name: 'Ver juego', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Culebreo', level: 1, exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'A practicar', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Explorar práctica', exact: true })).toBeVisible();
+  await expect(page.locator('#account-sample, #chapitas-sample')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await page.getByLabel('Cuenta de muestra').selectOption('signed-out');
   await page.getByRole('button', { name: 'Chapitas', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Inicia sesión con correo confirmado');
-  await page.keyboard.press('Escape');
+  await expect(page.locator('#practice-sample, #chapitas-sample')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Explorar acceso', exact: true }).click({ timeout: 3000 });
+  await expect(page.locator('#login-panel')).toBeVisible();
+  await page.goto('/');
   await page.getByText('Revisar estados', { exact: true }).click();
   await page.getByLabel('Cuenta de muestra').selectOption('unverified');
   await page.getByRole('button', { name: 'Chapitas', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Confirma tu correo');
-  await page.keyboard.press('Escape');
+  await page.getByRole('link', { name: 'Confirmar correo', exact: true }).click();
+  await expect(page.locator('#verification-panel')).toBeVisible();
+  await expect(page.locator('#account-fixture')).toHaveValue('unverified');
+  await page.goto('/');
+  await page.getByText('Revisar estados', { exact: true }).click();
   await page.getByLabel('Cuenta de muestra').selectOption('signed-in');
   await page.getByRole('button', { name: 'Chapitas', exact: true }).click();
   await expect(page).toHaveURL(/chapitas.html\?account=signed-in$/);
@@ -68,15 +91,20 @@ test('catalog wallet gate preserves signed-out, unverified and confirmed fixture
 });
 
 for (const account of ['signed-out','unverified']) {
-  test(`direct ${account} fixture cannot operate or see a balance`, async ({ page }) => {
+  test(`chapita access gates reach actual account flow for ${account}`, async ({ page }) => {
     await open(page, `?account=${account}`);
     await page.getByRole('link', { name: 'Chapitas', exact: true }).click();
     await expect(page.locator('#wallet-content')).toBeHidden();
     await expect(page.locator('#access-panel')).toBeVisible();
-    await expect(page.locator('#access-next')).toHaveAttribute('href', './index.html#juegos');
+    const destination = account === 'signed-out' ? './account.html?view=login' : './account.html?view=verification&account=unverified';
+    await expect(page.locator('#access-next')).toHaveAttribute('href', destination, { timeout: 3000 });
     await review(page);
     await page.getByLabel('Cuenta de muestra').selectOption('signed-in');
     await balances(page, '383,33', '100');
+    await open(page, `?account=${account}`);
+    await page.locator('#access-next').click();
+    await expect(page.locator(account === 'signed-out' ? '#login-panel' : '#verification-panel')).toBeVisible();
+    if (account === 'unverified') await expect(page.locator('#account-fixture')).toHaveValue('unverified');
   });
 }
 

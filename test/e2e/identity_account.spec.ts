@@ -205,6 +205,29 @@ test('explicit new-email confirmation verifies the selected destination for an u
   await expect(page.locator('#email-proof')).toContainText('✓ Correo confirmado');
 });
 
+test('account settings connect verified chapitas and route unverified access to confirmation', async ({ page }) => {
+  await open(page, 'settings');
+  const chapitas = page.getByRole('link', { name: 'Explorar mis chapitas', exact: true });
+  await expect(chapitas).toHaveAttribute('href', './chapitas.html?account=signed-in', { timeout: 3000 });
+  await chapitas.click();
+  await expect(page).toHaveURL(/\/chapitas\.html\?account=signed-in$/);
+  await expect(page.getByRole('main')).toContainText(/chapitas de prueba/i);
+
+  await open(page, 'settings', '&account=unverified');
+  await expect(chapitas).toHaveCount(0);
+  const verification = page.getByRole('link', { name: 'Confirmar correo para usar chapitas', exact: true });
+  await expect(verification).toHaveAttribute('href', './account.html?view=verification&account=unverified');
+  await verification.click();
+  await expect(page.locator('#verification-panel')).toBeVisible();
+  await expect(page.locator('#account-fixture')).toHaveValue('unverified');
+
+  await open(page, 'settings', '&account=unverified');
+  await state(page, 'confirm');
+  await page.getByRole('button', { name: 'Confirmar nuevo correo', exact: true }).click();
+  await expect(chapitas).toHaveAttribute('href', './chapitas.html?account=signed-in');
+  await expect(page.locator('#email-proof')).toHaveText('✓ Correo confirmado');
+});
+
 test('login identifier enforces the actual UTF-8 byte ceiling', async ({ page }) => {
   await open(page, 'login');
   const field = page.locator('#login-identifier');
@@ -254,6 +277,9 @@ for (const [width, height] of [[320, 812], [375, 812], [390, 844], [844, 390], [
     for (const selector of ['#register-heading', '#username-help', '#register-username-error', '#register-form button[type=submit]', '#register-username']) {
       measured[selector] = await contrast(page, selector);
       expect(measured[selector]).toBeGreaterThanOrEqual(4.5);
+    }
+    for (const selector of ['#username-help', '#password-help', '#register-username-error', '.sample-banner']) {
+      expect(await page.locator(selector).evaluate(node => parseFloat(getComputedStyle(node).fontSize)), `${selector}: essential copy follows the shared body minimum`).toBeGreaterThanOrEqual(14);
     }
     measured.inputBorder = await contrast(page, '#register-email', 'borderTopColor');
     expect(measured.inputBorder).toBeGreaterThanOrEqual(3);

@@ -109,7 +109,7 @@ Open [results.html](results.html) for the complete synthetic result receipt and 
 IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_results.spec.ts --project=chromium --timeout=60000
 ```
 
-`IDENTITY_RESULTS_EVIDENCE_DIR` selects screenshot/contrast/V8 output; both opt-in flag and BASE_URL are required for this static seam. Ordinary application tests skip it. Account/chapita utility destinations are supplied by later tickets; no unavailable application route is linked from this master. Chromium responsive evidence remains separate from physical-device or Opera acceptance.
+`IDENTITY_RESULTS_EVIDENCE_DIR` selects screenshot/contrast/V8 output; both opt-in flag and BASE_URL are required for this static seam. Ordinary application tests skip it. Catalog/profile, account settings and chapita access gates now connect the actual local utility masters. Chromium responsive evidence remains separate from physical-device or Opera acceptance.
 ## #70 — account access and recovery
 
 Use the catalog's **Entrar → Explorar acceso** or named profile's **Explorar mi cuenta**, or open [account.html](account.html). “Revisar cuenta” selects registration/login, verification/resend, recovery/reset, settings and incomplete-name examples; choose fixed invalid/submitting/sent/expired/confirmed states where applicable. “Cuenta de ejemplo” includes unverified and an earlier synthetic terms-acceptance record. Long stress names are only layout fixtures.
@@ -130,3 +130,9 @@ IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4198 npm run test:e2e -- test/e2e/id
 ```
 
 `IDENTITY_CHAPITAS_EVIDENCE_DIR` selects screenshot/contrast/V8 coverage output. Default runs skip; opted-in missing `BASE_URL` fails explicitly. All money arithmetic uses exact integer hundredths; no live wallet, request, storage, mail, backend or provider is touched. Reuses existing local assets without new graphics/export tooling. [Ticket evidence](../../docs/work/spec64/issue-71.md) records the source policy checks, browser results and limitations; the later whole-package and physical-target review remains separate.
+
+## Integrated utility navigation
+
+Verified account settings offer **Explorar mis chapitas** at `chapitas.html?account=signed-in`. Unverified settings offer **Confirmar correo para usar chapitas**. Both the catalog Chapitas gate and standalone chapita gate lead to `account.html?view=login` or `account.html?view=verification&account=unverified` as appropriate. These links select synthetic illustrations and never authenticate. Catalog dialogs clear previous practice/account/chapita actions before showing a different context.
+
+For a combined replay, use separate evidence folders for each family. `IDENTITY_PRACTICE_EVIDENCE_DIR` overrides the older shared `IDENTITY_EVIDENCE_DIR` for Práctica, preserving the catalog and practice coverage records independently. [Utility integration review](../../docs/work/spec64/merge-69-70-71.md) records the assembled checks and remaining acceptance limits.

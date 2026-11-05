@@ -147,8 +147,8 @@ function render() {
   byId('wallet-account').textContent = signedOut ? 'Sin sesión' : `Arepita ${eligible ? '✓' : '· correo sin confirmar'}`;
   byId('access-title').textContent = signedOut ? 'Primero, entra a tu cuenta' : 'Un pasito más: confirma tu correo';
   byId('access-copy').textContent = signedOut ? 'Inicia sesión con correo confirmado para consultar y usar las chapitas de prueba. Puedes seguir explorando los juegos.' : 'Confirma tu correo para consultar el saldo y usar sus operaciones. Mientras tanto, puedes explorar y practicar desde los juegos.';
-  // #70 account destinations are wired by the utility merger once integrated.
-  // Keep this independent specimen's next action on an existing local screen.
+  byId('access-next').href = signedOut ? './account.html?view=login' : './account.html?view=verification&account=unverified';
+  byId('access-next').textContent = signedOut ? 'Iniciar sesión' : 'Confirmar correo';
   renderBalances(); renderActivity(); renderRequest();
 }
 ['recharge', 'withdrawal'].forEach(kind => {

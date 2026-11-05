@@ -87,6 +87,8 @@ function renderFixture() {
   byId('public-username').textContent = longContent.checked ? 'ArepitaConQuesoYGuasacacaDelÁvila' : 'Arepita_07';
   byId('current-email').textContent = longContent.checked ? 'arepita.con.queso.y.guasacaca.para.revisar.el.espacio@example.invalid' : currentEmail;
   byId('email-proof').textContent = fixture.value === 'unverified' ? 'ⓘ Correo sin confirmar. Puedes explorar y practicar.' : '✓ Correo confirmado';
+  byId('settings-chapitas').href = fixture.value === 'unverified' ? './account.html?view=verification&account=unverified' : './chapitas.html?account=signed-in';
+  byId('settings-chapitas').textContent = fixture.value === 'unverified' ? 'Confirmar correo para usar chapitas' : 'Explorar mis chapitas';
   byId('accepted-terms').textContent = fixture.value === 'older-terms' ? 'Versión 2026-10-01 · 1 de noviembre de 2026, 10:00 UTC (datos de muestra)' : 'Versión 2026-11-02 · 3 de noviembre de 2026, 10:00 UTC (datos de muestra)';
 }
 
