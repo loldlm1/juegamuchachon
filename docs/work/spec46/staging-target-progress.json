@@ -821,13 +821,21 @@
       "compatibility_sha256": "9a8ea7038cacecdae4af1e0647a1e9199c51187b04d4cef9a44d5c7baad88151"
     },
     "target_deployed": true,
-    "target_acceptance": "NOT PERFORMED",
+    "target_acceptance": "VERIFIED original all gates; independent final review pending",
     "release_confirmed": false,
     "phase": "awaiting_verification",
     "known_good": false,
     "guarded_preservation_data_reports_mfa_tls": "PASS",
     "baseline_config_restored": true,
     "all_four_gates_closed": true,
-    "rollout_evidence": "docs/work/spec46/issue-63-guarded-target-rollout.json"
+    "rollout_evidence": "docs/work/spec46/issue-63-guarded-target-rollout.json",
+    "target_run_id": "d4ad8186-bf5d-4a07-b2a5-1e6770ec4e13",
+    "target_report_sha256": "a4f90e74e2cb1ccd9cd0bd3932ebc910409c7211959790ea8f3118173c4560c7",
+    "target_command_exit_code": 0,
+    "target_command_elapsed_seconds": 473.699,
+    "owned_cleanup_removed": 12,
+    "collector_off": true,
+    "temporary_run_removed": true,
+    "target_evidence": "docs/work/spec46/issue-63-target-acceptance.json"
   }
 }
