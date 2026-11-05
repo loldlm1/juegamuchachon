@@ -1,0 +1,18 @@
+[
+  {
+    "module": "render-lab.js",
+    "hitRanges": 105,
+    "totalRanges": 127,
+    "hitFunctions": 33,
+    "totalFunctions": 37,
+    "metric": "Nested V8 function/block ranges counted individually, not line/branch/byte coverage."
+  },
+  {
+    "module": "render-model.mjs",
+    "hitRanges": 18,
+    "totalRanges": 22,
+    "hitFunctions": 10,
+    "totalFunctions": 11,
+    "metric": "Nested V8 function/block ranges counted individually, not line/branch/byte coverage."
+  }
+]

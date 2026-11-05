@@ -70,3 +70,19 @@ No automatic network progress, server timing, persistence, actual login, reserva
 The browser suite checks actual navigation/state feedback, labels/focus, rendered long-content fit, touch arrangements, local assets/fonts/GET-only effects, reduced motion and rendered contrast at 390×844,844×390,1280×800,320×812 and375×812. See [ticket evidence](../../docs/work/spec64/issue-66.md) for actual results, measured coverage and separate device review. The owner approved the initial #66 sample against corrected `7bd5c19`; the execution record is the current approval source.
 
 Escape dismisses presentation panels without reset/retry. Completed/error labels and the displayed score/effect remain until a deliberate reset/retry (or explicit reviewer state selection); the menu and catalog exit stay usable. The keyboard check also follows the skip link to the actual main element.
+
+
+## #73 — rendering lab states
+
+| Trigger/state | Visible feedback and next action | Boundary |
+| --- | --- | --- |
+| Initial loading | “Preparando recursos locales…”; run disabled | Actual local font/head/SVG preparation; no network service. |
+| Ready/no attempts | Quiet fixed scene, workload/backing/quality labels, pending judgment; run | No decorative motion or fabricated timing. |
+| Density/treatment selection | Same seed/counts and pose; explicit reduced/matched quality label | Sparse2/12/2 and crowded12/70/10 art-only fixtures. |
+| Running | Current density/treatment/repeat status; stop enabled, setup locked |30warmup+90measured frames,3repeats, rotated order, bounded18attempts. |
+| Interrupted/partial | Retained completed/partial rows and reason; export or rerun | Reviewer stop, hidden page or changed surface cancels; no successful zero-fill. |
+| Failed attempt | Retained reason/samples; remaining bounded protocol or export |8s deadline or drawing exception is not discarded. |
+| Complete |18attempts, distributions and cautious judgment; export/rerun | Local observations only; no automatic target-performance approval. |
+| Resource error | Specific preparation error, reload to retry | Run stays unavailable; no fake success. |
+
+Permission/account state is inapplicable: this review page has no account or external operation. Actual hardware/browser targets and new-game mechanics remain outside this scene.

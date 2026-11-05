@@ -72,3 +72,15 @@ Exact prize examples use the existing adaptive schedule at entrada100 and commis
 | practice.access | `router.ex:110–115`, `page_controller.ex:43–50`; ADR0008 | “Entra para practicar” / “Tu correo puede seguir sin confirmar.” | Signed out must sign in; unverified signed-in practice allowed. No mail or auth operation in the mockup. |
 | practice.density | Art-only extension, no application copy change | “Lámina de arte concurrida; no representa la capacidad ni cambia Práctica a solas con un bot.” |12-participant stress specimen does not create multiplayer practice or new capacity. |
 | practice.future | Original neon board pictured imán/rayo/corona | “Ideas de la referencia · a futuro” / “No son objetos disponibles.” | Concepts only, no powers/mechanics/skin ownership. |
+
+
+## #73 — reviewer-only rendering copy
+
+| Context | Wording | Preserved boundary |
+| --- | --- | --- |
+| Entry | “Abrir laboratorio de dibujo” / “REVISIÓN LOCAL · SOLO ARTE” | Reviewer tool outside player controls; no playable game. |
+| Baseline | “Geometría actual aproximada · detalle reducido” | Approximation with lower detail, never unchanged whole-game or quality-equivalent baseline. |
+| Matched pair | “Arte propuesto · trazos repetidos” / “Arte propuesto · detalle en caché” | Same visual source/detail; cache filtering can differ at edges. |
+| Actions | “Ejecutar comparación” / “Detener y conservar” / “Guardar resultados JSON” | Explicit local sampling, bounded buffer and intentional export. No automatic gameplay or telemetry. |
+| Metrics | “CPU”, “Intervalo rAF”, “Dibujos/s” with on-page definitions | CPU call duration and callback cadence, not finished GPU presentation or network/input latency. |
+| Targets | “Dispositivos pendientes” | Physical SM-T725 Chrome and unidentified phone require their own observations. |

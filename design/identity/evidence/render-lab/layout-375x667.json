@@ -1,0 +1,32 @@
+{
+  "overflow": false,
+  "controls": [
+    {
+      "width": 309,
+      "height": 44
+    },
+    {
+      "width": 309,
+      "height": 44
+    },
+    {
+      "width": 309,
+      "height": 44
+    },
+    {
+      "width": 309,
+      "height": 44
+    },
+    {
+      "width": 309,
+      "height": 44
+    }
+  ],
+  "foreground": "rgb(247, 249, 255)",
+  "background": "rgb(23, 38, 76)",
+  "contrast": {
+    "select": 14.068107422643363,
+    "action": 12.924285774724082,
+    "muted": 9.879440694479252
+  }
+}

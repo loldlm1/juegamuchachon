@@ -477,6 +477,23 @@
       "reusablePresentation": "practice-art.js",
       "evidence": "../../docs/work/spec64/issue-66.md",
       "approvalCandidate": "7bd5c19e764f20cd776d961c61205f072c708513"
+    },
+    {
+      "ticket": 73,
+      "status": "local-lab-verified-target-performance-pending",
+      "entry": "render-lab.html",
+      "reusablePresentation": [
+        "render-model.mjs",
+        "render-lab.js"
+      ],
+      "reusedArt": [
+        "exports/culebreo-head-focused.webp",
+        "exports/culebreo-head-relaxed.webp",
+        "exports/culebreo-elements.svg"
+      ],
+      "evidence": "../../docs/work/spec64/issue-73.md",
+      "protocol": "../../docs/work/spec64/render-lab/protocol.md",
+      "boundary": "Actual isolated headed Opera locally measured; physical SM-T725 Chrome and unspecified phone remain pending. Normal owner profile and whole game not tested; no app/release changes."
     }
   ]
 }
