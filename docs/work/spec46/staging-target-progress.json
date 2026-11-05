@@ -1,13 +1,13 @@
 {
   "schema": "spec46-staging-progress-v1",
-  "observed_at": "2026-11-05T01:24:04.000836+00:00",
+  "observed_at": "2026-11-05T01:56:29.775402+00:00",
   "application_source": "902b5e03727bb0234175dc70b6aa96349161af81",
   "docker_image_id": "sha256:4f0be6277e4f906f8188ffb09d0eb371fd75911b2ff710995d12f311ad0c7705",
   "schema_migration_count": 29,
   "release_phase": "awaiting_verification",
   "known_good": false,
   "release_confirmation_performed": false,
-  "required_target_acceptance": "PENDING: new902/schema29 N12 and diagnosed correction; earlier two7a attempts failed attachment",
+  "required_target_acceptance": "FAILED: three target attempts preserved; bug61 diagnosis/matching correction and unchanged N12 proof pending",
   "target_runs": [
     {
       "run_id": "50b5b124-785a-4ff6-bee6-84346a05a1e1",
@@ -56,6 +56,65 @@
         }
       ],
       "application_source": "7a9642fd0caa9e2b5b0253f0f916e2641621b55a"
+    },
+    {
+      "run_id": "f4f30889-cf0b-43fe-93b1-b57d4935e0ea",
+      "application_source": "902b5e03727bb0234175dc70b6aa96349161af81",
+      "docker_image_id": "sha256:4f0be6277e4f906f8188ffb09d0eb371fd75911b2ff710995d12f311ad0c7705",
+      "schema_migration_count": 29,
+      "target_acceptance": "FAILED",
+      "failed_phase": "attach",
+      "error": "snake_baseline_assertion_failed",
+      "attachment_failure": {
+        "index": 0,
+        "stage": "rendered_status",
+        "error_name": "Error",
+        "duration_ms": 5786.3432519999915,
+        "diagnostics": {
+          "schema": "jm-snake-attach-diagnostics-v1",
+          "rendered_pages": 2,
+          "events": 36,
+          "events_dropped": 0,
+          "stages": 12
+        }
+      },
+      "measured_started_at": "2026-11-05T01:29:44.690Z",
+      "driver_exit_code": 1,
+      "driver_elapsed_seconds": 472.711,
+      "full_300s_financial_invariants": true,
+      "capture_seconds": 360,
+      "capture_samples": 180,
+      "financial": {
+        "gross_minor": 120000,
+        "pool_minor": 102000,
+        "house_minor": 18000,
+        "reserved_minor": 0,
+        "incoming_minor": 0,
+        "pot_minor": 0,
+        "commits": 12,
+        "settlements": 12
+      },
+      "prizes_minor": [
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500
+      ],
+      "financial_probe_unchanged": true,
+      "scoped_cleanup": {
+        "ok": true,
+        "removed_accounts": 12
+      },
+      "evidence": "docs/work/spec46/staging-attachment-investigation.md",
+      "private_driver_sha256": "f4185e06419be375993870052b6d3c6e2a50da3277ee7cc6f572574fcb9a00f3"
     }
   ],
   "collector_off": true,
@@ -289,6 +348,31 @@
     "private_incident_bind_mode": "0700",
     "caps_unchanged": true,
     "historical_retired_7a_known_good": false,
-    "runtime_initial_collector_off": true
+    "runtime_initial_collector_off": true,
+    "actual_report_container_replacement": {
+      "ok": true,
+      "app_container_replaced": true,
+      "match_incident_records_retained": 9,
+      "event_set_sha256": "ea29f619a8f188e2c13f18018f7d9fceed5b1ebd4653940cdcfef3a065b240c7",
+      "collector_off": true,
+      "temporary_run_removed": true,
+      "measured_cohort_remaining": 0,
+      "original_17_accounts_retained": true,
+      "normal_gates_closed": true,
+      "reports_private": true
+    }
+  },
+  "bug_issue": "https://github.com/loldlm1/juegamuchachon/issues/61",
+  "nonfinancial_connection_controls": {
+    "single_socket_101_open_ms": 503,
+    "single_browser_health_body_ms": 182,
+    "single_browser_asset_body_ms": 343,
+    "twelve_socket_101_count": 12,
+    "twelve_phase_ms": 19067,
+    "twelve_command_exit": 0,
+    "twelve_command_seconds": 70.585,
+    "game_join_or_input_sent": false,
+    "nonfinancial_invariants_unchanged": true,
+    "limitation": "Controlled raw handshakes pass; actual game attachment cause and target acceptance remain unresolved."
   }
 }
