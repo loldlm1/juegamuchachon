@@ -4,11 +4,12 @@ defmodule Juegamuchachon.Diagnostics.Journal do
   wait on this process. Admission is at most 250 events/second and 256 pending
   messages; short operator trace windows share a 10 events/second budget.
 
-  `export/1` and `trace_window/3` are private operator/RPC functions, not web APIs.
+  `export/1` and `trace_window/3` are in-process helpers, not release-eval APIs.
+  Private no-start eval uses Control's typed files to command this live writer.
   Export is bounded to 1,000 records / 1 MB, and supports run_id and match_id.
   """
   use GenServer
-  alias Juegamuchachon.Diagnostics.{Envelope, Store}
+  alias Juegamuchachon.Diagnostics.{Control, Envelope, Store}
   @max_record_bytes 2048
 
   def start_link(opts \\ []) do
@@ -98,7 +99,9 @@ defmodule Juegamuchachon.Diagnostics.Journal do
     identity = Keyword.get(opts, :identity) || self()
     :persistent_term.put({__MODULE__, identity}, table)
     Process.send_after(self(), :prune, 10_000)
-    {:ok, %{table: table, identity: identity, store: Store.open(opts)}}
+    control = Control.open(opts)
+    if control.enabled, do: Process.send_after(self(), :control, 1000)
+    {:ok, %{table: table, identity: identity, store: Store.open(opts), control: control}}
   end
 
   @impl true
@@ -113,6 +116,14 @@ defmodule Juegamuchachon.Diagnostics.Journal do
     {:noreply, %{state | store: Store.prune(state.store)}}
   end
 
+  def handle_info(:control, state) do
+    state = poll_control(state)
+    if state.control.enabled, do: Process.send_after(self(), :control, 1000)
+    {:noreply, state}
+  end
+
+  def handle_info(:poll_control, state), do: {:noreply, poll_control(state)}
+
   def handle_info(_, state), do: {:noreply, state}
 
   @impl true
@@ -122,21 +133,44 @@ defmodule Juegamuchachon.Diagnostics.Journal do
   end
 
   def handle_call({:trace_window, id, duration, events}, _from, state) do
-    prune_traces(state.table)
-
-    result =
-      if :ets.info(state.table, :size) < 68 or :ets.member(state.table, {:trace, id}) do
-        :ets.insert(state.table, {{:trace, id}, monotonic() + duration, events})
-        :ok
-      else
-        :error
-      end
-
-    {:reply, result, state}
+    result = open_window(state.table, id, duration, events)
+    {:reply, if(result == :ok, do: :ok, else: :error), state}
   end
 
   @impl true
   def terminate(_, state), do: :persistent_term.erase({__MODULE__, state.identity})
+
+  defp poll_control(state) do
+    {control, request} = Control.poll(state.control)
+
+    control =
+      if request do
+        result =
+          open_window(state.table, request["run_id"], request["duration_ms"], request["events"])
+
+        Control.complete(control, request, result)
+      else
+        control
+      end
+
+    %{state | control: control}
+  end
+
+  defp open_window(table, id, duration, events) do
+    prune_traces(table)
+
+    cond do
+      :ets.member(table, {:trace, id}) ->
+        :active
+
+      :ets.info(table, :size) >= 68 ->
+        :limit
+
+      true ->
+        :ets.insert(table, {{:trace, id}, monotonic() + duration, events})
+        :ok
+    end
+  end
 
   defp safe_call(server, message) do
     GenServer.call(server, message, 5000)
