@@ -1,6 +1,6 @@
 {
   "schema": "spec46-staging-progress-v1",
-  "observed_at": "2026-11-05T03:47:51.986155+00:00",
+  "observed_at": "2026-11-05T04:08:25.137850+00:00",
   "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
   "docker_image_id": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
   "schema_migration_count": 29,
@@ -288,14 +288,18 @@
         "overruns": 0
       },
       "capture_seconds": 360,
-      "owned_cleanup": "PENDING normal cleanup; settled cohort retained briefly for bounded nonfinancial request diagnostic",
+      "owned_cleanup": {
+        "ok": true,
+        "removed_accounts": 12
+      },
       "raw_receipt_sha256": "4f24128dbb08cb98345eb40054570d7aaf00d9df08a09ecd4bd948a7f8d4688f",
-      "followup_issue": "https://github.com/loldlm1/juegamuchachon/issues/62"
+      "followup_issue": "https://github.com/loldlm1/juegamuchachon/issues/62",
+      "followup_control_evidence": "docs/work/spec46/issue-62-staging-controls.json"
     }
   ],
-  "collector_off": false,
-  "temporary_run_removed": false,
-  "private_config_sha256": "123d3e01dd9467152433a219c776815a9f9c03cd33273389f17f1e7bc5d9709d",
+  "collector_off": true,
+  "temporary_run_removed": true,
+  "private_config_sha256": "6b658ead15da4fb327cb545cb61f4b5d47a657ccd36c73bb6dd0f9be482e1e0e",
   "retained_fixture_gates": "explicit owner-approved twelve synthetic friend players only",
   "internal_fixture_gameplay_closed": true,
   "requested_friend_accounts": {
@@ -435,7 +439,7 @@
   "main_merge": false,
   "smtp_enabled": false,
   "broad_tests_or_application_rebuild_for_friend_accounts": false,
-  "limitation": "Current corrected image preserves source/account/report boundaries and passes real N12 game/activity/mechanics/financial/UI/replay assertions, but overall target result remains FAILED for browser requests. Final counter10 is mutable during cleanup; cause and actual gate count unresolved. Keep PRdraft/releaseunconfirmed; bounded off-image evidence correction/control and required rerun next.",
+  "limitation": "Currenta3 gameplay/finance/UI checks passed but overall f1dd remainsFAILED. Narrow post202 optional diagnostic cancellation reproduced; off-image frozen raw/unexpected accounting is under final validation. All owned actors cleaned, baseline6b restored and admissionsclosed; new complete unchangedN12 stillrequired.",
   "friend_browser_script_sha256": "0248b1918a8b6cca1ddb3259b64c3c1da8dcfe898749a6224f04fd29d1de9ed2",
   "pre_stabilization_target_evidence": {
     "application_source": "7a9642fd0caa9e2b5b0253f0f916e2641621b55a",
@@ -671,5 +675,51 @@
       "scope": "bounded retained-disk snapshot; not completeness or causal proof"
     }
   },
-  "bug_followup_issue": "https://github.com/loldlm1/juegamuchachon/issues/62"
+  "bug_followup_issue": "https://github.com/loldlm1/juegamuchachon/issues/62",
+  "latest_restoration": {
+    "ok": true,
+    "source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+    "image": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
+    "phase": "awaiting_verification",
+    "known_good": false,
+    "observed_at": "2026-11-05T04:07:20.772468+00:00",
+    "config_sha256": "6b658ead15da4fb327cb545cb61f4b5d47a657ccd36c73bb6dd0f9be482e1e0e",
+    "collector_off": true,
+    "temporary_run_removed": true,
+    "retained_friend_fixture_flags": true,
+    "db": {
+      "users": 17,
+      "admins": 2,
+      "wallets": 14,
+      "waiting": 0,
+      "nonterminal": 0,
+      "pending": 0,
+      "held": 0,
+      "schema_count": 29,
+      "master_closed": true,
+      "snake_closed": true
+    },
+    "candidate": null,
+    "previous_known_good": [
+      true,
+      true
+    ],
+    "retired_known_good": [
+      false
+    ]
+  },
+  "issue62_controls": {
+    "evidence": "docs/work/spec46/issue-62-staging-controls.json",
+    "ordinary_navigation_failures": 0,
+    "terminal_game_read_failures": 3,
+    "all_reproduced_failure_shapes": "same-origin incident POST/fetch; priorHTTP202; unfinished body; ERR_ABORTED; before cleanup",
+    "financial_invariants_unchanged": true,
+    "raw_original_run_remains_failed": true,
+    "classification_status": "narrow off-image protocol classification under ECC validation; no app/image change",
+    "all_other_errors_still_block": true,
+    "normal_cleanup_removed": 12,
+    "restored_baseline_config_sha256": "6b658ead15da4fb327cb545cb61f4b5d47a657ccd36c73bb6dd0f9be482e1e0e",
+    "retained_event_count": 94,
+    "new_full_N12_required": true
+  }
 }
