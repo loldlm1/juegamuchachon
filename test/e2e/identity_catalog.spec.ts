@@ -164,7 +164,7 @@ test('local assets, font and browser effects stay inside the review bundle', asy
   await page.reload();
   await decoded(page);
   await page.getByRole('button', { name: 'Ver juego', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Culebreo', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Culebreo', level: 1, exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'A practicar', exact: true }).click();
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Ver salas para jugar', exact: true }).click();
