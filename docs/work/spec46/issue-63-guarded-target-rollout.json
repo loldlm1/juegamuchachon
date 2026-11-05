@@ -1,0 +1,94 @@
+{
+  "schema": "issue63-guarded-target-rollout-v1",
+  "observed_at": "2026-11-05T05:59:00.714891+00:00",
+  "source_revision": "85c0b72b288f631cc3cdedc0a6cfd52f328e42da",
+  "docker_image_id": "sha256:6cf8028749f23e88a008236fa54955465bb2934be4bb94f427da78dd55d13d05",
+  "phase": "awaiting_verification",
+  "known_good": false,
+  "config_sha256": "6b658ead15da4fb327cb545cb61f4b5d47a657ccd36c73bb6dd0f9be482e1e0e",
+  "collector_off": true,
+  "all_four_admission_gates_closed": true,
+  "normal_backup": {
+    "at": "2026-11-05T05:51:41+00:00",
+    "bytes": 74722,
+    "dump_sha256": "fa9c9b1999bb34997bbab460d24526773716f7752a4f080a0a3bb7b6e244e6e1",
+    "restore_performed": false
+  },
+  "original_nine_tables_plus_settings": {
+    "users": {
+      "before": 17,
+      "after": 17,
+      "all_original_rows_exact": true
+    },
+    "matches": {
+      "before": 0,
+      "after": 0,
+      "all_original_rows_exact": true
+    },
+    "wallets": {
+      "before": 14,
+      "after": 14,
+      "all_original_rows_exact": true
+    },
+    "users_tokens": {
+      "before": 30,
+      "after": 30,
+      "all_original_rows_exact": true
+    },
+    "room_settings": {
+      "before": 1,
+      "after": 1,
+      "all_original_rows_exact": true
+    },
+    "ledger_entries": {
+      "before": 38,
+      "after": 38,
+      "all_original_rows_exact": true
+    },
+    "admin_credentials": {
+      "before": 2,
+      "after": 2,
+      "all_original_rows_exact": true
+    },
+    "wallet_operations": {
+      "before": 19,
+      "after": 19,
+      "all_original_rows_exact": true
+    },
+    "game_room_settings": {
+      "before": 2,
+      "after": 2,
+      "all_original_rows_exact": true
+    },
+    "room_participations": {
+      "before": 0,
+      "after": 0,
+      "all_original_rows_exact": true
+    },
+    "mock_transfer_receipts": {
+      "before": 0,
+      "after": 0,
+      "all_original_rows_exact": true
+    }
+  },
+  "preserved_before_new_admin_login": true,
+  "retained_incidents": {
+    "records": 9,
+    "original_source": "902b5e03727bb0234175dc70b6aa96349161af81",
+    "event_set_sha256": "ea29f619a8f188e2c13f18018f7d9fceed5b1ebd4653940cdcfef3a065b240c7"
+  },
+  "normal_agent_mfa": "PASS",
+  "trusted_tls": "TLSv1.3",
+  "local_assets_checked": 2,
+  "private_host_listeners": false,
+  "host_isolation_validated": true,
+  "external_tcp_probe": "inconclusive because unused65534 also connects; hostlisteners/Dockerbindings verified",
+  "mail_mode": "fake",
+  "external_mail_tested": false,
+  "retired_902_normal_cleanup": "PASS",
+  "installed_operator_sha256": "5d68b568dc4eae296cb20b7c97ff92dc53e923498d113d652b6f20980ee732ab",
+  "installed_compatibility_sha256": "9a8ea7038cacecdae4af1e0647a1e9199c51187b04d4cef9a44d5c7baad88151",
+  "compose_sha256": "65ff7613cf0d63c8b20314d280a4372967fc5a70932fb514648314b93d49902a",
+  "full_target_n12": "NOT PERFORMED for new85; previousfailedruns preserved",
+  "release_confirmed": false
+}

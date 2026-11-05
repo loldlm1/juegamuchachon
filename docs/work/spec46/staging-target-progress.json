@@ -817,11 +817,17 @@
       "elapsed_seconds": 471.494,
       "helper_revision": "559f8687bae4a5b9752a47a225036e8d693aca89",
       "strict_policy_and_canonical_admission": "PASS",
-      "independent_actual_review": "PENDING",
+      "independent_actual_review": "PASS",
       "compatibility_sha256": "9a8ea7038cacecdae4af1e0647a1e9199c51187b04d4cef9a44d5c7baad88151"
     },
-    "target_deployed": false,
+    "target_deployed": true,
     "target_acceptance": "NOT PERFORMED",
-    "release_confirmed": false
+    "release_confirmed": false,
+    "phase": "awaiting_verification",
+    "known_good": false,
+    "guarded_preservation_data_reports_mfa_tls": "PASS",
+    "baseline_config_restored": true,
+    "all_four_gates_closed": true,
+    "rollout_evidence": "docs/work/spec46/issue-63-guarded-target-rollout.json"
   }
 }
