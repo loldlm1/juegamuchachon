@@ -1,0 +1,75 @@
+{
+  "lanes_not_additive": true,
+  "limits": [
+    "Same gateway identity/namespace and validated proxy context support eth0 internal receive/eth1 external send lane roles; app interface numbering changes between releases.",
+    "Compare common healthy 60-150second phase, before3097 collapse; these are distinct matches/windows, not controlled physical-network causality.",
+    "Container interface bytes include framing/TLS and other traffic; do not sum lanes or use decoded browser bytes as compressed wire bytes.",
+    "One accepted targetwindow does not prove physical capacity, cause of older stalls, physical-phone behavior or formal60FPS."
+  ],
+  "no_new_acceptance_threshold": true,
+  "observed_external_tx_reduction_percent": 95.28729545581837,
+  "runs": {
+    "compressed_d4": {
+      "actual_driver_relative_seconds": [
+        60.454469203948975,
+        148.46233224868774
+      ],
+      "app_sampled_memory_max_bytes": 215814144,
+      "clock_uncertainty_ms": 1091,
+      "container_cpu_cores": {
+        "app": 0.5643919450100703,
+        "db": 0.17996951013284332,
+        "gateway": 0.03438698424550507
+      },
+      "duration_seconds": 88.00786304473877,
+      "gateway_lane_mbps": {
+        "external_tx_mbps": 0.9707149002876188,
+        "internal_rx_mbps": 0.9597537887843249
+      },
+      "runtime_counter_deltas": {
+        "accepted_inputs": 3015,
+        "scheduled_updates": 1658,
+        "snapshot_recipients": 9948,
+        "snapshots_sent": 9948
+      },
+      "sample_count": 45,
+      "snapshot_pretransport_mean_bytes": 22661.87575392038,
+      "source_revision": "85c0b72b288f631cc3cdedc0a6cfd52f328e42da"
+    },
+    "uncompressed3097": {
+      "actual_driver_relative_seconds": [
+        60.43009686470032,
+        148.43757843971252
+      ],
+      "app_sampled_memory_max_bytes": 211861504,
+      "clock_uncertainty_ms": 1090,
+      "container_cpu_cores": {
+        "app": 0.5144392407299007,
+        "db": 0.17770250574287988,
+        "gateway": 0.03974460963320112
+      },
+      "duration_seconds": 88.0074815750122,
+      "gateway_lane_mbps": {
+        "external_tx_mbps": 20.597830633920722,
+        "internal_rx_mbps": 20.503741905873866
+      },
+      "runtime_counter_deltas": {
+        "accepted_inputs": 2872,
+        "scheduled_updates": 1659,
+        "snapshot_recipients": 9960,
+        "snapshots_sent": 9960
+      },
+      "sample_count": 45,
+      "snapshot_pretransport_mean_bytes": 22532.248192771083,
+      "source_revision": "a3c3afc0d47c325880185205b33cde8fa239c73b"
+    }
+  },
+  "same_gateway_identity_and_interfaces": true,
+  "schema": "issue63-observed-traffic-comparison-v1",
+  "snapshots_are_pretransport_serialized_bytes": true,
+  "supporting_context_only": true,
+  "window_driver_relative_seconds": [
+    60,
+    150
+  ]
+}

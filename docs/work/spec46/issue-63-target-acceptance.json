@@ -10,7 +10,7 @@
   "command_exit_code": 0,
   "command_elapsed_seconds": 473.699,
   "target_acceptance": "VERIFIED",
-  "independent_final_review": "pending host/capture/restoration verdict; client complement accepted",
+  "independent_final_review": "PASS all original required checks, source/capture/analyzer/finance/restoration/cleanup",
   "raw_report_sha256": "a4f90e74e2cb1ccd9cd0bd3932ebc910409c7211959790ea8f3118173c4560c7",
   "command_sha256": "ca59a85dc91fde39edd13217d8c4673228fa9f5d7b2b0fbfd4bbd22b0f30425b",
   "analysis_sha256": "94a287c68984258984dab461527f1cfbb331e7a97b7c6b75012844693b8fa9b5",
@@ -136,5 +136,9 @@
     "Three desktop and five touch qualifying JavaScript Canvas observations are not a stable latency distribution.",
     "Raw optional already202incident-response cancellations remain recorded; every other browser failure still blocks.",
     "Earlier failed uncompressed receipts retain their outcomes; no combining partial runs."
-  ]
+  ],
+  "independent_target_review_sha256": "e8d71f86840d30bfc426b03b13d7839bf824c3401a582aa527ec5bbd752a3507",
+  "managed_confirmation": "PASS via normal operator after independent acceptance",
+  "managed_verification_sha256": "e256f15c1819280c8825df368b8f8e40b3ed25f53d3be18dcd7ef993daa07aed",
+  "owner_qa_gates_open": true
 }

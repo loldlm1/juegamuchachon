@@ -1,4 +1,12 @@
-# Current issue61 corrected staging rollout
+# Current staging: verified and open for owner QA
+
+Source `85c0b72b288f631cc3cdedc0a6cfd52f328e42da`, image `sha256:6cf8028749f23e88a008236fa54955465bb2934be4bb94f427da78dd55d13d05`, schema29, Serpientes0.2.0 are active and normally confirmed known-good. [QA readiness](issue-63-qa-ready.json) records the exact state and [full target evidence](issue-63-target-acceptance.json) records the original N12/300s/360s pass. All12 sustained input spans, terminal outcomes, mechanics, desktop/touch responses, exact payouts, result/wallet/ranking and original join replay passed. Independent source/capture/analyzer/finance/restoration review passed; temporary collector/run configuration is removed and baseline6b restored. Normal MFA opened all4gates for the requested QA; existing amigo accounts remain available, with fresh desktop/Pixel5 login/Práctica/balance checks passing.
+
+The new platform transport negotiates standard compression while preserving decoded messages and wire/post-inflation4096byte boundaries. The actual a3→85 no-op migration preserved original9tables plus both settings tables before new admin login. Original financial rows remain exact after owned cleanup; retained incidents, keys, owner/MFA, friends, proxy, caps and history remain protected. [Actual upgrade proof](merge-63-transport-actual-release.md) and [target rollout](issue-63-guarded-target-rollout.json) provide the distinct evidence. The normal latest staging backup passed; no restore is claimed.
+
+Owner QA and PR60 acceptance remain pending. Main is unmerged; production/cash and SMTP are outside the grant. Physical-phone/formal60FPS/latency/final-art/native/Sentry delivery refinement remains deferred. The following source-specific records are historical and keep their original failures; the current status above supersedes their operational next steps.
+
+# Historical issue61 corrected staging rollout
 
 Corrected application `a3c3afc0d47c325880185205b33cde8fa239c73b`, image `sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534`, schema29 and unchanged Serpientes0.2.0 are now deployed. The [independent actual preservation/admission acceptance](merge-61-room-handoff-actual-release.md) covers the new immutable image; old receipts keep their original identities. Only RoomsLive production behavior changes, pinning lease eligibility at mount to avoid preview/redirect entry releases. Backend793/793 and native90.76% pass.
 

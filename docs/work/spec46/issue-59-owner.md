@@ -1,6 +1,8 @@
-# #59 owner review — staging deployed, required N12 blocked
+# #59 owner QA — verified staging is open
 
-Current stabilized source902b/image4f0/schema29 is deployed under the owner's staging grant; initial protected-row/access/MFA checks pass. Agent MFA and the separate requested friend-account access passed, while both real targetN12 attempts failed attachment. Their300s outcomes/accounting/owned cleanup passed. [Current target evidence and limits](staging-deployment.md) supersede this packet's old operational status. P1 remains open, PR60 stays draft and managed release confirmation has not occurred. No main merge/production/cash/SMTP is authorized.
+The current85/6cf/schema29 Serpientes0.2.0 release is deployed, normally confirmed known-good and open for owner QA at [staging](https://juegamuchachon-staging.duckdns.org). [Full original target acceptance](issue-63-target-acceptance.json) passed on run d4ad8186:12players/real300s/360capture, desktop3/touch5 qualified responses, exact1200=1020prizes+180house, all12result/wallet/ranking and originaljoinreplay, zero unexpected browser/native/timeouts and normal cleanup. Independent acceptance and baseline6b restoration pass. All original financial records remain exact; normalMFA/friend desktop/mobile Práctica checks and all4QA gates are verified. [Current QA packet](issue-63-qa-ready.json).
+
+The attachment race, frozen diagnostic accounting and transport-pressure corrections are integrated on the same PR60. Earlier failed receipts retain their identities. The required target-verification blocker is resolved; owner QA/acceptance and an explicit main-merge grant remain outstanding. PR/issues remain open until normal completion. No main merge, production/cash or SMTP is authorized.
 
 The remainder preserves the pre-amendment local990/f9 packet and its original source identities; it is historical local proof, not evidence of current target acceptance.
 

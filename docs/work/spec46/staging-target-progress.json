@@ -1,13 +1,13 @@
 {
   "schema": "spec46-staging-progress-v1",
-  "observed_at": "2026-11-05T04:41:26.922815+00:00",
-  "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
-  "docker_image_id": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
+  "observed_at": "2026-11-05T06:27:57.427602+00:00",
+  "application_source": "85c0b72b288f631cc3cdedc0a6cfd52f328e42da",
+  "docker_image_id": "sha256:6cf8028749f23e88a008236fa54955465bb2934be4bb94f427da78dd55d13d05",
   "schema_migration_count": 29,
-  "release_phase": "awaiting_verification",
-  "known_good": false,
-  "release_confirmation_performed": false,
-  "required_target_acceptance": "FAILED bc midgame ACK/terminal-readback stall; #63 paired transport observation preparation; #62 audit accounting verified26raw expected/0unexpected",
+  "release_phase": "active",
+  "known_good": true,
+  "release_confirmation_performed": true,
+  "required_target_acceptance": "VERIFIED original N12/300s/360s/desktop-touch/finance/UI/ranking/join-replay and independently accepted; run d4ad8186-bf5d-4a07-b2a5-1e6770ec4e13",
   "target_runs": [
     {
       "run_id": "50b5b124-785a-4ff6-bee6-84346a05a1e1",
@@ -489,7 +489,7 @@
   "main_merge": false,
   "smtp_enabled": false,
   "broad_tests_or_application_rebuild_for_friend_accounts": false,
-  "limitation": "Roomhandoff and accurate bounded audit accounting are corrected, but full target proof remainsFAILED for shared delivery stalls. Runtime continues normally; exact transport cause is unproven. All owned actors cleaned; normal6b/closedgates/zeroheld preserved. New bounded observation precedes any matching correction or acceptance claim.",
+  "limitation": "One identified automated target window; physical phones, formal60FPS/latency targets, final art/native apps/Sentry delivery and initiating physical-network cause are not established. Owner QA/approval and final main merge remain pending.",
   "friend_browser_script_sha256": "0248b1918a8b6cca1ddb3259b64c3c1da8dcfe898749a6224f04fd29d1de9ed2",
   "pre_stabilization_target_evidence": {
     "application_source": "7a9642fd0caa9e2b5b0253f0f916e2641621b55a",
@@ -509,7 +509,7 @@
     }
   },
   "game_release": "0.2.0",
-  "ordinary_snake_modes_open": false,
+  "ordinary_snake_modes_open": true,
   "stabilization_rollout": {
     "ok": true,
     "artifact_acceptance": "docs/work/spec46/merge-stabilization-actual-release.md",
@@ -821,13 +821,13 @@
       "compatibility_sha256": "9a8ea7038cacecdae4af1e0647a1e9199c51187b04d4cef9a44d5c7baad88151"
     },
     "target_deployed": true,
-    "target_acceptance": "VERIFIED original all gates; independent final review pending",
-    "release_confirmed": false,
-    "phase": "awaiting_verification",
-    "known_good": false,
+    "target_acceptance": "VERIFIED and independently accepted",
+    "release_confirmed": true,
+    "phase": "active",
+    "known_good": true,
     "guarded_preservation_data_reports_mfa_tls": "PASS",
     "baseline_config_restored": true,
-    "all_four_gates_closed": true,
+    "all_four_gates_closed": false,
     "rollout_evidence": "docs/work/spec46/issue-63-guarded-target-rollout.json",
     "target_run_id": "d4ad8186-bf5d-4a07-b2a5-1e6770ec4e13",
     "target_report_sha256": "a4f90e74e2cb1ccd9cd0bd3932ebc910409c7211959790ea8f3118173c4560c7",
@@ -836,6 +836,22 @@
     "owned_cleanup_removed": 12,
     "collector_off": true,
     "temporary_run_removed": true,
-    "target_evidence": "docs/work/spec46/issue-63-target-acceptance.json"
-  }
+    "target_evidence": "docs/work/spec46/issue-63-target-acceptance.json",
+    "independent_target_review_sha256": "e8d71f86840d30bfc426b03b13d7839bf824c3401a582aa527ec5bbd752a3507",
+    "all_four_gates_open_for_owner_qa": true,
+    "qa_ready_evidence": "docs/work/spec46/issue-63-qa-ready.json",
+    "managed_verification_sha256": "e256f15c1819280c8825df368b8f8e40b3ed25f53d3be18dcd7ef993daa07aed"
+  },
+  "pre_issue63_current_status": {
+    "observed_at": "2026-11-05T04:41:26.922815+00:00",
+    "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+    "docker_image_id": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
+    "release_phase": "awaiting_verification",
+    "known_good": false,
+    "release_confirmation_performed": false,
+    "required_target_acceptance": "FAILED bc midgame ACK/terminal-readback stall; #63 paired transport observation preparation; #62 audit accounting verified26raw expected/0unexpected",
+    "limitation": "Roomhandoff and accurate bounded audit accounting are corrected, but full target proof remainsFAILED for shared delivery stalls. Runtime continues normally; exact transport cause is unproven. All owned actors cleaned; normal6b/closedgates/zeroheld preserved. New bounded observation precedes any matching correction or acceptance claim.",
+    "ordinary_snake_modes_open": false
+  },
+  "current_qa_ready_evidence": "docs/work/spec46/issue-63-qa-ready.json"
 }

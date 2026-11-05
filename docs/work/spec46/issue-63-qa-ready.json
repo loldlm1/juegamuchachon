@@ -1,0 +1,49 @@
+{
+  "schema": "spec63-confirmed-staging-owner-qa-v1",
+  "observed_at": "2026-11-05T06:26:43.419461+00:00",
+  "url": "https://juegamuchachon-staging.duckdns.org",
+  "source_revision": "85c0b72b288f631cc3cdedc0a6cfd52f328e42da",
+  "docker_image_id": "sha256:6cf8028749f23e88a008236fa54955465bb2934be4bb94f427da78dd55d13d05",
+  "game_release": "0.2.0",
+  "phase": "active",
+  "known_good": true,
+  "verified_at": "2026-11-05T06:20:47+00:00",
+  "managed_verification_sha256": "e256f15c1819280c8825df368b8f8e40b3ed25f53d3be18dcd7ef993daa07aed",
+  "independent_target_review_sha256": "e8d71f86840d30bfc426b03b13d7839bf824c3401a582aa527ec5bbd752a3507",
+  "config_sha256": "6b658ead15da4fb327cb545cb61f4b5d47a657ccd36c73bb6dd0f9be482e1e0e",
+  "temporary_collector_off": true,
+  "temporary_run_removed": true,
+  "retired_images_after_normal_cleanup": 0,
+  "previous_historical_records_retained": 2,
+  "qa_gates": {
+    "competition-enabled": true,
+    "practice-enabled": true,
+    "platform-competition-enabled": true,
+    "platform-practice-enabled": true
+  },
+  "normal_agent_mfa_open_passed": true,
+  "friend_smoke": {
+    "ok": true,
+    "usernames_verified": [
+      "amigo01",
+      "amigo12"
+    ],
+    "normal_username_password_login": true,
+    "starting_test_chapitas": 100,
+    "practice_financial_unchanged": true
+  },
+  "latest_staging_backup": {
+    "at": "2026-11-05T06:21:54+00:00",
+    "bytes": 74350,
+    "dump_sha256": "7835c327615b3b9c17b5577951ade7be63e21b76a90622a1bfcc869c90e727de",
+    "normal_backup_pass": true,
+    "restore_performed": false
+  },
+  "original_financial_tables_exact_after_owned_cleanup": true,
+  "target_run_id": "d4ad8186-bf5d-4a07-b2a5-1e6770ec4e13",
+  "full_original_target_n12": "VERIFIED",
+  "main_merged": false,
+  "owner_qa_acceptance": "PENDING",
+  "production_cash_smtp_authorized": false,
+  "next": "Owner tests the current staging version using the existing amigo accounts and reports QA feedback on PR60; no background watcher or main merge."
+}
