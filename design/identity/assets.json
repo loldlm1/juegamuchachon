@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "ticket": 65,
-  "status": "initial-baseline-owner-accepted",
+  "status": "initial-platform-and-culebreo-samples-owner-accepted",
   "assetRoot": "design/identity",
   "generatedOn": "2026-11-05",
   "sourcePolicy": "Detailed raster masters are distinct from optimized exports. SVG paths/shapes are editable vectors; live-text source requires bundled Montserrat installed. Runtime assets are all local.",
@@ -273,7 +273,7 @@
       "sha256": "9c5df3eaa1b768ac4f5cfe379e2f319e1766593dadf74b236d0977ce3af8dda5",
       "source": "masters/culebreo-cover-master-v1.png",
       "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
-      "approval": "representative-game-sample-owner-review-pending",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
       "width": 1536,
       "height": 1024,
       "mode": "RGBA",
@@ -292,7 +292,7 @@
       "sha256": "d2669214a80b4500007f3bec23e1079fbef40b7cfd81e2bac41bfae9f4962852",
       "source": "masters/culebreo-head-focused-v1.png",
       "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
-      "approval": "representative-game-sample-owner-review-pending",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
       "width": 1536,
       "height": 1024,
       "mode": "RGBA",
@@ -311,7 +311,7 @@
       "sha256": "605871f916ac63fef329229253ed3836d7c704e3dd739fd20f97a6358fc439f1",
       "source": null,
       "provenance": "Locally authored editable SVG geometry",
-      "approval": "representative-game-sample-owner-review-pending",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
       "viewBox": "0 0 440 180",
       "hasEmbeddedRaster": false
     },
@@ -325,7 +325,7 @@
       "sha256": "605871f916ac63fef329229253ed3836d7c704e3dd739fd20f97a6358fc439f1",
       "source": "masters/culebreo-elements.svg",
       "provenance": "Locally authored editable SVG geometry",
-      "approval": "representative-game-sample-owner-review-pending",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
       "viewBox": "0 0 440 180",
       "hasEmbeddedRaster": false
     },
@@ -339,7 +339,7 @@
       "sha256": "0259ab3ce50ee345a3e7aea54e46d55e4bca53e8618efe23381e9737308719e8",
       "source": "masters/culebreo-head-focused-v1.png",
       "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
-      "approval": "representative-game-sample-owner-review-pending",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
       "width": 192,
       "height": 128,
       "mode": "RGBA",
@@ -358,7 +358,7 @@
       "sha256": "dc14f85cc64eee52679b8bf0c3ace4572ff4d4cb53de79c5e0ca348cd8c1b8de",
       "source": "masters/culebreo-head-focused-v1.png",
       "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
-      "approval": "representative-game-sample-owner-review-pending",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
       "width": 96,
       "height": 64,
       "mode": "RGBA",
@@ -377,7 +377,7 @@
       "sha256": "6bd66c6e19cac00d499375efd83a08081b82f37b7b30e3969aa17cfca11d1140",
       "source": "masters/culebreo-head-relaxed-v1.png",
       "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
-      "approval": "representative-game-sample-owner-review-pending",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
       "width": 192,
       "height": 128,
       "mode": "RGBA",
@@ -396,7 +396,7 @@
       "sha256": "9b30808a2394931e4b79b0e8f479920171de5c52595e2d44fa54ba37a3b97021",
       "source": "masters/culebreo-head-relaxed-v1.png",
       "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
-      "approval": "representative-game-sample-owner-review-pending",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
       "width": 96,
       "height": 64,
       "mode": "RGBA",
@@ -472,10 +472,11 @@
   "deliveredExtensions": [
     {
       "ticket": 66,
-      "status": "usable-practice-art-and-state-sample-owner-review-pending",
+      "status": "initial-practice-art-and-state-sample-owner-accepted",
       "entry": "practice.html",
       "reusablePresentation": "practice-art.js",
-      "evidence": "../../docs/work/spec64/issue-66.md"
+      "evidence": "../../docs/work/spec64/issue-66.md",
+      "approvalCandidate": "7bd5c19e764f20cd776d961c61205f072c708513"
     }
   ]
 }

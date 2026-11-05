@@ -67,6 +67,6 @@ No automatic network progress, server timing, persistence, actual login, reserva
 | Reset |0 displayed points, normal effect, instructions or active state according to chosen return. | Resets local presentation only. |
 | Local error / retry | “La práctica tropezó”; no balance/ranking effects; retry returns to instructions. | Fixed error fixture, no deliberate worker crash or false network request. |
 
-The browser suite checks actual navigation/state feedback, labels/focus, rendered long-content fit, touch arrangements, local assets/fonts/GET-only effects, reduced motion and rendered contrast at 390×844,844×390,1280×800,320×812 and375×812. See [ticket evidence](../../docs/work/spec64/issue-66.md) for actual results, measured coverage and pending owner/device review.
+The browser suite checks actual navigation/state feedback, labels/focus, rendered long-content fit, touch arrangements, local assets/fonts/GET-only effects, reduced motion and rendered contrast at 390×844,844×390,1280×800,320×812 and375×812. See [ticket evidence](../../docs/work/spec64/issue-66.md) for actual results, measured coverage and separate device review. The owner approved the initial #66 sample against corrected `7bd5c19`; the execution record is the current approval source.
 
 Escape dismisses presentation panels without reset/retry. Completed/error labels and the displayed score/effect remain until a deliberate reset/retry (or explicit reviewer state selection); the menu and catalog exit stay usable. The keyboard check also follows the skip link to the actual main element.

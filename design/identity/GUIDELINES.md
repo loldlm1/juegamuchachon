@@ -1,6 +1,6 @@
 # Canonical identity guide — review candidate 1
 
-Status: the owner accepted the initial representative guideline/mascot/cover/catalog baseline for #65 on 2026-11-05. See the [execution record](../../docs/work/spec-64.md) for the exact candidate and approval scope. Later game samples and final package acceptance remain outstanding.
+Status: the owner accepted the initial representative guideline/mascot/cover/catalog baseline for #65 on 2026-11-05. See the [execution record](../../docs/work/spec-64.md) for the exact candidate and approval scope. The owner also accepted the initial #66 Culebreo game-art/practice sample against corrected `7bd5c19`; other later samples and final package acceptance remain outstanding.
 
 ## Purpose and visible hierarchy
 
@@ -89,7 +89,7 @@ The art-only normalized specimen uses a 1000×650 SVG viewBox and a pictured cir
 
 [practice-art.js](practice-art.js) exposes only deterministic presentation data and SVG drawing. `artSources` and `sceneSpecimens` are reusable by #68/#73 without application imports. Sparse has 2 participants (owner+bot), 12 natural food and 2 collision food; crowded has 12 participants, 70 natural and 10 collision food. The latter is a separate stress illustration, not ordinary Práctica or a new multiplayer/capacity requirement. Paths reach up to roughly 250 SVG units and overlap the visible crowded field; the long-name fixture uses `ArepitaConQuesoYGuasacacaDelÁvila`. CSS preserves the SVG aspect ratio and crops around its center; no Canvas backing store, animation loop, device FPS, server capacity or physical-device result is measured here.
 
-The practical exports are 192×128 (used at 96×64 CSSpx or scene units) and 96×64 (used at 48×32 CSSpx); raster margins and rim are retained. At48×32 the eyes and blue/purple silhouette remain recognizable, while mouth/tongue details should not carry meaning. Review both alpha-on-navy and light-checkerboard proof. The production artwork sample still requires owner approval before #74; #65 acceptance does not accept these derivatives.
+The practical exports are 192×128 (used at 96×64 CSSpx or scene units) and 96×64 (used at 48×32 CSSpx); raster margins and rim are retained. At48×32 the eyes and blue/purple silhouette remain recognizable, while mouth/tongue details should not carry meaning. Review both alpha-on-navy and light-checkerboard proof. The owner explicitly approved this initial Culebreo sample on 2026-11-05 against corrected `7bd5c19`; see the execution record. This is representative visual approval, separate from final-package or device-performance acceptance.
 
 The native menu exposes the existing left/right joystick and upper/lower opposite-side boost arrangements. Controls stay at least 80px here, above the 44px minimum, with safe-area insets. Instructions describe actual mouse, left/right-arrow, Space and touch inputs from the current app, while the fixed sample explicitly limits its own buttons to visual feedback. No input preferences are persisted. Initial instructions, menu, completed, reset and error panels remain scrollable in short landscape windows; active content can scroll on narrow devices. Reduced motion removes smooth anchor scrolling; the arena itself is static.
 
