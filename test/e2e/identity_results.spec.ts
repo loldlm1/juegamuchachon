@@ -33,6 +33,20 @@ test('catalog Ranking opens the real local ranking master', async ({ page }) => 
   await expect(page.getByText('Beneficio neto acumulado', { exact: false }).first()).toBeVisible();
 });
 
+test('competition end opens the later pending receipt without confirming settlement', async ({ page }) => {
+  await page.goto('/competition.html');
+  await expect(page.getByRole('heading', { name: 'Volviendo a tu partida', exact: true })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.getByText('Revisar competencia', { exact: true }).click();
+  await page.getByRole('combobox', { name: 'Momento de muestra', exact: true }).selectOption('ended');
+  await page.getByRole('link', { name: 'Ver estado del resultado', exact: true }).click();
+  await expect(page).toHaveURL(/results\.html\?state=pending/);
+  await expect(page.getByRole('region', { name: 'Tu resultado' })).toContainText('Liquidación pendiente');
+  await expect(page.getByTestId('prize')).toHaveText('Por confirmar');
+  await page.getByRole('button', { name: 'Volver a consultar', exact: true }).click();
+  await expect(page.getByTestId('net')).toHaveText('Por confirmar');
+});
+
 test('receipt reconciles entry prize net and the complete source payout', async ({ page }) => {
   await page.goto('/results.html');
   const summary = page.getByRole('region', { name: 'Tu resultado' });
@@ -125,10 +139,14 @@ test('daily weekly tied ranks own position and empty periods preserve ranking me
   await expect(page.locator('#ranking-rules')).toContainText('La semana empieza el lunes');
   await expect(page.locator('#ranking-rules')).toContainText('fecha de finalización');
   await expect(page.locator('#ranking-rules')).toContainText('no el saldo disponible');
+  await decoded(page);
+  await page.screenshot({ path: resolve(evidence, 'ranking-weekly-1280.png'), fullPage: true });
   await review(page);
   await data(page, 'empty');
   await expect(page.getByRole('heading', { name: 'Todavía no hay partidas liquidadas', exact: true })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Tu posición' })).toContainText('Aún no tienes partidas liquidadas');
+  await page.evaluate(() => scrollTo({ top: 0, left: 0, behavior: 'instant' }));
+  await page.screenshot({ path: resolve(evidence, 'ranking-empty-1280.png'), fullPage: true });
   await page.getByRole('button', { name: 'Volver a mostrar la muestra', exact: true }).click();
   await expect(page.locator('#ranking-table')).toBeVisible();
 });
@@ -146,6 +164,9 @@ for (const viewport of [{ width: 320, height: 812 }, { width: 375, height: 812 }
       if (route === 'results') {
         const netLines = await page.getByTestId('net').evaluate(node => node.clientHeight / parseFloat(getComputedStyle(node).lineHeight));
         expect(netLines, 'The complete long net amount stays on one readable line').toBeLessThan(1.1);
+      } else {
+        const lines = await page.locator('#ranking-table tbody td:last-child').evaluateAll(nodes => nodes.map(node => { const range = document.createRange(); range.selectNodeContents(node.firstChild!); return range.getClientRects().length; }));
+        expect(lines.every(count => count === 1), 'Ranking amounts keep their complete hundredths on one line').toBe(true);
       }
       await expect(page.getByRole('heading', { name: route === 'results' ? 'Cada chapita, clara' : 'Ranking de ganancias', exact: true })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

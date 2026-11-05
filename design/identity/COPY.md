@@ -103,7 +103,7 @@ Rendered in [competition.html](competition.html), using fixed synthetic moments.
 | competition.partial | Browser last-view uncertainty, no proposed authority | “Datos parciales · última vista” | Last pictured data is incomplete; no fake fresh-state assertion, rank, RTT or FPS. |
 | competition.error | Bounded unavailable-view fixture | “No pudimos recuperar la vista” / “Reintentar conexión” | Cannot confirm current match from this view. Error does not stop server time or guarantee refund; retry consults the same match. |
 | competition.ended | ADR0002 finite match, ADR0005 durable final result/settlement | “El tiempo llegó a cero” / “312 puntos” / “Ver estado del resultado” | End-of-clock is distinct from confirmed result/positions/prizes/settlement. No authoritative outcome, wallet credit or ranking write. |
-| competition.result-pending | #69 destination not yet delivered | “Resultado por confirmar” / “No hay premio ni saldo confirmado en esta muestra.” | Real same-page transition is bounded pending feedback, not a fake completed result or 404. Final #74 handoff reconciles the eventual link. |
+| competition.result-pending | Clock end does not confirm a saved result; #69 now supplies its destination | “Resultado por confirmar” / “Ver estado del resultado” | Native link opens the explicitly later synthetic saved-result/pending-settlement receipt. Clock closure and consultation do not establish or settle the result. |
 | competition.dismiss | Existing native panel close convention, prior #66 correction | Escape / “Volver a la escena” | Closes presentation only; does not erase terminal state, retry, reset last points/effect or pause competition. |
 
 ## #73 — reviewer-only rendering copy

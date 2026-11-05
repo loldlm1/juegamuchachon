@@ -76,9 +76,10 @@ test('competition keeps connection, menu and result meanings truthful across loc
   await expect(page.locator('#effect-label')).toContainText('Impulso');
   await page.getByRole('button', { name: 'Abrir menú', exact: true }).click();
   await page.getByRole('link', { name: 'Ver estado del resultado', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Resultado por confirmar', exact: true })).toBeFocused();
-  await expect(page.getByRole('region', { name: 'Transición al resultado', exact: true })).toContainText('No hay premio ni saldo confirmado');
-  await page.screenshot({ path: `${evidence}/result-transition-1280.png`, fullPage: true });
+  await expect(page).toHaveURL(/results\.html\?state=pending/);
+  await expect(page.getByRole('region', { name: 'Tu resultado', exact: true })).toContainText('Liquidación pendiente');
+  await expect(page.getByTestId('prize')).toHaveText('Por confirmar');
+  await page.screenshot({ path: `${evidence}/pending-receipt-1280.png`, fullPage: true });
 });
 
 for (const [width, height] of [[320, 812], [375, 812], [390, 844], [844, 390], [1280, 800]]) {
@@ -208,7 +209,9 @@ test('competitive local controls and recoveries stay local and have measured V8 
       await page.keyboard.press('Escape');
       await page.locator('#menu-open').click(); await page.keyboard.press('Escape');
     } else if (value === 'ended') {
-      await page.getByRole('link', { name: 'Ver estado del resultado', exact: true }).click();
+      // Native receipt navigation is covered by the journey above and identity_results.
+      // Keep the competition-only coverage session in this document.
+      await page.keyboard.press('Escape');
     } else if (value === 'connecting') await page.keyboard.press('Escape');
   }
   await page.getByRole('link', { name: 'Saltar a competencia', exact: true }).focus(); await page.keyboard.press('Enter');

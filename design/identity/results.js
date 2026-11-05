@@ -82,7 +82,7 @@ function renderRanking() {
   totals.slice(0, show).forEach((net, index) => {
     const row = document.createElement('tr'), tied = index === 1 || index === 2;
     cell(row, 'th', `${tied ? 2 : index + 1}${tied ? ' · empate' : ''}`).scope = 'row';
-    cell(row, 'td', labels[index]); const diff = cell(row, 'td', amount(net, true)); annotate(diff, netMeaning(net), 'net-label');
+    cell(row, 'td', labels[index]); const diff = cell(row, 'td', amount(net, true)); diff.dataset.label = 'Beneficio neto'; annotate(diff, netMeaning(net), 'net-label');
     byId('ranking-rows').append(row);
   });
   byId('own-position-copy').replaceChildren();
