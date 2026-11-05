@@ -128,3 +128,37 @@ completed; no server, watcher, background job or second writer remains. Clean
 worktree and private local test artifacts are retained for the coordinator.
 Next: integrate this branch, close the focused Spec/Standards review, then repeat
 the failed whole-backend gate before freezing/building the new artifact.
+
+## Second bulk-fixture acceptance
+
+The coordinator's subsequent whole-backend run39768 completed **RED 789/790**,
+exit 2, 465.235s, with only the 250-record suspended Journal fixture returning
+`:unavailable` at export. Its unchanged unchunked N12 caller passed in 3.670570s.
+These are coordinator-provided results, not new independent executions; the
+masked export exit still does not prove a timeout or crash cause.
+
+Frozen primary `60c4f8c0be48d40e7088af6ea908938b2f23f77c` is accepted without a
+new finding. The reviewer normally merged current integration
+`3177f65b151363cd4494f71391e22307f986098b`, then the exact primary at
+`e8146006604532d20d4fed4d1fafcb2ecdf151f9`. The primary diff contains only its
+evidence append and two assertions after resuming the 250-record fixture:
+the existing `await_empty_queue(journal, 30_000)` precondition and process liveness,
+matching the already accepted 256-record case. Exactly 250 admissions and all
+250 exported records, the <=256 mailbox check, post-stop drop assertion and
+production five-second export API remain unchanged.
+
+Independent read-only checks passed with exit 0: exact diff inspection,
+`git diff --check 3177f65..HEAD`, whole-tree equality to primary60c4f8c before this
+note, and `git diff --exit-code 3177f65..HEAD -- lib assets config deployment
+Dockerfile mix.exs mix.lock package.json package-lock.json rel priv`. All runtime,
+client, configuration and build/deployment inputs are byte-identical to3177f65.
+The primary reports **9/9 Journal tests passed**, 2.3s, plus formatting/whitespace
+PASS; those results retain primary attribution. No reviewer test, build,
+performance job, credential or target operation was started for this fixture-only
+review, leaving the coordinator's required whole-790 repeat exclusive.
+
+No new coverage or timing guarantee is claimed. The two actual whole-suite RED
+receipts remain preserved; current full-suite/coverage GREEN and the existing
+actual-release D2/staging P1 gates remain required. The next action is the
+coordinator's normal integration and completion of its unchanged-seed/four-scheduler
+whole-backend run. This note does not claim an immutable image exists.
