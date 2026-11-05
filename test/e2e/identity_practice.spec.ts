@@ -261,3 +261,15 @@ test('Escape dismisses every practice panel and returns focus to the menu', asyn
     await expect(page.locator('#score')).toHaveText(score!);
   }
 });
+
+test('short landscape instructions open with their heading visible before scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.goto('/practice.html?account=signed-in');
+  await ready(page);
+  const dialog = (await page.getByRole('dialog').boundingBox())!;
+  const heading = (await page.getByRole('heading', { name: 'Agárrale el truco', exact: true }).boundingBox())!;
+  expect(heading.y, 'opening instructions retain their heading inside the dialog viewport').toBeGreaterThanOrEqual(dialog.y);
+  expect(heading.y + heading.height).toBeLessThanOrEqual(dialog.y + dialog.height);
+  await page.getByRole('button', { name: 'Ver la escena', exact: true }).click();
+  await expect(page.getByRole('status', { name: 'Estado de práctica' })).toContainText('Escena activa');
+});

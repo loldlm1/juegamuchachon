@@ -45,6 +45,8 @@ The top navigation is concise: brand returns to the catalog, Juegos identifies t
 
 Primary yellow actions use dark readable text, a clear pressed/hover response and a 44×44px minimum target. Secondary actions use stable outlined or quiet surface treatment. Each interactive element has visible keyboard focus; its ring must not depend on hover. A skip link goes to the main catalog. Native dialogs trap focus and Escape closes them; closing returns focus to the triggering control. Keep synthetic reviewer controls clearly separate from player content.
 
+For a dialog with long content, put initial focus on its static heading with `tabindex="-1"` so the opening context stays visible in short windows. Normal Tab navigation then reaches its controls; keep the dialog scrollable and retain native background focus isolation and Escape behavior.
+
 ## Asset placement and exports
 
 Give the mascot comfortable breathing room; preserve its aspect ratio, cap and controller silhouette. Do not stretch, crop off the brim, recolor its flag or add animated glow loops. The PNG retains generated alpha, including soft violet edge glow. Inspect that glow on both navy and light backgrounds and at small display size; partial alpha is intentional, not a baked black rectangle. No hard-edged rectangle may become visible behind it.

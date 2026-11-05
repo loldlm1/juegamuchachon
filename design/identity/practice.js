@@ -39,6 +39,7 @@ function show(next) {
   byId('dialog-title').textContent = titles[next];
   byId('practice-status').textContent = next === 'menu' ? `Menú abierto · ${terminalState === 'completed' ? 'Práctica completada' : terminalState === 'error' ? 'Error local' : 'muestra fija'}` : next === 'completed' ? 'Práctica completada · muestra fija' : next === 'error' ? 'Error local · muestra fija' : 'Instrucciones · muestra fija';
   dialog.showModal();
+  byId('dialog-title').focus();
 }
 function reset(next) {
   terminalState = null;

@@ -53,6 +53,8 @@ Open [practice.html](practice.html) and choose a synthetic account under “Revi
 
 The same page includes actual-size/alpha art proofs, editable body/food/signal vectors and a labeled future-reference sheet. Focused/relaxed heads are raster derivatives of the accepted cover; their own owner-sample approval remains pending. [practice-art.js](practice-art.js) exposes bounded `artSources`, `sceneSpecimens` and `renderScene` for the later competition/lab slices. It has no engine or application imports. [Ticket evidence](../../docs/work/spec64/issue-66.md) records checks/screenshots/coverage and current limitations.
 
+The [independent integration review](../../docs/work/spec64/merge-66.md) records the combined room/practice checks and the correction that keeps opening dialog headings visible in short landscape windows.
+
 Run against an already running loopback static server, adjusting the port as needed:
 
 ```sh
