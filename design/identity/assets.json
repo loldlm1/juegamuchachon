@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "ticket": 65,
+  "status": "owner-review-pending",
+  "assetRoot": "design/identity",
+  "generatedOn": "2026-11-05",
+  "sourcePolicy": "Detailed raster masters are distinct from optimized exports. SVG paths/shapes are editable vectors; live-text source requires bundled Montserrat installed. Runtime assets are all local.",
+  "assets": [
+    {
+      "path": "references/platform-board.png",
+      "role": "owner-reference",
+      "purpose": "Strongest platform identity reference, unchanged portable copy",
+      "format": "PNG",
+      "bytes": 2201241,
+      "sha256": "226474c4ce7291f54658f4ef3e077f8aa53d31f6b3451e4be69a0996bc863e75",
+      "source": null,
+      "provenance": "Owner-supplied reference; rights not independently established",
+      "approval": "reference-or-third-party-source-not-artwork-approval",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB"
+    },
+    {
+      "path": "references/neon-game-board.png",
+      "role": "owner-reference",
+      "purpose": "Strongest Culebreo art reference, unchanged portable copy",
+      "format": "PNG",
+      "bytes": 2447167,
+      "sha256": "b7703887ff47eab4b0684dd10af136040652db6ba31cf73d0a56449981b250c7",
+      "source": null,
+      "provenance": "Owner-supplied reference; rights not independently established",
+      "approval": "reference-or-third-party-source-not-artwork-approval",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB"
+    },
+    {
+      "path": "masters/mascot-master-v2.png",
+      "role": "raster-master",
+      "purpose": "Corrected eight-star controller master; alpha retained",
+      "format": "PNG",
+      "bytes": 1475026,
+      "sha256": "c0585b7c173e2c4a228bd3fde5be160cf97a3d8de7b5090e481c4a679dc1e556",
+      "source": null,
+      "provenance": "Native hosted generated artwork; owner approval pending",
+      "approval": "owner-review-pending",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "path": "masters/culebreo-cover-master-v1.png",
+      "role": "raster-master",
+      "purpose": "Text-free Culebreo wide catalog cover master",
+      "format": "PNG",
+      "bytes": 1578997,
+      "sha256": "35ae94977cdcc557cf9fc52f9bd2c69a5371973f92799d2c540259eb22f85dd4",
+      "source": null,
+      "provenance": "Native hosted generated artwork; owner approval pending",
+      "approval": "owner-review-pending",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    {
+      "path": "masters/wordmark-text.svg",
+      "role": "editable-live-text-source",
+      "purpose": "Change lettering using installed bundled Montserrat, then regenerate/outline for standalone use",
+      "format": "SVG",
+      "bytes": 656,
+      "sha256": "203a7f799efd8b938a390d2d31f2732ef500ed64801c0e6114fc8f2f3fb3f531",
+      "source": "fonts/Montserrat-wght.ttf",
+      "provenance": "Locally composed brand vector with Montserrat glyphs under OFL",
+      "approval": "owner-review-pending",
+      "viewBox": "0 0 726 117",
+      "hasEmbeddedRaster": false
+    },
+    {
+      "path": "masters/wordmark-outlined.svg",
+      "role": "editable-vector-master",
+      "purpose": "Per-glyph outlined paths plus separate underline strokes; self-contained",
+      "format": "SVG",
+      "bytes": 7438,
+      "sha256": "adf86417bd6df3d75cadd776a889402b7450d97b6a090255afd17e4e39cdd1af",
+      "source": "fonts/Montserrat-wght.ttf",
+      "provenance": "Locally composed brand vector with Montserrat glyphs under OFL",
+      "approval": "owner-review-pending",
+      "viewBox": "0 0 726 117",
+      "hasEmbeddedRaster": false
+    },
+    {
+      "path": "masters/compact-mark.svg",
+      "role": "editable-vector-master",
+      "purpose": "Geometric compact J mark; editable shapes and outlined glyph",
+      "format": "SVG",
+      "bytes": 1023,
+      "sha256": "080952fce6865b34b7658826527e6213f25866ad3a0f8e141bd08973d773debf",
+      "source": "fonts/Montserrat-wght.ttf",
+      "provenance": "Locally composed brand vector with Montserrat glyph under OFL",
+      "approval": "owner-review-pending",
+      "viewBox": "0 0 64 64",
+      "hasEmbeddedRaster": false
+    },
+    {
+      "path": "exports/mascot.webp",
+      "role": "display-export",
+      "purpose": "Welcome artwork at up to 320 CSS px, 640 px source for 2× display",
+      "format": "WEBP",
+      "bytes": 33142,
+      "sha256": "97e612386e0fcd7c40d8bd08c7036dd3cf7cff8fb585dc1e6b17cf5e0bfc79c0",
+      "source": "masters/mascot-master-v2.png",
+      "provenance": "Same generated master; no new pose or variant",
+      "approval": "owner-review-pending",
+      "width": 640,
+      "height": 427,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "exports/mascot-small.webp",
+      "role": "display-export",
+      "purpose": "Small illustration proof/export at 80–160 CSS px",
+      "format": "WEBP",
+      "bytes": 5886,
+      "sha256": "13f1200a9af54863ee1aa4a5cc2f297c243d1e93a992d3fed0c75f2af1241178",
+      "source": "masters/mascot-master-v2.png",
+      "provenance": "Same generated master; no new pose or variant",
+      "approval": "owner-review-pending",
+      "width": 160,
+      "height": 107,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "exports/culebreo-cover.webp",
+      "role": "display-export",
+      "purpose": "Wide desktop catalog cover at up to 560 CSS px for 2× display",
+      "format": "WEBP",
+      "bytes": 57298,
+      "sha256": "82ecd0bf0cc1fc28c5c43549c10897a0709e4098b3cc8f55de44206a135a2c6c",
+      "source": "masters/culebreo-cover-master-v1.png",
+      "provenance": "Same generated cover master",
+      "approval": "owner-review-pending",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGB"
+    },
+    {
+      "path": "exports/culebreo-cover-small.webp",
+      "role": "display-export",
+      "purpose": "Mobile catalog cover at up to 320 CSS px for 2× display",
+      "format": "WEBP",
+      "bytes": 26386,
+      "sha256": "0f9c7e069e91d15f5323b8accc1250ce966d291cbc1d6e5cf761cc335e796b5c",
+      "source": "masters/culebreo-cover-master-v1.png",
+      "provenance": "Same generated cover master",
+      "approval": "owner-review-pending",
+      "width": 640,
+      "height": 360,
+      "mode": "RGB"
+    },
+    {
+      "path": "exports/wordmark.svg",
+      "role": "display-export",
+      "purpose": "Self-contained navigation/header wordmark, outlined and truly vector",
+      "format": "SVG",
+      "bytes": 7438,
+      "sha256": "adf86417bd6df3d75cadd776a889402b7450d97b6a090255afd17e4e39cdd1af",
+      "source": "masters/wordmark-outlined.svg",
+      "provenance": "Locally composed candidate brand vector",
+      "approval": "owner-review-pending",
+      "viewBox": "0 0 726 117",
+      "hasEmbeddedRaster": false
+    },
+    {
+      "path": "exports/compact-mark.svg",
+      "role": "display-export",
+      "purpose": "Compact identity at 32/64 px",
+      "format": "SVG",
+      "bytes": 1023,
+      "sha256": "080952fce6865b34b7658826527e6213f25866ad3a0f8e141bd08973d773debf",
+      "source": "masters/compact-mark.svg",
+      "provenance": "Locally composed candidate brand vector",
+      "approval": "owner-review-pending",
+      "viewBox": "0 0 64 64",
+      "hasEmbeddedRaster": false
+    },
+    {
+      "path": "exports/favicon.svg",
+      "role": "display-export",
+      "purpose": "Favicon/identity at 16/32 px",
+      "format": "SVG",
+      "bytes": 1023,
+      "sha256": "080952fce6865b34b7658826527e6213f25866ad3a0f8e141bd08973d773debf",
+      "source": "masters/compact-mark.svg",
+      "provenance": "Locally composed candidate brand vector",
+      "approval": "owner-review-pending",
+      "viewBox": "0 0 64 64",
+      "hasEmbeddedRaster": false
+    },
+    {
+      "path": "fonts/Montserrat-wght.ttf",
+      "role": "font-master",
+      "purpose": "Full original upstream upright variable font, weights 100–900",
+      "format": "TTF",
+      "bytes": 744936,
+      "sha256": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
+      "source": null,
+      "provenance": "SIL Open Font License 1.1; fonts/OFL.txt",
+      "approval": "reference-or-third-party-source-not-artwork-approval"
+    },
+    {
+      "path": "fonts/montserrat.woff2",
+      "role": "font-display-export",
+      "purpose": "Local upright variable Latin/Latin-ext subset, weights 100–900",
+      "format": "WOFF2",
+      "bytes": 61764,
+      "sha256": "5992fdacdd745edc93d48a89bdeb5de0e68100fc85f5b0da73563e0dbcf5c87d",
+      "source": "fonts/Montserrat-wght.ttf",
+      "provenance": "SIL Open Font License 1.1; fonts/OFL.txt",
+      "approval": "reference-or-third-party-source-not-artwork-approval"
+    },
+    {
+      "path": "fonts/OFL.txt",
+      "role": "license",
+      "purpose": "Complete actual upstream redistribution notice",
+      "format": "TXT",
+      "bytes": 4399,
+      "sha256": "fa036c290600f85c9c7747dbd2bd3ac26d28de0ac0582ff9320c53161765e19b",
+      "source": null,
+      "provenance": "SIL Open Font License 1.1; complete upstream words/lines, trailing whitespace normalized; both hashes in fonts/SOURCE.json",
+      "approval": "reference-or-third-party-source-not-artwork-approval"
+    },
+    {
+      "path": "fonts/METADATA.pb",
+      "role": "font-provenance",
+      "purpose": "Official upstream metadata retained with source font",
+      "format": "PB",
+      "bytes": 6727,
+      "sha256": "c48dbcaee013b8f6a33e7e6a79191adbf098a36839367d9750598594ff664e5f",
+      "source": null,
+      "provenance": "Google Fonts metadata",
+      "approval": "reference-or-third-party-source-not-artwork-approval"
+    },
+    {
+      "path": "fonts/SOURCE.json",
+      "role": "font-provenance",
+      "purpose": "Resolved repository revision/source relationship",
+      "format": "JSON",
+      "bytes": 1529,
+      "sha256": "586738041adbca6ab6d2588658f37f23392b054fb83eabec225b0c61e6c37218",
+      "source": null,
+      "provenance": "Local factual provenance record",
+      "approval": "reference-or-third-party-source-not-artwork-approval"
+    }
+  ],
+  "deferredAssets": [
+    {
+      "ticket": 66,
+      "roles": [
+        "Culebreo game heads/bodies/food/controls/states"
+      ]
+    },
+    {
+      "ticket": 72,
+      "roles": [
+        "Corredera final catalog art",
+        "Pinta la Zona final catalog art"
+      ]
+    },
+    {
+      "ticket": 74,
+      "roles": [
+        "portable identity skill"
+      ],
+      "additionalMascotVariants": "Only after owner master approval, and only for actual later-slice needs; no new pose or variant delivered by #65."
+    }
+  ],
+  "regeneration": "python3 design/identity/tools/export-assets.py; update this measured inventory after deliberate source/export changes"
+}

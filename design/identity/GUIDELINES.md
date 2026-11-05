@@ -1,0 +1,66 @@
+# Canonical identity guide — review candidate 1
+
+Status: representative guideline/mascot/cover/catalog approval pending for #65. Owner interview/specification approval selected the direction; it did not approve these newly produced assets. Do not use this candidate as an accepted dependency for later tickets until the review is recorded in the execution record.
+
+## Purpose and visible hierarchy
+
+This is a game catalog for a returning player choosing what to play. Show the game and its actual next action in the first screen. The welcome is a brief invitation; the game selection is the main content. Keep the platform name, account state, featured Culebreo entry and clear unavailable future entries easy to scan. The memorable shared detail is the smiling controller wearing its Venezuelan cap, alongside the accented, energetic wordmark and yellow actions.
+
+The browser contract is desktop 1280×800, portrait 390×844, landscape 844×390 and narrow shared pages 320/375px wide. Use real long Spanish labels and a long synthetic player name. Responsive changes adapt the catalog columns and artwork size, preserve content order, and allow page scrolling. They must not crop controls or force horizontal scrolling.
+
+## References and the decisions they support
+
+| Portable reference | Strong observations carried into this candidate | Deliberately bounded role |
+| --- | --- | --- |
+| [Platform board](references/platform-board.png) | Smiling white controller, violet outlines, yellow/blue/red cap and white star arc; energetic accented wordmark with white/yellow lettering; yellow CTA; Montserrat; welcoming Venezuelan character. | Strongest platform identity source. The landscape, human avatar, medals and promotional slogans are references, not additional #65 assets or promised features. |
+| [Neon game board](references/neon-game-board.png) | Blue/cyan/purple snake with expressive head, glossy segmented body; deep navy arena, controlled neon highlights, luminous small food elements. | Strongest Culebreo expression source. Its embedded Serpientes text, illustrated power-ups, crowns and skin examples do not change selected names or current mechanics. |
+
+Both original-size PNGs are included with hashes in [assets.json](assets.json). The master cap's corrected arc contains eight stars. No brand/game lettering is baked into either illustration: exact typography remains a separate layer, preserving **Juegamuchachón**, **Culebreo**, **Corredera** and **Pinta la Zona** without generating accents inside a bitmap.
+
+## Shared brand and individual game expression
+
+The platform owns the wordmark, compact J mark, controller mascot, Montserrat, navy surfaces, yellow main action, spacing, focus and readable status conventions. Culebreo owns the blue/cyan/purple snake, arena atmosphere and game title treatment. Its cover is decorative catalog art; it is not a screenshot or evidence of implemented gameplay. Future games inherit the shared shell but retain their own concepts in #72. Their named unavailable entries are sufficient here; do not use placeholder art and label it final.
+
+One mascot master is supplied. Reusing that master at different sizes or exporting it to WebP does not create a variant. Additional poses, expressions, silhouettes, avatar variants or a cosmetic collection require the master approval first. Do not turn the compact geometric J mark into a substitute for detailed illustration.
+
+## Tokens and contrast
+
+[tokens.css](tokens.css) is the canonical role/value source. The specimen consumes it directly; this guide describes roles rather than maintaining another JSON palette. Deep navy is the page canvas; brighter navy separates content surfaces; soft white is normal text; muted text must remain readable. Yellow is reserved for the highest-priority action and selected emphasis. Blue/cyan/purple belong to brand accents and Culebreo art; they are not automatically suitable small-text colors.
+
+Text defaults follow WCAG AA targets: 4.5:1 for normal text and 3:1 for large text. Meaningful interface outlines/focus use at least 3:1 against adjacent surfaces where required. Use yellow with dark ink, never white on yellow. Do not put body copy directly on busy neon art; give text a dark stable area. Record measured rendered pairs in the ticket evidence rather than assuming a reference-board swatch passes. Disabled controls remain textually marked as unavailable and are not the only explanation of the state.
+
+Status always combines text with another cue: unavailable includes its label and a disabled action; unverified has a persistent explanatory notice; error/empty include a recovery action. The illustration's colored buttons are decorative and carry no account or gameplay meaning. The compact mark is identity, not a status indicator.
+
+## Typography
+
+Use local upright variable Montserrat (`fonts/montserrat.woff2`, weights 100–900) with `Arial, sans-serif` fallback. The full upstream TTF and OFL notice are retained beside it. Normal body copy should be at least 14px, predominantly 15–16px; use weight 400–500 for prose, 600–700 for controls/subheads, and 800–900 for major titles. Avoid all-caps paragraphs. Keep line height near 1.5 for body text and approximately 1.1–1.2 for display headings. Permit wrapping for long Spanish action labels and descriptive text. The compact navigation may ellipsize a long player name while retaining its full accessible name; opening its profile information must visibly display the complete name with natural wrapping. Do not clip required action text to fit a control.
+
+The wordmark is a custom composition of Montserrat glyph outlines with a slight forward slant, dark contour and two simple underline paths. Its live text source is [wordmark-text.svg](masters/wordmark-text.svg); install the retained font to edit text. The final [standalone SVG](exports/wordmark.svg) has editable per-glyph paths and no external font requirement. Altering outlined letters requires vector editing; the source text file supports spelling changes. Do not claim an outlined wordmark has live text editing.
+
+## Spacing, shapes and components
+
+Use the token spacing rhythm built on 4/8px increments for controls, gaps and page insets. Reserve larger gaps for section transitions. The catalog's featured cover can dominate its content region, while supporting entries stay compact. Use a coherent rounded card edge, a slightly smaller button edge and pill shapes for short status chips; do not put nested visual cards around every paragraph.
+
+The top navigation is concise: brand returns to the catalog, Juegos identifies the selected section, and account access sits on the opposite side. Signed-in navigation names the synthetic user; signed-out navigation invites “Entrar”. The ranking button opens bounded local information, not a completed ranking screen. Future slices extend this shell when they can supply their full reviewable destinations.
+
+Primary yellow actions use dark readable text, a clear pressed/hover response and a 44×44px minimum target. Secondary actions use stable outlined or quiet surface treatment. Each interactive element has visible keyboard focus; its ring must not depend on hover. A skip link goes to the main catalog. Native dialogs trap focus and Escape closes them; closing returns focus to the triggering control. Keep synthetic reviewer controls clearly separate from player content.
+
+## Asset placement and exports
+
+Give the mascot comfortable breathing room; preserve its aspect ratio, cap and controller silhouette. Do not stretch, crop off the brim, recolor its flag or add animated glow loops. The PNG retains generated alpha, including soft violet edge glow. Inspect that glow on both navy and light backgrounds and at small display size; partial alpha is intentional, not a baked black rectangle. No hard-edged rectangle may become visible behind it.
+
+The Culebreo cover crops within a wide aspect-ratio container. Keep its face and eyes visible and leave a stable dark region for text if overlaying title. Use the smaller cover export on mobile and the 1120px export on wide displays when appropriate. Preserve original PNG masters for later exports. [assets.json](assets.json) records actual sizes, bytes, formats, relationships and approval status. Neither raster is represented as a fully editable SVG.
+
+The compact mark is a separately drawn, self-contained geometric J, blue field, yellow/red ribbons and white spark. It supports favicon and compact identity use, without pretending to retain every mascot detail at 16px. Its 16/32/64px proof must be reviewed with the large wordmark. Keep favicon as SVG for scalable display; do not fetch web fonts from inside SVG images.
+
+## Voice and state meaning
+
+Use warm, understandable Venezuelan Spanish with short invitations and light local flavor. “Una partidita” and “a tu ritmo” work without making slang a prerequisite. Prefer active verbs and useful next steps. Preserve the terms and boundaries in [COPY.md](COPY.md), [STATES.md](STATES.md), the root glossary and ADR 0008.
+
+“Ver juego” opens game information. “Ver salas para jugar” goes toward reviewing room conditions; it must not promise instant play or a prize. “A practicar” refers to solo browser-local play without entrada, prizes, balance changes or ranking effects. Existing practice routes require sign-in; they permit an unverified signed-in player. Signed-out visitors may browse but need to sign in before practice. Competing requires confirmation. Registration uses the existing single terms acceptance, never a second adult declaration. This catalog does not send verification mail or implement that future account screen.
+
+No nonessential motion is required to understand this catalog. Keep decorative effects static, honor `prefers-reduced-motion`, and do not claim the static mockup proves full-game accessibility or rendering performance. Loading, error, empty, partial, success and unavailable are explicit synthetic demonstrations; the static loading fixture does not imply an active download. Every later ticket must add its own applicable family/state/copy/assets rather than mark unseen screens covered by this catalog.
+
+## Owner checkpoint
+
+Review the catalog and art proof beside both original boards. Approve or request a focused revision of the eight-star mascot master, separate snake cover, editable wordmark/compact mark, guide/token roles and Spanish catalog copy. Capture that decision against the exact reviewed commit. Until then, #65 remains waiting for owner review and successors do not inherit an approved identity baseline. Browser GREEN proves the local specimen's observable behavior; it does not approve artwork.
