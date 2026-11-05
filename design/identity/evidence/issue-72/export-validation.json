@@ -1,0 +1,36 @@
+{
+  "scenarios": [
+    "default preserves existing manually edited vector masters while regenerating cover exports",
+    "explicit --refresh-titles reconstructs original live text/outlined sources and exports"
+  ],
+  "manualVectorPreserved": true,
+  "coverExportsByteIdentical": true,
+  "allSourcesAndExportsByteIdenticalAfterExplicitRefresh": true,
+  "repositorySourcesAndExportsUnchanged": true,
+  "coverage": {
+    "metric": "executed Python AST statement starting lines via sys.settrace; helper only, not host-tool/native-code coverage",
+    "covered": 37,
+    "total": 37,
+    "percent": 100.0,
+    "uncoveredLines": []
+  },
+  "unmeasuredFailures": [
+    "missing host FontTools/ImageMagick",
+    "corrupt font/raster/SVG",
+    "filesystem permission failure"
+  ],
+  "hashes": {
+    "masters/corredera-title-outlined.svg": "f25c54b8c739c025e925d1b42517b354b75efff338fd9999ab8d7331d4e8a570",
+    "masters/corredera-cover-master-v1.png": "fcd177144b8c7f676070e9a8b83c1fdcf900efa0110c7f082d508d7b85b5537c",
+    "masters/corredera-title-text.svg": "77b529c3e60ee075e13505c02586467bb816e3779143b972da5f18a1acc8b3b6",
+    "masters/pinta-la-zona-cover-master-v1.png": "88a6fe3abeeef7444c8bfce27627a1ed9096d726c88b6c68c118f5c69f24a6a9",
+    "masters/pinta-la-zona-title-outlined.svg": "36fc7bee700216733f7e78d5d61d90bcfed5a7b0b959f4b035abfb8e52bff70c",
+    "masters/pinta-la-zona-title-text.svg": "92254c36d67dbb5d928c273e074a8381a254cb16f044e5c35ffc7269a41c1942",
+    "exports/corredera-title.svg": "f25c54b8c739c025e925d1b42517b354b75efff338fd9999ab8d7331d4e8a570",
+    "exports/corredera-cover-small.webp": "301b94b19109fafec3eb755d99611212f2de2834ad629a02ad7675f96520f1b8",
+    "exports/corredera-cover.webp": "ebd576fa5b178c4b3e4b7a8b5f157da889b2cdc8906b2e050d233aff8a2f93d9",
+    "exports/pinta-la-zona-cover-small.webp": "9f1a738864b058f33cc174ccde521d05de0aa48f77c8d5b324734c6551ce3228",
+    "exports/pinta-la-zona-cover.webp": "48e922dce4db8d6d3e38344c9c977bdfc27e9e1e23934de82d5aadc466c9bf4e",
+    "exports/pinta-la-zona-title.svg": "36fc7bee700216733f7e78d5d61d90bcfed5a7b0b959f4b035abfb8e52bff70c"
+  }
+}

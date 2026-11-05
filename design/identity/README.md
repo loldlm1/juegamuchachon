@@ -62,3 +62,19 @@ IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4188 npm run test:e2e -- test/e2e/id
 ```
 
 New head exports can be reproduced with existing ImageMagick: for each `focused`/`relaxed` master `masters/culebreo-head-<expression>-v1.png`, resize to 192×128, strip export metadata and encode WebP quality88 for `exports/culebreo-head-<expression>.webp`; resize to 96×64 for the `-small.webp` export. Preserve the masters and alpha; these are resize exports, not new variants. `masters/culebreo-elements.svg` copies byte-for-byte to its SVG export. The #65 exporter still rebuilds its original assets only; the exact #66 commands and prompts are in [PROVENANCE.md](PROVENANCE.md). No package installation or generation API key is needed to view/re-export the files; fresh raster generation requires separate hosted-tool availability.
+
+## Ticket #72 — future-game catalog proposals
+
+Corredera and Pinta la Zona now have separate detailed, text-free covers and editable title sources in the local catalog. Open `#corredera` or `#pinta-la-zona`, or use each card's “Ver propuesta” link. Both remain visibly “En proyecto” / “Aún no disponible”; “Ver Culebreo” opens existing information. No game, map, movement, avatar, tools, capacity, payout or release is defined by the art. These new samples await owner review; the accepted #65 baseline remains accepted.
+
+[Future-game proof](future-catalog-proof.html) shows large/small artwork and titles. [#72 evidence](../../docs/work/spec64/issue-72.md) records actual browser/TDD/coverage/exports and review limits. The canonical [guide](GUIDELINES.md), [copy](COPY.md), [states](STATES.md), [inventory](assets.json) and [provenance/prompts](PROVENANCE.md) contain clearly labeled #72 additions.
+
+Rebuild only these assets with `python3 design/identity/tools/export-future-catalog.py`. It uses the existing host FontTools/ImageMagick and retained font, preserves raster masters and manual SVG source edits, and requires no new dependency or generation access. `--refresh-titles` deliberately rebuilds title sources from the recipe. Both titles have live text sources plus real per-glyph paths; neither is a bitmap wrapped in SVG. Review needs no hosted tool, API credential or CDN.
+
+With a local static server running, the additional opt-in checks use the existing pinned dependencies:
+
+```sh
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_future_catalog.spec.ts --project=chromium --output=tmp/spec64-72-results
+```
+
+Without `IDENTITY_REVIEW=1` these nine future-catalog checks skip; opted-in missing `BASE_URL` fails explicitly. Existing catalog checks remain applicable. No running Phoenix application or database is exercised.

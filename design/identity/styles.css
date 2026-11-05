@@ -54,15 +54,28 @@ h1 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 850; line-height: 1.15; 
 .secondary:hover, .account-button:hover { background: #213763; }
 .button:disabled { background: var(--color-raised); border-color: var(--color-border); color: var(--color-muted); box-shadow: none; }
 .game-info .small-copy { padding-top: .875rem; font-size: .6875rem; }
-.future-game { display: flex; gap: 1.25rem; align-items: flex-start; min-width: 0; padding: 1.5rem; border: 1px solid #33456f; border-radius: var(--radius-card); background: var(--color-surface); }
-.concept-index { color: var(--color-muted); font-size: .6875rem; line-height: 1.1; padding-top: .25rem; }
-.concept-index span { display: block; font-size: 2rem; color: var(--color-cyan); margin-top: .75rem; }
-.future-game:last-child .concept-index span { color: var(--color-action); }
+.future-game { min-width: 0; overflow: hidden; border: 1px solid #33456f; border-radius: var(--radius-card); background: var(--color-surface); }
+.future-art { display: block; aspect-ratio: 16 / 9; background: var(--color-canvas); }
+.future-art img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.future-info { padding: 1.5rem; }
 .concept-label { display: block; font-size: .6875rem; font-weight: 750; letter-spacing: .06em; color: var(--color-muted); }
-.future-game h3 { font-size: 1.25rem; font-weight: 800; margin: .35rem 0 .4rem; }
-.future-game p { font-size: .875rem; color: var(--color-muted); }
-.unavailable-button { padding: .65rem 0 0; background: none; border: none; color: var(--color-muted); font-size: .75rem; text-align: left; }
+.concept-genre { margin-top: .4rem; font-size: .6875rem; color: var(--color-muted); }
+.future-game h3 { margin: .4rem 0 .8rem; }
+.future-game h3 img { width: auto; max-width: 100%; height: 3.5rem; object-fit: contain; object-position: left center; }
+.future-info > p:not(.concept-genre) { color: var(--color-muted); font-size: .875rem; max-width: 50ch; }
+.future-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1rem; margin-top: 1.25rem; }
+.unavailable-button { padding: .5rem 0; background: none; border: none; color: var(--color-muted); font-size: .75rem; text-align: left; }
 .unavailable-button::before { content: '◷'; margin-right: .4rem; }
+.future-detail-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: start; }
+.future-detail-art { display: block; border: 1px solid #33456f; border-radius: var(--radius-card); overflow: hidden; background: var(--color-canvas); }
+.future-detail-art img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.future-detail-copy { min-width: 0; }
+.future-detail-copy h1 { margin-top: .6rem; }
+.future-detail-copy > p:not(.concept-label, .concept-genre) { font-size: .875rem; color: var(--color-muted); }
+.future-status { padding: .875rem 1rem; margin: 1.25rem 0; background: var(--color-raised); border-left: 3px solid var(--color-action); border-radius: .375rem; }
+.future-detail-copy .future-art-note { font-size: .75rem; }
+#future-next-copy { margin-top: 1.25rem; }
+#future-culebreo-link { margin-top: .75rem; }
 .play-note { display: flex; gap: .75rem; color: var(--color-muted); padding: 1.5rem 0 2rem; max-width: 78ch; font-size: .875rem; }
 .play-note > span { color: var(--color-action); font-size: 1.2rem; line-height: 1.2; }
 .site-footer { max-width: calc(var(--content-width) + 4rem); padding: 1rem 2rem; margin: auto; border-top: 1px solid #2c3d67; display: flex; justify-content: space-between; gap: 1rem; color: var(--color-muted); font-size: .6875rem; }
@@ -118,7 +131,9 @@ dialog .preview-note { margin-top: 1rem; padding-top: 1rem; border-top: 1px soli
   .game-tags { margin: .75rem 0; }
   .game-actions { width: 100%; }
   .game-actions .primary { flex: 1; }
-  .future-game { grid-column: 1/-1; padding: 1.25rem; }
+  .future-game { grid-column: 1/-1; }
+  .future-info { padding: 1.25rem; }
+  .future-detail-layout { grid-template-columns: 1fr; gap: 1.25rem; }
   .site-footer { flex-direction: column; gap: .375rem; padding: 1rem 1.25rem; }
   .review-tools { padding: 1rem 1.25rem 2rem; }
   .review-fields { flex-direction: column; align-items: stretch; }

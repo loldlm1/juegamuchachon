@@ -72,3 +72,18 @@ Exact prize examples use the existing adaptive schedule at entrada100 and commis
 | practice.access | `router.ex:110–115`, `page_controller.ex:43–50`; ADR0008 | “Entra para practicar” / “Tu correo puede seguir sin confirmar.” | Signed out must sign in; unverified signed-in practice allowed. No mail or auth operation in the mockup. |
 | practice.density | Art-only extension, no application copy change | “Lámina de arte concurrida; no representa la capacidad ni cambia Práctica a solas con un bot.” |12-participant stress specimen does not create multiplayer practice or new capacity. |
 | practice.future | Original neon board pictured imán/rayo/corona | “Ideas de la referencia · a futuro” / “No son objetos disponibles.” | Concepts only, no powers/mechanics/skin ownership. |
+
+## Ticket #72 — future-game concepts
+
+| ID / context | Current source / text | Proposed wording | Preserved meaning |
+| --- | --- | --- | --- |
+| future.corredera.summary | #65 provisional named card: “La próxima carrera todavía se está cocinando.” | “Una propuesta con ganas de carrera. Todavía estamos dándole forma.” | Obstacle-race proposal only; no playable release, course, movement or ability promised. |
+| future.pinta.summary | #65 provisional named card: “Una nueva forma de dejar tu huella. Más adelante.” | “Una propuesta para darle color al encuentro. Por ahora, sigue en proyecto.” | Territory-capture proposal only; no map, tools or mechanics promised. |
+| future.open | #65 had disabled unavailable cards only | “Ver propuesta” / accessible “Ver propuesta de Corredera” or “Ver propuesta de Pinta la Zona” | Opens concept information locally, never starts/queues/signs up for a game. |
+| future.status | #65 “En proyecto” and “Aún no disponible” | Same card status; detail: “Aún no disponible. Esta propuesta todavía se está preparando.” | Unavailability persists across account, catalog and route states. Icon plus text avoids color-only meaning. |
+| future.art.help | No final future-art context in #65 | “Esta es una ilustración de la propuesta. Los detalles del juego quedan por definir.” | Cover characters and shapes are conceptual identity, not approved gameplay/avatar/map choices. |
+| future.next | No future concept destination in #65 | “Mientras esta idea toma forma, puedes conocer Culebreo y sus opciones.” / “Ver Culebreo” | Existing available game information is the warm next step; does not start play or reserve an entrada. |
+| future.next.unavailable | Synthetic catalog-unavailable fixture | “Culebreo tampoco está disponible por ahora. Puedes conocerlo y volver más adelante.” | Does not claim playability when the current fixture says no games are available. |
+| future.long | Reviewer-only text stress, no current application counterpart | “La estamos pensando con calma; por ahora puedes conocer su ilustración y volver a los juegos disponibles.” after the genre-specific proposal sentence | Longer wrapping stress without added rules, date, capacity or reward. |
+
+Exact titles/accents remain **Juegamuchachón**, **Corredera** and **Pinta la Zona**. These expressions do not rename runtime identifiers/releases or change either proposal's mechanics. The full exact copy is in the local HTML/JavaScript specimen; the table records meaning and editorial traceability.

@@ -67,3 +67,52 @@ cp design/identity/masters/culebreo-elements.svg design/identity/exports/culebre
 `masters/culebreo-elements.svg` is original locally authored native vector geometry, with editable paths/circles/text/symbols for body patterns, food and signals, and no embedded raster. Its text uses an explicit generic sans-serif stack and is descriptive, not a replacement for the bundled Montserrat product typography. The HTML/CSS controls, HUD and menu consume the canonical shared tokens. No new platform mascot/brand variant was generated. Future concepts retain only the original board's magnet/bolt/crown inspiration and remain separately labeled, without gameplay activation or ownership.
 
 The owner explicitly approved this initial gameplay-art/practice sample on 2026-11-05: “Approve this initial Culebreo sample”, against corrected code/art candidate `7bd5c19` (independent integration `ef09b807`,35/35 browser checks). See the [current execution record](../../docs/work/spec-64.md) for approval scope and [ticket66 evidence](../../docs/work/spec64/issue-66.md) for the original delivery history. This satisfies #74’s representative game-sample gate; unseen later samples, performance and final-package acceptance remain separate.
+
+## Ticket #72 — future-game catalog concepts
+
+Generated on 2026-11-05 with the native `image_gen__imagegen` tool, one opaque cover per proposal; no CLI/API fallback, API key, paid design service, model install or dependency was used. Both strongest bundled owner PNG boards were first inspected with `view_image`. **They were visually consulted by the agent, not attached as image inputs to these two calls.** Prompts below carry the observed style constraints. Native output dimensions were1672×941 RGB for each master. These are detailed raster illustrations, not editable vector game art. Exact names remain separate HTML/SVG layers. Their new approval state is pending owner review; #65's accepted original assets remain unchanged.
+
+The tool completed in about20seconds per call. It exposed no per-call price, model identifier, usage balance or receipt; none is inferred. Selected tool outputs were copied into the portable repository masters and their default originals left intact. Prompts and local export recipes reproduce the intended process but do not guarantee identical future hosted outputs. Rights of owner-supplied boards were not independently established; no trademark, originality, availability, publication or legal-clearance claim is made.
+
+### Corredera — exact native prompt
+
+`transparent_background: false`; neither `referenced_image_paths` nor `num_last_images_to_include` was supplied. Master: `masters/corredera-cover-master-v1.png`.
+
+```text
+Use case: stylized-concept.
+Asset type: one finished wide 16:9 illustrated catalog COVER MASTER for Corredera, an unavailable obstacle-race game proposal within Juegamuchachón.
+Primary request: create rich original polished game-key-art, expressing forward momentum and navigating around obstacles in an abstract conceptual space. This is concept illustration, never a gameplay screenshot or a defined course.
+Reference observations: the owner's accepted identity boards show bold friendly silhouettes, confident violet contours, glossy hand-painted dimensional highlights, electric blue and warm Venezuelan yellow against deep navy. Match that refined illustrated finish and welcoming energy; do not reuse their snake or controller mascots.
+Subject: one charming original short coral-and-amber rounded comet-like runner character with expressive alert eyes, a confident smile and small grounded sneaker-like feet, leaning into motion around a few enormous abstract rounded blocks. Keep both feet near the same implied surface, no leaping pose. The abstract shapes indicate generic obstacles only.
+Scene/backdrop: deep navy-to-electric-blue atmospheric studio-like space, large sculptural cobalt blocks with soft rounded edges, restrained cyan and violet rim highlights, a broad sweeping golden motion ribbon behind the subject. No recognizable course, track, lanes, arena floor grid or specific map.
+Composition/framing: landscape, character readable in the central-right region, generous breathing room, major shapes remain visible inside a centered 16:9 crop, clean silhouette recognizable in a 288px-wide card. Large enough to retain refined details when expanded to 560px. No typography; titles will be editable separately.
+Lighting/mood: warm energetic friendly competition, premium clean game illustration with depth, controlled glow and carefully finished materials.
+Color palette: deep navy, cobalt, golden yellow, coral; limited cyan/violet accents connecting to the shared platform.
+Constraints: no snake, controller, cap, flag, crown, trophy, collectible, power-up, weapon, jumping, race laps, start or finish line, checkpoint, scoreboard, tools, interface, numbers, lettering, logo, watermark or embedded text. Not a new proposed mechanic or promised playable layout. Opaque background.
+```
+
+### Pinta la Zona — exact native prompt
+
+`transparent_background: false`; neither image-reference parameter was supplied. Master: `masters/pinta-la-zona-cover-master-v1.png`.
+
+```text
+Use case: stylized-concept.
+Asset type: one finished wide 16:9 illustrated catalog COVER MASTER for Pinta la Zona, an unavailable territory-capture game proposal within Juegamuchachón.
+Primary request: rich original polished conceptual game-key-art about colorful territory and making a place your own. Create a sculptural playful mosaic of broad irregular interlocking color regions gathering around one charismatic teal jewel-like geometric tile spirit with expressive welcoming eyes. This is conceptual cover illustration, never a gameplay screenshot, a map or a demonstration of a rule.
+Reference observations: the owner's accepted Juegamuchachón boards use polished hand-painted dimensional game illustration, bold readable silhouettes, dark violet contours, luminous cobalt/cyan highlights, warm yellow accents and deep navy contrast. Carry that finish and inviting Venezuelan casual-game energy into an individual new game expression, without copying snake or controller characters.
+Subject: a friendly squat faceted turquoise tile spirit, more like a rounded polished gemstone with curious eyes and a small grin than an animal, no arms or tools. It nestles among large organically rounded sculptural patches of turquoise, magenta, coral and cobalt, separated by clean deep-violet seams. Areas overlap as an expressive abstract composition, without a regular grid, marked cells, borders defining a playable arena, scores or conflict effects.
+Scene/backdrop: deep navy atmospheric void, restrained luminous purple and cyan edges, a few small abstract highlights. Broad colored regions in the foreground feel tactile like polished clay or enamel, with detailed painterly shading and purposeful reflections.
+Composition/framing: landscape, main tile spirit near central-right, broad colored shapes sweeping diagonally through the center; generous dark breathing space near upper edges, preserve the face and key color shapes in a centered 16:9 crop. Recognizable at 288px wide and refined at 560px. Opaque background.
+Lighting/mood: colorful, inviting, clever and playful; premium detailed game-key-art with controlled glow and clear separation of shapes.
+Constraints: no snake, controller, running flame/comet, cap, flag, crown, trophy, paintbrush, roller, spray can, bucket, hand tools, weapons, movement trails, arrows, capture percentage, opponents, fixed tile board, route, playable map, specific mechanics, interface, lettering, logo, watermark or text. Exact title is a separate editable layer.
+```
+
+### Source/export roles and inspection
+
+The Corredera illustration has a grounded coral/amber comet-like runner among rounded cobalt obstacles; it does not portray leaping, a defined course, laps or checkpoints. Pinta la Zona has a smiling teal faceted tile spirit among broad irregular colored regions; it has no paint tool, playable map, regular tile grid, capture metric or rule demonstration. Both characters are illustrative identity concepts, not promised selectable avatars or abilities. Neither reuses the snake/controller mascot. Their rich painterly finish belongs to catalog artwork, not a prescribed gameplay renderer.
+
+Both masters are intentionally opaque: no alpha/cutout is needed for full-bleed16:9 cards. The export recipe uses retained masters with ImageMagick resize, `-strip`, WebP method6,1120px quality86 and640px quality84. Widths are not upscaled beyond original masters. Each source/export relationship, actual size, bytes and hash appears in `assets.json`.
+
+Each title is an original local Montserrat Black900 composition with a dark contour and a separate simple path underline: forward-slanted/golden for Corredera; upright/cyan with a stepped accent for Pinta la Zona. `masters/*-title-text.svg` retains actual live text; install the retained font before editing. `masters/*-title-outlined.svg` has one editable SVG path per glyph plus an independently editable accent. `exports/*-title.svg` copies that outlined source and is self-contained. No SVG embeds a raster, depends on remote fonts or claims raster editability. Existing FontTools reads the unchanged retained licensed font; no font source/license/export is replaced.
+
+`python3 design/identity/tools/export-future-catalog.py` rebuilds exports while preserving manual SVG masters. `--refresh-titles` deliberately reconstructs both title source kinds from the editable recipe. The initial accepted `export-assets.py` remains unchanged. [The future proof sheet](future-catalog-proof.html) and [ticket evidence](../../docs/work/spec64/issue-72.md) retain the actual small/large render and export observations. Full-game art, mechanics, device performance and final sample acceptance are separate work.
