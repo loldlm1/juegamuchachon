@@ -5,5 +5,7 @@
   "svgIdsUnique": true,
   "noSvgEmbeddedRasters": true,
   "standaloneExportsHaveNoFontDependentText": true,
-  "fontNoticeRetained": true
+  "fontNoticeRetained": true,
+  "fontNoticeTrailingWhitespaceNormalizedOnly": true,
+  "licenseWordsAndLineCountPreserved": true
 }

@@ -235,10 +235,10 @@
       "role": "license",
       "purpose": "Complete actual upstream redistribution notice",
       "format": "TXT",
-      "bytes": 4400,
-      "sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+      "bytes": 4399,
+      "sha256": "fa036c290600f85c9c7747dbd2bd3ac26d28de0ac0582ff9320c53161765e19b",
       "source": null,
-      "provenance": "SIL Open Font License 1.1",
+      "provenance": "SIL Open Font License 1.1; complete upstream words/lines, trailing whitespace normalized; both hashes in fonts/SOURCE.json",
       "approval": "reference-or-third-party-source-not-artwork-approval"
     },
     {
@@ -257,8 +257,8 @@
       "role": "font-provenance",
       "purpose": "Resolved repository revision/source relationship",
       "format": "JSON",
-      "bytes": 1129,
-      "sha256": "23033707204c605895dbc2ada7d5d7eecef9589b658ea66ff5160351dcffc8ba",
+      "bytes": 1529,
+      "sha256": "586738041adbca6ab6d2588658f37f23392b054fb83eabec225b0c61e6c37218",
       "source": null,
       "provenance": "Local factual provenance record",
       "approval": "reference-or-third-party-source-not-artwork-approval"

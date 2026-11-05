@@ -16,5 +16,13 @@
     "subset": "U+0000\u2013024F,U+1E00\u20131EFF,U+2000\u2013206F,U+20AC,U+2122",
     "weights": "100\u2013900 upright",
     "sourceTimestampPreserved": true
+  },
+  "licenseTextNormalization": {
+    "operation": "Trailing spaces/tabs only; every license word and line preserved",
+    "upstreamSha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e",
+    "bundledSha256": "fa036c290600f85c9c7747dbd2bd3ac26d28de0ac0582ff9320c53161765e19b",
+    "upstreamBytes": 4400,
+    "bundledBytes": 4399,
+    "licenseWordsAndLineCountPreserved": true
   }
 }
