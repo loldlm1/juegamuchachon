@@ -286,7 +286,10 @@
   "independent_verification": "passed",
   "execution_record": "../../work/spec-76.md",
   "execution_authorization": "Owner explicitly selected mattpocock-skills:implement-spec after approved ticket publication; installed hybrid routine Git/PR authorization applies. No app implementation, final target merge, release or deployment selected.",
-  "execution_status": "all five documentation tickets integrated; final combined review and verification pending",
+  "execution_status": "all five documentation tickets integrated, reviewed and verified; PR82 ready, awaiting owner review; unmerged",
   "integration_branch": "spec/76-culebreo-reference",
-  "integration_pr": "https://github.com/loldlm1/juegamuchachon/pull/82"
+  "integration_pr": "https://github.com/loldlm1/juegamuchachon/pull/82",
+  "combined_review": "../../work/spec76/combined-review.md",
+  "final_verification": "../../work/spec76/final-verification.md",
+  "task_worktrees_cleanup": "all9 clean/reachable task worktrees removed without force; unrelated worktrees preserved"
 }
