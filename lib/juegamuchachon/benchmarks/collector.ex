@@ -25,10 +25,10 @@ defmodule Juegamuchachon.Benchmarks.Collector do
     1_000_000_000,
     1_000_000_000_000
   ]
-  @histograms ~w(update_running_us update_terminal_us step_us scheduled_lateness_us interval_us runtime_queue snapshot_bytes snapshot_queue channel_delivery_us channel_queue_us outcome_save_us pg_total_us pg_query_us pg_decode_us pg_queue_us vm_memory_bytes vm_run_queue vm_processes collector_queue)a
+  @histograms ~w(update_running_us update_terminal_us step_us session_input_us session_snapshot_us session_subscribe_us session_advance_us input_step_us advance_step_us scheduled_lateness_us interval_us runtime_queue snapshot_bytes snapshot_queue channel_delivery_us channel_queue_us outcome_save_us pg_total_us pg_query_us pg_decode_us pg_queue_us vm_memory_bytes vm_run_queue vm_processes collector_queue)a
   @counters ~w(scheduled_updates overruns accepted_inputs rejected_inputs snapshots_sent snapshots_skipped snapshot_recipients pg_errors invalid_measurements cohort_overflow)a
   @events Enum.map(
-            ~w(started input rejected snapshot tick update outcome_saved channel_delivery)a,
+            ~w(started input rejected snapshot tick update call call_step outcome_saved channel_delivery)a,
             &[:juegamuchachon, :game, &1]
           ) ++ [[:juegamuchachon, :repo, :query]]
 
@@ -101,6 +101,28 @@ defmodule Juegamuchachon.Benchmarks.Collector do
     count(t, :scheduled_updates, m[:scheduled])
     count(t, :overruns, m[:overrun])
   end
+
+  defp record([:juegamuchachon, :game, :call], m, %{source: source}, t)
+       when source in [:input, :snapshot, :subscribe, :advance] do
+    key =
+      case source do
+        :input -> :session_input_us
+        :snapshot -> :session_snapshot_us
+        :subscribe -> :session_subscribe_us
+        :advance -> :session_advance_us
+      end
+
+    duration(t, key, m[:duration])
+  end
+
+  defp record([:juegamuchachon, :game, :call_step], m, %{source: source}, t)
+       when source in [:input, :advance],
+       do:
+         duration(
+           t,
+           if(source == :input, do: :input_step_us, else: :advance_step_us),
+           m[:duration]
+         )
 
   defp record([:juegamuchachon, :game, :snapshot], m, _, t) do
     value(t, :snapshot_bytes, m[:bytes])

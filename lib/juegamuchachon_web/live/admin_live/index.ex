@@ -100,10 +100,17 @@ defmodule JuegamuchachonWeb.AdminLive.Index do
       <h2 class="text-xl font-semibold mt-4">Estado del catálogo</h2>
       <ul>
         <li :for={game <- @games}>
-          {game.title}: {if Catalog.staging_example?(game),
-            do: "prueba temporal de staging",
-            else: "No disponible"}
-          <span :if={Catalog.staging_example?(game)}>
+          {game.title}: {cond do
+            Catalog.staging_example?(game) ->
+              "prueba temporal de staging"
+
+            Catalog.snake_preview?(game) ->
+              "candidata #{game.game_release} en pruebas"
+
+            true ->
+              "No disponible"
+          end}
+          <span :if={Catalog.staging_example?(game) or Catalog.snake_preview?(game)}>
             · Competición {if Catalog.available?(game, :competition),
               do: "habilitada",
               else: "cerrada para nuevas entradas"} · Práctica {if Catalog.available?(

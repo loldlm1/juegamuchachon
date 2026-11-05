@@ -36,6 +36,37 @@ class AcceptanceScopeTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             remote.ownership(dict(value, rooms=[run] * 9), run)
 
+    def test_snake_manifest_is_fixed_private_and_artifact_bound(self):
+        run = "00000000-0000-0000-0000-000000000001"
+        expected = {"docker_image_id": "sha256:" + "a" * 64, "source_revision": "b" * 40, "image_config_digest": "sha256:" + "c" * 64, "schema_sha256": "d" * 64}
+        value = {"schema": "jm-benchmark-actors-v1", "run_id": run}
+        request = {"action": "manifest", "cohort": "snake12", "expected": expected, "run_id": run}
+        with patch.object(remote, "app", return_value=("owned", {})) as app, patch.object(remote, "call", side_effect=[b"600", b"100", json.dumps(value).encode()]):
+            self.assertEqual(remote.action(request), value)
+            app.assert_called_once_with("source", expected, allow_candidate=True)
+        with patch.object(remote, "app") as app:
+            with self.assertRaises(ValueError):
+                remote.action(dict(request, cohort="arbitrary"))
+            app.assert_not_called()
+        self.assertTrue({"snake_prepare", "snake_open", "snake_invariants", "snake_cleanup", "metrics"}.issubset(remote.COMMANDS))
+
+    def test_only_fixed_snake_prepare_has_finite_isolated_setup_budget(self):
+        run = "00000000-0000-0000-0000-000000000001"
+        calls = []
+        def capture(args, **kwargs):
+            calls.append(args)
+            return b'BENCHMARK_JSON:{"ok":true}\n'
+        with patch.object(remote, "app", return_value=("owned", {})), patch.object(remote, "call", side_effect=capture):
+            remote.operator("snake_prepare", run, "source")
+            prepare = calls[-1][-1]
+            self.assertIn("60_000", prepare)
+            self.assertIn("Process.whereis(Juegamuchachon.Repo)", prepare)
+            self.assertLess(prepare.index("Application.put_env"), prepare.index("Operator.run"))
+            for command in remote.COMMANDS - {"snake_prepare"}:
+                remote.operator(command, run, "source")
+                self.assertNotIn("Application.put_env", calls[-1][-1])
+                self.assertNotIn("60_000", calls[-1][-1])
+
     def test_unknown_operator_commands_deny_before_docker(self):
         with self.assertRaises(ValueError):
             remote.operator("arbitrary_eval", "00000000-0000-0000-0000-000000000001", "source")

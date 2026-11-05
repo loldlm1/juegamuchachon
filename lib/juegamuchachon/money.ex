@@ -19,6 +19,18 @@ defmodule Juegamuchachon.Money do
 
   def parse(_), do: {:error, :invalid_amount}
 
+  @doc "Positive whole-chapita input policy; exact fractional money remains supported by parse/1."
+  def parse_whole(value) do
+    with {:ok, amount} <- parse(value),
+         true <- whole?(amount) do
+      {:ok, amount}
+    else
+      _ -> {:error, :invalid_amount}
+    end
+  end
+
+  def whole?(minor), do: is_integer(minor) and minor > 0 and rem(minor, 100) == 0
+
   @doc "Spanish display with exact fractional hundredths and compact whole chapitas; not an input value."
   def format(minor) when is_integer(minor) do
     amount = abs(minor)

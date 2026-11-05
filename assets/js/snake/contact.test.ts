@@ -1,0 +1,29 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {parseRunning, parseTerminal} from './protocol.ts'
+import {interpolate, draw} from './render.ts'
+
+function state() {
+  return {status: 'running', elapsed_ms: 150000, duration_ms: 300000, arena_radius: 400,
+    rules_version: 'snake-contact-rules-v1', boost_enabled: true, natural_introduced: 60,
+    sequences: {'1': 10, '2': 10}, food: [{id: 61, x: 390, y: 0, value: 4, kind: 'collision'},
+      {id: 2, x: 0, y: 50, value: 1, kind: 'natural'}],
+    players: [1, 2].map(user_id => ({user_id, x: user_id * 20, y: 0, angle: 0, score: 2,
+      body: [{x: user_id * 20, y: 0}, {x: user_id * 20 - 4.5, y: 0}], boosting: false,
+      protected_ms: 2000, deaths: 1, last_loss: 7, last_drop: 3, last_collision_ms: 150000}))}
+}
+test('exact collision values and protected return validate within supply bounds', () => {
+  assert.ok(parseRunning(state(), ['1', '2']))
+  for (const change of [
+    {food: [{id: 61, x: 0, y: 0, value: 0, kind: 'collision'}]},
+    {food: [{id: 61, x: 0, y: 0, value: 2, kind: 'natural'}]},
+    {food: [{id: 61, x: 398, y: 0, value: 4, kind: 'collision'}]},
+    {food: [{id: 61, x: 0, y: 0, value: 61, kind: 'collision'}]},
+    {food: [{id: 61, x: 0, y: 0, value: 29, kind: 'collision'}, {id: 2, x: 0, y: 50, value: 1, kind: 'natural'}]},
+    {players: state().players.map(p => ({...p, protected_ms: 2001}))},
+    {players: state().players.map(p => ({...p, last_drop: 4}))},
+  ]) assert.equal(parseRunning({...state(), ...change}, ['1', '2']), null)
+  const outcome = {version: 1, rules_version: 'snake-contact-rules-v1', payout_version: 'snake-adaptive-v1', elapsed_ms: 300000,
+    players: [1, 2].map(user_id => ({user_id, score: 0, rank: 1}))}
+  assert.ok(parseTerminal({status: 'settled', outcome}, ['1', '2']))
+})

@@ -1,0 +1,253 @@
+{
+  "schema": "issue63-identified-delivery-observation-v1",
+  "run_id": "3097ff1c-ba54-4484-a30f-67b68b6f5389",
+  "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+  "docker_image_id": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
+  "helper_revision": "824934f2a80dcfa94487fbd80b67f610cec71e43",
+  "overall_target_acceptance": "FAILED",
+  "error": "all_twelve_terminal_readbacks_required",
+  "report_sha256": "2964c4344de82bd5aaa3abfbfef2b13202e15133f2c5fd14b2ba193a8eef1dbc",
+  "original_acceptance_limits_changed": false,
+  "resource_caps_changed": false,
+  "clock_alignment": {
+    "estimated_server_minus_driver_ms": -1180,
+    "uncertainty_ms": 1090,
+    "source": "HTTP Date second precision plus half browser request/driver RTT"
+  },
+  "browser_unexpected_counts": {
+    "page_errors": 0,
+    "console_errors": 0,
+    "failed_requests": 0,
+    "http_errors": 0
+  },
+  "client_frame_invalid_total": 0,
+  "client_ack_gap_max_ms": 50908.5,
+  "transport": {
+    "target": {
+      "ok": true,
+      "error": null,
+      "samples": 60,
+      "elapsed_ms": 29593,
+      "started_at_unix_ms": 1793854492581,
+      "ready_at_unix_ms": 1793854492620,
+      "raw_report_sha256": "a99c06d6c6388f57a416652211a6ae4f7ac5f27ffcb9fcb6ea354ae7449220f9",
+      "raw_report_bytes": 112558,
+      "lanes": {
+        "app": {
+          "sockets": {
+            "min": 3,
+            "max": 6
+          },
+          "recvq_bytes_sum": {
+            "min": 0,
+            "max": 25
+          },
+          "recvq_bytes_max": {
+            "min": 0,
+            "max": 25
+          },
+          "sendq_bytes_sum": {
+            "min": 1059960,
+            "max": 4781384
+          },
+          "sendq_bytes_max": {
+            "min": 1059960,
+            "max": 3403304
+          },
+          "unacked_packets_sum": {
+            "min": 17,
+            "max": 17
+          },
+          "retrans_current_sum": {
+            "min": 0,
+            "max": 0
+          },
+          "peer_receive_window_samples": {
+            "min": 1,
+            "max": 4
+          },
+          "peer_receive_window_bytes_min": {
+            "min": 35456,
+            "max": 64128
+          },
+          "rtt_ms_mean": {
+            "min": 4.5808,
+            "max": 21.331667
+          },
+          "advertised_peer_window_complete_samples": 0
+        },
+        "gateway": {
+          "sockets": {
+            "min": 21,
+            "max": 28
+          },
+          "recvq_bytes_sum": {
+            "min": 0,
+            "max": 0
+          },
+          "recvq_bytes_max": {
+            "min": 0,
+            "max": 0
+          },
+          "sendq_bytes_sum": {
+            "min": 1159102,
+            "max": 2035069
+          },
+          "sendq_bytes_max": {
+            "min": 157520,
+            "max": 206208
+          },
+          "unacked_packets_sum": {
+            "min": 25,
+            "max": 51
+          },
+          "retrans_current_sum": {
+            "min": 4,
+            "max": 17
+          },
+          "peer_receive_window_samples": {
+            "min": 21,
+            "max": 28
+          },
+          "peer_receive_window_bytes_min": {
+            "min": 8064,
+            "max": 19840
+          },
+          "rtt_ms_mean": {
+            "min": 4.164607,
+            "max": 4.877273
+          },
+          "advertised_peer_window_complete_samples": 60
+        }
+      }
+    },
+    "driver": {
+      "ok": false,
+      "error": "wall_deadline",
+      "samples": 12,
+      "elapsed_ms": 6280,
+      "started_at_unix_ms": 1793854488495,
+      "ready_at_unix_ms": 1793854488622,
+      "raw_report_sha256": "7a52428327700f80748dcf3df629338c88214b7724a92c68673f8fecec0cc7ae",
+      "raw_report_bytes": 12190,
+      "lanes": {
+        "browser": {
+          "sockets": {
+            "min": 27,
+            "max": 28
+          },
+          "recvq_bytes_sum": {
+            "min": 0,
+            "max": 1342
+          },
+          "recvq_bytes_max": {
+            "min": 0,
+            "max": 1342
+          },
+          "sendq_bytes_sum": {
+            "min": 0,
+            "max": 0
+          },
+          "sendq_bytes_max": {
+            "min": 0,
+            "max": 0
+          },
+          "unacked_packets_sum": {
+            "min": null,
+            "max": null
+          },
+          "retrans_current_sum": {
+            "min": 0,
+            "max": 0
+          },
+          "peer_receive_window_samples": {
+            "min": 0,
+            "max": 0
+          },
+          "peer_receive_window_bytes_min": {
+            "min": null,
+            "max": null
+          },
+          "rtt_ms_mean": {
+            "min": 160.921964,
+            "max": 161.224
+          },
+          "advertised_peer_window_complete_samples": 0
+        }
+      }
+    }
+  },
+  "separate_normal_postrun_financial_readback": {
+    "ok": true,
+    "gross_minor": 120000,
+    "pool_minor": 102000,
+    "house_minor": 18000,
+    "commits": 12,
+    "settlements": 12,
+    "reserved_minor": 0,
+    "incoming_minor": 0,
+    "pot_minor": 0
+  },
+  "normal_owned_cleanup": {
+    "ok": true,
+    "removed_accounts": 12
+  },
+  "restoration": {
+    "schema": "issue63-final-metadata-v1",
+    "ok": true,
+    "error": null,
+    "observed_at": "2026-11-05T05:00:22.913292+00:00",
+    "source_revision": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+    "loaded_image_id": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
+    "phase": "awaiting_verification",
+    "known_good": false,
+    "schema_count": 29,
+    "schema_sha256": "95e0515fb8dd28959b7247a907623cdbec59c68051fd896893f8f92837a5107e",
+    "config_sha256": "6b658ead15da4fb327cb545cb61f4b5d47a657ccd36c73bb6dd0f9be482e1e0e",
+    "runtime_uid_gid_verified": true,
+    "collector_off": true,
+    "temporary_run_absent": true,
+    "retained_fixture_flags_verified": true,
+    "health_ok": true,
+    "restricted_application_role_verified": true,
+    "transaction_read_only": true,
+    "db": {
+      "users": 17,
+      "admins": 2,
+      "wallets": 14,
+      "waiting": 0,
+      "nonterminal": 0,
+      "pending": 0,
+      "held_wallets": 0,
+      "reserved_minor": 0,
+      "incoming_minor": 0,
+      "platform_competition": false,
+      "platform_practice": false,
+      "snake_competition": false,
+      "snake_practice": false
+    },
+    "cgroup_caps": {
+      "app": {
+        "memory_limit_bytes": 536870912,
+        "cpu_quota_us": 100000,
+        "cpu_period_us": 100000,
+        "pids_limit": 256
+      },
+      "db": {
+        "memory_limit_bytes": 402653184,
+        "cpu_quota_us": 50000,
+        "cpu_period_us": 100000,
+        "pids_limit": 4600
+      },
+      "gateway": {
+        "memory_limit_bytes": 100663296,
+        "cpu_quota_us": 25000,
+        "cpu_period_us": 100000,
+        "pids_limit": 64
+      }
+    },
+    "read_only": true,
+    "release_confirmation_performed": false
+  },
+  "interpretation": "Outstanding queued bytes after publication are observed during the stall. Captures start after the earlier170\u2013180s degradation. Driver capture is partial and nominal cross-host overlap is only about0.32s within clock uncertainty. No initiating physical capacity, network loss, MTU, driver or compression cause is established. No application fix or acceptance success is claimed."
+}

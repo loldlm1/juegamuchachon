@@ -1,0 +1,144 @@
+{
+  "schema": "spec63-original-target-n12-acceptance-v1",
+  "observed_at": "2026-11-05T06:17:09.014660+00:00",
+  "target": "staging",
+  "source_revision": "85c0b72b288f631cc3cdedc0a6cfd52f328e42da",
+  "docker_image_id": "sha256:6cf8028749f23e88a008236fa54955465bb2934be4bb94f427da78dd55d13d05",
+  "game_release": "0.2.0",
+  "run_id": "d4ad8186-bf5d-4a07-b2a5-1e6770ec4e13",
+  "helper_revision": "5287f42a5c884373a5a7381e35079db636fdf18e",
+  "command_exit_code": 0,
+  "command_elapsed_seconds": 473.699,
+  "target_acceptance": "VERIFIED",
+  "independent_final_review": "PASS all original required checks, source/capture/analyzer/finance/restoration/cleanup",
+  "raw_report_sha256": "a4f90e74e2cb1ccd9cd0bd3932ebc910409c7211959790ea8f3118173c4560c7",
+  "command_sha256": "ca59a85dc91fde39edd13217d8c4673228fa9f5d7b2b0fbfd4bbd22b0f30425b",
+  "analysis_sha256": "94a287c68984258984dab461527f1cfbb331e7a97b7c6b75012844693b8fa9b5",
+  "helper_sources_sha256": {
+    "deployment/acceptance/snake-staging.mjs": "725c9bb4c4a82b19e5b5a3cff8f29861ee4c83f60f31ec5531c8fd5eaa34706f",
+    "deployment/acceptance/snake-workload.mjs": "f65b9db6838a232f19fb96756d998d6cec69d4935f4a04f230af2d843b2f7bc5",
+    "deployment/acceptance/snake-attach-diagnostics.mjs": "d71eda4d220058079c85cb86945b7d8e34da41c535b1eb991211e634ec8f1b2f",
+    "deployment/acceptance/browser-failure-diagnostics.mjs": "ff4898eee4c787774b1eb03265b22927cb32dc8a366d2e72ca8a5c179ba59951",
+    "deployment/acceptance/remote.py": "398759de4cd1458101fe1f5b1c36f1c6d4a35f0c2cda70aae2ff24ba37751c2e",
+    "deployment/benchmark/sampler.py": "e96e7e250717b5d4ee910f289bcec4a801082ea4993291a8e40a3a367306966d",
+    "deployment/benchmark/analyze.py": "e5f1f20494f4e26d5fbf4ede434fbadf037c0b5c3125188554baa038afa602e7"
+  },
+  "original_gates_changed": false,
+  "resource_caps_changed": false,
+  "supplemental_tcp_observer": false,
+  "measurement_started_at": "2026-11-05T06:02:27.327Z",
+  "measurement_finished_at": "2026-11-05T06:07:29.711Z",
+  "attachment_gap_ms": 4951,
+  "participants": 12,
+  "first_state_max_ms": 4261,
+  "last_state_min_elapsed_ms": 299976,
+  "accepted_inputs_min": 808,
+  "accepted_inputs_max": 938,
+  "activity": {
+    "samples": 140,
+    "full_fresh_samples": 139,
+    "sample_interval_ms": 2000,
+    "freshness_ms": 1000,
+    "max_accepted_input_gap_ms": 1174.2000000029802,
+    "max_terminal_input_gap_ms": 528.2000000029802,
+    "active_span_min_ms": 295429.200000003,
+    "qualification": "each player active input span>=285s after disclosed attachment; no accepted-input gap>5s; timestamped2s freshness/deltas retained; no FPS/latency target"
+  },
+  "frame_validation_errors": 0,
+  "timeouts": 0,
+  "native_errors": 0,
+  "qualified_desktop_visible_response_samples": 3,
+  "qualified_emulated_touch_visible_response_samples": 5,
+  "renderers": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 1000,
+        "dpr": 1
+      },
+      "touch_points": 0
+    },
+    {
+      "viewport": {
+        "width": 393,
+        "height": 727,
+        "dpr": 2.75
+      },
+      "touch_points": 1
+    }
+  ],
+  "real_game_elapsed_ms": 300000,
+  "financial": {
+    "gross_minor": 120000,
+    "pool_minor": 102000,
+    "house_minor": 18000,
+    "commits": 12,
+    "settlements": 12,
+    "reserved_minor": 0,
+    "incoming_minor": 0,
+    "pot_minor": 0
+  },
+  "all_twelve_terminal_outcomes_match_saved": true,
+  "all_twelve_result_wallet_weekly_net_readbacks": "PASS as enforced by unchanged workload gate",
+  "original_join_identity_replay_unchanged": true,
+  "browser_audit": {
+    "freeze_reason": "gate",
+    "counts": {
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_requests": 10,
+      "http_errors": 0
+    },
+    "unexpected_counts": {
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_requests": 0,
+      "http_errors": 0
+    },
+    "expected_cancellations": 10,
+    "events_dropped": 0,
+    "observation_errors": 0,
+    "detach_errors": 0
+  },
+  "numeric_analysis": "VERIFIED",
+  "whole_capture_samples": 180,
+  "strict_inside_interval_samples": 150,
+  "normal_owned_cleanup": {
+    "ok": true,
+    "removed_accounts": 12
+  },
+  "restoration": {
+    "ok": true,
+    "observed_at": "2026-11-05T06:12:23.067218+00:00",
+    "source": "85c0b72b288f631cc3cdedc0a6cfd52f328e42da",
+    "image": "sha256:6cf8028749f23e88a008236fa54955465bb2934be4bb94f427da78dd55d13d05",
+    "config_sha256": "6b658ead15da4fb327cb545cb61f4b5d47a657ccd36c73bb6dd0f9be482e1e0e",
+    "collector_off": true,
+    "temporary_run_removed": true,
+    "all_four_gates_closed": true,
+    "users": 17,
+    "admins": 2,
+    "wallets": 14,
+    "no_waiting_nonterminal_pending_held": true,
+    "original_financial_tables_exact_after_owned_cleanup": {
+      "wallets": 14,
+      "wallet_operations": 19,
+      "ledger_entries": 38,
+      "matches": 0,
+      "room_participations": 0,
+      "mock_transfer_receipts": 0
+    },
+    "known_good": false,
+    "release_confirmed": false
+  },
+  "limitations": [
+    "One identified automated target window; physical phones, formal60FPS/latency budgets and initiating physical-network cause are not established.",
+    "Three desktop and five touch qualifying JavaScript Canvas observations are not a stable latency distribution.",
+    "Raw optional already202incident-response cancellations remain recorded; every other browser failure still blocks.",
+    "Earlier failed uncompressed receipts retain their outcomes; no combining partial runs."
+  ],
+  "independent_target_review_sha256": "e8d71f86840d30bfc426b03b13d7839bf824c3401a582aa527ec5bbd752a3507",
+  "managed_confirmation": "PASS via normal operator after independent acceptance",
+  "managed_verification_sha256": "e256f15c1819280c8825df368b8f8e40b3ed25f53d3be18dcd7ef993daa07aed",
+  "owner_qa_gates_open": true
+}

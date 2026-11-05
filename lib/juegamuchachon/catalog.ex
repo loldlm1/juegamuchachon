@@ -1,19 +1,40 @@
 defmodule Juegamuchachon.Catalog do
   @moduledoc "Catalog discovery; publishing requires a separately validated game integration."
   import Ecto.Query
-  alias Juegamuchachon.{Repo, Catalog.Game, Games.InternalFixture, Rooms.Settings, GameRuntime}
+
+  alias Juegamuchachon.{
+    Repo,
+    Catalog.Game,
+    Games.Integration,
+    Rooms.Settings,
+    Rooms.GameSettings,
+    GameRuntime
+  }
 
   def list_public_games do
     games = Repo.all(from g in Game, where: g.public, order_by: g.id)
-    if example = staging_example(), do: [example | games], else: games
+    Enum.reject([snake_preview(), staging_example() | games], &is_nil/1)
   end
 
   # Virtual discovery only: no row, publication switch or executable game code.
   def staging_example do
-    if InternalFixture.enabled?() do
+    if Integration.enabled?("internal-integration") do
       %Game{slug: "ejemplo-staging", title: "Ejemplo de staging", category: "Prueba temporal"}
     end
   end
+
+  def snake_preview do
+    if Integration.enabled?("snake-primitive"),
+      do: %Game{
+        slug: "serpientes-preview",
+        title: "Serpientes",
+        category: "Candidata 0.2.0",
+        game_release: "0.2.0"
+      }
+  end
+
+  def snake_preview?(%Game{id: nil, slug: "serpientes-preview"}), do: true
+  def snake_preview?(_), do: false
 
   def staging_example?(%Game{id: nil, slug: "ejemplo-staging"}), do: true
   def staging_example?(_), do: false
@@ -27,16 +48,21 @@ defmodule Juegamuchachon.Catalog do
   end
 
   # Persisted catalog flags never publish the future custom game or enable this fixture.
+
   def available?(game, mode) when mode in [:competition, :practice] do
-    if staging_example?(game) and InternalFixture.enabled?() do
-      settings = Repo.get(Settings, 1) || %Settings{}
+    with {:ok, key} <- Integration.catalog_key(game), true <- Integration.enabled?(key) do
+      gate = Repo.get(Settings, 1) || %Settings{}
+      settings = GameSettings.get(key, gate)
 
       case mode do
-        :competition -> settings.competition_enabled and GameRuntime.enabled?()
-        :practice -> settings.practice_enabled
+        :competition ->
+          gate.competition_enabled and settings.competition_enabled and GameRuntime.enabled?()
+
+        :practice ->
+          gate.practice_enabled and settings.practice_enabled
       end
     else
-      false
+      _ -> false
     end
   end
 end

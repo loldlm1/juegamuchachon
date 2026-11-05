@@ -1,0 +1,857 @@
+{
+  "schema": "spec46-staging-progress-v1",
+  "observed_at": "2026-11-05T06:27:57.427602+00:00",
+  "application_source": "85c0b72b288f631cc3cdedc0a6cfd52f328e42da",
+  "docker_image_id": "sha256:6cf8028749f23e88a008236fa54955465bb2934be4bb94f427da78dd55d13d05",
+  "schema_migration_count": 29,
+  "release_phase": "active",
+  "known_good": true,
+  "release_confirmation_performed": true,
+  "required_target_acceptance": "VERIFIED original N12/300s/360s/desktop-touch/finance/UI/ranking/join-replay and independently accepted; run d4ad8186-bf5d-4a07-b2a5-1e6770ec4e13",
+  "target_runs": [
+    {
+      "run_id": "50b5b124-785a-4ff6-bee6-84346a05a1e1",
+      "measurement_started_at": "2026-11-04T20:28:24.156Z",
+      "target_acceptance": "FAILED",
+      "failed_phase": "attach",
+      "actual_terminal_elapsed_ms": 300000,
+      "financial_invariants": "VERIFIED",
+      "owned_accounts_removed": 12,
+      "evidence": [
+        {
+          "private_evidence": "target-snake-baseline.json",
+          "sha256": "ca3957bb33bc6416da13bc2ce164a253671aaf79648fbd5d3e143e4c0bc6342f"
+        },
+        {
+          "private_evidence": "failed-baseline-invariants.json",
+          "sha256": "d9f1ae9bbc372f438d137974d8528c98c8856540f0b3af3fe69efd13f79ba87f"
+        },
+        {
+          "private_evidence": "failed-baseline-cleanup.json",
+          "sha256": "c1243ed09f3ee14fad75b8f5bdb1a468f4accfbdc0cfd4196eb17f5f782bdd88"
+        }
+      ],
+      "application_source": "7a9642fd0caa9e2b5b0253f0f916e2641621b55a"
+    },
+    {
+      "run_id": "7f0a923e-9468-4e7a-b1d8-987fdd0b58dc",
+      "measurement_started_at": "2026-11-04T20:59:11.433Z",
+      "target_acceptance": "FAILED",
+      "failed_phase": "attach",
+      "actual_terminal_elapsed_ms": 300000,
+      "financial_invariants": "VERIFIED",
+      "owned_accounts_removed": 12,
+      "evidence": [
+        {
+          "private_evidence": "target-snake-baseline-retry.json",
+          "sha256": "10c8d2ab847b77d7d6ab2090b9a87828bc8a72aa49ff3c67ec2e9cf42ee0d54a"
+        },
+        {
+          "private_evidence": "retry-baseline-invariants.json",
+          "sha256": "0c220204625e15e47968b4a2d3e96085dbc9025c4697e85a83edbba0179f3df5"
+        },
+        {
+          "private_evidence": "retry-baseline-cleanup.json",
+          "sha256": "c1243ed09f3ee14fad75b8f5bdb1a468f4accfbdc0cfd4196eb17f5f782bdd88"
+        }
+      ],
+      "application_source": "7a9642fd0caa9e2b5b0253f0f916e2641621b55a"
+    },
+    {
+      "run_id": "f4f30889-cf0b-43fe-93b1-b57d4935e0ea",
+      "application_source": "902b5e03727bb0234175dc70b6aa96349161af81",
+      "docker_image_id": "sha256:4f0be6277e4f906f8188ffb09d0eb371fd75911b2ff710995d12f311ad0c7705",
+      "schema_migration_count": 29,
+      "target_acceptance": "FAILED",
+      "failed_phase": "attach",
+      "error": "snake_baseline_assertion_failed",
+      "attachment_failure": {
+        "index": 0,
+        "stage": "rendered_status",
+        "error_name": "Error",
+        "duration_ms": 5786.3432519999915,
+        "diagnostics": {
+          "schema": "jm-snake-attach-diagnostics-v1",
+          "rendered_pages": 2,
+          "events": 36,
+          "events_dropped": 0,
+          "stages": 12
+        }
+      },
+      "measured_started_at": "2026-11-05T01:29:44.690Z",
+      "driver_exit_code": 1,
+      "driver_elapsed_seconds": 472.711,
+      "full_300s_financial_invariants": true,
+      "capture_seconds": 360,
+      "capture_samples": 180,
+      "financial": {
+        "gross_minor": 120000,
+        "pool_minor": 102000,
+        "house_minor": 18000,
+        "reserved_minor": 0,
+        "incoming_minor": 0,
+        "pot_minor": 0,
+        "commits": 12,
+        "settlements": 12
+      },
+      "prizes_minor": [
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500,
+        8500
+      ],
+      "financial_probe_unchanged": true,
+      "scoped_cleanup": {
+        "ok": true,
+        "removed_accounts": 12
+      },
+      "evidence": "docs/work/spec46/staging-attachment-investigation.md",
+      "private_driver_sha256": "f4185e06419be375993870052b6d3c6e2a50da3277ee7cc6f572574fcb9a00f3"
+    },
+    {
+      "run_id": "90ae85b2-1996-4d02-a73e-364b5a4bc6fa",
+      "application_source": "902b5e03727bb0234175dc70b6aa96349161af81",
+      "docker_image_id": "sha256:4f0be6277e4f906f8188ffb09d0eb371fd75911b2ff710995d12f311ad0c7705",
+      "schema_migration_count": 29,
+      "helper_revision": "ef3336bd92ae80e3e5488cbf4f3afcb6ac774699",
+      "target_acceptance": "FAILED",
+      "failed_phase": "admission",
+      "error": "snake_baseline_assertion_failed",
+      "driver_exit_code": 1,
+      "driver_elapsed_seconds": 500.595,
+      "measured_started_at": "2026-11-05T02:23:13.213Z",
+      "match_created": false,
+      "full_300s_game": false,
+      "capture_seconds": 360,
+      "capture_samples": 180,
+      "observed_runtime_match_count": 0,
+      "attachment_diagnostic_setup": {
+        "phase": "before_final_admission",
+        "setup_limit_ms": 750,
+        "preparation_ms": 437,
+        "ready": 12,
+        "unavailable": 0,
+        "pages": [
+          {
+            "index": 0,
+            "status": "ready",
+            "duration_ms": 53
+          },
+          {
+            "index": 1,
+            "status": "ready",
+            "duration_ms": 53
+          },
+          {
+            "index": 2,
+            "status": "ready",
+            "duration_ms": 53
+          },
+          {
+            "index": 3,
+            "status": "ready",
+            "duration_ms": 53
+          },
+          {
+            "index": 4,
+            "status": "ready",
+            "duration_ms": 55
+          },
+          {
+            "index": 5,
+            "status": "ready",
+            "duration_ms": 55
+          },
+          {
+            "index": 6,
+            "status": "ready",
+            "duration_ms": 55
+          },
+          {
+            "index": 7,
+            "status": "ready",
+            "duration_ms": 55
+          },
+          {
+            "index": 8,
+            "status": "ready",
+            "duration_ms": 55
+          },
+          {
+            "index": 9,
+            "status": "ready",
+            "duration_ms": 56
+          },
+          {
+            "index": 10,
+            "status": "ready",
+            "duration_ms": 436
+          },
+          {
+            "index": 11,
+            "status": "ready",
+            "duration_ms": 56
+          }
+        ]
+      },
+      "attachment_diagnostic_teardown": {
+        "cleanup_limit_ms": 250,
+        "duration_ms": 45,
+        "detached": 12,
+        "unavailable": 0
+      },
+      "attachment_trace_unavailable_reason": "observer armed only after admission resolved the game path",
+      "reservations": 12,
+      "releases": 12,
+      "all_entries_refunded": true,
+      "connected_once_counts": [
+        {
+          "status": "left",
+          "connected_once": true,
+          "n": 12,
+          "first_reserved": "2026-11-05T02:22:34",
+          "last_reserved": "2026-11-05T02:23:14",
+          "first_connect_by": "2026-11-05T02:23:04",
+          "last_connect_by": "2026-11-05T02:23:44",
+          "first_updated": "2026-11-05T02:22:45",
+          "last_updated": "2026-11-05T02:23:20"
+        }
+      ],
+      "scoped_cleanup": {
+        "ok": true,
+        "removed_accounts": 12
+      },
+      "private_report_sha256": "2144d63efca55c780e400a704562fbd3fc93c1d8c872d854985668c6aa5e9834",
+      "private_forensic_sha256": "1e735df9808402f764a7b5db50fe6690a64feec8b0eca6ea502f947b037febb7"
+    },
+    {
+      "run_id": "f1dd192b-c74d-420f-a617-8ac549836c2f",
+      "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+      "docker_image_id": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
+      "helper_revision": "4e6f3c34f5a896f6c2911d050d675879837e9d42",
+      "target_acceptance": "FAILED",
+      "failed_phase": "settlement",
+      "error": "unexpected_browser_errors",
+      "driver_exit_code": 1,
+      "driver_elapsed_seconds": 470.888,
+      "measured_started_at": "2026-11-05T03:34:24.283Z",
+      "actual_terminal_elapsed_ms": 300000,
+      "attachment_gap_ms": 5305,
+      "achieved_concurrency": {
+        "samples": 136,
+        "full_fresh_samples": 135,
+        "sample_interval_ms": 2000,
+        "freshness_ms": 1000,
+        "max_accepted_input_gap_ms": 2046.2000000029802,
+        "max_terminal_input_gap_ms": 526.2000000029802,
+        "active_span_min_ms": 294366.30000000447,
+        "qualification": "each player active input span>=285s after disclosed attachment; no accepted-input gap>5s; timestamped2s freshness/deltas retained; no FPS/latency target"
+      },
+      "qualified_response_samples": [
+        3,
+        2
+      ],
+      "full_activity_mechanics_and_response_assertions_passed": true,
+      "financial": {
+        "gross_minor": 120000,
+        "pool_minor": 102000,
+        "house_minor": 18000,
+        "commits": 12,
+        "settlements": 12,
+        "reserved_minor": 0,
+        "incoming_minor": 0,
+        "pot_minor": 0
+      },
+      "all_twelve_result_wallet_ranking_readbacks_passed": true,
+      "original_join_identity_replay_unchanged": true,
+      "browser_errors_final_after_cleanup": {
+        "page_errors": 0,
+        "console_errors": 0,
+        "failed_requests": 10,
+        "http_errors": 0
+      },
+      "browser_error_counts_at_gate": "not separately frozen; final count may include context-close cancellations",
+      "runtime_counters": {
+        "accepted_inputs": 9401,
+        "rejected_inputs": 0,
+        "pg_errors": 0,
+        "snapshots_sent": 33381,
+        "snapshots_skipped": 0,
+        "overruns": 0
+      },
+      "capture_seconds": 360,
+      "owned_cleanup": {
+        "ok": true,
+        "removed_accounts": 12
+      },
+      "raw_receipt_sha256": "4f24128dbb08cb98345eb40054570d7aaf00d9df08a09ecd4bd948a7f8d4688f",
+      "followup_issue": "https://github.com/loldlm1/juegamuchachon/issues/62",
+      "followup_control_evidence": "docs/work/spec46/issue-62-staging-controls.json"
+    },
+    {
+      "run_id": "bc4768b2-7e8a-4072-a8de-315eb0df1eda",
+      "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+      "docker_image_id": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
+      "helper_revision": "cc1a8812ac63cbcc6d2397d63b12fb854298aed0",
+      "target_acceptance": "FAILED",
+      "failed_phase": "active_game",
+      "error": "all_twelve_terminal_readbacks_required",
+      "driver_exit_code": 1,
+      "driver_elapsed_seconds": 468.484,
+      "qualified_response_samples": [
+        2,
+        4
+      ],
+      "browser_audit": {
+        "raw_counts": {
+          "page_errors": 0,
+          "console_errors": 0,
+          "failed_requests": 26,
+          "http_errors": 0
+        },
+        "unexpected_counts": {
+          "page_errors": 0,
+          "console_errors": 0,
+          "failed_requests": 0,
+          "http_errors": 0
+        },
+        "expected_cancellations": 26,
+        "events_dropped": 0
+      },
+      "independent_postrun_financial_readback": {
+        "ok": true,
+        "gross_minor": 120000,
+        "pool_minor": 102000,
+        "house_minor": 18000,
+        "commits": 12,
+        "settlements": 12,
+        "reserved_minor": 0,
+        "incoming_minor": 0,
+        "pot_minor": 0
+      },
+      "canonical_UI_and_replay_acceptance": "not reached",
+      "normal_owned_cleanup": {
+        "ok": true,
+        "removed_accounts": 12
+      },
+      "report_sha256": "1307f2c6dc1327b5e3f6b9511c8fdbf3ce079e87f8ba8cdb10dc5f50b491d69e",
+      "followup_issue": "https://github.com/loldlm1/juegamuchachon/issues/63",
+      "evidence": "docs/work/spec46/issue-63-staging-delivery-analysis.json"
+    }
+  ],
+  "collector_off": true,
+  "temporary_run_removed": true,
+  "private_config_sha256": "6b658ead15da4fb327cb545cb61f4b5d47a657ccd36c73bb6dd0f9be482e1e0e",
+  "retained_fixture_gates": "explicit owner-approved twelve synthetic friend players only",
+  "internal_fixture_gameplay_closed": true,
+  "requested_friend_accounts": {
+    "created": 12,
+    "usernames": "amigo01 through amigo12",
+    "role": "player",
+    "proof": "test_protocol; no SMTP mailbox claim",
+    "test_chapitas_each": 100,
+    "reserved_minor_each": 0,
+    "ordinary_login_and_practice_verified": [
+      "amigo01",
+      "amigo12"
+    ],
+    "devices_used_by_private_script": [
+      "desktop Chromium",
+      "Pixel 5 emulation"
+    ],
+    "private_login_sheet": "/home/loldlm/.local/state/juegamuchachon/staging-friend-logins.txt",
+    "passwords_committed": false
+  },
+  "original_data_preservation": {
+    "ok": true,
+    "excluded_columns": [
+      "updated_at"
+    ],
+    "allowed_new_rows": "dedicated staging administrator and separately owned twelve friend players with their new sessions and simulated funding",
+    "tables": {
+      "users": {
+        "original_rows": 4,
+        "current_rows": 17,
+        "all_original_rows_preserved": true
+      },
+      "matches": {
+        "original_rows": 0,
+        "current_rows": 0,
+        "all_original_rows_preserved": true
+      },
+      "wallets": {
+        "original_rows": 2,
+        "current_rows": 14,
+        "all_original_rows_preserved": true
+      },
+      "users_tokens": {
+        "original_rows": 4,
+        "current_rows": 14,
+        "all_original_rows_preserved": true
+      },
+      "ledger_entries": {
+        "original_rows": 14,
+        "current_rows": 38,
+        "all_original_rows_preserved": true
+      },
+      "admin_credentials": {
+        "original_rows": 1,
+        "current_rows": 2,
+        "all_original_rows_preserved": true
+      },
+      "wallet_operations": {
+        "original_rows": 7,
+        "current_rows": 19,
+        "all_original_rows_preserved": true
+      },
+      "room_participations": {
+        "original_rows": 0,
+        "current_rows": 0,
+        "all_original_rows_preserved": true
+      },
+      "mock_transfer_receipts": {
+        "original_rows": 0,
+        "current_rows": 0,
+        "all_original_rows_preserved": true
+      }
+    }
+  },
+  "final_https_and_isolation_verifier": {
+    "private_evidence": "/home/loldlm/.codex/tmp/juegamuchachon-spec46/staging-deploy-20261104/issue61-a3c3afc/trusted-staging-verification.stdout",
+    "sha256": "54cf84da38df77e200d625ba16e1b1b8ff0c6b2b385db0350d8972fa1eeeaec0",
+    "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+    "exit_code": 0
+  },
+  "friend_readback": {
+    "private_evidence": "friend-final-readback.json",
+    "sha256": "9e39b93827e5426661149932c3acd3db3f1ab3bd35b8069701f2ca4a1fa2c665"
+  },
+  "friend_browser_readback": {
+    "private_evidence": "friend-browser-readback.json",
+    "sha256": "04e9c8a2dbed3e56d293db381d7841b654e5a9bd563074b0f853df68cfe8461d"
+  },
+  "network_probe": {
+    "schema": "bounded-public-asset-network-probe-v1",
+    "captured_at": "2026-11-04T21:12:54.067367+00:00",
+    "requests": 8,
+    "parallel_requests": 4,
+    "public_asset_only": true,
+    "cookies_sent": false,
+    "total_bytes": 1478896,
+    "elapsed_seconds": 8.577,
+    "aggregate_mbps": 1.3793835144476054,
+    "requests_summary": [
+      {
+        "bytes": 184862,
+        "elapsed_seconds": 8.565
+      },
+      {
+        "bytes": 184862,
+        "elapsed_seconds": 3.005
+      },
+      {
+        "bytes": 184862,
+        "elapsed_seconds": 3.227
+      },
+      {
+        "bytes": 184862,
+        "elapsed_seconds": 2.734
+      },
+      {
+        "bytes": 184862,
+        "elapsed_seconds": 2.016
+      },
+      {
+        "bytes": 184862,
+        "elapsed_seconds": 2.219
+      },
+      {
+        "bytes": 184862,
+        "elapsed_seconds": 2.129
+      },
+      {
+        "bytes": 184862,
+        "elapsed_seconds": 1.585
+      }
+    ],
+    "limitations": [
+      "Includes TLS/HTTP startup and remote serving; not a calibrated bandwidth benchmark or proof of live socket cause."
+    ]
+  },
+  "main_merge": false,
+  "smtp_enabled": false,
+  "broad_tests_or_application_rebuild_for_friend_accounts": false,
+  "limitation": "One identified automated target window; physical phones, formal60FPS/latency targets, final art/native apps/Sentry delivery and initiating physical-network cause are not established. Owner QA/approval and final main merge remain pending.",
+  "friend_browser_script_sha256": "0248b1918a8b6cca1ddb3259b64c3c1da8dcfe898749a6224f04fd29d1de9ed2",
+  "pre_stabilization_target_evidence": {
+    "application_source": "7a9642fd0caa9e2b5b0253f0f916e2641621b55a",
+    "docker_image_id": "sha256:c954eb1b860194b36aa81c00194b1f7e4cedf3b23eef15ccca73d46e231c5ec1",
+    "schema_migration_count": 28,
+    "final_https_and_isolation_verifier": {
+      "private_evidence": "friend-final-verifier.json",
+      "sha256": "98406a7a94bd73d2ff51cde2de7e647ca673cb58e333b8acae9bdaec4319ec50"
+    },
+    "friend_readback": {
+      "private_evidence": "friend-final-readback.json",
+      "sha256": "9e39b93827e5426661149932c3acd3db3f1ab3bd35b8069701f2ca4a1fa2c665"
+    },
+    "friend_browser_readback": {
+      "private_evidence": "friend-browser-readback.json",
+      "sha256": "04e9c8a2dbed3e56d293db381d7841b654e5a9bd563074b0f853df68cfe8461d"
+    }
+  },
+  "game_release": "0.2.0",
+  "ordinary_snake_modes_open": true,
+  "stabilization_rollout": {
+    "ok": true,
+    "artifact_acceptance": "docs/work/spec46/merge-stabilization-actual-release.md",
+    "private_evidence": "/home/loldlm/.codex/tmp/juegamuchachon-spec46/staging-deploy-20261104/stabilization-902b5e0",
+    "normal_agent_mfa_closed_gates": true,
+    "old_policy_retired_ca74_cleanup": true,
+    "exact_stopped_unconfirmed_7a_forward_route": true,
+    "pre29_backup": {
+      "at": "2026-11-05T01:17:42+00:00",
+      "bytes": 71774,
+      "dump_sha256": "37be9a053a0fffd69444dc6ffc2d7dc8e055881ed5b8c7af5f7f3a03924b06ea"
+    },
+    "original_pre29_rows_preserved": {
+      "ok": true,
+      "projection_equal": true,
+      "tables": {
+        "users": {
+          "before_rows": 17,
+          "after_rows": 17,
+          "preserved_original_rows": 17
+        },
+        "matches": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "preserved_original_rows": 0
+        },
+        "wallets": {
+          "before_rows": 14,
+          "after_rows": 14,
+          "preserved_original_rows": 14
+        },
+        "users_tokens": {
+          "before_rows": 17,
+          "after_rows": 17,
+          "preserved_original_rows": 17
+        },
+        "ledger_entries": {
+          "before_rows": 38,
+          "after_rows": 38,
+          "preserved_original_rows": 38
+        },
+        "admin_credentials": {
+          "before_rows": 2,
+          "after_rows": 2,
+          "preserved_original_rows": 2
+        },
+        "wallet_operations": {
+          "before_rows": 19,
+          "after_rows": 19,
+          "preserved_original_rows": 19
+        },
+        "room_participations": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "preserved_original_rows": 0
+        },
+        "mock_transfer_receipts": {
+          "before_rows": 0,
+          "after_rows": 0,
+          "preserved_original_rows": 0
+        }
+      },
+      "before_at": "2026-11-05T01:17:39.200735+00:00",
+      "after_at": "2026-11-05T01:20:30.972372+00:00"
+    },
+    "private_incident_bind_uid": 10002,
+    "private_incident_bind_mode": "0700",
+    "caps_unchanged": true,
+    "historical_retired_7a_known_good": false,
+    "runtime_initial_collector_off": true,
+    "actual_report_container_replacement": {
+      "ok": true,
+      "app_container_replaced": true,
+      "match_incident_records_retained": 9,
+      "event_set_sha256": "ea29f619a8f188e2c13f18018f7d9fceed5b1ebd4653940cdcfef3a065b240c7",
+      "collector_off": true,
+      "temporary_run_removed": true,
+      "measured_cohort_remaining": 0,
+      "original_17_accounts_retained": true,
+      "normal_gates_closed": true,
+      "reports_private": true
+    }
+  },
+  "bug_issue": "https://github.com/loldlm1/juegamuchachon/issues/61",
+  "nonfinancial_connection_controls": {
+    "single_socket_101_open_ms": 503,
+    "single_browser_health_body_ms": 182,
+    "single_browser_asset_body_ms": 343,
+    "twelve_socket_101_count": 12,
+    "twelve_phase_ms": 19067,
+    "twelve_command_exit": 0,
+    "twelve_command_seconds": 70.585,
+    "game_join_or_input_sent": false,
+    "nonfinancial_invariants_unchanged": true,
+    "limitation": "Controlled raw handshakes pass; actual game attachment cause and target acceptance remain unresolved."
+  },
+  "setup_preconditions": [
+    {
+      "run_id": "a26a954f-1e28-47f6-bd2f-919ded44b7af",
+      "status": "FAILED normal_admin_password setup",
+      "elapsed_seconds": 32.164,
+      "cohort_created": false,
+      "match_created": false,
+      "counts_as_game_failure": false
+    }
+  ],
+  "local_diagnosis": {
+    "status": "Reproduced and fixed locally; actualpackagedhandoffPASS; corrected target proof pending",
+    "component": "RoomsLive reservation redirect handoff",
+    "behavior": "Pre-reservation view can adopt newly reserved participation after broadcast; its disconnect before replacement mount immediately releases the seat.",
+    "fix_scope": "Pin connection eligibility to server-read participation present at mount; no extra grace, timeout, authentication or payout change.",
+    "focused_checks": 49,
+    "focused_result": "PASS with established +S4/pool8",
+    "whole_backend": "793/793 PASS,90.76% overall,96.61%RoomsLive; independent49+1 PASS",
+    "required_next": "Unchanged realN12 target acceptance on correcteda3; preserve prior attachment uncertainty."
+  },
+  "previous_restoration": {
+    "ok": true,
+    "source": "902b5e03727bb0234175dc70b6aa96349161af81",
+    "config_sha256": "6b658ead15da4fb327cb545cb61f4b5d47a657ccd36c73bb6dd0f9be482e1e0e",
+    "db": {
+      "users": 17,
+      "admins": 2,
+      "wallets": 14,
+      "waiting": 0,
+      "nonterminal": 0,
+      "pending": 0,
+      "held": 0,
+      "master_closed": true,
+      "snake_closed": true
+    },
+    "preserved_friend_fixture_flags": true
+  },
+  "issue61_rollout": {
+    "ok": true,
+    "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+    "artifact_acceptance": "docs/work/spec46/merge-61-room-handoff-actual-release.md",
+    "contract_sha256": "b5852750dcf404c08fd52d2e4fada702fa4e42b5c740edd7a8f8525ed37fd9d5",
+    "ordinary_retired7a_cleanup": true,
+    "exact_stopped_unconfirmed902_forward_route": true,
+    "selection_history_preserved": true,
+    "incident_segments_preserved": 1,
+    "protected_rows": {
+      "ok": true,
+      "source_revision": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+      "all_nine_original_tables_exact": true,
+      "comparison_before_new_admin_login": true,
+      "protected_row_counts": {
+        "users": 17,
+        "matches": 0,
+        "wallets": 14,
+        "users_tokens": 24,
+        "ledger_entries": 38,
+        "admin_credentials": 2,
+        "wallet_operations": 19,
+        "room_participations": 0,
+        "mock_transfer_receipts": 0
+      },
+      "table_checks": {
+        "users": true,
+        "matches": true,
+        "wallets": true,
+        "users_tokens": true,
+        "ledger_entries": true,
+        "admin_credentials": true,
+        "wallet_operations": true,
+        "room_participations": true,
+        "mock_transfer_receipts": true
+      },
+      "before_at": "2026-11-05T03:27:36.746277+00:00",
+      "after_at": "2026-11-05T03:30:34.906170+00:00"
+    },
+    "retained_game_reports": {
+      "ok": true,
+      "current_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+      "retained_event_source": "902b5e03727bb0234175dc70b6aa96349161af81",
+      "observed_at": "2026-11-05T03:30:38.404842+00:00",
+      "no_start_read_uid10002_distribution_none": true,
+      "records": 9,
+      "event_set_sha256": "ea29f619a8f188e2c13f18018f7d9fceed5b1ebd4653940cdcfef3a065b240c7"
+    },
+    "normal_agent_mfa_open": true,
+    "gates": {
+      "competition-enabled": true,
+      "practice-enabled": true,
+      "platform-competition-enabled": true,
+      "platform-practice-enabled": true
+    },
+    "fresh_schema29_backup": {
+      "ok": true,
+      "normal_backup_exit": 0,
+      "created_at": "2026-11-05T03:17:12+00:00",
+      "dump_sha256": "1b03f38981e2ca142dd7ad04ecdf9a22b94052e03f5a0cdd2990b22a7804351e",
+      "archive_bytes": 74389,
+      "schema_count_before_backup": 29,
+      "restore_performed": false,
+      "database_mutated_by_helper": false
+    },
+    "restore_performed": false,
+    "collector_temporary": true,
+    "run_id": "f1dd192b-c74d-420f-a617-8ac549836c2f",
+    "required_target_acceptance": "FAILED unexpected_browser_errors; see separatef1ddrun andfollowup62",
+    "gates_after_failure": {
+      "platform_competition": false,
+      "platform_practice": false,
+      "snake_competition": false,
+      "snake_practice": false
+    },
+    "new_match_incident_retention_before_restoration": {
+      "records": 86,
+      "event_set_sha256": "c9edfa04908702b29872652a1330ac80caf840db998942600584262ba7bc17b8",
+      "no_start_read_uid10002_distribution_none": true,
+      "scope": "bounded retained-disk snapshot; not completeness or causal proof"
+    }
+  },
+  "bug_followup_issue": "https://github.com/loldlm1/juegamuchachon/issues/62",
+  "latest_restoration": {
+    "ok": true,
+    "source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+    "image": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
+    "phase": "awaiting_verification",
+    "known_good": false,
+    "observed_at": "2026-11-05T04:39:37.148677+00:00",
+    "config_sha256": "6b658ead15da4fb327cb545cb61f4b5d47a657ccd36c73bb6dd0f9be482e1e0e",
+    "collector_off": true,
+    "temporary_run_removed": true,
+    "friend_fixture_flags_retained": true,
+    "db": {
+      "users": 17,
+      "admins": 2,
+      "wallets": 14,
+      "waiting": 0,
+      "nonterminal": 0,
+      "pending": 0,
+      "held": 0,
+      "schema_count": 29,
+      "master_closed": true,
+      "snake_closed": true
+    },
+    "candidate": null,
+    "previous_known_good": [
+      true,
+      true
+    ],
+    "retired_known_good": [
+      false
+    ]
+  },
+  "issue62_controls": {
+    "evidence": "docs/work/spec46/issue-62-staging-controls.json",
+    "ordinary_navigation_failures": 0,
+    "terminal_game_read_failures": 3,
+    "all_reproduced_failure_shapes": "same-origin incident POST/fetch; priorHTTP202; unfinished body; ERR_ABORTED; before cleanup",
+    "financial_invariants_unchanged": true,
+    "raw_original_run_remains_failed": true,
+    "classification_status": "Independently accepted exact0c8de18/primary535998b;30focused+2genuinebrowser PASS; rawretained/allothererrorsblock",
+    "all_other_errors_still_block": true,
+    "normal_cleanup_removed": 12,
+    "restored_baseline_config_sha256": "6b658ead15da4fb327cb545cb61f4b5d47a657ccd36c73bb6dd0f9be482e1e0e",
+    "retained_event_count": 94,
+    "new_full_N12_required": true
+  },
+  "bug_transport_followup_issue": "https://github.com/loldlm1/juegamuchachon/issues/63",
+  "issue63_observation_window": {
+    "run_id": "3097ff1c-ba54-4484-a30f-67b68b6f5389",
+    "source_revision": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+    "docker_image_id": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
+    "helper_revision": "824934f",
+    "status": "FAILED",
+    "actual_started_at": "2026-11-05T04:49:45Z",
+    "original_gates_changed": false,
+    "resource_caps_changed": false,
+    "supplemental_passive_observers": {
+      "seconds_max": 30,
+      "sample_hz": 2,
+      "samples_max": 60,
+      "bytes_max_each": 131072,
+      "scheduled_from_measurement_marker_seconds": 190,
+      "scope_record": "docs/work/spec46/merge-63-transport-observation.md"
+    },
+    "error": "all_twelve_terminal_readbacks_required",
+    "finished_at": "2026-11-05T04:57:33.877722Z",
+    "exit_code": 1,
+    "elapsed_seconds": 470.328,
+    "financial_readback": "PASS separate normal postrun readback, not full acceptance",
+    "normal_owned_cleanup_removed": 12,
+    "baseline_config_restored": true,
+    "all_four_admission_gates_closed": true,
+    "evidence": "docs/work/spec46/issue-63-observation-3097ff1c.json"
+  },
+  "issue63_candidate": {
+    "source_revision": "85c0b72b288f631cc3cdedc0a6cfd52f328e42da",
+    "docker_image_id": "sha256:6cf8028749f23e88a008236fa54955465bb2934be4bb94f427da78dd55d13d05",
+    "image_config_digest": "sha256:a1f1809b473727591c0a8652ef61057659aae4c0ad12802495e10b6abd36a60c",
+    "archive_sha256": "c1447610bb06605c5ad83164828f985e5e1796fee7d2d56ae4ea47ec44e3e813",
+    "archive_bytes": 47179933,
+    "schema_count": 29,
+    "schema_sha256": "95e0515fb8dd28959b7247a907623cdbec59c68051fd896893f8f92837a5107e",
+    "build_exit_code": 0,
+    "build_elapsed_seconds": 81.117,
+    "artifact_independently_accepted": true,
+    "actual_local_rehearsal": {
+      "run_id": "541f4411-4abe-4018-9274-3e8ad69ff898",
+      "exit_code": 0,
+      "elapsed_seconds": 471.494,
+      "helper_revision": "559f8687bae4a5b9752a47a225036e8d693aca89",
+      "strict_policy_and_canonical_admission": "PASS",
+      "independent_actual_review": "PASS",
+      "compatibility_sha256": "9a8ea7038cacecdae4af1e0647a1e9199c51187b04d4cef9a44d5c7baad88151"
+    },
+    "target_deployed": true,
+    "target_acceptance": "VERIFIED and independently accepted",
+    "release_confirmed": true,
+    "phase": "active",
+    "known_good": true,
+    "guarded_preservation_data_reports_mfa_tls": "PASS",
+    "baseline_config_restored": true,
+    "all_four_gates_closed": false,
+    "rollout_evidence": "docs/work/spec46/issue-63-guarded-target-rollout.json",
+    "target_run_id": "d4ad8186-bf5d-4a07-b2a5-1e6770ec4e13",
+    "target_report_sha256": "a4f90e74e2cb1ccd9cd0bd3932ebc910409c7211959790ea8f3118173c4560c7",
+    "target_command_exit_code": 0,
+    "target_command_elapsed_seconds": 473.699,
+    "owned_cleanup_removed": 12,
+    "collector_off": true,
+    "temporary_run_removed": true,
+    "target_evidence": "docs/work/spec46/issue-63-target-acceptance.json",
+    "independent_target_review_sha256": "e8d71f86840d30bfc426b03b13d7839bf824c3401a582aa527ec5bbd752a3507",
+    "all_four_gates_open_for_owner_qa": true,
+    "qa_ready_evidence": "docs/work/spec46/issue-63-qa-ready.json",
+    "managed_verification_sha256": "e256f15c1819280c8825df368b8f8e40b3ed25f53d3be18dcd7ef993daa07aed"
+  },
+  "pre_issue63_current_status": {
+    "observed_at": "2026-11-05T04:41:26.922815+00:00",
+    "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+    "docker_image_id": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
+    "release_phase": "awaiting_verification",
+    "known_good": false,
+    "release_confirmation_performed": false,
+    "required_target_acceptance": "FAILED bc midgame ACK/terminal-readback stall; #63 paired transport observation preparation; #62 audit accounting verified26raw expected/0unexpected",
+    "limitation": "Roomhandoff and accurate bounded audit accounting are corrected, but full target proof remainsFAILED for shared delivery stalls. Runtime continues normally; exact transport cause is unproven. All owned actors cleaned; normal6b/closedgates/zeroheld preserved. New bounded observation precedes any matching correction or acceptance claim.",
+    "ordinary_snake_modes_open": false
+  },
+  "current_qa_ready_evidence": "docs/work/spec46/issue-63-qa-ready.json"
+}

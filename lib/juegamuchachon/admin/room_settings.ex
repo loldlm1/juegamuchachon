@@ -2,8 +2,7 @@ defmodule Juegamuchachon.Admin.RoomSettings do
   @moduledoc "Owner-authorized future offers and admission availability; no publication or outcome controls."
   import Ecto.Query
   alias Juegamuchachon.{Admin, Money, Repo, Rooms}
-  alias Juegamuchachon.Games.InternalFixture
-  alias Juegamuchachon.Rooms.Settings
+  alias Juegamuchachon.Rooms.{Settings, GameSettings}
   @fee_version "fixture-fee-v1"
   @fields ~w(max_active_rooms min_players max_players entry_amount fee_percent fee_version rules_version)
 
@@ -17,30 +16,28 @@ defmodule Juegamuchachon.Admin.RoomSettings do
     end
   end
 
-  def fetch(session_id), do: authorized(session_id, &{:ok, &1})
+  def fetch(session_id, key \\ "internal-integration"),
+    do: authorized(session_id, key, &{:ok, &1})
 
-  def update(session_id, attrs) do
-    authorized(session_id, fn settings ->
-      with :ok <- shape(attrs) do
+  def update(session_id, attrs, key \\ "internal-integration") do
+    authorized(session_id, key, fn settings ->
+      with :ok <- shape(attrs, key) do
         params =
-          Map.take(attrs, ~w(max_active_rooms min_players max_players fee_version rules_version))
+          Map.take(
+            attrs,
+            ~w(max_active_rooms min_players max_players fee_version rules_version duration_seconds)
+          )
 
         {entry, entry_error} = amount(attrs["entry_amount"])
         {fee, fee_error} = fee(attrs["fee_percent"])
 
         changeset =
           settings
-          |> Settings.changeset(
+          |> GameSettings.changeset(
             Map.merge(params, %{"entry_minor" => entry, "fee_basis_points" => fee})
           )
           |> Ecto.Changeset.validate_number(:max_active_rooms,
             less_than_or_equal_to: capacity_limit()
-          )
-          |> Ecto.Changeset.validate_inclusion(:rules_version, InternalFixture.supported_rules(),
-            message: "no tiene una integración de reglas y premios compatible"
-          )
-          |> Ecto.Changeset.validate_inclusion(:fee_version, [@fee_version],
-            message: "no corresponde al cálculo de comisión disponible"
           )
           |> add_amount_error(:entry_minor, entry_error)
           |> add_amount_error(:fee_basis_points, fee_error)
@@ -51,8 +48,8 @@ defmodule Juegamuchachon.Admin.RoomSettings do
     |> finish_policy()
   end
 
-  def update_modes(session_id, attrs) do
-    authorized(session_id, fn settings ->
+  def update_modes(session_id, attrs, key \\ "internal-integration") do
+    authorized(session_id, key, fn settings ->
       if is_map(attrs) and Enum.sort(Map.keys(attrs)) == ~w(competition_enabled practice_enabled) and
            Enum.all?(Map.values(attrs), &(&1 in ["true", "false"])) do
         settings |> Settings.modes_changeset(attrs) |> save_policy()
@@ -63,9 +60,27 @@ defmodule Juegamuchachon.Admin.RoomSettings do
     |> finish_policy()
   end
 
+  def fetch_admission(session_id), do: authorized_gate(session_id, &{:ok, &1})
+
+  def update_admission(session_id, attrs) do
+    authorized_gate(session_id, fn gate ->
+      if is_map(attrs) and Enum.sort(Map.keys(attrs)) == ~w(competition_enabled practice_enabled) and
+           Enum.all?(Map.values(attrs), &(&1 in ["true", "false"])) do
+        Enum.each(GameSettings.keys(), &GameSettings.ensure!(&1, gate))
+
+        with {:ok, gate} <- gate |> Settings.modes_changeset(attrs) |> Repo.update() do
+          {:ok, {gate, Rooms.enforce_policy!(gate)}}
+        end
+      else
+        {:error, :invalid_request}
+      end
+    end)
+    |> finish_policy()
+  end
+
   defp save_policy(changeset) do
-    with {:ok, settings} <- Repo.update(changeset) do
-      {:ok, {settings, Rooms.enforce_policy!(settings)}}
+    with {:ok, settings} <- Repo.insert_or_update(changeset) do
+      {:ok, {settings, Rooms.enforce_policy!(Repo.get!(Settings, 1), settings)}}
     end
   end
 
@@ -76,13 +91,20 @@ defmodule Juegamuchachon.Admin.RoomSettings do
 
   defp finish_policy(error), do: error
 
-  defp authorized(session_id, fun) do
+  defp authorized(session_id, key, fun) do
+    authorized_gate(session_id, fn gate ->
+      if GameSettings.supported?(key),
+        do: fun.(GameSettings.get(key, gate)),
+        else: {:error, :invalid_request}
+    end)
+  end
+
+  defp authorized_gate(session_id, fun) do
     Repo.transact(fn ->
-      # The same singleton gate precedes every T07 user/wallet/token lock. Do not
-      # acquire owner auth locks before this gate (including on rejected writes).
+      # Preserve gate -> owner/User/session -> wallets ordering even on rejected writes.
       Repo.insert!(%Settings{id: 1}, on_conflict: :nothing, conflict_target: :id)
-      settings = Repo.one!(from s in Settings, where: s.id == 1, lock: "FOR UPDATE")
-      Admin.with_verified_session(session_id, fn _session -> fun.(settings) end)
+      gate = Repo.one!(from s in Settings, where: s.id == 1, lock: "FOR UPDATE")
+      Admin.with_verified_session(session_id, fn _session -> fun.(gate) end)
     end)
   end
 
@@ -93,23 +115,32 @@ defmodule Juegamuchachon.Admin.RoomSettings do
       "max_players" => Integer.to_string(settings.max_players),
       "entry_amount" => decimal(settings.entry_minor),
       "fee_percent" => decimal(settings.fee_basis_points),
-      "fee_version" => @fee_version,
-      "rules_version" => settings.rules_version
+      "fee_version" => settings.fee_version,
+      "duration_seconds" => Integer.to_string(settings.duration_seconds),
+      "rules_version" =>
+        if(settings.game_key == "snake-primitive",
+          do: hd(GameSettings.rules("snake-primitive")),
+          else: settings.rules_version
+        )
     }
 
     if is_map(attrs) do
-      Enum.reduce(@fields -- ~w(min_players fee_version), defaults, fn field, values ->
-        case Map.fetch(attrs, field) do
-          {:ok, value} when is_binary(value) and byte_size(value) <= 64 ->
-            Map.put(values, field, if(String.valid?(value), do: value, else: ""))
+      Enum.reduce(
+        (@fields ++ ["duration_seconds"]) -- ~w(min_players fee_version),
+        defaults,
+        fn field, values ->
+          case Map.fetch(attrs, field) do
+            {:ok, value} when is_binary(value) and byte_size(value) <= 64 ->
+              Map.put(values, field, if(String.valid?(value), do: value, else: ""))
 
-          {:ok, _} ->
-            Map.put(values, field, "")
+            {:ok, _} ->
+              Map.put(values, field, "")
 
-          :error ->
-            values
+            :error ->
+              values
+          end
         end
-      end)
+      )
     else
       defaults
     end
@@ -119,8 +150,13 @@ defmodule Juegamuchachon.Admin.RoomSettings do
     do:
       "#{div(value, 100)},#{value |> rem(100) |> Integer.to_string() |> String.pad_leading(2, "0")}"
 
-  defp shape(attrs) when is_map(attrs) do
-    if Enum.sort(Map.keys(attrs)) == Enum.sort(@fields) and
+  defp shape(attrs, key) when is_map(attrs) do
+    fields =
+      if key == "snake-primitive",
+        do: @fields ++ ["duration_seconds"],
+        else: @fields
+
+    if Enum.sort(Map.keys(attrs)) == Enum.sort(fields) and
          Enum.all?(
            Map.values(attrs),
            &(is_binary(&1) and byte_size(&1) <= 64 and String.valid?(&1))
@@ -129,12 +165,12 @@ defmodule Juegamuchachon.Admin.RoomSettings do
        else: {:error, :invalid_request}
   end
 
-  defp shape(_), do: {:error, :invalid_request}
+  defp shape(_, _), do: {:error, :invalid_request}
 
   defp amount(value) do
-    case Money.parse(value) do
+    case Money.parse_whole(value) do
       {:ok, minor} -> {minor, nil}
-      _ -> {nil, "debe ser un importe positivo exacto con un máximo de dos decimales"}
+      _ -> {nil, "debe ser un importe positivo de chapitas enteras, sin fracciones"}
     end
   end
 

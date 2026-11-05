@@ -106,3 +106,122 @@ Retain current plus at most two actual known-good previous images and one pendin
 Any running/foreign reference blocks image deletion. Only stopped app containers in this exact staging project without persistent mounts can be removed. Database/gateway containers and volumes/data/certificates/backups are excluded. There is no blanket prune, force-delete, recursive filesystem cleanup or VPS build cache. Existing rotating logs and CPU/RAM limits stay unchanged. Operator interruption can leave one bounded unrecorded loaded candidate or stale atomic metadata candidate; re-inventory exact IDs before retry/explicit cleanup. Never infer successful activation from incomplete state.
 
 Leave app/DB stopped when unused; keep protected gateway and latest backup. Before T19 restore normal owner-MFA policy to 2 rooms × 12 players, entry 1000, provisional fee 1500 bps, canonical rules. After T17 fixtures are terminal/clean, start a fresh VM with fresh benchmark run UUID on the same final image and verify its active collector window/two empty match slots before admissions. Do not consume/reset T19's bounded cohort during T17 or change production-equivalent caps.
+
+## Snake forward expansion (spec46)
+
+The original format-four family admits `spec46_snake_forward_v1`. It retains the spec27 policy
+boundary and strengthens the source floor to accepted main
+`fca48744c6aab723843178d94300b40856eb6285`. The base is the exact final spec27
+22-migration schema; additions010000–050000 are filename/content pinned in
+`SPEC46_FORWARD`, producing the exact27-migration schema. Changed old migrations,
+unrelated additions, prefix holes and unknown versions remain inadmissible.
+
+The sole cutover predecessor is final spec27 source59023d5, with the exact
+source/image/config/schema/archive tuple pinned in the operator. The earlier
+three spec27 historical tuples remain retention-only. Installing this contract
+immediately denies all predecessor start/image/rollback/restore execution. An
+already-running exact predecessor can still be inspected and stopped under the
+original closed row1 admission gate; it is never restarted after expansion.
+Preserve state.json, known-good history, all keys and owner/MFA facts.
+
+Use `compatibility.py --spec46-forward --floor
+fca48744c6aab723843178d94300b40856eb6285` with the same complete actual-image
+report shape and checks as format three, with the exact `SPEC46_FORWARD`
+transition and artifact identities. Every new/repair image needs its own
+predecessor→target rehearsal. The two-to-four artifact bound, archive validation,
+restricted database role, held drain gate, partial-forward retry, guarded abort
+and explicit stopped/unknown failure phases are unchanged. A known-good target
+requires the full27 versions before restart; only an unconfirmed selected target
+may resume the exact22 base plus an ordered prefix of the five additions.
+
+`SNAKE_STAGING_ENABLED=true` is a separate default-off staging-only capability
+for the fixed assembled snake. It does not enable the runtime, master gate,
+selected child competition mode or Práctica. Production stays dormant even if the
+flag is copied. Development food/clock initializers remain test-only; use real
+clock/input for immutable staging-image evidence. Complete local rehearsal with
+`SPEC46_LOCAL_REHEARSAL=1 node deployment/acceptance/spec46-local.mjs
+ACTUAL_TARGET_MANIFEST.json PRIVATE_REDACTED_REPORT.json`; it creates only owned
+synthetic fake-mail containers, loopback HTTPS and an ephemeral database, and
+cleans only its labelled resources. This local operation is not target admission,
+release/deployment permission,12-player capacity evidence or cash activation.
+
+## Combined Snake and administrator amendment
+
+`SPEC46_ADMIN_FORWARD` is a second exact format-four family,
+`spec46_snake_admin_forward_v1`. It preserves the original22-migration base,
+original five Snake migration hashes, immutable spec46 review floor and all
+four historical tuples. It additionally pins only
+`20261104010000_allow_multiple_administrators.exs` SHA256
+`6880223cdb7cd9a2f604b348c9c254c44bea5aa441f49b9ef2b9e4e5732b13a6`,
+producing exact28-migration schema
+`448bf53fed87cda32e2a8ff6028a23a727928f5bee63b7650c28128c3ecc4ee1`.
+The original `--spec46-forward` continues to admit only the original27 family;
+use mutually exclusive `--spec46-admin-forward` for this combined candidate.
+Unknown transitions, changed migrations and cross-family schemas fail closed.
+Historical binaries remain retention-only even before migration; partial
+recovery allows only the exact22 base plus an ordered prefix of these six
+additions. Known-good startup requires the entire28-migration schema.
+
+Build a new immutable combined artifact and perform its own actual predecessor
+preservation rehearsal before admission. Original990/f9 receipts do not identify
+this new image. Run the explicit local combined mode with private paths:
+
+```sh
+SPEC46_LOCAL_REHEARSAL=1 node deployment/acceptance/spec46-local.mjs \
+  --spec46-admin-forward ACTUAL_COMBINED_MANIFEST.json PRIVATE_REHEARSAL.json
+```
+
+This mode keeps the old account/MFA/financial replay and game checks, adds a
+separate staging technical administrator through bounded private stdin and
+ordinary terms/TOTP, proves idempotent owner/agent preservation and restart,
+then removes only the labelled local agent and normal owned fixtures. It never
+removes the persistent target agent. Follow [the staging-agent contract](../../docs/agents/staging-agent.md)
+for target configuration and persistent private credentials. Install the new
+operator and exact admitted contract together under the existing release lock;
+all prior drain, backup, identity, resource and target-verification requirements
+remain in force. Admission itself does not execute compatibility tests.
+
+## Steering0.2 current28 → new29 admission
+
+`--spec46-steering-forward` selects the separate exact `SPEC46_STEERING_FORWARD`
+family. It pins current source `7a9642fd0caa9e2b5b0253f0f916e2641621b55a`, its
+image/config/archive tuple and its full28-migration base. The sole addition is
+`20261104020000_allow_snake_steering_offers.exs`, SHA256
+`7f0f83ddc316261cd9981351ab7b9a788fbf26a832ad5e250ca3ad8e8aa84b66`, producing
+schema29 `95e0515fb8dd28959b7247a907623cdbec59c68051fd896893f8f92837a5107e`.
+The immutable source floor remains `fca48744c6aab723843178d94300b40856eb6285`.
+All earlier family objects/selectors and historical tuples retain their original
+identities. Historical artifacts cannot execute; no28 binary runs against29.
+
+Admission still requires a separately measured actual7a/schema28→candidate29
+preservation report bound to both immutable artifacts and all existing forward
+checks. Source tests and historical990/f9/7a receipts do not provide that proof.
+Two-to-four-artifact admission, exact retained history, role/schema checks,
+archive/storage limits, drain/backup/time bounds and one-way recovery remain.
+
+The currently unconfirmed7a selection may import an independently admitted29
+candidate only after guarded stop establishes `stopped` or
+`stopped_forward_failure`, the exact pinned predecessor identity remains selected,
+no app is running, both admissions are closed, and the held financial drain guard
+observes exactly the28 versions. Import does not confirm7a. Activation retains it
+as unconfirmed retirement metadata. Other historical/unconfirmed selections,
+partial/extra schemas and active/unknown phases retain their existing refusals.
+A selected unconfirmed29 image may recover only from exact28 or exact29; normal
+known-good29 restarts require all29 versions.
+
+```sh
+SPEC46_LOCAL_REHEARSAL=1 node deployment/acceptance/spec46-local.mjs \
+  --spec46-steering-forward ACTUAL_NEW_MANIFEST.json PRIVATE_REHEARSAL.json
+```
+
+This new local mode genuinely seeds fractional historical operations on the
+exact590/schema22 image, upgrades and starts actual7a/schema28, and only then
+captures the admission preservation baseline. It completes ordinary owner and
+independent-agent password/terms/TOTP, a real saved0.1 match, and retained sessions
+before the actual28→29 transition. It verifies exact whole/fractional replay,
+history, a real30-second0.2 match, Práctica, same-image restart, and owned cleanup.
+Its owned mode0700 incident bind belongs to service10002:10002 and survives both
+same-container restart and container replacement. A synthetic storage sentinel
+is identified as such; live checks use bounded read-only `Journal.read/1`.
+`SPEC46_FULL_BASELINE=1` additionally runs the unchanged real N12/300-second game
+and360-second host capture. Target acceptance remains a separate required check.

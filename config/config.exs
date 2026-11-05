@@ -62,6 +62,11 @@ config :juegamuchachon, Juegamuchachon.Mailer, adapter: Swoosh.Adapters.Local
 # Configure esbuild (the version is required)
 config :esbuild,
   version: "0.25.4",
+  snake_practice: [
+    args:
+      ~w(js/snake/practice_worker.ts --bundle --target=es2022 --outfile=../priv/practice/snake-worker.js),
+    cd: Path.expand("../assets", __DIR__)
+  ],
   juegamuchachon: [
     args:
       ~w(js/app.js --bundle --target=es2022 --outdir=../priv/static/assets/js --external:/fonts/* --external:/images/* --alias:@=.),
@@ -97,7 +102,8 @@ config :phoenix, :filter_parameters, [
   "code",
   "recovery",
   "session",
-  "_csrf"
+  "_csrf",
+  "context"
 ]
 
 # Import environment specific config. This must remain at the bottom

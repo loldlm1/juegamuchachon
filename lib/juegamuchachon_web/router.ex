@@ -52,6 +52,7 @@ defmodule JuegamuchachonWeb.Router do
     get "/salas/configuracion", AdminRoomSettingsController, :edit
     post "/salas/configuracion", AdminRoomSettingsController, :update
     post "/salas/disponibilidad", AdminRoomSettingsController, :modes
+    post "/salas/mantenimiento", AdminRoomSettingsController, :admission
   end
 
   scope "/", JuegamuchachonWeb do
@@ -60,6 +61,7 @@ defmodule JuegamuchachonWeb.Router do
     get "/", PageController, :home
     get "/health", HealthController, :show
     get "/terminos", PageController, :terms
+    post "/juegos/incidencias", GameDiagnosticController, :create
     post "/juegos/:slug/:mode", PageController, :launch
   end
 
@@ -107,6 +109,8 @@ defmodule JuegamuchachonWeb.Router do
 
   scope "/", JuegamuchachonWeb do
     pipe_through [:browser, :rooms_integration, :require_authenticated_user]
+    get "/practica/serpientes", PracticeController, :snake
+    get "/practica/serpientes/worker.js", PracticeController, :snake_worker
     get "/practica/integracion", PracticeController, :show
     get "/practica/integracion/worker.js", PracticeController, :worker
   end

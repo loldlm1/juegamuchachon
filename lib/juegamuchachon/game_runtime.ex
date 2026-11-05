@@ -1,16 +1,17 @@
 defmodule Juegamuchachon.GameRuntime do
-  @moduledoc "Opt-in private authoritative runtime. Clients never create or resume a Partida."
+  @moduledoc "Opt-in authoritative runtime for allowlisted games. Clients never create or resume a Partida."
   alias Juegamuchachon.{Games, GameRuntime}
 
   def enabled?,
     do:
-      Juegamuchachon.Games.InternalFixture.enabled?() and
+      Games.Integration.enabled?() and
         Application.get_env(:juegamuchachon, :game_runtime_enabled, false)
 
   def boot_id, do: if(enabled?(), do: :persistent_term.get({__MODULE__, :boot}, nil))
 
   def birth(room) do
     with boot when not is_nil(boot) <- boot_id(),
+         true <- Games.Integration.enabled?(room),
          {:ok, contract} <- Games.Contracts.freeze(room) do
       %{runtime_boot_id: boot, contract: contract}
     else
@@ -58,42 +59,110 @@ defmodule Juegamuchachon.GameRuntime do
   def view(identity, id) do
     with {:ok, match} <- Games.authorize(identity, id) do
       case {match.status, pid(id)} do
-        {"running", pid} when is_pid(pid) ->
-          call(pid, :snapshot)
-
-        {"pending_settlement", _} ->
-          {:ok, %{"status" => "pending_settlement", "outcome" => match.outcome}}
-
-        {"settled", _} ->
-          {:ok,
-           %{
-             "status" => "settled",
-             "outcome" => match.outcome,
-             "receipt" => Juegamuchachon.Settlements.owner_receipt(match, identity.user_id)
-           }}
-
-        {"refunded", _} ->
-          {:ok,
-           %{
-             "status" => "refunded",
-             "receipt" => Juegamuchachon.Settlements.owner_receipt(match, identity.user_id)
-           }}
-
-        _ ->
-          {:ok, %{"status" => "interrupted"}}
+        {"running", pid} when is_pid(pid) -> runtime_read(identity, id, pid, :snapshot)
+        {"running", nil} -> terminal_read(identity, id, {:ok, %{"status" => "interrupted"}})
+        _ -> saved_view(match, identity)
       end
     end
   end
 
-  def subscribe(identity, id, owner) do
+  # A finite tick can save its outcome and stop while an authorized read waits
+  # behind it. Reauthorize once and read the durable decision; never relaunch or
+  # reinterpret a still-running match as a valid outcome.
+  defp runtime_read(identity, id, pid, message) do
+    case call(pid, message) do
+      {:error, :unavailable} ->
+        terminal_read(identity, id)
+
+      reply ->
+        reply
+    end
+  end
+
+  defp terminal_read(identity, id, running_reply \\ {:error, :unavailable}) do
     with {:ok, match} <- Games.authorize(identity, id),
+         true <- match.status != "running" do
+      saved_view(match, identity)
+    else
+      false -> running_reply
+      error -> error
+    end
+  end
+
+  defp saved_view(%{status: "pending_settlement"} = match, _identity),
+    do: {:ok, %{"status" => "pending_settlement", "outcome" => match.outcome}}
+
+  defp saved_view(%{status: "settled"} = match, identity),
+    do:
+      {:ok,
+       %{
+         "status" => "settled",
+         "outcome" => match.outcome,
+         "receipt" => Juegamuchachon.Settlements.owner_receipt(match, identity.user_id)
+       }}
+
+  defp saved_view(%{status: "refunded"} = match, identity),
+    do:
+      {:ok,
+       %{
+         "status" => "refunded",
+         "receipt" => Juegamuchachon.Settlements.owner_receipt(match, identity.user_id)
+       }}
+
+  defp saved_view(_match, _identity), do: {:ok, %{"status" => "interrupted"}}
+
+  def subscribe(identity, id, owner, diagnostic \\ nil) do
+    started = System.monotonic_time(:millisecond)
+    Juegamuchachon.Diagnostics.record(diagnostic, "authorize_start")
+
+    with {:ok, match} <- Games.authorize(identity, id),
+         _ <-
+           Juegamuchachon.Diagnostics.record(
+             Juegamuchachon.Diagnostics.match_context(match, diagnostic && diagnostic[:run_id])
+             |> Map.merge(Map.take(diagnostic || %{}, [:connection_id, :socket_id])),
+             "authorized",
+             %{duration_ms: max(System.monotonic_time(:millisecond) - started, 0)}
+           ),
          "running" <- match.status,
          pid when is_pid(pid) <- pid(id) do
-      call(pid, {:subscribe, identity.user_id, owner})
+      context =
+        Juegamuchachon.Diagnostics.match_context(match, diagnostic && diagnostic[:run_id])
+        |> Map.merge(Map.take(diagnostic || %{}, [:connection_id, :socket_id]))
+
+      Juegamuchachon.Diagnostics.record(context, "subscribe_start")
+      call_started = System.monotonic_time(:millisecond)
+      result = runtime_read(identity, id, pid, {:subscribe, identity.user_id, owner})
+      phase = if match?({:ok, _}, result), do: "subscribed", else: "subscribe_failed"
+
+      Juegamuchachon.Diagnostics.record(context, phase, %{
+        duration_ms: max(System.monotonic_time(:millisecond) - call_started, 0)
+      })
+
+      case result do
+        {:ok, state} when not is_nil(diagnostic) ->
+          {:ok,
+           Map.put(
+             state,
+             "diagnostic",
+             Map.new(context, fn {key, value} -> {Atom.to_string(key), value} end)
+           )}
+
+        _ ->
+          result
+      end
     else
-      "pending_settlement" -> view(identity, id)
-      {:error, _} = error -> error
-      _ -> view(identity, id)
+      "pending_settlement" ->
+        view(identity, id)
+
+      {:error, _} = error ->
+        Juegamuchachon.Diagnostics.record(diagnostic, "authorization_rejected", %{
+          reason: "rejected"
+        })
+
+        error
+
+      _ ->
+        view(identity, id)
     end
   end
 

@@ -12,10 +12,20 @@ Use the default five triage labels: `needs-triage`, `needs-info`, `ready-for-age
 
 Use a single-context layout with root `GLOSSARY.md` and `docs/adr/`. See `docs/agents/domain.md`.
 
+### Game integration standard
+
+For every new game or game update, follow `docs/agents/games.md`: independent game versions, preserved match conditions and reuse of the platform's game/financial boundaries. Implement shared support incrementally from actual game needs.
+
 ### Execution records
 
-Keep one committed execution record per specification in `docs/work/spec-<number>.md`, with ticket evidence linked from that record. Reconcile its scope, original review baseline, Git/PR state and validation before resuming work. Current QA improvement execution: `docs/work/spec-27.md`.
+Keep one committed execution record per specification in `docs/work/spec-<number>.md`, with ticket evidence linked from that record. Reconcile its scope, original review baseline, Git/PR state and validation before resuming work. Current snake primitive execution: `docs/work/spec-46.md`. Prior QA improvement execution: `docs/work/spec-27.md`.
 
 ### Operator credential defaults
 
 Use a private, readable local `.envrc` as the allowlisted default source for owner and SMTP provisioning through `deployment/configure-defaults.py`; explicit selected-environment overrides take precedence. Follow `deployment/staging/README.md`. Never execute or deploy the raw file, expose its values, reset an existing owner's password/MFA, or infer permission to enable SMTP or production from credential presence. Missing local defaults preserve protected deployed configuration; malformed partial input fails safely. Database, signing and MFA encryption keys retain their separate provisioning.
+
+### Persistent staging agent
+
+Use the dedicated staging administrator `staging-agent@juegamuchachon.invalid` / `staging_agent` for authorized future staging work. Its password, Authenticator and recovery material belong only in the current operator's private `$CODEX_HOME/credentials/juegamuchachon/staging-agent.json` (fallback `$HOME/.codex/credentials/juegamuchachon/staging-agent.json`), outside Git. Follow [docs/agents/staging-agent.md](docs/agents/staging-agent.md) for provisioning, ordinary MFA login and serialized browser operations. Never expose credentials or use/reset the owner's identity.
+
+On this operator host, `/home/loldlm/.codex` is itself Git tracked. Use the explicit existing helper `statePath` `/home/loldlm/.local/state/juegamuchachon/staging-agent.json` instead; its parent is current-user0700 outside every Git checkout and the profile remains0600. The separate owner-approved `amigo01`–`amigo12` player QA cohort has private ownership/login material beside it, never administrator credentials. Preserve that human-QA cohort until separately requested cleanup; measured acceptance cohorts are separate.

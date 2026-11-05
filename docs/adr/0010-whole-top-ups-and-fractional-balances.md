@@ -1,0 +1,3 @@
+# Whole-number top-ups and entries with exact fractional balances
+
+The owner selected positive whole-chapita amounts for new player-requested recargas and newly configured game entradas, while retaining exact hundredths for balances, prizes, commissions, refunds and withdrawals. Withdrawals accept both whole amounts and amounts with up to two decimals; fractional funding/entry inputs must be rejected rather than silently rounded, and historical transactions and already offered room conditions keep their original values. This refines input policy without changing the chapita's precision or the separate cash-activation boundary in [ADR 0007](0007-test-and-purchased-chapitas.md).

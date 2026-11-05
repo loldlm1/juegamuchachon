@@ -35,9 +35,15 @@ def run(args):
     return result.stdout.decode()
 
 
-def container(service):
-    ids = run(["docker", "ps", "-q", "--filter", "label=com.docker.compose.project=juegamuchachon-staging",
-               "--filter", "label=com.docker.compose.service=" + service]).split()
+def container(service, task=None):
+    if task:
+        if not re.fullmatch(r"jm-spec46-[a-f0-9]{8}", task):
+            raise ValueError("local_task_scope")
+        ids = run(["docker", "ps", "-q", "--filter", "label=io.juegamuchachon.rehearsal=" + task,
+                   "--filter", "name=^/" + task + "-" + service + "$"]).split()
+    else:
+        ids = run(["docker", "ps", "-q", "--filter", "label=com.docker.compose.project=juegamuchachon-staging",
+                   "--filter", "label=com.docker.compose.service=" + service]).split()
     if len(ids) != 1 or not re.fullmatch(r"[a-f0-9]{12}", ids[0]):
         raise ValueError("one_staging_service_required")
     template = ('{"id":"{{.Id}}","loaded_image_id":"{{.Image}}","pid":{{.State.Pid}},'
@@ -68,8 +74,8 @@ def sample_container(info):
     return result
 
 
-def remote(seconds, run_id):
-    services = {name: container(name) for name in ["app", "db", "gateway"]}
+def remote(seconds, run_id, task=None):
+    services = {name: container(name, task) for name in ["app", "db", "gateway"]}
     expected = {"app": (536870912, 1000000000), "db": (402653184, 500000000), "gateway": (100663296, 250000000)}
     for name, info in services.items():
         if (info["memory_limit_bytes"], info["nano_cpus"]) != expected[name]:
@@ -106,16 +112,32 @@ def remote(seconds, run_id):
         time.sleep(max(0, 2 - (time.monotonic() - started)))
 
 
+def capture_seconds(value):
+    if type(value) is not int or not 1 <= value <= 360:
+        raise ValueError("bounded_capture_seconds")
+    return value
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--remote", action="store_true")
     parser.add_argument("--seconds", type=int, default=240)
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--output")
+    parser.add_argument("--identity-file")
+    parser.add_argument("--local-task")
     args = parser.parse_args()
-    if not 1 <= args.seconds <= 300 or not re.fullmatch(r"[a-f0-9-]{36}", args.run_id):
+    capture_seconds(args.seconds)
+    if not re.fullmatch(r"[a-f0-9-]{36}", args.run_id):
         raise SystemExit("Invalid bounded capture parameters")
-    if args.remote:
+    if args.local_task:
+        if os.environ.get("SPEC46_LOCAL_REHEARSAL") != "1" or args.remote or not args.output:
+            raise ValueError("explicit_local_capture_required")
+        descriptor = os.open(args.output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(descriptor, "w") as output:
+            sys.stdout = output
+            remote(args.seconds, args.run_id, args.local_task)
+    elif args.remote:
         remote(args.seconds, args.run_id)
     else:
         if not args.output:
@@ -123,7 +145,13 @@ def main():
         descriptor = os.open(args.output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(descriptor, "w") as output:
             command = f"python3 - --remote --seconds {args.seconds} --run-id {args.run_id}"
-            result = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ForwardAgent=no", "root@82.39.186.45", command],
+            identity = []
+            if args.identity_file:
+                key = Path(args.identity_file).resolve(strict=True)
+                if not key.is_file() or key.stat().st_mode & 0o077:
+                    raise ValueError("private_identity_required")
+                identity = ["-i", str(key), "-o", "IdentitiesOnly=yes"]
+            result = subprocess.run(["ssh", *identity, "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ForwardAgent=no", "root@82.39.186.45", command],
                                     input=Path(__file__).read_bytes(), stdout=output, stderr=subprocess.PIPE, timeout=args.seconds + 30)
             if result.returncode:
                 raise SystemExit("Staging sampler failed; raw remote errors were not exported")

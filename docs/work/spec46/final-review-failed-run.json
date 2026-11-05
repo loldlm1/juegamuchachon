@@ -1,0 +1,1499 @@
+{
+  "kind": "retained_failed_final_review_local_run",
+  "helper_revision": "6d08ad5dd154446a2c824984bbbe012f88d6c653",
+  "image_source": "990b8b202c27c5f95e7f3ff081d757fe41a610d8",
+  "run_id": "df88ef78-ebd7-430e-a3d8-b6c1e3712db0",
+  "game_run_id": "af63a980-85f0-430a-b78f-bb6ad3ce9e70",
+  "elapsed_seconds": 708.56,
+  "exit_code": 1,
+  "ok": false,
+  "error": "attributable_visible_response_on_both_renderers_required",
+  "desktop_no_attempt_cause": "UNPROVEN by old receipt; strict readiness/event ordering race reproduced separately",
+  "rendered_clients": [
+    {
+      "index": 0,
+      "response": {
+        "unavailable": true,
+        "attempts": 0,
+        "samples": 0,
+        "expired": 0,
+        "cancelled": 0,
+        "readbacks": 0,
+        "readback_errors": 0,
+        "readback_cpu_ms": 0,
+        "readback_max_ms": 0,
+        "pending": 0,
+        "caps": {
+          "events": 64,
+          "samples": 16,
+          "readbacks": 256,
+          "lifetime_ms": 5000
+        },
+        "qualification": "ordinary boost-on event; prior accepted and actually drawn false; matching topic/ref/sequence ACK; later own paid boost state without death/protection; actual own halo stroke and >=3 changed halo-color pixels on visible unobscured canvas; same browser clock; first observed JavaScript draw completion stamped before validation readback, not physical presentation; observer baseline readback and small Canvas classification wrappers can delay ordinary input/draw, and readback work is reported separately"
+      },
+      "response_histogram": {
+        "count": 0,
+        "mean_ms": null,
+        "max_ms": null,
+        "p95_upper_ms": null,
+        "bucket_upper_ms": [
+          0.05,
+          0.1,
+          0.25,
+          0.5,
+          1,
+          2,
+          5,
+          10,
+          20,
+          50,
+          100,
+          200,
+          500,
+          1000,
+          2000,
+          5000,
+          10000,
+          60000,
+          null
+        ],
+        "bucket_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "accepted_inputs": 334,
+      "activity": {
+        "score_gain_observations": 42,
+        "observed_net_score_gain": 45,
+        "prepaid_boost_observations": 19,
+        "boost_spend_observations": 14,
+        "observed_boost_score_decrease": 16,
+        "max_collision_loss": 7,
+        "max_collision_drop": 3,
+        "death_increments": 13,
+        "protection_observations": 138,
+        "collision_loss_observations": 11,
+        "collision_food_observations": 1251,
+        "max_score": 9,
+        "first_elapsed_ms": 3827,
+        "last_elapsed_ms": 299440
+      }
+    },
+    {
+      "index": 1,
+      "response": {
+        "unavailable": false,
+        "attempts": 1,
+        "samples": 1,
+        "expired": 0,
+        "cancelled": 0,
+        "readbacks": 2,
+        "readback_errors": 0,
+        "readback_cpu_ms": 11.400000002235174,
+        "readback_max_ms": 6.100000001490116,
+        "pending": 0,
+        "caps": {
+          "events": 64,
+          "samples": 16,
+          "readbacks": 256,
+          "lifetime_ms": 5000
+        },
+        "qualification": "ordinary boost-on event; prior accepted and actually drawn false; matching topic/ref/sequence ACK; later own paid boost state without death/protection; actual own halo stroke and >=3 changed halo-color pixels on visible unobscured canvas; same browser clock; first observed JavaScript draw completion stamped before validation readback, not physical presentation; observer baseline readback and small Canvas classification wrappers can delay ordinary input/draw, and readback work is reported separately"
+      },
+      "response_histogram": {
+        "count": 1,
+        "mean_ms": 2750.699999999255,
+        "max_ms": 2750.699999999255,
+        "p95_upper_ms": 5000,
+        "bucket_upper_ms": [
+          0.05,
+          0.1,
+          0.25,
+          0.5,
+          1,
+          2,
+          5,
+          10,
+          20,
+          50,
+          100,
+          200,
+          500,
+          1000,
+          2000,
+          5000,
+          10000,
+          60000,
+          null
+        ],
+        "bucket_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "accepted_inputs": 279,
+      "activity": {
+        "score_gain_observations": 21,
+        "observed_net_score_gain": 22,
+        "prepaid_boost_observations": 21,
+        "boost_spend_observations": 12,
+        "observed_boost_score_decrease": 12,
+        "max_collision_loss": 3,
+        "max_collision_drop": 1,
+        "death_increments": 15,
+        "protection_observations": 153,
+        "collision_loss_observations": 6,
+        "collision_food_observations": 1296,
+        "max_score": 3,
+        "first_elapsed_ms": 4140,
+        "last_elapsed_ms": 299681
+      }
+    }
+  ],
+  "activity": {
+    "samples": 114,
+    "full_fresh_samples": 62,
+    "sample_interval_ms": 2000,
+    "freshness_ms": 1000,
+    "max_accepted_input_gap_ms": 3574.5,
+    "max_terminal_input_gap_ms": 1042.300000000745,
+    "active_span_min_ms": 290957.3999999985,
+    "qualification": "each player active input span>=285s after disclosed attachment; no accepted-input gap>5s; timestamped2s freshness/deltas retained; no FPS/latency target"
+  },
+  "all_transport_errors_zero": true,
+  "original_receipt_scoped_cleanup": false,
+  "subsequent_guarded_scoped_cleanup": {
+    "failed_overall_run_remains_failed": true,
+    "task": "jm-spec46-df88ef78",
+    "run_id": "af63a980-85f0-430a-b78f-bb6ad3ce9e70",
+    "pre": {
+      "users": 15,
+      "waiting": 0,
+      "nonterminal": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "independent_terminal_financial_readback": {
+      "ok": true,
+      "contract": {
+        "game_release": "0.1.0",
+        "spawn_radius": 150,
+        "natural_per_player": 20,
+        "speed_per_second": 90,
+        "starter_length": 48,
+        "rules_version": "snake-configured-contact-rules-v1",
+        "camera": "own-follow-880",
+        "duration_ms": 300000,
+        "contact_version": "swept-head-body-v1",
+        "length_per_point": 4,
+        "fee_version": "snake-adaptive-fee-v1",
+        "entry_minor": 10000,
+        "collision_version": "boundary-retention-v1",
+        "payout_version": "snake-adaptive-v1",
+        "boost_speed_per_second": 150,
+        "boost_cost_mass": 1,
+        "adapter": "snake-configured-contact-v1",
+        "arena_scale": "area-per-starting-player-v1",
+        "max_players": 12,
+        "precision_minor": 100,
+        "min_players": 2,
+        "fee_basis_points": 1500,
+        "return_grid_step": 18,
+        "food_radius": 3,
+        "natural_per_player_second": 1,
+        "protection_ms": 2000,
+        "contact_radius": 14,
+        "game_key": "snake-primitive",
+        "tie_order": "saved-user-id-ascending-v1",
+        "head_contact_radius": 16,
+        "snapshot_ms": 100,
+        "head_radius": 8,
+        "arena_radius": 400,
+        "turn_milliradians_per_second": 3000,
+        "return_sample_step": 4.5,
+        "boost_quantum_ms": 250,
+        "tick_ms": 50
+      },
+      "outcome": {
+        "elapsed_ms": 300000,
+        "payout_version": "snake-adaptive-v1",
+        "players": [
+          {
+            "rank": 1,
+            "score": 6,
+            "user_id": 8
+          },
+          {
+            "rank": 2,
+            "score": 4,
+            "user_id": 14
+          },
+          {
+            "rank": 2,
+            "score": 4,
+            "user_id": 15
+          },
+          {
+            "rank": 4,
+            "score": 2,
+            "user_id": 4
+          },
+          {
+            "rank": 5,
+            "score": 1,
+            "user_id": 12
+          },
+          {
+            "rank": 6,
+            "score": 0,
+            "user_id": 5
+          },
+          {
+            "rank": 6,
+            "score": 0,
+            "user_id": 6
+          },
+          {
+            "rank": 6,
+            "score": 0,
+            "user_id": 7
+          },
+          {
+            "rank": 6,
+            "score": 0,
+            "user_id": 9
+          },
+          {
+            "rank": 6,
+            "score": 0,
+            "user_id": 10
+          },
+          {
+            "rank": 6,
+            "score": 0,
+            "user_id": 11
+          },
+          {
+            "rank": 6,
+            "score": 0,
+            "user_id": 13
+          }
+        ],
+        "rules_version": "snake-configured-contact-rules-v1",
+        "version": 1
+      },
+      "commits": 12,
+      "house_minor": 18000,
+      "incoming_minor": 0,
+      "players": [
+        {
+          "user_id": 4,
+          "available_minor": 11100,
+          "net_minor": 1100,
+          "prize_minor": 11100,
+          "join_operation_id": "3f1e96e5-a477-472c-a02a-c0adc6967312",
+          "commit_operation_id": "8c13160c-f87a-4719-be27-80c2f899c4ce",
+          "settlement_operation_id": "065b4c54-ec8d-4987-90bc-b5693448c533"
+        },
+        {
+          "user_id": 5,
+          "available_minor": 6186,
+          "net_minor": -3814,
+          "prize_minor": 6186,
+          "join_operation_id": "152274ff-a65d-40c9-98f4-ef18bf7c07a9",
+          "commit_operation_id": "f1ee7db6-a432-429c-8e6e-b1651706559d",
+          "settlement_operation_id": "5ab7e75e-c4ed-4acb-a925-c2b929ff7ab5"
+        },
+        {
+          "user_id": 6,
+          "available_minor": 6186,
+          "net_minor": -3814,
+          "prize_minor": 6186,
+          "join_operation_id": "4ff8dce4-f224-4ed9-ae3b-a049b3759c92",
+          "commit_operation_id": "9f71c843-f6bd-4631-8a0a-f468b98035ab",
+          "settlement_operation_id": "fe6a6e15-647e-45f4-94ed-b1cb2239305d"
+        },
+        {
+          "user_id": 7,
+          "available_minor": 6186,
+          "net_minor": -3814,
+          "prize_minor": 6186,
+          "join_operation_id": "c08005c5-2c99-43ad-bf53-672515194d92",
+          "commit_operation_id": "78dccb30-ccc0-4c65-a898-a02158ce6beb",
+          "settlement_operation_id": "c84ef79f-9f8c-4627-9a3d-3dcf2bf1be3e"
+        },
+        {
+          "user_id": 8,
+          "available_minor": 13000,
+          "net_minor": 3000,
+          "prize_minor": 13000,
+          "join_operation_id": "dc54294b-51ff-4be9-bb58-bd205d8d362f",
+          "commit_operation_id": "7118afb7-088c-4c4b-81bb-5ac81084e5bd",
+          "settlement_operation_id": "e60cb00c-d45f-47db-85cb-5d4382e745ab"
+        },
+        {
+          "user_id": 9,
+          "available_minor": 6186,
+          "net_minor": -3814,
+          "prize_minor": 6186,
+          "join_operation_id": "4742b375-be13-4c58-9809-191be23ffdac",
+          "commit_operation_id": "3eb72e5d-9b37-422e-ba0d-cb487319bde6",
+          "settlement_operation_id": "88a100bb-ee33-4930-bf61-ad2997daf46f"
+        },
+        {
+          "user_id": 10,
+          "available_minor": 6186,
+          "net_minor": -3814,
+          "prize_minor": 6186,
+          "join_operation_id": "fcd1339c-81b6-47f8-bc00-2f97cfdc60aa",
+          "commit_operation_id": "aa08053c-92e9-4549-8722-f85ed3da133b",
+          "settlement_operation_id": "fe3bbae1-4a3b-4f2d-9581-39d68df31b64"
+        },
+        {
+          "user_id": 11,
+          "available_minor": 6185,
+          "net_minor": -3815,
+          "prize_minor": 6185,
+          "join_operation_id": "bf0302f3-2b15-408a-b15e-ecf3401a3b8d",
+          "commit_operation_id": "58158ffa-c3e4-4dee-b336-b7bc328bd88a",
+          "settlement_operation_id": "45606f59-bfd9-4c22-8c1f-db3ab6a1b57c"
+        },
+        {
+          "user_id": 12,
+          "available_minor": 10300,
+          "net_minor": 300,
+          "prize_minor": 10300,
+          "join_operation_id": "73805a58-464c-438c-bc13-e8d3d6579ac2",
+          "commit_operation_id": "19968ea0-39b9-4b6d-982e-11498f31f7b2",
+          "settlement_operation_id": "715c60a0-58d8-4cd9-a179-3b2205d8c1c4"
+        },
+        {
+          "user_id": 13,
+          "available_minor": 6185,
+          "net_minor": -3815,
+          "prize_minor": 6185,
+          "join_operation_id": "cd7786fb-5710-44af-aa4f-2bc2d971a6d1",
+          "commit_operation_id": "bd6befa5-ae66-443b-91ab-6abaae7e5028",
+          "settlement_operation_id": "d290ffb8-f4c2-462a-9607-0e8c59f15366"
+        },
+        {
+          "user_id": 14,
+          "available_minor": 12150,
+          "net_minor": 2150,
+          "prize_minor": 12150,
+          "join_operation_id": "faefb5ec-e46d-4641-ad8a-d4c8082ee1d1",
+          "commit_operation_id": "3b27e0d7-4e46-4a92-b278-6298d7c3e0be",
+          "settlement_operation_id": "e3a9def3-dba5-4791-86d1-f105d27a4a68"
+        },
+        {
+          "user_id": 15,
+          "available_minor": 12150,
+          "net_minor": 2150,
+          "prize_minor": 12150,
+          "join_operation_id": "d9736d3d-d866-4074-b03e-078988f5515a",
+          "commit_operation_id": "d2250826-9a64-48e0-88ae-3e472513b19c",
+          "settlement_operation_id": "4047ede8-23e7-48bd-b50b-dd411f946ef5"
+        }
+      ],
+      "pot_minor": 0,
+      "reserved_minor": 0,
+      "settlements": 12,
+      "match_id": "fb1ca355-5e5d-45e6-9f1d-8bc92352a0b9",
+      "gross_minor": 120000,
+      "operation_ids": [
+        "065b4c54-ec8d-4987-90bc-b5693448c533",
+        "0c585646-5a16-4738-8c01-47f495c3bb9d",
+        "152274ff-a65d-40c9-98f4-ef18bf7c07a9",
+        "19968ea0-39b9-4b6d-982e-11498f31f7b2",
+        "3b27e0d7-4e46-4a92-b278-6298d7c3e0be",
+        "3c12c3e7-e1b9-41a4-8a76-e34e2552612e",
+        "3eb72e5d-9b37-422e-ba0d-cb487319bde6",
+        "3f1e96e5-a477-472c-a02a-c0adc6967312",
+        "4047ede8-23e7-48bd-b50b-dd411f946ef5",
+        "45606f59-bfd9-4c22-8c1f-db3ab6a1b57c",
+        "4742b375-be13-4c58-9809-191be23ffdac",
+        "4ff8dce4-f224-4ed9-ae3b-a049b3759c92",
+        "58158ffa-c3e4-4dee-b336-b7bc328bd88a",
+        "5ab7e75e-c4ed-4acb-a925-c2b929ff7ab5",
+        "5ee44b89-d02b-4f93-9247-b1251168c0de",
+        "660fa382-3eeb-4dfe-bd29-16b4c9f4b91f",
+        "69af7253-c1fb-45a3-b811-62288ef690f6",
+        "7118afb7-088c-4c4b-81bb-5ac81084e5bd",
+        "715c60a0-58d8-4cd9-a179-3b2205d8c1c4",
+        "73805a58-464c-438c-bc13-e8d3d6579ac2",
+        "78dccb30-ccc0-4c65-a898-a02158ce6beb",
+        "870f711b-a4c8-41fd-87b4-eba4a9a1afc3",
+        "88a100bb-ee33-4930-bf61-ad2997daf46f",
+        "8c13160c-f87a-4719-be27-80c2f899c4ce",
+        "9f71c843-f6bd-4631-8a0a-f468b98035ab",
+        "aa08053c-92e9-4549-8722-f85ed3da133b",
+        "bd6befa5-ae66-443b-91ab-6abaae7e5028",
+        "bf0302f3-2b15-408a-b15e-ecf3401a3b8d",
+        "c08005c5-2c99-43ad-bf53-672515194d92",
+        "c7655713-e88b-4e95-8707-e7cbb9ab522e",
+        "c84ef79f-9f8c-4627-9a3d-3dcf2bf1be3e",
+        "ca235533-81a3-4ca2-b890-0f066910673c",
+        "cd7786fb-5710-44af-aa4f-2bc2d971a6d1",
+        "d2250826-9a64-48e0-88ae-3e472513b19c",
+        "d290ffb8-f4c2-462a-9607-0e8c59f15366",
+        "d9736d3d-d866-4074-b03e-078988f5515a",
+        "dc54294b-51ff-4be9-bb58-bd205d8d362f",
+        "e3a9def3-dba5-4791-86d1-f105d27a4a68",
+        "e60cb00c-d45f-47db-85cb-5d4382e745ab",
+        "e8cecc4f-21c0-47ea-a6ec-5ffe5282bd5e",
+        "f1ee7db6-a432-429c-8e6e-b1651706559d",
+        "f6f3a011-80df-4ae1-87cb-43a601fbc0cb",
+        "faefb5ec-e46d-4641-ad8a-d4c8082ee1d1",
+        "faf8e04f-5c29-4abb-aa15-7aebd2e5a8d3",
+        "fb3133b4-9910-4350-bddd-5cd47d9ff224",
+        "fcd1339c-81b6-47f8-bc00-2f97cfdc60aa",
+        "fe3bbae1-4a3b-4f2d-9581-39d68df31b64",
+        "fe6a6e15-647e-45f4-94ed-b1cb2239305d"
+      ],
+      "pool_minor": 102000
+    },
+    "snake_cleanup": {
+      "ok": true,
+      "removed_accounts": 12
+    },
+    "original_scoped_cleanup": {
+      "ok": true,
+      "removed_accounts": 3
+    },
+    "post": {
+      "users": 0,
+      "waiting": 0,
+      "nonterminal": 0,
+      "pending": 0,
+      "held": 0
+    },
+    "scoped_cleanup": true
+  },
+  "original_failed_run_remains_failed": true,
+  "target_acceptance": "NOT PERFORMED",
+  "private_receipts": {
+    "actual-rehearsal.json": {
+      "sha256": "c2735e5fafe4e714fe9bf5403ebc47e4cd43bbf2855a42271e21d195f0350274",
+      "bytes": 4725
+    },
+    "actual-rehearsal.json.baseline.json": {
+      "sha256": "f913e2c0718a542dd8f0c05e84f63c502db5e7fd5d8d4905f8557a76d37d6299",
+      "bytes": 481495
+    },
+    "actual-rehearsal.json.host.jsonl": {
+      "sha256": "f9de68c650f58907335e6b1b5e11d73e2b1960e928a8e53954e17b12db3feb37",
+      "bytes": 1938861
+    },
+    "failed-recovery-readback.json": {
+      "sha256": "e62e6df4c465e3350da4d047d9f226dff6d1b6735fe9d0c33de501769b604017",
+      "bytes": 9760
+    },
+    "actual-rehearsal.log": {
+      "sha256": "584911856be8ae1dfeb5e298e548e4f4df7d93f0a8dd7266ef43f7f39ab87082",
+      "bytes": 7783
+    }
+  },
+  "later_attach_failure": {
+    "helper_revision": "e6a328bc6fd0f5fbe0280db364104fbde9566fa7",
+    "run_id": "d43386f0-da28-4e79-9294-736f41819726",
+    "game_run_id": "392002bc-823a-4a5b-83a2-7ef5821e52d8",
+    "elapsed_seconds": 789.23,
+    "exit_code": 1,
+    "failed_phase": "attach",
+    "error": "snake_baseline_assertion_failed",
+    "first_attachment_exception": "UNKNOWN; not retained by this helper",
+    "browser_errors": {
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_requests": 0,
+      "http_errors": 0
+    },
+    "probe_plans": [
+      {
+        "attempts": 0,
+        "preparations": 0,
+        "limits": {
+          "attempts": 8,
+          "preparations": 16,
+          "prepare_ms": 1000,
+          "hold_ms": 4000,
+          "release_ms": 1000
+        },
+        "scope": "up to16 fixed-heading false preparation windows of1s, then up to8 real boost-on controls after strict observer readiness; retain heading through4s held boost and release at least1s between attempts; normal control transport continues, no new latency threshold or game authority"
+      },
+      {
+        "attempts": 0,
+        "preparations": 0,
+        "limits": {
+          "attempts": 8,
+          "preparations": 16,
+          "prepare_ms": 1000,
+          "hold_ms": 4000,
+          "release_ms": 1000
+        },
+        "scope": "up to16 fixed-heading false preparation windows of1s, then up to8 real boost-on controls after strict observer readiness; retain heading through4s held boost and release at least1s between attempts; normal control transport continues, no new latency threshold or game authority"
+      }
+    ],
+    "original_failure_remains_failed": true,
+    "subsequent_normal_cohort_cleanup": {
+      "failed_overall_run_remains_failed": true,
+      "task": "jm-spec46-d43386f0",
+      "run_id": "392002bc-823a-4a5b-83a2-7ef5821e52d8",
+      "pre": {
+        "users": 15,
+        "waiting": 0,
+        "nonterminal": 0,
+        "pending": 0,
+        "held": 0
+      },
+      "independent_terminal_financial_readback": {
+        "ok": true,
+        "contract": {
+          "game_release": "0.1.0",
+          "spawn_radius": 150,
+          "natural_per_player": 20,
+          "speed_per_second": 90,
+          "starter_length": 48,
+          "rules_version": "snake-configured-contact-rules-v1",
+          "camera": "own-follow-880",
+          "duration_ms": 300000,
+          "contact_version": "swept-head-body-v1",
+          "length_per_point": 4,
+          "fee_version": "snake-adaptive-fee-v1",
+          "entry_minor": 10000,
+          "collision_version": "boundary-retention-v1",
+          "payout_version": "snake-adaptive-v1",
+          "boost_speed_per_second": 150,
+          "boost_cost_mass": 1,
+          "adapter": "snake-configured-contact-v1",
+          "arena_scale": "area-per-starting-player-v1",
+          "max_players": 12,
+          "precision_minor": 100,
+          "min_players": 2,
+          "fee_basis_points": 1500,
+          "return_grid_step": 18,
+          "food_radius": 3,
+          "natural_per_player_second": 1,
+          "protection_ms": 2000,
+          "contact_radius": 14,
+          "game_key": "snake-primitive",
+          "tie_order": "saved-user-id-ascending-v1",
+          "head_contact_radius": 16,
+          "snapshot_ms": 100,
+          "head_radius": 8,
+          "arena_radius": 400,
+          "turn_milliradians_per_second": 3000,
+          "return_sample_step": 4.5,
+          "boost_quantum_ms": 250,
+          "tick_ms": 50
+        },
+        "outcome": {
+          "elapsed_ms": 300000,
+          "payout_version": "snake-adaptive-v1",
+          "players": [
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 4
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 5
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 6
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 7
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 8
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 9
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 10
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 11
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 12
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 13
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 14
+            },
+            {
+              "rank": 1,
+              "score": 0,
+              "user_id": 15
+            }
+          ],
+          "rules_version": "snake-configured-contact-rules-v1",
+          "version": 1
+        },
+        "commits": 12,
+        "house_minor": 18000,
+        "incoming_minor": 0,
+        "players": [
+          {
+            "user_id": 4,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "95082902-a15d-4fa1-8b33-2c8408206aab",
+            "commit_operation_id": "9b48d91e-e5de-4413-b0a6-ab7bab995cb7",
+            "settlement_operation_id": "257fc836-353d-4143-9b39-c9e2baf96617"
+          },
+          {
+            "user_id": 5,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "9335416a-8733-4d39-a88c-2cd296c29d43",
+            "commit_operation_id": "274c6566-80f9-4280-b973-fb56a96b3f7c",
+            "settlement_operation_id": "ec04d47a-6c01-4ada-aaa9-64d9e75f487f"
+          },
+          {
+            "user_id": 6,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "5fb70e5f-4a05-45e1-b781-e6d6bcc43923",
+            "commit_operation_id": "9d9a2c36-344e-4e10-bc6b-31e80f2cbb90",
+            "settlement_operation_id": "c8622076-054d-419a-947e-5598a2c7bf90"
+          },
+          {
+            "user_id": 7,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "55781ba4-605b-4e21-a620-3482396d289c",
+            "commit_operation_id": "b11d5d65-27a9-4f2b-b68f-2329b19a6edb",
+            "settlement_operation_id": "ae68820e-9001-441a-8910-05a1e0572fc0"
+          },
+          {
+            "user_id": 8,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "b7b692b7-c1be-488b-bab4-90dfcf9bc79a",
+            "commit_operation_id": "c7b8b90d-e68a-4c8d-823e-01dd7dcf2f4e",
+            "settlement_operation_id": "f39254d1-1b33-428a-8380-61f60f1a454c"
+          },
+          {
+            "user_id": 9,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "073cc7f3-894b-4986-901c-75f33da10e7e",
+            "commit_operation_id": "df460650-eb1a-4236-9e47-8b6db2510927",
+            "settlement_operation_id": "d3abafa3-66d6-40b0-a3a5-5f8c88dd4170"
+          },
+          {
+            "user_id": 10,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "5fc72767-4677-49d1-9fa5-a01ea8e079c4",
+            "commit_operation_id": "8f93d3c6-d050-4078-901c-23d888bc11f0",
+            "settlement_operation_id": "97275a73-e246-4343-9269-528244475e30"
+          },
+          {
+            "user_id": 11,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "8d09e3d4-670f-4009-9388-3e65f1311558",
+            "commit_operation_id": "6ba103b1-0cfb-4e9e-a3f8-cb6a227e6e85",
+            "settlement_operation_id": "819169b8-231e-419e-8625-f5bdd19b4f90"
+          },
+          {
+            "user_id": 12,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "64d2931b-5d35-4478-92f0-41b7e87a925d",
+            "commit_operation_id": "e6bd17ab-583f-465d-8322-2115ee585343",
+            "settlement_operation_id": "dcaa536d-3b49-465f-bb03-f49ef1366ff3"
+          },
+          {
+            "user_id": 13,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "b4bf2690-ef35-4a48-a905-abb753353334",
+            "commit_operation_id": "19b35a58-3839-4553-8b1b-313c8e3e33da",
+            "settlement_operation_id": "8d89a990-5e23-4226-97fa-1747e975fdf2"
+          },
+          {
+            "user_id": 14,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "1b336ba7-bb2b-44db-9c49-6360068f127a",
+            "commit_operation_id": "22915153-93c8-4c2c-8817-1efdb6063718",
+            "settlement_operation_id": "b6469eff-79a5-4638-9af8-6513fa740533"
+          },
+          {
+            "user_id": 15,
+            "available_minor": 8500,
+            "net_minor": -1500,
+            "prize_minor": 8500,
+            "join_operation_id": "7b05e2ea-8963-4963-9afa-971763106296",
+            "commit_operation_id": "6eff624b-322e-4688-8ef5-febdf163ade1",
+            "settlement_operation_id": "7190413d-2840-4b66-b729-1ac55f468b8b"
+          }
+        ],
+        "pot_minor": 0,
+        "reserved_minor": 0,
+        "settlements": 12,
+        "match_id": "d62f9c0a-897b-4cbd-aa5d-005a62ce11a7",
+        "gross_minor": 120000,
+        "operation_ids": [
+          "073cc7f3-894b-4986-901c-75f33da10e7e",
+          "19b35a58-3839-4553-8b1b-313c8e3e33da",
+          "1b336ba7-bb2b-44db-9c49-6360068f127a",
+          "22915153-93c8-4c2c-8817-1efdb6063718",
+          "257fc836-353d-4143-9b39-c9e2baf96617",
+          "274c6566-80f9-4280-b973-fb56a96b3f7c",
+          "374536ae-2356-4803-9a4e-f6ba8d6a89ae",
+          "424cb640-500f-41c4-92de-949cbcb84650",
+          "55781ba4-605b-4e21-a620-3482396d289c",
+          "5be762d9-4020-4198-b197-6624883e77a1",
+          "5fb70e5f-4a05-45e1-b781-e6d6bcc43923",
+          "5fc72767-4677-49d1-9fa5-a01ea8e079c4",
+          "64d2931b-5d35-4478-92f0-41b7e87a925d",
+          "6ba103b1-0cfb-4e9e-a3f8-cb6a227e6e85",
+          "6eff624b-322e-4688-8ef5-febdf163ade1",
+          "6ff1564f-0a2e-4c6b-8839-0abd79a111cf",
+          "7190413d-2840-4b66-b729-1ac55f468b8b",
+          "7b05e2ea-8963-4963-9afa-971763106296",
+          "819169b8-231e-419e-8625-f5bdd19b4f90",
+          "8d09e3d4-670f-4009-9388-3e65f1311558",
+          "8d89a990-5e23-4226-97fa-1747e975fdf2",
+          "8eba9561-2c9c-4669-8a9d-3f53a71806df",
+          "8f93d3c6-d050-4078-901c-23d888bc11f0",
+          "9335416a-8733-4d39-a88c-2cd296c29d43",
+          "941c4dbf-1e2a-4c21-a73c-8352b58288c9",
+          "95082902-a15d-4fa1-8b33-2c8408206aab",
+          "97275a73-e246-4343-9269-528244475e30",
+          "984ee80e-b564-4f2b-813a-b3c4cb4f1855",
+          "9b48d91e-e5de-4413-b0a6-ab7bab995cb7",
+          "9d9a2c36-344e-4e10-bc6b-31e80f2cbb90",
+          "ae68820e-9001-441a-8910-05a1e0572fc0",
+          "b11d5d65-27a9-4f2b-b68f-2329b19a6edb",
+          "b4bf2690-ef35-4a48-a905-abb753353334",
+          "b6469eff-79a5-4638-9af8-6513fa740533",
+          "b7b692b7-c1be-488b-bab4-90dfcf9bc79a",
+          "bb6566c2-b62b-4aa0-b270-187d668d788e",
+          "c7b8b90d-e68a-4c8d-823e-01dd7dcf2f4e",
+          "c8622076-054d-419a-947e-5598a2c7bf90",
+          "cd9e732e-95c0-4128-b066-b8b2517e8cd3",
+          "d3abafa3-66d6-40b0-a3a5-5f8c88dd4170",
+          "dcaa536d-3b49-465f-bb03-f49ef1366ff3",
+          "df460650-eb1a-4236-9e47-8b6db2510927",
+          "e06fb700-ac0f-440f-b862-ecc102ddd9be",
+          "e6bd17ab-583f-465d-8322-2115ee585343",
+          "ec04d47a-6c01-4ada-aaa9-64d9e75f487f",
+          "f39254d1-1b33-428a-8380-61f60f1a454c",
+          "f7ba7162-7bb2-4c3d-9799-5ffdbb8860fd",
+          "fc8679d8-6da8-4a24-bd8d-2a6963b54ffe"
+        ],
+        "pool_minor": 102000
+      },
+      "snake_cleanup": {
+        "ok": true,
+        "removed_accounts": 12
+      },
+      "post": {
+        "users": 3,
+        "waiting": 0,
+        "nonterminal": 0,
+        "pending": 0,
+        "held": 0
+      },
+      "cohort_scoped_cleanup": true,
+      "original_fixture_retained": true,
+      "remaining_users_are_original_owned_actors": true
+    },
+    "three_original_fake_owned_actors_retained_for_authorized_narrow_proof": true,
+    "private_receipts": {
+      "actual-rehearsal.json": {
+        "sha256": "6bca9785027baeac552f2cb77c52e50958d311f6f10d1c2f7a8f5141a4d3df4e",
+        "bytes": 4725
+      },
+      "actual-rehearsal.json.baseline.json": {
+        "sha256": "1274db318d2afba51a57c4d83ac54bb57d24873d9a4a950e8f97d2c619a66a7c",
+        "bytes": 61011
+      },
+      "actual-rehearsal.json.host.jsonl": {
+        "sha256": "1d6189a3a8b4a82573a7067a43c0686fb2d6c7395c8039f5b421302eb359aaca",
+        "bytes": 1926007
+      },
+      "failed-recovery-readback.json": {
+        "sha256": "68dd52082fea1c165fbf9c8f4fcd3d189fa7f96a371a9647de061047b21e1899",
+        "bytes": 9775
+      },
+      "actual-rehearsal.log": {
+        "sha256": "e548b95c4360805cb98bcf600ff37442ac6cb2de86d345884ae323aa1ed37bf6",
+        "bytes": 1299
+      }
+    }
+  },
+  "later_narrow_both_renderer_failure": {
+    "helper_revision": "578a6a6dd427a02d79b112f7b3b6432df9439c51",
+    "private_adapter_sha256": "76575ac8583f8ae91b59cf616380f83737b7c9fbb63c80ac85a18edec69fe8e0",
+    "fixture_run_id": "d43386f0-da28-4e79-9294-736f41819726",
+    "game_run_id": "c9617791-43b6-4e38-b4b7-bf11be645461",
+    "kind": "local-actual-image-spec46-response-only",
+    "elapsed_seconds": 440.23,
+    "exit_code": 1,
+    "error": "attributable_visible_response_on_both_renderers_required",
+    "browser_errors": {
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_requests": 5,
+      "http_errors": 0
+    },
+    "request_abort_timing_cause": "UNPROVEN; capture after failed-gate context closure cannot assign cause",
+    "rendered_clients": [
+      {
+        "index": 0,
+        "response": {
+          "unavailable": false,
+          "attempts": 1,
+          "samples": 1,
+          "expired": 0,
+          "cancelled": 0,
+          "readbacks": 2,
+          "readback_errors": 0,
+          "readback_cpu_ms": 41.099999997764826,
+          "readback_max_ms": 32.79999999701977,
+          "denied": {
+            "bounded_or_pending": 0,
+            "not_unboosted": 0,
+            "not_accepted_false": 0,
+            "no_draw": 0,
+            "draw_not_caught_up": 3,
+            "not_visible": 0,
+            "baseline_pixels": 0
+          },
+          "readiness_reasons": {
+            "bounded_or_pending": 0,
+            "not_unboosted": 0,
+            "not_accepted_false": 0,
+            "no_draw": 0,
+            "draw_not_caught_up": 4,
+            "not_visible": 0,
+            "baseline_pixels": 0,
+            "not_eligible_mass_or_protection": 55,
+            "already_measured": 179,
+            "ready": 2
+          },
+          "pending": 0,
+          "caps": {
+            "events": 64,
+            "samples": 16,
+            "readbacks": 256,
+            "lifetime_ms": 5000
+          },
+          "qualification": "ordinary boost-on event; prior accepted and actually drawn false; matching topic/ref/sequence ACK; later own paid boost state without death/protection; actual own halo stroke and >=3 changed halo-color pixels on visible unobscured canvas; same browser clock; first observed JavaScript draw completion stamped before validation readback, not physical presentation; observer baseline readback and small Canvas classification wrappers can delay ordinary input/draw, and readback work is reported separately"
+        },
+        "response_histogram": {
+          "count": 1,
+          "mean_ms": 1033.300000000745,
+          "max_ms": 1033.300000000745,
+          "p95_upper_ms": 2000,
+          "bucket_upper_ms": [
+            0.05,
+            0.1,
+            0.25,
+            0.5,
+            1,
+            2,
+            5,
+            10,
+            20,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            2000,
+            5000,
+            10000,
+            60000,
+            null
+          ],
+          "bucket_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "activity": {
+          "score_gain_observations": 21,
+          "observed_net_score_gain": 23,
+          "prepaid_boost_observations": 15,
+          "boost_spend_observations": 11,
+          "observed_boost_score_decrease": 11,
+          "max_collision_loss": 3,
+          "max_collision_drop": 1,
+          "death_increments": 11,
+          "protection_observations": 140,
+          "collision_loss_observations": 8,
+          "collision_food_observations": 1632,
+          "max_score": 4,
+          "first_elapsed_ms": 4346,
+          "last_elapsed_ms": 299556
+        }
+      },
+      {
+        "index": 1,
+        "response": {
+          "unavailable": true,
+          "attempts": 0,
+          "samples": 0,
+          "expired": 0,
+          "cancelled": 0,
+          "readbacks": 0,
+          "readback_errors": 0,
+          "readback_cpu_ms": 0,
+          "readback_max_ms": 0,
+          "denied": {
+            "bounded_or_pending": 0,
+            "not_unboosted": 0,
+            "not_accepted_false": 0,
+            "no_draw": 0,
+            "draw_not_caught_up": 1,
+            "not_visible": 0,
+            "baseline_pixels": 0
+          },
+          "readiness_reasons": {
+            "bounded_or_pending": 0,
+            "not_unboosted": 0,
+            "not_accepted_false": 2,
+            "no_draw": 0,
+            "draw_not_caught_up": 12,
+            "not_visible": 0,
+            "baseline_pixels": 0,
+            "not_eligible_mass_or_protection": 229,
+            "already_measured": 0,
+            "ready": 2
+          },
+          "pending": 0,
+          "caps": {
+            "events": 64,
+            "samples": 16,
+            "readbacks": 256,
+            "lifetime_ms": 5000
+          },
+          "qualification": "ordinary boost-on event; prior accepted and actually drawn false; matching topic/ref/sequence ACK; later own paid boost state without death/protection; actual own halo stroke and >=3 changed halo-color pixels on visible unobscured canvas; same browser clock; first observed JavaScript draw completion stamped before validation readback, not physical presentation; observer baseline readback and small Canvas classification wrappers can delay ordinary input/draw, and readback work is reported separately"
+        },
+        "response_histogram": {
+          "count": 0,
+          "mean_ms": null,
+          "max_ms": null,
+          "p95_upper_ms": null,
+          "bucket_upper_ms": [
+            0.05,
+            0.1,
+            0.25,
+            0.5,
+            1,
+            2,
+            5,
+            10,
+            20,
+            50,
+            100,
+            200,
+            500,
+            1000,
+            2000,
+            5000,
+            10000,
+            60000,
+            null
+          ],
+          "bucket_counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "activity": {
+          "score_gain_observations": 29,
+          "observed_net_score_gain": 30,
+          "prepaid_boost_observations": 55,
+          "boost_spend_observations": 26,
+          "observed_boost_score_decrease": 26,
+          "max_collision_loss": 1,
+          "max_collision_drop": 0,
+          "death_increments": 18,
+          "protection_observations": 211,
+          "collision_loss_observations": 3,
+          "collision_food_observations": 1642,
+          "max_score": 4,
+          "first_elapsed_ms": 4167,
+          "last_elapsed_ms": 299429
+        }
+      }
+    ],
+    "plans": [
+      {
+        "attempts": 1,
+        "preparations": 1,
+        "limits": {
+          "attempts": 8,
+          "preparations": 16,
+          "prepare_ms": 1000,
+          "hold_ms": 4000,
+          "release_ms": 1000
+        },
+        "scope": "up to16 fixed-heading false preparation windows of1s, then up to8 real boost-on controls after strict observer readiness; retain heading through4s held boost and release at least1s between attempts; normal control transport continues, no new latency threshold or game authority"
+      },
+      {
+        "attempts": 1,
+        "preparations": 2,
+        "limits": {
+          "attempts": 8,
+          "preparations": 16,
+          "prepare_ms": 1000,
+          "hold_ms": 4000,
+          "release_ms": 1000
+        },
+        "scope": "up to16 fixed-heading false preparation windows of1s, then up to8 real boost-on controls after strict observer readiness; retain heading through4s held boost and release at least1s between attempts; normal control transport continues, no new latency threshold or game authority"
+      }
+    ],
+    "activity": {
+      "samples": 117,
+      "full_fresh_samples": 108,
+      "sample_interval_ms": 2000,
+      "freshness_ms": 1000,
+      "max_accepted_input_gap_ms": 2129.300000000745,
+      "max_terminal_input_gap_ms": 1052.5,
+      "active_span_min_ms": 291011.19999999925,
+      "qualification": "each player active input span>=285s after disclosed attachment; no accepted-input gap>5s; timestamped2s freshness/deltas retained; no FPS/latency target"
+    },
+    "subsequent_normal_cohort_cleanup": {
+      "failed_overall_run_remains_failed": true,
+      "task": "jm-spec46-d43386f0",
+      "run_id": "c9617791-43b6-4e38-b4b7-bf11be645461",
+      "pre": {
+        "users": 15,
+        "waiting": 0,
+        "nonterminal": 0,
+        "pending": 0,
+        "held": 0
+      },
+      "independent_terminal_financial_readback": {
+        "ok": true,
+        "contract": {
+          "game_release": "0.1.0",
+          "spawn_radius": 150,
+          "natural_per_player": 20,
+          "speed_per_second": 90,
+          "starter_length": 48,
+          "rules_version": "snake-configured-contact-rules-v1",
+          "camera": "own-follow-880",
+          "duration_ms": 300000,
+          "contact_version": "swept-head-body-v1",
+          "length_per_point": 4,
+          "fee_version": "snake-adaptive-fee-v1",
+          "entry_minor": 10000,
+          "collision_version": "boundary-retention-v1",
+          "payout_version": "snake-adaptive-v1",
+          "boost_speed_per_second": 150,
+          "boost_cost_mass": 1,
+          "adapter": "snake-configured-contact-v1",
+          "arena_scale": "area-per-starting-player-v1",
+          "max_players": 12,
+          "precision_minor": 100,
+          "min_players": 2,
+          "fee_basis_points": 1500,
+          "return_grid_step": 18,
+          "food_radius": 3,
+          "natural_per_player_second": 1,
+          "protection_ms": 2000,
+          "contact_radius": 14,
+          "game_key": "snake-primitive",
+          "tie_order": "saved-user-id-ascending-v1",
+          "head_contact_radius": 16,
+          "snapshot_ms": 100,
+          "head_radius": 8,
+          "arena_radius": 400,
+          "turn_milliradians_per_second": 3000,
+          "return_sample_step": 4.5,
+          "boost_quantum_ms": 250,
+          "tick_ms": 50
+        },
+        "outcome": {
+          "elapsed_ms": 300000,
+          "payout_version": "snake-adaptive-v1",
+          "players": [
+            {
+              "rank": 1,
+              "score": 5,
+              "user_id": 24
+            },
+            {
+              "rank": 2,
+              "score": 4,
+              "user_id": 25
+            },
+            {
+              "rank": 2,
+              "score": 4,
+              "user_id": 27
+            },
+            {
+              "rank": 4,
+              "score": 2,
+              "user_id": 16
+            },
+            {
+              "rank": 4,
+              "score": 2,
+              "user_id": 19
+            },
+            {
+              "rank": 4,
+              "score": 2,
+              "user_id": 20
+            },
+            {
+              "rank": 4,
+              "score": 2,
+              "user_id": 23
+            },
+            {
+              "rank": 8,
+              "score": 1,
+              "user_id": 18
+            },
+            {
+              "rank": 8,
+              "score": 1,
+              "user_id": 21
+            },
+            {
+              "rank": 8,
+              "score": 1,
+              "user_id": 22
+            },
+            {
+              "rank": 8,
+              "score": 1,
+              "user_id": 26
+            },
+            {
+              "rank": 12,
+              "score": 0,
+              "user_id": 17
+            }
+          ],
+          "rules_version": "snake-configured-contact-rules-v1",
+          "version": 1
+        },
+        "commits": 12,
+        "house_minor": 18000,
+        "incoming_minor": 0,
+        "players": [
+          {
+            "user_id": 16,
+            "available_minor": 9925,
+            "net_minor": -75,
+            "prize_minor": 9925,
+            "join_operation_id": "c65529ca-8452-4c47-b642-065115f5b03a",
+            "commit_operation_id": "9829868a-6d7c-4985-97d2-8322c368c4c2",
+            "settlement_operation_id": "b71c51c0-6322-4c4f-a5af-1e531c9d9cac"
+          },
+          {
+            "user_id": 17,
+            "available_minor": 2500,
+            "net_minor": -7500,
+            "prize_minor": 2500,
+            "join_operation_id": "72f7ef48-ae1d-462e-a674-37345dae6f6f",
+            "commit_operation_id": "324b005a-3110-4c00-8955-b3d2799c071d",
+            "settlement_operation_id": "3882b2a2-8ec6-41d8-8802-ba6dcac0c437"
+          },
+          {
+            "user_id": 18,
+            "available_minor": 5625,
+            "net_minor": -4375,
+            "prize_minor": 5625,
+            "join_operation_id": "f8d26343-5a02-4a64-a1ac-21e28e8bfee1",
+            "commit_operation_id": "129be4de-dc7a-418e-bc70-e6bc51dc89b9",
+            "settlement_operation_id": "7942a0bc-0555-4181-b495-6a66c1a016d8"
+          },
+          {
+            "user_id": 19,
+            "available_minor": 9925,
+            "net_minor": -75,
+            "prize_minor": 9925,
+            "join_operation_id": "afe448a8-1ed5-4930-b4a6-6f5bff501a7e",
+            "commit_operation_id": "a479bbdc-92dc-49ea-b6f2-f04a9545db64",
+            "settlement_operation_id": "febabfd6-671b-4148-8d2d-43cc072fae3d"
+          },
+          {
+            "user_id": 20,
+            "available_minor": 9925,
+            "net_minor": -75,
+            "prize_minor": 9925,
+            "join_operation_id": "c4c5d682-1564-47c1-b58f-dfdf0665cc8a",
+            "commit_operation_id": "3fe844c3-6901-47e8-8765-aee6b6ea5c90",
+            "settlement_operation_id": "d09da035-e582-42a0-ae4c-674c0458e174"
+          },
+          {
+            "user_id": 21,
+            "available_minor": 5625,
+            "net_minor": -4375,
+            "prize_minor": 5625,
+            "join_operation_id": "71897481-8ea0-41a3-b6cd-2b59ad51cadf",
+            "commit_operation_id": "587170e0-651e-4895-876c-94b248dc8697",
+            "settlement_operation_id": "1e212bdd-5190-45a9-baa5-f75e82fb6d48"
+          },
+          {
+            "user_id": 22,
+            "available_minor": 5625,
+            "net_minor": -4375,
+            "prize_minor": 5625,
+            "join_operation_id": "3caff749-b51e-4a0d-9d84-32d8a0df4bee",
+            "commit_operation_id": "b3c07d78-c2b2-468a-a879-39d234769e9c",
+            "settlement_operation_id": "3d75385a-6212-41b4-a18d-3f9e831f18e2"
+          },
+          {
+            "user_id": 23,
+            "available_minor": 9925,
+            "net_minor": -75,
+            "prize_minor": 9925,
+            "join_operation_id": "85d0ed6a-d43f-4221-b3e6-35dab759628e",
+            "commit_operation_id": "6eeab346-460e-4bfb-8cfb-f233352d1ee8",
+            "settlement_operation_id": "a44f58d3-90b6-4c9f-8382-17787d1ac62f"
+          },
+          {
+            "user_id": 24,
+            "available_minor": 13000,
+            "net_minor": 3000,
+            "prize_minor": 13000,
+            "join_operation_id": "538fbffb-0c64-4374-9626-1f459514faa2",
+            "commit_operation_id": "7b4fc059-3d84-433c-aea6-ce7aa7ab283a",
+            "settlement_operation_id": "6a68419e-2381-4733-803b-ba8051bc37de"
+          },
+          {
+            "user_id": 25,
+            "available_minor": 12150,
+            "net_minor": 2150,
+            "prize_minor": 12150,
+            "join_operation_id": "38bcb6e8-ce04-4ee3-920d-04be73d586b7",
+            "commit_operation_id": "bd2130fb-e43b-4d7f-b476-4d19960d8cc4",
+            "settlement_operation_id": "bd5ef1d3-cc2d-484d-abb5-cd32c6c6b4c5"
+          },
+          {
+            "user_id": 26,
+            "available_minor": 5625,
+            "net_minor": -4375,
+            "prize_minor": 5625,
+            "join_operation_id": "49e43f26-d913-48cc-91b2-84f50e7cc2de",
+            "commit_operation_id": "07b91a44-722d-4f32-8c18-d1a266cbd55d",
+            "settlement_operation_id": "e05cc20f-1bdc-4e91-89e1-57c7066fb463"
+          },
+          {
+            "user_id": 27,
+            "available_minor": 12150,
+            "net_minor": 2150,
+            "prize_minor": 12150,
+            "join_operation_id": "41744663-adf5-466d-9645-bd24f6a44a96",
+            "commit_operation_id": "e041893a-a375-4c18-bb0d-c359d8738a96",
+            "settlement_operation_id": "e3b8f001-3969-445a-8ad9-cce974dffe73"
+          }
+        ],
+        "pot_minor": 0,
+        "reserved_minor": 0,
+        "settlements": 12,
+        "match_id": "79fcce7a-ec9d-4485-bab6-4597dbab07e3",
+        "gross_minor": 120000,
+        "operation_ids": [
+          "07b91a44-722d-4f32-8c18-d1a266cbd55d",
+          "0b7164af-e0ab-4ed4-a167-cfffa4a33a5e",
+          "129be4de-dc7a-418e-bc70-e6bc51dc89b9",
+          "16266c9b-9d38-4e24-922c-63bc7e956805",
+          "1e212bdd-5190-45a9-baa5-f75e82fb6d48",
+          "21a9389b-acfe-46db-bd01-9518862e478e",
+          "324b005a-3110-4c00-8955-b3d2799c071d",
+          "3882b2a2-8ec6-41d8-8802-ba6dcac0c437",
+          "38bcb6e8-ce04-4ee3-920d-04be73d586b7",
+          "3caff749-b51e-4a0d-9d84-32d8a0df4bee",
+          "3d75385a-6212-41b4-a18d-3f9e831f18e2",
+          "3fe844c3-6901-47e8-8765-aee6b6ea5c90",
+          "4106b3e1-0ce4-4dfe-ac25-56a885c4955c",
+          "41744663-adf5-466d-9645-bd24f6a44a96",
+          "49e43f26-d913-48cc-91b2-84f50e7cc2de",
+          "538fbffb-0c64-4374-9626-1f459514faa2",
+          "587170e0-651e-4895-876c-94b248dc8697",
+          "6a68419e-2381-4733-803b-ba8051bc37de",
+          "6eeab346-460e-4bfb-8cfb-f233352d1ee8",
+          "71897481-8ea0-41a3-b6cd-2b59ad51cadf",
+          "72f7ef48-ae1d-462e-a674-37345dae6f6f",
+          "7942a0bc-0555-4181-b495-6a66c1a016d8",
+          "7b4fc059-3d84-433c-aea6-ce7aa7ab283a",
+          "85d0ed6a-d43f-4221-b3e6-35dab759628e",
+          "87f66c37-9038-4bd9-a94d-7f652134130c",
+          "9829868a-6d7c-4985-97d2-8322c368c4c2",
+          "9836657a-87e9-4186-b8db-311cfc349083",
+          "a44f58d3-90b6-4c9f-8382-17787d1ac62f",
+          "a479bbdc-92dc-49ea-b6f2-f04a9545db64",
+          "afe448a8-1ed5-4930-b4a6-6f5bff501a7e",
+          "b3c07d78-c2b2-468a-a879-39d234769e9c",
+          "b71c51c0-6322-4c4f-a5af-1e531c9d9cac",
+          "b81cdd75-12d3-4f83-8d08-c3b982a0be1b",
+          "ba272f6a-5821-4ca7-9e5a-ba172947ce86",
+          "bd2130fb-e43b-4d7f-b476-4d19960d8cc4",
+          "bd5ef1d3-cc2d-484d-abb5-cd32c6c6b4c5",
+          "c4c5d682-1564-47c1-b58f-dfdf0665cc8a",
+          "c65529ca-8452-4c47-b642-065115f5b03a",
+          "d09da035-e582-42a0-ae4c-674c0458e174",
+          "d8f2b556-c81d-4690-a919-cbf23cec6093",
+          "e041893a-a375-4c18-bb0d-c359d8738a96",
+          "e05cc20f-1bdc-4e91-89e1-57c7066fb463",
+          "e3b8f001-3969-445a-8ad9-cce974dffe73",
+          "e9efbada-ee45-4662-a8d7-95d276aabf58",
+          "f2fbe74a-2601-4e55-8361-d5f6c9300894",
+          "f8d26343-5a02-4a64-a1ac-21e28e8bfee1",
+          "fae1b213-ccaa-484f-b3a7-a3c685b4d089",
+          "febabfd6-671b-4148-8d2d-43cc072fae3d"
+        ],
+        "pool_minor": 102000
+      },
+      "snake_cleanup": {
+        "ok": true,
+        "removed_accounts": 12
+      },
+      "post": {
+        "users": 3,
+        "waiting": 0,
+        "nonterminal": 0,
+        "pending": 0,
+        "held": 0
+      },
+      "cohort_scoped_cleanup": true,
+      "original_fixture_retained": true,
+      "remaining_users_are_original_owned_actors": true
+    },
+    "original_failure_remains_failed": true,
+    "private_receipts": {
+      "actual-rehearsal.json": {
+        "sha256": "72c8c79db7e04ac2f9af80f67b8d088ac4efb38cbd028f40ccfaad1d62b0f4bb",
+        "bytes": 2375
+      },
+      "actual-rehearsal.json.baseline.json": {
+        "sha256": "8552fd9df91a2221e6d39055ba8d22fcb25f5c40e5fb0436c5ca606aae2b4beb",
+        "bytes": 499261
+      },
+      "actual-rehearsal.json.host.jsonl": {
+        "sha256": "5e96272ffe17383234aa7c31c0cba4a28b8c30375823e7e6a23d2dc0d43e917c",
+        "bytes": 1950138
+      },
+      "failed-recovery-readback.json": {
+        "sha256": "a8f316b222cccc51afc30742efeebd580426fd552bf7cfcdafd22079677b2204",
+        "bytes": 9783
+      },
+      "actual-rehearsal.log": {
+        "sha256": "ac501b6c77101e9da47d1cb8429aaaad94a3f47ecb6cf7e5463faecf06a60048",
+        "bytes": 63940
+      }
+    }
+  }
+}

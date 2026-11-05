@@ -43,7 +43,7 @@ The ignored local `.envrc` is an optional private source for owner and Gmail def
 
 | Local key | Selected target use |
 | --- | --- |
-| `ADMIN_USER`, `ADMIN_PASSWORD` | Complete pair for the sole owner bootstrap; maps email to nonsecret `OWNER_EMAIL` |
+| `ADMIN_USER`, `ADMIN_PASSWORD` | Complete pair for configured-owner bootstrap; maps email to nonsecret `OWNER_EMAIL` |
 | `GMAIL_SMTP_APP` | Gmail sender address, not the app password |
 | `STAGING_SMTP_PASSWORD_APP` | Staging-only Gmail app password |
 | `PRODUCTION_SMTP_PASSWORD_APP` | Separate production Gmail app password; staging credentials never serve as its fallback |
@@ -71,7 +71,13 @@ docker exec -i juegamuchachon-staging-app-1 /app/bin/juegamuchachon eval \
   'Juegamuchachon.Release.bootstrap_owner()' < /private/staging-prepared/bootstrap.json
 ```
 
-Require `OWNER_BOOTSTRAP_JSON:` with `ok:true` and `status:created` or `unchanged`. The helper reserves the sole owner role and hashes the initial password; it records no terms acceptance, adult declaration, confirmation or MFA enrollment. A repeated matching-owner call leaves password, MFA and sessions intact. An existing player email, competing owner or identity mismatch is refused. If setup is interrupted, the pending owner remains unable to play, move funds or enter administration; safely retry the matching bootstrap rather than resetting credentials. Delete the exact local payload after successful handoff. It is transient input, never persistent deployment configuration. No production setup or deployment is authorized by these instructions.
+Require `OWNER_BOOTSTRAP_JSON:` with `ok:true` and `status:created` or `unchanged`. The helper reserves the configured owner account and hashes the initial password; it records no terms acceptance, adult declaration, confirmation or MFA enrollment. A repeated matching-owner call leaves password, MFA and sessions intact. An existing player at the configured email or an identity mismatch is refused; other independent administrators are preserved. If setup is interrupted, the pending owner remains unable to play, move funds or enter administration; safely retry the matching bootstrap rather than resetting credentials. Delete the exact local payload after successful handoff. It is transient input, never persistent deployment configuration. No production setup or deployment is authorized by these instructions.
+
+The owner-approved dedicated staging agent uses a separate default-off private
+technical provisioner, its own password and ordinary TOTP enrollment. Its
+provenance never claims mailbox delivery. See [the persistent staging-agent
+contract](../../docs/agents/staging-agent.md) for the exact identity, configuration,
+private credential-file pointer and serialized login helper.
 
 ## Gmail staging acceptance and return to fake
 
@@ -98,3 +104,85 @@ The pending owner completes actual declarations and confirmation through the nor
 In the owner's browser, visit `/admin`, prepare Authenticator, add the displayed key to the owner's Authenticator app, enter its current code and privately save the eight once-shown recovery codes. No Google API key or OAuth setup is needed. The single “Iniciar sesión” action automatically keeps the normal persistent cookie.
 
 Routine administration remains approved for a fixed fourteen days from successful fresh authentication plus MFA. Automatic day-seven session renewal preserves that original deadline; logout, password/role/MFA changes or recovery can end it sooner. A new explicit login needs a new Authenticator challenge. New grants, enrollment/recovery and sensitive account settings retain their shorter freshness checks. Genuine proof is recorded only by the dedicated SMTP-origin verification protocol. The separate bounded acceptance window still establishes received final-artifact mail; historical fake/manual confirmations are not promoted during migration.
+
+### Private game incidents
+
+Game incident recording is independent of benchmark flags and game availability.
+The release uses `GAME_INCIDENT_DIR` (default
+`/var/lib/juegamuchachon/incidents` in staging/production). Compose binds only
+`${STAGING_DATA_DIR}/incidents` to that path; the rest of the application root
+remains read-only. Provision the host leaf as UID/GID `10002:10002`, mode `0700`;
+segments are `0600`. Existing hosts need this same narrowly scoped directory
+before the new Compose selection. Keep it outside release/container directories
+so replacement and deployment retain reports. Missing/unsafe/unwritable storage
+safely disables recording; it must not block boot, authentication, gameplay or
+settlement. This design does not authorize production deployment.
+
+One supervised journal is the sole writer. It retains safe `game-incident-v1`
+JSONL observations for up to seven days, prunes every ten seconds and on writes,
+and caps all report segments together at 50,000,000 bytes (oldest segments first,
+at most 512 segments). An export immediately excludes expired records. No
+credentials, session/CSRF/context tokens, emails, usernames, raw traffic, DOM,
+URLs, exception messages or stacks belong in these records. Browser observations
+are untrusted observations; they never establish a match result or a root cause.
+Browser `observed_at_ms` is **server ingestion** time, explicitly identified by
+`time_basis`; browser `duration_ms` is local elapsed time within that diagnostic
+connection/run. Do not subtract server/browser clocks as network latency.
+
+Retrieve through existing private operator access with the release's **eval**
+command, without starting an application or another journal. For example, inside
+the already selected app container as its ordinary UID10002:
+
+```elixir
+{:ok, events} = Juegamuchachon.Diagnostics.Journal.read(
+  match_id: "<saved-match-uuid>", limit: 200, max_bytes: 65_536
+)
+IO.puts(Jason.encode!(events))
+```
+
+`run_id:` selects an opaque diagnostic run instead; omit filters only for a small
+retained export. Defaults are 200 records/65,536 JSON bytes; hard maxima are 1,000
+records/1,000,000 bytes. Read-only inspection scans at most 50 MB of inspected
+segment bytes and never prunes or writes. It returns `:storage_unavailable` for
+missing/unsafe storage. For local code, use `mix run --no-start`, **not** the
+E2E `run` wrapper, which deliberately starts an application. The `auth_start`
+records precede match selection; use the socket ID linked by match stages to
+retrieve their corresponding diagnostic `run_id`, without using account/session
+identifiers.
+
+`RELEASE_DISTRIBUTION=none` stays enforced. Release eval runs in a separate VM;
+it cannot call live in-process `Journal.export/1` or `trace_window/3`. Those
+functions are internal/test helpers, not deployed operator transports.
+
+To open a detailed window without restarting a game, run the typed helper through
+existing private server access **as app UID10002**, using release **eval**:
+
+```elixir
+{:ok, receipt} = Juegamuchachon.Diagnostics.Control.request_trace(
+  "<saved-match-uuid>", 30_000, 120)
+IO.puts(Jason.encode!(receipt))
+```
+
+This returns `status="queued"`, not proof of activation. A second no-start eval
+reads `{:ok, status} = Juegamuchachon.Diagnostics.Control.status()`; confirm its
+`sequence` matches the receipt, `result="applied"` and `run_id` matches the
+requested run. `active_until_ms` describes the last applied window. Rejections
+have fixed reason codes. The current server snapshot trace uses the saved match
+UUID as its diagnostic `run_id`; browser context IDs remain correlation keys.
+No helper starts an application, Repo or second journal.
+
+The live writer polls one fixed request slot once per second under
+`GAME_INCIDENT_CONTROL_DIR` (default `/tmp/jm-game-incident-control`). This app-owned
+0700 tmpfs namespace and its0600 published files are separate from the durable
+report directory and its50MB cap; no new mount is needed. Only versioned trace
+JSON up to1024 bytes is accepted. A fresh per-Journal nonce, exact increasing
+sequence and5-second request TTL reject replay, stale boot and delayed requests.
+Unpublished abandoned staging files expire too. At most four requests/minute can
+activate bounded windows; an active window cannot be renewed. Existing limits
+remain30,000ms/120events,64 concurrent windows and shared10 trace events/second.
+Unsafe paths, symlinks, wrong ownership/permissions and IO failures disable the
+control path safely; they do not interrupt recording, authentication or games.
+Never enable distribution, a public debug route or extra privileges for this.
+Reporting is best-effort: a 256-message queue, 250-events/second journal budget,
+HTTP 100/second plus 30/minute per account and browser 20/minute/60 per mounted
+reporter bound overload. A reporting failure is never retried recursively.

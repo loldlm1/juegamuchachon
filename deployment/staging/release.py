@@ -74,6 +74,112 @@ SPEC27_FORWARD = {
 FORWARD_CHECKS = {'old_auth_mfa', 'migration_data', 'new_auth_mfa', 'financial_replay', 'restart', 'old_execution_denied'}
 
 
+# Snake readers/settings are an exact forward expansion of the accepted final
+# spec27 artifact. Older code cannot execute after this contract is installed.
+SPEC46_FORWARD = {
+    'kind': 'spec46_snake_forward_v1',
+    'security_floor_revision': 'fca48744c6aab723843178d94300b40856eb6285',
+    'base_schema_sha256': SPEC27_FORWARD['schema_sha256'],
+    'schema_sha256': '6cf2b755ecbc72655569fbe47be6732c1db2eae6a03510293fbe3412c12a2a0d',
+    'predecessor_revision': '59023d521c9e7320362565dcd49b3bac8c5878c5',
+    'additions': {
+        '20261103010000_add_snake_candidate_identity.exs': '27ebcf05fa922727fcf2e827a9388c397ca6a53490233b2c341f879b125bedc9',
+        '20261103020000_allow_adaptive_snake_offers.exs': '10ee01a983debd9097ee18f22ed795f625d29964343c1140293c361ffc2c7eb7',
+        '20261103030000_allow_snake_comeback_offers.exs': 'aad6e63a7f946450e0386529e1cf27197406e18f02269b875cc8e29c11ec33ff',
+        '20261103040000_scope_game_settings.exs': '0de53f6d62093b62128463fa749b69d4782eeea53c6ff01af8e03250eb9bb1f3',
+        '20261103050000_allow_snake_contact_offers.exs': '3ac5e95f855a9ba64a9f49276045659bbd91d3eb7057a451eaa48bdd44acc6f0',
+    },
+    'history': [*SPEC27_FORWARD['history'], {
+        'source_revision': '59023d521c9e7320362565dcd49b3bac8c5878c5',
+        'docker_image_id': 'sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67',
+        'image_config_digest': 'sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b',
+        'schema_sha256': '86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0',
+        'archive_sha256': '92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a',
+        'archive_bytes': 46989225,
+    }],
+}
+
+
+# The combined administrator amendment is a separate exact reviewed family.
+# Original Snake-only and spec27 contracts retain their immutable identities.
+SPEC46_ADMIN_FORWARD = {
+    **SPEC46_FORWARD,
+    'kind': 'spec46_snake_admin_forward_v1',
+    'schema_sha256': '448bf53fed87cda32e2a8ff6028a23a727928f5bee63b7650c28128c3ecc4ee1',
+    'additions': {
+        **SPEC46_FORWARD['additions'],
+        '20261104010000_allow_multiple_administrators.exs': '6880223cdb7cd9a2f604b348c9c254c44bea5aa441f49b9ef2b9e4e5732b13a6',
+    },
+}
+
+
+# Steering0.2 is a distinct exact current28 -> new29 family. Earlier families
+# remain immutable; all pinned predecessors are retained metadata only.
+SPEC46_STEERING_FORWARD = {
+    'kind': 'spec46_snake_steering_forward_v1',
+    'security_floor_revision': SPEC46_FORWARD['security_floor_revision'],
+    'base_schema_sha256': SPEC46_ADMIN_FORWARD['schema_sha256'],
+    'schema_sha256': '95e0515fb8dd28959b7247a907623cdbec59c68051fd896893f8f92837a5107e',
+    'predecessor_revision': '7a9642fd0caa9e2b5b0253f0f916e2641621b55a',
+    'additions': {
+        '20261104020000_allow_snake_steering_offers.exs': '7f0f83ddc316261cd9981351ab7b9a788fbf26a832ad5e250ca3ad8e8aa84b66',
+    },
+    'history': [*SPEC46_ADMIN_FORWARD['history'], {
+        'source_revision': '7a9642fd0caa9e2b5b0253f0f916e2641621b55a',
+        'docker_image_id': 'sha256:c954eb1b860194b36aa81c00194b1f7e4cedf3b23eef15ccca73d46e231c5ec1',
+        'image_config_digest': 'sha256:1fa5611e0aec404b1557ca246f045761b4b397bac9d398b163479e7a948d0471',
+        'schema_sha256': '448bf53fed87cda32e2a8ff6028a23a727928f5bee63b7650c28128c3ecc4ee1',
+        'archive_sha256': 'd828444a6cce43a756db8ca7b5d350d184c411b30d9c61de32e4eb23fae175e4',
+        'archive_bytes': 47121284,
+    }],
+}
+
+
+# The platform room handoff repair changes no game contract or schema byte.
+# Retained predecessors remain metadata; only a newly reviewed artifact runs.
+SPEC61_ROOM_HANDOFF_FORWARD = {
+    'kind': 'spec61_room_handoff_forward_v1',
+    'security_floor_revision': SPEC46_FORWARD['security_floor_revision'],
+    'base_schema_sha256': SPEC46_STEERING_FORWARD['schema_sha256'],
+    'schema_sha256': SPEC46_STEERING_FORWARD['schema_sha256'],
+    'predecessor_revision': '902b5e03727bb0234175dc70b6aa96349161af81',
+    'additions': {},
+    'history': [*SPEC46_STEERING_FORWARD['history'], {
+        'source_revision': '902b5e03727bb0234175dc70b6aa96349161af81',
+        'docker_image_id': 'sha256:4f0be6277e4f906f8188ffb09d0eb371fd75911b2ff710995d12f311ad0c7705',
+        'image_config_digest': 'sha256:2eea6ff7eb6d6169a9858ef436b7f17a44e4da28a527f5f967f70c0f97d87f89',
+        'schema_sha256': '95e0515fb8dd28959b7247a907623cdbec59c68051fd896893f8f92837a5107e',
+        'archive_sha256': 'dbe238f445071f8d3647e2b3ab43fb6cd7fe967613f378029d8332d87e8ae17a',
+        'archive_bytes': 47180175,
+    }],
+}
+
+
+# The game transport mitigation preserves every schema and saved game byte.
+# Only a newly reviewed artifact may execute; all seven predecessors are history.
+SPEC63_GAME_TRANSPORT_FORWARD = {
+    'kind': 'spec63_game_transport_forward_v1',
+    'security_floor_revision': SPEC46_FORWARD['security_floor_revision'],
+    'base_schema_sha256': SPEC61_ROOM_HANDOFF_FORWARD['schema_sha256'],
+    'schema_sha256': SPEC61_ROOM_HANDOFF_FORWARD['schema_sha256'],
+    'predecessor_revision': 'a3c3afc0d47c325880185205b33cde8fa239c73b',
+    'additions': {},
+    'history': [*SPEC61_ROOM_HANDOFF_FORWARD['history'], {
+        'source_revision': 'a3c3afc0d47c325880185205b33cde8fa239c73b',
+        'docker_image_id': 'sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534',
+        'image_config_digest': 'sha256:8c4416f4a4605dbe1c38d6fa20129abf4dab5b05e59cde9e900013f629f0b0b3',
+        'schema_sha256': '95e0515fb8dd28959b7247a907623cdbec59c68051fd896893f8f92837a5107e',
+        'archive_sha256': 'c15730d375b43cedffe7e8f42749e889fb8b1b27592aef6d62e6f433d09bd43b',
+        'archive_bytes': 47179651,
+    }],
+}
+
+
+def historical_forward(manifest, contract):
+    transition = contract['transition']
+    return any(all(manifest.get(key) == value for key, value in item.items()) for item in transition['history'])
+
+
 def artifact_identity(manifest):
     return {key: manifest[key] for key in ['source_revision', 'docker_image_id', 'image_config_digest',
                                          'schema_sha256', 'archive_sha256', 'archive_bytes']}
@@ -127,7 +233,7 @@ def validate_manifest(value):
 
 def validate_contract(value):
     try:
-        if type(value['format']) is not int or value['format'] not in [1, 2, 3] or value['environment'] != 'staging' or not REV.fullmatch(value['security_floor_revision']): raise ValueError()
+        if type(value['format']) is not int or value['format'] not in [1, 2, 3, 4] or value['environment'] != 'staging' or not REV.fullmatch(value['security_floor_revision']): raise ValueError()
         if not SHA.fullmatch(value['evidence_sha256']) or schema_hash(value['schema_migrations']) != value['schema_sha256']: raise ValueError()
         if not isinstance(value['artifacts'], list) or not 2 <= len(value['artifacts']) <= 4: raise ValueError()
         schemas = [value['schema_migrations']]
@@ -137,24 +243,35 @@ def validate_contract(value):
             base = dict(value['schema_migrations'])
             if base.pop(expansion['migration'], None) != expansion['migration_sha256'] or schema_hash(base) != expansion['base_schema_sha256']: raise ValueError()
             schemas.append(base)
-        if value['format'] == 3:
-            if value['transition'] != SPEC27_FORWARD or value['security_floor_revision'] != SPEC27_FORWARD['security_floor_revision'] or value['schema_sha256'] != SPEC27_FORWARD['schema_sha256']: raise ValueError()
+        if value['format'] in [3, 4]:
+            if value['format'] == 3:
+                transition = SPEC27_FORWARD
+            else:
+                transition = next((item for item in [SPEC46_FORWARD, SPEC46_ADMIN_FORWARD, SPEC46_STEERING_FORWARD, SPEC61_ROOM_HANDOFF_FORWARD, SPEC63_GAME_TRANSPORT_FORWARD]
+                                   if value['transition'] == item), None)
+                if transition is None: raise ValueError()
+            if value['transition'] != transition or value['security_floor_revision'] != transition['security_floor_revision'] or value['schema_sha256'] != transition['schema_sha256']: raise ValueError()
             base = dict(value['schema_migrations'])
-            for name, digest in SPEC27_FORWARD['additions'].items():
+            for name, digest in transition['additions'].items():
                 if base.pop(name, None) != digest: raise ValueError()
-            if len(base) != 17 or schema_hash(base) != SPEC27_FORWARD['base_schema_sha256']: raise ValueError()
+            base_count = 17 if value['format'] == 3 else 29 if transition in [SPEC61_ROOM_HANDOFF_FORWARD, SPEC63_GAME_TRANSPORT_FORWARD] else 28 if transition == SPEC46_STEERING_FORWARD else 22
+            if len(base) != base_count or schema_hash(base) != transition['base_schema_sha256']: raise ValueError()
+            if transition == SPEC63_GAME_TRANSPORT_FORWARD:
+                retained = [transition['predecessor_revision'], SPEC46_FORWARD['predecessor_revision'], SPEC27_FORWARD['predecessor_revision']]
+                if len(value['artifacts']) != 4 or [item['source_revision'] for item in value['artifacts'][:3]] != retained: raise ValueError()
+                if historical_forward(value['artifacts'][3], value): raise ValueError()
         identities = []; revisions = []; seen_schemas = set()
         for manifest in value['artifacts']:
             validate_manifest(manifest)
-            if value['format'] == 3:
-                if not historical_spec27(manifest):
-                    if manifest['schema_migrations'] != value['schema_migrations'] or manifest['source_revision'] in [item['source_revision'] for item in SPEC27_FORWARD['history']]: raise ValueError()
+            if value['format'] in [3, 4]:
+                if not historical_forward(manifest, value):
+                    if manifest['schema_migrations'] != value['schema_migrations'] or manifest['source_revision'] in [item['source_revision'] for item in value['transition']['history']]: raise ValueError()
             elif manifest['schema_migrations'] not in schemas: raise ValueError()
             seen_schemas.add(manifest['schema_sha256'])
             identities.append(manifest['docker_image_id'])
             revisions.append(manifest['source_revision'])
         if len(set(identities)) != len(identities) or len(set(revisions)) != len(revisions): raise ValueError()
-        if value['format'] == 3 and (SPEC27_FORWARD['predecessor_revision'] not in revisions or value['schema_sha256'] not in seen_schemas): raise ValueError()
+        if value['format'] in [3, 4] and (value['transition']['predecessor_revision'] not in revisions or value['schema_sha256'] not in seen_schemas): raise ValueError()
         if value['format'] == 2 and seen_schemas != {value['schema_sha256'], PENDING_OWNER_EXPANSION['base_schema_sha256']}: raise ValueError()
     except (KeyError, TypeError, ValueError) as error: raise ReleaseError('invalid_compatibility_contract') from error
     return value
@@ -428,7 +545,16 @@ class Manager:
 
     def forward_recovery(self, state):
         current = state['current']
-        return self.contract['format'] == 3 and current and not current['known_good'] and not historical_spec27(current['manifest'])
+        return self.contract['format'] in [3, 4] and current and not current['known_good'] and not historical_forward(current['manifest'], self.contract)
+
+    def stopped_predecessor_repair(self, state):
+        # Import-only exceptions for the exact reviewed unconfirmed selections.
+        # This never grants historical execution or broad partial-schema recovery.
+        current = state['current']
+        transition = self.contract.get('transition')
+        return (transition in [SPEC46_STEERING_FORWARD, SPEC61_ROOM_HANDOFF_FORWARD, SPEC63_GAME_TRANSPORT_FORWARD] and current
+                and not current['known_good'] and state['phase'] in ['stopped', 'stopped_forward_failure']
+                and artifact_identity(current['manifest']) == transition['history'][-1])
 
     def inspect_stopped(self, state):
         manifest = state['current']['manifest']
@@ -440,7 +566,7 @@ class Manager:
         return recovery_versions(manifest, self.contract) if self.forward_recovery(state) else accepted_versions(manifest, self.contract)
 
     def inspect_running(self, state):
-        failed_forward = self.contract['format'] == 3 and state['phase'] in ['startup_state_unknown', 'shutdown_state_unknown', 'failed_active_state_unknown']
+        failed_forward = self.contract['format'] in [3, 4] and state['phase'] in ['startup_state_unknown', 'shutdown_state_unknown', 'failed_active_state_unknown']
         method = 'verify_running_identity' if self.forward_recovery(state) or failed_forward else 'verify_running'
         if hasattr(self.backend, method): getattr(self.backend, method)(state['current']['manifest'])
 
@@ -449,7 +575,7 @@ class Manager:
     def import_candidate(self):
         with self.operation():
             state = self.state()
-            repair = self.forward_recovery(state) and state['phase'] in ['stopped', 'stopped_forward_failure']
+            repair = (self.forward_recovery(state) and state['phase'] in ['stopped', 'stopped_forward_failure']) or self.stopped_predecessor_repair(state)
             if state['candidate'] or state['retired'] or (state['current'] and (not state['current']['known_good'] or state['phase'] == 'awaiting_verification') and not repair): raise ReleaseError('finish_or_cleanup_previous_candidate')
             manifest = read_json(self.profile.incoming / 'manifest.json'); self.executable(manifest)
             if repair:
@@ -482,7 +608,7 @@ class Manager:
     def switch(self, state, record):
         manifest = record['manifest']; self.executable(manifest); self.backend.verify_image(manifest)
         old = state['current']
-        if self.contract['format'] == 3 and (not old or (historical_spec27(old['manifest']) and old['manifest']['source_revision'] != SPEC27_FORWARD['predecessor_revision'])):
+        if self.contract['format'] in [3, 4] and (not old or (historical_forward(old['manifest'], self.contract) and old['manifest']['source_revision'] != self.contract['transition']['predecessor_revision'])):
             raise ReleaseError('reviewed_predecessor_selection_required')
         if self.backend.running_app():
             if not old: raise ReleaseError('unmanaged_app_must_already_be_stopped')
@@ -498,16 +624,16 @@ class Manager:
                           phase='awaiting_verification')
         self.save(next_state)
         try:
-            if self.contract['format'] == 3 and isinstance(self.backend, DockerBackend): self.backend.start(manifest, recovering=True)
+            if self.contract['format'] in [3, 4] and isinstance(self.backend, DockerBackend): self.backend.start(manifest, recovering=True)
             else: self.backend.start(manifest)
             self.backend.verify_health(manifest)
         except BaseException:
             try:
-                if self.contract['format'] == 3 and isinstance(self.backend, DockerBackend): self.backend.stop_failed_candidate(manifest)
+                if self.contract['format'] in [3, 4] and isinstance(self.backend, DockerBackend): self.backend.stop_failed_candidate(manifest)
                 else: self.backend.stop_failed_candidate()
             except BaseException:
                 next_state['phase'] = 'failed_active_state_unknown'; self.save(next_state); raise
-            if self.contract['format'] == 3:
+            if self.contract['format'] in [3, 4]:
                 next_state['phase'] = 'stopped_forward_failure'; self.save(next_state)
             else:
                 state['phase'] = 'stopped_after_failure'; self.save(state)
@@ -530,11 +656,11 @@ class Manager:
             self.executable(current['manifest'])
             if self.backend.running_app(): raise ReleaseError('application_already_running')
             self.backend.verify_image(current['manifest'])
-            if self.contract['format'] == 3: self.inspect_stopped(state)
+            if self.contract['format'] in [3, 4]: self.inspect_stopped(state)
             try:
                 self.backend.start(current['manifest']); self.backend.verify_health(current['manifest'])
             except BaseException:
-                if self.contract['format'] == 3:
+                if self.contract['format'] in [3, 4]:
                     try:
                         if isinstance(self.backend, DockerBackend): self.backend.stop_failed_candidate(current['manifest'], recovering=False)
                         else: self.backend.stop_failed_candidate()
@@ -603,13 +729,13 @@ def executable(manifest, contract):
     if contract:
         validate_contract(contract)
         if manifest not in contract['artifacts']: raise ReleaseError('artifact_not_admitted')
-        if contract['format'] == 3 and historical_spec27(manifest): raise ReleaseError('spec27_forward_only_historical_artifact')
+        if contract['format'] in [3, 4] and historical_forward(manifest, contract): raise ReleaseError('spec27_forward_only_historical_artifact' if contract['format'] == 3 else 'spec46_forward_only_historical_artifact')
 
 
 def recovery_versions(manifest, contract):
-    if contract['format'] == 3 and not historical_spec27(manifest):
+    if contract['format'] in [3, 4] and not historical_forward(manifest, contract):
         executable(manifest, contract)
-        additions = sorted(SPEC27_FORWARD['additions'])
+        additions = sorted(contract['transition']['additions'])
         base = sorted(name[:14] for name in contract['schema_migrations'] if name not in additions)
         return [sorted(base + [name[:14] for name in additions[:count]]) for count in range(len(additions) + 1)]
     return accepted_versions(manifest, contract)
@@ -693,7 +819,7 @@ class DockerBackend:
         self.docker('stop', '--time', '30', self.profile.app, timeout=60, monitor=self.guard.ensure_alive)
 
     def stop_failed_candidate(self, manifest=None, recovering=True):
-        if self.contract and self.contract['format'] == 3:
+        if self.contract and self.contract['format'] in [3, 4]:
             executable(manifest, self.contract)
             running = self.running_app()
             if running: self.verify_running_identity(manifest)
@@ -721,7 +847,7 @@ class DockerBackend:
         if self.running_app(): raise ReleaseError('application_already_running')
         self.compose(manifest, 'up', '-d', '--wait', 'gateway')
         self.ensure_database(manifest)
-        if self.contract and self.contract['format'] == 3:
+        if self.contract and self.contract['format'] in [3, 4]:
             with self.drain_guard(recovery_versions(manifest, self.contract) if recovering else accepted_versions(manifest, self.contract)): pass
         self.compose(manifest, 'run', '--rm', '--no-deps', 'app', '/app/bin/migrate')
         self.scoped('db', True)
@@ -733,7 +859,7 @@ class DockerBackend:
         self.scoped('app', True)
         health = json.loads(self.docker('exec', self.profile.app, 'curl', '--fail', '--silent', '--max-time', '5', 'http://127.0.0.1:4000/health', timeout=10))
         if health != {'status': 'ok', 'environment': 'staging', 'revision': manifest['source_revision']}: raise ReleaseError('unhealthy_candidate')
-        if self.contract and self.contract['format'] == 3:
+        if self.contract and self.contract['format'] in [3, 4]:
             # Read-only health also serves the historical predecessor's drain.
             # Execution/confirmation callers enforce eligibility separately.
             self.scoped('db', True)

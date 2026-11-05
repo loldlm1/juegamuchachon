@@ -3,7 +3,6 @@ defmodule Juegamuchachon.GameRuntime.Session do
   use GenServer, restart: :temporary
   alias Juegamuchachon.{GameRuntime, Games}
   alias GameRuntime.Clock
-  alias Games.FiniteFixture
 
   def start_link(match),
     do:
@@ -18,10 +17,12 @@ defmodule Juegamuchachon.GameRuntime.Session do
     wall_start = Juegamuchachon.Clock.utc_now()
     {:ok, match} = Games.start_runtime(match.id, match.runtime_instance_id, wall_start)
     roster = Games.roster(match.id)
+    {:ok, adapter} = Games.Integration.adapter(match.contract)
 
     state = %{
       match: match,
-      fixture: FiniteFixture.init(roster, match.contract, now),
+      adapter: adapter,
+      simulation: adapter.init(roster, match.contract, now),
       seq: Map.new(roster, &{&1, 0}),
       rates: %{},
       subscribers: %{},
@@ -32,13 +33,61 @@ defmodule Juegamuchachon.GameRuntime.Session do
     }
 
     metric(:started, %{at_ms: now}, state)
+
+    Juegamuchachon.Diagnostics.record(
+      Juegamuchachon.Diagnostics.match_context(match),
+      "runtime_started"
+    )
+
     {:ok, schedule(state)}
   end
 
   @impl true
-  def handle_call(:snapshot, _from, state), do: {:reply, {:ok, snapshot(state)}, state}
+  def handle_call(request, from, state) do
+    started = System.monotonic_time(:millisecond)
 
-  def handle_call({:subscribe, user, pid}, _from, state) do
+    try do
+      dispatch_call(request, from, state)
+    rescue
+      exception ->
+        Juegamuchachon.Diagnostics.record(
+          Juegamuchachon.Diagnostics.match_context(state.match),
+          "runtime_failed",
+          %{reason: "exception"}
+        )
+
+        reraise exception, __STACKTRACE__
+    after
+      duration = max(System.monotonic_time(:millisecond) - started, 0)
+
+      if duration >= 250,
+        do:
+          Juegamuchachon.Diagnostics.record(
+            Juegamuchachon.Diagnostics.match_context(state.match),
+            "runtime_slow",
+            %{duration_ms: min(duration, 3_600_000), reason: "slow"}
+          )
+    end
+  end
+
+  defp dispatch_call(request, from, state) do
+    if Juegamuchachon.Benchmarks.enabled?() do
+      source = call_source(request)
+      started = System.monotonic_time()
+
+      try do
+        call(request, from, state, true)
+      after
+        call_timing(:call, System.monotonic_time() - started, source)
+      end
+    else
+      call(request, from, state, false)
+    end
+  end
+
+  defp call(:snapshot, _from, state, _measured?), do: {:reply, {:ok, snapshot(state)}, state}
+
+  defp call({:subscribe, user, pid}, _from, state, _measured?) do
     count = Enum.count(state.subscribers, fn {_, {owner, _}} -> owner == user end)
 
     cond do
@@ -56,12 +105,14 @@ defmodule Juegamuchachon.GameRuntime.Session do
     end
   end
 
-  def handle_call({:input, user, attrs}, _from, state) do
-    state = step(state)
+  defp call({:input, user, attrs}, _from, state, measured?) do
+    state = call_step(state, :input, measured?)
     now = Clock.now()
     {window, count} = Map.get(state.rates, user, {now, 0})
     {window, count} = if now - window >= 1000, do: {now, 0}, else: {window, count}
     state = %{state | rates: Map.put(state.rates, user, {window, count + 1})}
+
+    command = state.adapter.validate_input(attrs)
 
     result =
       cond do
@@ -71,10 +122,7 @@ defmodule Juegamuchachon.GameRuntime.Session do
         count >= 20 ->
           {:error, :rate_limited}
 
-        not is_map(attrs) or Enum.sort(Map.keys(attrs)) != ~w(action seq) ->
-          {:error, :invalid_input}
-
-        attrs["action"] not in ~w(left right stop) ->
+        not match?({:ok, _}, command) ->
           {:error, :invalid_input}
 
         not is_integer(attrs["seq"]) or attrs["seq"] not in 1..1_000_000 ->
@@ -89,9 +137,11 @@ defmodule Juegamuchachon.GameRuntime.Session do
 
     case result do
       :ok ->
+        {:ok, input} = command
+
         state = %{
           state
-          | fixture: FiniteFixture.input(state.fixture, user, attrs["action"], now),
+          | simulation: state.adapter.input(state.simulation, user, input, now),
             seq: Map.put(state.seq, user, attrs["seq"])
         }
 
@@ -104,13 +154,71 @@ defmodule Juegamuchachon.GameRuntime.Session do
     end
   end
 
-  def handle_call(:advance, _from, state) do
-    state = step(state)
+  defp call(:advance, _from, state, measured?) do
+    state = call_step(state, :advance, measured?)
     {:reply, {:ok, snapshot(state)}, state}
   end
 
+  defp call_source(:snapshot), do: :snapshot
+  defp call_source({:subscribe, _, _}), do: :subscribe
+  defp call_source({:input, _, _}), do: :input
+  defp call_source(:advance), do: :advance
+
+  defp call_step(state, _source, false), do: step(state)
+
+  defp call_step(state, source, true) do
+    started = System.monotonic_time()
+
+    try do
+      step(state)
+    after
+      call_timing(:call_step, System.monotonic_time() - started, source)
+    end
+  end
+
+  # Full call body and its step subset overlap. Neither includes mailbox wait,
+  # caller authorization, Channel handling or transport. `after` also captures
+  # ordinary exceptions before the existing runtime failure handling takes over.
+  defp call_timing(event, duration, source),
+    do:
+      :telemetry.execute([:juegamuchachon, :game, event], %{duration: duration}, %{source: source})
+
   @impl true
   def handle_info(:tick, state) do
+    try do
+      tick(state)
+    rescue
+      exception ->
+        Juegamuchachon.Diagnostics.record(
+          Juegamuchachon.Diagnostics.match_context(state.match),
+          "runtime_failed",
+          %{reason: "exception"}
+        )
+
+        reraise exception, __STACKTRACE__
+    end
+  end
+
+  def handle_info({:DOWN, ref, :process, pid, _}, state) do
+    case Map.get(state.subscribers, pid) do
+      {_, ^ref} -> {:noreply, %{state | subscribers: Map.delete(state.subscribers, pid)}}
+      _ -> {:noreply, state}
+    end
+  end
+
+  @impl true
+  def terminate(reason, state) do
+    phase = if reason in [:normal, :shutdown], do: "runtime_stopped", else: "runtime_failed"
+
+    Juegamuchachon.Diagnostics.record(
+      Juegamuchachon.Diagnostics.match_context(state.match),
+      phase
+    )
+
+    :ok
+  end
+
+  defp tick(state) do
     started = System.monotonic_time()
     actual_ms = Clock.now()
     due = state.tick_due_ms
@@ -138,6 +246,15 @@ defmodule Juegamuchachon.GameRuntime.Session do
       end
 
     duration = System.monotonic_time() - started
+    duration_ms = System.convert_time_unit(duration, :native, :millisecond)
+
+    if duration_ms >= 250,
+      do:
+        Juegamuchachon.Diagnostics.record(
+          Juegamuchachon.Diagnostics.match_context(state.match),
+          "runtime_slow",
+          %{duration_ms: min(duration_ms, 3_600_000), reason: "slow"}
+        )
 
     metric(
       :update,
@@ -162,21 +279,14 @@ defmodule Juegamuchachon.GameRuntime.Session do
     if terminal?, do: {:stop, :normal, state}, else: {:noreply, state}
   end
 
-  def handle_info({:DOWN, ref, :process, pid, _}, state) do
-    case Map.get(state.subscribers, pid) do
-      {_, ^ref} -> {:noreply, %{state | subscribers: Map.delete(state.subscribers, pid)}}
-      _ -> {:noreply, state}
-    end
-  end
-
   defp step(%{terminal: terminal} = state) when not is_nil(terminal), do: state
 
   defp step(state) do
-    fixture = FiniteFixture.tick(state.fixture, Clock.now())
-    state = %{state | fixture: fixture}
+    simulation = state.adapter.tick(state.simulation, Clock.now())
+    state = %{state | simulation: simulation}
 
-    if fixture.elapsed_ms >= state.match.contract["duration_ms"] do
-      outcome = FiniteFixture.outcome(fixture)
+    if state.adapter.finished?(simulation) do
+      outcome = state.adapter.outcome(simulation)
 
       started = System.monotonic_time()
 
@@ -203,13 +313,19 @@ defmodule Juegamuchachon.GameRuntime.Session do
 
   defp snapshot(state),
     do:
-      FiniteFixture.snapshot(state.fixture)
+      state.adapter.snapshot(state.simulation)
       |> Map.merge(%{
         "status" => "running",
         "sequences" => Map.new(state.seq, fn {id, seq} -> {Integer.to_string(id), seq} end)
       })
 
   defp broadcast(state) do
+    Juegamuchachon.Diagnostics.trace(
+      Juegamuchachon.Diagnostics.match_context(state.match),
+      "snapshot_queued",
+      %{count: map_size(state.subscribers)}
+    )
+
     payload = snapshot(state)
     measured? = Juegamuchachon.Benchmarks.enabled?()
 
@@ -250,7 +366,7 @@ defmodule Juegamuchachon.GameRuntime.Session do
     do:
       :telemetry.execute([:juegamuchachon, :game, event], measurements, %{
         match_id: state.match.id,
-        adapter: "finite-fixture-v1",
+        adapter: state.match.contract["adapter"],
         phase: if(is_nil(state.terminal), do: :running, else: :terminal)
       })
 

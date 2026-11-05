@@ -3,10 +3,15 @@ defmodule Juegamuchachon.Benchmarks.Operator do
   import Ecto.Query
   alias Juegamuchachon.{Accounts, Benchmarks, Payments, Repo, Rooms, Wallets}
   alias Accounts.{Scope, User}
-  alias Rooms.{Match, Participation, Room, Settings}
+  alias Rooms.{Match, Participation, Room}
   alias Wallets.{Entry, Operation, Wallet}
+  @mixed_credit_minor 200
 
   @commands [
+    :snake_prepare,
+    :snake_open,
+    :snake_invariants,
+    :snake_cleanup,
     :prepare,
     :open,
     :complete_mixed,
@@ -65,20 +70,35 @@ defmodule Juegamuchachon.Benchmarks.Operator do
             {:ok, user} = Accounts.verify_user_email(token, session)
             Accounts.delete_user_session_token(session)
 
+            funding_id = Ecto.UUID.generate()
+
             {:ok, %{operation: %{status: "completed"}}} =
               Wallets.recharge(Scope.for_user(user), %{
                 "amount" => "100,00",
-                "operation_id" => Ecto.UUID.generate()
+                "operation_id" => funding_id
               })
 
-            %{id: user.id, email: user.email, password: password, index: index}
+            %{
+              id: user.id,
+              email: user.email,
+              password: password,
+              index: index,
+              funding_operation_id: funding_id
+            }
           end
 
         mixed = List.last(actors)
         credit = Ecto.UUID.generate()
         debit = Ecto.UUID.generate()
 
-        for {id, kind, amount} <- [{credit, "recharge", 234}, {debit, "withdrawal", 100}] do
+        for {id, kind, amount} <-
+              if(profile.lobbies == 0,
+                do: [],
+                else: [
+                  {credit, "recharge", @mixed_credit_minor},
+                  {debit, "withdrawal", 100}
+                ]
+              ) do
           {:ok, _} =
             Payments.MockControl.configure(id, %{
               user_id: mixed.id,
@@ -95,7 +115,11 @@ defmodule Juegamuchachon.Benchmarks.Operator do
            profile: Map.put(profile, :name, profile_name),
            actors: actors,
            rooms: [],
-           mixed: %{credit: credit, debit: debit, actor: mixed.index}
+           mixed:
+             if(profile.lobbies == 0,
+               do: nil,
+               else: %{credit: credit, debit: debit, actor: mixed.index}
+             )
          }}
       end)
     else
@@ -137,6 +161,47 @@ defmodule Juegamuchachon.Benchmarks.Operator do
             ] do
     {:ok, result} = Juegamuchachon.Benchmarks.Verification.run(action, id)
     Map.put(result, :ok, true)
+  end
+
+  defp command(:snake_prepare, run_id) do
+    {:ok, manifest} =
+      Repo.transact(fn ->
+        {:ok, manifest} = prepare(run_id, "snake12")
+        :ok = write_manifest(run_id, manifest)
+        {:ok, manifest}
+      end)
+
+    %{ok: true, actors: length(manifest.actors), manifest_path: path(run_id)}
+  end
+
+  defp command(:snake_open, run_id) do
+    m = read_manifest(run_id)
+    :ok = policy(%{seats: 12, rules: "snake-configured-steering-rules-v1"})
+    true = m["profile"]["rules"] == "snake-configured-steering-rules-v1"
+    true = m["profile"]["name"] == "snake12" and m["rooms"] == []
+
+    {:ok, room} =
+      Repo.transact(fn ->
+        Rooms.lock_gate!()
+
+        if Repo.exists?(from r in Room, where: r.status in ["waiting", "running"]),
+          do: Repo.rollback(:window_busy)
+
+        {:ok, room} = Rooms.open_game_room("snake-primitive")
+        :ok = write_manifest(run_id, Map.put(m, "rooms", [room.id]))
+        {:ok, room}
+      end)
+
+    %{ok: true, rooms: [room.id]}
+  end
+
+  defp command(:snake_invariants, id),
+    do: Juegamuchachon.Benchmarks.SnakeCohort.verify(read_manifest(id))
+
+  defp command(:snake_cleanup, id) do
+    result = Juegamuchachon.Benchmarks.SnakeCohort.cleanup(read_manifest(id))
+    if result.ok, do: File.rm!(path(id))
+    result
   end
 
   defp command(:prepare, run_id) do
@@ -317,7 +382,7 @@ defmodule Juegamuchachon.Benchmarks.Operator do
       expected =
         cond do
           id in competitors -> Map.fetch!(expected_balances, id)
-          id == mixed_id -> 10_234
+          id == mixed_id -> 10_000 + @mixed_credit_minor
           true -> 10_000
         end
 
@@ -335,7 +400,10 @@ defmodule Juegamuchachon.Benchmarks.Operator do
     true = Enum.all?(entries, &(&1.account != "system:test_house_fee" or &1.delta_minor > 0))
     wallets = Repo.all(from w in Wallet, where: w.user_id in ^ids)
     true = house == p["competitors"] * 150
-    true = Enum.sum(Enum.map(wallets, & &1.available_minor)) + house == length(ids) * 10_000 + 234
+
+    true =
+      Enum.sum(Enum.map(wallets, & &1.available_minor)) + house ==
+        length(ids) * 10_000 + @mixed_credit_minor
 
     %{
       ok: true,
@@ -346,7 +414,7 @@ defmodule Juegamuchachon.Benchmarks.Operator do
       contracts: Enum.map(matches, & &1.contract),
       players: players,
       house_minor: house,
-      issued_minor: length(ids) * 10_000 + 234,
+      issued_minor: length(ids) * 10_000 + @mixed_credit_minor,
       pot_minor: 0,
       reserved_minor: 0,
       incoming_minor: 0
@@ -427,6 +495,18 @@ defmodule Juegamuchachon.Benchmarks.Operator do
     end
   end
 
+  defp profile("snake12"),
+    do:
+      {:ok,
+       %{
+         competitors: 12,
+         lobbies: 0,
+         seats: 12,
+         duration_ms: 300_000,
+         rules: "snake-configured-steering-rules-v1",
+         input_hz: 5
+       }}
+
   defp profile("staging50"),
     do:
       {:ok,
@@ -456,6 +536,18 @@ defmodule Juegamuchachon.Benchmarks.Operator do
 
   defp profile(_), do: {:error, :invalid_profile}
 
+  defp policy(%{rules: "snake-configured-steering-rules-v1"}) do
+    gate = Repo.get(Rooms.Settings, 1) || %Rooms.Settings{}
+    s = Rooms.GameSettings.get("snake-primitive", gate)
+
+    if Juegamuchachon.Games.Integration.enabled?("snake-primitive") and
+         {s.min_players, s.max_players, s.entry_minor, s.fee_basis_points, s.duration_seconds,
+          s.rules_version} ==
+           {2, 12, 10_000, 1500, 300, "snake-configured-steering-rules-v1"},
+       do: :ok,
+       else: {:error, :policy_mismatch}
+  end
+
   defp policy(p) do
     if p.seats == 2 and Application.get_env(:juegamuchachon, :environment) == :test do
       {:ok, _} =
@@ -469,7 +561,7 @@ defmodule Juegamuchachon.Benchmarks.Operator do
         })
     end
 
-    settings = Repo.get(Settings, 1) || %Settings{}
+    settings = Rooms.GameSettings.get("internal-integration")
 
     if {settings.max_active_rooms, settings.min_players, settings.max_players,
         settings.entry_minor, settings.fee_basis_points, settings.fee_version,
@@ -496,17 +588,32 @@ defmodule Juegamuchachon.Benchmarks.Operator do
     File.rename!(p <> ".next", p)
   end
 
+  @doc false
+  def valid_saved_profile?(saved) when is_map(saved) and not is_struct(saved) do
+    with {:ok, expected} <- profile(saved["name"]) do
+      current = Map.new(expected, fn {k, v} -> {Atom.to_string(k), v} end)
+      # Historical cohorts retain readback/cleanup. snake_open independently
+      # requires the current profile before it can create a new offer.
+      accepted =
+        if saved["name"] == "snake12",
+          do: [current, Map.put(current, "rules", "snake-configured-contact-rules-v1")],
+          else: [current]
+
+      Map.delete(saved, "name") in accepted
+    else
+      _ -> false
+    end
+  end
+
+  def valid_saved_profile?(_), do: false
+
   defp read_manifest(id) do
     p = path(id)
     %{size: size, mode: mode, type: :regular} = File.stat!(p)
     true = size <= 65_536 and Bitwise.band(mode, 0o077) == 0
     manifest = File.read!(p) |> Jason.decode!()
     true = manifest["run_id"] == id and manifest["schema"] == "jm-benchmark-actors-v1"
-    {:ok, expected} = profile(manifest["profile"]["name"])
-
-    true =
-      Map.new(expected, fn {k, v} -> {Atom.to_string(k), v} end) ==
-        Map.delete(manifest["profile"], "name")
+    true = valid_saved_profile?(manifest["profile"])
 
     manifest
   end

@@ -62,7 +62,33 @@
           Práctica cerrada para nuevos accesos.
         </p>
       </div>
-      <div :if={!Juegamuchachon.Catalog.staging_example?(game)} class="space-y-3">
+      <div :if={Juegamuchachon.Catalog.snake_preview?(game)} class="space-y-3">
+        <p>
+          Candidata {game.game_release} en pruebas: salas de 2–12 participantes según sus condiciones y cinco minutos de juego. Revisa antes de entrar la Entrada, la comisión y los premios según el plantel real. Recoge comida para ganar masa y alargar tu serpiente.
+        </p>
+        <p>
+          Las salas que ofrecen impulso permiten acelerar consumiendo masa ganada; sus condiciones explican el coste. Incluye colisiones, reaparición protegida y controles personalizables. Práctica funciona en tu dispositivo con un bot local, sin entrada ni premios.
+        </p>
+        <.form for={%{}} action={~p"/juegos/serpientes-preview/competicion"}>
+          <button
+            class="btn btn-primary"
+            disabled={!Juegamuchachon.Catalog.available?(game, :competition)}
+          >Entrar a competición</button>
+        </.form>
+        <.form for={%{}} action={~p"/juegos/serpientes-preview/practica"}>
+          <button class="btn" disabled={!Juegamuchachon.Catalog.available?(game, :practice)}>Iniciar práctica</button>
+        </.form>
+        <p :if={!Juegamuchachon.Catalog.available?(game, :practice)}>
+          Práctica cerrada para nuevos accesos.
+        </p>
+      </div>
+      <div
+        :if={
+          !Juegamuchachon.Catalog.staging_example?(game) &&
+            !Juegamuchachon.Catalog.snake_preview?(game)
+        }
+        class="space-y-3"
+      >
         <p>Estamos preparando este juego. Aún no está disponible.</p>
         <p>Competición: No disponible</p>
         <p>Práctica: No disponible</p>

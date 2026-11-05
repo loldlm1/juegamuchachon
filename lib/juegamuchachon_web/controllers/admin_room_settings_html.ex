@@ -12,6 +12,24 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
           <JuegamuchachonWeb.AdminComponents.section_nav current={:games} />
         </header>
 
+        <.form
+          for={%{}}
+          action={~p"/admin/salas/configuracion"}
+          method="get"
+          id="game-selector"
+          class="space-y-3"
+        >
+          <.input
+            type="select"
+            name="game"
+            id="selected-game"
+            label="Juego a configurar"
+            value={@selected_game}
+            options={@configured_games}
+          />
+          <.button>Seleccionar juego</.button>
+        </.form>
+        <h2 class="text-xl font-semibold" id="selected-game-title">{@selected_title}</h2>
         <section aria-labelledby="catalog-heading" class="space-y-3">
           <h2 id="catalog-heading" class="text-xl font-semibold">Estado del catálogo</h2>
           <ul class="grid gap-3 sm:grid-cols-2">
@@ -21,9 +39,11 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
               class="rounded-box border border-base-300 p-4 space-y-2"
             >
               <h3 class="font-semibold">{game.title}</h3>
-              <%= if Catalog.staging_example?(game) do %>
+              <%= if Catalog.staging_example?(game) or Catalog.snake_preview?(game) do %>
                 <p>
-                  Prueba temporal de staging. Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.
+                  {if Catalog.snake_preview?(game),
+                    do: "Candidata #{game.game_release} en pruebas.",
+                    else: "Prueba temporal de staging."} Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.
                 </p>
                 <p>
                   {if Catalog.available?(game, :competition),
@@ -46,10 +66,54 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
         </section>
 
         <section
+          aria-labelledby="admission-heading"
+          class="space-y-4 rounded-box border border-base-300 p-4 sm:p-6"
+        >
+          <h2 id="admission-heading" class="text-xl font-semibold">
+            Puerta de acceso de la plataforma
+          </h2>
+          <p>
+            Control global de mantenimiento. Cerrar la puerta impide nuevas entradas de todos los juegos; las partidas en curso terminan y las salas en espera se cancelan con devolución de sus reservas.
+          </p>
+          <p>
+            Abrirla permite únicamente los modos habilitados de cada juego con integración disponible. No modifica los ajustes de ningún juego.
+          </p>
+          <.form
+            for={%{}}
+            as={:admission}
+            id="platform-admission"
+            action={~p"/admin/salas/mantenimiento"}
+            class="space-y-3"
+          >
+            <input type="hidden" name="game" value={@selected_game} />
+            <.input
+              type="checkbox"
+              id="platform-competition-enabled"
+              name="admission[competition_enabled]"
+              checked={@admission.competition_enabled}
+              label="Abrir puerta competitiva de la plataforma"
+            />
+            <.input
+              type="checkbox"
+              id="platform-practice-enabled"
+              name="admission[practice_enabled]"
+              checked={@admission.practice_enabled}
+              label="Abrir puerta de Práctica de la plataforma"
+            />
+            <.button>Guardar puerta de la plataforma</.button>
+          </.form>
+        </section>
+
+        <section
           class="space-y-4 rounded-box border border-base-300 p-4 sm:p-6"
           aria-labelledby="mode-heading"
         >
-          <h2 id="mode-heading" class="text-xl font-semibold">Disponibilidad y mantenimiento</h2>
+          <h2 id="mode-heading" class="text-xl font-semibold">
+            Disponibilidad y mantenimiento del juego
+          </h2>
+          <p>
+            Los permisos de este juego se conservan aunque la puerta de la plataforma esté cerrada.
+          </p>
           <div id="admin-mode-status" role="status" class="space-y-2">
             <p>
               {if @availability.competition_enabled,
@@ -78,11 +142,12 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
             action={~p"/admin/salas/disponibilidad"}
             class="space-y-4"
           >
+            <input type="hidden" name="game" value={@selected_game} />
             <.input
               type="checkbox"
               id="competition-enabled"
               name="modes[competition_enabled]"
-              checked={@availability.competition_enabled}
+              checked={@game_modes.competition_enabled}
               label="Permitir nuevas entradas competitivas"
               aria-describedby="competition-help"
             />
@@ -93,7 +158,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
               type="checkbox"
               id="practice-enabled"
               name="modes[practice_enabled]"
-              checked={@availability.practice_enabled}
+              checked={@game_modes.practice_enabled}
               label="Permitir nuevas solicitudes de Práctica"
               aria-describedby="practice-help"
             />
@@ -119,13 +184,14 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
             action={~p"/admin/salas/configuracion"}
             class="space-y-6"
           >
+            <input type="hidden" name="game" value={@selected_game} />
             <fieldset id="capacity-settings" class="space-y-3">
               <legend class="font-semibold">Capacidad y participantes</legend>
               <p id="validated-room-capacity" class="text-sm">
                 Límite operativo autorizado: {@capacity_limit} salas. Un aumento requiere validación operativa previa; este límite no representa capacidad medida del Juego público.
               </p>
               <p id="capacity-help" class="text-sm">
-                Reducir el número de salas cancela las salas en espera excedentes y libera sus reservas. Las partidas en curso continúan; no se crean nuevas salas hasta respetar el límite.
+                Los máximos de cada juego comparten el límite agregado autorizado; no suman capacidad. Reducir el número de salas cancela las salas en espera excedentes y libera sus reservas. Las partidas en curso continúan; no se crean nuevas salas hasta respetar el límite.
               </p>
               <.input
                 type="number"
@@ -168,6 +234,9 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
               <p class="text-sm">
                 Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje. La comisión se descuenta del bote antes de repartir el premio.
               </p>
+              <p class="text-sm">
+                La nueva entrada debe ser un importe positivo de chapitas enteras, sin fracciones.
+              </p>
               <div class="grid gap-4 sm:grid-cols-2">
                 <.input
                   type="text"
@@ -203,6 +272,21 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
               </p>
             </fieldset>
 
+            <.input
+              :if={@selected_game == "snake-primitive"}
+              type="number"
+              id="future-duration"
+              name="settings[duration_seconds]"
+              value={@values["duration_seconds"]}
+              label="Duración de futuras partidas (segundos)"
+              min="30"
+              max="300"
+              errors={Map.get(@errors, :duration_seconds, [])}
+              required
+            />
+            <p :if={@selected_game == "snake-primitive"} class="text-sm">
+              De 30 a 300 segundos; por defecto cinco minutos. Cambia solo nuevas ofertas.
+            </p>
             <fieldset id="rules-settings" class="space-y-3">
               <legend class="font-semibold">Reglas e inicio</legend>
               <.input
@@ -217,22 +301,74 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
                 required
               />
               <p id="rules-help" class="text-sm">
-                La mayor puntuación gana el bote tras la comisión. Si hay empate, se reparte entre quienes empatan en la mayor puntuación. Una partida anulada devuelve la entrada completa, sin comisión.
+                {if @selected_game == "snake-primitive",
+                  do:
+                    "Premios adaptativos para el plantel real de 2 a 12. Todos reciben un premio positivo; eso no garantiza beneficio neto. Los empates comparten solo los puestos ocupados. Se comprueba la viabilidad de todos los planteles antes de guardar.",
+                  else:
+                    "La mayor puntuación gana el bote tras la comisión. Si hay empate, se reparte entre quienes empatan en la mayor puntuación."} Una partida anulada devuelve la entrada completa, sin comisión.
               </p>
               <p id="start-help" class="text-sm">
                 La partida comienza a los 180 segundos desde que hay al menos 2 participantes conectados; antes si todos están listos o se llena la sala. Nuevas entradas no extienden el plazo; bajar del mínimo lo reinicia. Estar listo no es necesario al vencer el plazo.
               </p>
               <p class="text-sm">
-                Estas reglas pertenecen al ejemplo temporal de staging; su ejecución permanece deshabilitada en producción.
+                Las condiciones pertenecen al juego seleccionado. Este formulario no publica juegos ni habilita producción.
               </p>
             </fieldset>
             <.button>Guardar para nuevas ofertas</.button>
           </.form>
         </section>
+        <section aria-labelledby="game-statistics-heading" id="game-statistics" class="space-y-3">
+          <h2 id="game-statistics-heading" class="text-xl font-semibold">Actividad de este juego</h2>
+          <p>
+            Solo actividad real guardada de {@selected_title}. Práctica no crea partidas ni movimientos financieros.
+          </p>
+          <dl class="grid gap-3 sm:grid-cols-2">
+            <div :for={
+              {field, label} <- [
+                rooms: "Salas",
+                participations: "Participaciones",
+                results: "Resultados guardados",
+                settled: "Partidas liquidadas",
+                voided: "Partidas anuladas"
+              ]
+            }>
+              <dt>{label}</dt><dd id={"game-stat-#{field}"}>{Map.fetch!(@statistics, field)}</dd>
+            </div>
+            <div :for={
+              {field, label} <- [
+                committed_minor: "Entradas comprometidas",
+                fee_minor: "Comisiones cobradas",
+                prize_minor: "Premios pagados",
+                refund_minor: "Entradas devueltas"
+              ]
+            }>
+              <dt>{label}</dt><dd id={"game-stat-#{field}"}>
+                {Juegamuchachon.Money.format(Map.fetch!(@statistics, field))}
+              </dd>
+            </div>
+          </dl>
+          <p class="text-sm">
+            Importes originales de liquidaciones y anulaciones, incluida su comisión histórica. La configuración actual no recalcula estos totales. Chapitas gratuitas y simuladas, sin valor monetario ni canje.
+          </p>
+        </section>
       </div>
     </Layouts.app>
     """
   end
+
+  defp rule_label("snake-configured-steering-rules-v1"),
+    do:
+      "Serpientes · premios adaptativos, impulso, colisiones y reaparición · giro según tamaño · duración configurable"
+
+  defp rule_label("snake-configured-contact-rules-v1"),
+    do:
+      "Serpientes · premios adaptativos, impulso, colisiones y reaparición · duración configurable"
+
+  defp rule_label("snake-configured-comeback-rules-v1"),
+    do: "Serpientes · premios adaptativos, impulso y reaparición · duración configurable"
+
+  defp rule_label("snake-configured-rules-v1"),
+    do: "Serpientes · premios adaptativos e impulso · duración configurable"
 
   defp rule_label("fixture-rules-v1"), do: "Partida estándar · 90 segundos"
   defp rule_label("fixture-rules-short-v1"), do: "Partida breve · 10 segundos"

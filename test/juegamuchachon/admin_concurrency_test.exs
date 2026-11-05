@@ -59,7 +59,7 @@ defmodule Juegamuchachon.AdminConcurrencyTest do
     assert Enum.sort(statuses) == [302, 422]
   end
 
-  test "the single-owner database constraint survives simultaneous operator promotions" do
+  test "independent verified accounts can be promoted in simultaneous PostgreSQL transactions" do
     users = Sandbox.unboxed_run(Repo, fn -> [user_fixture(), user_fixture()] end)
 
     on_exit(fn ->
@@ -81,6 +81,6 @@ defmodule Juegamuchachon.AdminConcurrencyTest do
       )
       |> Enum.map(fn {:ok, result} -> result end)
 
-    assert Enum.sort(results) == [:owner_already_assigned, :promoted]
+    assert results == [:promoted, :promoted]
   end
 end

@@ -190,6 +190,15 @@ defmodule Juegamuchachon.Recovery do
           "players" => players
         }
 
+        receipt =
+          if room.game_key == "snake-primitive",
+            do:
+              Map.merge(receipt, %{
+                "game_key" => room.game_key,
+                "game_release" => room.game_release
+              }),
+            else: receipt
+
         {:ok,
          Repo.update!(
            Ecto.Changeset.change(match,

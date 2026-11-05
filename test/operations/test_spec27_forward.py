@@ -64,6 +64,12 @@ class ForwardEngine(Engine):
 
 
 class ForwardReleaseTests(unittest.TestCase):
+    historical_error = 'spec27_forward_only_historical_artifact'
+
+    def test_historical_execution_preserves_the_transition_error_identifier(self):
+        with self.assertRaisesRegex(release.ReleaseError, '^' + self.historical_error + '$'):
+            self.manager.start()
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name); self.profile = release.Profile(self.root / 'install', self.root / 'state')
@@ -119,7 +125,7 @@ class ForwardReleaseTests(unittest.TestCase):
         self.assertEqual(self.manager.state()['current']['manifest'], OLD)
 
     def test_failure_at_each_prefix_keeps_forward_selection_and_retries_after_reload(self):
-        for prefix in range(6):
+        for prefix in range(len(ADDITIONS) + 1):
             with self.subTest(prefix=prefix):
                 self.manager.save(deepcopy(self.initial)); self.engine.versions = release.versions(OLD)
                 self.engine.fail_prefix = prefix; self.stage()
@@ -255,11 +261,18 @@ class ForwardReleaseTests(unittest.TestCase):
 
 
 class ForwardAdmissionTests(unittest.TestCase):
+    source_revision = '59023d521c9e7320362565dcd49b3bac8c5878c5'
+    missing_target_error = 'reviewed_spec27_forward_artifact_required'
+
+    def test_missing_target_preserves_the_transition_error_identifier(self):
+        self.paths = self.paths[:-1]
+        with self.assertRaisesRegex(release.ReleaseError, '^' + self.missing_target_error + '$'):
+            self.prepare()
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup); self.root = Path(self.temp.name)
         self.repo = self.root / 'repo'
         subprocess.run(['git', 'clone', '-q', '--shared', '--no-checkout', str(ROOT), str(self.repo)], check=True, stderr=subprocess.DEVNULL)
-        subprocess.run(['git', '-C', str(self.repo), '-c', 'core.hooksPath=/dev/null', 'checkout', '-q', '--detach', 'HEAD'], check=True)
+        subprocess.run(['git', '-C', str(self.repo), '-c', 'core.hooksPath=/dev/null', 'checkout', '-q', '--detach', self.source_revision], check=True)
         revision = subprocess.check_output(['git', '-C', str(self.repo), 'rev-parse', 'HEAD']).decode().strip()
         self.new, _ = artifact(self.root, 'n', revision)
         schema = compatibility.migration_schema(self.repo, revision)
@@ -334,7 +347,7 @@ class ForwardDockerBoundaryTests(unittest.TestCase):
         self.backend.contract = self.contract
 
     def test_actual_start_requires_prefix_before_migration_and_all22_before_app(self):
-        for prefix in range(6):
+        for prefix in range(len(ADDITIONS) + 1):
             with self.subTest(prefix=prefix):
                 current = sorted(release.versions(OLD) + [n[:14] for n in sorted(ADDITIONS)[:prefix]])
                 calls = []

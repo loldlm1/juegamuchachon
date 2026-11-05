@@ -1,0 +1,35 @@
+{
+  "analysis_sha256": "94a287c68984258984dab461527f1cfbb331e7a97b7c6b75012844693b8fa9b5",
+  "analyzer_elapsed_seconds": 0.457,
+  "analyzer_reproduced_byte_identical": true,
+  "baseline6b_collector_off_all_gates_closed_17_2_14_zero": true,
+  "cleanup_removed_accounts": 12,
+  "command_sha256": "ca59a85dc91fde39edd13217d8c4673228fa9f5d7b2b0fbfd4bbd22b0f30425b",
+  "driver_sha256": "0ace2cf6ed30e91480e463767339a2d74421f66416c78899c7d0d3d64385d267",
+  "expected_protocol_cancellations": 10,
+  "host_samples": 180,
+  "host_sha256": "a5d787e93df92b4984e79d9007c26e07f65e57f30a75153fd2eb8028d2950f21",
+  "managed_confirmation_performed": false,
+  "ok": true,
+  "raw_error_counts": {
+    "console_errors": 0,
+    "failed_requests": 10,
+    "http_errors": 0,
+    "page_errors": 0
+  },
+  "report_sha256": "a4f90e74e2cb1ccd9cd0bd3932ebc910409c7211959790ea8f3118173c4560c7",
+  "restoration_metadata_sha256": "74ac33643fa4d942b1de3235c09c1b3489422d929e73d8a45c3db88c3a5b6e91",
+  "restoration_summary_sha256": "27b885afb630a79cbd5991aa41b3fdc834d33fd6d6636907b953e84b652ab0e4",
+  "schema": "issue63-independent-target-required-review-v1",
+  "six_original_financial_table_projections_exact": true,
+  "source_hashes_current_and_committed": true,
+  "strict_inner_samples": 150,
+  "target_access": false,
+  "unchanged_original_helper_hashes_limits_contract": true,
+  "unexpected_error_counts": {
+    "console_errors": 0,
+    "failed_requests": 0,
+    "http_errors": 0,
+    "page_errors": 0
+  }
+}

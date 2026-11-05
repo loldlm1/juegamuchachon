@@ -85,14 +85,14 @@ try {
   await page.goto('/saldo');
   phase = 'normal free recharge';
   await expect(page.locator('#available-balance')).toHaveText('0 chapitas');
-  await page.locator('#recharge-form').getByLabel('Importe en chapitas').fill('12,34');
+  await page.locator('#recharge-form').getByLabel('Importe en chapitas').fill('12');
   const [acceptedRequest] = await Promise.all([
     page.waitForRequest(request => request.method() === 'POST' && new URL(request.url()).pathname === '/saldo/recargas'),
     page.getByRole('button', { name: 'Recarga simulada gratuita', exact: true }).click(),
   ]);
   const operationId = new URLSearchParams(acceptedRequest.postData() || '').get('recharge[operation_id]');
   if (!operationId) throw new Error('accepted_recharge_identity_missing');
-  await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
+  await expect(page.locator('#available-balance')).toHaveText('12 chapitas');
   await expect(page.locator('#reserved-balance')).toHaveText('0 chapitas');
 
   await stopBackend();
@@ -100,26 +100,26 @@ try {
   const restartedPid = await startBackend();
   expect(restartedPid).not.toBe(originalPid);
   await page.goto('/saldo');
-  await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
+  await expect(page.locator('#available-balance')).toHaveText('12 chapitas');
   phase = 'persisted accepted operation identity';
   await expect(page.getByText(operationId, { exact: true })).toBeVisible();
 
   const csrf = await page.locator('meta[name="csrf-token"]').getAttribute('content');
   phase = 'identity-preserving retry and invalid amount';
   const retry = await context.request.post('/saldo/recargas', {
-    form: { _csrf_token: csrf, 'recharge[operation_id]': operationId, 'recharge[amount]': '12,34' },
+    form: { _csrf_token: csrf, 'recharge[operation_id]': operationId, 'recharge[amount]': '12' },
   });
   expect(retry.status()).toBe(200);
   await page.goto('/saldo');
-  await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
+  await expect(page.locator('#available-balance')).toHaveText('12 chapitas');
   phase = 'single accepted recharge in movement history';
   await expect(page.getByRole('region', { name: 'Movimientos de saldo' }).getByText('Recarga simulada', { exact: true })).toHaveCount(1);
   phase = 'invalid precision rejection';
   await page.locator('#recharge-form').getByLabel('Importe en chapitas').fill('1,001');
   await page.getByRole('button', { name: 'Recarga simulada gratuita', exact: true }).click();
   await expect(page.locator('#flash-error')).toContainText('Importe inválido');
-  await expect(page.locator('#available-balance')).toHaveText('12,34 chapitas');
-  console.log(JSON.stringify({ result: 'passed', backend_restarted: true, persisted_minor: 1234, reserved_minor: 0, retry_effects: 1, invalid_amount_rejected: true }));
+  await expect(page.locator('#available-balance')).toHaveText('12 chapitas');
+  console.log(JSON.stringify({ result: 'passed', backend_restarted: true, persisted_minor: 1200, reserved_minor: 0, retry_effects: 1, invalid_amount_rejected: true }));
 } catch (error) {
   // Keep the phase and exit status without retaining credential-bearing browser errors.
   writeFileSync(join(directory, 'failure.txt'), `Probe phase: ${phase}\nLocation: ${String(error.stack || '').match(/wallet-restart\.mjs:\d+:\d+/)?.[0] || 'unknown'}\nFailure details withheld because browser errors may contain credentials or private DOM.`, { mode: 0o600 });

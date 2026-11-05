@@ -11,7 +11,8 @@ defmodule JuegamuchachonWeb.RoomsLive do
           Map.merge(socket.private, %{
             room_session_token: session["user_token"],
             room_connection_id: nil,
-            room_participation_id: nil
+            room_participation_id: nil,
+            room_mount_participation_id: :unloaded
           })
     }
 
@@ -113,7 +114,40 @@ defmodule JuegamuchachonWeb.RoomsLive do
 
     case result do
       {:ok, data} ->
-        socket |> assign(data) |> attach_connection() |> assign_contract() |> update_clock()
+        # A reservation POST broadcasts before redirecting the browser. Its old
+        # preview must not acquire a lease that its imminent unload will release.
+        # Only a view mounted with this server-read participation may connect.
+        socket =
+          if socket.private.room_mount_participation_id == :unloaded,
+            do:
+              put_in(
+                socket.private.room_mount_participation_id,
+                case Map.get(data, :participation) do
+                  %{id: id} -> id
+                  _ -> nil
+                end
+              ),
+            else: socket
+
+        preview_view =
+          case Map.get(data, :room) do
+            %{game_key: "snake-primitive"} ->
+              true
+
+            nil ->
+              Juegamuchachon.Games.SnakePreview.enabled?() and
+                not Juegamuchachon.Games.InternalFixture.enabled?()
+
+            _ ->
+              false
+          end
+
+        socket
+        |> assign(data)
+        |> assign(:snake_preview_view, preview_view)
+        |> attach_connection()
+        |> assign_contract()
+        |> update_clock()
 
       {:error, _} ->
         socket |> put_flash(:error, "Sala no disponible.") |> redirect(to: ~p"/")
@@ -146,6 +180,9 @@ defmodule JuegamuchachonWeb.RoomsLive do
         socket
 
       is_nil(p) ->
+        clear_connection(socket)
+
+      p.id != socket.private.room_mount_participation_id ->
         clear_connection(socket)
 
       p.status not in ["waiting", "running"] ->
@@ -203,20 +240,51 @@ defmodule JuegamuchachonWeb.RoomsLive do
   end
 
   def render(assigns) do
+    release =
+      case assigns[:room] do
+        %{game_key: "snake-primitive", game_release: value} ->
+          value
+
+        _ ->
+          case Juegamuchachon.Catalog.snake_preview() do
+            %{game_release: value} -> value
+            _ -> "0.1.0"
+          end
+      end
+
+    assigns = assign(assigns, :display_release, release)
+
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <section class="space-y-5">
-        <h1 class="text-3xl font-bold">Salas del ejemplo de staging</h1>
+        <h1 class="text-3xl font-bold">
+          {if @snake_preview_view,
+            do: "Serpientes · candidata #{@display_release}",
+            else: "Salas del ejemplo de staging"}
+        </h1>
         <p>
-          Juego temporal para probar partidas con otros jugadores. Elige una sala y revisa sus condiciones antes de entrar.
+          {if @snake_preview_view,
+            do:
+              "Candidata #{@display_release} en pruebas para 2–12 jugadores. Elige una sala y revisa sus condiciones antes de entrar.",
+            else:
+              "Juego temporal para probar partidas con otros jugadores. Elige una sala y revisa sus condiciones antes de entrar."}
         </p>
         <p>
           Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje. Compites con otros jugadores, sin bots.
         </p>
         <p id="competition-status" role="status">
-          {if @availability.competition_enabled,
-            do: "Competición habilitada para nuevas entradas.",
-            else: "Competición deshabilitada para nuevas entradas."}
+          {cond do
+            !@availability.competition_enabled ->
+              "Competición deshabilitada para nuevas entradas."
+
+            @snake_preview_view &&
+                (!Juegamuchachon.Games.SnakePreview.enabled?() ||
+                   is_nil(Juegamuchachon.GameRuntime.boot_id())) ->
+              "Competición temporalmente no disponible para nuevas entradas."
+
+            true ->
+              "Competición habilitada para nuevas entradas."
+          end}
         </p>
         <p :if={@availability.draining} id="room-draining">
           Mantenimiento: las partidas en curso continúan hasta su liquidación bajo sus condiciones conservadas.
@@ -224,11 +292,12 @@ defmodule JuegamuchachonWeb.RoomsLive do
         <p :if={@availability.running_count > @availability.max_active_rooms}>
           Reducción de capacidad en curso; no se crearán nuevas salas hasta respetar el límite.
         </p>
-        <p>
+        <p id="practice-status" role="status">
           {if @availability.practice_enabled,
             do: "Práctica habilitada para nuevas solicitudes.",
             else: "Práctica deshabilitada para nuevas solicitudes."}
         </p>
+        <JuegamuchachonWeb.SnakeControls.settings :if={@snake_preview_view} />
         <p :if={@room_id && @room.status == "cancelled"} id="room-cancelled">
           Sala cancelada. Las reservas de entrada de esta sala se liberaron sin comisión; otras operaciones reservadas conservan su estado.
         </p>
@@ -268,11 +337,15 @@ defmodule JuegamuchachonWeb.RoomsLive do
             <p>
               Comisión de prueba: {fee(@room.fee_basis_points)}% del bote al repartir los premios. La reserva se libera sin comisión antes del inicio. Una partida anulada devuelve la entrada completa, sin comisión.
             </p>
-            <GameComponents.instructions :if={@game_contract} contract={@game_contract} />
+            <GameComponents.instructions
+              :if={@game_contract}
+              contract={@game_contract}
+              roster_count={if @room.status == "running", do: @roster_size, else: nil}
+            />
             <p :if={!@game_contract}>
               Estas condiciones no permiten iniciar el ejemplo. No se admiten nuevas entradas.
             </p>
-            <p :if={@game_contract}>
+            <p :if={@game_contract && @game_contract["payout_version"] != "snake-adaptive-v1"}>
               La comisión se calcula una vez sobre el bote, redondeada hacia abajo a la centésima de chapita. Las centésimas restantes del premio se asignan entre quienes reciben el reparto por número de cuenta, de menor a mayor.
             </p>
             <p>
@@ -346,7 +419,9 @@ defmodule JuegamuchachonWeb.RoomsLive do
             <button
               class="btn btn-primary"
               disabled={
-                is_nil(@game_contract) or @room.status != "waiting" or @occupancy >= @room.max_players or
+                is_nil(@game_contract) or
+                  (@snake_preview_view && is_nil(Juegamuchachon.GameRuntime.boot_id())) or
+                  @room.status != "waiting" or @occupancy >= @room.max_players or
                   @current_participation != nil
               }
             >Reservar entrada y plaza</button>

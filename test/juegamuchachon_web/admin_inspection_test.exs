@@ -18,9 +18,16 @@ defmodule JuegamuchachonWeb.AdminInspectionTest do
     user = user_fixture()
     unconfirmed_user_fixture()
     player = log_in_user(build_conn(), user)
+    historical_id = Ecto.UUID.generate()
+
+    Juegamuchachon.WalletsFixtures.historical_recharge_fixture(
+      Juegamuchachon.Accounts.Scope.for_user(user),
+      12055,
+      historical_id
+    )
 
     post(player, "/saldo/recargas", %{
-      "recharge" => %{"amount" => "120,55", "operation_id" => Ecto.UUID.generate()}
+      "recharge" => %{"amount" => "120,55", "operation_id" => historical_id}
     })
 
     pending_credit = Ecto.UUID.generate()

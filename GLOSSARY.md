@@ -8,9 +8,33 @@ Vocabulario del catálogo y de las modalidades de juego de la plataforma.
 Una experiencia jugable ofrecida en el catálogo de la plataforma. Un juego puede disponer de varias salas simultáneas.
 _Avoid_: Sala, partida (como sinónimos de juego)
 
+**Versión de juego**:
+Una revisión identificada de un juego, con numeración propia e independiente de la de otros juegos. Identifica la experiencia ofrecida sin sustituir las condiciones particulares de cada partida.
+_Avoid_: Versión de la plataforma, configuración de juego (como sinónimos)
+
+**Configuración de juego**:
+Las condiciones y controles propios de un juego, como su comisión, entradas, capacidad y duración de partida. Cambiar la configuración de un juego no cambia la de otro.
+_Avoid_: Configuración global (como sinónimo)
+
 **Sala**:
 Un espacio de un juego en el que sus participantes comparten una instancia del juego al mismo tiempo.
 _Avoid_: Juego (como sinónimo de sala)
+
+**Arena**:
+El espacio delimitado en el que se desplazan los participantes y aparece la comida durante una partida. Se distingue de la sala que aloja la partida.
+_Avoid_: Sala, partida (como sinónimos)
+
+**Vista de juego**:
+La superficie visible dedicada a jugar una partida o Práctica, con la porción de la arena que observa el jugador, sus indicadores y sus controles. Se distingue de la arena completa y de la sala que aloja la partida.
+_Avoid_: Arena, sala (como sinónimos de vista de juego)
+
+**Comida natural**:
+El alimento que aparece en la arena como parte normal del juego y otorga un punto de masa ganada al recogerlo.
+_Avoid_: Premio, chapitas, comida de colisión (como sinónimos)
+
+**Comida de colisión**:
+El alimento procedente de la masa ganada que se pierde en una colisión. Su valor forma parte de esa masa perdida y no es un premio en chapitas.
+_Avoid_: Comida natural, premio (como sinónimos)
 
 **Práctica**:
 Modalidad de juego sin apuestas que permite entrenar a solas contra bots, sin premios ni efectos sobre el saldo.
@@ -19,6 +43,22 @@ _Avoid_: Sala con dinero (como sinónimo de práctica)
 **Partida**:
 Una competición finita de un juego, con participantes fijados al comenzar y un resultado al finalizar. Una sala es el espacio que la aloja.
 _Avoid_: Juego, sala (como sinónimos de partida)
+
+**Reaparición**:
+El regreso de un participante al juego después de una colisión, dentro de la misma partida y sin aportar otra entrada. La puntuación que conserva depende de las reglas de esa partida.
+_Avoid_: Nueva partida, nueva entrada, devolución de entrada (como sinónimos)
+
+**Puntuación de partida**:
+El resultado no monetario que determina la clasificación de un participante. En el juego de serpientes es el número entero de unidades de masa ganada que conserva al terminar, sin contar su cuerpo inicial.
+_Avoid_: Chapitas, premio, beneficio neto (como sinónimos de puntuación)
+
+**Empate de partida**:
+La igualdad de puntuación final entre dos o más participantes. Comparten posición y el importe conjunto de los premios correspondientes a los puestos que ocupan.
+_Avoid_: Desempate aleatorio, nueva partida (como sinónimos)
+
+**Incidencia de juego**:
+Un fallo o una degradación observable durante el acceso o desarrollo de una partida o Práctica, asociado a esa experiencia para su diagnóstico. La observación de una incidencia no establece por sí sola su causa.
+_Avoid_: Resultado de partida, causa verificada (como sinónimos de incidencia de juego)
 
 **Bot de práctica**:
 Un participante automatizado controlado por la plataforma para entrenar sin dinero real. Nunca es elegible para una partida con dinero.
@@ -45,20 +85,36 @@ El identificador público único de un jugador, visible en partidas y rankings.
 _Avoid_: Correo electrónico, identificador interno (como nombre público del jugador)
 
 **Entrada**:
-El aporte exigido para participar en una partida según sus reglas publicadas. En la versión inicial se utiliza exclusivamente saldo de prueba.
+El aporte positivo de chapitas enteras exigido para participar en una partida según sus reglas publicadas. En la versión inicial se utiliza exclusivamente saldo de prueba.
 _Avoid_: Premio, comisión (como sinónimos de entrada)
 
 **Bote**:
 El total de las entradas de una partida antes de descontar la comisión de la casa.
 _Avoid_: Premio individual, beneficio neto
 
+**Comisión de la casa**:
+La parte del bote destinada a la plataforma al liquidarse una partida completada, según las reglas publicadas de esa partida.
+_Avoid_: Entrada, premio, comisión de retiro (como sinónimos)
+
 **Premio**:
 El importe que recibe un participante al liquidarse una partida. Recibir un premio no implica haber obtenido un beneficio neto.
 _Avoid_: Beneficio neto (como sinónimo de premio)
 
+**Recuperación parcial de la entrada**:
+Un resultado en el que el premio recibido es mayor que cero y menor que la entrada aportada. Reduce la pérdida de la partida, pero no constituye un beneficio neto positivo ni una devolución por anulación.
+_Avoid_: Beneficio neto positivo, devolución de entrada (como sinónimos)
+
 **Beneficio neto de una partida**:
 La diferencia entre el premio recibido y la entrada aportada para esa partida. Es positivo únicamente si el premio supera la entrada.
 _Avoid_: Premio, importe retirado (como sinónimos de beneficio neto de una partida)
+
+**Recarga**:
+Una operación solicitada por un jugador para añadir a su saldo un importe positivo de chapitas enteras.
+_Avoid_: Entrada, premio, beneficio neto (como sinónimos)
+
+**Retiro**:
+Una operación solicitada por un jugador para retirar chapitas disponibles de su saldo. Su importe puede ser entero o tener hasta dos decimales.
+_Avoid_: Premio, beneficio neto, devolución de entrada (como sinónimos)
 
 **Ranking de ganancias**:
 Una clasificación de jugadores por la suma de sus beneficios netos de partidas, sin contar recargas ni retiros. La posición refleja los resultados de juego, no el saldo disponible de la cuenta.
@@ -79,3 +135,11 @@ _Avoid_: Autorización de entrada (como sinónimo del estado listo)
 **Devolución de entrada**:
 La restitución completa de una entrada ya comprometida cuando se anula la partida, sin comisión para la casa.
 _Avoid_: Premio, beneficio neto, liberación de reserva
+
+**Administrador**:
+Una cuenta promovida explícitamente por un operador autorizado que accede a la administración mediante su propia contraseña y MFA. Pueden coexistir varios administradores, con credenciales y sesiones independientes.
+_Avoid_: Propietario único (como sinónimo de administrador)
+
+**Agente de staging**:
+La identidad técnica dedicada y configurada para agentes en staging. Su acreditación privada de operador se distingue de la verificación de un buzón real; completa los términos y el MFA normales y nunca habilita producción.
+_Avoid_: Propietario, correo verificado por SMTP, omisión de MFA (como sinónimos)

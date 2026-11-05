@@ -1,0 +1,798 @@
+{
+  "status": "published-and-verified",
+  "approval_received": true,
+  "source": {
+    "repository": "loldlm1/juegamuchachon",
+    "issue_number": 46,
+    "url": "https://github.com/loldlm1/juegamuchachon/issues/46",
+    "title": "Build the playable snake game primitive 0.1.0",
+    "state": "OPEN",
+    "labels": [
+      "ready-for-agent"
+    ],
+    "comments": [],
+    "existing_sub_issues": [],
+    "normalized_body_sha256": "0907715ec0c81ac67baa252bf777e9a0f80720af87f4deba5c4eae2009b4a332",
+    "local_spec_sha256": "631a28a61d73d44070c07a5b608a81b70dd2d179e9e172e9ebe6ef7a37d2c239",
+    "updated_at": "2026-11-03T19:41:10Z"
+  },
+  "specification_stories": 118,
+  "ticket_count": 13,
+  "direct_edge_count": 17,
+  "initial_frontier": [
+    "T01",
+    "T02"
+  ],
+  "constraints": {
+    "parent_content_unchanged": true,
+    "no_child_issues_created": false,
+    "publication_requires_approved_breakdown": true,
+    "implementation_not_started": true,
+    "future_refinement_deferred": true
+  },
+  "tickets": [
+    {
+      "key": "T01",
+      "title": "Preserve existing Partidas behind an explicit game integration boundary",
+      "file": "01-explicit-game-integration.md",
+      "blocked_by": [],
+      "source_stories": [
+        103,
+        104,
+        105,
+        106,
+        107,
+        117
+      ],
+      "github_issue_number": 47,
+      "github_url": "https://github.com/loldlm1/juegamuchachon/issues/47",
+      "local_body_sha256": "3564867fa31124963a4886e785b994fcec93d77aa8560b5acf5c9a9fd0931271",
+      "published_body_sha256": "eff6b55a22c649d94c22ef90da8b7b792e707550859c2c53bcf967fd901267d5",
+      "blocked_by_issue_numbers": [],
+      "created_body_sha256": "eff6b55a22c649d94c22ef90da8b7b792e707550859c2c53bcf967fd901267d5",
+      "create_exit_code": 0,
+      "published_normalized_body_sha256": "3184b281080a6730f127ff9fb8b20db6023b0bac23d1531ad004d81e3ec30688",
+      "live_verification": {
+        "key": "T01",
+        "number": 47,
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/47",
+        "state": "open",
+        "labels": [
+          "ready-for-agent"
+        ],
+        "parent": 46,
+        "blocked_by": [],
+        "blocking": [
+          49
+        ],
+        "normalized_body_sha256": "3184b281080a6730f127ff9fb8b20db6023b0bac23d1531ad004d81e3ec30688",
+        "verified": true
+      },
+      "approved_source_sha256": "8f64170061456ad4035e0d05d2c9dd4684a1a1cc81db3f8b891c815bad606ab5"
+    },
+    {
+      "key": "T02",
+      "title": "Use whole Recargas and Entradas without losing fractional balances",
+      "file": "02-whole-funding-and-entry-inputs.md",
+      "blocked_by": [],
+      "source_stories": [
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "github_issue_number": 48,
+      "github_url": "https://github.com/loldlm1/juegamuchachon/issues/48",
+      "local_body_sha256": "1c2d9105e4f536aa3c5d73abfa523524fead962c5a056721215aab75b1f78cd9",
+      "published_body_sha256": "d56467fce579a11d519a8c7333c00f792df7e3694d3aa42fca66ce68e48f4d8a",
+      "blocked_by_issue_numbers": [],
+      "created_body_sha256": "d56467fce579a11d519a8c7333c00f792df7e3694d3aa42fca66ce68e48f4d8a",
+      "create_exit_code": 0,
+      "published_normalized_body_sha256": "efdfaf16ec066ce2c5c602fcd6689e3d36480d0757bb15b77502f2170ef572b3",
+      "live_verification": {
+        "key": "T02",
+        "number": 48,
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/48",
+        "state": "open",
+        "labels": [
+          "ready-for-agent"
+        ],
+        "parent": 46,
+        "blocked_by": [],
+        "blocking": [
+          57
+        ],
+        "normalized_body_sha256": "efdfaf16ec066ce2c5c602fcd6689e3d36480d0757bb15b77502f2170ef572b3",
+        "verified": true
+      },
+      "approved_source_sha256": "da54a02816a98ba87aff41ae8e60ebe8e3038d029eec1bcc57fe90ee1c944157"
+    },
+    {
+      "key": "T03",
+      "title": "Complete an isolated snake duel from catalog to wallet result",
+      "file": "03-complete-snake-duel.md",
+      "blocked_by": [
+        "T01"
+      ],
+      "source_stories": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        75,
+        76,
+        90,
+        104,
+        109
+      ],
+      "github_issue_number": 49,
+      "github_url": "https://github.com/loldlm1/juegamuchachon/issues/49",
+      "local_body_sha256": "47a367ea5a0538e719833a1cf0e6f83776be8ad29db5ec259e3b5ad298be2d2a",
+      "published_body_sha256": "3790d3185b69b8613a7c18c4cd9b73f3a3803e99a3a3ff19d0af2f23a9efba8b",
+      "blocked_by_issue_numbers": [
+        47
+      ],
+      "created_body_sha256": "04737e18f5dc9a01f44d39081c92dce6b42da2dc75385c1642d5c47abf9a67d6",
+      "create_exit_code": 0,
+      "published_normalized_body_sha256": "1cc5cef6d6cc05c3996353c6934a5771398a1ae0cbb1b9afba5e98cda1645777",
+      "live_verification": {
+        "key": "T03",
+        "number": 49,
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/49",
+        "state": "open",
+        "labels": [
+          "ready-for-agent"
+        ],
+        "parent": 46,
+        "blocked_by": [
+          47
+        ],
+        "blocking": [
+          50,
+          51,
+          52
+        ],
+        "normalized_body_sha256": "1cc5cef6d6cc05c3996353c6934a5771398a1ae0cbb1b9afba5e98cda1645777",
+        "verified": true
+      },
+      "approved_source_sha256": "8ef6e233f54e3b15582115469aa433063c12ac2eff474ba406fded2725e4d94b"
+    },
+    {
+      "key": "T04",
+      "title": "Play 2–12-player Salas with exact adaptive premios and ties",
+      "file": "04-all-rosters-adaptive-prizes-and-ties.md",
+      "blocked_by": [
+        "T03"
+      ],
+      "source_stories": [
+        6,
+        10,
+        22,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        85,
+        97,
+        110
+      ],
+      "github_issue_number": 50,
+      "github_url": "https://github.com/loldlm1/juegamuchachon/issues/50",
+      "local_body_sha256": "f2e617d17c6a1d004c88135433c8f03525feaa553c54e3eaaf215a3573f4a3cd",
+      "published_body_sha256": "74ff23ec57d58e77176d2e96c492d430e8332d7bbf30f4d99a51a30607fa04fd",
+      "blocked_by_issue_numbers": [
+        49
+      ],
+      "created_body_sha256": "74ff23ec57d58e77176d2e96c492d430e8332d7bbf30f4d99a51a30607fa04fd",
+      "create_exit_code": 0,
+      "published_normalized_body_sha256": "57fdccc2db27a9c421ed6f065056faefa443de5043621fa648be0d39fca0821a",
+      "live_verification": {
+        "key": "T04",
+        "number": 50,
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/50",
+        "state": "open",
+        "labels": [
+          "ready-for-agent"
+        ],
+        "parent": 46,
+        "blocked_by": [
+          49
+        ],
+        "blocking": [
+          57
+        ],
+        "normalized_body_sha256": "57fdccc2db27a9c421ed6f065056faefa443de5043621fa648be0d39fca0821a",
+        "verified": true
+      },
+      "approved_source_sha256": "04e5ddba77246ce677c2ac4ea8e5b14849e9647725890c3335dd53483f9e9f30"
+    },
+    {
+      "key": "T05",
+      "title": "Use boost as a visible earned-mass tradeoff",
+      "file": "05-earned-mass-boost.md",
+      "blocked_by": [
+        "T03"
+      ],
+      "source_stories": [
+        17,
+        18,
+        21,
+        23,
+        24,
+        25,
+        26,
+        27,
+        108,
+        109
+      ],
+      "github_issue_number": 51,
+      "github_url": "https://github.com/loldlm1/juegamuchachon/issues/51",
+      "local_body_sha256": "b0695d835bb05d5980064a9715b55bd03b9101dfe363a5a87d7e99dba4d3a0d5",
+      "published_body_sha256": "d3c74dc01c178e246d9b6131b0b68cf17d526e7e08c1d5d1175e8ade7a0c4fb3",
+      "blocked_by_issue_numbers": [
+        49
+      ],
+      "created_body_sha256": "d3c74dc01c178e246d9b6131b0b68cf17d526e7e08c1d5d1175e8ade7a0c4fb3",
+      "create_exit_code": 0,
+      "published_normalized_body_sha256": "9285baca415d7e1b3f146974ae217cd4067bfd03e682d4705694fa245bf4c66a",
+      "live_verification": {
+        "key": "T05",
+        "number": 51,
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/51",
+        "state": "open",
+        "labels": [
+          "ready-for-agent"
+        ],
+        "parent": 46,
+        "blocked_by": [
+          49
+        ],
+        "blocking": [
+          53,
+          54,
+          55
+        ],
+        "normalized_body_sha256": "9285baca415d7e1b3f146974ae217cd4067bfd03e682d4705694fa245bf4c66a",
+        "verified": true
+      },
+      "approved_source_sha256": "9cec4a1c92836eb5cd1b926d118e57217293895c015adf9ae2193c4e4e9f8285"
+    },
+    {
+      "key": "T06",
+      "title": "Recover from boundary collisions with timed retention and protected return",
+      "file": "06-boundary-comeback-and-food.md",
+      "blocked_by": [
+        "T03"
+      ],
+      "source_stories": [
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        40,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        62,
+        63,
+        108
+      ],
+      "github_issue_number": 52,
+      "github_url": "https://github.com/loldlm1/juegamuchachon/issues/52",
+      "local_body_sha256": "eeab7429fa554af54ba9a47037717489a94d9d3c19eb51635ee7c6844fb5291d",
+      "published_body_sha256": "cfb6d1ade48f90abf89edfd2836e593d073281d9b7ce854f24a67c5bb06815cd",
+      "blocked_by_issue_numbers": [
+        49
+      ],
+      "created_body_sha256": "cfb6d1ade48f90abf89edfd2836e593d073281d9b7ce854f24a67c5bb06815cd",
+      "create_exit_code": 0,
+      "published_normalized_body_sha256": "ebd120e68c4d5a94e5fa62c0797999744c0b8315dbfd60c51f64eb9c12e71eaf",
+      "live_verification": {
+        "key": "T06",
+        "number": 52,
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/52",
+        "state": "open",
+        "labels": [
+          "ready-for-agent"
+        ],
+        "parent": 46,
+        "blocked_by": [
+          49
+        ],
+        "blocking": [
+          53,
+          55
+        ],
+        "normalized_body_sha256": "ebd120e68c4d5a94e5fa62c0797999744c0b8315dbfd60c51f64eb9c12e71eaf",
+        "verified": true
+      },
+      "approved_source_sha256": "074b3f8e65a33d141ad0459b0c4cac5826bded317b455c30208a7598ac967def"
+    },
+    {
+      "key": "T07",
+      "title": "Resolve snake-body and head contact fairly during boosted play",
+      "file": "07-fair-snake-contact.md",
+      "blocked_by": [
+        "T05",
+        "T06"
+      ],
+      "source_stories": [
+        35,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        48,
+        49,
+        50,
+        51,
+        54,
+        55,
+        57,
+        62,
+        63,
+        108,
+        109
+      ],
+      "github_issue_number": 53,
+      "github_url": "https://github.com/loldlm1/juegamuchachon/issues/53",
+      "local_body_sha256": "8bd332b76ed82a103a97dae0f350e72f6bddff1117b0dfe00ea1ffbc04248d74",
+      "published_body_sha256": "417bbe8c77f930a42fdce36a6bb9c36259e053248004e65db0f39ee8f4b2742c",
+      "blocked_by_issue_numbers": [
+        51,
+        52
+      ],
+      "created_body_sha256": "417bbe8c77f930a42fdce36a6bb9c36259e053248004e65db0f39ee8f4b2742c",
+      "create_exit_code": 0,
+      "published_normalized_body_sha256": "4c1ac45fd1b563dc523d4676dd17b93f08e9cb02935a9865b40f483efca5364f",
+      "live_verification": {
+        "key": "T07",
+        "number": 53,
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/53",
+        "state": "open",
+        "labels": [
+          "ready-for-agent"
+        ],
+        "parent": 46,
+        "blocked_by": [
+          51,
+          52
+        ],
+        "blocking": [
+          56
+        ],
+        "normalized_body_sha256": "4c1ac45fd1b563dc523d4676dd17b93f08e9cb02935a9865b40f483efca5364f",
+        "verified": true
+      },
+      "approved_source_sha256": "f8c51634c3a018bb8319ed66979b68f1e703322a1e298a95d8287948fe0ff7ff"
+    },
+    {
+      "key": "T08",
+      "title": "Play with customizable desktop and touch controls",
+      "file": "08-device-local-controls.md",
+      "blocked_by": [
+        "T05"
+      ],
+      "source_stories": [
+        13,
+        15,
+        16,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "github_issue_number": 54,
+      "github_url": "https://github.com/loldlm1/juegamuchachon/issues/54",
+      "local_body_sha256": "65b66374bdf049c4d1616c34114afd1863caac1750a637bdfa7d2909c739b050",
+      "published_body_sha256": "e5e0559eee0f107ec8b0fb261e976b53470e009432b99a593154eea39dbf94d5",
+      "blocked_by_issue_numbers": [
+        51
+      ],
+      "created_body_sha256": "e5e0559eee0f107ec8b0fb261e976b53470e009432b99a593154eea39dbf94d5",
+      "create_exit_code": 0,
+      "published_normalized_body_sha256": "b66069a31874a7ece7713605090f91f010549563f2cbf3f23c44401d6d8f8280",
+      "live_verification": {
+        "key": "T08",
+        "number": 54,
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/54",
+        "state": "open",
+        "labels": [
+          "ready-for-agent"
+        ],
+        "parent": 46,
+        "blocked_by": [
+          51
+        ],
+        "blocking": [
+          56
+        ],
+        "normalized_body_sha256": "b66069a31874a7ece7713605090f91f010549563f2cbf3f23c44401d6d8f8280",
+        "verified": true
+      },
+      "approved_source_sha256": "f785714104f77a750adcc2aa14e96f0e9f274521e9d6193ab34c74a28fbd95f7"
+    },
+    {
+      "key": "T09",
+      "title": "Resume interrupted control without resetting the Partida",
+      "file": "09-reconnect-and-untrusted-input.md",
+      "blocked_by": [
+        "T05",
+        "T06"
+      ],
+      "source_stories": [
+        13,
+        41,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        94,
+        107,
+        108,
+        109
+      ],
+      "github_issue_number": 55,
+      "github_url": "https://github.com/loldlm1/juegamuchachon/issues/55",
+      "local_body_sha256": "66d7a31ba449d581ae62d14d487d6ac322cdf0e7f571e152e73f4964376ea228",
+      "published_body_sha256": "8ad60045825c39a7aa230c1ea74c127145cd13ef684d63701bc6ff1657401243",
+      "blocked_by_issue_numbers": [
+        51,
+        52
+      ],
+      "created_body_sha256": "8ad60045825c39a7aa230c1ea74c127145cd13ef684d63701bc6ff1657401243",
+      "create_exit_code": 0,
+      "published_normalized_body_sha256": "9d5b69fa8193d327dbc712faf7ba7e7f9a57f311b8de8ebd7aa59b08e9b5f693",
+      "live_verification": {
+        "key": "T09",
+        "number": 55,
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/55",
+        "state": "open",
+        "labels": [
+          "ready-for-agent"
+        ],
+        "parent": 46,
+        "blocked_by": [
+          51,
+          52
+        ],
+        "blocking": [
+          58
+        ],
+        "normalized_body_sha256": "9d5b69fa8193d327dbc712faf7ba7e7f9a57f311b8de8ebd7aa59b08e9b5f693",
+        "verified": true
+      },
+      "approved_source_sha256": "8c82058a5be040f01a0524e38ef11bd7843ba161f64aaaec3ebc949ba1e566a9"
+    },
+    {
+      "key": "T10",
+      "title": "Learn the complete snake game in browser-local Práctica",
+      "file": "10-browser-local-practice.md",
+      "blocked_by": [
+        "T07",
+        "T08"
+      ],
+      "source_stories": [
+        4,
+        16,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "github_issue_number": 56,
+      "github_url": "https://github.com/loldlm1/juegamuchachon/issues/56",
+      "local_body_sha256": "e46a14557b805c5b2b3fadc22155e717e52308064c04d5decac96c6f663eb4dc",
+      "published_body_sha256": "6693322b58e0c39d167b5deea0547d0e814076ff54fbf3d8e8d6a2b4af3cc3f4",
+      "blocked_by_issue_numbers": [
+        53,
+        54
+      ],
+      "created_body_sha256": "6693322b58e0c39d167b5deea0547d0e814076ff54fbf3d8e8d6a2b4af3cc3f4",
+      "create_exit_code": 0,
+      "published_normalized_body_sha256": "db70e017460f8b386c3ec32d0eda203f64e59f50f9432acce567a44fd6a1d43c",
+      "live_verification": {
+        "key": "T10",
+        "number": 56,
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/56",
+        "state": "open",
+        "labels": [
+          "ready-for-agent"
+        ],
+        "parent": 46,
+        "blocked_by": [
+          53,
+          54
+        ],
+        "blocking": [
+          59
+        ],
+        "normalized_body_sha256": "db70e017460f8b386c3ec32d0eda203f64e59f50f9432acce567a44fd6a1d43c",
+        "verified": true
+      },
+      "approved_source_sha256": "c34d52fb6968120425dff5af6fdf75dc832f645300248da4fddd9ced1f9315bc"
+    },
+    {
+      "key": "T11",
+      "title": "Operate each Juego with independent conditions and statistics",
+      "file": "11-per-game-operation-and-statistics.md",
+      "blocked_by": [
+        "T02",
+        "T04"
+      ],
+      "source_stories": [
+        4,
+        5,
+        6,
+        10,
+        65,
+        81,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "github_issue_number": 57,
+      "github_url": "https://github.com/loldlm1/juegamuchachon/issues/57",
+      "local_body_sha256": "1fdbc67f7b8062fc3ddbed3dcea952d3d0c18a0ae1aa79c7f8eb18e599d83eb8",
+      "published_body_sha256": "a9d5296aca294a1f91632cba06cb5a985466903ac0c274ee6b084cffabf5fb00",
+      "blocked_by_issue_numbers": [
+        48,
+        50
+      ],
+      "created_body_sha256": "a9d5296aca294a1f91632cba06cb5a985466903ac0c274ee6b084cffabf5fb00",
+      "create_exit_code": 0,
+      "published_normalized_body_sha256": "2249121c73373fc6a5caa636576d56516438ad2d8c0a45494efb07faa419d57f",
+      "live_verification": {
+        "key": "T11",
+        "number": 57,
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/57",
+        "state": "open",
+        "labels": [
+          "ready-for-agent"
+        ],
+        "parent": 46,
+        "blocked_by": [
+          48,
+          50
+        ],
+        "blocking": [
+          58
+        ],
+        "normalized_body_sha256": "2249121c73373fc6a5caa636576d56516438ad2d8c0a45494efb07faa419d57f",
+        "verified": true
+      },
+      "approved_source_sha256": "4cc0236cdb859ab7f2cf2971d2f820540d79ae7dc96cab30235979132c68f1a4"
+    },
+    {
+      "key": "T12",
+      "title": "Preserve one financial outcome through updates and failures",
+      "file": "12-update-recovery-and-history.md",
+      "blocked_by": [
+        "T09",
+        "T11"
+      ],
+      "source_stories": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        83,
+        84,
+        85,
+        99,
+        100,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ],
+      "github_issue_number": 58,
+      "github_url": "https://github.com/loldlm1/juegamuchachon/issues/58",
+      "local_body_sha256": "68d42c93f8bc0769daf95db932f10d6301a5643880186871d35d9ada339069de",
+      "published_body_sha256": "f01c118bcbd7ffa359705c1f1f3585aac99d40f105ea5dd794fbfc75edc7a6fd",
+      "blocked_by_issue_numbers": [
+        55,
+        57
+      ],
+      "created_body_sha256": "f01c118bcbd7ffa359705c1f1f3585aac99d40f105ea5dd794fbfc75edc7a6fd",
+      "create_exit_code": 0,
+      "published_normalized_body_sha256": "6a6295dfd76c7f4fd1f1fb83832f262a3b94b764b063f5f0b6c123ff9f914061",
+      "live_verification": {
+        "key": "T12",
+        "number": 58,
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/58",
+        "state": "open",
+        "labels": [
+          "ready-for-agent"
+        ],
+        "parent": 46,
+        "blocked_by": [
+          55,
+          57
+        ],
+        "blocking": [
+          59
+        ],
+        "normalized_body_sha256": "6a6295dfd76c7f4fd1f1fb83832f262a3b94b764b063f5f0b6c123ff9f914061",
+        "verified": true
+      },
+      "approved_source_sha256": "bde7c23bd28a91f721f2379199c47b238cd5d6f6cd231ee107946d052be61b11"
+    },
+    {
+      "key": "T13",
+      "title": "Verify the assembled primitive with a real twelve-player baseline",
+      "file": "13-real-game-staging-acceptance.md",
+      "blocked_by": [
+        "T10",
+        "T12"
+      ],
+      "source_stories": [
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118
+      ],
+      "github_issue_number": 59,
+      "github_url": "https://github.com/loldlm1/juegamuchachon/issues/59",
+      "local_body_sha256": "017798479e1fb5a33d0511c0e006d15ac324ee32dce477dfb911d53ee512c716",
+      "published_body_sha256": "064ef03bd3fc0ef0652789fdff949f91cdb423dd2502ae05b8a0990033a07dbe",
+      "blocked_by_issue_numbers": [
+        56,
+        58
+      ],
+      "created_body_sha256": "064ef03bd3fc0ef0652789fdff949f91cdb423dd2502ae05b8a0990033a07dbe",
+      "create_exit_code": 0,
+      "published_normalized_body_sha256": "fb78ea19e934d552a502b48bb231b341dea6dda559d913ee1ee1dd7d4b48c664",
+      "live_verification": {
+        "key": "T13",
+        "number": 59,
+        "url": "https://github.com/loldlm1/juegamuchachon/issues/59",
+        "state": "open",
+        "labels": [
+          "ready-for-agent"
+        ],
+        "parent": 46,
+        "blocked_by": [
+          56,
+          58
+        ],
+        "blocking": [],
+        "normalized_body_sha256": "fb78ea19e934d552a502b48bb231b341dea6dda559d913ee1ee1dd7d4b48c664",
+        "verified": true
+      },
+      "approved_source_sha256": "9160c38bd11bf971075ddb41664af9747e32c0d01104eff2e62d2f749f8be9a7"
+    }
+  ],
+  "review": {
+    "independent_vertical_slice_review": "completed; equal-score duel and candidate-profile guardrails incorporated",
+    "independent_scope_and_repository_review": "completed; no critical remaining findings",
+    "validation": {
+      "stories_covered": 118,
+      "ticket_templates": 13,
+      "direct_edges": 17,
+      "cycle_free": true,
+      "redundant_edges": [],
+      "all_branches_reach_final": true,
+      "no_implementation_paths_or_code_in_bodies": true,
+      "local_links_and_whitespace_valid": true,
+      "application_tests_run": false
+    }
+  },
+  "approval": {
+    "source": "explicit user approval after review of the 13-ticket breakdown",
+    "user_text": "That is looking neat, go ahead and creates the tickets please",
+    "recorded_at": "2026-11-03T19:59:43.705159+00:00"
+  },
+  "publication": {
+    "method": "authenticated gh CLI with native --parent and --blocked-by",
+    "started_at": "2026-11-03T19:59:43.705219+00:00",
+    "children_verified": true,
+    "dependencies_verified": true,
+    "parent_content_verified_unchanged": true,
+    "created_count": 13,
+    "bodies_rendered": true,
+    "reverse_dependencies_verified": true,
+    "verified_at": "2026-11-03T20:02:09.219360+00:00",
+    "native_edge_count": 17,
+    "verification_receipt": "publication-verification.json",
+    "independent_audit": {
+      "verified_at": "2026-11-03T20:01:43.808414Z",
+      "agent": "ticket_publication_audit",
+      "method": "55 read-only GitHub API requests; independently rendered approved bodies and checked source hashes, parent, labels and exact dependency graph",
+      "findings": [],
+      "mutations_performed": false,
+      "passed": true
+    }
+  },
+  "execution_preparation": {
+    "formatting": "Removed extra blank EOF lines from local ticket sources for Git whitespace checks; approved source hashes retained separately; published bodies/content and dependencies unchanged."
+  }
+}

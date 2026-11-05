@@ -22,6 +22,7 @@ defmodule Juegamuchachon.RecoveryConcurrencyTest do
   setup do
     :ok = Sandbox.mode(Repo, :auto)
     previous = Repo.get(Settings, 1)
+    previous_games = Repo.all(Rooms.GameSettings)
     GameFixtures.runtime_setup()
     fixture = GameFixtures.game_fixture()
     {:ok, extra} = Rooms.open_fixture_room()
@@ -52,6 +53,13 @@ defmodule Juegamuchachon.RecoveryConcurrencyTest do
           else
             Repo.delete_all(Settings)
           end
+
+          Repo.delete_all(Rooms.GameSettings)
+
+          Enum.each(previous_games, fn row ->
+            attrs = row |> Map.from_struct() |> Map.delete(:__meta__)
+            Repo.insert!(struct(Rooms.GameSettings, attrs))
+          end)
 
           {:ok, :cleaned}
         end)
@@ -139,6 +147,7 @@ defmodule Juegamuchachon.RecoveryConcurrencyTest do
         outcome: "pending"
       })
 
+    Juegamuchachon.WalletsFixtures.historical_recharge_fixture(scope, 1234, credit)
     {:ok, _} = Wallets.recharge(scope, %{"amount" => "12,34", "operation_id" => credit})
     debit = Ecto.UUID.generate()
 

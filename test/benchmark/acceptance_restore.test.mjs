@@ -2,6 +2,23 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fingerprint,csrf,financialSummary} from '../../deployment/acceptance/restore.mjs';
 import * as restore from '../../deployment/acceptance/restore.mjs';
+test('original migration rows bind wallet user identity while allowing new columns and order',()=>{
+  const before=[{user_id:11,available_minor:1234,reserved_minor:0},{user_id:22,available_minor:5000,reserved_minor:0}];
+  const after=[{...before[1],new_column:null},{...before[0],new_column:null}];
+  assert.equal(restore.preservedRows(before,after,'user_id'),true);
+  assert.equal(restore.preservedRows(before,after,'id'),false);
+  assert.equal(restore.preservedRows(before,[{...after[0],available_minor:5001},after[1]],'user_id'),false);
+  assert.equal(restore.preservedRows(before,[after[0]],'user_id'),false);
+  assert.equal(restore.preservedRows(before,[...after,{user_id:33,available_minor:1,reserved_minor:0}],'user_id'),false);
+  assert.equal(restore.preservedRows(before,[after[0],after[0]],'user_id'),false);
+});
+test('original migration rows preserve each account and credential column exactly',()=>{
+  const before=[{id:1,encrypted_secret:'retained-ciphertext',last_totp_step:4},{id:2,encrypted_secret:'other-ciphertext',last_totp_step:6}];
+  const after=before.map(row=>({...row,new_column:'allowed'})).reverse();
+  assert.equal(restore.preservedRows(before,after,'id'),true);
+  assert.equal(restore.preservedRows(before,[{...after[0],last_totp_step:7},after[1]],'id'),false);
+  assert.equal(restore.preservedRows(before,[{id:2,last_totp_step:6},after[1]],'id'),false);
+});
 test('restore comparisons ignore JSON key order but preserve financial and MFA differences',()=>{
   assert.equal(fingerprint({b:2,a:{z:1,y:0}}),fingerprint({a:{y:0,z:1},b:2}));
   assert.notEqual(fingerprint({balance:100}),fingerprint({balance:101}));
@@ -26,6 +43,17 @@ test('restored replays bind the original owned funding and pending credit/debit 
   assert.deepEqual(requests.map(r=>r.fields),[{'recharge[operation_id]':'fund','recharge[amount]':'100,00'},{'recharge[operation_id]':'credit','recharge[amount]':'12,34'},{'withdrawal[operation_id]':'debit','withdrawal[amount]':'2,34'}]);
   assert.throws(()=>restore.restoredPaymentRequests({...snapshot,operations:snapshot.operations.slice(1)},1),/restore_payment_identity/);
   assert.throws(()=>restore.restoredPaymentRequests({...snapshot,operations:[...snapshot.operations,operation('second-fund',1,'recharge',10000,'completed')]},1),/restore_payment_identity/);
+});
+test('restored whole-credit replays preserve exact identities alongside historical fractions',()=>{
+  const op=(id,kind,amount_minor,status)=>({id,user_id:1,kind,amount_minor,status});
+  const snapshot={operations:[op('fund','recharge',10000,'completed'),op('credit','recharge',1200,'pending'),op('debit','withdrawal',234,'pending')]};
+  assert.deepEqual(restore.restoredPaymentRequests(snapshot,1).map(r=>r.fields),[
+    {'recharge[operation_id]':'fund','recharge[amount]':'100,00'},
+    {'recharge[operation_id]':'credit','recharge[amount]':'12,00'},
+    {'withdrawal[operation_id]':'debit','withdrawal[amount]':'2,34'},
+  ]);
+  assert.throws(()=>restore.restoredPaymentRequests({...snapshot,operations:[...snapshot.operations,op('second-credit','recharge',1234,'pending')]},1),/restore_payment_identity/);
+  assert.throws(()=>restore.restoredPaymentRequests({...snapshot,operations:snapshot.operations.map(o=>o.id==='credit'?{...o,amount_minor:1250}:o)},1),/restore_payment_identity/);
 });
 test('replay proof rejects a balanced transfer even when total issuance remains unchanged',()=>{
   const account=(id)=>({operations:[{id:'credit-'+id}],wallets:[{user_id:id,available_minor:100,reserved_minor:0,incoming_capacity_minor:0}],matches:[],ledger:[{operation_id:'credit-'+id,account:`user:${id}:available`,delta_minor:100},{operation_id:'credit-'+id,account:'system:test_issuance',delta_minor:-100}]});

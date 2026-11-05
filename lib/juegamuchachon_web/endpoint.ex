@@ -8,6 +8,7 @@ defmodule JuegamuchachonWeb.Endpoint do
   socket "/game", JuegamuchachonWeb.GameSocket,
     websocket: [
       connect_info: [session: @session_options],
+      compress: true,
       max_frame_size: 4096,
       check_origin: {JuegamuchachonWeb.GameSocket, :allowed_origin?, []}
     ],
@@ -50,6 +51,8 @@ defmodule JuegamuchachonWeb.Endpoint do
   plug Plug.Telemetry,
     event_prefix: [:phoenix, :endpoint],
     log: {__MODULE__, :request_log_level, []}
+
+  plug JuegamuchachonWeb.DiagnosticBodyLimit
 
   plug Plug.Parsers,
     parsers: [:urlencoded, :multipart, :json],

@@ -1,0 +1,146 @@
+{
+  "schema": "issue62-bounded-staging-controls-v1",
+  "observed_at": "2026-11-05T04:08:25.137850+00:00",
+  "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+  "docker_image_id": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
+  "source_image_unchanged": true,
+  "target_acceptance": false,
+  "ordinary_non_game_control": {
+    "ok": true,
+    "actor_index": 2,
+    "elapsed_ms": 7006,
+    "decision_errors": {
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_requests": 0,
+      "http_errors": 0
+    },
+    "report_sha256": "7d5ab942e68df939d462d744c70413d17b99ec4236b949b2f948c962434b9740",
+    "prepared_script_sha256": "fd15716e740753f63b8635bded603bfe6aad85f180286fbd996ea7bc3584792e"
+  },
+  "settled_game_read_to_result_control": {
+    "ok": true,
+    "actor_index": 2,
+    "elapsed_ms": 8144,
+    "decision_errors": {
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_requests": 3,
+      "http_errors": 0
+    },
+    "failure_events": [
+      {
+        "phase": "terminal_game_read_join",
+        "elapsed_ms": 6287,
+        "event": "request_failed",
+        "request_alias": 20,
+        "path": "incident_report",
+        "resource": "fetch",
+        "method": "POST",
+        "navigation": false,
+        "request_phase": "terminal_game_read_join",
+        "prior_response_status": 202,
+        "body_finished": false,
+        "failure": "net::ERR_ABORTED",
+        "canceled": true
+      },
+      {
+        "phase": "terminal_game_read_join",
+        "elapsed_ms": 6451,
+        "event": "request_failed",
+        "request_alias": 21,
+        "path": "incident_report",
+        "resource": "fetch",
+        "method": "POST",
+        "navigation": false,
+        "request_phase": "terminal_game_read_join",
+        "prior_response_status": 202,
+        "body_finished": false,
+        "failure": "net::ERR_ABORTED",
+        "canceled": true
+      },
+      {
+        "phase": "settled_result",
+        "elapsed_ms": 7140,
+        "event": "request_failed",
+        "request_alias": 22,
+        "path": "incident_report",
+        "resource": "fetch",
+        "method": "POST",
+        "navigation": false,
+        "request_phase": "terminal_game_read_join",
+        "prior_response_status": 202,
+        "body_finished": false,
+        "failure": "net::ERR_ABORTED",
+        "canceled": true
+      }
+    ],
+    "events_dropped": 0,
+    "report_sha256": "0ec3c88804e1d6bbe5d4b27e46e5b10326e57b3ba6ddedc306bbf6fb8398bde4",
+    "prepared_script_sha256": "d01f0bb9303d47b034655ccb7da7499f23b09bd282d2a1195679209b6e94b51a",
+    "new_entry_or_game_inputs": false
+  },
+  "financial_comparison": {
+    "ok": true,
+    "normal_controls_financial_invariants_exact": true,
+    "sha256": "ea0326f22a04fa136c114d9447ef54181a6f278519a14b3126206b35da550614",
+    "gross_minor": 120000,
+    "pool_minor": 102000,
+    "house_minor": 18000,
+    "commits": 12,
+    "settlements": 12,
+    "reserved_minor": 0,
+    "incoming_minor": 0,
+    "pot_minor": 0
+  },
+  "normal_owned_cleanup": {
+    "ok": true,
+    "removed_accounts": 12
+  },
+  "restoration": {
+    "ok": true,
+    "source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+    "image": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
+    "phase": "awaiting_verification",
+    "known_good": false,
+    "observed_at": "2026-11-05T04:07:20.772468+00:00",
+    "config_sha256": "6b658ead15da4fb327cb545cb61f4b5d47a657ccd36c73bb6dd0f9be482e1e0e",
+    "collector_off": true,
+    "temporary_run_removed": true,
+    "retained_friend_fixture_flags": true,
+    "db": {
+      "users": 17,
+      "admins": 2,
+      "wallets": 14,
+      "waiting": 0,
+      "nonterminal": 0,
+      "pending": 0,
+      "held": 0,
+      "schema_count": 29,
+      "master_closed": true,
+      "snake_closed": true
+    },
+    "candidate": null,
+    "previous_known_good": [
+      true,
+      true
+    ],
+    "retired_known_good": [
+      false
+    ]
+  },
+  "retained_new_match_observations": {
+    "records": 94,
+    "event_set_sha256": "2117eec195f0718cbca68de461a1f5cd7c5daf4f4ed80b9f01cce9da0e3d5a1e",
+    "same_retained_event_set_after_replacement": true,
+    "no_start_uid10002_distribution_none": true,
+    "scope": "valid retained records in this bounded read-only disk snapshot; excludes expired, dropped, corrupt or not-yet-written observations; no event-production or causal completeness claim"
+  },
+  "limits": [
+    "Controls use one already-settled owned player and do not prove twelve-player acceptance.",
+    "All three reproduced cancellations are optional incident POST/fetch after HTTP202; first two precede deliberate navigation.",
+    "HTTP202 is a best-effort HTTP response, not proof of durable journal delivery.",
+    "The exact Chromium cancellation mechanism and all ten original f1dd requests are not retrospectively established.",
+    "Original f1dd remains FAILED; all original timing/game/financial/UI gates remain required for a fresh complete run."
+  ]
+}

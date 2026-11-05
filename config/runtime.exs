@@ -15,6 +15,19 @@ environment =
 config :juegamuchachon, :environment, environment
 config :juegamuchachon, :release_revision, System.get_env("SOURCE_REVISION", "development")
 
+# Diagnostics are independent of benchmark and game availability flags. A missing
+# or unsafe directory disables recording safely; it must never prevent boot.
+config :juegamuchachon,
+       :game_incident_directory,
+       System.get_env("GAME_INCIDENT_DIR") ||
+         if(environment in [:staging, :production], do: "/var/lib/juegamuchachon/incidents")
+
+# Ephemeral typed control files are separate from the capped durable reports.
+config :juegamuchachon,
+       :game_incident_control_directory,
+       System.get_env("GAME_INCIDENT_CONTROL_DIR") ||
+         if(environment in [:staging, :production], do: "/tmp/jm-game-incident-control")
+
 # Public identity only; plaintext bootstrap passwords are transient operator stdin.
 case System.get_env("OWNER_EMAIL") do
   nil ->
@@ -27,6 +40,13 @@ case System.get_env("OWNER_EMAIL") do
       raise ArgumentError, "OWNER_EMAIL must be a valid account email"
     end
 end
+
+# A private technical identity is independent of SMTP and is never enabled by
+# copied production flags. Runtime predicates repeat these exact environment guards.
+config :juegamuchachon,
+  staging_agent_enabled:
+    environment == :staging and System.get_env("STAGING_AGENT_ENABLED") == "true",
+  staging_agent_email: System.get_env("STAGING_AGENT_EMAIL")
 
 # Only a pinned gateway address grants forwarding authority. Direct/local
 # execution defaults to no trusted proxies; never trust a private range.
@@ -148,8 +168,15 @@ case System.get_env("MFA_ENCRYPTION_KEY") do
     end
 end
 
-# Explicit server-only opt-in; the private fixture environment gate still applies.
+# Explicit server-only runtime opt-in; each game retains its environment gate.
 config :juegamuchachon, :game_runtime_enabled, System.get_env("GAME_RUNTIME_ENABLED") == "true"
+
+# Fixed assembled snake capability for isolated staging rehearsal. Ordinary
+# admission still requires the existing master and selected-game mode decisions.
+# Development test controls and production remain separate from this opt-in.
+config :juegamuchachon,
+       :snake_staging_enabled,
+       environment == :staging and System.get_env("SNAKE_STAGING_ENABLED") == "true"
 
 # Private bounded capture and offline fixture preparation are independent opt-ins.
 # Production cannot enable either, even if copied environment flags are present.

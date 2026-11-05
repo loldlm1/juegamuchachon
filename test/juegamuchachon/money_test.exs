@@ -2,6 +2,23 @@ defmodule Juegamuchachon.MoneyTest do
   use ExUnit.Case, async: true
   alias Juegamuchachon.Money
 
+  test "whole input policy uses exact value and never changes the shared money precision" do
+    for {value, minor} <- [
+          {"1", 100},
+          {"01,0", 100},
+          {"12.00", 1200},
+          {"90000000000", Money.max_minor()}
+        ] do
+      assert Money.parse_whole(value) == {:ok, minor}
+    end
+
+    for value <- ["0", "0,01", "1.10", "12,34", "1.001", "-1", "1e2", %{}, nil] do
+      assert Money.parse_whole(value) == {:error, :invalid_amount}
+    end
+
+    assert Money.parse("12,34") == {:ok, 1234}
+  end
+
   test "two-decimal amounts parse exactly without floats or implicit rounding" do
     for {value, minor} <- [
           {"1", 100},

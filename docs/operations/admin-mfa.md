@@ -1,6 +1,6 @@
 # Administración y Authenticator
 
-La administración requiere una cuenta con prueba genuina del correo, una promoción explícita del operador, un inicio de sesión normal reciente y Authenticator. La primera cuenta registrada no recibe permisos especiales. Solo puede existir una cuenta administradora; el índice de PostgreSQL aplica también a promociones simultáneas.
+La administración requiere una cuenta con prueba genuina del correo, una promoción explícita del operador, un inicio de sesión normal reciente y Authenticator. La primera cuenta registrada no recibe permisos especiales. Pueden coexistir varias cuentas administradoras con credenciales, MFA y sesiones independientes. La identidad técnica dedicada de staging usa acreditación privada de operador, distinta de un buzón real; consulta [el contrato del agente de staging](../agents/staging-agent.md). Esta excepción limitada no habilita otras cuentas ni producción.
 
 ## Clave privada del entorno
 
@@ -25,7 +25,7 @@ Después de que la cuenta del propietario confirme su correo, el operador ejecut
 bin/mix-local admin.promote correo-del-propietario@example.com
 ```
 
-La operación es idempotente para la misma cuenta y rechaza cuentas sin confirmar y la creación de un segundo administrador. No genera contraseñas, autenticadores o cuentas. La función `Juegamuchachon.Admin.promote_owner/1` permite la misma acción desde una consola de operador de un release; no existe un endpoint web para promover cuentas.
+La operación es idempotente para la misma cuenta, rechaza cuentas sin verificar y permite promover explícitamente otras cuentas verificadas sin alterar las existentes. No genera contraseñas, autenticadores o cuentas. La función `Juegamuchachon.Admin.promote_owner/1` permite la misma acción desde una consola de operador de un release; no existe un endpoint web para promover cuentas.
 
 ## Configuración y acceso
 

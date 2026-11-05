@@ -58,7 +58,14 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsConcurrencyTest do
       end)
     end)
 
-    %{conn: conn, user: user, session: session, codes: codes, before: before}
+    %{
+      conn: conn,
+      user: user,
+      session: session,
+      codes: codes,
+      before: before,
+      before_game: Rooms.GameSettings.get("internal-integration")
+    }
   end
 
   test "role revocation after the HTTP plugs but before the settings gate rejects the write",
@@ -124,6 +131,19 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsConcurrencyTest do
            ) == {302, ["/users/log-in"]}
   end
 
+  test "master maintenance writes recheck ownership after the HTTP plug while waiting for the aggregate gate",
+       context do
+    assert blocked_write(
+             context,
+             fn ->
+               Repo.update_all(from(u in User, where: u.id == ^context.user.id),
+                 set: [role: :player]
+               )
+             end,
+             "/admin/salas/mantenimiento"
+           ) == {403, []}
+  end
+
   defp blocked_write(context, change_auth, path \\ @path) do
     parent = self()
 
@@ -156,15 +176,16 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsConcurrencyTest do
 
             try do
               params =
-                if path == "/admin/salas/disponibilidad" do
-                  %{"modes" => %{"competition_enabled" => "false", "practice_enabled" => "false"}}
+                if path in ["/admin/salas/disponibilidad", "/admin/salas/mantenimiento"] do
+                  field = if path == "/admin/salas/mantenimiento", do: "admission", else: "modes"
+                  %{field => %{"competition_enabled" => "false", "practice_enabled" => "false"}}
                 else
                   %{
                     "settings" => %{
                       "max_active_rooms" => "2",
                       "min_players" => "2",
                       "max_players" => "4",
-                      "entry_amount" => "25,50",
+                      "entry_amount" => "25",
                       "fee_percent" => "20,00",
                       "fee_version" => "fixture-fee-v1",
                       "rules_version" => "fixture-rules-short-v1"
@@ -191,6 +212,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsConcurrencyTest do
       assert Task.await(held, 10_000) == {:ok, :released}
       response = Task.await(writing, 10_000)
       assert Repo.get!(Settings, 1) == context.before
+      assert Rooms.GameSettings.get("internal-integration") == context.before_game
       response
     after
       send(held.pid, :release)
