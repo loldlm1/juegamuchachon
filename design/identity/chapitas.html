@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es-VE">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080d25">
+  <title>Mis chapitas · Juegamuchachón</title>
+  <link rel="icon" href="./exports/compact-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./tokens.css"><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./chapitas.css">
+  <script type="module" src="./chapitas.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar a mis chapitas</a>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="./index.html#juegos" aria-label="Juegamuchachón, volver a juegos"><img src="./exports/wordmark.svg" width="280" height="68" alt="Juegamuchachón"></a>
+    <nav aria-label="Navegación principal"><a class="nav-link" href="./index.html#juegos">Juegos</a><a class="nav-link current" href="#main" aria-current="page">Chapitas</a></nav>
+    <span class="wallet-account" id="wallet-account">Arepita ✓</span>
+  </div></header>
+  <main id="main" class="page wallet-page" tabindex="-1">
+    <p class="specimen-label">Vista previa local · datos de ejemplo</p>
+    <section class="wallet-heading"><div><p class="eyebrow">TU RATO DE JUEGO, CON TODO CLARO</p><h1>Tus chapitas, bien claras</h1><p>Lo que tienes disponible, lo que apartaste y cada movimiento en su lugar.</p></div><img src="./exports/mascot-small.webp" width="160" height="107" alt="Nuestra mascota sonriente con gorra venezolana"></section>
+    <aside class="test-policy" aria-label="Acerca de las chapitas de prueba"><strong>Son de prueba. Para jugar y explorar.</strong><p>Las chapitas de prueba son gratis, simuladas y sin valor monetario. No se compran, canjean ni retiran como dinero real. Tampoco se convertirán después en créditos con valor monetario ni en bolívares.</p><p>Referencia simulada: 1 chapita = Bs 1. No se transfiere dinero real.</p></aside>
+    <section class="access-panel wallet-panel" id="access-panel" aria-labelledby="access-title" hidden><h2 id="access-title"></h2><p id="access-copy"></p><a class="button primary" id="access-next" href="./index.html#juegos">Volver al catálogo</a></section>
+    <div id="wallet-content">
+      <section class="balance-grid" aria-label="Tus chapitas de prueba">
+        <div class="balance-card available-card"><span class="balance-icon" aria-hidden="true">✦</span><h2>Disponibles</h2><p class="balance-value"><strong class="amount-number" id="available-balance">383,33</strong><span>chapitas de prueba</span></p><p class="wallet-help">Puedes usarlas en otra entrada u operación simulada.</p></div>
+        <div class="balance-card"><span class="balance-icon" aria-hidden="true">◷</span><h2>Reservadas</h2><p class="balance-value"><strong class="amount-number" id="reserved-balance">100</strong><span>chapitas de prueba</span></p><p class="wallet-help" id="reserved-help">100 chapitas apartadas para una entrada. Todavía no están comprometidas al bote.</p></div>
+      </section>
+      <div class="wallet-links"><a class="button secondary" href="./rooms.html">Ver salas <span aria-hidden="true">→</span></a><a class="text-link" href="#activity">Ir a mis movimientos ↓</a></div>
+      <div class="form-grid">
+        <form id="recharge-form" class="wallet-panel" aria-labelledby="recharge-title" novalidate>
+          <p class="eyebrow">GRATIS · SOLO SIMULACIÓN</p><h2 id="recharge-title">Unas chapitas para probar</h2><p>Una recarga simulada no es una compra. El saldo se acredita solo cuando la operación está completada.</p>
+          <label for="recharge-amount">Importe de la recarga</label><input id="recharge-amount" name="recharge-amount" type="text" inputmode="decimal" maxlength="16" autocomplete="off" aria-describedby="recharge-hint recharge-error" aria-invalid="false" placeholder="10">
+          <p class="field-hint" id="recharge-hint">Chapitas enteras y positivas. Sin separadores de miles; puedes escribir 10 o 10,00. Límite total: 90.000.000.000 chapitas, contando disponibles, reservadas y recargas pendientes.</p><p class="field-error" id="recharge-error" role="alert" hidden></p>
+          <button class="button primary" type="submit">Solicitar recarga simulada gratis</button>
+        </form>
+        <form id="withdrawal-form" class="wallet-panel" aria-labelledby="withdrawal-title" novalidate>
+          <p class="eyebrow">SIN TRANSFERIR DINERO</p><h2 id="withdrawal-title">Prueba un retiro simulado</h2><p>Al solicitarlo, el importe queda reservado mientras se procesa. No es un cobro ni una ganancia.</p>
+          <label for="withdrawal-amount">Importe del retiro</label><input id="withdrawal-amount" name="withdrawal-amount" type="text" inputmode="decimal" maxlength="16" autocomplete="off" aria-describedby="withdrawal-hint withdrawal-error" aria-invalid="false" placeholder="0,00">
+          <p class="field-hint" id="withdrawal-hint">Importe positivo, entero o con hasta dos decimales. Sin separadores de miles. Usa solo tus chapitas disponibles.</p><p class="field-error" id="withdrawal-error" role="alert" hidden></p>
+          <button class="button secondary" type="submit">Solicitar retiro simulado</button>
+        </form>
+      </div>
+      <section class="wallet-panel request-panel" id="request-panel" aria-labelledby="request-title" hidden><div class="request-header"><h2 id="request-title" tabindex="-1"></h2><span class="request-status" id="request-status"></span></div><p class="request-amount"><strong class="amount-number" id="request-amount"></strong><span>chapitas de prueba</span></p><p id="request-copy" role="status"></p><p class="field-hint">Esta solicitud es una muestra local. No se envió al servidor. Su estado no cambia por esperar o volver a pulsar. Preparar otra muestra restablece los saldos del ejemplo; no cancela una operación.</p><button class="button secondary" type="button" id="request-reset">Preparar otra muestra</button></section>
+      <section class="activity-section" id="activity" aria-labelledby="activity-title"><div class="activity-heading"><div><p class="eyebrow">CADA MOVIMIENTO CUENTA SU PARTE</p><h2 id="activity-title" tabindex="-1">El recorrido de tus chapitas</h2></div><span class="activity-limit">Hasta 100 movimientos en la aplicación</span></div><p class="wallet-help">Una solicitud, una reserva y un resultado son cosas distintas. Recibir un premio no garantiza recuperar la entrada ni obtener beneficio neto.</p><div class="activity-message" id="activity-message" hidden><p id="activity-feedback" role="status"></p><button class="button secondary" id="activity-recovery" type="button">Volver a ver movimientos</button></div><ol class="activity-list" id="activity-list" aria-label="Movimientos de ejemplo"></ol></section>
+    </div>
+    <div class="play-note"><span aria-hidden="true">✦</span><p>Lo importante es pasarla bien. Los puntos de una partida no son chapitas, el premio no es el saldo y una devolución de entrada no es un premio.</p></div>
+  </main>
+  <footer class="site-footer"><span>Juega. Comparte. Pásala bien.</span><a href="./index.html#juegos">Volver a juegos →</a></footer>
+  <aside class="review-tools" aria-label="Herramientas de revisión"><details><summary>Revisar chapitas</summary><div class="review-body"><p><strong>Muestra local de diseño.</strong> Ninguna acción modifica una cuenta, guarda preferencias, envía solicitudes o mueve dinero. Cada cambio de cuenta, actividad o texto restablece la muestra. Los resultados de abajo son momentos independientes: no son controles de un participante ni respuestas de un proveedor.</p><div class="review-fields">
+    <label>Cuenta de muestra<select id="account-state"><option value="signed-in">Con sesión · correo confirmado</option><option value="signed-out">Sin sesión</option><option value="unverified">Con sesión · correo sin confirmar</option></select></label>
+    <label>Actividad de muestra<select id="activity-state"><option value="available">Con movimientos</option><option value="empty">Cuenta nueva · sin movimientos</option><option value="loading">Cargando · muestra fija</option><option value="error">Error</option><option value="partial">Contenido parcial</option><option value="unavailable">No disponible</option><option value="success">Recuperada</option></select></label>
+    <label>Estado de la solicitud de muestra<select id="request-state" disabled><option value="pending">Pendiente</option><option value="completed">Completada</option><option value="failed">Fallida</option></select></label>
+    <label class="checkbox-label"><input id="long-content" type="checkbox">Importes y texto largos</label>
+  </div><p class="review-footnote">Base exacta: recarga de 500, entrada comprometida de 100, premio de 83,33 y reserva actual de 100: 383,33 disponibles y 100 reservadas. El premio recuperó parte de la entrada; beneficio neto −16,67. Los importes largos usan una recarga de 90.000.000.000 y un premio de 99,99: beneficio neto −0,01 y reserva actual de 100. El historial es independiente de la oferta de salas; sus premios no anuncian un reparto para una partida nueva. El máximo reproduce Money.max_minor; no define otra política.</p></div></details></aside>
+</body>
+</html>

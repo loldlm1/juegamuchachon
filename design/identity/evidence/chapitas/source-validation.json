@@ -1,0 +1,82 @@
+{
+  "scope": "standalone #71 chapitas/activity; application files unchanged",
+  "runtime": "local HTML/CSS/ES module, Montserrat and accepted assets; BigInt exact hundredths",
+  "toolchain": {
+    "node": "24.16.0",
+    "npm": "11.13.0",
+    "playwright": "1.64.1",
+    "chromiumRevision": "1248",
+    "chromiumVersion": "156.0.8078.4"
+  },
+  "assetHashes": {
+    "count": 39,
+    "mismatches": []
+  },
+  "sourcePolicy": {
+    "maxMinor": "9000000000000",
+    "inputWholeDigits": 11,
+    "inputMaxCharacters": 16,
+    "recharge": "positive exact whole units; total available+reserved+pending incoming bounded by source maximum",
+    "withdrawal": "positive exact hundredths within available; pending holds, completed removes hold, failed releases",
+    "defaultHistory": {
+      "initialMinor": "50000",
+      "entryMinor": "10000",
+      "prizeMinor": "8333",
+      "newReservationMinor": "10000",
+      "availableMinor": "38333",
+      "reservedMinor": "10000",
+      "netMinor": "-1667"
+    },
+    "longHistory": {
+      "initialMinor": "9000000000000",
+      "entryMinor": "10000",
+      "prizeMinor": "9999",
+      "newReservationMinor": "10000",
+      "availableMinor": "8999999989999",
+      "reservedMinor": "10000",
+      "netMinor": "-1"
+    },
+    "failedRechargeMinor": "1000",
+    "failedRechargeCreditedMinor": "0",
+    "historyBoundary": "Independent synthetic history; does not announce the payout schedule of a new offered room.",
+    "fixtureNavigation": "Current section anchor #main preserves explicit account fixture; unknown account values fall back to signed-out."
+  },
+  "guards": {
+    "defaultSkip": {
+      "exitCode": 0,
+      "skipped": 17
+    },
+    "missingBaseUrl": {
+      "exitCode": 1,
+      "expected": "explicit standalone BASE_URL guard before browser launch"
+    }
+  },
+  "security": {
+    "scope": [
+      "chapitas.html",
+      "chapitas.css",
+      "chapitas.js",
+      "catalog.js"
+    ],
+    "forbiddenEffects": [],
+    "notes": "No fetch/XHR/WebSocket/beacon/cookie/storage calls, innerHTML/eval, external URLs, secret inputs or app imports. Fixture gates are demonstrations, never authentication."
+  },
+  "limits": [
+    "No actual account/payment/provider/backend/mail/configuration operations",
+    "No physical device, actual owner Opera, whole-game performance or whole-package acceptance claimed"
+  ],
+  "reviewRegressions": {
+    "red": {
+      "expectedFailures": 2,
+      "elapsedSeconds": 22.435219764709473,
+      "reasons": [
+        "Current section navigation dropped explicit account fixture",
+        "Essential explanation text13px was below canonical14px minimum"
+      ]
+    },
+    "fixes": [
+      "Native current link #main",
+      "Essential explanation and form-label text14px"
+    ]
+  }
+}

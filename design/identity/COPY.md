@@ -116,3 +116,25 @@ Rendered in [competition.html](competition.html), using fixed synthetic moments.
 | Actions | “Ejecutar comparación” / “Detener y conservar” / “Guardar resultados JSON” | Explicit local sampling, bounded buffer and intentional export. No automatic gameplay or telemetry. |
 | Metrics | “CPU”, “Intervalo rAF”, “Dibujos/s” with on-page definitions | CPU call duration and callback cadence, not finished GPU presentation or network/input latency. |
 | Targets | “Dispositivos pendientes” | Physical SM-T725 Chrome and unidentified phone require their own observations. |
+
+## #71 — chapitas and activity
+
+| Context | Current source / meaning | Proposed wording | Preserved meaning / recovery |
+| --- | --- | --- | --- |
+| wallet.title | WalletLive “Chapitas de prueba” | “Tus chapitas, bien claras” | Chapitas de prueba remain the explicit unit and policy; no monetary value promised. |
+| wallet.policy | Glossary saldo/chapitas de prueba | “Son de prueba. Para jugar y explorar.” | Gratis, simuladas, sin valor monetario; no purchase, redemption, real withdrawal or later conversion to monetary credits/bolívares. |
+| wallet.available | `available_minor` | “Disponibles” / “Puedes usarlas en otra entrada u operación simulada.” | Available funds are separate from held entrada/withdrawal. |
+| wallet.reserved | `reserved_minor` | “Reservadas” / “apartadas para una entrada” | Reservation before start is not committed entry or a premio; pending withdrawal hold is identified separately. |
+| wallet.recharge | Whole positive Money input; payment outcome | “Unas chapitas para probar” / “Solicitar recarga simulada gratis” | Request != completion; only completed sample credits balance. No purchase or paid funding. |
+| wallet.withdrawal | Exact positive amount <= available | “Prueba un retiro simulado” / “Solicitar retiro simulado” | Holds requested amount while pending. No transfer, cash, collected prize or profit. |
+| wallet.invalid | WalletForm exact/whole amount policies | “Revisa el importe…” / “Prueba con un importe menor.” | Retains typed amount, labels error and focuses field. Existing maximum and total-capacity/available bounds apply. |
+| wallet.pending | Payments pending | “Solicitud recibida en esta muestra.” / “Todavía no se acreditó saldo.” | Explicit local demonstration; waiting does not guarantee completion or issue another request. |
+| wallet.completed | Payments confirmed completion | “Recarga simulada completada…” / “Retiro simulado completado…” | Explains actual sample credit/removal of hold; no real payment. |
+| wallet.failed | Definitive failure | “no se acreditó saldo” / “su reserva se liberó” | Recharge never credits; withdrawal returns held amount. Not a game refund or premio. |
+| wallet.history | WalletLive movements | “El recorrido de tus chapitas” | Labeled ordered movements keep source order and distinct operation/result meaning. |
+| wallet.empty | New wallet has zero/zero | “Todavía no hay movimientos.” | No pre-funded account promise. Free simulated recarga is an available example, not a purchase. |
+| wallet.loading | Fixed reviewer fixture | “Buscando tus movimientos…” | Immediately says fixed sample, no query in progress; local recovery exists. |
+| wallet.error/partial | History query/partial display | “El error de consulta no confirma ni repite una operación.” / “Solo se muestra parte del historial.” | No fake success, implied retry debit or sum of incomplete rows. |
+| wallet.unavailable/success | Local state demonstration | “El historial no está disponible por ahora.” / “Ya puedes revisar los movimientos otra vez.” | Query availability does not change operation state or promise funds. |
+| wallet.access | Router confirmed-user gate | “Primero, entra a tu cuenta” / “Un pasito más: confirma tu correo” | Browsing/practice access preserved; balance/operations require confirmation. |
+| wallet.reset | Reviewer-only local sample boundary | “Preparar otra muestra” | Explicit demonstration reset retaining input; not cancelling/retrying a real pending operation. |
