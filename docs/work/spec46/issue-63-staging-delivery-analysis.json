@@ -1,0 +1,139 @@
+{
+  "schema": "issue63-midgame-delivery-frontier-v1",
+  "observed_at": "2026-11-05T04:41:26.922815+00:00",
+  "run_id": "bc4768b2-7e8a-4072-a8de-315eb0df1eda",
+  "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+  "docker_image_id": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
+  "helper_revision": "cc1a8812ac63cbcc6d2397d63b12fb854298aed0",
+  "report_sha256": "1307f2c6dc1327b5e3f6b9511c8fdbf3ce079e87f8ba8cdb10dc5f50b491d69e",
+  "overall_target_acceptance": "FAILED",
+  "failure": "all_twelve_terminal_readbacks_required",
+  "client_frame_validation_errors": 0,
+  "client_ack_gap_max_ms": 46809.40000000596,
+  "native_clients_canonical_rejoins": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "native_clients_errors": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "qualified_response_samples": [
+    2,
+    4
+  ],
+  "browser_audit": {
+    "raw_counts": {
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_requests": 26,
+      "http_errors": 0
+    },
+    "unexpected_counts": {
+      "page_errors": 0,
+      "console_errors": 0,
+      "failed_requests": 0,
+      "http_errors": 0
+    },
+    "expected_cancellations": 26,
+    "events_dropped": 0
+  },
+  "independent_postrun_financial_readback": {
+    "ok": true,
+    "gross_minor": 120000,
+    "pool_minor": 102000,
+    "house_minor": 18000,
+    "commits": 12,
+    "settlements": 12,
+    "reserved_minor": 0,
+    "incoming_minor": 0,
+    "pot_minor": 0
+  },
+  "financial_elapsed_ms": 300000,
+  "canonical_UI_and_replay_acceptance": "not reached in this run; independent postrun financial verification does not substitute",
+  "observed_delivery_frontier": {
+    "all_client_ack_deltas_zero_driver_relative_ms": [
+      212324,
+      246105
+    ],
+    "node_event_loop_max_ms": 255.197183,
+    "driver_observation_interval_max_ms": 2868,
+    "renderer_draw_interval_max_ms": 233,
+    "runtime_update_max_ms": 28.269,
+    "scheduled_lateness_max_ms": 24,
+    "channel_delivery_max_ms": 116.439,
+    "sql_queue_max_ms": 104.086,
+    "sampled_oom_or_kill_events": 0,
+    "sampled_database_lock_waits": 0,
+    "gateway_egress_mbps_at_204s": 12.85,
+    "gateway_ingress_mbps_at_204s": 18.79,
+    "gateway_throttled_usec_change_at_200_to204s": 0,
+    "interpretation": "Evidence supports delivery/backpressure after runtime/channel publication; exact connection, capacity and cause remain unproven."
+  },
+  "normal_owned_cleanup": {
+    "ok": true,
+    "removed_accounts": 12
+  },
+  "restoration": {
+    "ok": true,
+    "source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+    "image": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
+    "phase": "awaiting_verification",
+    "known_good": false,
+    "observed_at": "2026-11-05T04:39:37.148677+00:00",
+    "config_sha256": "6b658ead15da4fb327cb545cb61f4b5d47a657ccd36c73bb6dd0f9be482e1e0e",
+    "collector_off": true,
+    "temporary_run_removed": true,
+    "friend_fixture_flags_retained": true,
+    "db": {
+      "users": 17,
+      "admins": 2,
+      "wallets": 14,
+      "waiting": 0,
+      "nonterminal": 0,
+      "pending": 0,
+      "held": 0,
+      "schema_count": 29,
+      "master_closed": true,
+      "snake_closed": true
+    },
+    "candidate": null,
+    "previous_known_good": [
+      true,
+      true
+    ],
+    "retired_known_good": [
+      false
+    ]
+  },
+  "retained_incident_metadata": {
+    "private_file": "midgame-incidents-retry.json",
+    "records": 174,
+    "onset_reconnect_authorization_and_reply_queue_ms_max": 8,
+    "scope": "fixed enums/numeric metadata only; fast server queuing is not browser-receipt proof",
+    "setup_correction": "Initial ad-hoc reader had Elixir assignment/sigil syntax error; corrected no-start reader passed without application change."
+  },
+  "next": "Paired bounded read-only TCP queue/unacked/retransmission/RTT/window evidence on app-proxy/gateway-external and driver-target lanes before selecting a matching correction.",
+  "limits": [
+    "Priorf1dd sustained the same image/caps; this run does not prove a fixed bandwidth limit.",
+    "No parser, CPU, quota, timeout, compression, MTU or hosting change is justified by these records alone.",
+    "The new26raw optional202cancellations are preserved with0unexpected errors; #62 accounting is not the midgame failure.",
+    "Originalf1dd/bc receipts remain failed; no release confirmation or QA readiness."
+  ]
+}
