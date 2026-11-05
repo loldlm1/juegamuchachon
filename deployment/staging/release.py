@@ -135,6 +135,26 @@ SPEC46_STEERING_FORWARD = {
 }
 
 
+# The platform room handoff repair changes no game contract or schema byte.
+# Retained predecessors remain metadata; only a newly reviewed artifact runs.
+SPEC61_ROOM_HANDOFF_FORWARD = {
+    'kind': 'spec61_room_handoff_forward_v1',
+    'security_floor_revision': SPEC46_FORWARD['security_floor_revision'],
+    'base_schema_sha256': SPEC46_STEERING_FORWARD['schema_sha256'],
+    'schema_sha256': SPEC46_STEERING_FORWARD['schema_sha256'],
+    'predecessor_revision': '902b5e03727bb0234175dc70b6aa96349161af81',
+    'additions': {},
+    'history': [*SPEC46_STEERING_FORWARD['history'], {
+        'source_revision': '902b5e03727bb0234175dc70b6aa96349161af81',
+        'docker_image_id': 'sha256:4f0be6277e4f906f8188ffb09d0eb371fd75911b2ff710995d12f311ad0c7705',
+        'image_config_digest': 'sha256:2eea6ff7eb6d6169a9858ef436b7f17a44e4da28a527f5f967f70c0f97d87f89',
+        'schema_sha256': '95e0515fb8dd28959b7247a907623cdbec59c68051fd896893f8f92837a5107e',
+        'archive_sha256': 'dbe238f445071f8d3647e2b3ab43fb6cd7fe967613f378029d8332d87e8ae17a',
+        'archive_bytes': 47180175,
+    }],
+}
+
+
 def historical_forward(manifest, contract):
     transition = contract['transition']
     return any(all(manifest.get(key) == value for key, value in item.items()) for item in transition['history'])
@@ -207,14 +227,14 @@ def validate_contract(value):
             if value['format'] == 3:
                 transition = SPEC27_FORWARD
             else:
-                transition = next((item for item in [SPEC46_FORWARD, SPEC46_ADMIN_FORWARD, SPEC46_STEERING_FORWARD]
+                transition = next((item for item in [SPEC46_FORWARD, SPEC46_ADMIN_FORWARD, SPEC46_STEERING_FORWARD, SPEC61_ROOM_HANDOFF_FORWARD]
                                    if value['transition'] == item), None)
                 if transition is None: raise ValueError()
             if value['transition'] != transition or value['security_floor_revision'] != transition['security_floor_revision'] or value['schema_sha256'] != transition['schema_sha256']: raise ValueError()
             base = dict(value['schema_migrations'])
             for name, digest in transition['additions'].items():
                 if base.pop(name, None) != digest: raise ValueError()
-            base_count = 17 if value['format'] == 3 else 28 if transition == SPEC46_STEERING_FORWARD else 22
+            base_count = 17 if value['format'] == 3 else 29 if transition == SPEC61_ROOM_HANDOFF_FORWARD else 28 if transition == SPEC46_STEERING_FORWARD else 22
             if len(base) != base_count or schema_hash(base) != transition['base_schema_sha256']: raise ValueError()
         identities = []; revisions = []; seen_schemas = set()
         for manifest in value['artifacts']:
@@ -504,12 +524,13 @@ class Manager:
         return self.contract['format'] in [3, 4] and current and not current['known_good'] and not historical_forward(current['manifest'], self.contract)
 
     def stopped_predecessor_repair(self, state):
-        # Import-only exception for the actually unconfirmed current28 selection.
+        # Import-only exceptions for the exact reviewed unconfirmed selections.
         # This never grants historical execution or broad partial-schema recovery.
         current = state['current']
-        return (self.contract.get('transition') == SPEC46_STEERING_FORWARD and current
+        transition = self.contract.get('transition')
+        return (transition in [SPEC46_STEERING_FORWARD, SPEC61_ROOM_HANDOFF_FORWARD] and current
                 and not current['known_good'] and state['phase'] in ['stopped', 'stopped_forward_failure']
-                and artifact_identity(current['manifest']) == SPEC46_STEERING_FORWARD['history'][-1])
+                and artifact_identity(current['manifest']) == transition['history'][-1])
 
     def inspect_stopped(self, state):
         manifest = state['current']['manifest']
