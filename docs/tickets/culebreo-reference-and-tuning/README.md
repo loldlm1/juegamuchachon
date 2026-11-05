@@ -4,6 +4,17 @@ Status: **owner-approved tickets published; documentation execution subsequently
 
 The Q10-accepted package and its source snapshots already exist. Each ticket reconciles and verifies one complete reader outcome; unchanged accepted artifacts may satisfy its criteria without another research/artwork assignment. These are documentation slices, so no schema/API/UI implementation layers or application prefactor are introduced.
 
+## Accepted package navigation
+
+| Artifact | Reader purpose |
+| --- | --- |
+| [Accepted discussion and decisions](../../plans/culebreo-reference-discussion.md) | Q1–Q10, publication history, scope and later execution grant. |
+| [Shared glossary](../../../GLOSSARY.md) | Canonical Premio, game-net, public-ranking and Retiro pagado meanings. |
+| [Reference study](../../research/culebreo-gusania.md) | Dated public/free-gameplay observations, comparison and explicit unknowns. |
+| [Observation summary](../../research/culebreo-gusania-evidence.json) | Portable REA identities, environments and capture limits; raw exports remain temporary. |
+| [Tuning and financial guidelines](../../architecture/culebreo-tuning-guidelines.md) | Preserved boundaries, existing seams, casebook and later validation candidates. |
+| [Adult-tone text-layout brief](../../plans/culebreo-adult-visual-brief.md) | Spanish copy, desktop/mobile reading order, data states and deferred-background placeholders. |
+
 ## Published slices
 
 | Ticket | Published issue | Blocked by | Independently verifiable outcome | Parent stories |
