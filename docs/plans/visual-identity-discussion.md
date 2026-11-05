@@ -15,7 +15,7 @@ Last updated: 2026-11-05.
 
 ## Consolidated design brief — agreed
 
-The owner confirmed this brief after reviewing the consolidated scope, tooling, portability and measurement limits. This closed the selected `grill-with-docs` discussion stage. The owner subsequently explicitly selected `mattpocock-skills:to-spec`, now completed as specification #64; asset production and application integration remain unperformed and unselected.
+The owner confirmed this brief after reviewing the consolidated scope, tooling, portability and measurement limits. This closed the selected `grill-with-docs` discussion stage. Specification/ticket publication is complete and the owner subsequently selected implementation; follow [execution record #64](../work/spec-64.md) for the delivered candidate and required artwork approval. Application integration remains outside this scope.
 
 **Objective:** establish a distinctive, reusable Venezuelan gaming identity and a reviewable local visual package before the next game release. The supplied identity images are the strongest references. The platform uses the accented Juegamuchachón wordmark, smiling controller with Venezuelan cap, compact mark, yellow primary actions, dark navy/blue website surfaces, colorful welcoming illustrations and Montserrat typography. Each game has its own aligned expression: **Culebreo**, **Corredera** and **Pinta la Zona**.
 
@@ -167,7 +167,7 @@ Read-only local inventory found Inkscape, ImageMagick's `convert`, FFmpeg, Chrom
 
 ## Documentation and next action
 
-This discussion document records research, accepted answers and the owner-confirmed design brief. The glossary now defines the accepted game-identity relationship and selected game names separately from game versions and match conditions. No application code, assets or dependencies have changed; no commits, operational changes or deployment were performed. Tracker writes are confined to the explicitly selected specification publication and owner-approved child/native-dependency publication recorded below. No application tests or performance measurements were run for these planning/publication stages.
+This discussion document records research, accepted answers and the owner-confirmed design brief. The glossary defines the accepted game-identity relationship and selected game names separately from game versions and match conditions. During these planning/publication stages no application code, assets or dependencies changed and no commits, operational changes or deployment were performed; tracker writes were confined to the explicitly selected specification and approved child/native-dependency publication below. Subsequent authorized implementation, commits/PR and local checks are tracked in the execution record rather than rewriting this historical evidence. No application tests or performance measurements were run for the planning/publication stages themselves.
 
 Independent read-only scope review found no additional material product choice blocking the consolidated brief. Final consistency review passed after reconciling the earlier Inkscape discovery note with the later confirmed inventory. The phone model, actual test-browser versions (especially tablet Chrome) and rendering measurements remain explicit delivery evidence gaps rather than reasons to restart the interview. Selected display names do not rename the running application in this documentation-only stage.
 
