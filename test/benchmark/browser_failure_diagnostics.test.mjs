@@ -74,3 +74,48 @@ test('delayed failures distinguish the request start phase from the observed fai
  const record=observer.freeze('gate').pages[0].events[0];
  assert.equal(record.request_phase,'login_clock_headers');assert.equal(record.request_start_elapsed_ms,5);assert.equal(record.phase,'login_navigation');assert.equal(record.elapsed_ms,20);
 });
+
+test('only same-request accepted202 optional incident cancellation changes the unexpected decision',()=>{
+ const observer=createBrowserFailureDiagnostics({origin}),page=new EventEmitter();observer.observe(page,0);
+ const req=request({url:()=>origin+'/juegos/incidencias?token='+secret,method:()=> 'POST'});
+ page.emit('request',req);page.emit('response',{status:()=>202,request:()=>req});observer.stage(0,'result_navigation');page.emit('requestfailed',req);
+ page.emit('pageerror',new Error(secret));page.emit('console',{type:()=> 'error'});page.emit('response',{status:()=>500,request:()=>request()});
+ const report={};const decision=freezeBrowserFailures(report,observer,'gate'),snapshot=report.browser_failure_diagnostics;
+ assert.deepEqual(snapshot.counts,{page_errors:1,console_errors:1,failed_requests:1,http_errors:1});
+ assert.deepEqual(decision,{page_errors:1,console_errors:1,failed_requests:0,http_errors:1});
+ assert.deepEqual(snapshot.unexpected_counts,decision);assert.equal(snapshot.expected_cancellations,1);
+ assert.match(report.browser_errors_semantics,/unexpected/);
+ assert.equal(snapshot.pages[0].events[0].classification,'expected_optional_incident_response_canceled');
+ assert.ok(snapshot.pages[0].events.slice(1).every(event=>event.classification==='unexpected'));
+ assert.equal(snapshot.pages[0].events[0].status,202);assert.equal(snapshot.pages[0].events[0].failure,'net::ERR_ABORTED');
+ assert.doesNotMatch(JSON.stringify(snapshot),new RegExp(secret));
+});
+
+test('all changed or missing eligibility metadata remains unexpected, including every other abort',()=>{
+ const cases=['no_response','other_request','200','201','204','400','500','status_string','status_missing','get','resource','navigation','navigation_missing','navigation_throw','finished','other_path','other_origin','wss','http','malformed_url','unknown_failure','other_failure','missing_failure','metadata_throw','changed_response_scope'];
+ for(const change of cases){
+  const observer=createBrowserFailureDiagnostics({origin}),page=new EventEmitter();observer.observe(page,0);let responseScope=false;
+  const req=request({url:()=>change==='changed_response_scope'&&responseScope?origin+'/health':origin+'/juegos/incidencias',method:()=> 'POST'});
+  if(change==='get')req.method=()=> 'GET';if(change==='resource')req.resourceType=()=> 'xhr';
+  if(change==='navigation')req.isNavigationRequest=()=>true;if(change==='navigation_missing')req.isNavigationRequest=()=>undefined;
+  if(change==='navigation_throw')req.isNavigationRequest=()=>{throw new Error(secret);};
+  if(change==='other_path')req.url=()=>origin+'/health';if(change==='other_origin')req.url=()=> 'https://elsewhere.invalid/juegos/incidencias';
+  if(change==='wss')req.url=()=> 'wss://example.invalid/juegos/incidencias';if(change==='http')req.url=()=> 'http://example.invalid/juegos/incidencias';
+  if(change==='malformed_url')req.url=()=> 'malformed';if(change==='metadata_throw')req.method=()=>{throw new Error(secret);};
+  if(change==='unknown_failure')req.failure=()=>({errorText:secret});if(change==='other_failure')req.failure=()=>({errorText:'net::ERR_FAILED'});if(change==='missing_failure')req.failure=()=>null;
+  page.emit('request',req);responseScope=true;
+  const value=/^\d{3}$/.test(change)?Number(change):change==='status_string'?'202':change==='status_missing'?null:202;
+  if(change!=='no_response')page.emit('response',{status:()=>value,request:()=>change==='other_request'?request({url:()=>origin+'/juegos/incidencias',method:()=> 'POST'}):req});
+  responseScope=false;if(change==='finished')page.emit('requestfinished',req);page.emit('requestfailed',req);
+  const frozen=observer.freeze('gate');assert.equal(frozen.expected_cancellations,0,change);assert.equal(frozen.unexpected_counts.failed_requests,1,change);
+  assert.equal(frozen.counts.failed_requests,1,change);assert.equal(frozen.pages[0].events.at(-1).classification,'unexpected',change);
+ }
+});
+
+test('expected raw counts survive ring drops and freeze without discarding cancellation records',()=>{
+ const observer=createBrowserFailureDiagnostics({origin}),page=new EventEmitter();observer.observe(page,0);
+ for(let n=0;n<70;n++){const req=request({url:()=>origin+'/juegos/incidencias',method:()=> 'POST'});page.emit('response',{status:()=>202,request:()=>req});page.emit('requestfailed',req);}
+ const snapshot=observer.freeze('gate');assert.equal(snapshot.counts.failed_requests,70);assert.equal(snapshot.expected_cancellations,70);assert.equal(snapshot.unexpected_counts.failed_requests,0);
+ assert.equal(snapshot.events_dropped,6);assert.equal(snapshot.pages[0].events.length,64);assert.ok(snapshot.pages[0].events.every(event=>event.classification==='expected_optional_incident_response_canceled'));
+ page.emit('requestfailed',request());assert.deepEqual(observer.freeze('catch'),snapshot);
+});
