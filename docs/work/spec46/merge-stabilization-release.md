@@ -157,3 +157,49 @@ helper fix. No backend/Python suite or coverage rerun was needed for this
 helper-only follow-up. Root must still independently close C's private control
 fix, repeat the failed combined backend gate and freeze the new artifact before
 the actual-image preservation/control proof and unchanged target acceptance.
+
+## Independent source-only D2 trace-proof preparation
+
+Root `43c333b94edcde5be33cf6f84dc8f39534ed4b7c`, including independently accepted
+C control28a2ad0, was normally merged before primary
+`cfed8e95921ce60822dc2f745b3ef27d3ef621bb`. The latter normal merge is
+`c76e38db25035ae0cf2dfb8926e8e39f8eeb6e7d`. This review retains the original
+baseline/PR/grants and accepts preparation source only; no new image or actual
+D2 proof exists yet. Root's exclusive whole-backend repeat was not duplicated.
+
+No findings. The separate fixed release-eval programs match the accepted
+`Control.request_trace/3`, `Control.status/0` and read-only `Journal.read/1`
+interfaces. Input/action/source/UUID validation bounds interpolation. Every
+program requires absent Supervisor/Repo/Journal before and after, staging source,
+distributionnone/nonode, actual UID10002, the default private control path,
+mode0700 directory and mode0600 published files. The owning helper additionally
+checks the exact selected image and resource label before using this adapter.
+It never calls the generic Repo-starting eval wrapper. Fixed result schemas
+exclude private boot nonce/token fields; byte/count/poll/command limits remain.
+
+The one-time hook is only on the new steering candidate, after ordinary running
+state and sequence1. Exact7a preparation receives no hook. A queued request alone
+cannot pass: the matching sequence/run must reach applied state and the game
+must still be running. After ordinary30s settlement, the read-only result must
+contain exactly two current-release server/runtime `snapshot_queued` events with
+the saved match UUID, steering0.2 rules and requested time bounds. All prior
+history/owner/agent/MFA/finance/restart/sentinel/Práctica/cleanup and unchanged
+targetN12 gates remain in place. This is a source contract for later execution,
+not an executed released-UID/control/persistence or target receipt.
+
+Fresh light command `node --test --experimental-test-coverage
+--test-coverage-include='**/deployment/acceptance/snake-trace-control.mjs'
+test/benchmark/snake_trace_control.test.mjs test/benchmark/spec46_mode.test.mjs
+test/benchmark/snake_restart.test.mjs`: exit0, **15 passed**, no skips,4.292s;
+the new JS module measured **100% lines/branches/functions**. Fixtures explicitly
+remain synthetic. Both changed JS modules passed `node --check`, and
+`git diff 43c333b --check` exited0. An isolated one-scheduler Elixir invocation
+parsed each generated request/status/read program using `Code.string_to_quoted!`:
+exit0, three syntax-valid programs, no evaluation or application/Repo startup.
+Temporary parser files were removed and all tool jobs closed. No compile,
+backend, browser, artifact, credentials, target or shared issue/PR operation.
+
+Root must finish the required combined GREEN/coverage gate and freeze/build the
+new29 artifact, then separately execute and inspect the complete owned actual
+current28→new29 preservation and released-control proof before admission. Target
+cause/acceptance and separate final-merge restrictions remain unchanged.
