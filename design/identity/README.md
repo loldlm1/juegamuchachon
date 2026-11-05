@@ -30,3 +30,17 @@ Set both `IDENTITY_REVIEW=1` and `BASE_URL`: the flag opts into this separate re
 To rebuild the existing display exports, run `python3 design/identity/tools/export-assets.py`. It uses the retained source files, Python FontTools/Brotli and ImageMagick `convert`; it neither downloads nor generates artwork. Vector masters are copied to their standalone exports, preserving manual source edits. The optional `--refresh-vectors` flag deliberately reconstructs all three vector masters from the editable geometry/lettering recipe in that script; it replaces manual edits and should only be used for a deliberate source revision. Update `assets.json` after changing sources/exports. Those host tools are prerequisites, not repository dependencies. Built-in hosted generation access is separate from cloning this repository, and no API credentials are included or required to review the package.
 
 The catalog uses the selected Culebreo display concept. The running application's Serpientes identifiers, releases, account rules, game mechanics and financial boundaries are unchanged. Gameplay, room/lobby, full account, chapita/ranking screens, final future-game artwork, rendering benchmarks and the portable identity skill belong to later tickets. Actual Opera/physical-tablet evidence is separate from local Chromium rendering.
+
+## #66 — Culebreo practice review
+
+Open [practice.html](practice.html) and choose a synthetic account under “Revisar práctica”, or follow “A practicar” → “Explorar práctica” from a signed-in/unverified catalog fixture. Direct `practice.html?account=unverified` is a portable review convenience, never real authentication. Initial instructions, active scene/control feedback, menu arrangements, completed/reset and error/retry are connected. The crowded 12-participant illustration is explicitly separate from ordinary solo practice with one bot.
+
+The same page includes actual-size/alpha art proofs, editable body/food/signal vectors and a labeled future-reference sheet. Focused/relaxed heads are raster derivatives of the accepted cover; their own owner-sample approval remains pending. [practice-art.js](practice-art.js) exposes bounded `artSources`, `sceneSpecimens` and `renderScene` for the later competition/lab slices. It has no engine or application imports. [Ticket evidence](../../docs/work/spec64/issue-66.md) records checks/screenshots/coverage and current limitations.
+
+Run against an already running loopback static server, adjusting the port as needed:
+
+```sh
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4188 npm run test:e2e -- test/e2e/identity_practice.spec.ts --project=chromium --timeout=25000
+```
+
+New head exports can be reproduced with existing ImageMagick: for each `focused`/`relaxed` master `masters/culebreo-head-<expression>-v1.png`, resize to 192×128, strip export metadata and encode WebP quality88 for `exports/culebreo-head-<expression>.webp`; resize to 96×64 for the `-small.webp` export. Preserve the masters and alpha; these are resize exports, not new variants. `masters/culebreo-elements.svg` copies byte-for-byte to its SVG export. The #65 exporter still rebuilds its original assets only; the exact #66 commands and prompts are in [PROVENANCE.md](PROVENANCE.md). No package installation or generation API key is needed to view/re-export the files; fresh raster generation requires separate hosted-tool availability.

@@ -1,0 +1,105 @@
+{
+  "inventoryAssets": 27,
+  "hashes": "all match",
+  "reexports": "four WebP byte-identical; SVG source/export byte-identical",
+  "assets66": [
+    {
+      "path": "masters/culebreo-head-focused-v1.png",
+      "bytes": 1217715,
+      "sha256": "9c5df3eaa1b768ac4f5cfe379e2f319e1766593dadf74b236d0977ce3af8dda5",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "path": "masters/culebreo-head-relaxed-v1.png",
+      "bytes": 1211036,
+      "sha256": "d2669214a80b4500007f3bec23e1079fbef40b7cfd81e2bac41bfae9f4962852",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "path": "masters/culebreo-elements.svg",
+      "bytes": 2423,
+      "sha256": "605871f916ac63fef329229253ed3836d7c704e3dd739fd20f97a6358fc439f1",
+      "dimensions": [
+        null,
+        null
+      ],
+      "alphaRange": null
+    },
+    {
+      "path": "exports/culebreo-elements.svg",
+      "bytes": 2423,
+      "sha256": "605871f916ac63fef329229253ed3836d7c704e3dd739fd20f97a6358fc439f1",
+      "dimensions": [
+        null,
+        null
+      ],
+      "alphaRange": null
+    },
+    {
+      "path": "exports/culebreo-head-focused.webp",
+      "bytes": 4592,
+      "sha256": "0259ab3ce50ee345a3e7aea54e46d55e4bca53e8618efe23381e9737308719e8",
+      "dimensions": [
+        192,
+        128
+      ],
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "exports/culebreo-head-focused-small.webp",
+      "bytes": 2026,
+      "sha256": "dc14f85cc64eee52679b8bf0c3ace4572ff4d4cb53de79c5e0ca348cd8c1b8de",
+      "dimensions": [
+        96,
+        64
+      ],
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "exports/culebreo-head-relaxed.webp",
+      "bytes": 4514,
+      "sha256": "6bd66c6e19cac00d499375efd83a08081b82f37b7b30e3969aa17cfca11d1140",
+      "dimensions": [
+        192,
+        128
+      ],
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "exports/culebreo-head-relaxed-small.webp",
+      "bytes": 1922,
+      "sha256": "9b30808a2394931e4b79b0e8f479920171de5c52595e2d44fa54ba37a3b97021",
+      "dimensions": [
+        96,
+        64
+      ],
+      "alphaRange": [
+        0,
+        255
+      ]
+    }
+  ]
+}

@@ -28,3 +28,23 @@ Status: initial catalog copy accepted with #65 on 2026-11-05; later families rem
 | catalog.return | No separate current game-information navigation | “Volver a juegos” / “Volver al juego” | Stable return action from detail/dialog. |
 
 The final rendered catalog is the source for exact visible punctuation and microcopy in this candidate. This table records the traceable editorial decision; follow-up slices append their own context/current/proposed/meaning entries and reconcile any wording changes. Do not infer that account access, room review, ranking, chapita activity or gameplay screen wording is complete because those families are listed here.
+
+## #66 — Práctica/game-art copy
+
+| ID / context | Current source / meaning | Proposed wording | Preserved meaning |
+| --- | --- | --- | --- |
+| practice.invite | `page_html/home.html.heex:78`, signed-in practice route | “A practicar” → “Explorar práctica” in the review dialog | Sign-in required; email confirmation not required. Sample link is local, no real session. |
+| practice.instructions | `components/game_components.ex` practice instructions; ADR0004 | “Agárrale el truco” / “A solas con un bot, en tu navegador.” | Browser-local solo practice, no competitive room or human opponent implied. |
+| practice.no-effects | Same component and glossary Práctica | “Sin entrada, premios ni cambios en tus chapitas o ranking.” | No admission, balance, reward or ranking operation. |
+| practice.points | `games/snake.ex` natural food value1; glossary puntuación | “Recoge comida natural: cada una suma un punto de masa ganada. Crecer aumenta tu cuerpo.” | Points/earned mass are not chapitas or prizes. No invented exact length formula. |
+| practice.collision-food | `games/snake_comeback.ex` collision food derived from lost earned mass | “Comida de colisión · valor indicado” / diamond with exact number | Collision food is distinct from natural food and represents mass, not a monetary pickup. |
+| practice.boost | `games/snake.ex:325–345` prepaid earned-mass boost | “Mantén Impulso … consume masa ganada, nunca chapitas.” | Current acceleration cost consumes earned score/mass; no free collectible power. |
+| practice.protection | `games/snake_comeback.ex` temporary protection; `snake.ex:199–201` suppresses boost | “Reaparición protegida: no hay impulso durante la protección.” | Current temporary return state, not a purchasable/collectible shield. No new duration or collision behavior. |
+| practice.controls | `assets/js/snake/preferences.ts`, `controls.ts` | Mouse/left-right arrows; Space or main mouse button for Impulso; touch joystick and held Impulso; “Lado de la palanca” / “Altura de Impulso” | Existing control arrangements. Sample buttons show feedback only; no simulation or stored preferences. |
+| practice.menu | Existing practice controls/menu | “Tu rato de práctica” / “Volver a la escena” / “Empezar de cero” | A local practice menu, without implying competitive pause semantics. |
+| practice.completed | Existing practice local terminal flow | “¡Buena vuelta!” / “248 puntos” / “Tus chapitas y tu ranking siguen igual.” | Synthetic nonmonetary result; no premio or balance credit. |
+| practice.reset | Existing local restart action | “Volver a practicar” / “Empezamos de cero.” | Reset local practice presentation, no new partida/entrada. |
+| practice.error | Existing bounded local practice failure seam | “La práctica tropezó” / “Volver a intentar” | Clear local error and restart; no account/balance operations claimed. |
+| practice.access | `router.ex:110–115`, `page_controller.ex:43–50`; ADR0008 | “Entra para practicar” / “Tu correo puede seguir sin confirmar.” | Signed out must sign in; unverified signed-in practice allowed. No mail or auth operation in the mockup. |
+| practice.density | Art-only extension, no application copy change | “Lámina de arte concurrida; no representa la capacidad ni cambia Práctica a solas con un bot.” |12-participant stress specimen does not create multiplayer practice or new capacity. |
+| practice.future | Original neon board pictured imán/rayo/corona | “Ideas de la referencia · a futuro” / “No son objetos disponibles.” | Concepts only, no powers/mechanics/skin ownership. |
