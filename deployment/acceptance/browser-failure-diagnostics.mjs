@@ -8,6 +8,8 @@ const resources=new Set(['document','stylesheet','image','media','font','script'
 const methods=new Set(['GET','HEAD','POST','PUT','PATCH','DELETE','OPTIONS','CONNECT','TRACE']);
 const clone=value=>JSON.parse(JSON.stringify(value));
 const status=value=>Number.isInteger(value)&&value>=100&&value<=599?value:null;
+const expectedClassification='expected_optional_incident_response_canceled';
+const incidentScope=value=>value.same_origin_https===true&&value.path==='incident_report'&&value.method==='POST'&&value.resource==='fetch'&&value.navigation===false&&value.metadata_unavailable!==true;
 
 export function browserFailurePath(raw,origin){
  const base=attachPathClass(raw,origin);if(base!=='other_path')return base;
@@ -20,8 +22,8 @@ export function browserFailurePath(raw,origin){
 }
 
 export function createBrowserFailureDiagnostics({origin,now=()=>performance.now()}={}){
- const began=now(),controls=new Map(),counts={page_errors:0,console_errors:0,failed_requests:0,http_errors:0};
- let frozen,detached=false,observationErrors=0,detachErrors=0;
+ const began=now(),controls=new Map(),counts={page_errors:0,console_errors:0,failed_requests:0,http_errors:0},unexpectedCounts={...counts};
+ let frozen,detached=false,observationErrors=0,detachErrors=0,expectedCancellations=0;
  const elapsed=()=>{const value=now()-began;return Number.isFinite(value)?Math.min(900000,Math.max(0,Math.round(value))):0;};
  function observe(page,index){
   if(detached||!Number.isInteger(index)||index<0||index>=12||controls.has(index))throw new Error('browser_failure_scope');
@@ -29,20 +31,23 @@ export function createBrowserFailureDiagnostics({origin,now=()=>performance.now(
   const control={row,phase:'login_health_navigation',disposers};controls.set(index,control);
   const known=request=>request&&typeof request==='object'?responses.get(request):undefined;
   const metadata=request=>{
-   const prior=known(request),out={resource:'other',path:'invalid_url',method:'other',navigation:false,
+   const prior=known(request),out={resource:'other',path:'invalid_url',method:'other',navigation:null,same_origin_https:false,
     status:prior?.status??null,status_source:prior?.status!==null&&prior?.status!==undefined?'prior_playwright_response':'unavailable',body_finished:prior?.body_finished===true,
     request_phase:prior?.request_phase??'other',request_start_elapsed_ms:prior?.request_start_elapsed_ms??null};
    try{
-    out.path=browserFailurePath(request.url(),origin);
+    const raw=request.url();out.path=browserFailurePath(raw,origin);
+    if(out.path!=='invalid_url'){const url=new URL(raw),expected=new URL(origin);out.same_origin_https=url.protocol==='https:'&&expected.protocol==='https:'&&url.origin===expected.origin&&!url.username&&!url.password;}
     const resource=request.resourceType(),method=request.method();out.resource=resources.has(resource)?resource:'other';out.method=methods.has(method)?method:'other';
-    out.navigation=request.isNavigationRequest()===true;
+    const navigation=request.isNavigationRequest();out.navigation=typeof navigation==='boolean'?navigation:null;
    }catch{out.metadata_unavailable=true;}
    return out;
   };
   const add=(counter,event,fields={})=>{
    counts[counter]++;row.events_seen++;
+   const classification=fields.classification===expectedClassification?expectedClassification:'unexpected';
+   if(classification===expectedClassification)expectedCancellations++;else unexpectedCounts[counter]++;
    if(row.events.length===64){row.events.shift();row.events_dropped++;}
-   row.events.push({index,phase:control.phase,elapsed_ms:elapsed(),event,...fields});
+   row.events.push({index,phase:control.phase,elapsed_ms:elapsed(),event,...fields,classification});
   };
   const listen=(name,callback)=>{
    const safe=value=>{if(!detached){try{callback(value);}catch{observationErrors++;}}};
@@ -53,13 +58,15 @@ export function createBrowserFailureDiagnostics({origin,now=()=>performance.now(
   listen('request',request=>{if(request&&typeof request==='object')responses.set(request,{request_phase:control.phase,request_start_elapsed_ms:elapsed(),status:null,body_finished:false});});
   listen('requestfailed',request=>{
    let failure='other_network_error';try{failure=attachFailureClass(request.failure()?.errorText);}catch{}
-   add('failed_requests','request_failed',{...metadata(request),failure,canceled:failure==='net::ERR_ABORTED',provenance:'playwright_requestfailed'});
+   const fields=metadata(request),prior=known(request);
+   const expected=incidentScope(fields)&&prior?.optional_incident_response===true&&fields.status===202&&fields.status_source==='prior_playwright_response'&&fields.body_finished===false&&failure==='net::ERR_ABORTED';
+   add('failed_requests','request_failed',{...fields,failure,canceled:failure==='net::ERR_ABORTED',provenance:'playwright_requestfailed',classification:expected?expectedClassification:'unexpected'});
   });
   listen('response',response=>{
    const value=response.status(),normalized=status(value);let request;
-   try{request=response.request();if(request&&typeof request==='object')responses.set(request,{...known(request),status:normalized,body_finished:false});}catch{}
+   try{request=response.request();if(request&&typeof request==='object')responses.set(request,{...known(request),status:normalized,body_finished:known(request)?.body_finished===true,optional_incident_response:normalized===202&&incidentScope(metadata(request))});}catch{}
    // Preserve the original decision predicate; malformed metadata is projected
-   // to null rather than retained. No HTTP/abort exception weakens the gate.
+   // to null rather than retained. Every HTTP error remains unexpected.
    if(value>=400)add('http_errors','http_error',{...metadata(request),status:normalized,status_source:normalized===null?'unavailable':'playwright_response',failure:'http_error_status',provenance:'playwright_response'});
   });
   listen('requestfinished',request=>{if(request&&typeof request==='object')responses.set(request,{...known(request),status:known(request)?.status??null,body_finished:true});});
@@ -69,9 +76,10 @@ export function createBrowserFailureDiagnostics({origin,now=()=>performance.now(
    detached=true;
    for(const {disposers}of controls.values())for(const remove of disposers){try{remove();}catch{detachErrors++;}}
    frozen=clone({schema:'jm-browser-failures-v1',freeze_reason:['gate','catch'].includes(reason)?reason:'other',
-    counts,pages:[...controls.values()].map(c=>c.row).sort((a,b)=>a.index-b.index),
+    counts,unexpected_counts:unexpectedCounts,expected_cancellations:expectedCancellations,pages:[...controls.values()].map(c=>c.row).sort((a,b)=>a.index-b.index),
     events_dropped:[...controls.values()].reduce((n,c)=>n+c.row.events_dropped,0),observation_errors:observationErrors,detach_errors:detachErrors,
-    limits:{pages:12,events_per_page:64,records:768,retention:'latest64 error observations per page; all errors still counted',cleanup:'listeners detached at freeze; cleanup observations unobserved'}});
+    limits:{pages:12,events_per_page:64,records:768,retention:'latest64 error observations per page; all errors still counted',cleanup:'listeners detached at freeze; cleanup observations unobserved',
+     expected_cancellation:'only same-request prior HTTP202, same-origin HTTPS incident_report POST/fetch, non-navigation, unfinished body, exact net::ERR_ABORTED; no durability claim'}});
    controls.clear();
   }
   return clone(frozen);
@@ -80,5 +88,6 @@ export function createBrowserFailureDiagnostics({origin,now=()=>performance.now(
 }
 
 export function freezeBrowserFailures(report,observer,reason){
- const snapshot=observer.freeze(reason);report.browser_failure_diagnostics=snapshot;report.browser_errors=clone(snapshot.counts);return report.browser_errors;
+ const snapshot=observer.freeze(reason);report.browser_failure_diagnostics=snapshot;report.browser_errors=clone(snapshot.unexpected_counts);
+ report.browser_errors_semantics='unexpected errors; raw counts remain in browser_failure_diagnostics.counts';return report.browser_errors;
 }
