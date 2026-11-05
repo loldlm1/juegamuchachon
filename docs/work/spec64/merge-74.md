@@ -1,0 +1,38 @@
+# Independent integration review — ticket #74
+
+Reviewed exact worker `282563d72c53180b59b1da9b92006592cc2848ca` (runtime candidate `f1f5310dc28ad8a98c310370221fd5e420dc3851`) after merging it at `702d518422519e0f38e28e528c7c02902eb1334f` into `merge/spec64-74-review` from clean integration `ab4af21022ccd9400c8836003b7fcc24dd4d7263`. The immutable whole-spec review baseline remains `main@5dd1a6a0cfeb3efeb1784bfbbf9417a3796f0d00`. This is ticket-scoped independent integration, not the coordinator's final combined Standards/Spec review. Scope and routine commits/local integration follow the original explicit hybrid implementation grant; shared tracker/record, publication, main merge, release and deployment are outside this role.
+
+## Review and corrections
+
+- The 16-line repository skill is linked from `AGENTS.md`, has valid name/description frontmatter, and resolves all ten relative links from its own directory. It routes web work to canonical guide/tokens/copy/states/assets/provenance/specimens/setup and game work additionally to the existing game standard/glossary/ADRs. It duplicates no maintained palette, assets or framework and grants no operational authority. Worker relocation/dry routing evidence distinguishes explicit resource routing from unobserved native automatic selection; no native-discovery claim was inferred from schema validation.
+- The reviewer index connects six journeys, three utility masters and three art/lab entries. Conditions/lobby retain explicit offer/reservation actions. Native fixed account links reach the actual synthetic login/verification pages; unverified Práctica remains available and direct signed-out Práctica stays gated. Common dialog cleanup removes stale account actions. Copy/state/guideline/README metadata reflects the delivered families and retains meaningful pending financial states.
+- Independently checked **39/39 asset hashes, byte counts, source relationships and unchanged per-asset metadata/approval** against `ab4af210`: 12 initial-baseline accepted, eight initial Culebreo-sample accepted, 12 pending concept review and seven reference/third-party sources. All fonts/notices remain. The archived relocated tree still matches **1,353/1,353 Git blobs** at `f1f5310`, without `.envrc`, `.env` or `node_modules`. All ten skill links and **310 directly parsed local Markdown/HTML references** resolve; this narrower direct-reference count is separate from the worker's broader 347-reference check. [Independent static report](merge74/static-validation.json).
+- Corrected the worker's RED description: the retained corrected catalog log proves **two** intended missing-account-link failures; its signed-out practice case stopped earlier at the subsequently corrected detail-navigation race. The prior exploratory direct-practice/stale-action failures and 5/5 GREEN/refactor remain recorded. No runtime or test change was necessary in this independent review. Normalized trailing whitespace in the retained RED/initial logs, preserving commands, diagnostics and outcomes; the original worker revision remains available in Git. The worker's earlier unqualified `git diff --check` claim is corrected.
+
+## Executed verification
+
+The owned finite server used only this worktree's `design/identity` on free loopback port **4201**. Existing pinned npm dependencies were reused via an ignored `node_modules` symlink; no dependency, global tool, image or export was installed/generated. Node **24.16.0**, npm **11.13.0**, Playwright **1.64.1**, Chromium **156.0.8078.4**. Heavy browser work was serialized with the coordinator.
+
+```sh
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4201 npm run test:e2e -- test/e2e/identity_handoff.spec.ts test/e2e/identity_catalog.spec.ts test/e2e/identity_practice.spec.ts --project=chromium --timeout=60000 --output=tmp/merge-74/results
+```
+
+**33/33 passed, zero failures/skips/retries**, reported 2.3 minutes (supervised process 141.37s): catalog 11, handoff 10, Práctica 12. [Replay log](merge74/affected.log). Handoff checked 12 destinations and 54 local resources at each of 1280×800, 390×844, 844×390, 320×812 and 375×812; local Montserrat and images decoded, no page/console/HTTP/request/off-origin/non-GET error. Entry target, skip/main focus and index overflow checks pass. [Runtime summary](merge74/runtime-summary.json). Independent screenshots at 1280/390/320 were visually inspected: readable hierarchy, naturally wrapped links/body/status text and no clipping. Existing worker screenshots retain the same runtime package.
+
+| Phase | Actual result |
+| --- | --- |
+| Build/runtime | PASS through static browser loading; no standalone build script or changed application module. |
+| Types | New TypeScript suite transpiles/executes through pinned Playwright. No standalone static-suite type-check command exists; no formal `tsc` result claimed. |
+| Syntax/lint | PASS: `node --check design/identity/catalog.js`, system skill-creator `quick_validate.py` (**Skill is valid!**), direct link/inventory validation and corrected `git diff --check ab4af210`. No configured package lint script. |
+| Tests/coverage | PASS 33/33. Independent [catalog](merge74/catalog-coverage.json): **79/92 V8 ranges = 85.87%, 22/23 functions**; [Práctica](merge74/practice-coverage.json): **87/94 = 92.55%, 26/27 functions**. New `addAccountNext` executes five times, all five recorded ranges with both conditional outcomes. These are nested V8 ranges, not line/statement coverage. |
+| Guards | PASS: opted-out handoff **10 skipped**, explicit BASE_URL prevents application harness; opted-in missing BASE_URL exits **1** with the intended error during `--list`, before browser/app launch. [Default](merge74/guard-default.log), [missing-base](merge74/guard-missing-base.log). |
+| Security/scope | PASS scoped ECC security review: fixed local links and DOM text, allowlisted synthetic account state, no new storage/transport/form submission/credentials/authority changes; targeted secret/unsafe-API scan has zero matches. Application/backend, lockfile/dependencies, game/financial rules, tokens and all artwork bytes are unchanged. |
+| Cleanup | PASS: exact owned server process group stopped and supervisor exited 0. [Cleanup](merge74/cleanup.txt). Root 4174, owner Opera/profile and unrelated worktrees preserved. |
+
+Coverage gaps retain catalog concept/cross-document branches and rare Práctica fallback/error paths listed in the JSON; owning suites and the coordinator's complete replay remain separate. No coverage is fabricated for instructions, prose or artwork. Existing exporter, actual Opera lab and timed workload evidence was reviewed and retained without rerunning unchanged expensive work.
+
+## Acceptance and next action
+
+**Local ticket integration passes with no unresolved implementation finding. Whole-package readiness is not established.** Preserve exact #65 baseline approval (`a673820`) and #66 corrected sample approval (`7bd5c19`); they satisfy the representative prerequisite for the thin skill. Later concept artwork/compositions, art-performance judgment and final owner acceptance remain pending. Actual Opera catalog/headed-lab records remain separate from Chromium. Physical SM-T725 Chrome is unavailable now, and the phone is unspecified; no new availability question, waiver or emulated physical result is inferred.
+
+Coordinator next action: integrate this reviewed tip, complete combined Standards/Spec review against the original baseline and run the required whole-spec verification on the same draft PR. Keep #64/#74 acceptance work and PR #75 open/draft as applicable; no final main merge, release or deployment has occurred.

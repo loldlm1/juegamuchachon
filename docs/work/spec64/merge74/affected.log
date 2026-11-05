@@ -1,0 +1,45 @@
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4201 npm run test:e2e -- test/e2e/identity_handoff.spec.ts test/e2e/identity_catalog.spec.ts test/e2e/identity_practice.spec.ts --project=chromium --timeout=60000 --output=/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-74-review/tmp/merge-74/results
+
+> test:e2e
+> playwright test test/e2e/identity_handoff.spec.ts test/e2e/identity_catalog.spec.ts test/e2e/identity_practice.spec.ts --project=chromium --timeout=60000 --output=/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-74-review/tmp/merge-74/results
+
+
+Running 33 tests using 1 worker
+
+(node:2880120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › test/e2e/identity_catalog.spec.ts:59:5 › catalog navigation presents truthful room and practice choices and returns to games (4.0s)
+  ✓   2 [chromium] › test/e2e/identity_catalog.spec.ts:86:5 › practice requires sign-in but accepts an unverified account without financial effects (1.7s)
+  ✓   3 [chromium] › test/e2e/identity_catalog.spec.ts:98:5 › synthetic account states preserve unverified browsing and practice (2.4s)
+  ✓   4 [chromium] › test/e2e/identity_catalog.spec.ts:119:5 › empty, loading, partial, unavailable and error states offer safe recovery (2.7s)
+  ✓   5 [chromium] › test/e2e/identity_catalog.spec.ts:151:5 › local assets, font and browser effects stay inside the review bundle (2.1s)
+  ✓   6 [chromium] › test/e2e/identity_catalog.spec.ts:180:7 › rendered 390x844: usable geometry, keyboard, contrast and reduced motion (4.7s)
+  ✓   7 [chromium] › test/e2e/identity_catalog.spec.ts:180:7 › rendered 844x390: usable geometry, keyboard, contrast and reduced motion (5.0s)
+  ✓   8 [chromium] › test/e2e/identity_catalog.spec.ts:180:7 › rendered 1280x800: usable geometry, keyboard, contrast and reduced motion (6.2s)
+  ✓   9 [chromium] › test/e2e/identity_catalog.spec.ts:180:7 › rendered 320x812: usable geometry, keyboard, contrast and reduced motion (4.2s)
+  ✓  10 [chromium] › test/e2e/identity_catalog.spec.ts:180:7 › rendered 375x812: usable geometry, keyboard, contrast and reduced motion (4.3s)
+  ✓  11 [chromium] › test/e2e/identity_catalog.spec.ts:231:5 › catalog demonstrations have measured Chromium V8 function and block coverage (6.6s)
+  ✓  12 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out A practicar gate connects its actual account next step (2.0s)
+  ✓  13 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out Ver salas para jugar gate connects its actual account next step (1.7s)
+  ✓  14 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › unverified Ver salas para jugar gate connects its actual account next step (2.0s)
+  ✓  15 [chromium] › test/e2e/identity_handoff.spec.ts:32:5 › standalone practice gate connects login without enabling the scene (1.2s)
+  ✓  16 [chromium] › test/e2e/identity_handoff.spec.ts:41:5 › changing catalog dialogs clears the previous gated next step (1.6s)
+  ✓  17 [chromium] › test/e2e/identity_handoff.spec.ts:54:7 › review entry and assembled local destinations at 1280x800 (6.1s)
+  ✓  18 [chromium] › test/e2e/identity_handoff.spec.ts:54:7 › review entry and assembled local destinations at 390x844 (6.3s)
+  ✓  19 [chromium] › test/e2e/identity_handoff.spec.ts:54:7 › review entry and assembled local destinations at 844x390 (6.2s)
+  ✓  20 [chromium] › test/e2e/identity_handoff.spec.ts:54:7 › review entry and assembled local destinations at 320x812 (5.6s)
+  ✓  21 [chromium] › test/e2e/identity_handoff.spec.ts:54:7 › review entry and assembled local destinations at 375x812 (5.5s)
+  ✓  22 [chromium] › test/e2e/identity_practice.spec.ts:18:5 › catalog opens the practice sample only for signed-in fixtures, including unverified accounts (2.0s)
+  ✓  23 [chromium] › test/e2e/identity_practice.spec.ts:41:5 › practice gives instructions, control feedback, menu, completion, reset and error recovery (5.4s)
+  ✓  24 [chromium] › test/e2e/identity_practice.spec.ts:78:5 › access fixture is allowlisted and can return safely to the catalog (1.8s)
+  ✓  25 [chromium] › test/e2e/identity_practice.spec.ts:89:5 › scene density, ownership, food values and current effects stay distinct from future concepts (3.9s)
+  ✓  26 [chromium] › test/e2e/identity_practice.spec.ts:119:7 › practice rendered 390x844: fit, labels, focus, controls and reduced motion (5.0s)
+  ✓  27 [chromium] › test/e2e/identity_practice.spec.ts:119:7 › practice rendered 844x390: fit, labels, focus, controls and reduced motion (5.6s)
+  ✓  28 [chromium] › test/e2e/identity_practice.spec.ts:119:7 › practice rendered 1280x800: fit, labels, focus, controls and reduced motion (7.0s)
+  ✓  29 [chromium] › test/e2e/identity_practice.spec.ts:119:7 › practice rendered 320x812: fit, labels, focus, controls and reduced motion (5.0s)
+  ✓  30 [chromium] › test/e2e/identity_practice.spec.ts:119:7 › practice rendered 375x812: fit, labels, focus, controls and reduced motion (4.7s)
+  ✓  31 [chromium] › test/e2e/identity_practice.spec.ts:185:5 › practice keeps all browser effects local and measures Chromium V8 executable ranges (7.0s)
+  ✓  32 [chromium] › test/e2e/identity_practice.spec.ts:246:5 › Escape dismisses every practice panel and returns focus to the menu (2.2s)
+  ✓  33 [chromium] › test/e2e/identity_practice.spec.ts:265:5 › short landscape instructions open with their heading visible before scrolling (957ms)
+
+  33 passed (2.3m)

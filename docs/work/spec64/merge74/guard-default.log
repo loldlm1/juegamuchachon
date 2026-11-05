@@ -1,0 +1,19 @@
+
+> test:e2e
+> playwright test test/e2e/identity_handoff.spec.ts --project=chromium --output=tmp/merge-74/default-guard
+
+
+Running 10 tests using 1 worker
+
+  -   1 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out A practicar gate connects its actual account next step
+  -   2 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out Ver salas para jugar gate connects its actual account next step
+  -   3 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › unverified Ver salas para jugar gate connects its actual account next step
+  -   4 [chromium] › test/e2e/identity_handoff.spec.ts:32:5 › standalone practice gate connects login without enabling the scene
+  -   5 [chromium] › test/e2e/identity_handoff.spec.ts:41:5 › changing catalog dialogs clears the previous gated next step
+  -   6 [chromium] › test/e2e/identity_handoff.spec.ts:54:7 › review entry and assembled local destinations at 1280x800
+  -   7 [chromium] › test/e2e/identity_handoff.spec.ts:54:7 › review entry and assembled local destinations at 390x844
+  -   8 [chromium] › test/e2e/identity_handoff.spec.ts:54:7 › review entry and assembled local destinations at 844x390
+  -   9 [chromium] › test/e2e/identity_handoff.spec.ts:54:7 › review entry and assembled local destinations at 320x812
+  -  10 [chromium] › test/e2e/identity_handoff.spec.ts:54:7 › review entry and assembled local destinations at 375x812
+
+  10 skipped
