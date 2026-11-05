@@ -66,7 +66,7 @@ cp design/identity/masters/culebreo-elements.svg design/identity/exports/culebre
 
 `masters/culebreo-elements.svg` is original locally authored native vector geometry, with editable paths/circles/text/symbols for body patterns, food and signals, and no embedded raster. Its text uses an explicit generic sans-serif stack and is descriptive, not a replacement for the bundled Montserrat product typography. The HTML/CSS controls, HUD and menu consume the canonical shared tokens. No new platform mascot/brand variant was generated. Future concepts retain only the original board's magnet/bolt/crown inspiration and remain separately labeled, without gameplay activation or ownership.
 
-The gameplay sample review is **pending owner approval**. Initial cover/mascot acceptance from #65 permits this derivative work but does not approve it. The exact delivered code/art revision, browser observations, screenshots and approval status are recorded in [ticket66 evidence](../../docs/work/spec64/issue-66.md); #74 must obtain actual representative-sample approval before finalizing the identity skill.
+The owner explicitly approved this initial gameplay-art/practice sample on 2026-11-05: “Approve this initial Culebreo sample”, against corrected code/art candidate `7bd5c19` (independent integration `ef09b807`,35/35 browser checks). See the [current execution record](../../docs/work/spec-64.md) for approval scope and [ticket66 evidence](../../docs/work/spec64/issue-66.md) for the original delivery history. This satisfies #74’s representative game-sample gate; unseen later samples, performance and final-package acceptance remain separate.
 
 ## Ticket #72 — future-game catalog concepts
 
