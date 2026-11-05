@@ -50,6 +50,7 @@ test('practice gives instructions, control feedback, menu, completion, reset and
   await expect(page.getByRole('dialog')).toContainText('Práctica a tu ritmo');
   await page.getByRole('combobox', { name: 'Lado de la palanca', exact: true }).selectOption('right');
   await page.getByRole('combobox', { name: 'Altura de Impulso', exact: true }).selectOption('upper');
+  await page.screenshot({ path: `${evidence}/menu-1280.png`, fullPage: true });
   await page.getByRole('button', { name: 'Volver a la escena', exact: true }).click();
   await expect(page.locator('#practice-stage')).toHaveAttribute('data-hand', 'right');
   await expect(page.locator('#practice-stage')).toHaveAttribute('data-boost-position', 'upper');
@@ -60,8 +61,11 @@ test('practice gives instructions, control feedback, menu, completion, reset and
   await expect(page.getByRole('dialog')).toContainText('Tus chapitas y tu ranking siguen igual');
   await page.getByRole('button', { name: 'Volver a practicar', exact: true }).click();
   await expect(page.locator('#score')).toHaveText('0');
+  await expect(page.getByRole('status', { name: 'Respuesta de controles' })).toContainText('Empezamos de cero');
+  await page.screenshot({ path: `${evidence}/reset-1280.png`, fullPage: true });
   await page.getByRole('combobox', { name: 'Estado de muestra', exact: true }).selectOption('error');
   await expect(page.getByRole('heading', { name: 'La práctica tropezó', exact: true })).toBeVisible();
+  await page.screenshot({ path: `${evidence}/error-1280.png`, fullPage: true });
   await page.getByRole('button', { name: 'Volver a intentar', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Agárrale el truco', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Ver la escena', exact: true }).click();
@@ -84,6 +88,8 @@ test('access fixture is allowlisted and can return safely to the catalog', async
 
 test('scene density, ownership, food values and current effects stay distinct from future concepts', async ({ page }) => {
   await start(page);
+  await ready(page);
+  await page.screenshot({ path: `${evidence}/sparse-1280.png`, fullPage: true });
   await tools(page);
   await expect(page.locator('#density-note')).toContainText('2 participantes');
   await page.getByRole('combobox', { name: 'Densidad de arte', exact: true }).selectOption('crowded');
@@ -121,6 +127,14 @@ for (const [width, height] of [[390, 844], [844, 390], [1280, 800], [320, 812], 
     await tools(page);
     await page.getByRole('combobox', { name: 'Densidad de arte', exact: true }).selectOption('crowded');
     await page.getByLabel('Nombres largos').check();
+    await page.getByRole('combobox', { name: 'Señal actual', exact: true }).selectOption('protected');
+    await page.locator('#practice-stage').scrollIntoViewIfNeeded();
+    const labelBox = (await page.locator('.owner-label').boundingBox())!;
+    const headBox = (await page.locator('.arena-participant[data-owner="true"] image').boundingBox())!;
+    const protectionBox = (await page.locator('#owner-protection').boundingBox())!;
+    expect(labelBox.y + labelBox.height, 'wrapped owner label stays above head and protection').toBeLessThanOrEqual(Math.min(headBox.y, protectionBox.y) - 4);
+    await page.screenshot({ path: `${evidence}/protected-${width}x${height}.png`, fullPage: true });
+    await page.getByRole('combobox', { name: 'Señal actual', exact: true }).selectOption('normal');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     for (const label of ['Palanca de dirección', 'Impulso', 'Abrir menú']) {
       const target = page.getByRole('button', { name: label, exact: true });
@@ -221,6 +235,7 @@ test('practice keeps all browser effects local and measures Chromium V8 executab
   expect(await page.evaluate(() => [...document.fonts].some(font => font.family === 'Montserrat' && font.status === 'loaded'))).toBe(true);
   expect(await page.locator('img').evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
   expect(faults).toEqual([]); expect(external).toEqual([]); expect(writes).toEqual([]);
+  writeFileSync(`${evidence}/frontend-validation.json`, JSON.stringify({ faults, external, writes, localFontLoaded: true, imagesDecoded: true }, null, 2));
   const entries = (await page.coverage.stopJSCoverage()).filter(entry => ['/practice.js', '/practice-art.js'].some(path => entry.url.endsWith(path)));
   const functions = entries.flatMap(entry => entry.functions), ranges = functions.flatMap(fn => fn.ranges);
   const covered = ranges.filter(range => range.count > 0).length, percent = covered / ranges.length * 100;

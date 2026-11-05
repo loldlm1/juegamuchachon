@@ -44,8 +44,8 @@ function reset(next) {
   terminalState = null;
   byId('score').textContent = '0';
   byId('effect').value = 'normal';
-  byId('control-feedback').textContent = 'Empezamos de cero. Tus chapitas y tu ranking siguen igual.';
   effect();
+  byId('control-feedback').textContent = 'Empezamos de cero. Tus chapitas y tu ranking siguen igual.';
   show(next);
 }
 function access() {

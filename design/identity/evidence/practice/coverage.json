@@ -1,33 +1,51 @@
 {
   "metric": "Executed V8 function/block ranges; nested ranges counted individually, not line/branch/byte coverage",
-  "covered": 82,
-  "total": 86,
-  "percent": 95.34883720930233,
+  "covered": 87,
+  "total": 94,
+  "percent": 92.5531914893617,
   "functionsCovered": 26,
   "functionsTotal": 27,
   "uncovered": [
     {
       "function": "",
-      "startOffset": 654,
-      "endOffset": 668,
+      "startOffset": 658,
+      "endOffset": 672,
+      "count": 0
+    },
+    {
+      "function": "show",
+      "startOffset": 2487,
+      "endOffset": 2564,
+      "count": 0
+    },
+    {
+      "function": "show",
+      "startOffset": 2593,
+      "endOffset": 2662,
+      "count": 0
+    },
+    {
+      "function": "show",
+      "startOffset": 2950,
+      "endOffset": 2973,
+      "count": 0
+    },
+    {
+      "function": "show",
+      "startOffset": 3002,
+      "endOffset": 3017,
       "count": 0
     },
     {
       "function": "access",
-      "startOffset": 3000,
-      "endOffset": 3015,
+      "startOffset": 3546,
+      "endOffset": 3561,
       "count": 0
     },
     {
       "function": "",
-      "startOffset": 3760,
-      "endOffset": 3795,
-      "count": 0
-    },
-    {
-      "function": "",
-      "startOffset": 5582,
-      "endOffset": 5649,
+      "startOffset": 6135,
+      "endOffset": 6202,
       "count": 0
     }
   ],
@@ -35,7 +53,7 @@
     {
       "url": "http://127.0.0.1:4188/practice.js",
       "scriptId": "7",
-      "source": "import { renderScene } from './practice-art.js';\nconst byId = id => document.getElementById(id);\nconst dialog = byId('practice-dialog');\nconst account = byId('practice-account');\nconst stateChoice = byId('sample-state');\nconst stage = byId('practice-stage');\nconst panels = ['instructions', 'menu', 'completed', 'error'];\nconst titles = { instructions: 'Agárrale el truco', menu: 'Tu rato de práctica', completed: '¡Buena vuelta!', error: 'La práctica tropezó' };\nlet state = 'active';\nconst requestedAccount = new URLSearchParams(location.search).get('account');\naccount.value = ['signed-in', 'unverified'].includes(requestedAccount) ? requestedAccount : 'signed-out';\n\nfunction draw() {\n  const density = byId('density').value;\n  const counts = renderScene({ participants: byId('participants'), food: byId('food-layer'), density, relaxed: byId('effect').value === 'protected' });\n  byId('density-note').textContent = `${counts.participants} participantes · ${counts.natural} comidas naturales · ${counts.collision} de colisión. ${density === 'crowded' ? 'Lámina de arte concurrida; no representa la capacidad ni cambia Práctica a solas con un bot.' : 'Escena despejada de Práctica: tú y un bot.'} Vista SVG 1000 × 650, recortada alrededor de tu serpiente.`;\n}\nfunction effect() {\n  const current = byId('effect').value;\n  stage.dataset.effect = current;\n  byId('owner-protection').toggleAttribute('hidden', current !== 'protected');\n  byId('owner-trail').toggleAttribute('hidden', current !== 'boost');\n  byId('effect-label').textContent = current === 'protected' ? '◌ Reaparición protegida' : current === 'boost' ? '» Impulso · gasta masa' : '● Sin efecto';\n  byId('boost').setAttribute('aria-pressed', String(current === 'boost'));\n  byId('control-feedback').textContent = current === 'protected' ? 'Reaparición protegida: no hay impulso durante la protección. Señal de muestra.' : current === 'boost' ? 'Señal: Impulso; consume masa ganada, nunca chapitas.' : 'Sin efecto. Prueba los controles: solo muestran su respuesta visual.';\n  draw();\n}\nfunction show(next) {\n  if (dialog.open) dialog.close();\n  state = next;\n  stateChoice.value = next === 'menu' ? 'active' : next;\n  if (next === 'active') {\n    byId('practice-status').textContent = 'Escena activa · muestra fija';\n    return;\n  }\n  panels.forEach(panel => { byId(`${panel}-panel`).hidden = panel !== next; });\n  byId('dialog-title').textContent = titles[next];\n  byId('practice-status').textContent = next === 'menu' ? 'Menú abierto · muestra fija' : next === 'completed' ? 'Práctica completada · muestra fija' : next === 'error' ? 'Error local · muestra fija' : 'Instrucciones · muestra fija';\n  dialog.showModal();\n}\nfunction reset(next) {\n  byId('score').textContent = '0';\n  byId('effect').value = 'normal';\n  byId('control-feedback').textContent = 'Empezamos de cero. Tus chapitas y tu ranking siguen igual.';\n  effect();\n  show(next);\n}\nfunction access() {\n  const signedOut = account.value === 'signed-out';\n  if (dialog.open) dialog.close();\n  byId('access-gate').hidden = !signedOut;\n  byId('practice-content').hidden = signedOut;\n  byId('menu-open').disabled = signedOut;\n  stateChoice.disabled = signedOut;\n  byId('verification-note').hidden = account.value !== 'unverified';\n  if (!signedOut) show('instructions');\n}\nbyId('start').addEventListener('click', () => show('active'));\nbyId('menu-open').addEventListener('click', () => show('menu'));\nbyId('resume').addEventListener('click', () => show('active'));\nbyId('reset').addEventListener('click', () => reset('instructions'));\nbyId('again').addEventListener('click', () => reset('active'));\nbyId('retry').addEventListener('click', () => reset('instructions'));\ndialog.addEventListener('cancel', event => {\n  if (state !== 'menu') { event.preventDefault(); return; }\n  event.preventDefault();\n  show('active');\n  byId('menu-open').focus();\n});\nbyId('hand').addEventListener('change', event => { stage.dataset.hand = event.target.value; });\nbyId('boost-position').addEventListener('change', event => { stage.dataset.boostPosition = event.target.value; });\nstateChoice.addEventListener('change', () => show(stateChoice.value));\naccount.addEventListener('change', access);\nbyId('density').addEventListener('change', draw);\nbyId('effect').addEventListener('change', effect);\nbyId('long-names').addEventListener('change', event => {\n  byId('player-name').textContent = event.target.checked ? 'TÚ · ArepitaConQuesoYGuasacacaDelÁvila' : 'TÚ · Arepita';\n});\nbyId('boost').addEventListener('click', () => {\n  if (byId('effect').value === 'protected') {\n    byId('control-feedback').textContent = 'Reaparición protegida: no hay impulso durante la protección. Señal de muestra.';\n    return;\n  }\n  byId('effect').value = byId('effect').value === 'boost' ? 'normal' : 'boost';\n  effect();\n  byId('control-feedback').textContent = byId('effect').value === 'boost' ? 'Impulso: consume masa ganada, nunca chapitas. Señal de muestra.' : 'Impulso suelto. Señal de muestra.';\n});\nbyId('joystick').addEventListener('click', () => { byId('control-feedback').textContent = 'Dirección: derecha. Señal de muestra; la escena sigue fija.'; });\nbyId('joystick').addEventListener('keydown', event => {\n  const directions = { ArrowUp: 'arriba', ArrowDown: 'abajo', ArrowLeft: 'izquierda', ArrowRight: 'derecha' };\n  if (!Object.hasOwn(directions, event.key)) return;\n  event.preventDefault();\n  byId('control-feedback').textContent = `Dirección: ${directions[event.key]}. Señal de muestra; la escena sigue fija.`;\n});\ndocument.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); byId('practice-main').focus(); });\neffect();\naccess();\n",
+      "source": "import { renderScene } from './practice-art.js';\nconst byId = id => document.getElementById(id);\nconst dialog = byId('practice-dialog');\nconst account = byId('practice-account');\nconst stateChoice = byId('sample-state');\nconst stage = byId('practice-stage');\nconst panels = ['instructions', 'menu', 'completed', 'error'];\nlet terminalState = null;\nconst titles = { instructions: 'Agárrale el truco', menu: 'Tu rato de práctica', completed: '¡Buena vuelta!', error: 'La práctica tropezó' };\nconst requestedAccount = new URLSearchParams(location.search).get('account');\naccount.value = ['signed-in', 'unverified'].includes(requestedAccount) ? requestedAccount : 'signed-out';\n\nfunction draw() {\n  const density = byId('density').value;\n  const counts = renderScene({ participants: byId('participants'), food: byId('food-layer'), density, relaxed: byId('effect').value === 'protected' });\n  byId('density-note').textContent = `${counts.participants} participantes · ${counts.natural} comidas naturales · ${counts.collision} de colisión. ${density === 'crowded' ? 'Lámina de arte concurrida; no representa la capacidad ni cambia Práctica a solas con un bot.' : 'Escena despejada de Práctica: tú y un bot.'} Vista SVG 1000 × 650, recortada alrededor de tu serpiente.`;\n}\nfunction effect() {\n  const current = byId('effect').value;\n  stage.dataset.effect = current;\n  byId('owner-protection').toggleAttribute('hidden', current !== 'protected');\n  byId('owner-trail').toggleAttribute('hidden', current !== 'boost');\n  byId('effect-label').textContent = current === 'protected' ? '◌ Reaparición protegida' : current === 'boost' ? '» Impulso · gasta masa' : '● Sin efecto';\n  byId('boost').setAttribute('aria-pressed', String(current === 'boost'));\n  byId('control-feedback').textContent = current === 'protected' ? 'Reaparición protegida: no hay impulso durante la protección. Señal de muestra.' : current === 'boost' ? 'Señal: Impulso; consume masa ganada, nunca chapitas.' : 'Sin efecto. Prueba los controles: solo muestran su respuesta visual.';\n  draw();\n}\nfunction show(next) {\n  if (dialog.open) dialog.close();\n  if (next === 'instructions') terminalState = null;\n  if (next === 'completed' || next === 'error') terminalState = next;\n  if (next === 'completed') byId('score').textContent = '248';\n  stateChoice.value = ['menu', 'active'].includes(next) ? terminalState || 'active' : next;\n  if (next === 'active') {\n    byId('practice-status').textContent = terminalState === 'completed' ? 'Práctica completada · panel cerrado; vuelve al menú para empezar de cero.' : terminalState === 'error' ? 'Error local · panel cerrado; vuelve al menú para empezar de cero.' : 'Escena activa · muestra fija';\n    return;\n  }\n  panels.forEach(panel => { byId(`${panel}-panel`).hidden = panel !== next; });\n  byId('dialog-title').textContent = titles[next];\n  byId('practice-status').textContent = next === 'menu' ? `Menú abierto · ${terminalState === 'completed' ? 'Práctica completada' : terminalState === 'error' ? 'Error local' : 'muestra fija'}` : next === 'completed' ? 'Práctica completada · muestra fija' : next === 'error' ? 'Error local · muestra fija' : 'Instrucciones · muestra fija';\n  dialog.showModal();\n}\nfunction reset(next) {\n  terminalState = null;\n  byId('score').textContent = '0';\n  byId('effect').value = 'normal';\n  effect();\n  byId('control-feedback').textContent = 'Empezamos de cero. Tus chapitas y tu ranking siguen igual.';\n  show(next);\n}\nfunction access() {\n  const signedOut = account.value === 'signed-out';\n  if (dialog.open) dialog.close();\n  byId('access-gate').hidden = !signedOut;\n  byId('practice-content').hidden = signedOut;\n  byId('menu-open').disabled = signedOut;\n  stateChoice.disabled = signedOut;\n  byId('verification-note').hidden = account.value !== 'unverified';\n  if (!signedOut) show('instructions');\n}\nbyId('start').addEventListener('click', () => show('active'));\nbyId('menu-open').addEventListener('click', () => show('menu'));\nbyId('resume').addEventListener('click', () => show('active'));\nbyId('reset').addEventListener('click', () => reset('instructions'));\nbyId('again').addEventListener('click', () => reset('active'));\nbyId('retry').addEventListener('click', () => reset('instructions'));\ndialog.addEventListener('cancel', event => {\n  event.preventDefault();\n  show('active');\n  byId('menu-open').focus();\n});\nbyId('hand').addEventListener('change', event => { stage.dataset.hand = event.target.value; });\nbyId('boost-position').addEventListener('change', event => { stage.dataset.boostPosition = event.target.value; });\nstateChoice.addEventListener('change', () => {\n  if (stateChoice.value === 'active') terminalState = null;\n  show(stateChoice.value);\n});\naccount.addEventListener('change', access);\nbyId('density').addEventListener('change', draw);\nbyId('effect').addEventListener('change', effect);\nbyId('long-names').addEventListener('change', event => {\n  byId('player-name').textContent = event.target.checked ? 'TÚ · ArepitaConQuesoYGuasacacaDelÁvila' : 'TÚ · Arepita';\n});\nbyId('boost').addEventListener('click', () => {\n  if (byId('effect').value === 'protected') {\n    byId('control-feedback').textContent = 'Reaparición protegida: no hay impulso durante la protección. Señal de muestra.';\n    return;\n  }\n  byId('effect').value = byId('effect').value === 'boost' ? 'normal' : 'boost';\n  effect();\n  byId('control-feedback').textContent = byId('effect').value === 'boost' ? 'Impulso: consume masa ganada, nunca chapitas. Señal de muestra.' : 'Impulso suelto. Señal de muestra.';\n});\nbyId('joystick').addEventListener('click', () => { byId('control-feedback').textContent = 'Dirección: derecha. Señal de muestra; la escena sigue fija.'; });\nbyId('joystick').addEventListener('keydown', event => {\n  const directions = { ArrowUp: 'arriba', ArrowDown: 'abajo', ArrowLeft: 'izquierda', ArrowRight: 'derecha' };\n  if (!Object.hasOwn(directions, event.key)) return;\n  event.preventDefault();\n  byId('control-feedback').textContent = `Dirección: ${directions[event.key]}. Señal de muestra; la escena sigue fija.`;\n});\ndocument.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); byId('practice-main').focus(); });\neffect();\naccess();\n",
       "functions": [
         {
           "functionName": "",
@@ -43,12 +61,12 @@
           "ranges": [
             {
               "startOffset": 0,
-              "endOffset": 5672,
+              "endOffset": 6225,
               "count": 1
             },
             {
-              "startOffset": 654,
-              "endOffset": 668,
+              "startOffset": 658,
+              "endOffset": 672,
               "count": 0
             }
           ]
@@ -60,7 +78,7 @@
             {
               "startOffset": 62,
               "endOffset": 95,
-              "count": 277
+              "count": 278
             }
           ]
         },
@@ -69,18 +87,18 @@
           "isBlockCoverage": true,
           "ranges": [
             {
-              "startOffset": 671,
-              "endOffset": 1261,
+              "startOffset": 675,
+              "endOffset": 1265,
               "count": 13
             },
             {
-              "startOffset": 1054,
-              "endOffset": 1150,
+              "startOffset": 1058,
+              "endOffset": 1154,
               "count": 1
             },
             {
-              "startOffset": 1151,
-              "endOffset": 1197,
+              "startOffset": 1155,
+              "endOffset": 1201,
               "count": 12
             }
           ]
@@ -90,48 +108,48 @@
           "isBlockCoverage": true,
           "ranges": [
             {
-              "startOffset": 1262,
-              "endOffset": 2048,
+              "startOffset": 1266,
+              "endOffset": 2052,
               "count": 11
             },
             {
-              "startOffset": 1566,
-              "endOffset": 1593,
+              "startOffset": 1570,
+              "endOffset": 1597,
               "count": 1
             },
             {
-              "startOffset": 1594,
-              "endOffset": 1659,
+              "startOffset": 1598,
+              "endOffset": 1663,
               "count": 10
             },
             {
-              "startOffset": 1616,
-              "endOffset": 1642,
+              "startOffset": 1620,
+              "endOffset": 1646,
               "count": 3
             },
             {
-              "startOffset": 1643,
-              "endOffset": 1659,
+              "startOffset": 1647,
+              "endOffset": 1663,
               "count": 7
             },
             {
-              "startOffset": 1801,
-              "endOffset": 1883,
+              "startOffset": 1805,
+              "endOffset": 1887,
               "count": 1
             },
             {
-              "startOffset": 1884,
-              "endOffset": 2035,
+              "startOffset": 1888,
+              "endOffset": 2039,
               "count": 10
             },
             {
-              "startOffset": 1906,
-              "endOffset": 1962,
+              "startOffset": 1910,
+              "endOffset": 1966,
               "count": 3
             },
             {
-              "startOffset": 1963,
-              "endOffset": 2035,
+              "startOffset": 1967,
+              "endOffset": 2039,
               "count": 7
             }
           ]
@@ -141,63 +159,103 @@
           "isBlockCoverage": true,
           "ranges": [
             {
-              "startOffset": 2049,
-              "endOffset": 2684,
+              "startOffset": 2053,
+              "endOffset": 3206,
               "count": 21
             },
             {
-              "startOffset": 2090,
-              "endOffset": 2105,
+              "startOffset": 2094,
+              "endOffset": 2109,
               "count": 11
             },
             {
-              "startOffset": 2160,
-              "endOffset": 2170,
-              "count": 4
+              "startOffset": 2141,
+              "endOffset": 2162,
+              "count": 5
             },
             {
-              "startOffset": 2171,
-              "endOffset": 2177,
-              "count": 17
+              "startOffset": 2190,
+              "endOffset": 2209,
+              "count": 20
             },
             {
-              "startOffset": 2204,
+              "startOffset": 2211,
+              "endOffset": 2232,
+              "count": 2
+            },
+            {
+              "startOffset": 2261,
               "endOffset": 2295,
-              "count": 10
+              "count": 1
             },
             {
-              "startOffset": 2295,
-              "endOffset": 2483,
-              "count": 11
+              "startOffset": 2352,
+              "endOffset": 2379,
+              "count": 14
             },
             {
-              "startOffset": 2483,
-              "endOffset": 2514,
-              "count": 4
-            },
-            {
-              "startOffset": 2515,
-              "endOffset": 2659,
+              "startOffset": 2380,
+              "endOffset": 2386,
               "count": 7
             },
             {
-              "startOffset": 2538,
-              "endOffset": 2576,
+              "startOffset": 2413,
+              "endOffset": 2712,
+              "count": 10
+            },
+            {
+              "startOffset": 2487,
+              "endOffset": 2564,
+              "count": 0
+            },
+            {
+              "startOffset": 2593,
+              "endOffset": 2662,
+              "count": 0
+            },
+            {
+              "startOffset": 2712,
+              "endOffset": 2900,
+              "count": 11
+            },
+            {
+              "startOffset": 2900,
+              "endOffset": 3036,
+              "count": 4
+            },
+            {
+              "startOffset": 2950,
+              "endOffset": 2973,
+              "count": 0
+            },
+            {
+              "startOffset": 3002,
+              "endOffset": 3017,
+              "count": 0
+            },
+            {
+              "startOffset": 3037,
+              "endOffset": 3181,
+              "count": 7
+            },
+            {
+              "startOffset": 3060,
+              "endOffset": 3098,
               "count": 1
             },
             {
-              "startOffset": 2577,
-              "endOffset": 2659,
+              "startOffset": 3099,
+              "endOffset": 3181,
               "count": 6
             },
             {
-              "startOffset": 2596,
-              "endOffset": 2626,
+              "startOffset": 3118,
+              "endOffset": 3148,
               "count": 1
             },
             {
-              "startOffset": 2627,
-              "endOffset": 2659,
+              "startOffset": 3149,
+              "endOffset": 3181,
               "count": 5
             }
           ]
@@ -207,8 +265,8 @@
           "isBlockCoverage": true,
           "ranges": [
             {
-              "startOffset": 2313,
-              "endOffset": 2373,
+              "startOffset": 2730,
+              "endOffset": 2790,
               "count": 44
             }
           ]
@@ -218,8 +276,8 @@
           "isBlockCoverage": true,
           "ranges": [
             {
-              "startOffset": 2685,
-              "endOffset": 2908,
+              "startOffset": 3207,
+              "endOffset": 3454,
               "count": 3
             }
           ]
@@ -229,18 +287,18 @@
           "isBlockCoverage": true,
           "ranges": [
             {
-              "startOffset": 2909,
-              "endOffset": 3294,
+              "startOffset": 3455,
+              "endOffset": 3840,
               "count": 3
             },
             {
-              "startOffset": 3000,
-              "endOffset": 3015,
+              "startOffset": 3546,
+              "endOffset": 3561,
               "count": 0
             },
             {
-              "startOffset": 3271,
-              "endOffset": 3292,
+              "startOffset": 3817,
+              "endOffset": 3838,
               "count": 2
             }
           ]
@@ -250,8 +308,8 @@
           "isBlockCoverage": true,
           "ranges": [
             {
-              "startOffset": 3335,
-              "endOffset": 3355,
+              "startOffset": 3881,
+              "endOffset": 3901,
               "count": 5
             }
           ]
@@ -261,90 +319,8 @@
           "isBlockCoverage": true,
           "ranges": [
             {
-              "startOffset": 3402,
-              "endOffset": 3420,
-              "count": 4
-            }
-          ]
-        },
-        {
-          "functionName": "",
-          "isBlockCoverage": true,
-          "ranges": [
-            {
-              "startOffset": 3464,
-              "endOffset": 3484,
-              "count": 2
-            }
-          ]
-        },
-        {
-          "functionName": "",
-          "isBlockCoverage": true,
-          "ranges": [
-            {
-              "startOffset": 3527,
-              "endOffset": 3554,
-              "count": 1
-            }
-          ]
-        },
-        {
-          "functionName": "",
-          "isBlockCoverage": true,
-          "ranges": [
-            {
-              "startOffset": 3597,
-              "endOffset": 3618,
-              "count": 1
-            }
-          ]
-        },
-        {
-          "functionName": "",
-          "isBlockCoverage": true,
-          "ranges": [
-            {
-              "startOffset": 3661,
-              "endOffset": 3688,
-              "count": 1
-            }
-          ]
-        },
-        {
-          "functionName": "",
-          "isBlockCoverage": true,
-          "ranges": [
-            {
-              "startOffset": 3725,
-              "endOffset": 3870,
-              "count": 1
-            },
-            {
-              "startOffset": 3760,
-              "endOffset": 3795,
-              "count": 0
-            }
-          ]
-        },
-        {
-          "functionName": "",
-          "isBlockCoverage": true,
-          "ranges": [
-            {
-              "startOffset": 3913,
+              "startOffset": 3948,
               "endOffset": 3966,
-              "count": 2
-            }
-          ]
-        },
-        {
-          "functionName": "",
-          "isBlockCoverage": true,
-          "ranges": [
-            {
-              "startOffset": 4019,
-              "endOffset": 4081,
               "count": 4
             }
           ]
@@ -354,8 +330,74 @@
           "isBlockCoverage": true,
           "ranges": [
             {
-              "startOffset": 4123,
-              "endOffset": 4152,
+              "startOffset": 4010,
+              "endOffset": 4030,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4073,
+              "endOffset": 4100,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4143,
+              "endOffset": 4164,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4207,
+              "endOffset": 4234,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4271,
+              "endOffset": 4356,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4399,
+              "endOffset": 4452,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 4505,
+              "endOffset": 4567,
               "count": 4
             }
           ]
@@ -365,18 +407,13 @@
           "isBlockCoverage": true,
           "ranges": [
             {
-              "startOffset": 4346,
-              "endOffset": 4476,
-              "count": 2
+              "startOffset": 4609,
+              "endOffset": 4705,
+              "count": 4
             },
             {
-              "startOffset": 4414,
-              "endOffset": 4456,
-              "count": 1
-            },
-            {
-              "startOffset": 4457,
-              "endOffset": 4473,
+              "startOffset": 4655,
+              "endOffset": 4676,
               "count": 1
             }
           ]
@@ -386,38 +423,59 @@
           "isBlockCoverage": true,
           "ranges": [
             {
-              "startOffset": 4519,
-              "endOffset": 4988,
+              "startOffset": 4899,
+              "endOffset": 5029,
+              "count": 2
+            },
+            {
+              "startOffset": 4967,
+              "endOffset": 5009,
+              "count": 1
+            },
+            {
+              "startOffset": 5010,
+              "endOffset": 5026,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 5072,
+              "endOffset": 5541,
               "count": 5
             },
             {
-              "startOffset": 4571,
-              "endOffset": 4713,
+              "startOffset": 5124,
+              "endOffset": 5266,
               "count": 1
             },
             {
-              "startOffset": 4713,
-              "endOffset": 4772,
+              "startOffset": 5266,
+              "endOffset": 5325,
               "count": 4
             },
             {
-              "startOffset": 4772,
-              "endOffset": 4782,
+              "startOffset": 5325,
+              "endOffset": 5335,
               "count": 2
             },
             {
-              "startOffset": 4783,
-              "endOffset": 4792,
+              "startOffset": 5336,
+              "endOffset": 5345,
               "count": 2
             },
             {
-              "startOffset": 4880,
-              "endOffset": 4947,
+              "startOffset": 5433,
+              "endOffset": 5500,
               "count": 2
             },
             {
-              "startOffset": 4948,
-              "endOffset": 4985,
+              "startOffset": 5501,
+              "endOffset": 5538,
               "count": 2
             }
           ]
@@ -427,8 +485,8 @@
           "isBlockCoverage": true,
           "ranges": [
             {
-              "startOffset": 5034,
-              "endOffset": 5145,
+              "startOffset": 5587,
+              "endOffset": 5698,
               "count": 2
             }
           ]
@@ -438,18 +496,18 @@
           "isBlockCoverage": true,
           "ranges": [
             {
-              "startOffset": 5193,
-              "endOffset": 5516,
+              "startOffset": 5746,
+              "endOffset": 6069,
               "count": 5
             },
             {
-              "startOffset": 5360,
-              "endOffset": 5367,
+              "startOffset": 5913,
+              "endOffset": 5920,
               "count": 1
             },
             {
-              "startOffset": 5367,
-              "endOffset": 5515,
+              "startOffset": 5920,
+              "endOffset": 6068,
               "count": 4
             }
           ]
@@ -459,8 +517,8 @@
           "isBlockCoverage": false,
           "ranges": [
             {
-              "startOffset": 5582,
-              "endOffset": 5649,
+              "startOffset": 6135,
+              "endOffset": 6202,
               "count": 0
             }
           ]
