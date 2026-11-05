@@ -1,13 +1,13 @@
 {
   "schema": "spec46-staging-progress-v1",
-  "observed_at": "2026-11-05T01:56:29.775402+00:00",
+  "observed_at": "2026-11-05T02:45:46.427257+00:00",
   "application_source": "902b5e03727bb0234175dc70b6aa96349161af81",
   "docker_image_id": "sha256:4f0be6277e4f906f8188ffb09d0eb371fd75911b2ff710995d12f311ad0c7705",
   "schema_migration_count": 29,
   "release_phase": "awaiting_verification",
   "known_good": false,
   "release_confirmation_performed": false,
-  "required_target_acceptance": "FAILED: three target attempts preserved; bug61 diagnosis/matching correction and unchanged N12 proof pending",
+  "required_target_acceptance": "FAILED: original attachment attempts plus distinct90ae admission failure preserved; localRoomLivehandoffrace reproduced/fix in validation; newartifact/preservation/targetproof required",
   "target_runs": [
     {
       "run_id": "50b5b124-785a-4ff6-bee6-84346a05a1e1",
@@ -115,6 +115,122 @@
       },
       "evidence": "docs/work/spec46/staging-attachment-investigation.md",
       "private_driver_sha256": "f4185e06419be375993870052b6d3c6e2a50da3277ee7cc6f572574fcb9a00f3"
+    },
+    {
+      "run_id": "90ae85b2-1996-4d02-a73e-364b5a4bc6fa",
+      "application_source": "902b5e03727bb0234175dc70b6aa96349161af81",
+      "docker_image_id": "sha256:4f0be6277e4f906f8188ffb09d0eb371fd75911b2ff710995d12f311ad0c7705",
+      "schema_migration_count": 29,
+      "helper_revision": "ef3336bd92ae80e3e5488cbf4f3afcb6ac774699",
+      "target_acceptance": "FAILED",
+      "failed_phase": "admission",
+      "error": "snake_baseline_assertion_failed",
+      "driver_exit_code": 1,
+      "driver_elapsed_seconds": 500.595,
+      "measured_started_at": "2026-11-05T02:23:13.213Z",
+      "match_created": false,
+      "full_300s_game": false,
+      "capture_seconds": 360,
+      "capture_samples": 180,
+      "observed_runtime_match_count": 0,
+      "attachment_diagnostic_setup": {
+        "phase": "before_final_admission",
+        "setup_limit_ms": 750,
+        "preparation_ms": 437,
+        "ready": 12,
+        "unavailable": 0,
+        "pages": [
+          {
+            "index": 0,
+            "status": "ready",
+            "duration_ms": 53
+          },
+          {
+            "index": 1,
+            "status": "ready",
+            "duration_ms": 53
+          },
+          {
+            "index": 2,
+            "status": "ready",
+            "duration_ms": 53
+          },
+          {
+            "index": 3,
+            "status": "ready",
+            "duration_ms": 53
+          },
+          {
+            "index": 4,
+            "status": "ready",
+            "duration_ms": 55
+          },
+          {
+            "index": 5,
+            "status": "ready",
+            "duration_ms": 55
+          },
+          {
+            "index": 6,
+            "status": "ready",
+            "duration_ms": 55
+          },
+          {
+            "index": 7,
+            "status": "ready",
+            "duration_ms": 55
+          },
+          {
+            "index": 8,
+            "status": "ready",
+            "duration_ms": 55
+          },
+          {
+            "index": 9,
+            "status": "ready",
+            "duration_ms": 56
+          },
+          {
+            "index": 10,
+            "status": "ready",
+            "duration_ms": 436
+          },
+          {
+            "index": 11,
+            "status": "ready",
+            "duration_ms": 56
+          }
+        ]
+      },
+      "attachment_diagnostic_teardown": {
+        "cleanup_limit_ms": 250,
+        "duration_ms": 45,
+        "detached": 12,
+        "unavailable": 0
+      },
+      "attachment_trace_unavailable_reason": "observer armed only after admission resolved the game path",
+      "reservations": 12,
+      "releases": 12,
+      "all_entries_refunded": true,
+      "connected_once_counts": [
+        {
+          "status": "left",
+          "connected_once": true,
+          "n": 12,
+          "first_reserved": "2026-11-05T02:22:34",
+          "last_reserved": "2026-11-05T02:23:14",
+          "first_connect_by": "2026-11-05T02:23:04",
+          "last_connect_by": "2026-11-05T02:23:44",
+          "first_updated": "2026-11-05T02:22:45",
+          "last_updated": "2026-11-05T02:23:20"
+        }
+      ],
+      "scoped_cleanup": {
+        "ok": true,
+        "removed_accounts": 12
+      },
+      "private_report_sha256": "2144d63efca55c780e400a704562fbd3fc93c1d8c872d854985668c6aa5e9834",
+      "private_forensic_sha256": "1e735df9808402f764a7b5db50fe6690a64feec8b0eca6ea502f947b037febb7"
     }
   ],
   "collector_off": true,
@@ -374,5 +490,42 @@
     "game_join_or_input_sent": false,
     "nonfinancial_invariants_unchanged": true,
     "limitation": "Controlled raw handshakes pass; actual game attachment cause and target acceptance remain unresolved."
+  },
+  "latest_restoration": {
+    "ok": true,
+    "source": "902b5e03727bb0234175dc70b6aa96349161af81",
+    "config_sha256": "6b658ead15da4fb327cb545cb61f4b5d47a657ccd36c73bb6dd0f9be482e1e0e",
+    "db": {
+      "users": 17,
+      "admins": 2,
+      "wallets": 14,
+      "waiting": 0,
+      "nonterminal": 0,
+      "pending": 0,
+      "held": 0,
+      "master_closed": true,
+      "snake_closed": true
+    },
+    "preserved_friend_fixture_flags": true
+  },
+  "setup_preconditions": [
+    {
+      "run_id": "a26a954f-1e28-47f6-bd2f-919ded44b7af",
+      "status": "FAILED normal_admin_password setup",
+      "elapsed_seconds": 32.164,
+      "cohort_created": false,
+      "match_created": false,
+      "counts_as_game_failure": false
+    }
+  ],
+  "local_diagnosis": {
+    "status": "reproduced_locally; target sole-cause not yet established",
+    "component": "RoomsLive reservation redirect handoff",
+    "behavior": "Pre-reservation view can adopt newly reserved participation after broadcast; its disconnect before replacement mount immediately releases the seat.",
+    "fix_scope": "Pin connection eligibility to server-read participation present at mount; no extra grace, timeout, authentication or payout change.",
+    "focused_checks": 49,
+    "focused_result": "PASS with established +S4/pool8",
+    "whole_backend": "793 tests/native coverage running; no result claimed",
+    "required_next": "Independent backend acceptance; newimmutable29 artifact; actual902\u2192new29 preservation/admission and unchanged target N12."
   }
 }
