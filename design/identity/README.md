@@ -98,3 +98,15 @@ Open [render-lab.html](render-lab.html), also linked from the practice art proof
 Use `node --test --experimental-test-coverage --test-coverage-include='**/render-model.mjs' test/benchmark/identity_render_lab.test.mjs` for deterministic model/statistics checks. Browser checks opt in with `IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4193 npm run test:e2e -- test/e2e/identity_render_lab.spec.ts --project=chromium --timeout=60000`; `IDENTITY_RENDER_EVIDENCE_DIR` selects evidence output. Default mode skips this foreign target; opt-in without BASE_URL fails before launching the app.
 
 For a finite actual measurement, run `BASE_URL=http://127.0.0.1:4193 node design/identity/tools/measure-render-lab.mjs chromium`, then separately `opera` on a host with `/usr/bin/opera`. `RENDER_RESULT_DIR` selects a result folder and `RENDER_CONDITIONS` records observed host contention. Save results before running again: each browser result filename is replaced deliberately. The helper defaults to temporary isolated headless profiles; `RENDER_HEADED=1` uses an existing display and writes a separate `opera-headed.json` (for example, `RENDER_HEADED=1 BASE_URL=http://127.0.0.1:4193 node design/identity/tools/measure-render-lab.mjs opera`). It records versions/hardware/graphics/focus and does not install or stop user software. Serialize browser suites and measurements on modest hardware. Raw results distinguish pinned Chromium, failed headless Opera and completed isolated headed Opera with AMD Mesa graphics. Headed/headless graphics are separate conditions; physical-tablet/phone and normal owner-profile/full-game performance are not established.
+
+## #70 — account access and recovery
+
+Use the catalog's **Entrar → Explorar acceso** or named profile's **Explorar mi cuenta**, or open [account.html](account.html). “Revisar cuenta” selects registration/login, verification/resend, recovery/reset, settings and incomplete-name examples; choose fixed invalid/submitting/sent/expired/confirmed states where applicable. “Cuenta de ejemplo” includes unverified and an earlier synthetic terms-acceptance record. Long stress names are only layout fixtures.
+
+The always-visible sample notice requires fictitious inputs. Forms neither transmit nor save fields, create accounts, log in, verify inboxes nor send mail. URL parameters select allowlisted illustrations; they confer no authentication. This page needs only the same local static server, pinned dependencies and browser already used by the other specimens.
+
+```sh
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_account.spec.ts --project=chromium --timeout=60000
+```
+
+Set `IDENTITY_ACCOUNT_EVIDENCE_DIR` for captures/contrast and separately captured, identical-source V8 coverage. Normal application-mode runs skip this target; opt-in requires BASE_URL. [Ticket evidence](../../docs/work/spec64/issue-70.md) records actual RED/GREEN and remaining review/physical-target limits. No new artwork/export/dependency is introduced; accepted masters/fonts/notices remain unchanged.

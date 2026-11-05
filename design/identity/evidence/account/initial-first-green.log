@@ -1,0 +1,14 @@
+
+> test:e2e
+> playwright test test/e2e/identity_account.spec.ts --grep-invert readable|union --project=chromium --timeout=60000 --output=tmp/spec64-70-first-green-output
+
+
+Running 9 tests using 1 worker
+
+(node:2709426) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [chromium] › test/e2e/identity_account.spec.ts:11:5 › catalog account action reaches the local login specimen and keeps profile information (1.0m)
+(node:2711353) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [chromium] › test/e2e/identity_account.spec.ts:36:5 › registration retains input, associates errors and accepts only one terms decision (3.2s)
+  ✓  3 [chromium] › test/e2e/identity_account.spec.ts:61:5 › password boundaries preserve byte limits without inventing a complexity policy (3.3s)

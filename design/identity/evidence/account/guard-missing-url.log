@@ -1,0 +1,23 @@
+
+> test:e2e
+> playwright test test/e2e/identity_account.spec.ts --list
+
+
+Error: IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.
+
+   at identity_account.spec.ts:6
+
+  4 |
+  5 | const enabled = process.env.IDENTITY_REVIEW === '1';
+> 6 | if (enabled && !process.env.BASE_URL) throw new Error('IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.');
+    |                                             ^
+  7 | test.skip(!enabled, 'Standalone identity bundle only; opt in with IDENTITY_REVIEW=1 and BASE_URL.');
+  8 | const evidence = resolve(process.env.IDENTITY_ACCOUNT_EVIDENCE_DIR || 'tmp/spec64-70-evidence');
+  9 | if (enabled) mkdirSync(evidence, { recursive: true });
+    at Object.<anonymous> (/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-70-account/test/e2e/identity_account.spec.ts:6:45)
+
+Error: No tests found.
+Make sure that arguments are regular expressions matching test files.
+You may need to escape symbols like "$" or "*" and quote the arguments.
+Listing tests:
+Total: 0 tests in 0 files

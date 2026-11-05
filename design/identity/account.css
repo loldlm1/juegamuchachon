@@ -1,0 +1,48 @@
+.account-page { padding-top: 1.5rem; padding-bottom: 2.5rem; }
+.sample-banner { padding: .875rem 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-control); color: var(--color-muted); font-size: .8125rem; margin-bottom: 2rem; }
+.account-layout { display: grid; grid-template-columns: 1fr 1.35fr; gap: 4rem; align-items: start; max-width: 64rem; margin: auto; }
+.account-intro { min-width: 0; }
+.account-intro h1 { font-size: clamp(2rem, 4vw, 2.75rem); max-width: 13ch; }
+.account-intro > p:not(.eyebrow) { color: var(--color-muted); }
+.account-intro .account-boundary { font-size: .875rem; margin-bottom: .75rem; }
+.account-mascot { width: 150px; margin: 1.5rem 0; }
+.account-card { min-width: 0; padding: 2rem; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }
+.account-card h2 { font-size: 1.35rem; line-height: 1.35; margin-bottom: .75rem; }
+.account-card h3 { font-size: 1rem; }
+.account-card section > p, #email-confirm p, #verification-confirm p { color: var(--color-muted); font-size: .875rem; margin-bottom: 1rem; }
+.account-card form { display: grid; gap: 1.25rem; margin: 1.5rem 0 .75rem; }
+.account-card .field { display: grid; gap: .5rem; min-width: 0; }
+.field label { font-size: .875rem; font-weight: 700; }
+.field input { width: 100%; min-width: 0; min-height: 48px; border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-canvas); color: var(--color-text); padding: .75rem; font-size: 1rem; }
+.field input[aria-invalid='true'] { border: 2px solid var(--color-danger); }
+.help { font-size: .8125rem; color: var(--color-muted); line-height: 1.6; }
+.field-error { font-size: .8125rem; color: #ff9aac; font-weight: 650; }
+.account-link { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 0; color: var(--color-cyan); text-decoration: underline; text-underline-offset: .25rem; font-size: .8125rem; font-weight: 650; border: 0; background: transparent; text-align: left; overflow-wrap: anywhere; }
+.account-actions { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.terms-choice { padding: 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-control); }
+.check-target { display: flex; align-items: center; gap: .75rem; min-height: 44px; font-size: .875rem; font-weight: 650; cursor: pointer; }
+.check-target input { flex-shrink: 0; }
+.account-feedback { display: block; margin: 0 0 1rem; font-size: .875rem; }
+.account-feedback:focus { outline: var(--focus-ring); outline-offset: 4px; }
+.account-feedback[data-kind='error'] { border-left-color: var(--color-danger); }
+.fixture-status { color: var(--color-muted); font-size: .8125rem; padding-bottom: 1rem; }
+.account-facts { margin: 1.25rem 0; display: grid; gap: 1rem; }
+.account-facts dt { font-size: .8125rem; color: var(--color-muted); }
+.account-facts dd { margin: .25rem 0 0; overflow-wrap: anywhere; }
+#settings-panel form { border-top: 1px solid var(--color-border); padding-top: 1.5rem; }
+#reauthenticate { display: block; }
+.specimen-nav { display: flex; flex-wrap: wrap; gap: .375rem 1rem; margin-top: 1rem; }
+.specimen-nav a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; }
+#terms-dialog p + p { margin-top: 1rem; }
+@media (max-width: 760px) {
+  .account-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+  .account-intro { position: relative; padding-right: 0; }
+  .account-intro h1 { max-width: 15ch; padding-right: 1rem; }
+  .account-mascot { width: 75px; float: right; margin: .5rem 0 .5rem 1rem; }
+  .account-card { padding: 1.25rem; }
+  .sample-banner { margin-bottom: 1.5rem; }
+}
+@media (max-width: 370px) {
+  .account-card { padding: 1rem; }
+  .account-page { padding-top: 1rem; }
+}

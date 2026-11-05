@@ -1,0 +1,104 @@
+
+> test:e2e
+> playwright test test/e2e/identity_account.spec.ts --grep-invert readable|union|registration retains|password boundaries --project=chromium --timeout=60000 --output=tmp/spec64-70-behavior-green-output
+
+
+Running 7 tests using 1 worker
+
+(node:2713742) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › test/e2e/identity_account.spec.ts:11:5 › catalog account action reaches the local login specimen and keeps profile information (4.4s)
+  ✓  2 [chromium] › test/e2e/identity_account.spec.ts:79:5 › login failure retains identifier and unverified access stays separate from verification (2.0s)
+  ✘  3 [chromium] › test/e2e/identity_account.spec.ts:95:5 › verification resend, failure, expired and confirmation never imply password reset or login (6.9s)
+(node:2714381) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [chromium] › test/e2e/identity_account.spec.ts:111:5 › recovery uses a verified address and distinct fifteen minute link with safe generic feedback (3.1s)
+  ✓  5 [chromium] › test/e2e/identity_account.spec.ts:127:5 › settings distinguish accepted terms, immutable username, email confirmation and sensitive access (4.1s)
+  ✘  6 [chromium] › test/e2e/identity_account.spec.ts:150:5 › incomplete username validates public immutable choice without repeating consent (6.2s)
+(node:2715262) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  7 [chromium] › test/e2e/identity_account.spec.ts:164:5 › submitting fixtures are fixed, disabled, keyboard recoverable and retain input (2.4s)
+
+
+  1) [chromium] › test/e2e/identity_account.spec.ts:95:5 › verification resend, failure, expired and confirmation never imply password reset or login
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('checkbox')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('checkbox') with timeout 5000ms
+      - waiting for getByRole('checkbox')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      106 |   await page.getByRole('button', { name: 'Confirmar correo', exact: true }).click();
+      107 |   await expect(page.locator('#account-feedback')).toContainText('no inicia sesión ni cambia tu contraseña');
+    > 108 |   await expect(page.getByRole('checkbox')).toHaveCount(0);
+          |                                            ^
+      109 | });
+      110 |
+      111 | test('recovery uses a verified address and distinct fifteen minute link with safe generic feedback', async ({ page }) => {
+        at /home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-70-account/test/e2e/identity_account.spec.ts:108:44
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp/spec64-70-behavior-green-output/identity_account-verificat-bf68a-ply-password-reset-or-login-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tmp/spec64-70-behavior-green-output/identity_account-verificat-bf68a-ply-password-reset-or-login-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    tmp/spec64-70-behavior-green-output/identity_account-verificat-bf68a-ply-password-reset-or-login-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace tmp/spec64-70-behavior-green-output/identity_account-verificat-bf68a-ply-password-reset-or-login-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › test/e2e/identity_account.spec.ts:150:5 › incomplete username validates public immutable choice without repeating consent
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('checkbox')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('checkbox') with timeout 5000ms
+      - waiting for getByRole('checkbox')
+        13 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      151 |   await open(page, 'username');
+      152 |   const form = page.locator('#username-form');
+    > 153 |   await expect(page.getByRole('checkbox')).toHaveCount(0);
+          |                                            ^
+      154 |   for (const value of ['ab', 'ArepitaConQuesoYGuasacacaDelÁvila', 'José']) {
+      155 |     await form.getByLabel('Nombre de usuario', { exact: true }).fill(value);
+      156 |     await form.getByRole('button', { name: 'Guardar nombre', exact: true }).click();
+        at /home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-70-account/test/e2e/identity_account.spec.ts:153:44
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp/spec64-70-behavior-green-output/identity_account-incomplet-b4445-e-without-repeating-consent-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tmp/spec64-70-behavior-green-output/identity_account-incomplet-b4445-e-without-repeating-consent-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    tmp/spec64-70-behavior-green-output/identity_account-incomplet-b4445-e-without-repeating-consent-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace tmp/spec64-70-behavior-green-output/identity_account-incomplet-b4445-e-without-repeating-consent-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › test/e2e/identity_account.spec.ts:95:5 › verification resend, failure, expired and confirmation never imply password reset or login
+    [chromium] › test/e2e/identity_account.spec.ts:150:5 › incomplete username validates public immutable choice without repeating consent
+  5 passed (40.0s)
