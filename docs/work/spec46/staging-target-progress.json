@@ -1,6 +1,6 @@
 {
   "schema": "spec46-staging-progress-v1",
-  "observed_at": "2026-11-05T04:08:25.137850+00:00",
+  "observed_at": "2026-11-05T04:12:38.717445+00:00",
   "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
   "docker_image_id": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
   "schema_migration_count": 29,
@@ -715,11 +715,20 @@
     "all_reproduced_failure_shapes": "same-origin incident POST/fetch; priorHTTP202; unfinished body; ERR_ABORTED; before cleanup",
     "financial_invariants_unchanged": true,
     "raw_original_run_remains_failed": true,
-    "classification_status": "narrow off-image protocol classification under ECC validation; no app/image change",
+    "classification_status": "Independently accepted exact0c8de18/primary535998b;30focused+2genuinebrowser PASS; rawretained/allothererrorsblock",
     "all_other_errors_still_block": true,
     "normal_cleanup_removed": 12,
     "restored_baseline_config_sha256": "6b658ead15da4fb327cb545cb61f4b5d47a657ccd36c73bb6dd0f9be482e1e0e",
     "retained_event_count": 94,
     "new_full_N12_required": true
+  },
+  "pending_target_window": {
+    "run_id": "bc4768b2-7e8a-4072-a8de-315eb0df1eda",
+    "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+    "status": "prepared; freshcollectoractivation/normalMFAopen/fullworkloadnext",
+    "all_original_limits_retained": true,
+    "helper_source_review": "0c8de18a",
+    "raw_and_unexpected_errors_separately_frozen": true,
+    "browser_failure_module_sha256": "ff4898eee4c787774b1eb03265b22927cb32dc8a366d2e72ca8a5c179ba59951"
   }
 }
