@@ -20,6 +20,16 @@ class Page extends EventEmitter{
  async evaluate(fn){this.evaluations++;assert.equal(fn,readAttachPredicates);assert.equal(this.eventNames().length,0,'listeners freeze before DOM reads');return mount();}
 }
 class Socket extends EventEmitter{constructor(url){super();this.address=url;}url(){return this.address;}}
+class CDP extends EventEmitter{
+ commands=[];detaches=0;
+ async send(command){this.commands.push(command);}
+ async detach(){assert.equal(this.eventNames().length,0,'CDP listeners removed before session teardown');this.detaches++;}
+}
+class NetworkPage extends Page{
+ session=new CDP();
+ context(){return {newCDPSession:async()=>this.session};}
+ async evaluate(fn){assert.equal(this.session.eventNames().length,0,'CDP freezes before failure DOM reads');return super.evaluate(fn);}
+}
 function request(url=origin+'/partidas/11111111-1111-1111-1111-111111111111?csrf='+secret,type='document',error='net::ERR_ABORTED'){
  return {url:()=>url,resourceType:()=>type,failure:()=>({errorText:error})};
 }
@@ -95,4 +105,112 @@ test('a concrete 10000-event observer sample stays bounded with no additional pa
  for(let i=0;i<10000;i++)pages[i%2].emit('request',req);
  const elapsed=performance.now()-began,evidence=await diagnostics.failure(0,'rendered_status');
  assert.equal(evidence.rendered_pages.reduce((n,p)=>n+p.events.length,0),128);assert.equal(evidence.rendered_pages.reduce((n,p)=>n+p.events_dropped,0),9872);assert.ok(pages.every(p=>p.eventNames().length===0));t.diagnostic(JSON.stringify({events:10000,elapsed_ms:elapsed,retained:128,existing_pages:2,extra_pages:0,extra_contexts:0}));
+});
+
+test('all twelve attachment pages capture sanitized HTTP body/load and actual WebSocket handshake milestones',async()=>{
+ const pages=Array.from({length:12},()=>new NetworkPage());let clock=0;
+ const diagnostics=createSnakeAttachDiagnostics(pages,{origin,armed:false,now:()=>clock++});
+ const setup=await diagnostics.prepare();assert.equal(setup.ready,12);assert.equal(setup.unavailable,0);
+ assert.ok(setup.pages.every(p=>p.status==='ready'&&p.duration_ms>=0));
+ assert.ok(pages.every(p=>p.session.commands.join(',')==='Network.enable'));
+ // Preparation is before the live match. Admission traffic is neither kept nor
+ // confused with the original attachment clock/readiness assertion.
+ pages[2].session.emit('Network.requestWillBeSent',{requestId:secret,request:{url:origin+'/health?token='+secret},type:'Document',timestamp:1});
+ diagnostics.start();
+ for(const [index,page]of pages.entries()){
+  const cdp=page.session,id=secret+index;
+  cdp.emit('Network.requestWillBeSent',{requestId:id,request:{url:origin+'/health?token='+secret,headers:{cookie:secret},postData:secret},type:'Document',timestamp:2});
+  cdp.emit('Network.responseReceived',{requestId:id,response:{status:200,protocol:'h2',headers:{'set-cookie':secret},url:secret},timestamp:2.01});
+  cdp.emit('Network.loadingFinished',{requestId:id,encodedDataLength:123,timestamp:2.03});page.emit('domcontentloaded');page.emit('load');
+  cdp.emit('Network.webSocketCreated',{requestId:'ws'+id,url:origin.replace('https:','wss:')+'/game/websocket?csrf='+secret});
+  cdp.emit('Network.webSocketWillSendHandshakeRequest',{requestId:'ws'+id,timestamp:2.04,request:{headers:{cookie:secret}}});
+  cdp.emit('Network.webSocketHandshakeResponseReceived',{requestId:'ws'+id,timestamp:2.05,response:{status:index===11?403:101,headers:{'set-cookie':secret},statusText:secret}});
+  cdp.emit('Network.webSocketFrameReceived',{requestId:'ws'+id,response:{payloadData:secret}});
+  cdp.emit('Network.webSocketFrameError',{requestId:'ws'+id,timestamp:2.06,errorMessage:secret});
+  cdp.emit('Network.webSocketClosed',{requestId:'ws'+id,timestamp:2.07});
+  diagnostics.stage(index,index<2?'rendered_status':'health_navigation');
+ }
+ const evidence=await diagnostics.failure(0,'rendered_status');
+ assert.equal(evidence.network.pages.length,12);assert.equal(evidence.rendered_pages.length,2);
+ for(const page of evidence.network.pages){
+  assert.deepEqual(page.events.map(e=>e.event),['request','response','body_finished','domcontentloaded','load','socket_created','handshake_sent','handshake_response','socket_error','socket_closed']);
+  assert.equal(page.events[0].request,1);assert.equal(page.events[1].request,1);assert.equal(page.events[2].request,1);
+  assert.equal(page.events[0].path,'health');assert.equal(page.events[1].protocol,'h2');assert.equal(page.events[2].bytes,123);
+  assert.equal(page.events[6].socket,1);assert.equal(page.events[7].socket,1);
+  assert.equal(page.events[7].status,page.index===11?403:101);assert.equal(page.events[1].network_ms,2010);
+ }
+ assert.equal(JSON.stringify(evidence).includes(secret),false);
+ assert.equal(evidence.network.cleanup.detached,12);assert.equal(evidence.network.cleanup.unavailable,0);
+ assert.ok(pages.every(p=>p.eventNames().length===0&&p.session.eventNames().length===0&&p.session.detaches===1));
+ const frozen=JSON.stringify(evidence);pages[0].session.emit('Network.loadingFailed',{requestId:secret,errorText:secret});
+ assert.equal(JSON.stringify(await diagnostics.failure(1,'start')),frozen);await diagnostics.detach();
+ assert.ok(pages.every(p=>p.session.detaches===1));
+});
+
+test('network request/socket maps, rings and output stay bounded under malformed and excessive CDP input',async()=>{
+ const page=new NetworkPage(),diagnostics=createSnakeAttachDiagnostics([page],{origin});await diagnostics.prepare();
+ const cdp=page.session;
+ cdp.emit('Network.responseReceived',{requestId:'unknown',response:{status:200}});
+ cdp.emit('Network.webSocketCreated',{requestId:'foreign',url:'wss://foreign.test/'+secret});
+ cdp.emit('Network.requestWillBeSent',{requestId:secret.repeat(100),request:{url:origin+'/health'},type:'Document'});
+ for(let i=0;i<10000;i++){
+  cdp.emit('Network.requestWillBeSent',{requestId:String(i),request:{url:origin+'/health?token='+secret},type:i?secret:'Document',timestamp:i});
+  cdp.emit('Network.responseReceived',{requestId:String(i),response:{status:secret,protocol:secret},timestamp:-1});
+  cdp.emit('Network.loadingFailed',{requestId:String(i),errorText:secret,canceled:true,timestamp:NaN});
+ }
+ for(let i=0;i<8;i++)cdp.emit('Network.webSocketCreated',{requestId:'ws'+i,url:origin.replace('https:','wss:')+'/game/websocket?csrf='+secret});
+ cdp.emit('Network.webSocketWillSendHandshakeRequest',{requestId:'untracked',timestamp:1});
+ const evidence=await diagnostics.failure(0,'health_navigation'),row=evidence.network.pages[0];
+ assert.equal(row.requests_tracked,64);assert.equal(row.requests_ignored,9937);assert.equal(row.sockets_tracked,4);assert.equal(row.sockets_ignored,4);
+ assert.equal(row.events.length,64);assert.ok(row.events_dropped>0);assert.ok(row.events.every(e=>!Object.hasOwn(e,'network_ms')||Number.isFinite(e.network_ms)&&e.network_ms>=0));
+ assert.ok(row.events.some(e=>e.event==='request_failed'&&e.failure==='other_network_error'&&e.canceled));
+ assert.ok(JSON.stringify(evidence).length<262144);assert.equal(JSON.stringify(evidence).includes(secret),false);
+});
+
+test('CDP setup failure and nonresponsive late sessions are bounded, fixed-class and never block ordinary attachment',async()=>{
+ const pages=Array.from({length:4},()=>new NetworkPage());let resolveLate;
+ pages[0].context=()=>{throw new Error(secret);};pages[1].session.send=async()=>{throw new Error(secret);};
+ pages[2].context=()=>({newCDPSession:()=>new Promise(resolve=>{resolveLate=resolve;})});
+ pages[3].session.send=()=>new Promise(()=>{});
+ const diagnostics=createSnakeAttachDiagnostics(pages,{origin,armed:false}),started=performance.now();
+ const setup=await diagnostics.prepare();assert.ok(performance.now()-started<1500);assert.equal(setup.ready,0);assert.equal(setup.unavailable,4);
+ assert.deepEqual(setup.pages.map(p=>p.status),Array(4).fill('unavailable'));assert.equal(JSON.stringify(setup).includes(secret),false);
+ resolveLate(pages[2].session);await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(pages[1].session.detaches,1);assert.equal(pages[2].session.detaches,1);assert.equal(pages[3].session.detaches,1);
+ diagnostics.start();const evidence=await diagnostics.failure(0,'rendered_status');assert.equal(evidence.rendered_pages[0].predicates.status,'connecting');
+ assert.ok(pages.every(p=>p.eventNames().length===0&&p.session.eventNames().length===0));
+});
+
+test('success synchronously removes listeners, bounds CDP teardown and reads no DOM',async()=>{
+ const pages=[new NetworkPage(),new NetworkPage()],diagnostics=createSnakeAttachDiagnostics(pages,{origin});await diagnostics.prepare();
+ pages[0].session.detach=async()=>{throw new Error(secret);};pages[1].session.detach=()=>new Promise(()=>{});
+ const started=performance.now(),pending=diagnostics.detach();assert.ok(pages.every(p=>p.eventNames().length===0&&p.session.eventNames().length===0));
+ const summary=await pending;assert.ok(performance.now()-started<1000);assert.equal(summary.unavailable,2);assert.equal(summary.detached,0);
+ assert.ok(pages.every(p=>p.evaluations===0));assert.equal(JSON.stringify(summary).includes(secret),false);
+});
+
+test('Chromium failed-upgrade status is projected only from its exact fixed error grammar',async()=>{
+ const page=new NetworkPage(),diagnostics=createSnakeAttachDiagnostics([page],{origin});await diagnostics.prepare();
+ page.session.emit('Network.webSocketCreated',{requestId:'socket',url:origin.replace('https:','wss:')+'/game/websocket?token='+secret});
+ for(const message of ['Error during WebSocket handshake: Unexpected response code: 403',
+  'Error during WebSocket handshake: Unexpected response code: 503',
+  'Error during WebSocket handshake: Unexpected response code: 403 Cookie: '+secret,
+  'Error during WebSocket handshake: Unexpected response code: 999',secret,{},undefined]){
+  page.session.emit('Network.webSocketFrameError',{requestId:'socket',errorMessage:message});
+ }
+ const evidence=await diagnostics.failure(0,'rendered_status'),errors=evidence.network.pages[0].events.filter(e=>e.event==='socket_error');
+ assert.deepEqual(errors.slice(0,2).map(e=>[e.failure,e.status,e.status_source]),[['handshake_http_status',403,'chromium_handshake_error'],['handshake_http_status',503,'chromium_handshake_error']]);
+ assert.ok(errors.slice(2).every(e=>e.failure==='websocket_transport_error'&&!Object.hasOwn(e,'status')));
+ assert.equal(JSON.stringify(evidence).includes(secret),false);
+});
+
+test('a redirected request keeps its bounded alias and refreshes only its sanitized current path/type',async()=>{
+ const page=new NetworkPage(),diagnostics=createSnakeAttachDiagnostics([page],{origin});await diagnostics.prepare();
+ const room=origin+'/salas/11111111-1111-1111-1111-111111111111',id=secret;
+ page.session.emit('Network.requestWillBeSent',{requestId:id,request:{url:room},type:'Document',timestamp:1});
+ page.session.emit('Network.requestWillBeSent',{requestId:id,request:{url:origin+'/users/log-in?token='+secret},type:'Document',redirectResponse:{status:302,headers:{cookie:secret}},timestamp:1.1});
+ page.session.emit('Network.responseReceived',{requestId:id,response:{status:200,protocol:'h2'},timestamp:1.2});
+ const evidence=await diagnostics.failure(0,'health_navigation'),row=evidence.network.pages[0];
+ assert.deepEqual(row.events.map(e=>e.path),['room','login','login']);assert.deepEqual(row.events.map(e=>e.request),[1,1,1]);
+ assert.equal(row.requests_tracked,1);assert.equal(row.requests_ignored,0);assert.equal(JSON.stringify(evidence).includes(secret),false);
 });
