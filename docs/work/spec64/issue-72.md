@@ -1,6 +1,6 @@
 # Ticket #72 — future-game catalog identities
 
-Status: implemented local review candidate; focused browser checks pass. Latest-integration merge and combined regression evidence will be appended before handoff. New artwork awaits owner review; no whole-spec acceptance, application integration, issue closure, release or deployment is claimed.
+Status: implemented local review candidate; focused browser checks pass. Integration c25a739 is merged; final shared #66 integration and combined regression evidence will be appended before handoff. New artwork awaits owner review; no whole-spec acceptance, application integration, issue closure, release or deployment is claimed.
 
 Scope: [approved ticket](../../tickets/visual-identity-package/08-future-game-catalog.md), within [specification64](../../specs/visual-identity-package.md). Worker `worker/spec64-72-future-catalog` started from integration `67d747b`; immutable original review baseline remains `main` at `5dd1a6a0cfeb3efeb1784bfbbf9417a3796f0d00`. Explicit implement-spec authorization covers routine task commits/local integration; the coordinator alone owns shared tracker/execution updates. Accepted #65 art/marks/font are preserved. New covers are unavailable illustrative proposals, not mechanics/maps/avatars/abilities/tools or release commitments.
 
@@ -42,3 +42,9 @@ The retained [evidence folder](../../../design/identity/evidence/issue-72) conta
 Applied ECC frontend/e2e guidance and scoped ECC security/verification review: route keys are explicitly allowlisted with `Object.hasOwn`; content uses `textContent`; no dynamic HTML, credentials, storage, API, external runtime resource, fetch, socket or write action was introduced. No application/release/account/financial/dependency source changed. Runtime checks record no console/page/request errors, no off-origin requests and GET-only local delivery. This is local Chromium evidence; actual Opera/physical SM-T725/phone performance/accessibility and whole-game/final package acceptance remain separate work. The new art is still pending owner review.
 
 Next action: merge the current integration branch, preserve #66/#67 shared additions and rerun affected combined catalog checks before coordinator handoff.
+
+## Shared integration and source review
+
+Merged integration `c25a739` through `1fb1d4e`, preserving the complete #67 room redirect and canonical additions. Direct source/inventory checks validate all31 current records, preserve all19 original #65 records byte-for-byte and verify exact title text plus real glyph paths with no raster/external wrappers. [Frontend completeness record](../../../design/identity/evidence/issue-72/frontend-evidence.json) passes the installed ECC checker against five retained real viewport artifacts. This validates record completeness, not artwork approval. New ordinary-text ratios are8.59–14.07:1; new proposal links use the existing3px visible focus style and44px minimum targets. Root independently inspected both masters and representative1280px card/390px detail captures without a crop/concept-truthfulness blocker. These are independent review observations, not owner acceptance.
+
+To avoid old-host browser contention, the worker finished its finite9-test run and serialized the final browser window with the #66 reviewer. No unrelated process was stopped. #66 reports its combined35/35 pass separately; this worker awaits its integration SHA and will then run the affected existing-catalog11 plus future-catalog9 checks (including malicious/unknown hashes and proof-sheet delivery).

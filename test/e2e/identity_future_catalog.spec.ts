@@ -116,6 +116,11 @@ test('new covers/titles/font are delivered locally without errors, requests or w
     expect(await page.locator('#future-cover').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThanOrEqual(640);
     await page.getByRole('button', { name: 'Volver a juegos', exact: true }).click();
   }
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/future-catalog-proof.html');
+  await ready(page);
+  await expect(page.getByRole('heading', { name: 'Ideas con personalidad propia', exact: true })).toBeVisible();
+  await page.screenshot({ path: `${evidence}/future-catalog-proof-1280x800.png`, fullPage: true });
   expect(await page.evaluate(() => [...document.fonts].some(font => font.family === 'Montserrat' && font.status === 'loaded'))).toBe(true);
   expect(faults).toEqual([]);
   expect(external).toEqual([]);
