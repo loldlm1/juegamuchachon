@@ -477,6 +477,51 @@
       "reusablePresentation": "practice-art.js",
       "evidence": "../../docs/work/spec64/issue-66.md",
       "approvalCandidate": "7bd5c19e764f20cd776d961c61205f072c708513"
+    },
+    {
+      "ticket": 68,
+      "status": "competitive-presentation-local-review-candidate",
+      "entry": "competition.html",
+      "evidence": "../../docs/work/spec64/issue-68.md",
+      "resultDestination": "competition.html#result-transition; bounded pending state until #69/final #74 navigation"
     }
-  ]
+  ],
+  "ticket68": {
+    "status": "local-review-candidate",
+    "entry": "competition.html",
+    "styles": [
+      "tokens.css",
+      "practice.css",
+      "competition.css"
+    ],
+    "behavior": "competition.js",
+    "reusablePresentation": "practice-art.js",
+    "reusedAssets": [
+      "exports/compact-mark.svg",
+      "exports/culebreo-head-focused.webp",
+      "exports/culebreo-head-relaxed.webp",
+      "exports/culebreo-elements.svg",
+      "fonts/montserrat.woff2"
+    ],
+    "newRasterAssets": [],
+    "components": [
+      {
+        "source": "competition.html",
+        "role": "html-svg-css-composition",
+        "purpose": "Own-follow arena with existing sparse art, own diamond/bands, rival dots/number, food meanings, compact clock/points/effect indicators and safe-area touch controls"
+      },
+      {
+        "source": "competition.js",
+        "role": "bounded-presentation-state",
+        "purpose": "Fixed connecting/active/reconnecting/partial/unavailable/end states; context menu, unsaved existing control arrangements, preserved terminal Escape feedback and local pending-result transition"
+      },
+      {
+        "source": "rooms.js",
+        "role": "local-navigation",
+        "purpose": "Started participant rejoin now navigates to the actual local competition specimen; original provisional dialog retired"
+      }
+    ],
+    "artworkApproval": "Reuses owner-accepted #66 art without alteration; competitive composition and full-package acceptance remain outstanding",
+    "evidence": "../../docs/work/spec64/issue-68.md"
+  }
 }

@@ -1,0 +1,24 @@
+/* Competitive composition; shared art, controls and dialog styles stay in practice.css. */
+.practice-header { padding-top: max(8px, env(safe-area-inset-top)); }
+.practice-header h1 { margin: 0; font: inherit; }
+.competition-stage { height: max(420px, calc(100svh - 220px)); }
+.competition-stage[data-state="connecting"] .arena,
+.competition-stage[data-state="reconnecting"] .arena,
+.competition-stage[data-state="error"] .arena { opacity: .6; }
+#competition-status { color: var(--color-cyan); }
+.data-notice { margin: 0; padding: 8px 16px; font-size: 12px; background: var(--color-surface); color: var(--color-muted); }
+.competition-note { margin: 8px auto 16px; max-width: 70rem; padding: 0 16px; text-align: center; color: var(--color-muted); font-size: 12px; }
+.result-transition { max-width: 44rem; margin: 1.5rem auto; padding: 24px; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }
+.result-transition p { overflow-wrap: anywhere; }
+dialog { max-height: calc(100svh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+dialog .button { margin: 5px 6px 5px 0; }
+@media(max-width: 600px) {
+  .competition-stage { height: max(420px, calc(100svh - 220px)); }
+  .hud { gap: 8px; }
+  .hud small { font-size: 9px; }
+  .result-transition { margin-inline: 12px; padding: 18px; }
+}
+@media(max-height: 450px) and (min-width: 600px) {
+  .competition-stage { height: max(240px, calc(100svh - 150px)); }
+  .practice-header { min-height: 58px; }
+}

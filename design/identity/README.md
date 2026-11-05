@@ -35,7 +35,7 @@ The catalog uses the selected Culebreo display concept. The running application'
 
 The confirmed-account catalog's **“Ver salas para jugar”** now opens [rooms.html](rooms.html). Signed-out/unverified example accounts retain their access explanation. Directly opening the page selects the clearly identified synthetic confirmed-account fixture; it does not establish a real session or bypass application authorization.
 
-Inspect available/full/unavailable offers, review terms before reserving and exercise the local reserve/ready/release controls. The separate **“Revisar estados”** panel supplies independent waiting/countdown/started/pre-start-cancelled moments, loading/empty/error/partial/recovered lists, a known unsuccessful reservation and long content. Fixed moments do not run a game clock or call a server. Rejoin currently explains that competition presentation is pending #68. The running application and all its routes/financial behavior remain untouched.
+Inspect available/full/unavailable offers, review terms before reserving and exercise the local reserve/ready/release controls. The separate **“Revisar estados”** panel supplies independent waiting/countdown/started/pre-start-cancelled moments, loading/empty/error/partial/recovered lists, a known unsuccessful reservation and long content. Fixed moments do not run a game clock or call a server. Rejoin now opens the local competitive specimen delivered by #68. The running application and all its routes/financial behavior remain untouched.
 
 Use the same loopback server, with the focused command:
 
@@ -62,3 +62,16 @@ IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4188 npm run test:e2e -- test/e2e/id
 ```
 
 New head exports can be reproduced with existing ImageMagick: for each `focused`/`relaxed` master `masters/culebreo-head-<expression>-v1.png`, resize to 192×128, strip export metadata and encode WebP quality88 for `exports/culebreo-head-<expression>.webp`; resize to 96×64 for the `-small.webp` export. Preserve the masters and alpha; these are resize exports, not new variants. `masters/culebreo-elements.svg` copies byte-for-byte to its SVG export. The #65 exporter still rebuilds its original assets only; the exact #66 commands and prompts are in [PROVENANCE.md](PROVENANCE.md). No package installation or generation API key is needed to view/re-export the files; fresh raster generation requires separate hosted-tool availability.
+
+
+## #68 — competitive presentation
+
+Open [competition.html](competition.html) directly or use the started room fixture's **“Volver a mi partida”** action. The connecting panel begins the fixed review flow; **“Ver escena activa”** displays the accepted Culebreo kit in a 2-participant competitive composition. **“Revisar competencia”** selects connecting/active/reconnecting/partial/unavailable/end moments and long names. Menu settings reuse the existing left/right joystick and upper/lower opposite-side Impulso controls; no preference is saved.
+
+The clock and points are fixed synthetic instants. No connection, authoritative simulation, transport, countdown, input-to-visible response or performance metric runs here. Menu/disconnection copy preserves continuing server time; reconnect never collects another entry, pauses, substitutes bots or promises a refund. Escape closes a panel while retaining its connection/end status and last displayed points/effect. The ended moment leads to a real local **“Resultado por confirmar”** section; the eventual #69 destination remains for assembled navigation review, without a missing-page link or invented settlement.
+
+```sh
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4194 npm run test:e2e -- test/e2e/identity_competition.spec.ts test/e2e/identity_rooms.spec.ts --project=chromium
+```
+
+`IDENTITY_COMPETITION_EVIDENCE_DIR` selects screenshot/contrast/V8-range output. Default runs skip this standalone suite and selected runs require BASE_URL. See [ticket evidence](../../docs/work/spec64/issue-68.md) for actual checks and limits. This specimen introduces no new artwork; acceptance of the initial #66 game sample does not establish owner acceptance of this new composition or the full package.

@@ -136,8 +136,7 @@ byId('reserve').addEventListener('click', () => {
 });
 byId('ready').addEventListener('click', () => { ready = !ready; renderLobby(); });
 byId('leave').addEventListener('click', () => setMoment('released'));
-byId('rejoin').addEventListener('click', () => byId('game-pending').showModal());
-byId('pending-close').addEventListener('click', () => byId('game-pending').close());
+byId('rejoin').addEventListener('click', () => { location.href = './competition.html'; });
 phaseChoice.addEventListener('change', () => setMoment(phaseChoice.value));
 listChoice.addEventListener('change', () => setView('list'));
 longChoice.addEventListener('change', render);
