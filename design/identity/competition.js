@@ -36,7 +36,7 @@ function showPanel(panel) {
   if (dialog.open) dialog.close();
   for (const name of ['connecting', 'reconnecting', 'error', 'ended', 'menu']) byId(`${name}-panel`).hidden = name !== panel;
   byId('dialog-title').textContent = panel === 'menu' ? moment === 'ended' ? 'Tu partida terminó' : 'Tu partida sigue' : moments[panel][1];
-  byId('menu-note').textContent = moment === 'ended' ? 'El tiempo llegó a cero. Revisa el estado del resultado; aún no hay premio ni saldo confirmado.' : 'El tiempo de la partida continúa mientras revisas el menú. No hay pausa. Desconectarte no garantiza devolución ni reemplazo por un bot.';
+  byId('menu-note').textContent = moment === 'ended' ? 'El tiempo llegó a cero; aún no hay premio ni saldo confirmado. El enlace abre un momento posterior de ejemplo con un resultado guardado y liquidación pendiente. Este reloj no confirma ese guardado ni la liquidación.' : 'El tiempo de la partida continúa mientras revisas el menú. No hay pausa. Desconectarte no garantiza devolución ni reemplazo por un bot.';
   byId('menu-retry').hidden = !['connecting', 'reconnecting', 'error'].includes(moment);
   byId('menu-result').hidden = moment !== 'ended';
   dialog.showModal();
@@ -90,11 +90,5 @@ byId('joystick').addEventListener('keydown', event => {
   event.preventDefault();
   byId('control-feedback').textContent = `Dirección: ${directions[event.key]}. Señal de muestra; la escena sigue fija.`;
 });
-document.querySelectorAll('.result-link').forEach(link => link.addEventListener('click', event => {
-  event.preventDefault();
-  closePanel();
-  byId('result-title').focus();
-  byId('result-transition').scrollIntoView({ behavior: 'instant', block: 'start' });
-}));
 document.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); byId('competition-main').focus(); });
 setMoment('connecting');

@@ -1,0 +1,13 @@
+{
+  "integration": "7121d51d0c47e87cee1f2d28717d3cb3312a33b1",
+  "assetRecords": 39,
+  "assetRecordsAndApprovalsUnchanged": true,
+  "allInventoryBytesAndHashesPass": true,
+  "localHtmlFilesChecked": [
+    "results.html",
+    "ranking.html",
+    "competition.html",
+    "index.html"
+  ],
+  "issues": []
+}

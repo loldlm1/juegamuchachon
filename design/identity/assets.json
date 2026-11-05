@@ -668,7 +668,7 @@
       "status": "competitive-presentation-local-review-candidate",
       "entry": "competition.html",
       "evidence": "../../docs/work/spec64/issue-68.md",
-      "resultDestination": "competition.html#result-transition; bounded pending state until #69/final #74 navigation"
+      "resultDestination": "results.html?state=pending; later synthetic saved-result moment, no clock-triggered confirmation or settlement"
     },
     {
       "ticket": 73,
@@ -735,5 +735,40 @@
     ],
     "artworkApproval": "Reuses owner-accepted #66 art without alteration; competitive composition and full-package acceptance remain outstanding",
     "evidence": "../../docs/work/spec64/issue-68.md"
+  },
+  "ticket69": {
+    "status": "local-review-candidate",
+    "entries": [
+      "results.html",
+      "ranking.html"
+    ],
+    "styles": [
+      "tokens.css",
+      "styles.css",
+      "results.css"
+    ],
+    "behavior": "results.js",
+    "reusedAssets": [
+      "exports/wordmark.svg",
+      "exports/compact-mark.svg",
+      "exports/mascot-small.webp",
+      "fonts/montserrat.woff2"
+    ],
+    "newRasterAssets": [],
+    "newVectorAssets": [],
+    "components": [
+      {
+        "source": "results.html",
+        "role": "html-css-component",
+        "purpose": "Entry/prize/net/refund receipt, full standings, pending/review feedback and long-form disclosure"
+      },
+      {
+        "source": "ranking.html",
+        "role": "html-css-component",
+        "purpose": "Period controls, ranking table, own position, empty/partial/recovered data feedback and prose"
+      }
+    ],
+    "artworkApproval": "Reuses accepted65 assets unchanged; new data compositions await package review",
+    "evidence": "../../docs/work/spec64/issue-69.md"
   }
 }

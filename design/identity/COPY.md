@@ -103,7 +103,7 @@ Rendered in [competition.html](competition.html), using fixed synthetic moments.
 | competition.partial | Browser last-view uncertainty, no proposed authority | “Datos parciales · última vista” | Last pictured data is incomplete; no fake fresh-state assertion, rank, RTT or FPS. |
 | competition.error | Bounded unavailable-view fixture | “No pudimos recuperar la vista” / “Reintentar conexión” | Cannot confirm current match from this view. Error does not stop server time or guarantee refund; retry consults the same match. |
 | competition.ended | ADR0002 finite match, ADR0005 durable final result/settlement | “El tiempo llegó a cero” / “312 puntos” / “Ver estado del resultado” | End-of-clock is distinct from confirmed result/positions/prizes/settlement. No authoritative outcome, wallet credit or ranking write. |
-| competition.result-pending | #69 destination not yet delivered | “Resultado por confirmar” / “No hay premio ni saldo confirmado en esta muestra.” | Real same-page transition is bounded pending feedback, not a fake completed result or 404. Final #74 handoff reconciles the eventual link. |
+| competition.result-pending | Clock end does not confirm a saved result; #69 now supplies its destination | “Resultado por confirmar” / “Ver estado del resultado” | Native link opens the explicitly later synthetic saved-result/pending-settlement receipt. Clock closure and consultation do not establish or settle the result. |
 | competition.dismiss | Existing native panel close convention, prior #66 correction | Escape / “Volver a la escena” | Closes presentation only; does not erase terminal state, retry, reset last points/effect or pause competition. |
 
 ## #73 — reviewer-only rendering copy
@@ -116,3 +116,24 @@ Rendered in [competition.html](competition.html), using fixed synthetic moments.
 | Actions | “Ejecutar comparación” / “Detener y conservar” / “Guardar resultados JSON” | Explicit local sampling, bounded buffer and intentional export. No automatic gameplay or telemetry. |
 | Metrics | “CPU”, “Intervalo rAF”, “Dibujos/s” with on-page definitions | CPU call duration and callback cadence, not finished GPU presentation or network/input latency. |
 | Targets | “Dispositivos pendientes” | Physical SM-T725 Chrome and unidentified phone require their own observations. |
+
+## #69 — results, ranking and long-form reading
+
+Rendered sources: [results.html](results.html), [ranking.html](ranking.html) and [results.js](results.js). These are synthetic specimens; the running application and its terms are unchanged.
+
+| Context | Current source / meaning | Proposed Spanish | Preserved boundary |
+| --- | --- | --- | --- |
+| Own result | `match_result_live.ex`, entrada/premio/net receipt; `Settlements.apply` records prize minus entry | “Cada chapita, clara” / “Entrada comprometida” / “Premio” / “Beneficio neto” | A positive prize is not necessarily profit. The entry is not charged again while reading. |
+| Positive / zero / negative | Glossary, `net_minor = prize - entry_minor` | “Beneficio neto positivo” / “Sin beneficio ni pérdida” / “Pérdida neta” | Signed exact hundredths plus explicit words; no profit styling for a positive prize below the entry. |
+| Partial recovery | Glossary “Recuperación parcial de la entrada” | “Recuperaste parte de lo aportado” | A loss reduced by a prize is distinct from a full interruption refund. |
+| Tie | `SnakeAdaptiveProfile.distribution/7` / `SnakeProfile.ranked/1` | “empate” / “Los empates comparten solo los premios de los puestos ocupados” | 1,2,2,4; only occupied awards split. Remainder hundredths follow saved participant order. |
+| Pending | `MatchResultLive.status/1`, `pending_settlement` | “Liquidación pendiente” / “Por confirmar” | No credited prize, net or settlement time is invented; consulting does not initiate settlement. |
+| Review | Existing settlement/recovery error status | “Resultado en revisión” / “No hay una liquidación confirmada” | No promise of award/refund, no participant resolution control. |
+| Full interruption refund | ADR0005 / `Recovery.refund/1`, `refund_minor=entry`, `net_minor=0`, fee0 | “Entrada devuelta completa” / “Sin ganancia por la devolución” | Full entry restored without commission, no prize, partial match not resumed. Distinct refund line; neutral zero net. |
+| Ranking | `Rankings.standings/2`, `RankingLive.render/1` | “Ranking de ganancias” / “Aquí cuenta la diferencia” / “Tu posición” | Settled accumulated net, not wallet balance or gross prizes; excludes recargas/retiros/practice. Top ten plus own position. |
+| Period | `Rankings` IANA SQL bounds | “Hoy” / “Esta semana” / “Hora de Caracas (America/Caracas)” | Fixed synthetic dates5Nov2026 and2–8Nov2026; Monday start; finished-at period once settled. |
+| Empty / loading / error / unavailable | Bounded data specimens | “Todavía no hay partidas liquidadas” / “Cargando la muestra…” / “No pudimos mostrar los datos” / “Estos datos no están disponibles” | Fixed loading, no unseen request or outcome. Show/recover action returns the same synthetic state. |
+| Partial / recovered | Bounded data specimens | “Vista parcial” / “Muestra completa recuperada” | Missing rows are explicitly disclosed; a recovered view is not a completed financial operation. |
+| Long-form | Shared data/type pattern; explanatory source/glossary text | “Leer las cuentas con calma” / “Leer el ranking con calma” | Readable explanations, no new terms policy or acceptance checkbox. ADR0008 single registration consent retained. |
+
+Exact punctuation and paragraphs live in the rendered sources. The financial fixtures and actual source invocations are recorded in [#69 evidence](../../docs/work/spec64/issue-69.md).

@@ -97,7 +97,7 @@ Implemented in [competition.html](competition.html); [evidence](../../docs/work/
 | Reconnecting / reviewer selection | “Se perdió la conexión”, last-view warning and explicit continuing-server/no-refund/no-replacement copy; retry same match. | Controls disabled; no invented auto retry, refund, bot or second entrada. |
 | Partial / reviewer selection | Persistent text “Datos parciales · última vista”; incomplete/possibly old view remains inspectable. | No partial rank/result claimed. A simple textual status is meaningful without creating arbitrary missing participants. |
 | Unavailable/error / reviewer selection | “No pudimos recuperar la vista”; explicit uncertainty, retained last points/effect, retry or return to rooms. | Not a post-start cancellation, refund or new match action. |
-| End transition / reviewer selection | 00:00 and 312 sample points; no confirmed prize. Local “Ver estado del resultado” reaches focused “Resultado por confirmar” section. | Bounded same-page destination until #69; no 404/fake settlement. Final #74 connects assembled navigation. |
+| End transition / reviewer selection | 00:00 and 312 sample points; no confirmed prize. “Ver estado del resultado” opens `results.html?state=pending`. | Explicit later synthetic saved-result moment; the clock and consultation do not establish or settle it. Final #74 reviews assembled navigation. |
 | Escape / dismiss any panel | Return focus to menu; connection/end status and last points/effect persist. | Only deliberate retry or reviewer selection advances the fixture. No reset/retry through dismissal. |
 | Effects / reviewer or control action | Existing Impulso/earned-mass trail or reappearance ring with boost suppression; textual signal and shape supplement hue. | No pickups, future concepts or new skin mechanics in the competitive surface. |
 | Long content / five viewports | Long owner name wraps upward above head/protection; touch targets, menu heading, labels/focus and alternate layouts remain inspectable. | Synthetic content; real devices/performance remain separately reviewed. |
@@ -118,3 +118,22 @@ Implemented in [competition.html](competition.html); [evidence](../../docs/work/
 | Resource error | Specific preparation error, reload to retry | Run stays unavailable; no fake success. |
 
 Permission/account state is inapplicable: this review page has no account or external operation. Actual hardware/browser targets and new-game mechanics remain outside this scene.
+
+## #69 — receipt, ranking and shared data family
+
+| Family/state | Visible feedback | Next action / boundary |
+| --- | --- | --- |
+| Settled positive | Entry100, prize122, net+22; complete400/60/340 pot/fee/pool; full standings | Rooms, ranking, explanatory prose. Source schedule; no real settlement. |
+| Settled partial recovery | Entry100, prize98, net−2; “Pérdida neta” | Same paths; prize below entry is not profit or interruption refund. |
+| Tied match places | 1,2,2,4 and86.50 prizes for occupied second/third places | Explains173/2, exact hundredths and saved remainder order. |
+| Zero net | Independent allowed2-person,0%-fee offer; tied first places each receive100 | Zero profit/loss; retained conditions distinguish this from the15% four-person offer. |
+| Pending / review | Separate labels, unconfirmed prize/net and no settled standings | Consult retains pending and announces it; no fake successful settlement. |
+| Full interruption refund | Refund100, no prize, zero net, no commission; no settled standings | Rooms or explanation; no participant annul action, partial match does not resume. |
+| Daily / weekly ranking | Fixed Caracas dates5Nov/2–8Nov2026;1,2,2,4 tied places; settled net totals | Native period buttons keep focus; ranking is not a balance or gross-prize list. |
+| Own position | Explicit synthetic player at12 outside top ten | Empty period instead says no settled matches; no invented place. |
+| Data loading / error / unavailable | Specific heading/status and bounded recovery | Reopens same synthetic state; no network request or financial result is claimed. |
+| Data empty | Empty-period explanation, no ranking rows; own empty position retained | Explore games or restore complete fixture. Empty receipt hides invented results. |
+| Data partial / success | Missing rows disclosed; recovery confirms only completed display | Restore complete sample with focus on its status; pending stays pending. |
+| Long content / prose | Source-valid large financial example, wrapping names and explanatory paragraphs | Keyboard disclosure and vertical reading; no new terms/consent policy. |
+
+All states use local assets and are independently reviewable without competition, application, database, accounts or balance mutations. The [#69 record](../../docs/work/spec64/issue-69.md) distinguishes browser assertions, actual screenshot inspection and remaining target evidence.
