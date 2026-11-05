@@ -1,0 +1,78 @@
+{
+  "contract": "Ticket65: reference-led standalone catalog with true account/practice/room boundaries; canonical tokens and local assets/fonts; required five layouts, keyboard focus, contrast, non-color signals, reduced motion and explicit synthetic content states. GUIDELINES.md and docs/work/spec64/issue-65.md define scope. Owner artwork approval pending.",
+  "targetViewports": [
+    "390x844",
+    "844x390",
+    "1280x800",
+    "320x812",
+    "375x812"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "Actual browser checks exercise skip-link order/view preservation, native modal Escape and focus return, enabled 44px+ target geometry, nine ordinary text pairs 9.88\u201318.22:1, focus 13.55:1, control border 3.31:1, non-color unavailable/unverified labels and reduced motion. Focused checks only; no full-game certification."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Five actual normal screenshots inspected; long/unverified and permission captures retained at each target. No horizontal overflow; face crop preserved; descriptions/actions wrap. Header name has intentional compact ellipsis plus full accessible name and visible wrapping profile."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "pass",
+      "evidence": "Fixed explicitly synthetic loading state shown, no active download implied, safe manual Mostrar cat\u00e1logo recovery exercised."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "Empty catalog explains missing content and local Ver todos los juegos recovery restores the catalog."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Synthetic failure explains the problem and Volver a intentar restores the success catalog locally."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "Culebreo remains available beside named future concepts with disabled unavailable actions; partial feedback is explicit."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Local error recovery displays success feedback and returns focus to the game action without an account/game/financial transaction."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "Unverified signed-in player can browse/practice; room dialog requires confirmed email. Signed-out practice invites sign-in. No new terms/adult declaration is introduced."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "390x844",
+      "artifact": "catalog-390x844.png",
+      "observation": "Portrait catalog shows clear game cover, yellow action and distinct practice action; no horizontal overflow. Long/unverified counterpart retains notice, wrapping copy and reviewer controls."
+    },
+    {
+      "viewport": "844x390",
+      "artifact": "catalog-844x390.png",
+      "observation": "Landscape keeps the snake face and two-column game information; scrolling is intentional and controls remain usable. Native permission dialog fits the actual viewport."
+    },
+    {
+      "viewport": "1280x800",
+      "artifact": "catalog-1280x800.png",
+      "observation": "Desktop shows the real featured game and clearly unavailable future entries, readable hierarchy, visible focus and separate review tools."
+    },
+    {
+      "viewport": "320x812",
+      "artifact": "catalog-320x812.png",
+      "observation": "Narrow layout wraps descriptive text, modality labels and concept metadata with usable targets; full long name is additionally visible/wrapped in profile-long-320x812.png."
+    },
+    {
+      "viewport": "375x812",
+      "artifact": "catalog-375x812.png",
+      "observation": "Narrow portrait retains the mascot, snake face, yellow action and explicit future-game labels without horizontal overflow."
+    }
+  ],
+  "ownerApproval": "pending",
+  "browser": "Chromium 156.0.8078.4; Playwright 1.64.1",
+  "limits": [
+    "No actual Opera or physical SM-T725/phone result",
+    "No artwork acceptance inferred from browser GREEN",
+    "No gameplay rendering/FPS comparison in this ticket"
+  ]
+}

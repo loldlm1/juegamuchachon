@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/google/fonts",
+  "path": "ofl/montserrat",
+  "revision": "8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5",
+  "retrieved": "2026-11-05",
+  "sourceFont": "Montserrat[wght].ttf",
+  "upstreamSourceCommit": "cc8daf2e7085006b9c112542fc82b58afc13521d",
+  "license": "SIL Open Font License 1.1",
+  "derivative": "Montserrat-latin.woff2: Latin/Latin-ext subset, same variable 100\u2013900 upright font; full original TTF retained.",
+  "sourceURL": "https://raw.githubusercontent.com/google/fonts/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/montserrat/Montserrat%5Bwght%5D.ttf",
+  "licenseURL": "https://raw.githubusercontent.com/google/fonts/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/montserrat/OFL.txt",
+  "metadataURL": "https://raw.githubusercontent.com/google/fonts/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/montserrat/METADATA.pb",
+  "displayFont": "montserrat.woff2",
+  "conversion": {
+    "tool": "FontTools4.60.0/Brotli1.1.0",
+    "subset": "U+0000\u2013024F,U+1E00\u20131EFF,U+2000\u2013206F,U+20AC,U+2122",
+    "weights": "100\u2013900 upright",
+    "sourceTimestampPreserved": true
+  }
+}
