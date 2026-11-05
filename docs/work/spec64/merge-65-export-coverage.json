@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "measuredAt": "2026-11-05T13:58:15.958509+00:00",
+  "result": "PASS",
+  "reviewedCommit": "b75d89539c20bf82bab6e81127f15e87a07d5740",
+  "source": "design/identity/tools/export-assets.py",
+  "sourceSha256": "e5e2482ba7eecfe03cf061840a01caa3228c95464ec9f60d83e3217cecc2549b",
+  "tool": "coverage.py7.10.7 C extension; Python3.12.11",
+  "boundary": "Only the delivered exporter is instrumented, through real native-font/ImageMagick rebuilds in one temporary relocated package copy. The acceptance setup/assertions run outside measurement. Original reviewed package untouched.",
+  "commands": [
+    "python3 -m coverage run --branch --append --source=. --data-file=<temporary-data> --context=<scenario> export-assets.py [--refresh-vectors]",
+    "python3 -m coverage json --data-file=<temporary-data> --pretty-print --show-contexts -o <temporary-json>",
+    "python3 -m coverage report --data-file=<temporary-data> --show-missing --precision=2 --fail-under=80"
+  ],
+  "scenarios": [
+    {
+      "context": "default-preserves-manual-vector-edits",
+      "result": "PASS",
+      "assertions": [
+        "all raster/vector/font/reference sources preserved as appropriate",
+        "display SVG bytes equal selected masters",
+        "four regenerated WebPs match actual dimensions/modes/alpha and canonical hashes",
+        "regenerated WOFF2 decodes, contains accented glyph, matches canonical hash",
+        "real SVG paths and exact live-text Juegamuchachón"
+      ],
+      "vectorPolicy": "manual edits unchanged"
+    },
+    {
+      "context": "explicit-refresh-reconstructs-vector-recipe",
+      "result": "PASS",
+      "assertions": [
+        "all raster/vector/font/reference sources preserved as appropriate",
+        "display SVG bytes equal selected masters",
+        "four regenerated WebPs match actual dimensions/modes/alpha and canonical hashes",
+        "regenerated WOFF2 decodes, contains accented glyph, matches canonical hash",
+        "real SVG paths and exact live-text Juegamuchachón"
+      ],
+      "vectorPolicy": "edited vector masters rebuilt to original canonical recipe bytes"
+    }
+  ],
+  "lineCoveragePercent": 100.0,
+  "branchCoveragePercent": 100.0,
+  "coveragePy": {
+    "meta": {
+      "format": 3,
+      "version": "7.10.7",
+      "timestamp": "2026-11-05T09:58:15.264762",
+      "branch_coverage": true,
+      "show_contexts": true
+    },
+    "files": {
+      "export-assets.py": {
+        "executed_lines": [
+          2,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14,
+          15,
+          16,
+          18,
+          19,
+          20,
+          21,
+          24,
+          25,
+          30,
+          31,
+          32,
+          33,
+          35,
+          36,
+          37,
+          38,
+          39,
+          41,
+          42,
+          43,
+          45,
+          46,
+          47,
+          48,
+          51,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          63,
+          64,
+          67,
+          68,
+          69,
+          70,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          92,
+          93,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107
+        ],
+        "summary": {
+          "covered_lines": 61,
+          "num_statements": 61,
+          "percent_covered": 100.0,
+          "percent_covered_display": "100",
+          "missing_lines": 0,
+          "excluded_lines": 0,
+          "num_branches": 8,
+          "num_partial_branches": 0,
+          "covered_branches": 8,
+          "missing_branches": 0
+        },
+        "missing_lines": [],
+        "excluded_lines": [],
+        "executed_branches": [
+          [
+            56,
+            57
+          ],
+          [
+            56,
+            64
+          ],
+          [
+            80,
+            81
+          ],
+          [
+            80,
+            82
+          ],
+          [
+            83,
+            84
+          ],
+          [
+            83,
+            92
+          ],
+          [
+            103,
+            104
+          ],
+          [
+            103,
+            105
+          ]
+        ],
+        "missing_branches": []
+      }
+    },
+    "totals": {
+      "covered_lines": 61,
+      "num_statements": 61,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "num_branches": 8,
+      "num_partial_branches": 0,
+      "covered_branches": 8,
+      "missing_branches": 0
+    }
+  },
+  "gaps": [
+    "External ImageMagick/fontTools dependency internals and missing/corrupt-source or missing-host-tool failures are not measured by exporter-only successful acceptance scenarios.",
+    "No product code, artwork or browser behavior changed; no new RED claim or browser rerun."
+  ],
+  "rawEvidence": "Full unabridged coverage.py JSON, including function/context detail, retained locally at tmp/spec64-65-review-evidence/independent-export-coverage.json; this portable record retains the native line/branch summaries and executed/missing locations without duplicated detail."
+}
