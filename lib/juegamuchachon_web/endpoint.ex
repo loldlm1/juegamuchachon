@@ -8,6 +8,7 @@ defmodule JuegamuchachonWeb.Endpoint do
   socket "/game", JuegamuchachonWeb.GameSocket,
     websocket: [
       connect_info: [session: @session_options],
+      compress: true,
       max_frame_size: 4096,
       check_origin: {JuegamuchachonWeb.GameSocket, :allowed_origin?, []}
     ],
