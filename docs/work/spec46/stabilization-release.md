@@ -259,8 +259,9 @@ private temporary evidence area; files are0600. Public copies contain only
 redacted identities, phases, measurements and checks. Actual helper/source hashes
 are bound by the forward evidence. All owned jobs are closed.
 
-No full localN12 rerun was enabled, and no target/SSH/GitHub/SMTP/production/cash/
-main-merge operation occurred. Fresh independent actual artifact/admission review
+No full localN12 rerun was enabled. No target or SSH action, GitHub issue/PR
+write, SMTP, production/cash activation or main merge occurred; only the authorized
+worker branch was pushed. Fresh independent actual artifact/admission review
 is next. Required targetN12, full300-second game/360-second capture, diagnosed
 staging failure and scoped target cleanup remain pending; local proof does not
 establish target acceptance, PR readiness or final completion.
