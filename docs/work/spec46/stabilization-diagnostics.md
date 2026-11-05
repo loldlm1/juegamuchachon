@@ -89,12 +89,13 @@ maxima1,000/1,000,000 bytes. Read-only inspection opens no writer, prunes/delete
 nothing and decodes no more than50 MB of inspected segment bytes. Missing/unsafe
 storage returns `{:error,:storage_unavailable}`. The local equivalent is
 `bin/mix-local run --no-start`; do not use `bin/e2e-mix run`, which starts an app.
-`Journal.export/1` flushes admitted writes only when invoked in the existing VM;
-`trace_window(run_id, <=30000ms, <=120events)` permits at most64 simultaneous
-windows with shared10-events/second trace admission. No distribution/public RPC
-was enabled. Socket auth precedes match selection; use linked opaque socket IDs
-to retrieve the auth run. Neither diagnostic nor socket IDs are auth tokens or
-benchmark run IDs.
+`Journal.export/1` and `trace_window/3` are in-process/internal test helpers.
+The original assertion that an already available live RPC could invoke them was
+incorrect: deployed distribution is disabled and eval uses a separate VM. The
+P2 correction below supplies a typed file control path instead. Report retrieval
+continues through `Journal.read/1` without starting an application or writer.
+Socket auth precedes match selection; linked opaque socket IDs retrieve the auth
+run. Neither diagnostic nor socket IDs are auth tokens or benchmark run IDs.
 
 ## RED, GREEN and actual checks
 
@@ -172,3 +173,77 @@ confirmation or deployment is claimed. The original failure's cause remains
 unverified until correlated target evidence. Coordinator combines C with the
 accepted A/B and D release work, performs fresh independent security/verification
 review and required whole-project checks before any target step.
+
+
+## P2 operability and whole-suite regression correction
+
+The coordinator's Spec review confirmed that detailed trace activation had no
+usable deployed transport. Existing private tools run separate no-start eval VMs
+and `RELEASE_DISTRIBUTION=none` is enforced. Root selected the bounded typed
+one-slot tmpfs control within the existing approved amendment; no new product
+stage, ticket, dependency, distribution or public access is introduced. This fix
+is based on latest accepted integration31382c8.
+
+`Diagnostics.Control.request_trace/3` and `status/0` perform only private control
+file IO from a standalone eval. The live Journal polls once/second and applies a
+fixed versioned trace request. The default `/tmp/jm-game-incident-control` is
+created as the app's own0700 directory; published files are0600, up to1024 bytes,
+and separate from capped persisted reports. Exactly increasing sequence and fresh
+per-Journal nonce bind one-shot requests to this live process;5-second TTL,
+abandoned-stage expiry, one pending slot, four requests/minute, no active-window
+renewal and the existing trace/global/queue/report limits bound work. Status
+confirms queued versus applied and omits the nonce. It never evaluates payloads
+or starts the app, Repo or another writer. The selected image's normal UID10002
+must run the helper; actual release-image configuration proof remains with D2.
+
+Initial new-control plus unchanged reconnect execution was actual **RED3/12**:
+seven new control cases lacked the API/startup path and both full-authority
+reconnect equality tests failed on transient diagnostic join metadata. Raw `{}`
+joins now retain the original full authoritative wire state; server correlation
+still records every join, while only explicitly valid diagnostic requests receive
+the typed two-field reply extension. No authoritative equality test was weakened.
+The next prototype reached11/12, including the real second OS process and all
+five unchanged reconnect journeys. Fresh sequences were then used for expired
+request negatives, preserving one-shot consumption. Explicit empty-file and
+abandoned unpublished-slot cases failed6/8 before their fixed bounded handling.
+
+The coordinator's full f530 backend run remains **RED779/782**, exit2,437.609s;
+no coverage or whole-suite pass is inferred from it. The original journal export
+exit was flattened to `:unavailable`, so its exact cause cannot be recovered.
+Independent frozen-source probes measured a live writer draining255→0, with the
+same5-second raw export call completing178ms isolated and2236–2634ms under
+concurrent coverage; no process DOWN was observed. The fixture now waits at most
+30 seconds for its deliberately suspended asynchronous queue to drain, retaining
+exact256 queued/alive checks and the unchanged5-second production export API.
+This asserts eventual fixture completion, not a new production timing guarantee.
+
+Final focused command uses the same private `_stab_diagnostics` test partition and
+`_build_stab_diagnostics` path with `ERL_FLAGS='+S 2:2'`:
+`bin/mix-local test --cover --export-coverage diagnostics-control
+ test/juegamuchachon/diagnostics
+ test/juegamuchachon_web/game_diagnostics_test.exs
+ test/juegamuchachon_web/game_transport_test.exs
+ test/juegamuchachon_web/snake_reconnect_journey_test.exs` — **50 passed**, exit0,
+24.3s. Actual second OS Elixir process proof verified a different PID and absence
+of application Supervisor/Repo/Journal both before and after request/status,
+then the existing parent's automatic live poll applied the request and admitted
+exactly two detailed events before its event budget exhausted. Negative coverage
+includes replay, stale boot, expired/future/oversized/unknown/empty requests,
+abandoned staged requests, one-slot/rate/active renewal/expiry, symlink/mode/IO
+failures and report-directory separation; recording stays live. This local proof
+runs as current operator1000, with0700/0600 readbacks, rather than claiming actual
+release UID10002 or target acceptance.
+
+Mix-compatible executable-line coverage for new Control is**144/160=90.00%**;
+affected Journal is**92/99=92.93%**; combined**236/259=91.12%**. Defensive failure
+branches and some filesystem races remain unmeasured; source-line coverage is not
+a complete concurrency proof. Client116/116 repeats pass,95.37%lines/82.24%branches/
+88.00%functions. No client code changed, so no redundant browser replay was run.
+Compile with warnings as errors, scoped format check and `git diff --check`
+all pass (exit0). No client implementation changed and no new dependency,
+public route, port, mount, database migration or distribution flag was added.
+All worker-owned commands and the second OS process completed; no watcher or
+extra writer remains. Source and local proof are ready for fresh independent
+security/Spec review. The coordinator must repeat the failed whole-backend gate
+and its coverage on the integrated revision; local focused success does not
+replace that required evidence or D2 actual-release/target verification.

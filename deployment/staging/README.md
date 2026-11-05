@@ -150,12 +150,39 @@ records precede match selection; use the socket ID linked by match stages to
 retrieve their corresponding diagnostic `run_id`, without using account/session
 identifiers.
 
-While attached to the existing running VM through already available private RPC,
-`Journal.export/1` flushes prior admitted journal messages and applies the same
-bounds. `Journal.trace_window(run_id, duration_ms, events)` enables a manual
-window of at most 30,000 ms/120 events; at most 64 windows coexist and detailed
-traces share 10 events/second. Never enable VM distribution or add public access
-just to use these helpers. Release eval retrieval uses `Journal.read/1` instead.
+`RELEASE_DISTRIBUTION=none` stays enforced. Release eval runs in a separate VM;
+it cannot call live in-process `Journal.export/1` or `trace_window/3`. Those
+functions are internal/test helpers, not deployed operator transports.
+
+To open a detailed window without restarting a game, run the typed helper through
+existing private server access **as app UID10002**, using release **eval**:
+
+```elixir
+{:ok, receipt} = Juegamuchachon.Diagnostics.Control.request_trace(
+  "<saved-match-uuid>", 30_000, 120)
+IO.puts(Jason.encode!(receipt))
+```
+
+This returns `status="queued"`, not proof of activation. A second no-start eval
+reads `{:ok, status} = Juegamuchachon.Diagnostics.Control.status()`; confirm its
+`sequence` matches the receipt, `result="applied"` and `run_id` matches the
+requested run. `active_until_ms` describes the last applied window. Rejections
+have fixed reason codes. The current server snapshot trace uses the saved match
+UUID as its diagnostic `run_id`; browser context IDs remain correlation keys.
+No helper starts an application, Repo or second journal.
+
+The live writer polls one fixed request slot once per second under
+`GAME_INCIDENT_CONTROL_DIR` (default `/tmp/jm-game-incident-control`). This app-owned
+0700 tmpfs namespace and its0600 published files are separate from the durable
+report directory and its50MB cap; no new mount is needed. Only versioned trace
+JSON up to1024 bytes is accepted. A fresh per-Journal nonce, exact increasing
+sequence and5-second request TTL reject replay, stale boot and delayed requests.
+Unpublished abandoned staging files expire too. At most four requests/minute can
+activate bounded windows; an active window cannot be renewed. Existing limits
+remain30,000ms/120events,64 concurrent windows and shared10 trace events/second.
+Unsafe paths, symlinks, wrong ownership/permissions and IO failures disable the
+control path safely; they do not interrupt recording, authentication or games.
+Never enable distribution, a public debug route or extra privileges for this.
 Reporting is best-effort: a 256-message queue, 250-events/second journal budget,
 HTTP 100/second plus 30/minute per account and browser 20/minute/60 per mounted
 reporter bound overload. A reporting failure is never retried recursively.

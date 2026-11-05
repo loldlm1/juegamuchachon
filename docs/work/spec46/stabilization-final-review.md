@@ -34,7 +34,44 @@ The coordinator selected a narrow typed one-slot private tmpfs control request,
 consumed by the existing Journal. C's ECC primary owns RED/GREEN and failure,
 privacy, expiry, replay and rate checks; a fresh independent closure follows.
 This completes already approved diagnostics, without new product scope/tickets.
-The P2 is open until its fix and evidence are independently integrated.
+The P2 was locally resolved at28a2ad0 after independent integration and the focused closure below. Actual release-image proof remains required.
+
+## Integrated correction and focused review closure
+
+Primary `ef95307` was independently merged and accepted at
+`28a2ad01d0b8a1de874bc811011447a68ac06c9d`:
+[security/verification evidence](merge-stabilization-trace-control.md).
+The existing Journal consumes fixed one-slot private tmpfs requests from
+`Control.request_trace/3`; `status/0` distinguishes queued from matching applied
+requests. No distribution, public route, dependency, app/Repo startup or second
+writer was added. Source/private-path/rate/nonce/sequence/TTL/trace limits passed
+independent inspection and50 focused tests, including a real second OS process.
+Seven extra concurrent-publication/unsafe-file probes passed. Control90%,
+Journal92.93% and Channel84.09% executable-line coverage were independently measured.
+All five existing raw-reconnect full-state equality tests remain unchanged and
+pass; transient reply metadata is returned only for a valid explicit diagnostic
+request. The queue fixture waits for bounded asynchronous drain, keeping exact256
+capacity/liveness assertions and the production five-second export API.
+The original masked export exit remains unproven, not relabelled as a crash or
+established timeout.
+
+Focused Spec review at28a2ad0: **P2 locally resolved;0 open source findings**.
+Focused Standards review at the same head: **0 new hard violations;0 new smell
+findings**. The previously accepted geometry P3 remains unchanged. Neither review
+ran tests or target operations. Actual release UID10002/no-start/distribution-none
+and live runtime-trace proof stays a separate D2 requirement.
+
+The small direction-helper correction is independently integrated at31382c8:
+ordinary menu/button clicks support current and earlier layouts without changing
+sequence1 or acceptance gates;11 fresh browser/native checks passed. D2's actual
+trace-proof hook is being prepared separately and has no executed artifact proof.
+
+The coordinator's exclusive whole-backend repeat is active on28a2ad0, retaining
+seed529211, four schedulers, max_cases8 and the owned PostgreSQL partition. Old
+failed exported coverage was preserved privately and removed from this owned
+run's coverage inputs; only the new run's export will be measured with
+`mix test.coverage`. Forced compile and application/worker assets already passed
+again. A passing full-suite/coverage result is still pending.
 
 ## Combined verification before the control correction
 

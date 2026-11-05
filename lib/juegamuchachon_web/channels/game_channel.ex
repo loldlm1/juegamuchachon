@@ -15,16 +15,18 @@ defmodule JuegamuchachonWeb.GameChannel do
       schedule(state)
       Diagnostics.record(diagnostic, "reply_queued", %{duration_ms: max(now() - started, 0)})
 
+      reply = Map.delete(state, "diagnostic")
+
       state =
-        if diagnostic,
+        if diagnostic && Map.has_key?(diagnostic, :connection_id),
           do:
             Map.put(
-              state,
+              reply,
               "diagnostic",
               Map.take(diagnostic, [:run_id, :socket_id])
               |> Map.new(fn {k, v} -> {Atom.to_string(k), v} end)
             ),
-          else: state
+          else: reply
 
       {:ok, state,
        assign(socket,
