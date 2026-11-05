@@ -1,0 +1,146 @@
+{
+  "repository": "loldlm1/juegamuchachon",
+  "parent_issue": 76,
+  "primary_verification": "passed",
+  "independent_verification": "passed",
+  "parent_preserved": {
+    "title": true,
+    "body": true,
+    "state": true,
+    "labels": true,
+    "comments": true,
+    "body_sha256_before": "de1acc4625d1cf2882c01143a41f19a334a4e2fb24beb13790b9d390bdba55cc",
+    "body_sha256_after": "de1acc4625d1cf2882c01143a41f19a334a4e2fb24beb13790b9d390bdba55cc",
+    "allowed_native_subissue_numbers": [
+      77,
+      78,
+      79,
+      80,
+      81
+    ]
+  },
+  "tickets": [
+    {
+      "key": "T01",
+      "number": 77,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/77",
+      "title": "Preserve traceable public-reference findings",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "body_matches_approved_semantics": true,
+      "published_body_sha256": "a14c477633b3ce0b1ced0d14c498da291b7c7c641efd451bed019a4197b24c19",
+      "approved_source_sha256": "a14c477633b3ce0b1ced0d14c498da291b7c7c641efd451bed019a4197b24c19",
+      "blocked_by": [],
+      "blocking": [
+        81
+      ],
+      "native_parent": 76,
+      "assigned": false
+    },
+    {
+      "key": "T02",
+      "number": 78,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/78",
+      "title": "Preserve game contracts in the tuning guide",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "body_matches_approved_semantics": true,
+      "published_body_sha256": "8514c396a8806da650b169e2db4be5357d7ee4ee9b75a318bf163675e9bfe00d",
+      "approved_source_sha256": "8514c396a8806da650b169e2db4be5357d7ee4ee9b75a318bf163675e9bfe00d",
+      "blocked_by": [],
+      "blocking": [
+        81
+      ],
+      "native_parent": 76,
+      "assigned": false
+    },
+    {
+      "key": "T03",
+      "number": 79,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/79",
+      "title": "Explain positive-net rankings and confirmed Bs payments",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "body_matches_approved_semantics": true,
+      "published_body_sha256": "506623fb4f9679e722938d376055b9453bcd643105f307b49d96c49499ad7f67",
+      "approved_source_sha256": "506623fb4f9679e722938d376055b9453bcd643105f307b49d96c49499ad7f67",
+      "blocked_by": [],
+      "blocking": [
+        81
+      ],
+      "native_parent": 76,
+      "assigned": false
+    },
+    {
+      "key": "T04",
+      "number": 80,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/80",
+      "title": "Review the adult-tone Culebreo presentation",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "body_matches_approved_semantics": true,
+      "published_body_sha256": "e247485440acad0d07c5b90c4c809ed8c91a4b6847e4d4a9058f879ad43ac30a",
+      "approved_source_sha256": "e247485440acad0d07c5b90c4c809ed8c91a4b6847e4d4a9058f879ad43ac30a",
+      "blocked_by": [],
+      "blocking": [
+        81
+      ],
+      "native_parent": 76,
+      "assigned": false
+    },
+    {
+      "key": "T05",
+      "number": 81,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/81",
+      "title": "Reconcile and verify the accepted documentation package",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "body_matches_approved_semantics": true,
+      "published_body_sha256": "b91f51d17a28d96305e9ec757eaeb5f749dd8c74b1dc355039292706ff140fd5",
+      "approved_source_sha256": "c6073672260edf92aa530fdceb433b48cb963c20af965769ab295422c4132e50",
+      "blocked_by": [
+        77,
+        78,
+        79,
+        80
+      ],
+      "blocking": [],
+      "native_parent": 76,
+      "assigned": false
+    }
+  ],
+  "story_coverage": {
+    "count": 90,
+    "unique": true
+  },
+  "native_edges": [
+    {
+      "blocker": 77,
+      "blocked": 81
+    },
+    {
+      "blocker": 78,
+      "blocked": 81
+    },
+    {
+      "blocker": 79,
+      "blocked": 81
+    },
+    {
+      "blocker": 80,
+      "blocked": 81
+    }
+  ],
+  "acceptance_criteria_count": 44,
+  "independent_review": "Independent read-only audit confirmed source/published body fidelity, all five native children, exact four blocking and inverse edges, labels/open/unassigned state, parent preservation,90-story coverage and44 retained criteria. No blockers."
+}
