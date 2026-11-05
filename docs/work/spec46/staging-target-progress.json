@@ -799,5 +799,29 @@
     "baseline_config_restored": true,
     "all_four_admission_gates_closed": true,
     "evidence": "docs/work/spec46/issue-63-observation-3097ff1c.json"
+  },
+  "issue63_candidate": {
+    "source_revision": "85c0b72b288f631cc3cdedc0a6cfd52f328e42da",
+    "docker_image_id": "sha256:6cf8028749f23e88a008236fa54955465bb2934be4bb94f427da78dd55d13d05",
+    "image_config_digest": "sha256:a1f1809b473727591c0a8652ef61057659aae4c0ad12802495e10b6abd36a60c",
+    "archive_sha256": "c1447610bb06605c5ad83164828f985e5e1796fee7d2d56ae4ea47ec44e3e813",
+    "archive_bytes": 47179933,
+    "schema_count": 29,
+    "schema_sha256": "95e0515fb8dd28959b7247a907623cdbec59c68051fd896893f8f92837a5107e",
+    "build_exit_code": 0,
+    "build_elapsed_seconds": 81.117,
+    "artifact_independently_accepted": true,
+    "actual_local_rehearsal": {
+      "run_id": "541f4411-4abe-4018-9274-3e8ad69ff898",
+      "exit_code": 0,
+      "elapsed_seconds": 471.494,
+      "helper_revision": "559f8687bae4a5b9752a47a225036e8d693aca89",
+      "strict_policy_and_canonical_admission": "PASS",
+      "independent_actual_review": "PENDING",
+      "compatibility_sha256": "9a8ea7038cacecdae4af1e0647a1e9199c51187b04d4cef9a44d5c7baad88151"
+    },
+    "target_deployed": false,
+    "target_acceptance": "NOT PERFORMED",
+    "release_confirmed": false
   }
 }
