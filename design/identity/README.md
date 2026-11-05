@@ -47,6 +47,22 @@ Set `IDENTITY_ROOMS_EVIDENCE_DIR` to choose a room-specific screenshot/contrast/
 
 The [independent review](../../docs/work/spec64/merge-67.md) records the pre-reservation gameplay-rules correction and current expanded-rule layout evidence. The original worker captures remain retained as that delivery's evidence.
 
+## #66 — Culebreo practice review
+
+Open [practice.html](practice.html) and choose a synthetic account under “Revisar práctica”, or follow “A practicar” → “Explorar práctica” from a signed-in/unverified catalog fixture. Direct `practice.html?account=unverified` is a portable review convenience, never real authentication. Initial instructions, active scene/control feedback, menu arrangements, completed/reset and error/retry are connected. The crowded 12-participant illustration is explicitly separate from ordinary solo practice with one bot.
+
+The same page includes actual-size/alpha art proofs, editable body/food/signal vectors and a labeled future-reference sheet. Focused/relaxed heads are raster derivatives of the accepted cover; their own owner-sample approval remains pending. [practice-art.js](practice-art.js) exposes bounded `artSources`, `sceneSpecimens` and `renderScene` for the later competition/lab slices. It has no engine or application imports. [Ticket evidence](../../docs/work/spec64/issue-66.md) records checks/screenshots/coverage and current limitations.
+
+The [independent integration review](../../docs/work/spec64/merge-66.md) records the combined room/practice checks and the correction that keeps opening dialog headings visible in short landscape windows.
+
+Run against an already running loopback static server, adjusting the port as needed:
+
+```sh
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4188 npm run test:e2e -- test/e2e/identity_practice.spec.ts --project=chromium --timeout=25000
+```
+
+New head exports can be reproduced with existing ImageMagick: for each `focused`/`relaxed` master `masters/culebreo-head-<expression>-v1.png`, resize to 192×128, strip export metadata and encode WebP quality88 for `exports/culebreo-head-<expression>.webp`; resize to 96×64 for the `-small.webp` export. Preserve the masters and alpha; these are resize exports, not new variants. `masters/culebreo-elements.svg` copies byte-for-byte to its SVG export. The #65 exporter still rebuilds its original assets only; the exact #66 commands and prompts are in [PROVENANCE.md](PROVENANCE.md). No package installation or generation API key is needed to view/re-export the files; fresh raster generation requires separate hosted-tool availability.
+
 ## Ticket #72 — future-game catalog proposals
 
 Corredera and Pinta la Zona now have separate detailed, text-free covers and editable title sources in the local catalog. Open `#corredera` or `#pinta-la-zona`, or use each card's “Ver propuesta” link. Both remain visibly “En proyecto” / “Aún no disponible”; “Ver Culebreo” opens existing information. No game, map, movement, avatar, tools, capacity, payout or release is defined by the art. These new samples await owner review; the accepted #65 baseline remains accepted.

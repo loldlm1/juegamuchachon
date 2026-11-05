@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-05",
+  "referenceRoles": {
+    "masters/culebreo-cover-master-v1.png": "accepted identity source",
+    "references/neon-game-board.png": "original supporting game-expression source"
+  },
+  "artRevision": "6933417; later reset/label corrections do not alter the art masters",
+  "observed": [
+    "Focused/relaxed heads retain accepted blue/cyan/purple identity, golden expressive eyes and a short neck; expression changes do not replace state labels.",
+    "Navy and light-checkerboard proof has no visible rectangular matte at96×64/48×32 frame sizes. Soft generated alpha and margins remain; face occupies only part of frame.",
+    "At48×32 frame size, eye grouping and silhouette remain recognizable; tongue/mouth detail is not a gameplay signal.",
+    "Unobscured sparse specimen shows owner bands/diamond and bot dots/number, double arena boundary, circle natural food and diamond-X collision food with separate exact values.",
+    "Crowded portrait has many intersecting bodies but owner pattern/diamond/name and white food values remain distinct; long synthetic name wraps without horizontal overflow.",
+    "Menu screenshot shows right joystick/lower and opposite-side boost/upper, readable labels and visible focus. Five viewport checks exercise both arrangement choices.",
+    "Completed/error/reset remain synthetic. Escape preserves terminal label/score/effect and returns focus to the menu; reset explicitly clears score/effect and shows reset feedback.",
+    "Owner-name bottom anchor makes wrapped lines grow upward. Rendered bounding boxes at all five supported viewports keep the label at least4px above both owner head frame and protection artwork. Protected long-name captures retained for each viewport.",
+    "Independent integration review: opening practice dialogs focus their static heading. Final 844×390 instructions visibly start at the heading; native modal Tab/Escape, terminal-state menu semantics and emulated touch arrangements pass on the corrected source."
+  ],
+  "limitations": [
+    "No owner sample approval yet; actual reviewed revision/feedback must be added before74 finalizes identity skill.",
+    "No application, collision engine, multiplayer capacity, Canvas backing store, FPS, Opera or physical-device claim from this SVG sample.",
+    "Contrast report covers rendered UI text/focus/control pairs; it is not a whole-game accessibility certification."
+  ],
+  "density": {
+    "sparse": {
+      "participants": 2,
+      "naturalFood": 12,
+      "collisionFood": 2
+    },
+    "crowdedArtOnly": {
+      "participants": 12,
+      "naturalFood": 70,
+      "collisionFood": 10
+    }
+  },
+  "rendering": {
+    "viewBox": [
+      0,
+      0,
+      1000,
+      650
+    ],
+    "preserveAspectRatio": "xMidYMid slice",
+    "canvasBackingStore": null,
+    "headFrameSceneUnits": [
+      96,
+      64
+    ],
+    "proofFramesCssPx": [
+      [
+        96,
+        64
+      ],
+      [
+        48,
+        32
+      ]
+    ]
+  },
+  "approval": "pending-owner-representative-sample-review",
+  "reviewedSourceRevision": "7bd5c19e764f20cd776d961c61205f072c708513"
+}
