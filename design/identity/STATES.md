@@ -40,16 +40,16 @@ Implemented by [rooms.html](rooms.html); [ticket evidence](../../docs/work/spec6
 | Before reservation | “Ver condiciones” | Terms, readable saved gameplay rules and prize schedule precede the separate reservation action;500 available/0 reserved unchanged. Native rules disclosure creates no extra consent step. |
 | Reserved/waiting | Local reservation example succeeds |400 available/100 reserved; one connected participant; mark/unmark Listo or release. |
 | Ready/countdown | Reviewer picks fixed countdown moment |Two connected participants, 02:35 remaining, own Listo toggle; other participant remains not-ready, so own toggle alone does not start. No timer/server/runtime is invented. |
-| Started/rejoin | Reviewer picks independent started moment |400 available/0 reserved;100 committed once. No exit/release control; rejoin opens the clearly pending competition specimen and explains continuing time. |
+| Started/rejoin | Reviewer picks independent started moment |400 available/0 reserved;100 committed once. No exit/release control; rejoin opens the #68 connecting specimen and explains continuing time. |
 | Cancelled/released | Reviewer picks pre-start cancellation, or participant exits before start |500/0 and explicit cause/success;release without commission, no prize/refund claim. Find another room. |
 | Empty/loading/error | Reviewer selects list fixture |Specific explanation and local consult/show/retry control; fixed loading explicitly has no active request. |
 | Partial/success | Partial choice or local recovery |One known offer remains; textual partial feedback; recovered state has an explicit success notice. |
 | Reservation failure | Reviewer selects known unsuccessful outcome then reserves |Error alert,500/0 unchanged;retry after selecting successful independent outcome. |
 | Long content / narrow / landscape | Reviewer checkbox and viewport |Room and participant names wrap, terms/table stay within page width; native disclosure keeps long payout details readable. |
-| Keyboard/dialog | Skip link; condition/ready/action controls; rejoin dialog |Focus moves to new heading; visible control focus; native dialog supports Escape and restores trigger focus. |
+| Keyboard/navigation | Skip link; condition/ready/action controls; competitive rejoin | Focus moves to new heading; visible control focus; rejoin navigates to the local competitive page. |
 | Assets/motion/errors | Local bundle loads and reduced motion |Accepted cover/mascot/wordmark/font reused; inline editable seat SVG and numbered participant badges; no request writes, external assets or decorative animation. |
 
-No automatic network progress, server timing, persistence, actual login, reservation, game launch or balance operation is provided. Independent reviewer controls reset only their synthetic fixture. Post-start annulment/refund is explained but not simulated as a participant action; it belongs to actual platform outcomes, not a convenient lobby transition. Full competition destination remains pending #68.
+No automatic network progress, server timing, persistence, actual login, reservation, game launch or balance operation is provided. Independent reviewer controls reset only their synthetic fixture. Post-start annulment/refund is explained but not simulated as a participant action; it belongs to actual platform outcomes, not a convenient lobby transition. The #68 local competitive destination now replaces the original pending dialog.
 
 ## #66 — Practice family
 
@@ -84,3 +84,22 @@ Escape dismisses presentation panels without reset/retry. Completed/error labels
 | Future concept/assets | Large1120px and small640px exports, title vectors | Text-free opaque masters/export crops with visible faces, separate exact title layers. | Local decode/network checks, proof sheet, actual rendered review. |
 
 The #65 deferred future-game row is historical. #72 delivers these bounded catalog concepts, not either game. Dedicated future-game loading/error/success/registration states do not apply: opening a proposal is immediate in-document information, with no download operation, submission, queue or match. Existing catalog empty/error/fixed-loading/recovery states remain unchanged. Shared shell/account/game tests retain their own scope; full-game/device acceptance remains outstanding.
+
+## #68 — competitive family
+
+Implemented in [competition.html](competition.html); [evidence](../../docs/work/spec64/issue-68.md). Current #68 rows extend the original per-ticket inventory above.
+
+| State / trigger | Feedback and supported next action | Boundary |
+| --- | --- | --- |
+| Connecting / page entry or retry | “Volviendo a tu partida”; last fixed view, sample controls disabled; select active moment or return to rooms. | A 2-person sample of an already-started fixed roster. No real account/admission/transport; no new entry. |
+| Active / deliberate review action | Compact 02:14 remaining, 248 points, owner-follow art, own bands/diamond, rival dots/number, food shapes/values and current effect legend. | Fixed instant; no timer, simulation, fresh server data or measured FPS/RTT/input response. |
+| Menu / menu button | Contextual native dialog, continuing-time copy and current control settings; return/Escape. | Menu never pauses. Left/right joystick and upper/lower opposite-side Impulso are sample-only, unsaved. |
+| Reconnecting / reviewer selection | “Se perdió la conexión”, last-view warning and explicit continuing-server/no-refund/no-replacement copy; retry same match. | Controls disabled; no invented auto retry, refund, bot or second entrada. |
+| Partial / reviewer selection | Persistent text “Datos parciales · última vista”; incomplete/possibly old view remains inspectable. | No partial rank/result claimed. A simple textual status is meaningful without creating arbitrary missing participants. |
+| Unavailable/error / reviewer selection | “No pudimos recuperar la vista”; explicit uncertainty, retained last points/effect, retry or return to rooms. | Not a post-start cancellation, refund or new match action. |
+| End transition / reviewer selection | 00:00 and 312 sample points; no confirmed prize. Local “Ver estado del resultado” reaches focused “Resultado por confirmar” section. | Bounded same-page destination until #69; no 404/fake settlement. Final #74 connects assembled navigation. |
+| Escape / dismiss any panel | Return focus to menu; connection/end status and last points/effect persist. | Only deliberate retry or reviewer selection advances the fixture. No reset/retry through dismissal. |
+| Effects / reviewer or control action | Existing Impulso/earned-mass trail or reappearance ring with boost suppression; textual signal and shape supplement hue. | No pickups, future concepts or new skin mechanics in the competitive surface. |
+| Long content / five viewports | Long owner name wraps upward above head/protection; touch targets, menu heading, labels/focus and alternate layouts remain inspectable. | Synthetic content; real devices/performance remain separately reviewed. |
+| Empty/no participant | Not applicable to an already-started admitted participant's specimen. | Missing last-view data is represented through connecting/unavailable; no empty arena is invented as a live match. |
+| Account/financial operation | Not applicable; existing catalog/room gates and arithmetic retained. | No real session, mutation, reward, rank, storage or payment operation. |
