@@ -1,0 +1,115 @@
+{
+  "kind": "actual-image-identities-with-local-policy-fixtures",
+  "ok": true,
+  "target_mutations": false,
+  "target_state_inspected": false,
+  "candidate": {
+    "source_revision": "902b5e03727bb0234175dc70b6aa96349161af81",
+    "docker_image_id": "sha256:4f0be6277e4f906f8188ffb09d0eb371fd75911b2ff710995d12f311ad0c7705",
+    "image_config_digest": "sha256:2eea6ff7eb6d6169a9858ef436b7f17a44e4da28a527f5f967f70c0f97d87f89",
+    "schema_sha256": "95e0515fb8dd28959b7247a907623cdbec59c68051fd896893f8f92837a5107e",
+    "archive_sha256": "dbe238f445071f8d3647e2b3ab43fb6cd7fe967613f378029d8332d87e8ae17a",
+    "archive_bytes": 47180175
+  },
+  "predecessor": {
+    "source_revision": "7a9642fd0caa9e2b5b0253f0f916e2641621b55a",
+    "docker_image_id": "sha256:c954eb1b860194b36aa81c00194b1f7e4cedf3b23eef15ccca73d46e231c5ec1",
+    "image_config_digest": "sha256:1fa5611e0aec404b1557ca246f045761b4b397bac9d398b163479e7a948d0471",
+    "schema_sha256": "448bf53fed87cda32e2a8ff6028a23a727928f5bee63b7650c28128c3ecc4ee1",
+    "archive_sha256": "d828444a6cce43a756db8ca7b5d350d184c411b30d9c61de32e4eb23fae175e4",
+    "archive_bytes": 47121284
+  },
+  "loaded_images": [
+    {
+      "source_revision": "7a9642fd0caa9e2b5b0253f0f916e2641621b55a",
+      "docker_image_id": "sha256:c954eb1b860194b36aa81c00194b1f7e4cedf3b23eef15ccca73d46e231c5ec1",
+      "image_config_digest": "sha256:1fa5611e0aec404b1557ca246f045761b4b397bac9d398b163479e7a948d0471",
+      "uid_gid": "10002:10002",
+      "release_distribution": "none",
+      "source_scope_verified": true
+    },
+    {
+      "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+      "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+      "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
+      "uid_gid": "10002:10002",
+      "release_distribution": "none",
+      "source_scope_verified": true
+    },
+    {
+      "source_revision": "902b5e03727bb0234175dc70b6aa96349161af81",
+      "docker_image_id": "sha256:4f0be6277e4f906f8188ffb09d0eb371fd75911b2ff710995d12f311ad0c7705",
+      "image_config_digest": "sha256:2eea6ff7eb6d6169a9858ef436b7f17a44e4da28a527f5f967f70c0f97d87f89",
+      "uid_gid": "10002:10002",
+      "release_distribution": "none",
+      "source_scope_verified": true
+    }
+  ],
+  "archives": {
+    "candidate": {
+      "archive_sha256": "dbe238f445071f8d3647e2b3ab43fb6cd7fe967613f378029d8332d87e8ae17a",
+      "archive_bytes": 47180175,
+      "validated": true
+    },
+    "predecessor": {
+      "archive_sha256": "d828444a6cce43a756db8ca7b5d350d184c411b30d9c61de32e4eb23fae175e4",
+      "archive_bytes": 47121284,
+      "validated": true
+    }
+  },
+  "historical_fixture_seed_archive_provenance": {
+    "canonical_identity": {
+      "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+      "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+      "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
+      "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0",
+      "archive_sha256": "92c4fd25ee5e234481a04108698a3babeca9e69c3fbb565c9fb7a2546171ce2a",
+      "archive_bytes": 46989225
+    },
+    "prior_verified_local_reexport": {
+      "source_revision": "59023d521c9e7320362565dcd49b3bac8c5878c5",
+      "docker_image_id": "sha256:5d71747d97d2b1da9655fff9c07d4a4ef55faa334b196835bb9711893d614e67",
+      "image_config_digest": "sha256:ef0734ad5e293f6587863ded5b0ee8e86f0c5f7dc51e81b2a37023081329325b",
+      "schema_sha256": "86396dfb1088d0e02bcbf79298d6f8393990851b8b57a70a68b488f26f77fda0",
+      "archive_sha256": "9bb6d1f0a19e4aa84447e21becf46c2766b2b430f60244eafc50aaeb774082b9",
+      "archive_bytes": 46992810
+    },
+    "prior_evidence": "docs/work/spec46/admin-amendment-actual-policy.json",
+    "this_run": "Used the already-loaded exact historical image before schema28; no old archive was reexported or relabelled in this run."
+  },
+  "denials": {
+    "unconfirmed_current_start": "no_selected_known_good_release",
+    "unconfirmed_current_default_restore": "no_verified_current_image",
+    "unconfirmed_current_explicit_restore": "image_not_retained_known_good",
+    "historical_current_execution_guard": "spec46_forward_only_historical_artifact",
+    "historical_current_confirm": "spec46_forward_only_historical_artifact",
+    "historical_current_defensive_backend_start": "spec46_forward_only_historical_artifact",
+    "historical_rollback_0": "spec46_forward_only_historical_artifact",
+    "historical_restore_0": "spec46_forward_only_historical_artifact",
+    "historical_rollback_1": "spec46_forward_only_historical_artifact",
+    "historical_restore_1": "spec46_forward_only_historical_artifact",
+    "post_selection_historical_restore_0": "image_not_retained_known_good",
+    "post_selection_historical_restore_1": "spec46_forward_only_historical_artifact",
+    "post_selection_historical_restore_2": "spec46_forward_only_historical_artifact"
+  },
+  "checks": {
+    "committed_migration_hashes_match_all_four_artifacts": true,
+    "all_28_predecessor_migration_bytes_preserved": true,
+    "actual_current_and_candidate_archives_validated": true,
+    "loaded_source_scope_user_distribution_verified": true,
+    "honest_unconfirmed_predecessor_denied_without_state_mutation": true,
+    "historical_start_restore_rollback_confirm_backend_denied": true,
+    "new_loaded_image_resolves_in_explicit_local_state_fixture": true,
+    "policy_image_inventory_unchanged": true,
+    "application_build_inputs_equal_actual_image_source": true
+  },
+  "local_selection_model": {
+    "fixture_only": true,
+    "before_current_known_good": false,
+    "after_retired_predecessor_known_good": false,
+    "retained_artifact_count": 4,
+    "history_tuple_count": 5,
+    "excluded_retired_source": "ca74d411f8d16f14b8cced8a780350c39f7686b9",
+    "target_requirement": "Root must clean the actual old retired ca74 through the existing old contract before installing this four-artifact contract; no target cleanup is claimed."
+  }
+}
