@@ -1,4 +1,12 @@
-# Current staging stabilization rollout
+# Current issue61 corrected staging rollout
+
+Corrected application `a3c3afc0d47c325880185205b33cde8fa239c73b`, image `sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534`, schema29 and unchanged Serpientes0.2.0 are now deployed. The [independent actual preservation/admission acceptance](merge-61-room-handoff-actual-release.md) covers the new immutable image; old receipts keep their original identities. Only RoomsLive production behavior changes, pinning lease eligibility at mount to avoid preview/redirect entry releases. Backend793/793 and native90.76% pass.
+
+Root ordinarily cleaned retired7a under the existing policy, captured nine protected tables and retained reports, then used guarded stop, verified SSH transfer, exact stopped902 policy installation and normal import/activate. All current original rows are exact immediately after activation, before new admin login:17 users,24 sessions,2 administrator/MFA credentials,14 wallets,19 operations and38 ledger entries. The nine retained real game reports preserve event-set SHA `ea29f619a8f188e2c13f18018f7d9fceed5b1ebd4653940cdcfef3a065b240c7` across this deployment. Nonempty private storage, proxy, keys, caps and selection/history were preserved. Fresh schema29 backup03:17:12UTC passed; no restore proof is claimed.
+
+Trusted HTTPS/assets/private-access/isolation checks and normal independent agent password/MFA passed. Normal admin controls opened the unchanged100-entry/15%/300second/max12 policy for the separately authorized run. Collector settings are temporary and will be restored after the window; owner/friends/agent remain protected. **Corrected-target N12/300s/360s/qualified-response/financial/UI/replay acceptance is pending.** The selection remains awaiting_verification/known_good:false, bug61/spec46 stay open and PR60 draft. No operational confirmation, QA readiness, final-main, production/cash or SMTP claim. [Current receipts](staging-target-progress.json) retain all previous failures and the new rollout. Next run the unchanged real target workload and continue investigation on61 if needed.
+
+# Earlier902 stabilization rollout
 
 Source902b5e0, immutable image4f0be627/schema29 (Serpientes0.2.0), was deployed through the independently accepted exact forward route. [Artifact/admission proof](merge-stabilization-actual-release.md) and [current target receipt](staging-target-progress.json) retain full identities. Normal agent MFA closed both platform/Snake gates. No waiting/nonterminal matches, pending operations or held wallets remained. The fresh pre29/schema28 single-latest backup completed at2026-11-05T01:17:42Z (71,774 bytes; dump SHA37be9a053a0fffd69444dc6ffc2d7dc8e055881ed5b8c7af5f7f3a03924b06ea).
 

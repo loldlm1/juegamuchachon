@@ -1,13 +1,13 @@
 {
   "schema": "spec46-staging-progress-v1",
-  "observed_at": "2026-11-05T02:45:46.427257+00:00",
-  "application_source": "902b5e03727bb0234175dc70b6aa96349161af81",
-  "docker_image_id": "sha256:4f0be6277e4f906f8188ffb09d0eb371fd75911b2ff710995d12f311ad0c7705",
+  "observed_at": "2026-11-05T03:32:22.440899+00:00",
+  "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+  "docker_image_id": "sha256:cbea88775163d70e515eede0393be53d678f756ab9f2b39681dbb0f263c8e534",
   "schema_migration_count": 29,
   "release_phase": "awaiting_verification",
   "known_good": false,
   "release_confirmation_performed": false,
-  "required_target_acceptance": "FAILED: original attachment attempts plus distinct90ae admission failure preserved; localRoomLivehandoffrace reproduced/fix in validation; newartifact/preservation/targetproof required",
+  "required_target_acceptance": "PENDING correcteda3 realN12; previous distinct failure receipts retained",
   "target_runs": [
     {
       "run_id": "50b5b124-785a-4ff6-bee6-84346a05a1e1",
@@ -233,9 +233,9 @@
       "private_forensic_sha256": "1e735df9808402f764a7b5db50fe6690a64feec8b0eca6ea502f947b037febb7"
     }
   ],
-  "collector_off": true,
-  "temporary_run_removed": true,
-  "private_config_sha256": "6b658ead15da4fb327cb545cb61f4b5d47a657ccd36c73bb6dd0f9be482e1e0e",
+  "collector_off": false,
+  "temporary_run_removed": false,
+  "private_config_sha256": "123d3e01dd9467152433a219c776815a9f9c03cd33273389f17f1e7bc5d9709d",
   "retained_fixture_gates": "explicit owner-approved twelve synthetic friend players only",
   "internal_fixture_gameplay_closed": true,
   "requested_friend_accounts": {
@@ -311,9 +311,10 @@
     }
   },
   "final_https_and_isolation_verifier": {
-    "private_evidence": "/home/loldlm/.codex/tmp/juegamuchachon-spec46/staging-deploy-20261104/stabilization-902b5e0/initial-verifier.json",
-    "sha256": "1a4ef68a556f27b5691f7761060396d09b68fe6b1358c27fcd705d665721acc2",
-    "application_source": "902b5e03727bb0234175dc70b6aa96349161af81"
+    "private_evidence": "/home/loldlm/.codex/tmp/juegamuchachon-spec46/staging-deploy-20261104/issue61-a3c3afc/trusted-staging-verification.stdout",
+    "sha256": "54cf84da38df77e200d625ba16e1b1b8ff0c6b2b385db0350d8972fa1eeeaec0",
+    "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+    "exit_code": 0
   },
   "friend_readback": {
     "private_evidence": "friend-final-readback.json",
@@ -374,7 +375,7 @@
   "main_merge": false,
   "smtp_enabled": false,
   "broad_tests_or_application_rebuild_for_friend_accounts": false,
-  "limitation": "The reviewed0.2 update is deployed and protected-row/access checks pass. Actual staging attachment cause and unchanged N12 proof remain missing; no managed confirmation or full QA readiness claim.",
+  "limitation": "Corrected a3 is deployed after independent actual preservation/admission acceptance. Protected rows/reports, HTTPS/isolation and normal agent MFA pass. Real corrected-target N12/300s/360s response/financial/UI/replay proof remains pending; no confirmation/readiness/mainmerge claim.",
   "friend_browser_script_sha256": "0248b1918a8b6cca1ddb3259b64c3c1da8dcfe898749a6224f04fd29d1de9ed2",
   "pre_stabilization_target_evidence": {
     "application_source": "7a9642fd0caa9e2b5b0253f0f916e2641621b55a",
@@ -394,7 +395,7 @@
     }
   },
   "game_release": "0.2.0",
-  "ordinary_snake_modes_open": false,
+  "ordinary_snake_modes_open": true,
   "stabilization_rollout": {
     "ok": true,
     "artifact_acceptance": "docs/work/spec46/merge-stabilization-actual-release.md",
@@ -491,7 +492,27 @@
     "nonfinancial_invariants_unchanged": true,
     "limitation": "Controlled raw handshakes pass; actual game attachment cause and target acceptance remain unresolved."
   },
-  "latest_restoration": {
+  "setup_preconditions": [
+    {
+      "run_id": "a26a954f-1e28-47f6-bd2f-919ded44b7af",
+      "status": "FAILED normal_admin_password setup",
+      "elapsed_seconds": 32.164,
+      "cohort_created": false,
+      "match_created": false,
+      "counts_as_game_failure": false
+    }
+  ],
+  "local_diagnosis": {
+    "status": "Reproduced and fixed locally; actualpackagedhandoffPASS; corrected target proof pending",
+    "component": "RoomsLive reservation redirect handoff",
+    "behavior": "Pre-reservation view can adopt newly reserved participation after broadcast; its disconnect before replacement mount immediately releases the seat.",
+    "fix_scope": "Pin connection eligibility to server-read participation present at mount; no extra grace, timeout, authentication or payout change.",
+    "focused_checks": 49,
+    "focused_result": "PASS with established +S4/pool8",
+    "whole_backend": "793/793 PASS,90.76% overall,96.61%RoomsLive; independent49+1 PASS",
+    "required_next": "Unchanged realN12 target acceptance on correcteda3; preserve prior attachment uncertainty."
+  },
+  "previous_restoration": {
     "ok": true,
     "source": "902b5e03727bb0234175dc70b6aa96349161af81",
     "config_sha256": "6b658ead15da4fb327cb545cb61f4b5d47a657ccd36c73bb6dd0f9be482e1e0e",
@@ -508,24 +529,82 @@
     },
     "preserved_friend_fixture_flags": true
   },
-  "setup_preconditions": [
-    {
-      "run_id": "a26a954f-1e28-47f6-bd2f-919ded44b7af",
-      "status": "FAILED normal_admin_password setup",
-      "elapsed_seconds": 32.164,
-      "cohort_created": false,
-      "match_created": false,
-      "counts_as_game_failure": false
-    }
-  ],
-  "local_diagnosis": {
-    "status": "reproduced_locally; target sole-cause not yet established",
-    "component": "RoomsLive reservation redirect handoff",
-    "behavior": "Pre-reservation view can adopt newly reserved participation after broadcast; its disconnect before replacement mount immediately releases the seat.",
-    "fix_scope": "Pin connection eligibility to server-read participation present at mount; no extra grace, timeout, authentication or payout change.",
-    "focused_checks": 49,
-    "focused_result": "PASS with established +S4/pool8",
-    "whole_backend": "793 tests/native coverage running; no result claimed",
-    "required_next": "Independent backend acceptance; newimmutable29 artifact; actual902\u2192new29 preservation/admission and unchanged target N12."
+  "issue61_rollout": {
+    "ok": true,
+    "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+    "artifact_acceptance": "docs/work/spec46/merge-61-room-handoff-actual-release.md",
+    "contract_sha256": "b5852750dcf404c08fd52d2e4fada702fa4e42b5c740edd7a8f8525ed37fd9d5",
+    "ordinary_retired7a_cleanup": true,
+    "exact_stopped_unconfirmed902_forward_route": true,
+    "selection_history_preserved": true,
+    "incident_segments_preserved": 1,
+    "protected_rows": {
+      "ok": true,
+      "source_revision": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+      "all_nine_original_tables_exact": true,
+      "comparison_before_new_admin_login": true,
+      "protected_row_counts": {
+        "users": 17,
+        "matches": 0,
+        "wallets": 14,
+        "users_tokens": 24,
+        "ledger_entries": 38,
+        "admin_credentials": 2,
+        "wallet_operations": 19,
+        "room_participations": 0,
+        "mock_transfer_receipts": 0
+      },
+      "table_checks": {
+        "users": true,
+        "matches": true,
+        "wallets": true,
+        "users_tokens": true,
+        "ledger_entries": true,
+        "admin_credentials": true,
+        "wallet_operations": true,
+        "room_participations": true,
+        "mock_transfer_receipts": true
+      },
+      "before_at": "2026-11-05T03:27:36.746277+00:00",
+      "after_at": "2026-11-05T03:30:34.906170+00:00"
+    },
+    "retained_game_reports": {
+      "ok": true,
+      "current_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+      "retained_event_source": "902b5e03727bb0234175dc70b6aa96349161af81",
+      "observed_at": "2026-11-05T03:30:38.404842+00:00",
+      "no_start_read_uid10002_distribution_none": true,
+      "records": 9,
+      "event_set_sha256": "ea29f619a8f188e2c13f18018f7d9fceed5b1ebd4653940cdcfef3a065b240c7"
+    },
+    "normal_agent_mfa_open": true,
+    "gates": {
+      "competition-enabled": true,
+      "practice-enabled": true,
+      "platform-competition-enabled": true,
+      "platform-practice-enabled": true
+    },
+    "fresh_schema29_backup": {
+      "ok": true,
+      "normal_backup_exit": 0,
+      "created_at": "2026-11-05T03:17:12+00:00",
+      "dump_sha256": "1b03f38981e2ca142dd7ad04ecdf9a22b94052e03f5a0cdd2990b22a7804351e",
+      "archive_bytes": 74389,
+      "schema_count_before_backup": 29,
+      "restore_performed": false,
+      "database_mutated_by_helper": false
+    },
+    "restore_performed": false,
+    "collector_temporary": true,
+    "run_id": "f1dd192b-c74d-420f-a617-8ac549836c2f",
+    "required_target_acceptance": "PENDING"
+  },
+  "pending_target_window": {
+    "run_id": "f1dd192b-c74d-420f-a617-8ac549836c2f",
+    "application_source": "a3c3afc0d47c325880185205b33cde8fa239c73b",
+    "status": "normaladminopenPASS; workloadnotyetstarted",
+    "all_original_limits_retained": true,
+    "supplemental_tcp_observer": false,
+    "accepted_all12_sanitized_cdp_observer": true
   }
 }
