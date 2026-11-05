@@ -29,3 +29,24 @@ This is a canonical seed for specification 64. Only the catalog and its bounded 
 | Handoff/identity skill | Portable routing and full acceptance | Deferred to #74 after relevant approvals. | Not implemented here. |
 
 No deployment, mail delivery, real account verification, chapita mutation, playable arena or new mechanics are executed by the review controls. No expiry or repeated terms prompts are invented. The same single terms decision remains in force; a separate adult declaration is absent by design.
+
+## #67 — room/lobby extension
+
+Implemented by [rooms.html](rooms.html); [ticket evidence](../../docs/work/spec64/issue-67.md). The #65 rows above describe its original slice, not the current completion of every later family.
+
+| Family/state | Trigger and visible feedback | Supported next action / limitation |
+| --- | --- | --- |
+| Room list: available/full/unavailable | Three independent offers; textual occupancy/status plus seat diagram and condition action. | Read each offer; reserve only the available one. Full and unavailable offers explain why, with return to the list. |
+| Before reservation | “Ver condiciones” | Terms/prize schedule precede the separate reservation action;500 available/0 reserved unchanged. |
+| Reserved/waiting | Local reservation example succeeds |400 available/100 reserved; one connected participant; mark/unmark Listo or release. |
+| Ready/countdown | Reviewer picks fixed countdown moment |Two connected participants, 02:35 remaining, own Listo toggle; other participant remains not-ready, so own toggle alone does not start. No timer/server/runtime is invented. |
+| Started/rejoin | Reviewer picks independent started moment |400 available/0 reserved;100 committed once. No exit/release control; rejoin opens the clearly pending competition specimen and explains continuing time. |
+| Cancelled/released | Reviewer picks pre-start cancellation, or participant exits before start |500/0 and explicit cause/success;release without commission, no prize/refund claim. Find another room. |
+| Empty/loading/error | Reviewer selects list fixture |Specific explanation and local consult/show/retry control; fixed loading explicitly has no active request. |
+| Partial/success | Partial choice or local recovery |One known offer remains; textual partial feedback; recovered state has an explicit success notice. |
+| Reservation failure | Reviewer selects known unsuccessful outcome then reserves |Error alert,500/0 unchanged;retry after selecting successful independent outcome. |
+| Long content / narrow / landscape | Reviewer checkbox and viewport |Room and participant names wrap, terms/table stay within page width; native disclosure keeps long payout details readable. |
+| Keyboard/dialog | Skip link; condition/ready/action controls; rejoin dialog |Focus moves to new heading; visible control focus; native dialog supports Escape and restores trigger focus. |
+| Assets/motion/errors | Local bundle loads and reduced motion |Accepted cover/mascot/wordmark/font reused; inline editable seat SVG and numbered participant badges; no request writes, external assets or decorative animation. |
+
+No automatic network progress, server timing, persistence, actual login, reservation, game launch or balance operation is provided. Independent reviewer controls reset only their synthetic fixture. Post-start annulment/refund is explained but not simulated as a participant action; it belongs to actual platform outcomes, not a convenient lobby transition. Full competition destination remains pending #68.

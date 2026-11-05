@@ -30,3 +30,17 @@ Set both `IDENTITY_REVIEW=1` and `BASE_URL`: the flag opts into this separate re
 To rebuild the existing display exports, run `python3 design/identity/tools/export-assets.py`. It uses the retained source files, Python FontTools/Brotli and ImageMagick `convert`; it neither downloads nor generates artwork. Vector masters are copied to their standalone exports, preserving manual source edits. The optional `--refresh-vectors` flag deliberately reconstructs all three vector masters from the editable geometry/lettering recipe in that script; it replaces manual edits and should only be used for a deliberate source revision. Update `assets.json` after changing sources/exports. Those host tools are prerequisites, not repository dependencies. Built-in hosted generation access is separate from cloning this repository, and no API credentials are included or required to review the package.
 
 The catalog uses the selected Culebreo display concept. The running application's Serpientes identifiers, releases, account rules, game mechanics and financial boundaries are unchanged. Gameplay, room/lobby, full account, chapita/ranking screens, final future-game artwork, rendering benchmarks and the portable identity skill belong to later tickets. Actual Opera/physical-tablet evidence is separate from local Chromium rendering.
+
+## #67 — rooms and lobby review
+
+The confirmed-account catalog's **“Ver salas para jugar”** now opens [rooms.html](rooms.html). Signed-out/unverified example accounts retain their access explanation. Directly opening the page selects the clearly identified synthetic confirmed-account fixture; it does not establish a real session or bypass application authorization.
+
+Inspect available/full/unavailable offers, review terms before reserving and exercise the local reserve/ready/release controls. The separate **“Revisar estados”** panel supplies independent waiting/countdown/started/pre-start-cancelled moments, loading/empty/error/partial/recovered lists, a known unsuccessful reservation and long content. Fixed moments do not run a game clock or call a server. Rejoin currently explains that competition presentation is pending #68. The running application and all its routes/financial behavior remain untouched.
+
+Use the same loopback server, with the focused command:
+
+```sh
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_rooms.spec.ts --project=chromium
+```
+
+Set `IDENTITY_ROOMS_EVIDENCE_DIR` to choose a room-specific screenshot/contrast/coverage output directory. Opted-in runs require BASE_URL; normal application-mode runs skip this standalone target. [Room evidence](../../docs/work/spec64/issue-67.md) records actual checks, the arithmetic source verification and browser limitations. [COPY.md](COPY.md), [STATES.md](STATES.md), [GUIDELINES.md](GUIDELINES.md) and [assets.json](assets.json) have labeled #67 extensions; they do not imply completion of the later competition or account families.

@@ -28,3 +28,26 @@ Status: initial catalog copy accepted with #65 on 2026-11-05; later families rem
 | catalog.return | No separate current game-information navigation | “Volver a juegos” / “Volver al juego” | Stable return action from detail/dialog. |
 
 The final rendered catalog is the source for exact visible punctuation and microcopy in this candidate. This table records the traceable editorial decision; follow-up slices append their own context/current/proposed/meaning entries and reconcile any wording changes. Do not infer that account access, room review, ranking, chapita activity or gameplay screen wording is complete because those families are listed here.
+
+## #67 — rooms, conditions and lobby
+
+These proposals are rendered in [rooms.html](rooms.html), using synthetic participants and chapitas only. The existing source is the meaning reference, not an instruction to alter its behavior.
+
+| Context | Current source / meaning | Proposed Spanish | Preserved boundary |
+| --- | --- | --- | --- |
+| Room entry | `rooms_live.ex:320–329`, list occupancy and conditions link | “Escoge tu sala” / “Ver condiciones” | Selecting or reviewing an offer does not reserve a place or entrada. |
+| Offer | `rooms_live.ex:331–361`, terms before admission | “Condiciones de esta sala” / “Primero revisa, después reserva” | Entry, commission, duration, participant bounds, start and connection rules are visible before reserving; the offer's conditions are retained. |
+| Reservation | `rooms_live.ex:411–427`; `Rooms.reserve/3` | “Reservar 100 chapitas y mi plaza” | Separately explains available-to-reserved movement and authorization to commit once when the match begins. No commission at reservation. |
+| Balances | `rooms_live.ex:305–309`; `Rooms.reserve/release/start_locked` | “Disponibles” / “Reservadas” / “Entrada comprometida: 100 chapitas.” | 500/0 before, 400/100 held, 400/0 after start, 500/0 after pre-start release. Committed entrada is outside the available/reserved amounts; it is not credited as a prize. |
+| Availability | Current full/status checks | “Llena · 4 de 4” / “No admite nuevas reservas” | Conditions remain reviewable, but reservation is disabled and another-room navigation is available. |
+| Waiting | `rooms_live.ex:364–385` | “Tu plaza está reservada” / “Falta otra persona conectada…” | One connected example participant is below the minimum of two; Listo does not start it alone. |
+| Ready/countdown | `Rooms.refresh_locked/1`, connected minimum and saved deadline | “Nos estamos preparando” / “Inicio en 02:35” / “Listo puede adelantar el inicio; no autoriza otro cobro.” | Fixed review moment; starts at minimum connected, early if full/all ready; new arrivals do not extend, dropping below minimum resets; ready is not required at deadline. |
+| Disconnect/rejoin | `rooms_live.ex:352–355,387–400` | “La partida ya comenzó” / “Volver a mi partida” | Competitive time continues, entry remains committed, roster has no replacements, rejoin has no second entry. Competition view is explicitly pending #68. |
+| Pre-start exit | `rooms_live.ex:430–437`; `Rooms.release/6` | “Salir y liberar reserva” / “Reserva liberada” | Returns the held 100 to available without commission; distinct from refunding a committed entry or receiving a prize. |
+| Pre-start cancellation | `rooms_live.ex:301–303`; `Rooms.cancel_waiting_locked/1` | “La sala fue cancelada” / “Cancelada antes del inicio” | Explicit pre-start cause and released reservation. No unsupported post-start cancellation control is offered. |
+| Annulling a started match | Glossary / existing room explanation | “Si una partida ya iniciada se anula, se devuelve la entrada comprometida completa, sin comisión.” | Supporting explanation only; there is no participant annul/refund action in this slice. |
+| Loading/empty/error | Bounded synthetic review fixtures | “Buscando sala para ti…” / “Todavía no hay salas” / “No pudimos mostrar las salas” | Fixed loading is labeled; local recovery is available. No unseen request is claimed. |
+| Partial/recovered list | Bounded synthetic review fixtures | “Solo pudimos mostrar parte de las salas…” / “Lista de ejemplo recuperada.” | Known visible offer remains usable; reviewer can consult another complete fixture. |
+| Reservation error | Representative unsuccessful reservation, no hold | “No se completó la reserva…” | Explicitly no place/chapitas held in this fixture, with retry; it does not represent an ambiguous real network timeout as success. |
+
+Exact prize examples use the existing adaptive schedule at entrada100 and commission 15%: two players 120/50 plus 30 commission; three 121/86/48 plus 45; four 122/98/75/45 plus 60. Empty places never fund prizes. Tie and net-benefit explanations retain existing meaning. Account gating in the catalog stays in effect: confirmed example accounts reach room review; signed-out/unverified examples retain the truthful access dialog and browsing/Práctica access rules.

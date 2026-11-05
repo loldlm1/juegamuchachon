@@ -32,6 +32,10 @@ function showPractice() {
 }
 
 function showRooms() {
+  if (accountChoice.value === 'signed-in') {
+    location.href = './rooms.html';
+    return;
+  }
   let copy = 'Elige una sala y revisa sus condiciones antes de reservar. Ver salas no reserva tu lugar ni mueve una entrada.';
   if (accountChoice.value === 'unverified') {
     copy = 'Confirma tu correo para competir y ver salas. Mientras tanto, puedes explorar los juegos y practicar.';
