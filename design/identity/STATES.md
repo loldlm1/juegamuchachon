@@ -103,3 +103,18 @@ Implemented in [competition.html](competition.html); [evidence](../../docs/work/
 | Long content / five viewports | Long owner name wraps upward above head/protection; touch targets, menu heading, labels/focus and alternate layouts remain inspectable. | Synthetic content; real devices/performance remain separately reviewed. |
 | Empty/no participant | Not applicable to an already-started admitted participant's specimen. | Missing last-view data is represented through connecting/unavailable; no empty arena is invented as a live match. |
 | Account/financial operation | Not applicable; existing catalog/room gates and arithmetic retained. | No real session, mutation, reward, rank, storage or payment operation. |
+
+## #73 — rendering lab states
+
+| Trigger/state | Visible feedback and next action | Boundary |
+| --- | --- | --- |
+| Initial loading | “Preparando recursos locales…”; run disabled | Actual local font/head/SVG preparation; no network service. |
+| Ready/no attempts | Quiet fixed scene, workload/backing/quality labels, pending judgment; run | No decorative motion or fabricated timing. |
+| Density/treatment selection | Same seed/counts and pose; explicit reduced/matched quality label | Sparse2/12/2 and crowded12/70/10 art-only fixtures. |
+| Running | Current density/treatment/repeat status; stop enabled, setup locked |30warmup+90measured frames,3repeats, rotated order, bounded18attempts. |
+| Interrupted/partial | Retained completed/partial rows and reason; export or rerun | Reviewer stop, hidden page or changed surface cancels; no successful zero-fill. |
+| Failed attempt | Retained reason/samples; remaining bounded protocol or export |8s deadline or drawing exception is not discarded. |
+| Complete |18attempts, distributions and cautious judgment; export/rerun | Local observations only; no automatic target-performance approval. |
+| Resource error | Specific preparation error, reload to retry | Run stays unavailable; no fake success. |
+
+Permission/account state is inapplicable: this review page has no account or external operation. Actual hardware/browser targets and new-game mechanics remain outside this scene.

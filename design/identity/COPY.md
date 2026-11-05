@@ -105,3 +105,14 @@ Rendered in [competition.html](competition.html), using fixed synthetic moments.
 | competition.ended | ADR0002 finite match, ADR0005 durable final result/settlement | “El tiempo llegó a cero” / “312 puntos” / “Ver estado del resultado” | End-of-clock is distinct from confirmed result/positions/prizes/settlement. No authoritative outcome, wallet credit or ranking write. |
 | competition.result-pending | #69 destination not yet delivered | “Resultado por confirmar” / “No hay premio ni saldo confirmado en esta muestra.” | Real same-page transition is bounded pending feedback, not a fake completed result or 404. Final #74 handoff reconciles the eventual link. |
 | competition.dismiss | Existing native panel close convention, prior #66 correction | Escape / “Volver a la escena” | Closes presentation only; does not erase terminal state, retry, reset last points/effect or pause competition. |
+
+## #73 — reviewer-only rendering copy
+
+| Context | Wording | Preserved boundary |
+| --- | --- | --- |
+| Entry | “Abrir laboratorio de dibujo” / “REVISIÓN LOCAL · SOLO ARTE” | Reviewer tool outside player controls; no playable game. |
+| Baseline | “Geometría actual aproximada · detalle reducido” | Approximation with lower detail, never unchanged whole-game or quality-equivalent baseline. |
+| Matched pair | “Arte propuesto · trazos repetidos” / “Arte propuesto · detalle en caché” | Same visual source/detail; cache filtering can differ at edges. |
+| Actions | “Ejecutar comparación” / “Detener y conservar” / “Guardar resultados JSON” | Explicit local sampling, bounded buffer and intentional export. No automatic gameplay or telemetry. |
+| Metrics | “CPU”, “Intervalo rAF”, “Dibujos/s” with on-page definitions | CPU call duration and callback cadence, not finished GPU presentation or network/input latency. |
+| Targets | “Dispositivos pendientes” | Physical SM-T725 Chrome and unidentified phone require their own observations. |
