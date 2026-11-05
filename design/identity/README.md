@@ -30,3 +30,19 @@ Set both `IDENTITY_REVIEW=1` and `BASE_URL`: the flag opts into this separate re
 To rebuild the existing display exports, run `python3 design/identity/tools/export-assets.py`. It uses the retained source files, Python FontTools/Brotli and ImageMagick `convert`; it neither downloads nor generates artwork. Vector masters are copied to their standalone exports, preserving manual source edits. The optional `--refresh-vectors` flag deliberately reconstructs all three vector masters from the editable geometry/lettering recipe in that script; it replaces manual edits and should only be used for a deliberate source revision. Update `assets.json` after changing sources/exports. Those host tools are prerequisites, not repository dependencies. Built-in hosted generation access is separate from cloning this repository, and no API credentials are included or required to review the package.
 
 The catalog uses the selected Culebreo display concept. The running application's Serpientes identifiers, releases, account rules, game mechanics and financial boundaries are unchanged. Gameplay, room/lobby, full account, chapita/ranking screens, final future-game artwork, rendering benchmarks and the portable identity skill belong to later tickets. Actual Opera/physical-tablet evidence is separate from local Chromium rendering.
+
+## Ticket #72 — future-game catalog proposals
+
+Corredera and Pinta la Zona now have separate detailed, text-free covers and editable title sources in the local catalog. Open `#corredera` or `#pinta-la-zona`, or use each card's “Ver propuesta” link. Both remain visibly “En proyecto” / “Aún no disponible”; “Ver Culebreo” opens existing information. No game, map, movement, avatar, tools, capacity, payout or release is defined by the art. These new samples await owner review; the accepted #65 baseline remains accepted.
+
+[Future-game proof](future-catalog-proof.html) shows large/small artwork and titles. [#72 evidence](../../docs/work/spec64/issue-72.md) records actual browser/TDD/coverage/exports and review limits. The canonical [guide](GUIDELINES.md), [copy](COPY.md), [states](STATES.md), [inventory](assets.json) and [provenance/prompts](PROVENANCE.md) contain clearly labeled #72 additions.
+
+Rebuild only these assets with `python3 design/identity/tools/export-future-catalog.py`. It uses the existing host FontTools/ImageMagick and retained font, preserves raster masters and manual SVG source edits, and requires no new dependency or generation access. `--refresh-titles` deliberately rebuilds title sources from the recipe. Both titles have live text sources plus real per-glyph paths; neither is a bitmap wrapped in SVG. Review needs no hosted tool, API credential or CDN.
+
+With a local static server running, the additional opt-in checks use the existing pinned dependencies:
+
+```sh
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_future_catalog.spec.ts --project=chromium --output=tmp/spec64-72-results
+```
+
+Without `IDENTITY_REVIEW=1` these nine future-catalog checks skip; opted-in missing `BASE_URL` fails explicitly. Existing catalog checks remain applicable. No running Phoenix application or database is exercised.

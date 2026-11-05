@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "ticket": 65,
-  "status": "initial-baseline-owner-accepted",
+  "status": "mixed-approval-see-per-asset-status-and-execution-record",
   "assetRoot": "design/identity",
   "generatedOn": "2026-11-05",
   "sourcePolicy": "Detailed raster masters are distinct from optimized exports. SVG paths/shapes are editable vectors; live-text source requires bundled Montserrat installed. Runtime assets are all local.",
@@ -262,6 +262,198 @@
       "source": null,
       "provenance": "Local factual provenance record",
       "approval": "reference-or-third-party-source-not-artwork-approval"
+    },
+    {
+      "path": "masters/corredera-cover-master-v1.png",
+      "ticket": 72,
+      "role": "raster-master",
+      "purpose": "Corredera: Native generated text-free opaque concept illustration master",
+      "format": "PNG",
+      "bytes": 1827714,
+      "sha256": "fcd177144b8c7f676070e9a8b83c1fdcf900efa0110c7f082d508d7b85b5537c",
+      "source": null,
+      "provenance": "Native image_gen__imagegen; owner boards visually consulted, not attached to these calls",
+      "approval": "pending-owner-review-concept-only",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alpha": "opaque; no cutout/transparency intended"
+    },
+    {
+      "path": "exports/corredera-cover.webp",
+      "ticket": 72,
+      "role": "display-export",
+      "purpose": "Corredera: Large cover at up to560CSSpx/2×",
+      "format": "WEBP",
+      "bytes": 63762,
+      "sha256": "ebd576fa5b178c4b3e4b7a8b5f157da889b2cdc8906b2e050d233aff8a2f93d9",
+      "source": "masters/corredera-cover-master-v1.png",
+      "provenance": "Native image_gen__imagegen; owner boards visually consulted, not attached to these calls",
+      "approval": "pending-owner-review-concept-only",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGB",
+      "alpha": "opaque; no cutout/transparency intended"
+    },
+    {
+      "path": "exports/corredera-cover-small.webp",
+      "ticket": 72,
+      "role": "display-export",
+      "purpose": "Corredera: Small cover at up to320CSSpx/2×",
+      "format": "WEBP",
+      "bytes": 28078,
+      "sha256": "301b94b19109fafec3eb755d99611212f2de2834ad629a02ad7675f96520f1b8",
+      "source": "masters/corredera-cover-master-v1.png",
+      "provenance": "Native image_gen__imagegen; owner boards visually consulted, not attached to these calls",
+      "approval": "pending-owner-review-concept-only",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "width": 640,
+      "height": 360,
+      "mode": "RGB",
+      "alpha": "opaque; no cutout/transparency intended"
+    },
+    {
+      "path": "masters/corredera-title-text.svg",
+      "ticket": 72,
+      "role": "live-text-vector-source",
+      "purpose": "Corredera: Live editable exact title; install retained Montserrat before editing",
+      "format": "SVG",
+      "bytes": 493,
+      "sha256": "77b529c3e60ee075e13505c02586467bb816e3779143b972da5f18a1acc8b3b6",
+      "source": "fonts/Montserrat-wght.ttf",
+      "provenance": "Original local geometry and retained Montserrat Black900; no raster wrapper",
+      "approval": "pending-owner-review-concept-only",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "viewBox": "0 0 490 132",
+      "exactTitle": "Corredera"
+    },
+    {
+      "path": "masters/corredera-title-outlined.svg",
+      "ticket": 72,
+      "role": "editable-vector-source",
+      "purpose": "Corredera: Editable per-glyph path title with separate simple underline path",
+      "format": "SVG",
+      "bytes": 4588,
+      "sha256": "f25c54b8c739c025e925d1b42517b354b75efff338fd9999ab8d7331d4e8a570",
+      "source": "masters/corredera-title-text.svg",
+      "provenance": "Original local geometry and retained Montserrat Black900; no raster wrapper",
+      "approval": "pending-owner-review-concept-only",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "viewBox": "0 0 490 132",
+      "exactTitle": "Corredera"
+    },
+    {
+      "path": "exports/corredera-title.svg",
+      "ticket": 72,
+      "role": "display-export",
+      "purpose": "Corredera: Self-contained outlined title; no runtime font inside SVG",
+      "format": "SVG",
+      "bytes": 4588,
+      "sha256": "f25c54b8c739c025e925d1b42517b354b75efff338fd9999ab8d7331d4e8a570",
+      "source": "masters/corredera-title-outlined.svg",
+      "provenance": "Original local geometry and retained Montserrat Black900; no raster wrapper",
+      "approval": "pending-owner-review-concept-only",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "viewBox": "0 0 490 132",
+      "exactTitle": "Corredera"
+    },
+    {
+      "path": "masters/pinta-la-zona-cover-master-v1.png",
+      "ticket": 72,
+      "role": "raster-master",
+      "purpose": "Pinta la Zona: Native generated text-free opaque concept illustration master",
+      "format": "PNG",
+      "bytes": 2133790,
+      "sha256": "88a6fe3abeeef7444c8bfce27627a1ed9096d726c88b6c68c118f5c69f24a6a9",
+      "source": null,
+      "provenance": "Native image_gen__imagegen; owner boards visually consulted, not attached to these calls",
+      "approval": "pending-owner-review-concept-only",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alpha": "opaque; no cutout/transparency intended"
+    },
+    {
+      "path": "exports/pinta-la-zona-cover.webp",
+      "ticket": 72,
+      "role": "display-export",
+      "purpose": "Pinta la Zona: Large cover at up to560CSSpx/2×",
+      "format": "WEBP",
+      "bytes": 95342,
+      "sha256": "48e922dce4db8d6d3e38344c9c977bdfc27e9e1e23934de82d5aadc466c9bf4e",
+      "source": "masters/pinta-la-zona-cover-master-v1.png",
+      "provenance": "Native image_gen__imagegen; owner boards visually consulted, not attached to these calls",
+      "approval": "pending-owner-review-concept-only",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGB",
+      "alpha": "opaque; no cutout/transparency intended"
+    },
+    {
+      "path": "exports/pinta-la-zona-cover-small.webp",
+      "ticket": 72,
+      "role": "display-export",
+      "purpose": "Pinta la Zona: Small cover at up to320CSSpx/2×",
+      "format": "WEBP",
+      "bytes": 36866,
+      "sha256": "9f1a738864b058f33cc174ccde521d05de0aa48f77c8d5b324734c6551ce3228",
+      "source": "masters/pinta-la-zona-cover-master-v1.png",
+      "provenance": "Native image_gen__imagegen; owner boards visually consulted, not attached to these calls",
+      "approval": "pending-owner-review-concept-only",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "width": 640,
+      "height": 360,
+      "mode": "RGB",
+      "alpha": "opaque; no cutout/transparency intended"
+    },
+    {
+      "path": "masters/pinta-la-zona-title-text.svg",
+      "ticket": 72,
+      "role": "live-text-vector-source",
+      "purpose": "Pinta la Zona: Live editable exact title; install retained Montserrat before editing",
+      "format": "SVG",
+      "bytes": 507,
+      "sha256": "92254c36d67dbb5d928c273e074a8381a254cb16f044e5c35ffc7269a41c1942",
+      "source": "fonts/Montserrat-wght.ttf",
+      "provenance": "Original local geometry and retained Montserrat Black900; no raster wrapper",
+      "approval": "pending-owner-review-concept-only",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "viewBox": "0 0 627 132",
+      "exactTitle": "Pinta la Zona"
+    },
+    {
+      "path": "masters/pinta-la-zona-title-outlined.svg",
+      "ticket": 72,
+      "role": "editable-vector-source",
+      "purpose": "Pinta la Zona: Editable per-glyph path title with separate simple underline path",
+      "format": "SVG",
+      "bytes": 4680,
+      "sha256": "36fc7bee700216733f7e78d5d61d90bcfed5a7b0b959f4b035abfb8e52bff70c",
+      "source": "masters/pinta-la-zona-title-text.svg",
+      "provenance": "Original local geometry and retained Montserrat Black900; no raster wrapper",
+      "approval": "pending-owner-review-concept-only",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "viewBox": "0 0 627 132",
+      "exactTitle": "Pinta la Zona"
+    },
+    {
+      "path": "exports/pinta-la-zona-title.svg",
+      "ticket": 72,
+      "role": "display-export",
+      "purpose": "Pinta la Zona: Self-contained outlined title; no runtime font inside SVG",
+      "format": "SVG",
+      "bytes": 4680,
+      "sha256": "36fc7bee700216733f7e78d5d61d90bcfed5a7b0b959f4b035abfb8e52bff70c",
+      "source": "masters/pinta-la-zona-title-outlined.svg",
+      "provenance": "Original local geometry and retained Montserrat Black900; no raster wrapper",
+      "approval": "pending-owner-review-concept-only",
+      "approvalEvidence": "../../docs/work/spec-64.md",
+      "viewBox": "0 0 627 132",
+      "exactTitle": "Pinta la Zona"
     }
   ],
   "deferredAssets": [
@@ -269,13 +461,6 @@
       "ticket": 66,
       "roles": [
         "Culebreo game heads/bodies/food/controls/states"
-      ]
-    },
-    {
-      "ticket": 72,
-      "roles": [
-        "Corredera final catalog art",
-        "Pinta la Zona final catalog art"
       ]
     },
     {
@@ -287,5 +472,15 @@
     }
   ],
   "regeneration": "python3 design/identity/tools/export-assets.py; update this measured inventory after deliberate source/export changes",
-  "approvalEvidence": "../../docs/work/spec-64.md"
+  "approvalEvidence": "../../docs/work/spec-64.md",
+  "futureCatalog72": {
+    "status": "local-review-candidate-owner-review-pending",
+    "scope": "Illustrative unavailable catalog proposals only; no mechanics, maps, avatars or availability/release claims",
+    "provenance": "PROVENANCE.md#ticket-72--future-game-catalog-concepts",
+    "exportRecipe": "python3 design/identity/tools/export-future-catalog.py",
+    "proof": "future-catalog-proof.html",
+    "tickets": [
+      72
+    ]
+  }
 }

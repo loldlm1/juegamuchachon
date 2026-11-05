@@ -29,3 +29,17 @@ This is a canonical seed for specification 64. Only the catalog and its bounded 
 | Handoff/identity skill | Portable routing and full acceptance | Deferred to #74 after relevant approvals. | Not implemented here. |
 
 No deployment, mail delivery, real account verification, chapita mutation, playable arena or new mechanics are executed by the review controls. No expiry or repeated terms prompts are invented. The same single terms decision remains in force; a separate adult declaration is absent by design.
+
+## Ticket #72 — future-game catalog destinations
+
+| Family | State / trigger | Visible feedback and safe next action | #72 evidence |
+| --- | --- | --- | --- |
+| Future concept/catalog | Available or partial catalog | Two distinct covers/title treatments; “En proyecto”, disabled “Aún no disponible”, enabled “Ver propuesta”. | Browser navigation and five viewport captures. |
+| Future concept/detail | Open card, direct `#corredera` / `#pinta-la-zona`, browser back/forward | Named focusable heading, genre, same cover, explicit unavailable status and illustrative-proposal caveat. Return to games or “Ver Culebreo” information. | Both direct routes, history and next action exercised. |
+| Future concept/permission | Signed out, confirmed or unverified synthetic account | Proposal remains browsable/unavailable regardless of account; no fake login, notification or registration action. | All three account fixtures exercised. |
+| Future concept/unavailable | Catalog reviewer chooses unavailable | Both remain in project; detail next action explicitly says Culebreo also unavailable. Information link remains honest. | Browser exercised, no mode action added. |
+| Future concept/empty | Catalog reviewer chooses empty | Existing empty message/recovery restores the catalog and proposal links. | Browser exercised; no new network state. |
+| Future concept/long | Reviewer text checkbox | Longer genre-specific proposals wrap within the same card/detail hierarchy. | Five target viewport captures; no horizontal overflow. |
+| Future concept/assets | Large1120px and small640px exports, title vectors | Text-free opaque masters/export crops with visible faces, separate exact title layers. | Local decode/network checks, proof sheet, actual rendered review. |
+
+The #65 deferred future-game row is historical. #72 delivers these bounded catalog concepts, not either game. Dedicated future-game loading/error/success/registration states do not apply: opening a proposal is immediate in-document information, with no download operation, submission, queue or match. Existing catalog empty/error/fixed-loading/recovery states remain unchanged. Shared shell/account/game tests retain their own scope; full-game/device acceptance remains outstanding.

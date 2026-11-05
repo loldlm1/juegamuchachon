@@ -81,12 +81,49 @@ function renderCatalog() {
     : state === 'success' ? '✓ Listo, ya puedes volver a explorar los juegos.' : 'ⓘ Culebreo no está disponible por ahora. Te esperamos de vuelta.';
 }
 
+const futureConcepts = {
+  corredera: {
+    title: 'Corredera', genre: 'Carreras de obstáculos',
+    short: 'Una propuesta con ganas de carrera. Todavía estamos dándole forma.',
+    long: 'Una propuesta de carreras de obstáculos con energía para compartir. La estamos pensando con calma; por ahora puedes conocer su ilustración y volver a los juegos disponibles.',
+    alt: 'Personaje coral y dorado entre formas azules: ilustración conceptual de Corredera',
+  },
+  'pinta-la-zona': {
+    title: 'Pinta la Zona', genre: 'Captura de territorio',
+    short: 'Una propuesta para darle color al encuentro. Por ahora, sigue en proyecto.',
+    long: 'Una propuesta de captura de territorio para darle color al encuentro. La estamos pensando con calma; por ahora puedes conocer su ilustración y volver a los juegos disponibles.',
+    alt: 'Personaje turquesa entre regiones abstractas de colores: ilustración conceptual de Pinta la Zona',
+  },
+};
+
+function renderFutureConcept() {
+  document.querySelectorAll('[data-future-description]').forEach(element => {
+    const concept = futureConcepts[element.dataset.futureDescription];
+    element.textContent = longChoice.checked ? concept.long : concept.short;
+  });
+  const key = location.hash.slice(1);
+  const concept = Object.hasOwn(futureConcepts, key) ? futureConcepts[key] : null;
+  if (!concept) return false;
+  byId('future-detail-title').textContent = concept.title;
+  byId('future-genre').textContent = concept.genre;
+  byId('future-description').textContent = longChoice.checked ? concept.long : concept.short;
+  byId('future-cover').src = `./exports/${key}-cover.webp`;
+  byId('future-cover-small').srcset = `./exports/${key}-cover-small.webp`;
+  byId('future-cover').alt = concept.alt;
+  byId('future-next-copy').textContent = catalogChoice.value === 'unavailable'
+    ? 'Culebreo tampoco está disponible por ahora. Puedes conocerlo y volver más adelante.'
+    : 'Mientras esta idea toma forma, puedes conocer Culebreo y sus opciones.';
+  return concept;
+}
+
 function showView() {
   const detail = location.hash === '#culebreo';
-  byId('catalog-view').hidden = detail;
+  const future = renderFutureConcept();
+  byId('catalog-view').hidden = detail || Boolean(future);
   byId('game-view').hidden = !detail;
-  document.title = detail ? 'Culebreo · Juegamuchachón' : 'Juegamuchachón · Juegos';
-  (detail ? byId('detail-title') : byId('main')).focus({ preventScroll: true });
+  byId('future-view').hidden = !future;
+  document.title = detail ? 'Culebreo · Juegamuchachón' : future ? `${future.title} · Juegamuchachón` : 'Juegamuchachón · Juegos';
+  (detail ? byId('detail-title') : future ? byId('future-detail-title') : byId('main')).focus({ preventScroll: !future });
 }
 
 document.querySelector('.skip-link').addEventListener('click', event => {
@@ -94,6 +131,8 @@ document.querySelector('.skip-link').addEventListener('click', event => {
   byId('main').focus();
 });
 byId('view-game').addEventListener('click', () => { location.hash = 'culebreo'; });
+function returnFromFutureConcept() { location.hash = 'juegos'; }
+byId('future-back').addEventListener('click', returnFromFutureConcept);
 byId('back-to-games').addEventListener('click', () => { location.hash = 'juegos'; });
 byId('catalog-recovery').addEventListener('click', () => {
   catalogChoice.value = catalogChoice.value === 'error' ? 'success' : 'available';
@@ -103,7 +142,9 @@ byId('catalog-recovery').addEventListener('click', () => {
 byId('dialog-close').addEventListener('click', () => dialog.close());
 accountChoice.addEventListener('change', renderAccount);
 catalogChoice.addEventListener('change', renderCatalog);
+catalogChoice.addEventListener('change', renderFutureConcept);
 longChoice.addEventListener('change', renderAccount);
+longChoice.addEventListener('change', renderFutureConcept);
 window.addEventListener('hashchange', showView);
 document.querySelectorAll('[data-action]').forEach(button => {
   button.addEventListener('click', () => {
@@ -117,4 +158,4 @@ document.querySelectorAll('[data-action]').forEach(button => {
 renderAccount();
 renderCatalog();
 // Keep the skip link first in the initial keyboard order.
-if (location.hash === '#culebreo') showView();
+if (location.hash === '#culebreo' || Object.hasOwn(futureConcepts, location.hash.slice(1))) showView();

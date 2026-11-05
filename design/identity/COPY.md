@@ -28,3 +28,18 @@ Status: initial catalog copy accepted with #65 on 2026-11-05; later families rem
 | catalog.return | No separate current game-information navigation | “Volver a juegos” / “Volver al juego” | Stable return action from detail/dialog. |
 
 The final rendered catalog is the source for exact visible punctuation and microcopy in this candidate. This table records the traceable editorial decision; follow-up slices append their own context/current/proposed/meaning entries and reconcile any wording changes. Do not infer that account access, room review, ranking, chapita activity or gameplay screen wording is complete because those families are listed here.
+
+## Ticket #72 — future-game concepts
+
+| ID / context | Current source / text | Proposed wording | Preserved meaning |
+| --- | --- | --- | --- |
+| future.corredera.summary | #65 provisional named card: “La próxima carrera todavía se está cocinando.” | “Una propuesta con ganas de carrera. Todavía estamos dándole forma.” | Obstacle-race proposal only; no playable release, course, movement or ability promised. |
+| future.pinta.summary | #65 provisional named card: “Una nueva forma de dejar tu huella. Más adelante.” | “Una propuesta para darle color al encuentro. Por ahora, sigue en proyecto.” | Territory-capture proposal only; no map, tools or mechanics promised. |
+| future.open | #65 had disabled unavailable cards only | “Ver propuesta” / accessible “Ver propuesta de Corredera” or “Ver propuesta de Pinta la Zona” | Opens concept information locally, never starts/queues/signs up for a game. |
+| future.status | #65 “En proyecto” and “Aún no disponible” | Same card status; detail: “Aún no disponible. Esta propuesta todavía se está preparando.” | Unavailability persists across account, catalog and route states. Icon plus text avoids color-only meaning. |
+| future.art.help | No final future-art context in #65 | “Esta es una ilustración de la propuesta. Los detalles del juego quedan por definir.” | Cover characters and shapes are conceptual identity, not approved gameplay/avatar/map choices. |
+| future.next | No future concept destination in #65 | “Mientras esta idea toma forma, puedes conocer Culebreo y sus opciones.” / “Ver Culebreo” | Existing available game information is the warm next step; does not start play or reserve an entrada. |
+| future.next.unavailable | Synthetic catalog-unavailable fixture | “Culebreo tampoco está disponible por ahora. Puedes conocerlo y volver más adelante.” | Does not claim playability when the current fixture says no games are available. |
+| future.long | Reviewer-only text stress, no current application counterpart | “La estamos pensando con calma; por ahora puedes conocer su ilustración y volver a los juegos disponibles.” after the genre-specific proposal sentence | Longer wrapping stress without added rules, date, capacity or reward. |
+
+Exact titles/accents remain **Juegamuchachón**, **Corredera** and **Pinta la Zona**. These expressions do not rename runtime identifiers/releases or change either proposal's mechanics. The full exact copy is in the local HTML/JavaScript specimen; the table records meaning and editorial traceability.
