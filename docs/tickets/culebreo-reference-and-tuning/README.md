@@ -1,6 +1,6 @@
 # Culebreo research/documentation tickets
 
-Status: **owner-approved tickets published; primary and independent verification passed** under explicitly selected `mattpocock-skills:to-tickets`. Source: [specification #76](https://github.com/loldlm1/juegamuchachon/issues/76) and its [local mirror](../../specs/culebreo-reference-and-tuning.md). All five issues are native sub-issues with `ready-for-agent`; only the approved four blocking relationships were added. The parent title, body, state, labels and comments are unchanged. Execution is not selected.
+Status: **owner-approved tickets published; documentation execution subsequently selected**. Publication under `mattpocock-skills:to-tickets` passed primary and independent verification. Source: [specification #76](https://github.com/loldlm1/juegamuchachon/issues/76) and its [local mirror](../../specs/culebreo-reference-and-tuning.md). All five issues are native sub-issues with `ready-for-agent`; the parent content/state was preserved at publication. Follow the [execution record](../../work/spec-76.md) for the newly selected integration and validation state.
 
 The Q10-accepted package and its source snapshots already exist. Each ticket reconciles and verifies one complete reader outcome; unchanged accepted artifacts may satisfy its criteria without another research/artwork assignment. These are documentation slices, so no schema/API/UI implementation layers or application prefactor are introduced.
 
@@ -42,4 +42,4 @@ Published one native sub-issue per ticket under #76, all OPEN, unassigned and la
 
 Independent read-only publication audit passed with no blockers. Local source bodies retain their exact approved hashes; the manifest and publication evidence record the actual GitHub result. Files remain local and uncommitted.
 
-The startable frontier is #77–#80. #81 waits for all four to complete. Publication does not execute or close any ticket, close the parent, commit/push files or select deployment. A later explicit execution request is the next stage; no watcher is running.
+At publication the startable frontier was #77–#80, with #81 waiting for all four. The owner then explicitly selected `mattpocock-skills:implement-spec`. The installed hybrid contract authorizes scoped task commits, integration, issue progress, task pushes and one PR; application changes, final target merge, release and deployment remain outside the grant. Ticket/parent closure follows the eventual authorized PR merge, not local completion. No watcher is running.

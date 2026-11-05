@@ -8,7 +8,7 @@
     "owner_response": "Looks perfect!",
     "scope": "Publish the five approved documentation tickets as native sub-issues of #76, with ready-for-agent and the approved native blocking edges. No execution selected."
   },
-  "execution_selected": false,
+  "execution_selected": true,
   "base_branch": "main",
   "observed_head": "37b79f005547bb4852176cfb1f9a0a2ffeb03d07",
   "source_specification": "../../specs/culebreo-reference-and-tuning.md",
@@ -263,5 +263,7 @@
     }
   ],
   "publication_verification": "publication-verification.json",
-  "independent_verification": "passed"
+  "independent_verification": "passed",
+  "execution_record": "../../work/spec-76.md",
+  "execution_authorization": "Owner explicitly selected mattpocock-skills:implement-spec after approved ticket publication; installed hybrid routine Git/PR authorization applies. No app implementation, final target merge, release or deployment selected."
 }
