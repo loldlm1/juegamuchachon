@@ -137,3 +137,22 @@ Permission/account state is inapplicable: this review page has no account or ext
 | Long content / prose | Source-valid large financial example, wrapping names and explanatory paragraphs | Keyboard disclosure and vertical reading; no new terms/consent policy. |
 
 All states use local assets and are independently reviewable without competition, application, database, accounts or balance mutations. The [#69 record](../../docs/work/spec64/issue-69.md) distinguishes browser assertions, actual screenshot inspection and remaining target evidence.
+## #70 — account family
+
+The earlier deferred Account row is historical. [account.html](account.html) supplies seven local families with one shared shell/form/notice treatment; [browser target](../../test/e2e/identity_account.spec.ts) exercises their behavior. Query values are allowlisted fixture selectors, never authentication. No storage, account, mail or deployed service is used.
+
+“Validar campos” validates retained inputs from either the reviewer control or a direct `state=invalid` URL. Valid data returns to ready without a false summary; invalid data receives indicated associated errors. Initial invalid specimens therefore never claim fields need attention without identifying those fields. Login/lookup identifiers use the source's 160 UTF-8-byte ceiling; registration/email changes retain their distinct 160-grapheme limit. Confirming an email change updates the sample's verified destination.
+
+| Family | Applicable variants | Behavior / boundary |
+| --- | --- | --- |
+| Catalog account | Signed-out entry; verified/unverified profile; long name | Full-name native dialog retained; actual access/settings links added. Practice/rooms/future-game paths remain. |
+| Login | Ready, invalid, fixed submitting, generic failure, confirmed sample | Retains identifier. No verification prerequisite or mail action. Confirmation sample creates no session. |
+| Registration | Ready, invalid, fixed submitting, requested sample, delivery failure | One terms checkbox.3–20 ASCII username; new password12–72 graphemes/max72bytes/NUL excluded. Email@, no whitespace/comma/semicolon/NUL, max160. No availability/registration API. |
+| Verification/resend | Ready/public request, invalid, fixed submitting, generic requested, failure, expired/invalid/used, valid-link confirmation, confirmed sample | Seven-day single-use meaning; deliberate resend and prior-link preservation. Confirmation never signs in/resets. Verified status survives link expiry/mail outage. Unverified browsing/Práctica remain. |
+| Recovery | Ready, invalid, fixed submitting, generic request, failure | Previously verified address only.15-minute single-use link, generic response, one-minute/hour/day sending limits. No inbox/account discovery. |
+| Reset | Ready, invalid/mismatch, fixed submitting, expired/invalid/used/wrong-session, saved sample | New password rules. Old sessions close; normal login next. Expired view hides form/offers recovery. |
+| Settings | Current immutable name/email, verified/unverified, older accepted terms, errors, fixed submitting, email pending/confirm, password saved, failure, recent-access required | Old email stays until explicit confirmation. Actual accepted metadata differs from latest; no repeat consent. Long name/email stress wraps. |
+| Incomplete username | Ready, invalid, fixed submitting, saved sample | Only name is completed; no consent/adult checkbox. Long stress labels remain invalid as new names. |
+| Terms dialog | Open, heading focus, keyboard/Escape, touch close | Scrollable native modal in short landscape; focus returns to trigger. Existing terms paraphrased, no new policy. |
+
+Empty lists, live sessions, true mail/availability, real verification/reset tokens, MFA and request timing are outside this seam. Five sizes and touch contexts supply local layout evidence, not physical-device acceptance. No state depends on motion or color alone.

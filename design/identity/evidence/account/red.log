@@ -1,0 +1,44 @@
+
+> test:e2e
+> playwright test test/e2e/identity_account.spec.ts --project=chromium --timeout=15000 --output=tmp/spec64-70-red-output
+
+
+Running 1 test using 1 worker
+
+(node:2697320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [chromium] › test/e2e/identity_account.spec.ts:11:5 › catalog account action reaches the local login specimen and keeps profile information (5.0s)
+
+
+  1) [chromium] › test/e2e/identity_account.spec.ts:11:5 › catalog account action reaches the local login specimen and keeps profile information
+
+    TimeoutError: locator.click: Timeout 3000ms exceeded.
+    Call log:
+      - waiting for getByRole('link', { name: 'Explorar acceso', exact: true })
+
+
+      13 |   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+      14 |   await expect(page.getByRole('dialog')).toContainText('Inicia sesión para competir');
+    > 15 |   await page.getByRole('link', { name: 'Explorar acceso', exact: true }).click({ timeout: 3000 });
+         |                                                                          ^
+      16 |   await expect(page.getByRole('heading', { name: 'Qué bueno verte de vuelta', exact: true })).toBeVisible();
+      17 | });
+      18 |
+        at /home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec64-70-account/test/e2e/identity_account.spec.ts:15:74
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    tmp/spec64-70-red-output/identity_account-catalog-a-69115-d-keeps-profile-information-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tmp/spec64-70-red-output/identity_account-catalog-a-69115-d-keeps-profile-information-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    tmp/spec64-70-red-output/identity_account-catalog-a-69115-d-keeps-profile-information-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace tmp/spec64-70-red-output/identity_account-catalog-a-69115-d-keeps-profile-information-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › test/e2e/identity_account.spec.ts:11:5 › catalog account action reaches the local login specimen and keeps profile information

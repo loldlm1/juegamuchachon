@@ -1,0 +1,172 @@
+{
+  "ticket": 70,
+  "reviewBaseline": "5dd1a6a0cfeb3efeb1784bfbbf9417a3796f0d00",
+  "workerStartedAt": "14554a7f3ee88272cc380c7396e861416f29b427",
+  "reconciledIntegration": "d28929767a119b4e3417af02aa19fc820c04268c",
+  "environment": {
+    "node": "24.16.0",
+    "npm": "11.13.0",
+    "playwright": "1.64.1",
+    "chromiumHeadlessShell": "156.0.8078.4",
+    "server": "owned loopback4197 static server; closed after each finite run"
+  },
+  "red": {
+    "exit": 1,
+    "elapsed": 12.276881694793701,
+    "utc": "2026-11-05T16:29:16Z",
+    "behavior": "Existing200catalog -> Entrar dialog -> intended missing Explorar acceso link",
+    "failure": "locator.click timeout3000ms; no404/setup failure"
+  },
+  "reviewRed": {
+    "command": [
+      "npm",
+      "run",
+      "test:e2e",
+      "--",
+      "test/e2e/identity_account.spec.ts",
+      "--grep",
+      "review validation|explicit new-email|login identifier enforces|registration email uses",
+      "--project=chromium",
+      "--timeout=60000",
+      "--output=tmp/spec64-70-review-red-output"
+    ],
+    "exit": 1,
+    "elapsed": 49.34487533569336,
+    "utc": "2026-11-05T16:47:20Z"
+  },
+  "reviewGreen": {
+    "command": [
+      "npm",
+      "run",
+      "test:e2e",
+      "--",
+      "test/e2e/identity_account.spec.ts",
+      "--grep",
+      "review validation|explicit new-email|login identifier enforces|registration email uses",
+      "--project=chromium",
+      "--timeout=60000",
+      "--output=tmp/spec64-70-review-green-output"
+    ],
+    "exit": 0,
+    "elapsed": 13.875454664230347,
+    "utc": "2026-11-05T16:47:55Z"
+  },
+  "directInvalidUrlRed": {
+    "command": [
+      "npm",
+      "run",
+      "test:e2e",
+      "--",
+      "test/e2e/identity_account.spec.ts",
+      "--grep",
+      "review validation",
+      "--project=chromium",
+      "--timeout=60000",
+      "--output=tmp/spec64-70-invalid-url-red-output"
+    ],
+    "exit": 1,
+    "elapsed": 15.54596209526062,
+    "utc": "2026-11-05T16:48:42Z"
+  },
+  "finalGreen": {
+    "command": [
+      "npm",
+      "run",
+      "test:e2e",
+      "--",
+      "test/e2e/identity_account.spec.ts",
+      "test/e2e/identity_catalog.spec.ts",
+      "test/e2e/identity_future_catalog.spec.ts",
+      "--project=chromium",
+      "--timeout=60000",
+      "--output=tmp/spec64-70-final-green-output"
+    ],
+    "exit": 0,
+    "elapsed": 338.50521063804626,
+    "utc": "2026-11-05T16:54:42Z"
+  },
+  "checks": {
+    "finalCases": 39,
+    "accountCases": 19,
+    "catalogCases": 11,
+    "futureCatalogCases": 9,
+    "failures": 0,
+    "skips": 0,
+    "defaultGuardSkipped": 19,
+    "missingURLGuard": "expected collection error",
+    "assetsUnchanged": 39,
+    "labelsIdsLocalLinks": "pass",
+    "moduleSyntax": "pass",
+    "diffWhitespace": "pass",
+    "security": "no network/storage/logging/HTML injection path; browser faults/external/writes empty"
+  },
+  "newJS": {
+    "metric": "union of identical-source V8 function/block offsets across separately captured documents; not line/branch/byte coverage",
+    "covered": 74,
+    "total": 88,
+    "percent": 84.0909090909091,
+    "functionsCovered": 21,
+    "functionsTotal": 21,
+    "uncoveredOffsets": [
+      "2200:2223",
+      "2021:2030",
+      "7684:7721",
+      "7796:7869",
+      "7953:8009",
+      "8106:8183",
+      "8463:8485",
+      "9590:9612",
+      "9675:9718",
+      "9767:9789",
+      "9842:9864",
+      "9919:9941",
+      "2980:3033",
+      "12145:12172"
+    ]
+  },
+  "sources": {
+    "design/identity/account.html": "e04a060bb89d0ef5ce99657dd77673683918871506eeef0421e9f34f41302819",
+    "design/identity/account.css": "cc022fde6240ce57bf13b4230a757e3135d1a66b61d0d08090997cb2a953aa4d",
+    "design/identity/account.js": "7827f47795c0e8ac327bdfe13b42b7335c67b7676c8b89ee515fd31d123b415a",
+    "design/identity/catalog.js": "2d45eaaf167b23a460338b1fa2b548dca9b7bcac1cff8a8656db5b48937be778",
+    "design/identity/index.html": "1ffcf3a073653b2a0eb61a47a56e34d63b35a4fb6fe0be0d9c10896942959b51",
+    "test/e2e/identity_account.spec.ts": "4befad13b952bc7157e1f439387db9cd0cd2c393a7ebba6cfc49160558808186"
+  },
+  "captures": [
+    "login-error-1280.png",
+    "recovery-sent-1280.png",
+    "register-error-1280.png",
+    "register-errors-1280x800.png",
+    "register-errors-320x812.png",
+    "register-errors-375x812.png",
+    "register-errors-390x844.png",
+    "register-errors-844x390.png",
+    "register-sent-1280.png",
+    "reset-confirmed-1280.png",
+    "reset-expired-1280.png",
+    "settings-confirm-1280.png",
+    "settings-long-1280x800.png",
+    "settings-long-320x812.png",
+    "settings-long-375x812.png",
+    "settings-long-390x844.png",
+    "settings-long-844x390.png",
+    "settings-reauthenticate-1280.png",
+    "settings-sent-1280.png",
+    "terms-1280x800.png",
+    "terms-320x812.png",
+    "terms-375x812.png",
+    "terms-390x844.png",
+    "terms-844x390.png",
+    "username-invalid-1280.png",
+    "verification-confirmed-1280.png",
+    "verification-expired-1280.png",
+    "verification-sent-1280.png"
+  ],
+  "limits": [
+    "Static design package only; application/account/mail/credential/deployed systems untouched",
+    "Conservative V8 offset metric, not statement/line/branch/byte or CSS/art coverage",
+    "Independent utility integration review and whole-package acceptance remain separate",
+    "Actual Opera/physical tablet/phone account checks not performed",
+    "Ticket71 destination links reconcile only when both actual local specimens exist"
+  ]
+}

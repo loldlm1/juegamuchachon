@@ -1,0 +1,2817 @@
+{
+  "metric": "union of identical-source V8 function/block offsets across separately captured documents; not line/branch/byte coverage",
+  "covered": 74,
+  "total": 86,
+  "percent": 86.04651162790698,
+  "functionsCovered": 22,
+  "functionsTotal": 22,
+  "uncoveredOffsets": [
+    "2131:2154",
+    "1952:1961",
+    "7659:7696",
+    "7771:7844",
+    "7928:7984",
+    "8081:8158",
+    "9366:9388",
+    "9451:9494",
+    "9543:9565",
+    "9618:9640",
+    "9695:9717",
+    "2852:2905"
+  ],
+  "captures": [
+    {
+      "document": "login",
+      "entries": [
+        {
+          "url": "http://127.0.0.1:4197/account.js",
+          "scriptId": "7",
+          "source": "const byId = id => document.getElementById(id);\nconst choice = byId('account-state');\nconst fixture = byId('account-fixture');\nconst longContent = byId('long-content');\nconst feedback = byId('account-feedback');\nconst panels = [...document.querySelectorAll('[data-panel]')];\nconst views = {\n  login: ['Qué bueno verte de vuelta', 'Entra con tu usuario o correo y sigue encontrando tu próximo reto.', ['idle', 'invalid', 'submitting', 'error', 'confirmed']],\n  register: ['Tu próxima partidita empieza aquí', 'Crea tu cuenta para practicar y compartir el reto con la gente.', ['idle', 'invalid', 'submitting', 'sent', 'error']],\n  verification: ['Confirma tu correo, a tu ritmo', 'Un paso para cuidar tu acceso y prepararte para competir.', ['idle', 'invalid', 'submitting', 'sent', 'error', 'expired', 'confirm', 'confirmed']],\n  recovery: ['Volvamos a encontrarnos jugando', 'Te acompañamos a recuperar tu acceso, paso a paso.', ['idle', 'invalid', 'submitting', 'sent', 'error']],\n  reset: ['Prepara tu regreso', 'Una nueva contraseña y vuelves a escoger tu próximo reto.', ['idle', 'invalid', 'submitting', 'expired', 'confirmed']],\n  settings: ['Tu espacio para seguir jugando', 'Revisa tus datos y cuida el acceso a tu cuenta.', ['idle', 'invalid', 'submitting', 'sent', 'error', 'confirm', 'confirmed', 'reauthenticate']],\n  username: ['Ponle nombre a tu juego', 'Un nombre para que la gente te reconozca en la próxima partida.', ['idle', 'invalid', 'submitting', 'confirmed']],\n};\nconst labels = { idle: 'Listo para completar', invalid: 'Campos por revisar', submitting: 'En proceso · muestra fija', sent: 'Solicitud recibida · muestra', error: 'No se pudo completar', expired: 'Enlace vencido o inválido', confirm: 'Enlace válido · confirmar', confirmed: 'Confirmado · muestra', reauthenticate: 'Acceso reciente requerido' };\nconst params = new URLSearchParams(location.search);\nconst allowedView = value => Object.hasOwn(views, value) ? value : 'login';\nlet view = allowedView(params.get('view'));\nlet currentEmail = 'arepita@example.invalid';\nfixture.value = ['unverified', 'older-terms'].includes(params.get('account')) ? params.get('account') : 'verified';\nlongContent.checked = params.get('long') === '1';\n\nfunction validate(form, focus = true) {\n  let first;\n  for (const field of form.querySelectorAll('[data-rule]')) {\n    const value = field.value;\n    const bytes = new TextEncoder().encode(value).length;\n    let error = '';\n    switch (field.dataset.rule) {\n      case 'username':\n        if (!/^[A-Za-z0-9_]{3,20}$/.test(value)) error = 'Usa de 3 a 20 letras de la A a la Z, números o guiones bajos.';\n        break;\n      case 'email':\n        if (value.length > 160 || !/^[^@,;\\s\\x00]+@[^@,;\\s\\x00]+$/u.test(value)) error = 'Revisa el correo: debe tener @, sin espacios, y hasta 160 caracteres.';\n        if (view === 'settings' && value.toLowerCase() === currentEmail.toLowerCase()) error = 'Escribe un correo distinto al actual.';\n        break;\n      case 'password': {\n        const length = [...new Intl.Segmenter('es', { granularity: 'grapheme' }).segment(value)].length;\n        if (length < 12 || length > 72 || bytes > 72 || value.includes('\\0')) error = 'Usa de 12 a 72 caracteres y hasta 72 bytes UTF-8, sin caracteres nulos.';\n        break;\n      }\n      case 'login-password':\n        if (!value || bytes > 72 || value.includes('\\0')) error = 'Escribe tu contraseña de hasta 72 bytes, sin caracteres nulos.';\n        break;\n      case 'confirmation':\n        if (!value || value !== form.querySelector('[data-rule=\"password\"]').value) error = 'Las contraseñas deben coincidir.';\n        break;\n      case 'identifier':\n        if (!value.trim() || value.length > 160 || value.includes('\\0')) error = 'Escribe tu usuario o correo de hasta 160 caracteres.';\n        break;\n      case 'terms':\n        if (!field.checked) error = 'Acepta los términos para crear tu cuenta.';\n        break;\n    }\n    field.setAttribute('aria-invalid', String(Boolean(error)));\n    const message = byId(`${field.id}-error`);\n    message.textContent = error ? `! ${error}` : '';\n    message.hidden = !error;\n    if (error && !first) first = field;\n  }\n  if (first && focus) first.focus();\n  return !first;\n}\n\nconst messages = {\n  login: { confirmed: '✓ Muestra de acceso correcto. No se inició sesión. Un correo sin confirmar permite explorar y practicar; confirma el correo antes de competir.', error: '! Usuario o contraseña inválidos. Revisa tus datos e intenta de nuevo.' },\n  register: { sent: '✓ Muestra de cuenta creada y verificación solicitada. No se creó una cuenta ni se envió correo. Inicia sesión con tu contraseña para confirmar el enlace.', error: '! Muestra: la cuenta se creó, pero no pudimos confirmar el envío del correo. Puedes iniciar sesión con tu contraseña. Espera al menos un minuto antes de solicitar otra verificación. Aquí no se creó una cuenta ni se envió correo.' },\n  verification: {\n    sent: 'ⓘ Si la cuenta necesita verificación, puedes recibir un enlace de 7 días. Espera al menos un minuto antes de reenviar; también hay límites por hora y por día. Tu enlace anterior sigue vigente hasta caducar. Muestra: no se envió correo.',\n    error: '! No pudimos confirmar el envío. Espera al menos un minuto antes de reenviar. Tu enlace anterior sigue vigente hasta caducar. Una falla de correo no habilita la competición sin confirmar.',\n    expired: '! El enlace es inválido, caducó o ya fue usado. Los enlaces duran 7 días. Puedes solicitar otra verificación.',\n    confirm: 'ⓘ Ejemplo de enlace válido. Inicia sesión en la cuenta de este correo y confirma el enlace en ese navegador. El enlace por sí solo no confirma el correo.',\n    confirmed: '✓ Correo confirmado en esta muestra. Este paso no inicia sesión ni cambia tu contraseña. En la aplicación puedes continuar con tu sesión o iniciar sesión con tu contraseña.',\n  },\n  recovery: {\n    sent: 'ⓘ Si la cuenta tiene un correo verificado, puedes recibir instrucciones. El enlace dura 15 minutos. Si no llega, intenta más tarde. Espera al menos un minuto antes de pedir otro; también hay límites por hora y por día. Tu enlace anterior sigue vigente hasta caducar. Muestra: no se envió correo.',\n    error: '! Si no recibes instrucciones, intenta más tarde. Espera al menos un minuto antes de pedir otro enlace. Tu enlace anterior sigue vigente hasta caducar. Solo el correo verificado puede recibir instrucciones.',\n  },\n  reset: { expired: '! El enlace es inválido, caducó, ya fue usado o no corresponde a tu sesión. Dura 15 minutos. Solicita otro enlace para continuar.', confirmed: '✓ Muestra: contraseña guardada. En la aplicación tus sesiones anteriores se cerrarán. Inicia sesión con tu nueva contraseña. Aquí no se cambió ninguna contraseña.' },\n  settings: { sent: 'ⓘ Muestra de confirmación solicitada al nuevo correo. Tu correo actual se conserva hasta que confirmes el cambio con acceso reciente. Abrir el enlace no cambia tu correo. Aquí no se envió correo.', error: '! No pudimos confirmar el envío. Vuelve a intentarlo más tarde y espera al menos un minuto antes de solicitar otro enlace. Conservas tu correo actual.', confirm: 'ⓘ Muestra del enlace para confirmar el nuevo correo. Tu acceso debe estar confirmado recientemente.', confirmed: '✓ Contraseña actualizada en esta muestra. No se guardó ningún cambio en una cuenta real.', reauthenticate: 'ⓘ Confirma tu acceso antes de cambiar el correo o la contraseña.' },\n  username: { confirmed: '✓ Nombre guardado en esta muestra. Será público y no se podrá cambiar. Aquí no se modificó una cuenta.' },\n};\n\nfunction renderFixture() {\n  byId('public-username').textContent = longContent.checked ? 'ArepitaConQuesoYGuasacacaDelÁvila' : 'Arepita_07';\n  byId('current-email').textContent = longContent.checked ? 'arepita.con.queso.y.guasacaca.para.revisar.el.espacio@example.invalid' : currentEmail;\n  byId('email-proof').textContent = fixture.value === 'unverified' ? 'ⓘ Correo sin confirmar. Puedes explorar y practicar.' : '✓ Correo confirmado';\n  byId('accepted-terms').textContent = fixture.value === 'older-terms' ? 'Versión 2026-10-01 · 1 de noviembre de 2026, 10:00 UTC (datos de muestra)' : 'Versión 2026-11-02 · 3 de noviembre de 2026, 10:00 UTC (datos de muestra)';\n}\n\nfunction renderState() {\n  const value = choice.value;\n  const busy = value === 'submitting';\n  const locked = value === 'reauthenticate';\n  const panel = byId(`${view}-panel`);\n  for (const form of panel.querySelectorAll('form')) {\n    form.setAttribute('aria-busy', String(busy));\n    for (const button of form.querySelectorAll('button[type=\"submit\"]')) {\n      button.dataset.rest ||= button.textContent;\n      button.textContent = busy ? button.dataset.busy : button.dataset.rest;\n      button.disabled = busy || locked;\n    }\n  }\n  feedback.hidden = value === 'idle';\n  feedback.dataset.kind = ['error', 'expired', 'invalid'].includes(value) ? 'error' : 'info';\n  feedback.textContent = value === 'invalid' ? '! Revisa los campos indicados para continuar.' : busy ? '… Muestra del estado en proceso. Conservamos tus datos mientras esperas.' : messages[view][value] || '';\n  byId('fixture-status').hidden = !busy;\n  byId('fixture-status').textContent = busy ? 'Muestra fija: No hay una solicitud en curso. Cambia el estado de muestra para continuar.' : '';\n  byId('verification-confirm').hidden = view !== 'verification' || value !== 'confirm';\n  byId('verification-form').hidden = view === 'verification' && ['confirm', 'confirmed'].includes(value);\n  byId('reset-form').hidden = view === 'reset' && value === 'expired';\n  byId('reset-recovery').hidden = view !== 'reset' || value !== 'expired';\n  byId('email-confirm').hidden = view !== 'settings' || value !== 'confirm';\n  byId('reauthenticate').hidden = !locked;\n}\n\nfunction renderView(nextView, state = 'idle', focus = false) {\n  view = allowedView(nextView);\n  panels.forEach(panel => { panel.hidden = panel.dataset.panel !== view; });\n  byId('account-title').textContent = views[view][0];\n  byId('account-intro-copy').textContent = views[view][1];\n  document.title = `${views[view][0]} · Juegamuchachón`;\n  choice.replaceChildren(...views[view][2].map(value => {\n    const option = document.createElement('option');\n    option.value = value;\n    option.textContent = labels[value];\n    return option;\n  }));\n  choice.value = views[view][2].includes(state) ? state : 'idle';\n  document.querySelectorAll('.specimen-nav a').forEach(link => {\n    if (link.dataset.view === view) link.setAttribute('aria-current', 'page');\n    else link.removeAttribute('aria-current');\n  });\n  renderState();\n  if (focus) byId('account-title').focus();\n}\n\ndocument.querySelectorAll('[data-view]').forEach(link => link.addEventListener('click', event => {\n  event.preventDefault();\n  history.pushState(null, '', `?view=${link.dataset.view}`);\n  renderView(link.dataset.view, 'idle', true);\n}));\nwindow.addEventListener('popstate', () => renderView(new URLSearchParams(location.search).get('view'), 'idle', true));\ndocument.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); byId('main').focus(); });\ndocument.querySelectorAll('form').forEach(form => form.addEventListener('submit', event => {\n  event.preventDefault();\n  if (!validate(form)) {\n    choice.value = 'invalid';\n    renderState();\n    return;\n  }\n  choice.value = form.dataset.success;\n  renderState();\n  feedback.focus();\n}));\nchoice.addEventListener('change', () => {\n  if (choice.value === 'invalid') byId(`${view}-panel`).querySelectorAll('form').forEach(form => validate(form, false));\n  renderState();\n});\nfixture.addEventListener('change', renderFixture);\nlongContent.addEventListener('change', renderFixture);\nbyId('confirm-verification').addEventListener('click', () => { choice.value = 'confirmed'; renderState(); feedback.focus(); });\nbyId('confirm-email').addEventListener('click', () => {\n  if (!validate(byId('email-form'))) { choice.value = 'invalid'; renderState(); return; }\n  currentEmail = byId('settings-email').value;\n  renderFixture();\n  choice.value = 'idle';\n  renderState();\n  feedback.hidden = false;\n  feedback.textContent = '✓ Correo actualizado en esta muestra. No cambió ninguna cuenta real.';\n  feedback.focus();\n});\nbyId('read-terms').addEventListener('click', () => { byId('terms-dialog').showModal(); byId('terms-title').focus(); });\nbyId('close-terms').addEventListener('click', () => byId('terms-dialog').close());\nrenderFixture();\nrenderView(view, params.get('state'));\n",
+          "functions": [
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 0,
+                  "endOffset": 12487,
+                  "count": 1
+                },
+                {
+                  "startOffset": 2131,
+                  "endOffset": 2154,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "byId",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 13,
+                  "endOffset": 46,
+                  "count": 138
+                }
+              ]
+            },
+            {
+              "functionName": "allowedView",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 1907,
+                  "endOffset": 1961,
+                  "count": 4
+                },
+                {
+                  "startOffset": 1952,
+                  "endOffset": 1961,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "validate",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 2220,
+                  "endOffset": 4222,
+                  "count": 4
+                },
+                {
+                  "startOffset": 2333,
+                  "endOffset": 4166,
+                  "count": 8
+                },
+                {
+                  "startOffset": 2484,
+                  "endOffset": 2637,
+                  "count": 0
+                },
+                {
+                  "startOffset": 2644,
+                  "endOffset": 2970,
+                  "count": 0
+                },
+                {
+                  "startOffset": 2977,
+                  "endOffset": 3284,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3291,
+                  "endOffset": 3460,
+                  "count": 4
+                },
+                {
+                  "startOffset": 3333,
+                  "endOffset": 3346,
+                  "count": 1
+                },
+                {
+                  "startOffset": 3347,
+                  "endOffset": 3370,
+                  "count": 1
+                },
+                {
+                  "startOffset": 3372,
+                  "endOffset": 3445,
+                  "count": 3
+                },
+                {
+                  "startOffset": 3467,
+                  "endOffset": 3630,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3637,
+                  "endOffset": 3807,
+                  "count": 4
+                },
+                {
+                  "startOffset": 3682,
+                  "endOffset": 3703,
+                  "count": 3
+                },
+                {
+                  "startOffset": 3704,
+                  "endOffset": 3727,
+                  "count": 3
+                },
+                {
+                  "startOffset": 3729,
+                  "endOffset": 3792,
+                  "count": 1
+                },
+                {
+                  "startOffset": 3814,
+                  "endOffset": 3923,
+                  "count": 0
+                },
+                {
+                  "startOffset": 4073,
+                  "endOffset": 4087,
+                  "count": 4
+                },
+                {
+                  "startOffset": 4088,
+                  "endOffset": 4092,
+                  "count": 4
+                },
+                {
+                  "startOffset": 4137,
+                  "endOffset": 4146,
+                  "count": 4
+                },
+                {
+                  "startOffset": 4148,
+                  "endOffset": 4162,
+                  "count": 3
+                },
+                {
+                  "startOffset": 4179,
+                  "endOffset": 4187,
+                  "count": 3
+                },
+                {
+                  "startOffset": 4189,
+                  "endOffset": 4203,
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "functionName": "renderFixture",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 7572,
+                  "endOffset": 8239,
+                  "count": 1
+                },
+                {
+                  "startOffset": 7659,
+                  "endOffset": 7696,
+                  "count": 0
+                },
+                {
+                  "startOffset": 7771,
+                  "endOffset": 7844,
+                  "count": 0
+                },
+                {
+                  "startOffset": 7928,
+                  "endOffset": 7984,
+                  "count": 0
+                },
+                {
+                  "startOffset": 8081,
+                  "endOffset": 8158,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "renderState",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 8241,
+                  "endOffset": 9763,
+                  "count": 12
+                },
+                {
+                  "startOffset": 8681,
+                  "endOffset": 8702,
+                  "count": 1
+                },
+                {
+                  "startOffset": 8703,
+                  "endOffset": 8724,
+                  "count": 11
+                },
+                {
+                  "startOffset": 8755,
+                  "endOffset": 8764,
+                  "count": 11
+                },
+                {
+                  "startOffset": 8888,
+                  "endOffset": 8897,
+                  "count": 4
+                },
+                {
+                  "startOffset": 8898,
+                  "endOffset": 8906,
+                  "count": 8
+                },
+                {
+                  "startOffset": 8953,
+                  "endOffset": 9002,
+                  "count": 3
+                },
+                {
+                  "startOffset": 9003,
+                  "endOffset": 9116,
+                  "count": 9
+                },
+                {
+                  "startOffset": 9010,
+                  "endOffset": 9086,
+                  "count": 1
+                },
+                {
+                  "startOffset": 9087,
+                  "endOffset": 9116,
+                  "count": 8
+                },
+                {
+                  "startOffset": 9111,
+                  "endOffset": 9116,
+                  "count": 5
+                },
+                {
+                  "startOffset": 9203,
+                  "endOffset": 9295,
+                  "count": 1
+                },
+                {
+                  "startOffset": 9296,
+                  "endOffset": 9300,
+                  "count": 11
+                },
+                {
+                  "startOffset": 9366,
+                  "endOffset": 9388,
+                  "count": 0
+                },
+                {
+                  "startOffset": 9451,
+                  "endOffset": 9494,
+                  "count": 0
+                },
+                {
+                  "startOffset": 9543,
+                  "endOffset": 9565,
+                  "count": 0
+                },
+                {
+                  "startOffset": 9618,
+                  "endOffset": 9640,
+                  "count": 0
+                },
+                {
+                  "startOffset": 9695,
+                  "endOffset": 9717,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "renderView",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 9765,
+                  "endOffset": 10635,
+                  "count": 3
+                },
+                {
+                  "startOffset": 10358,
+                  "endOffset": 10365,
+                  "count": 2
+                },
+                {
+                  "startOffset": 10366,
+                  "endOffset": 10374,
+                  "count": 1
+                },
+                {
+                  "startOffset": 10603,
+                  "endOffset": 10633,
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 9877,
+                  "endOffset": 9934,
+                  "count": 21
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10154,
+                  "endOffset": 10306,
+                  "count": 15
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10431,
+                  "endOffset": 10570,
+                  "count": 21
+                },
+                {
+                  "startOffset": 10477,
+                  "endOffset": 10519,
+                  "count": 3
+                },
+                {
+                  "startOffset": 10519,
+                  "endOffset": 10566,
+                  "count": 18
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10686,
+                  "endOffset": 10872,
+                  "count": 19
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10725,
+                  "endOffset": 10871,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10911,
+                  "endOffset": 10991,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11057,
+                  "endOffset": 11115,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11160,
+                  "endOffset": 11405,
+                  "count": 8
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11200,
+                  "endOffset": 11404,
+                  "count": 3
+                },
+                {
+                  "startOffset": 11260,
+                  "endOffset": 11326,
+                  "count": 2
+                },
+                {
+                  "startOffset": 11326,
+                  "endOffset": 11403,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11442,
+                  "endOffset": 11589,
+                  "count": 6
+                },
+                {
+                  "startOffset": 11484,
+                  "endOffset": 11570,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11539,
+                  "endOffset": 11568,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 11753,
+                  "endOffset": 11823,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 11874,
+                  "endOffset": 12225,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 12273,
+                  "endOffset": 12345,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 12394,
+                  "endOffset": 12428,
+                  "count": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document": "register",
+      "entries": [
+        {
+          "url": "http://127.0.0.1:4197/account.js",
+          "scriptId": "831",
+          "source": "const byId = id => document.getElementById(id);\nconst choice = byId('account-state');\nconst fixture = byId('account-fixture');\nconst longContent = byId('long-content');\nconst feedback = byId('account-feedback');\nconst panels = [...document.querySelectorAll('[data-panel]')];\nconst views = {\n  login: ['Qué bueno verte de vuelta', 'Entra con tu usuario o correo y sigue encontrando tu próximo reto.', ['idle', 'invalid', 'submitting', 'error', 'confirmed']],\n  register: ['Tu próxima partidita empieza aquí', 'Crea tu cuenta para practicar y compartir el reto con la gente.', ['idle', 'invalid', 'submitting', 'sent', 'error']],\n  verification: ['Confirma tu correo, a tu ritmo', 'Un paso para cuidar tu acceso y prepararte para competir.', ['idle', 'invalid', 'submitting', 'sent', 'error', 'expired', 'confirm', 'confirmed']],\n  recovery: ['Volvamos a encontrarnos jugando', 'Te acompañamos a recuperar tu acceso, paso a paso.', ['idle', 'invalid', 'submitting', 'sent', 'error']],\n  reset: ['Prepara tu regreso', 'Una nueva contraseña y vuelves a escoger tu próximo reto.', ['idle', 'invalid', 'submitting', 'expired', 'confirmed']],\n  settings: ['Tu espacio para seguir jugando', 'Revisa tus datos y cuida el acceso a tu cuenta.', ['idle', 'invalid', 'submitting', 'sent', 'error', 'confirm', 'confirmed', 'reauthenticate']],\n  username: ['Ponle nombre a tu juego', 'Un nombre para que la gente te reconozca en la próxima partida.', ['idle', 'invalid', 'submitting', 'confirmed']],\n};\nconst labels = { idle: 'Listo para completar', invalid: 'Campos por revisar', submitting: 'En proceso · muestra fija', sent: 'Solicitud recibida · muestra', error: 'No se pudo completar', expired: 'Enlace vencido o inválido', confirm: 'Enlace válido · confirmar', confirmed: 'Confirmado · muestra', reauthenticate: 'Acceso reciente requerido' };\nconst params = new URLSearchParams(location.search);\nconst allowedView = value => Object.hasOwn(views, value) ? value : 'login';\nlet view = allowedView(params.get('view'));\nlet currentEmail = 'arepita@example.invalid';\nfixture.value = ['unverified', 'older-terms'].includes(params.get('account')) ? params.get('account') : 'verified';\nlongContent.checked = params.get('long') === '1';\n\nfunction validate(form, focus = true) {\n  let first;\n  for (const field of form.querySelectorAll('[data-rule]')) {\n    const value = field.value;\n    const bytes = new TextEncoder().encode(value).length;\n    let error = '';\n    switch (field.dataset.rule) {\n      case 'username':\n        if (!/^[A-Za-z0-9_]{3,20}$/.test(value)) error = 'Usa de 3 a 20 letras de la A a la Z, números o guiones bajos.';\n        break;\n      case 'email':\n        if (value.length > 160 || !/^[^@,;\\s\\x00]+@[^@,;\\s\\x00]+$/u.test(value)) error = 'Revisa el correo: debe tener @, sin espacios, y hasta 160 caracteres.';\n        if (view === 'settings' && value.toLowerCase() === currentEmail.toLowerCase()) error = 'Escribe un correo distinto al actual.';\n        break;\n      case 'password': {\n        const length = [...new Intl.Segmenter('es', { granularity: 'grapheme' }).segment(value)].length;\n        if (length < 12 || length > 72 || bytes > 72 || value.includes('\\0')) error = 'Usa de 12 a 72 caracteres y hasta 72 bytes UTF-8, sin caracteres nulos.';\n        break;\n      }\n      case 'login-password':\n        if (!value || bytes > 72 || value.includes('\\0')) error = 'Escribe tu contraseña de hasta 72 bytes, sin caracteres nulos.';\n        break;\n      case 'confirmation':\n        if (!value || value !== form.querySelector('[data-rule=\"password\"]').value) error = 'Las contraseñas deben coincidir.';\n        break;\n      case 'identifier':\n        if (!value.trim() || value.length > 160 || value.includes('\\0')) error = 'Escribe tu usuario o correo de hasta 160 caracteres.';\n        break;\n      case 'terms':\n        if (!field.checked) error = 'Acepta los términos para crear tu cuenta.';\n        break;\n    }\n    field.setAttribute('aria-invalid', String(Boolean(error)));\n    const message = byId(`${field.id}-error`);\n    message.textContent = error ? `! ${error}` : '';\n    message.hidden = !error;\n    if (error && !first) first = field;\n  }\n  if (first && focus) first.focus();\n  return !first;\n}\n\nconst messages = {\n  login: { confirmed: '✓ Muestra de acceso correcto. No se inició sesión. Un correo sin confirmar permite explorar y practicar; confirma el correo antes de competir.', error: '! Usuario o contraseña inválidos. Revisa tus datos e intenta de nuevo.' },\n  register: { sent: '✓ Muestra de cuenta creada y verificación solicitada. No se creó una cuenta ni se envió correo. Inicia sesión con tu contraseña para confirmar el enlace.', error: '! Muestra: la cuenta se creó, pero no pudimos confirmar el envío del correo. Puedes iniciar sesión con tu contraseña. Espera al menos un minuto antes de solicitar otra verificación. Aquí no se creó una cuenta ni se envió correo.' },\n  verification: {\n    sent: 'ⓘ Si la cuenta necesita verificación, puedes recibir un enlace de 7 días. Espera al menos un minuto antes de reenviar; también hay límites por hora y por día. Tu enlace anterior sigue vigente hasta caducar. Muestra: no se envió correo.',\n    error: '! No pudimos confirmar el envío. Espera al menos un minuto antes de reenviar. Tu enlace anterior sigue vigente hasta caducar. Una falla de correo no habilita la competición sin confirmar.',\n    expired: '! El enlace es inválido, caducó o ya fue usado. Los enlaces duran 7 días. Puedes solicitar otra verificación.',\n    confirm: 'ⓘ Ejemplo de enlace válido. Inicia sesión en la cuenta de este correo y confirma el enlace en ese navegador. El enlace por sí solo no confirma el correo.',\n    confirmed: '✓ Correo confirmado en esta muestra. Este paso no inicia sesión ni cambia tu contraseña. En la aplicación puedes continuar con tu sesión o iniciar sesión con tu contraseña.',\n  },\n  recovery: {\n    sent: 'ⓘ Si la cuenta tiene un correo verificado, puedes recibir instrucciones. El enlace dura 15 minutos. Si no llega, intenta más tarde. Espera al menos un minuto antes de pedir otro; también hay límites por hora y por día. Tu enlace anterior sigue vigente hasta caducar. Muestra: no se envió correo.',\n    error: '! Si no recibes instrucciones, intenta más tarde. Espera al menos un minuto antes de pedir otro enlace. Tu enlace anterior sigue vigente hasta caducar. Solo el correo verificado puede recibir instrucciones.',\n  },\n  reset: { expired: '! El enlace es inválido, caducó, ya fue usado o no corresponde a tu sesión. Dura 15 minutos. Solicita otro enlace para continuar.', confirmed: '✓ Muestra: contraseña guardada. En la aplicación tus sesiones anteriores se cerrarán. Inicia sesión con tu nueva contraseña. Aquí no se cambió ninguna contraseña.' },\n  settings: { sent: 'ⓘ Muestra de confirmación solicitada al nuevo correo. Tu correo actual se conserva hasta que confirmes el cambio con acceso reciente. Abrir el enlace no cambia tu correo. Aquí no se envió correo.', error: '! No pudimos confirmar el envío. Vuelve a intentarlo más tarde y espera al menos un minuto antes de solicitar otro enlace. Conservas tu correo actual.', confirm: 'ⓘ Muestra del enlace para confirmar el nuevo correo. Tu acceso debe estar confirmado recientemente.', confirmed: '✓ Contraseña actualizada en esta muestra. No se guardó ningún cambio en una cuenta real.', reauthenticate: 'ⓘ Confirma tu acceso antes de cambiar el correo o la contraseña.' },\n  username: { confirmed: '✓ Nombre guardado en esta muestra. Será público y no se podrá cambiar. Aquí no se modificó una cuenta.' },\n};\n\nfunction renderFixture() {\n  byId('public-username').textContent = longContent.checked ? 'ArepitaConQuesoYGuasacacaDelÁvila' : 'Arepita_07';\n  byId('current-email').textContent = longContent.checked ? 'arepita.con.queso.y.guasacaca.para.revisar.el.espacio@example.invalid' : currentEmail;\n  byId('email-proof').textContent = fixture.value === 'unverified' ? 'ⓘ Correo sin confirmar. Puedes explorar y practicar.' : '✓ Correo confirmado';\n  byId('accepted-terms').textContent = fixture.value === 'older-terms' ? 'Versión 2026-10-01 · 1 de noviembre de 2026, 10:00 UTC (datos de muestra)' : 'Versión 2026-11-02 · 3 de noviembre de 2026, 10:00 UTC (datos de muestra)';\n}\n\nfunction renderState() {\n  const value = choice.value;\n  const busy = value === 'submitting';\n  const locked = value === 'reauthenticate';\n  const panel = byId(`${view}-panel`);\n  for (const form of panel.querySelectorAll('form')) {\n    form.setAttribute('aria-busy', String(busy));\n    for (const button of form.querySelectorAll('button[type=\"submit\"]')) {\n      button.dataset.rest ||= button.textContent;\n      button.textContent = busy ? button.dataset.busy : button.dataset.rest;\n      button.disabled = busy || locked;\n    }\n  }\n  feedback.hidden = value === 'idle';\n  feedback.dataset.kind = ['error', 'expired', 'invalid'].includes(value) ? 'error' : 'info';\n  feedback.textContent = value === 'invalid' ? '! Revisa los campos indicados para continuar.' : busy ? '… Muestra del estado en proceso. Conservamos tus datos mientras esperas.' : messages[view][value] || '';\n  byId('fixture-status').hidden = !busy;\n  byId('fixture-status').textContent = busy ? 'Muestra fija: No hay una solicitud en curso. Cambia el estado de muestra para continuar.' : '';\n  byId('verification-confirm').hidden = view !== 'verification' || value !== 'confirm';\n  byId('verification-form').hidden = view === 'verification' && ['confirm', 'confirmed'].includes(value);\n  byId('reset-form').hidden = view === 'reset' && value === 'expired';\n  byId('reset-recovery').hidden = view !== 'reset' || value !== 'expired';\n  byId('email-confirm').hidden = view !== 'settings' || value !== 'confirm';\n  byId('reauthenticate').hidden = !locked;\n}\n\nfunction renderView(nextView, state = 'idle', focus = false) {\n  view = allowedView(nextView);\n  panels.forEach(panel => { panel.hidden = panel.dataset.panel !== view; });\n  byId('account-title').textContent = views[view][0];\n  byId('account-intro-copy').textContent = views[view][1];\n  document.title = `${views[view][0]} · Juegamuchachón`;\n  choice.replaceChildren(...views[view][2].map(value => {\n    const option = document.createElement('option');\n    option.value = value;\n    option.textContent = labels[value];\n    return option;\n  }));\n  choice.value = views[view][2].includes(state) ? state : 'idle';\n  document.querySelectorAll('.specimen-nav a').forEach(link => {\n    if (link.dataset.view === view) link.setAttribute('aria-current', 'page');\n    else link.removeAttribute('aria-current');\n  });\n  renderState();\n  if (focus) byId('account-title').focus();\n}\n\ndocument.querySelectorAll('[data-view]').forEach(link => link.addEventListener('click', event => {\n  event.preventDefault();\n  history.pushState(null, '', `?view=${link.dataset.view}`);\n  renderView(link.dataset.view, 'idle', true);\n}));\nwindow.addEventListener('popstate', () => renderView(new URLSearchParams(location.search).get('view'), 'idle', true));\ndocument.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); byId('main').focus(); });\ndocument.querySelectorAll('form').forEach(form => form.addEventListener('submit', event => {\n  event.preventDefault();\n  if (!validate(form)) {\n    choice.value = 'invalid';\n    renderState();\n    return;\n  }\n  choice.value = form.dataset.success;\n  renderState();\n  feedback.focus();\n}));\nchoice.addEventListener('change', () => {\n  if (choice.value === 'invalid') byId(`${view}-panel`).querySelectorAll('form').forEach(form => validate(form, false));\n  renderState();\n});\nfixture.addEventListener('change', renderFixture);\nlongContent.addEventListener('change', renderFixture);\nbyId('confirm-verification').addEventListener('click', () => { choice.value = 'confirmed'; renderState(); feedback.focus(); });\nbyId('confirm-email').addEventListener('click', () => {\n  if (!validate(byId('email-form'))) { choice.value = 'invalid'; renderState(); return; }\n  currentEmail = byId('settings-email').value;\n  renderFixture();\n  choice.value = 'idle';\n  renderState();\n  feedback.hidden = false;\n  feedback.textContent = '✓ Correo actualizado en esta muestra. No cambió ninguna cuenta real.';\n  feedback.focus();\n});\nbyId('read-terms').addEventListener('click', () => { byId('terms-dialog').showModal(); byId('terms-title').focus(); });\nbyId('close-terms').addEventListener('click', () => byId('terms-dialog').close());\nrenderFixture();\nrenderView(view, params.get('state'));\n",
+          "functions": [
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 0,
+                  "endOffset": 12487,
+                  "count": 1
+                },
+                {
+                  "startOffset": 2131,
+                  "endOffset": 2154,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "byId",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 13,
+                  "endOffset": 46,
+                  "count": 162
+                }
+              ]
+            },
+            {
+              "functionName": "allowedView",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 1907,
+                  "endOffset": 1961,
+                  "count": 4
+                },
+                {
+                  "startOffset": 1952,
+                  "endOffset": 1961,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "validate",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 2220,
+                  "endOffset": 4222,
+                  "count": 5
+                },
+                {
+                  "startOffset": 2333,
+                  "endOffset": 4166,
+                  "count": 20
+                },
+                {
+                  "startOffset": 2484,
+                  "endOffset": 2637,
+                  "count": 5
+                },
+                {
+                  "startOffset": 2550,
+                  "endOffset": 2622,
+                  "count": 1
+                },
+                {
+                  "startOffset": 2644,
+                  "endOffset": 2970,
+                  "count": 5
+                },
+                {
+                  "startOffset": 2739,
+                  "endOffset": 2819,
+                  "count": 1
+                },
+                {
+                  "startOffset": 2852,
+                  "endOffset": 2905,
+                  "count": 0
+                },
+                {
+                  "startOffset": 2907,
+                  "endOffset": 2955,
+                  "count": 0
+                },
+                {
+                  "startOffset": 2977,
+                  "endOffset": 3284,
+                  "count": 5
+                },
+                {
+                  "startOffset": 3125,
+                  "endOffset": 3139,
+                  "count": 1
+                },
+                {
+                  "startOffset": 3140,
+                  "endOffset": 3153,
+                  "count": 1
+                },
+                {
+                  "startOffset": 3154,
+                  "endOffset": 3177,
+                  "count": 1
+                },
+                {
+                  "startOffset": 3179,
+                  "endOffset": 3261,
+                  "count": 4
+                },
+                {
+                  "startOffset": 3291,
+                  "endOffset": 3460,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3467,
+                  "endOffset": 3630,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3637,
+                  "endOffset": 3807,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3814,
+                  "endOffset": 3923,
+                  "count": 5
+                },
+                {
+                  "startOffset": 3856,
+                  "endOffset": 3908,
+                  "count": 4
+                },
+                {
+                  "startOffset": 4073,
+                  "endOffset": 4087,
+                  "count": 10
+                },
+                {
+                  "startOffset": 4088,
+                  "endOffset": 4092,
+                  "count": 10
+                },
+                {
+                  "startOffset": 4137,
+                  "endOffset": 4146,
+                  "count": 10
+                },
+                {
+                  "startOffset": 4148,
+                  "endOffset": 4162,
+                  "count": 4
+                },
+                {
+                  "startOffset": 4179,
+                  "endOffset": 4187,
+                  "count": 4
+                },
+                {
+                  "startOffset": 4189,
+                  "endOffset": 4203,
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "functionName": "renderFixture",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 7572,
+                  "endOffset": 8239,
+                  "count": 1
+                },
+                {
+                  "startOffset": 7659,
+                  "endOffset": 7696,
+                  "count": 0
+                },
+                {
+                  "startOffset": 7771,
+                  "endOffset": 7844,
+                  "count": 0
+                },
+                {
+                  "startOffset": 7928,
+                  "endOffset": 7984,
+                  "count": 0
+                },
+                {
+                  "startOffset": 8081,
+                  "endOffset": 8158,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "renderState",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 8241,
+                  "endOffset": 9763,
+                  "count": 13
+                },
+                {
+                  "startOffset": 8681,
+                  "endOffset": 8702,
+                  "count": 1
+                },
+                {
+                  "startOffset": 8703,
+                  "endOffset": 8724,
+                  "count": 12
+                },
+                {
+                  "startOffset": 8755,
+                  "endOffset": 8764,
+                  "count": 12
+                },
+                {
+                  "startOffset": 8888,
+                  "endOffset": 8897,
+                  "count": 5
+                },
+                {
+                  "startOffset": 8898,
+                  "endOffset": 8906,
+                  "count": 8
+                },
+                {
+                  "startOffset": 8953,
+                  "endOffset": 9002,
+                  "count": 4
+                },
+                {
+                  "startOffset": 9003,
+                  "endOffset": 9116,
+                  "count": 9
+                },
+                {
+                  "startOffset": 9010,
+                  "endOffset": 9086,
+                  "count": 1
+                },
+                {
+                  "startOffset": 9087,
+                  "endOffset": 9116,
+                  "count": 8
+                },
+                {
+                  "startOffset": 9111,
+                  "endOffset": 9116,
+                  "count": 5
+                },
+                {
+                  "startOffset": 9203,
+                  "endOffset": 9295,
+                  "count": 1
+                },
+                {
+                  "startOffset": 9296,
+                  "endOffset": 9300,
+                  "count": 12
+                },
+                {
+                  "startOffset": 9366,
+                  "endOffset": 9388,
+                  "count": 0
+                },
+                {
+                  "startOffset": 9451,
+                  "endOffset": 9494,
+                  "count": 0
+                },
+                {
+                  "startOffset": 9543,
+                  "endOffset": 9565,
+                  "count": 0
+                },
+                {
+                  "startOffset": 9618,
+                  "endOffset": 9640,
+                  "count": 0
+                },
+                {
+                  "startOffset": 9695,
+                  "endOffset": 9717,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "renderView",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 9765,
+                  "endOffset": 10635,
+                  "count": 3
+                },
+                {
+                  "startOffset": 10358,
+                  "endOffset": 10365,
+                  "count": 2
+                },
+                {
+                  "startOffset": 10366,
+                  "endOffset": 10374,
+                  "count": 1
+                },
+                {
+                  "startOffset": 10603,
+                  "endOffset": 10633,
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 9877,
+                  "endOffset": 9934,
+                  "count": 21
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10154,
+                  "endOffset": 10306,
+                  "count": 15
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10431,
+                  "endOffset": 10570,
+                  "count": 21
+                },
+                {
+                  "startOffset": 10477,
+                  "endOffset": 10519,
+                  "count": 3
+                },
+                {
+                  "startOffset": 10519,
+                  "endOffset": 10566,
+                  "count": 18
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10686,
+                  "endOffset": 10872,
+                  "count": 19
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10725,
+                  "endOffset": 10871,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10911,
+                  "endOffset": 10991,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11057,
+                  "endOffset": 11115,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11160,
+                  "endOffset": 11405,
+                  "count": 8
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11200,
+                  "endOffset": 11404,
+                  "count": 4
+                },
+                {
+                  "startOffset": 11260,
+                  "endOffset": 11326,
+                  "count": 3
+                },
+                {
+                  "startOffset": 11326,
+                  "endOffset": 11403,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11442,
+                  "endOffset": 11589,
+                  "count": 6
+                },
+                {
+                  "startOffset": 11484,
+                  "endOffset": 11570,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11539,
+                  "endOffset": 11568,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 11753,
+                  "endOffset": 11823,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 11874,
+                  "endOffset": 12225,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 12273,
+                  "endOffset": 12345,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 12394,
+                  "endOffset": 12428,
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document": "verification",
+      "entries": [
+        {
+          "url": "http://127.0.0.1:4197/account.js",
+          "scriptId": "2102",
+          "source": "const byId = id => document.getElementById(id);\nconst choice = byId('account-state');\nconst fixture = byId('account-fixture');\nconst longContent = byId('long-content');\nconst feedback = byId('account-feedback');\nconst panels = [...document.querySelectorAll('[data-panel]')];\nconst views = {\n  login: ['Qué bueno verte de vuelta', 'Entra con tu usuario o correo y sigue encontrando tu próximo reto.', ['idle', 'invalid', 'submitting', 'error', 'confirmed']],\n  register: ['Tu próxima partidita empieza aquí', 'Crea tu cuenta para practicar y compartir el reto con la gente.', ['idle', 'invalid', 'submitting', 'sent', 'error']],\n  verification: ['Confirma tu correo, a tu ritmo', 'Un paso para cuidar tu acceso y prepararte para competir.', ['idle', 'invalid', 'submitting', 'sent', 'error', 'expired', 'confirm', 'confirmed']],\n  recovery: ['Volvamos a encontrarnos jugando', 'Te acompañamos a recuperar tu acceso, paso a paso.', ['idle', 'invalid', 'submitting', 'sent', 'error']],\n  reset: ['Prepara tu regreso', 'Una nueva contraseña y vuelves a escoger tu próximo reto.', ['idle', 'invalid', 'submitting', 'expired', 'confirmed']],\n  settings: ['Tu espacio para seguir jugando', 'Revisa tus datos y cuida el acceso a tu cuenta.', ['idle', 'invalid', 'submitting', 'sent', 'error', 'confirm', 'confirmed', 'reauthenticate']],\n  username: ['Ponle nombre a tu juego', 'Un nombre para que la gente te reconozca en la próxima partida.', ['idle', 'invalid', 'submitting', 'confirmed']],\n};\nconst labels = { idle: 'Listo para completar', invalid: 'Campos por revisar', submitting: 'En proceso · muestra fija', sent: 'Solicitud recibida · muestra', error: 'No se pudo completar', expired: 'Enlace vencido o inválido', confirm: 'Enlace válido · confirmar', confirmed: 'Confirmado · muestra', reauthenticate: 'Acceso reciente requerido' };\nconst params = new URLSearchParams(location.search);\nconst allowedView = value => Object.hasOwn(views, value) ? value : 'login';\nlet view = allowedView(params.get('view'));\nlet currentEmail = 'arepita@example.invalid';\nfixture.value = ['unverified', 'older-terms'].includes(params.get('account')) ? params.get('account') : 'verified';\nlongContent.checked = params.get('long') === '1';\n\nfunction validate(form, focus = true) {\n  let first;\n  for (const field of form.querySelectorAll('[data-rule]')) {\n    const value = field.value;\n    const bytes = new TextEncoder().encode(value).length;\n    let error = '';\n    switch (field.dataset.rule) {\n      case 'username':\n        if (!/^[A-Za-z0-9_]{3,20}$/.test(value)) error = 'Usa de 3 a 20 letras de la A a la Z, números o guiones bajos.';\n        break;\n      case 'email':\n        if (value.length > 160 || !/^[^@,;\\s\\x00]+@[^@,;\\s\\x00]+$/u.test(value)) error = 'Revisa el correo: debe tener @, sin espacios, y hasta 160 caracteres.';\n        if (view === 'settings' && value.toLowerCase() === currentEmail.toLowerCase()) error = 'Escribe un correo distinto al actual.';\n        break;\n      case 'password': {\n        const length = [...new Intl.Segmenter('es', { granularity: 'grapheme' }).segment(value)].length;\n        if (length < 12 || length > 72 || bytes > 72 || value.includes('\\0')) error = 'Usa de 12 a 72 caracteres y hasta 72 bytes UTF-8, sin caracteres nulos.';\n        break;\n      }\n      case 'login-password':\n        if (!value || bytes > 72 || value.includes('\\0')) error = 'Escribe tu contraseña de hasta 72 bytes, sin caracteres nulos.';\n        break;\n      case 'confirmation':\n        if (!value || value !== form.querySelector('[data-rule=\"password\"]').value) error = 'Las contraseñas deben coincidir.';\n        break;\n      case 'identifier':\n        if (!value.trim() || value.length > 160 || value.includes('\\0')) error = 'Escribe tu usuario o correo de hasta 160 caracteres.';\n        break;\n      case 'terms':\n        if (!field.checked) error = 'Acepta los términos para crear tu cuenta.';\n        break;\n    }\n    field.setAttribute('aria-invalid', String(Boolean(error)));\n    const message = byId(`${field.id}-error`);\n    message.textContent = error ? `! ${error}` : '';\n    message.hidden = !error;\n    if (error && !first) first = field;\n  }\n  if (first && focus) first.focus();\n  return !first;\n}\n\nconst messages = {\n  login: { confirmed: '✓ Muestra de acceso correcto. No se inició sesión. Un correo sin confirmar permite explorar y practicar; confirma el correo antes de competir.', error: '! Usuario o contraseña inválidos. Revisa tus datos e intenta de nuevo.' },\n  register: { sent: '✓ Muestra de cuenta creada y verificación solicitada. No se creó una cuenta ni se envió correo. Inicia sesión con tu contraseña para confirmar el enlace.', error: '! Muestra: la cuenta se creó, pero no pudimos confirmar el envío del correo. Puedes iniciar sesión con tu contraseña. Espera al menos un minuto antes de solicitar otra verificación. Aquí no se creó una cuenta ni se envió correo.' },\n  verification: {\n    sent: 'ⓘ Si la cuenta necesita verificación, puedes recibir un enlace de 7 días. Espera al menos un minuto antes de reenviar; también hay límites por hora y por día. Tu enlace anterior sigue vigente hasta caducar. Muestra: no se envió correo.',\n    error: '! No pudimos confirmar el envío. Espera al menos un minuto antes de reenviar. Tu enlace anterior sigue vigente hasta caducar. Una falla de correo no habilita la competición sin confirmar.',\n    expired: '! El enlace es inválido, caducó o ya fue usado. Los enlaces duran 7 días. Puedes solicitar otra verificación.',\n    confirm: 'ⓘ Ejemplo de enlace válido. Inicia sesión en la cuenta de este correo y confirma el enlace en ese navegador. El enlace por sí solo no confirma el correo.',\n    confirmed: '✓ Correo confirmado en esta muestra. Este paso no inicia sesión ni cambia tu contraseña. En la aplicación puedes continuar con tu sesión o iniciar sesión con tu contraseña.',\n  },\n  recovery: {\n    sent: 'ⓘ Si la cuenta tiene un correo verificado, puedes recibir instrucciones. El enlace dura 15 minutos. Si no llega, intenta más tarde. Espera al menos un minuto antes de pedir otro; también hay límites por hora y por día. Tu enlace anterior sigue vigente hasta caducar. Muestra: no se envió correo.',\n    error: '! Si no recibes instrucciones, intenta más tarde. Espera al menos un minuto antes de pedir otro enlace. Tu enlace anterior sigue vigente hasta caducar. Solo el correo verificado puede recibir instrucciones.',\n  },\n  reset: { expired: '! El enlace es inválido, caducó, ya fue usado o no corresponde a tu sesión. Dura 15 minutos. Solicita otro enlace para continuar.', confirmed: '✓ Muestra: contraseña guardada. En la aplicación tus sesiones anteriores se cerrarán. Inicia sesión con tu nueva contraseña. Aquí no se cambió ninguna contraseña.' },\n  settings: { sent: 'ⓘ Muestra de confirmación solicitada al nuevo correo. Tu correo actual se conserva hasta que confirmes el cambio con acceso reciente. Abrir el enlace no cambia tu correo. Aquí no se envió correo.', error: '! No pudimos confirmar el envío. Vuelve a intentarlo más tarde y espera al menos un minuto antes de solicitar otro enlace. Conservas tu correo actual.', confirm: 'ⓘ Muestra del enlace para confirmar el nuevo correo. Tu acceso debe estar confirmado recientemente.', confirmed: '✓ Contraseña actualizada en esta muestra. No se guardó ningún cambio en una cuenta real.', reauthenticate: 'ⓘ Confirma tu acceso antes de cambiar el correo o la contraseña.' },\n  username: { confirmed: '✓ Nombre guardado en esta muestra. Será público y no se podrá cambiar. Aquí no se modificó una cuenta.' },\n};\n\nfunction renderFixture() {\n  byId('public-username').textContent = longContent.checked ? 'ArepitaConQuesoYGuasacacaDelÁvila' : 'Arepita_07';\n  byId('current-email').textContent = longContent.checked ? 'arepita.con.queso.y.guasacaca.para.revisar.el.espacio@example.invalid' : currentEmail;\n  byId('email-proof').textContent = fixture.value === 'unverified' ? 'ⓘ Correo sin confirmar. Puedes explorar y practicar.' : '✓ Correo confirmado';\n  byId('accepted-terms').textContent = fixture.value === 'older-terms' ? 'Versión 2026-10-01 · 1 de noviembre de 2026, 10:00 UTC (datos de muestra)' : 'Versión 2026-11-02 · 3 de noviembre de 2026, 10:00 UTC (datos de muestra)';\n}\n\nfunction renderState() {\n  const value = choice.value;\n  const busy = value === 'submitting';\n  const locked = value === 'reauthenticate';\n  const panel = byId(`${view}-panel`);\n  for (const form of panel.querySelectorAll('form')) {\n    form.setAttribute('aria-busy', String(busy));\n    for (const button of form.querySelectorAll('button[type=\"submit\"]')) {\n      button.dataset.rest ||= button.textContent;\n      button.textContent = busy ? button.dataset.busy : button.dataset.rest;\n      button.disabled = busy || locked;\n    }\n  }\n  feedback.hidden = value === 'idle';\n  feedback.dataset.kind = ['error', 'expired', 'invalid'].includes(value) ? 'error' : 'info';\n  feedback.textContent = value === 'invalid' ? '! Revisa los campos indicados para continuar.' : busy ? '… Muestra del estado en proceso. Conservamos tus datos mientras esperas.' : messages[view][value] || '';\n  byId('fixture-status').hidden = !busy;\n  byId('fixture-status').textContent = busy ? 'Muestra fija: No hay una solicitud en curso. Cambia el estado de muestra para continuar.' : '';\n  byId('verification-confirm').hidden = view !== 'verification' || value !== 'confirm';\n  byId('verification-form').hidden = view === 'verification' && ['confirm', 'confirmed'].includes(value);\n  byId('reset-form').hidden = view === 'reset' && value === 'expired';\n  byId('reset-recovery').hidden = view !== 'reset' || value !== 'expired';\n  byId('email-confirm').hidden = view !== 'settings' || value !== 'confirm';\n  byId('reauthenticate').hidden = !locked;\n}\n\nfunction renderView(nextView, state = 'idle', focus = false) {\n  view = allowedView(nextView);\n  panels.forEach(panel => { panel.hidden = panel.dataset.panel !== view; });\n  byId('account-title').textContent = views[view][0];\n  byId('account-intro-copy').textContent = views[view][1];\n  document.title = `${views[view][0]} · Juegamuchachón`;\n  choice.replaceChildren(...views[view][2].map(value => {\n    const option = document.createElement('option');\n    option.value = value;\n    option.textContent = labels[value];\n    return option;\n  }));\n  choice.value = views[view][2].includes(state) ? state : 'idle';\n  document.querySelectorAll('.specimen-nav a').forEach(link => {\n    if (link.dataset.view === view) link.setAttribute('aria-current', 'page');\n    else link.removeAttribute('aria-current');\n  });\n  renderState();\n  if (focus) byId('account-title').focus();\n}\n\ndocument.querySelectorAll('[data-view]').forEach(link => link.addEventListener('click', event => {\n  event.preventDefault();\n  history.pushState(null, '', `?view=${link.dataset.view}`);\n  renderView(link.dataset.view, 'idle', true);\n}));\nwindow.addEventListener('popstate', () => renderView(new URLSearchParams(location.search).get('view'), 'idle', true));\ndocument.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); byId('main').focus(); });\ndocument.querySelectorAll('form').forEach(form => form.addEventListener('submit', event => {\n  event.preventDefault();\n  if (!validate(form)) {\n    choice.value = 'invalid';\n    renderState();\n    return;\n  }\n  choice.value = form.dataset.success;\n  renderState();\n  feedback.focus();\n}));\nchoice.addEventListener('change', () => {\n  if (choice.value === 'invalid') byId(`${view}-panel`).querySelectorAll('form').forEach(form => validate(form, false));\n  renderState();\n});\nfixture.addEventListener('change', renderFixture);\nlongContent.addEventListener('change', renderFixture);\nbyId('confirm-verification').addEventListener('click', () => { choice.value = 'confirmed'; renderState(); feedback.focus(); });\nbyId('confirm-email').addEventListener('click', () => {\n  if (!validate(byId('email-form'))) { choice.value = 'invalid'; renderState(); return; }\n  currentEmail = byId('settings-email').value;\n  renderFixture();\n  choice.value = 'idle';\n  renderState();\n  feedback.hidden = false;\n  feedback.textContent = '✓ Correo actualizado en esta muestra. No cambió ninguna cuenta real.';\n  feedback.focus();\n});\nbyId('read-terms').addEventListener('click', () => { byId('terms-dialog').showModal(); byId('terms-title').focus(); });\nbyId('close-terms').addEventListener('click', () => byId('terms-dialog').close());\nrenderFixture();\nrenderView(view, params.get('state'));\n",
+          "functions": [
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 0,
+                  "endOffset": 12487,
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "functionName": "byId",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 13,
+                  "endOffset": 46,
+                  "count": 169
+                }
+              ]
+            },
+            {
+              "functionName": "allowedView",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 1907,
+                  "endOffset": 1961,
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "functionName": "validate",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 2220,
+                  "endOffset": 4222,
+                  "count": 3
+                },
+                {
+                  "startOffset": 2484,
+                  "endOffset": 2637,
+                  "count": 0
+                },
+                {
+                  "startOffset": 2644,
+                  "endOffset": 2970,
+                  "count": 0
+                },
+                {
+                  "startOffset": 2977,
+                  "endOffset": 3284,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3291,
+                  "endOffset": 3460,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3467,
+                  "endOffset": 3630,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3682,
+                  "endOffset": 3703,
+                  "count": 2
+                },
+                {
+                  "startOffset": 3704,
+                  "endOffset": 3727,
+                  "count": 2
+                },
+                {
+                  "startOffset": 3729,
+                  "endOffset": 3792,
+                  "count": 1
+                },
+                {
+                  "startOffset": 3814,
+                  "endOffset": 3923,
+                  "count": 0
+                },
+                {
+                  "startOffset": 4073,
+                  "endOffset": 4087,
+                  "count": 1
+                },
+                {
+                  "startOffset": 4088,
+                  "endOffset": 4092,
+                  "count": 2
+                },
+                {
+                  "startOffset": 4137,
+                  "endOffset": 4146,
+                  "count": 1
+                },
+                {
+                  "startOffset": 4148,
+                  "endOffset": 4162,
+                  "count": 1
+                },
+                {
+                  "startOffset": 4179,
+                  "endOffset": 4187,
+                  "count": 1
+                },
+                {
+                  "startOffset": 4189,
+                  "endOffset": 4203,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "renderFixture",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 7572,
+                  "endOffset": 8239,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "renderState",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 8241,
+                  "endOffset": 9763,
+                  "count": 16
+                }
+              ]
+            },
+            {
+              "functionName": "renderView",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 9765,
+                  "endOffset": 10635,
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 9877,
+                  "endOffset": 9934,
+                  "count": 21
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 10154,
+                  "endOffset": 10306,
+                  "count": 21
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 10431,
+                  "endOffset": 10570,
+                  "count": 21
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 10686,
+                  "endOffset": 10872,
+                  "count": 19
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10725,
+                  "endOffset": 10871,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10911,
+                  "endOffset": 10991,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11057,
+                  "endOffset": 11115,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 11160,
+                  "endOffset": 11405,
+                  "count": 8
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11200,
+                  "endOffset": 11404,
+                  "count": 2
+                },
+                {
+                  "startOffset": 11260,
+                  "endOffset": 11403,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11442,
+                  "endOffset": 11589,
+                  "count": 10
+                },
+                {
+                  "startOffset": 11484,
+                  "endOffset": 11570,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11539,
+                  "endOffset": 11568,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11753,
+                  "endOffset": 11823,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 11874,
+                  "endOffset": 12225,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 12273,
+                  "endOffset": 12345,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 12394,
+                  "endOffset": 12428,
+                  "count": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document": "recovery",
+      "entries": [
+        {
+          "url": "http://127.0.0.1:4197/account.js",
+          "scriptId": "3000",
+          "source": "const byId = id => document.getElementById(id);\nconst choice = byId('account-state');\nconst fixture = byId('account-fixture');\nconst longContent = byId('long-content');\nconst feedback = byId('account-feedback');\nconst panels = [...document.querySelectorAll('[data-panel]')];\nconst views = {\n  login: ['Qué bueno verte de vuelta', 'Entra con tu usuario o correo y sigue encontrando tu próximo reto.', ['idle', 'invalid', 'submitting', 'error', 'confirmed']],\n  register: ['Tu próxima partidita empieza aquí', 'Crea tu cuenta para practicar y compartir el reto con la gente.', ['idle', 'invalid', 'submitting', 'sent', 'error']],\n  verification: ['Confirma tu correo, a tu ritmo', 'Un paso para cuidar tu acceso y prepararte para competir.', ['idle', 'invalid', 'submitting', 'sent', 'error', 'expired', 'confirm', 'confirmed']],\n  recovery: ['Volvamos a encontrarnos jugando', 'Te acompañamos a recuperar tu acceso, paso a paso.', ['idle', 'invalid', 'submitting', 'sent', 'error']],\n  reset: ['Prepara tu regreso', 'Una nueva contraseña y vuelves a escoger tu próximo reto.', ['idle', 'invalid', 'submitting', 'expired', 'confirmed']],\n  settings: ['Tu espacio para seguir jugando', 'Revisa tus datos y cuida el acceso a tu cuenta.', ['idle', 'invalid', 'submitting', 'sent', 'error', 'confirm', 'confirmed', 'reauthenticate']],\n  username: ['Ponle nombre a tu juego', 'Un nombre para que la gente te reconozca en la próxima partida.', ['idle', 'invalid', 'submitting', 'confirmed']],\n};\nconst labels = { idle: 'Listo para completar', invalid: 'Campos por revisar', submitting: 'En proceso · muestra fija', sent: 'Solicitud recibida · muestra', error: 'No se pudo completar', expired: 'Enlace vencido o inválido', confirm: 'Enlace válido · confirmar', confirmed: 'Confirmado · muestra', reauthenticate: 'Acceso reciente requerido' };\nconst params = new URLSearchParams(location.search);\nconst allowedView = value => Object.hasOwn(views, value) ? value : 'login';\nlet view = allowedView(params.get('view'));\nlet currentEmail = 'arepita@example.invalid';\nfixture.value = ['unverified', 'older-terms'].includes(params.get('account')) ? params.get('account') : 'verified';\nlongContent.checked = params.get('long') === '1';\n\nfunction validate(form, focus = true) {\n  let first;\n  for (const field of form.querySelectorAll('[data-rule]')) {\n    const value = field.value;\n    const bytes = new TextEncoder().encode(value).length;\n    let error = '';\n    switch (field.dataset.rule) {\n      case 'username':\n        if (!/^[A-Za-z0-9_]{3,20}$/.test(value)) error = 'Usa de 3 a 20 letras de la A a la Z, números o guiones bajos.';\n        break;\n      case 'email':\n        if (value.length > 160 || !/^[^@,;\\s\\x00]+@[^@,;\\s\\x00]+$/u.test(value)) error = 'Revisa el correo: debe tener @, sin espacios, y hasta 160 caracteres.';\n        if (view === 'settings' && value.toLowerCase() === currentEmail.toLowerCase()) error = 'Escribe un correo distinto al actual.';\n        break;\n      case 'password': {\n        const length = [...new Intl.Segmenter('es', { granularity: 'grapheme' }).segment(value)].length;\n        if (length < 12 || length > 72 || bytes > 72 || value.includes('\\0')) error = 'Usa de 12 a 72 caracteres y hasta 72 bytes UTF-8, sin caracteres nulos.';\n        break;\n      }\n      case 'login-password':\n        if (!value || bytes > 72 || value.includes('\\0')) error = 'Escribe tu contraseña de hasta 72 bytes, sin caracteres nulos.';\n        break;\n      case 'confirmation':\n        if (!value || value !== form.querySelector('[data-rule=\"password\"]').value) error = 'Las contraseñas deben coincidir.';\n        break;\n      case 'identifier':\n        if (!value.trim() || value.length > 160 || value.includes('\\0')) error = 'Escribe tu usuario o correo de hasta 160 caracteres.';\n        break;\n      case 'terms':\n        if (!field.checked) error = 'Acepta los términos para crear tu cuenta.';\n        break;\n    }\n    field.setAttribute('aria-invalid', String(Boolean(error)));\n    const message = byId(`${field.id}-error`);\n    message.textContent = error ? `! ${error}` : '';\n    message.hidden = !error;\n    if (error && !first) first = field;\n  }\n  if (first && focus) first.focus();\n  return !first;\n}\n\nconst messages = {\n  login: { confirmed: '✓ Muestra de acceso correcto. No se inició sesión. Un correo sin confirmar permite explorar y practicar; confirma el correo antes de competir.', error: '! Usuario o contraseña inválidos. Revisa tus datos e intenta de nuevo.' },\n  register: { sent: '✓ Muestra de cuenta creada y verificación solicitada. No se creó una cuenta ni se envió correo. Inicia sesión con tu contraseña para confirmar el enlace.', error: '! Muestra: la cuenta se creó, pero no pudimos confirmar el envío del correo. Puedes iniciar sesión con tu contraseña. Espera al menos un minuto antes de solicitar otra verificación. Aquí no se creó una cuenta ni se envió correo.' },\n  verification: {\n    sent: 'ⓘ Si la cuenta necesita verificación, puedes recibir un enlace de 7 días. Espera al menos un minuto antes de reenviar; también hay límites por hora y por día. Tu enlace anterior sigue vigente hasta caducar. Muestra: no se envió correo.',\n    error: '! No pudimos confirmar el envío. Espera al menos un minuto antes de reenviar. Tu enlace anterior sigue vigente hasta caducar. Una falla de correo no habilita la competición sin confirmar.',\n    expired: '! El enlace es inválido, caducó o ya fue usado. Los enlaces duran 7 días. Puedes solicitar otra verificación.',\n    confirm: 'ⓘ Ejemplo de enlace válido. Inicia sesión en la cuenta de este correo y confirma el enlace en ese navegador. El enlace por sí solo no confirma el correo.',\n    confirmed: '✓ Correo confirmado en esta muestra. Este paso no inicia sesión ni cambia tu contraseña. En la aplicación puedes continuar con tu sesión o iniciar sesión con tu contraseña.',\n  },\n  recovery: {\n    sent: 'ⓘ Si la cuenta tiene un correo verificado, puedes recibir instrucciones. El enlace dura 15 minutos. Si no llega, intenta más tarde. Espera al menos un minuto antes de pedir otro; también hay límites por hora y por día. Tu enlace anterior sigue vigente hasta caducar. Muestra: no se envió correo.',\n    error: '! Si no recibes instrucciones, intenta más tarde. Espera al menos un minuto antes de pedir otro enlace. Tu enlace anterior sigue vigente hasta caducar. Solo el correo verificado puede recibir instrucciones.',\n  },\n  reset: { expired: '! El enlace es inválido, caducó, ya fue usado o no corresponde a tu sesión. Dura 15 minutos. Solicita otro enlace para continuar.', confirmed: '✓ Muestra: contraseña guardada. En la aplicación tus sesiones anteriores se cerrarán. Inicia sesión con tu nueva contraseña. Aquí no se cambió ninguna contraseña.' },\n  settings: { sent: 'ⓘ Muestra de confirmación solicitada al nuevo correo. Tu correo actual se conserva hasta que confirmes el cambio con acceso reciente. Abrir el enlace no cambia tu correo. Aquí no se envió correo.', error: '! No pudimos confirmar el envío. Vuelve a intentarlo más tarde y espera al menos un minuto antes de solicitar otro enlace. Conservas tu correo actual.', confirm: 'ⓘ Muestra del enlace para confirmar el nuevo correo. Tu acceso debe estar confirmado recientemente.', confirmed: '✓ Contraseña actualizada en esta muestra. No se guardó ningún cambio en una cuenta real.', reauthenticate: 'ⓘ Confirma tu acceso antes de cambiar el correo o la contraseña.' },\n  username: { confirmed: '✓ Nombre guardado en esta muestra. Será público y no se podrá cambiar. Aquí no se modificó una cuenta.' },\n};\n\nfunction renderFixture() {\n  byId('public-username').textContent = longContent.checked ? 'ArepitaConQuesoYGuasacacaDelÁvila' : 'Arepita_07';\n  byId('current-email').textContent = longContent.checked ? 'arepita.con.queso.y.guasacaca.para.revisar.el.espacio@example.invalid' : currentEmail;\n  byId('email-proof').textContent = fixture.value === 'unverified' ? 'ⓘ Correo sin confirmar. Puedes explorar y practicar.' : '✓ Correo confirmado';\n  byId('accepted-terms').textContent = fixture.value === 'older-terms' ? 'Versión 2026-10-01 · 1 de noviembre de 2026, 10:00 UTC (datos de muestra)' : 'Versión 2026-11-02 · 3 de noviembre de 2026, 10:00 UTC (datos de muestra)';\n}\n\nfunction renderState() {\n  const value = choice.value;\n  const busy = value === 'submitting';\n  const locked = value === 'reauthenticate';\n  const panel = byId(`${view}-panel`);\n  for (const form of panel.querySelectorAll('form')) {\n    form.setAttribute('aria-busy', String(busy));\n    for (const button of form.querySelectorAll('button[type=\"submit\"]')) {\n      button.dataset.rest ||= button.textContent;\n      button.textContent = busy ? button.dataset.busy : button.dataset.rest;\n      button.disabled = busy || locked;\n    }\n  }\n  feedback.hidden = value === 'idle';\n  feedback.dataset.kind = ['error', 'expired', 'invalid'].includes(value) ? 'error' : 'info';\n  feedback.textContent = value === 'invalid' ? '! Revisa los campos indicados para continuar.' : busy ? '… Muestra del estado en proceso. Conservamos tus datos mientras esperas.' : messages[view][value] || '';\n  byId('fixture-status').hidden = !busy;\n  byId('fixture-status').textContent = busy ? 'Muestra fija: No hay una solicitud en curso. Cambia el estado de muestra para continuar.' : '';\n  byId('verification-confirm').hidden = view !== 'verification' || value !== 'confirm';\n  byId('verification-form').hidden = view === 'verification' && ['confirm', 'confirmed'].includes(value);\n  byId('reset-form').hidden = view === 'reset' && value === 'expired';\n  byId('reset-recovery').hidden = view !== 'reset' || value !== 'expired';\n  byId('email-confirm').hidden = view !== 'settings' || value !== 'confirm';\n  byId('reauthenticate').hidden = !locked;\n}\n\nfunction renderView(nextView, state = 'idle', focus = false) {\n  view = allowedView(nextView);\n  panels.forEach(panel => { panel.hidden = panel.dataset.panel !== view; });\n  byId('account-title').textContent = views[view][0];\n  byId('account-intro-copy').textContent = views[view][1];\n  document.title = `${views[view][0]} · Juegamuchachón`;\n  choice.replaceChildren(...views[view][2].map(value => {\n    const option = document.createElement('option');\n    option.value = value;\n    option.textContent = labels[value];\n    return option;\n  }));\n  choice.value = views[view][2].includes(state) ? state : 'idle';\n  document.querySelectorAll('.specimen-nav a').forEach(link => {\n    if (link.dataset.view === view) link.setAttribute('aria-current', 'page');\n    else link.removeAttribute('aria-current');\n  });\n  renderState();\n  if (focus) byId('account-title').focus();\n}\n\ndocument.querySelectorAll('[data-view]').forEach(link => link.addEventListener('click', event => {\n  event.preventDefault();\n  history.pushState(null, '', `?view=${link.dataset.view}`);\n  renderView(link.dataset.view, 'idle', true);\n}));\nwindow.addEventListener('popstate', () => renderView(new URLSearchParams(location.search).get('view'), 'idle', true));\ndocument.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); byId('main').focus(); });\ndocument.querySelectorAll('form').forEach(form => form.addEventListener('submit', event => {\n  event.preventDefault();\n  if (!validate(form)) {\n    choice.value = 'invalid';\n    renderState();\n    return;\n  }\n  choice.value = form.dataset.success;\n  renderState();\n  feedback.focus();\n}));\nchoice.addEventListener('change', () => {\n  if (choice.value === 'invalid') byId(`${view}-panel`).querySelectorAll('form').forEach(form => validate(form, false));\n  renderState();\n});\nfixture.addEventListener('change', renderFixture);\nlongContent.addEventListener('change', renderFixture);\nbyId('confirm-verification').addEventListener('click', () => { choice.value = 'confirmed'; renderState(); feedback.focus(); });\nbyId('confirm-email').addEventListener('click', () => {\n  if (!validate(byId('email-form'))) { choice.value = 'invalid'; renderState(); return; }\n  currentEmail = byId('settings-email').value;\n  renderFixture();\n  choice.value = 'idle';\n  renderState();\n  feedback.hidden = false;\n  feedback.textContent = '✓ Correo actualizado en esta muestra. No cambió ninguna cuenta real.';\n  feedback.focus();\n});\nbyId('read-terms').addEventListener('click', () => { byId('terms-dialog').showModal(); byId('terms-title').focus(); });\nbyId('close-terms').addEventListener('click', () => byId('terms-dialog').close());\nrenderFixture();\nrenderView(view, params.get('state'));\n",
+          "functions": [
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 0,
+                  "endOffset": 12487,
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "functionName": "byId",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 13,
+                  "endOffset": 46,
+                  "count": 124
+                }
+              ]
+            },
+            {
+              "functionName": "allowedView",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 1907,
+                  "endOffset": 1961,
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "functionName": "validate",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 2220,
+                  "endOffset": 4222,
+                  "count": 3
+                },
+                {
+                  "startOffset": 2484,
+                  "endOffset": 2637,
+                  "count": 0
+                },
+                {
+                  "startOffset": 2644,
+                  "endOffset": 2970,
+                  "count": 0
+                },
+                {
+                  "startOffset": 2977,
+                  "endOffset": 3284,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3291,
+                  "endOffset": 3460,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3467,
+                  "endOffset": 3630,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3682,
+                  "endOffset": 3703,
+                  "count": 2
+                },
+                {
+                  "startOffset": 3704,
+                  "endOffset": 3727,
+                  "count": 2
+                },
+                {
+                  "startOffset": 3729,
+                  "endOffset": 3792,
+                  "count": 1
+                },
+                {
+                  "startOffset": 3814,
+                  "endOffset": 3923,
+                  "count": 0
+                },
+                {
+                  "startOffset": 4073,
+                  "endOffset": 4087,
+                  "count": 1
+                },
+                {
+                  "startOffset": 4088,
+                  "endOffset": 4092,
+                  "count": 2
+                },
+                {
+                  "startOffset": 4137,
+                  "endOffset": 4146,
+                  "count": 1
+                },
+                {
+                  "startOffset": 4148,
+                  "endOffset": 4162,
+                  "count": 1
+                },
+                {
+                  "startOffset": 4179,
+                  "endOffset": 4187,
+                  "count": 1
+                },
+                {
+                  "startOffset": 4189,
+                  "endOffset": 4203,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "renderFixture",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 7572,
+                  "endOffset": 8239,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "renderState",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 8241,
+                  "endOffset": 9763,
+                  "count": 11
+                }
+              ]
+            },
+            {
+              "functionName": "renderView",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 9765,
+                  "endOffset": 10635,
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 9877,
+                  "endOffset": 9934,
+                  "count": 21
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 10154,
+                  "endOffset": 10306,
+                  "count": 15
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 10431,
+                  "endOffset": 10570,
+                  "count": 21
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 10686,
+                  "endOffset": 10872,
+                  "count": 19
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10725,
+                  "endOffset": 10871,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10911,
+                  "endOffset": 10991,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11057,
+                  "endOffset": 11115,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 11160,
+                  "endOffset": 11405,
+                  "count": 8
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11200,
+                  "endOffset": 11404,
+                  "count": 2
+                },
+                {
+                  "startOffset": 11260,
+                  "endOffset": 11403,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11442,
+                  "endOffset": 11589,
+                  "count": 6
+                },
+                {
+                  "startOffset": 11484,
+                  "endOffset": 11570,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11539,
+                  "endOffset": 11568,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 11753,
+                  "endOffset": 11823,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 11874,
+                  "endOffset": 12225,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 12273,
+                  "endOffset": 12345,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 12394,
+                  "endOffset": 12428,
+                  "count": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document": "reset",
+      "entries": [
+        {
+          "url": "http://127.0.0.1:4197/account.js",
+          "scriptId": "3675",
+          "source": "const byId = id => document.getElementById(id);\nconst choice = byId('account-state');\nconst fixture = byId('account-fixture');\nconst longContent = byId('long-content');\nconst feedback = byId('account-feedback');\nconst panels = [...document.querySelectorAll('[data-panel]')];\nconst views = {\n  login: ['Qué bueno verte de vuelta', 'Entra con tu usuario o correo y sigue encontrando tu próximo reto.', ['idle', 'invalid', 'submitting', 'error', 'confirmed']],\n  register: ['Tu próxima partidita empieza aquí', 'Crea tu cuenta para practicar y compartir el reto con la gente.', ['idle', 'invalid', 'submitting', 'sent', 'error']],\n  verification: ['Confirma tu correo, a tu ritmo', 'Un paso para cuidar tu acceso y prepararte para competir.', ['idle', 'invalid', 'submitting', 'sent', 'error', 'expired', 'confirm', 'confirmed']],\n  recovery: ['Volvamos a encontrarnos jugando', 'Te acompañamos a recuperar tu acceso, paso a paso.', ['idle', 'invalid', 'submitting', 'sent', 'error']],\n  reset: ['Prepara tu regreso', 'Una nueva contraseña y vuelves a escoger tu próximo reto.', ['idle', 'invalid', 'submitting', 'expired', 'confirmed']],\n  settings: ['Tu espacio para seguir jugando', 'Revisa tus datos y cuida el acceso a tu cuenta.', ['idle', 'invalid', 'submitting', 'sent', 'error', 'confirm', 'confirmed', 'reauthenticate']],\n  username: ['Ponle nombre a tu juego', 'Un nombre para que la gente te reconozca en la próxima partida.', ['idle', 'invalid', 'submitting', 'confirmed']],\n};\nconst labels = { idle: 'Listo para completar', invalid: 'Campos por revisar', submitting: 'En proceso · muestra fija', sent: 'Solicitud recibida · muestra', error: 'No se pudo completar', expired: 'Enlace vencido o inválido', confirm: 'Enlace válido · confirmar', confirmed: 'Confirmado · muestra', reauthenticate: 'Acceso reciente requerido' };\nconst params = new URLSearchParams(location.search);\nconst allowedView = value => Object.hasOwn(views, value) ? value : 'login';\nlet view = allowedView(params.get('view'));\nlet currentEmail = 'arepita@example.invalid';\nfixture.value = ['unverified', 'older-terms'].includes(params.get('account')) ? params.get('account') : 'verified';\nlongContent.checked = params.get('long') === '1';\n\nfunction validate(form, focus = true) {\n  let first;\n  for (const field of form.querySelectorAll('[data-rule]')) {\n    const value = field.value;\n    const bytes = new TextEncoder().encode(value).length;\n    let error = '';\n    switch (field.dataset.rule) {\n      case 'username':\n        if (!/^[A-Za-z0-9_]{3,20}$/.test(value)) error = 'Usa de 3 a 20 letras de la A a la Z, números o guiones bajos.';\n        break;\n      case 'email':\n        if (value.length > 160 || !/^[^@,;\\s\\x00]+@[^@,;\\s\\x00]+$/u.test(value)) error = 'Revisa el correo: debe tener @, sin espacios, y hasta 160 caracteres.';\n        if (view === 'settings' && value.toLowerCase() === currentEmail.toLowerCase()) error = 'Escribe un correo distinto al actual.';\n        break;\n      case 'password': {\n        const length = [...new Intl.Segmenter('es', { granularity: 'grapheme' }).segment(value)].length;\n        if (length < 12 || length > 72 || bytes > 72 || value.includes('\\0')) error = 'Usa de 12 a 72 caracteres y hasta 72 bytes UTF-8, sin caracteres nulos.';\n        break;\n      }\n      case 'login-password':\n        if (!value || bytes > 72 || value.includes('\\0')) error = 'Escribe tu contraseña de hasta 72 bytes, sin caracteres nulos.';\n        break;\n      case 'confirmation':\n        if (!value || value !== form.querySelector('[data-rule=\"password\"]').value) error = 'Las contraseñas deben coincidir.';\n        break;\n      case 'identifier':\n        if (!value.trim() || value.length > 160 || value.includes('\\0')) error = 'Escribe tu usuario o correo de hasta 160 caracteres.';\n        break;\n      case 'terms':\n        if (!field.checked) error = 'Acepta los términos para crear tu cuenta.';\n        break;\n    }\n    field.setAttribute('aria-invalid', String(Boolean(error)));\n    const message = byId(`${field.id}-error`);\n    message.textContent = error ? `! ${error}` : '';\n    message.hidden = !error;\n    if (error && !first) first = field;\n  }\n  if (first && focus) first.focus();\n  return !first;\n}\n\nconst messages = {\n  login: { confirmed: '✓ Muestra de acceso correcto. No se inició sesión. Un correo sin confirmar permite explorar y practicar; confirma el correo antes de competir.', error: '! Usuario o contraseña inválidos. Revisa tus datos e intenta de nuevo.' },\n  register: { sent: '✓ Muestra de cuenta creada y verificación solicitada. No se creó una cuenta ni se envió correo. Inicia sesión con tu contraseña para confirmar el enlace.', error: '! Muestra: la cuenta se creó, pero no pudimos confirmar el envío del correo. Puedes iniciar sesión con tu contraseña. Espera al menos un minuto antes de solicitar otra verificación. Aquí no se creó una cuenta ni se envió correo.' },\n  verification: {\n    sent: 'ⓘ Si la cuenta necesita verificación, puedes recibir un enlace de 7 días. Espera al menos un minuto antes de reenviar; también hay límites por hora y por día. Tu enlace anterior sigue vigente hasta caducar. Muestra: no se envió correo.',\n    error: '! No pudimos confirmar el envío. Espera al menos un minuto antes de reenviar. Tu enlace anterior sigue vigente hasta caducar. Una falla de correo no habilita la competición sin confirmar.',\n    expired: '! El enlace es inválido, caducó o ya fue usado. Los enlaces duran 7 días. Puedes solicitar otra verificación.',\n    confirm: 'ⓘ Ejemplo de enlace válido. Inicia sesión en la cuenta de este correo y confirma el enlace en ese navegador. El enlace por sí solo no confirma el correo.',\n    confirmed: '✓ Correo confirmado en esta muestra. Este paso no inicia sesión ni cambia tu contraseña. En la aplicación puedes continuar con tu sesión o iniciar sesión con tu contraseña.',\n  },\n  recovery: {\n    sent: 'ⓘ Si la cuenta tiene un correo verificado, puedes recibir instrucciones. El enlace dura 15 minutos. Si no llega, intenta más tarde. Espera al menos un minuto antes de pedir otro; también hay límites por hora y por día. Tu enlace anterior sigue vigente hasta caducar. Muestra: no se envió correo.',\n    error: '! Si no recibes instrucciones, intenta más tarde. Espera al menos un minuto antes de pedir otro enlace. Tu enlace anterior sigue vigente hasta caducar. Solo el correo verificado puede recibir instrucciones.',\n  },\n  reset: { expired: '! El enlace es inválido, caducó, ya fue usado o no corresponde a tu sesión. Dura 15 minutos. Solicita otro enlace para continuar.', confirmed: '✓ Muestra: contraseña guardada. En la aplicación tus sesiones anteriores se cerrarán. Inicia sesión con tu nueva contraseña. Aquí no se cambió ninguna contraseña.' },\n  settings: { sent: 'ⓘ Muestra de confirmación solicitada al nuevo correo. Tu correo actual se conserva hasta que confirmes el cambio con acceso reciente. Abrir el enlace no cambia tu correo. Aquí no se envió correo.', error: '! No pudimos confirmar el envío. Vuelve a intentarlo más tarde y espera al menos un minuto antes de solicitar otro enlace. Conservas tu correo actual.', confirm: 'ⓘ Muestra del enlace para confirmar el nuevo correo. Tu acceso debe estar confirmado recientemente.', confirmed: '✓ Contraseña actualizada en esta muestra. No se guardó ningún cambio en una cuenta real.', reauthenticate: 'ⓘ Confirma tu acceso antes de cambiar el correo o la contraseña.' },\n  username: { confirmed: '✓ Nombre guardado en esta muestra. Será público y no se podrá cambiar. Aquí no se modificó una cuenta.' },\n};\n\nfunction renderFixture() {\n  byId('public-username').textContent = longContent.checked ? 'ArepitaConQuesoYGuasacacaDelÁvila' : 'Arepita_07';\n  byId('current-email').textContent = longContent.checked ? 'arepita.con.queso.y.guasacaca.para.revisar.el.espacio@example.invalid' : currentEmail;\n  byId('email-proof').textContent = fixture.value === 'unverified' ? 'ⓘ Correo sin confirmar. Puedes explorar y practicar.' : '✓ Correo confirmado';\n  byId('accepted-terms').textContent = fixture.value === 'older-terms' ? 'Versión 2026-10-01 · 1 de noviembre de 2026, 10:00 UTC (datos de muestra)' : 'Versión 2026-11-02 · 3 de noviembre de 2026, 10:00 UTC (datos de muestra)';\n}\n\nfunction renderState() {\n  const value = choice.value;\n  const busy = value === 'submitting';\n  const locked = value === 'reauthenticate';\n  const panel = byId(`${view}-panel`);\n  for (const form of panel.querySelectorAll('form')) {\n    form.setAttribute('aria-busy', String(busy));\n    for (const button of form.querySelectorAll('button[type=\"submit\"]')) {\n      button.dataset.rest ||= button.textContent;\n      button.textContent = busy ? button.dataset.busy : button.dataset.rest;\n      button.disabled = busy || locked;\n    }\n  }\n  feedback.hidden = value === 'idle';\n  feedback.dataset.kind = ['error', 'expired', 'invalid'].includes(value) ? 'error' : 'info';\n  feedback.textContent = value === 'invalid' ? '! Revisa los campos indicados para continuar.' : busy ? '… Muestra del estado en proceso. Conservamos tus datos mientras esperas.' : messages[view][value] || '';\n  byId('fixture-status').hidden = !busy;\n  byId('fixture-status').textContent = busy ? 'Muestra fija: No hay una solicitud en curso. Cambia el estado de muestra para continuar.' : '';\n  byId('verification-confirm').hidden = view !== 'verification' || value !== 'confirm';\n  byId('verification-form').hidden = view === 'verification' && ['confirm', 'confirmed'].includes(value);\n  byId('reset-form').hidden = view === 'reset' && value === 'expired';\n  byId('reset-recovery').hidden = view !== 'reset' || value !== 'expired';\n  byId('email-confirm').hidden = view !== 'settings' || value !== 'confirm';\n  byId('reauthenticate').hidden = !locked;\n}\n\nfunction renderView(nextView, state = 'idle', focus = false) {\n  view = allowedView(nextView);\n  panels.forEach(panel => { panel.hidden = panel.dataset.panel !== view; });\n  byId('account-title').textContent = views[view][0];\n  byId('account-intro-copy').textContent = views[view][1];\n  document.title = `${views[view][0]} · Juegamuchachón`;\n  choice.replaceChildren(...views[view][2].map(value => {\n    const option = document.createElement('option');\n    option.value = value;\n    option.textContent = labels[value];\n    return option;\n  }));\n  choice.value = views[view][2].includes(state) ? state : 'idle';\n  document.querySelectorAll('.specimen-nav a').forEach(link => {\n    if (link.dataset.view === view) link.setAttribute('aria-current', 'page');\n    else link.removeAttribute('aria-current');\n  });\n  renderState();\n  if (focus) byId('account-title').focus();\n}\n\ndocument.querySelectorAll('[data-view]').forEach(link => link.addEventListener('click', event => {\n  event.preventDefault();\n  history.pushState(null, '', `?view=${link.dataset.view}`);\n  renderView(link.dataset.view, 'idle', true);\n}));\nwindow.addEventListener('popstate', () => renderView(new URLSearchParams(location.search).get('view'), 'idle', true));\ndocument.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); byId('main').focus(); });\ndocument.querySelectorAll('form').forEach(form => form.addEventListener('submit', event => {\n  event.preventDefault();\n  if (!validate(form)) {\n    choice.value = 'invalid';\n    renderState();\n    return;\n  }\n  choice.value = form.dataset.success;\n  renderState();\n  feedback.focus();\n}));\nchoice.addEventListener('change', () => {\n  if (choice.value === 'invalid') byId(`${view}-panel`).querySelectorAll('form').forEach(form => validate(form, false));\n  renderState();\n});\nfixture.addEventListener('change', renderFixture);\nlongContent.addEventListener('change', renderFixture);\nbyId('confirm-verification').addEventListener('click', () => { choice.value = 'confirmed'; renderState(); feedback.focus(); });\nbyId('confirm-email').addEventListener('click', () => {\n  if (!validate(byId('email-form'))) { choice.value = 'invalid'; renderState(); return; }\n  currentEmail = byId('settings-email').value;\n  renderFixture();\n  choice.value = 'idle';\n  renderState();\n  feedback.hidden = false;\n  feedback.textContent = '✓ Correo actualizado en esta muestra. No cambió ninguna cuenta real.';\n  feedback.focus();\n});\nbyId('read-terms').addEventListener('click', () => { byId('terms-dialog').showModal(); byId('terms-title').focus(); });\nbyId('close-terms').addEventListener('click', () => byId('terms-dialog').close());\nrenderFixture();\nrenderView(view, params.get('state'));\n",
+          "functions": [
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 0,
+                  "endOffset": 12487,
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "functionName": "byId",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 13,
+                  "endOffset": 46,
+                  "count": 138
+                }
+              ]
+            },
+            {
+              "functionName": "allowedView",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 1907,
+                  "endOffset": 1961,
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "functionName": "validate",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 2220,
+                  "endOffset": 4222,
+                  "count": 4
+                },
+                {
+                  "startOffset": 2333,
+                  "endOffset": 4166,
+                  "count": 8
+                },
+                {
+                  "startOffset": 2484,
+                  "endOffset": 2637,
+                  "count": 0
+                },
+                {
+                  "startOffset": 2644,
+                  "endOffset": 2970,
+                  "count": 0
+                },
+                {
+                  "startOffset": 2977,
+                  "endOffset": 3284,
+                  "count": 4
+                },
+                {
+                  "startOffset": 3125,
+                  "endOffset": 3139,
+                  "count": 2
+                },
+                {
+                  "startOffset": 3140,
+                  "endOffset": 3153,
+                  "count": 2
+                },
+                {
+                  "startOffset": 3154,
+                  "endOffset": 3177,
+                  "count": 2
+                },
+                {
+                  "startOffset": 3179,
+                  "endOffset": 3261,
+                  "count": 2
+                },
+                {
+                  "startOffset": 3291,
+                  "endOffset": 3460,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3467,
+                  "endOffset": 3630,
+                  "count": 4
+                },
+                {
+                  "startOffset": 3507,
+                  "endOffset": 3570,
+                  "count": 1
+                },
+                {
+                  "startOffset": 3572,
+                  "endOffset": 3615,
+                  "count": 3
+                },
+                {
+                  "startOffset": 3637,
+                  "endOffset": 3807,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3814,
+                  "endOffset": 3923,
+                  "count": 0
+                },
+                {
+                  "startOffset": 4073,
+                  "endOffset": 4087,
+                  "count": 5
+                },
+                {
+                  "startOffset": 4088,
+                  "endOffset": 4092,
+                  "count": 3
+                },
+                {
+                  "startOffset": 4137,
+                  "endOffset": 4146,
+                  "count": 5
+                },
+                {
+                  "startOffset": 4148,
+                  "endOffset": 4162,
+                  "count": 3
+                },
+                {
+                  "startOffset": 4179,
+                  "endOffset": 4187,
+                  "count": 3
+                },
+                {
+                  "startOffset": 4189,
+                  "endOffset": 4203,
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "functionName": "renderFixture",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 7572,
+                  "endOffset": 8239,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "renderState",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 8241,
+                  "endOffset": 9763,
+                  "count": 12
+                }
+              ]
+            },
+            {
+              "functionName": "renderView",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 9765,
+                  "endOffset": 10635,
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 9877,
+                  "endOffset": 9934,
+                  "count": 21
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 10154,
+                  "endOffset": 10306,
+                  "count": 15
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 10431,
+                  "endOffset": 10570,
+                  "count": 21
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 10686,
+                  "endOffset": 10872,
+                  "count": 19
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10725,
+                  "endOffset": 10871,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10911,
+                  "endOffset": 10991,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11057,
+                  "endOffset": 11115,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 11160,
+                  "endOffset": 11405,
+                  "count": 8
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11200,
+                  "endOffset": 11404,
+                  "count": 3
+                },
+                {
+                  "startOffset": 11260,
+                  "endOffset": 11326,
+                  "count": 2
+                },
+                {
+                  "startOffset": 11326,
+                  "endOffset": 11403,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11442,
+                  "endOffset": 11589,
+                  "count": 6
+                },
+                {
+                  "startOffset": 11484,
+                  "endOffset": 11570,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11539,
+                  "endOffset": 11568,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 11753,
+                  "endOffset": 11823,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 11874,
+                  "endOffset": 12225,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 12273,
+                  "endOffset": 12345,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 12394,
+                  "endOffset": 12428,
+                  "count": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document": "settings",
+      "entries": [
+        {
+          "url": "http://127.0.0.1:4197/account.js",
+          "scriptId": "4513",
+          "source": "const byId = id => document.getElementById(id);\nconst choice = byId('account-state');\nconst fixture = byId('account-fixture');\nconst longContent = byId('long-content');\nconst feedback = byId('account-feedback');\nconst panels = [...document.querySelectorAll('[data-panel]')];\nconst views = {\n  login: ['Qué bueno verte de vuelta', 'Entra con tu usuario o correo y sigue encontrando tu próximo reto.', ['idle', 'invalid', 'submitting', 'error', 'confirmed']],\n  register: ['Tu próxima partidita empieza aquí', 'Crea tu cuenta para practicar y compartir el reto con la gente.', ['idle', 'invalid', 'submitting', 'sent', 'error']],\n  verification: ['Confirma tu correo, a tu ritmo', 'Un paso para cuidar tu acceso y prepararte para competir.', ['idle', 'invalid', 'submitting', 'sent', 'error', 'expired', 'confirm', 'confirmed']],\n  recovery: ['Volvamos a encontrarnos jugando', 'Te acompañamos a recuperar tu acceso, paso a paso.', ['idle', 'invalid', 'submitting', 'sent', 'error']],\n  reset: ['Prepara tu regreso', 'Una nueva contraseña y vuelves a escoger tu próximo reto.', ['idle', 'invalid', 'submitting', 'expired', 'confirmed']],\n  settings: ['Tu espacio para seguir jugando', 'Revisa tus datos y cuida el acceso a tu cuenta.', ['idle', 'invalid', 'submitting', 'sent', 'error', 'confirm', 'confirmed', 'reauthenticate']],\n  username: ['Ponle nombre a tu juego', 'Un nombre para que la gente te reconozca en la próxima partida.', ['idle', 'invalid', 'submitting', 'confirmed']],\n};\nconst labels = { idle: 'Listo para completar', invalid: 'Campos por revisar', submitting: 'En proceso · muestra fija', sent: 'Solicitud recibida · muestra', error: 'No se pudo completar', expired: 'Enlace vencido o inválido', confirm: 'Enlace válido · confirmar', confirmed: 'Confirmado · muestra', reauthenticate: 'Acceso reciente requerido' };\nconst params = new URLSearchParams(location.search);\nconst allowedView = value => Object.hasOwn(views, value) ? value : 'login';\nlet view = allowedView(params.get('view'));\nlet currentEmail = 'arepita@example.invalid';\nfixture.value = ['unverified', 'older-terms'].includes(params.get('account')) ? params.get('account') : 'verified';\nlongContent.checked = params.get('long') === '1';\n\nfunction validate(form, focus = true) {\n  let first;\n  for (const field of form.querySelectorAll('[data-rule]')) {\n    const value = field.value;\n    const bytes = new TextEncoder().encode(value).length;\n    let error = '';\n    switch (field.dataset.rule) {\n      case 'username':\n        if (!/^[A-Za-z0-9_]{3,20}$/.test(value)) error = 'Usa de 3 a 20 letras de la A a la Z, números o guiones bajos.';\n        break;\n      case 'email':\n        if (value.length > 160 || !/^[^@,;\\s\\x00]+@[^@,;\\s\\x00]+$/u.test(value)) error = 'Revisa el correo: debe tener @, sin espacios, y hasta 160 caracteres.';\n        if (view === 'settings' && value.toLowerCase() === currentEmail.toLowerCase()) error = 'Escribe un correo distinto al actual.';\n        break;\n      case 'password': {\n        const length = [...new Intl.Segmenter('es', { granularity: 'grapheme' }).segment(value)].length;\n        if (length < 12 || length > 72 || bytes > 72 || value.includes('\\0')) error = 'Usa de 12 a 72 caracteres y hasta 72 bytes UTF-8, sin caracteres nulos.';\n        break;\n      }\n      case 'login-password':\n        if (!value || bytes > 72 || value.includes('\\0')) error = 'Escribe tu contraseña de hasta 72 bytes, sin caracteres nulos.';\n        break;\n      case 'confirmation':\n        if (!value || value !== form.querySelector('[data-rule=\"password\"]').value) error = 'Las contraseñas deben coincidir.';\n        break;\n      case 'identifier':\n        if (!value.trim() || value.length > 160 || value.includes('\\0')) error = 'Escribe tu usuario o correo de hasta 160 caracteres.';\n        break;\n      case 'terms':\n        if (!field.checked) error = 'Acepta los términos para crear tu cuenta.';\n        break;\n    }\n    field.setAttribute('aria-invalid', String(Boolean(error)));\n    const message = byId(`${field.id}-error`);\n    message.textContent = error ? `! ${error}` : '';\n    message.hidden = !error;\n    if (error && !first) first = field;\n  }\n  if (first && focus) first.focus();\n  return !first;\n}\n\nconst messages = {\n  login: { confirmed: '✓ Muestra de acceso correcto. No se inició sesión. Un correo sin confirmar permite explorar y practicar; confirma el correo antes de competir.', error: '! Usuario o contraseña inválidos. Revisa tus datos e intenta de nuevo.' },\n  register: { sent: '✓ Muestra de cuenta creada y verificación solicitada. No se creó una cuenta ni se envió correo. Inicia sesión con tu contraseña para confirmar el enlace.', error: '! Muestra: la cuenta se creó, pero no pudimos confirmar el envío del correo. Puedes iniciar sesión con tu contraseña. Espera al menos un minuto antes de solicitar otra verificación. Aquí no se creó una cuenta ni se envió correo.' },\n  verification: {\n    sent: 'ⓘ Si la cuenta necesita verificación, puedes recibir un enlace de 7 días. Espera al menos un minuto antes de reenviar; también hay límites por hora y por día. Tu enlace anterior sigue vigente hasta caducar. Muestra: no se envió correo.',\n    error: '! No pudimos confirmar el envío. Espera al menos un minuto antes de reenviar. Tu enlace anterior sigue vigente hasta caducar. Una falla de correo no habilita la competición sin confirmar.',\n    expired: '! El enlace es inválido, caducó o ya fue usado. Los enlaces duran 7 días. Puedes solicitar otra verificación.',\n    confirm: 'ⓘ Ejemplo de enlace válido. Inicia sesión en la cuenta de este correo y confirma el enlace en ese navegador. El enlace por sí solo no confirma el correo.',\n    confirmed: '✓ Correo confirmado en esta muestra. Este paso no inicia sesión ni cambia tu contraseña. En la aplicación puedes continuar con tu sesión o iniciar sesión con tu contraseña.',\n  },\n  recovery: {\n    sent: 'ⓘ Si la cuenta tiene un correo verificado, puedes recibir instrucciones. El enlace dura 15 minutos. Si no llega, intenta más tarde. Espera al menos un minuto antes de pedir otro; también hay límites por hora y por día. Tu enlace anterior sigue vigente hasta caducar. Muestra: no se envió correo.',\n    error: '! Si no recibes instrucciones, intenta más tarde. Espera al menos un minuto antes de pedir otro enlace. Tu enlace anterior sigue vigente hasta caducar. Solo el correo verificado puede recibir instrucciones.',\n  },\n  reset: { expired: '! El enlace es inválido, caducó, ya fue usado o no corresponde a tu sesión. Dura 15 minutos. Solicita otro enlace para continuar.', confirmed: '✓ Muestra: contraseña guardada. En la aplicación tus sesiones anteriores se cerrarán. Inicia sesión con tu nueva contraseña. Aquí no se cambió ninguna contraseña.' },\n  settings: { sent: 'ⓘ Muestra de confirmación solicitada al nuevo correo. Tu correo actual se conserva hasta que confirmes el cambio con acceso reciente. Abrir el enlace no cambia tu correo. Aquí no se envió correo.', error: '! No pudimos confirmar el envío. Vuelve a intentarlo más tarde y espera al menos un minuto antes de solicitar otro enlace. Conservas tu correo actual.', confirm: 'ⓘ Muestra del enlace para confirmar el nuevo correo. Tu acceso debe estar confirmado recientemente.', confirmed: '✓ Contraseña actualizada en esta muestra. No se guardó ningún cambio en una cuenta real.', reauthenticate: 'ⓘ Confirma tu acceso antes de cambiar el correo o la contraseña.' },\n  username: { confirmed: '✓ Nombre guardado en esta muestra. Será público y no se podrá cambiar. Aquí no se modificó una cuenta.' },\n};\n\nfunction renderFixture() {\n  byId('public-username').textContent = longContent.checked ? 'ArepitaConQuesoYGuasacacaDelÁvila' : 'Arepita_07';\n  byId('current-email').textContent = longContent.checked ? 'arepita.con.queso.y.guasacaca.para.revisar.el.espacio@example.invalid' : currentEmail;\n  byId('email-proof').textContent = fixture.value === 'unverified' ? 'ⓘ Correo sin confirmar. Puedes explorar y practicar.' : '✓ Correo confirmado';\n  byId('accepted-terms').textContent = fixture.value === 'older-terms' ? 'Versión 2026-10-01 · 1 de noviembre de 2026, 10:00 UTC (datos de muestra)' : 'Versión 2026-11-02 · 3 de noviembre de 2026, 10:00 UTC (datos de muestra)';\n}\n\nfunction renderState() {\n  const value = choice.value;\n  const busy = value === 'submitting';\n  const locked = value === 'reauthenticate';\n  const panel = byId(`${view}-panel`);\n  for (const form of panel.querySelectorAll('form')) {\n    form.setAttribute('aria-busy', String(busy));\n    for (const button of form.querySelectorAll('button[type=\"submit\"]')) {\n      button.dataset.rest ||= button.textContent;\n      button.textContent = busy ? button.dataset.busy : button.dataset.rest;\n      button.disabled = busy || locked;\n    }\n  }\n  feedback.hidden = value === 'idle';\n  feedback.dataset.kind = ['error', 'expired', 'invalid'].includes(value) ? 'error' : 'info';\n  feedback.textContent = value === 'invalid' ? '! Revisa los campos indicados para continuar.' : busy ? '… Muestra del estado en proceso. Conservamos tus datos mientras esperas.' : messages[view][value] || '';\n  byId('fixture-status').hidden = !busy;\n  byId('fixture-status').textContent = busy ? 'Muestra fija: No hay una solicitud en curso. Cambia el estado de muestra para continuar.' : '';\n  byId('verification-confirm').hidden = view !== 'verification' || value !== 'confirm';\n  byId('verification-form').hidden = view === 'verification' && ['confirm', 'confirmed'].includes(value);\n  byId('reset-form').hidden = view === 'reset' && value === 'expired';\n  byId('reset-recovery').hidden = view !== 'reset' || value !== 'expired';\n  byId('email-confirm').hidden = view !== 'settings' || value !== 'confirm';\n  byId('reauthenticate').hidden = !locked;\n}\n\nfunction renderView(nextView, state = 'idle', focus = false) {\n  view = allowedView(nextView);\n  panels.forEach(panel => { panel.hidden = panel.dataset.panel !== view; });\n  byId('account-title').textContent = views[view][0];\n  byId('account-intro-copy').textContent = views[view][1];\n  document.title = `${views[view][0]} · Juegamuchachón`;\n  choice.replaceChildren(...views[view][2].map(value => {\n    const option = document.createElement('option');\n    option.value = value;\n    option.textContent = labels[value];\n    return option;\n  }));\n  choice.value = views[view][2].includes(state) ? state : 'idle';\n  document.querySelectorAll('.specimen-nav a').forEach(link => {\n    if (link.dataset.view === view) link.setAttribute('aria-current', 'page');\n    else link.removeAttribute('aria-current');\n  });\n  renderState();\n  if (focus) byId('account-title').focus();\n}\n\ndocument.querySelectorAll('[data-view]').forEach(link => link.addEventListener('click', event => {\n  event.preventDefault();\n  history.pushState(null, '', `?view=${link.dataset.view}`);\n  renderView(link.dataset.view, 'idle', true);\n}));\nwindow.addEventListener('popstate', () => renderView(new URLSearchParams(location.search).get('view'), 'idle', true));\ndocument.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); byId('main').focus(); });\ndocument.querySelectorAll('form').forEach(form => form.addEventListener('submit', event => {\n  event.preventDefault();\n  if (!validate(form)) {\n    choice.value = 'invalid';\n    renderState();\n    return;\n  }\n  choice.value = form.dataset.success;\n  renderState();\n  feedback.focus();\n}));\nchoice.addEventListener('change', () => {\n  if (choice.value === 'invalid') byId(`${view}-panel`).querySelectorAll('form').forEach(form => validate(form, false));\n  renderState();\n});\nfixture.addEventListener('change', renderFixture);\nlongContent.addEventListener('change', renderFixture);\nbyId('confirm-verification').addEventListener('click', () => { choice.value = 'confirmed'; renderState(); feedback.focus(); });\nbyId('confirm-email').addEventListener('click', () => {\n  if (!validate(byId('email-form'))) { choice.value = 'invalid'; renderState(); return; }\n  currentEmail = byId('settings-email').value;\n  renderFixture();\n  choice.value = 'idle';\n  renderState();\n  feedback.hidden = false;\n  feedback.textContent = '✓ Correo actualizado en esta muestra. No cambió ninguna cuenta real.';\n  feedback.focus();\n});\nbyId('read-terms').addEventListener('click', () => { byId('terms-dialog').showModal(); byId('terms-title').focus(); });\nbyId('close-terms').addEventListener('click', () => byId('terms-dialog').close());\nrenderFixture();\nrenderView(view, params.get('state'));\n",
+          "functions": [
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 0,
+                  "endOffset": 12487,
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "functionName": "byId",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 13,
+                  "endOffset": 46,
+                  "count": 247
+                }
+              ]
+            },
+            {
+              "functionName": "allowedView",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 1907,
+                  "endOffset": 1961,
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "functionName": "validate",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 2220,
+                  "endOffset": 4222,
+                  "count": 9
+                },
+                {
+                  "startOffset": 2333,
+                  "endOffset": 4166,
+                  "count": 13
+                },
+                {
+                  "startOffset": 2484,
+                  "endOffset": 2637,
+                  "count": 0
+                },
+                {
+                  "startOffset": 2644,
+                  "endOffset": 2970,
+                  "count": 5
+                },
+                {
+                  "startOffset": 2739,
+                  "endOffset": 2819,
+                  "count": 1
+                },
+                {
+                  "startOffset": 2907,
+                  "endOffset": 2955,
+                  "count": 1
+                },
+                {
+                  "startOffset": 2977,
+                  "endOffset": 3284,
+                  "count": 4
+                },
+                {
+                  "startOffset": 3125,
+                  "endOffset": 3139,
+                  "count": 2
+                },
+                {
+                  "startOffset": 3140,
+                  "endOffset": 3153,
+                  "count": 2
+                },
+                {
+                  "startOffset": 3154,
+                  "endOffset": 3177,
+                  "count": 2
+                },
+                {
+                  "startOffset": 3179,
+                  "endOffset": 3261,
+                  "count": 2
+                },
+                {
+                  "startOffset": 3291,
+                  "endOffset": 3460,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3467,
+                  "endOffset": 3630,
+                  "count": 4
+                },
+                {
+                  "startOffset": 3507,
+                  "endOffset": 3570,
+                  "count": 1
+                },
+                {
+                  "startOffset": 3572,
+                  "endOffset": 3615,
+                  "count": 3
+                },
+                {
+                  "startOffset": 3637,
+                  "endOffset": 3807,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3814,
+                  "endOffset": 3923,
+                  "count": 0
+                },
+                {
+                  "startOffset": 4073,
+                  "endOffset": 4087,
+                  "count": 7
+                },
+                {
+                  "startOffset": 4088,
+                  "endOffset": 4092,
+                  "count": 6
+                },
+                {
+                  "startOffset": 4137,
+                  "endOffset": 4146,
+                  "count": 7
+                },
+                {
+                  "startOffset": 4148,
+                  "endOffset": 4162,
+                  "count": 5
+                },
+                {
+                  "startOffset": 4179,
+                  "endOffset": 4187,
+                  "count": 5
+                },
+                {
+                  "startOffset": 4189,
+                  "endOffset": 4203,
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "functionName": "renderFixture",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 7572,
+                  "endOffset": 8239,
+                  "count": 6
+                }
+              ]
+            },
+            {
+              "functionName": "renderState",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 8241,
+                  "endOffset": 9763,
+                  "count": 21
+                }
+              ]
+            },
+            {
+              "functionName": "renderView",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 9765,
+                  "endOffset": 10635,
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 9877,
+                  "endOffset": 9934,
+                  "count": 21
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 10154,
+                  "endOffset": 10306,
+                  "count": 21
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 10431,
+                  "endOffset": 10570,
+                  "count": 21
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 10686,
+                  "endOffset": 10872,
+                  "count": 19
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10725,
+                  "endOffset": 10871,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10911,
+                  "endOffset": 10991,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11057,
+                  "endOffset": 11115,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 11160,
+                  "endOffset": 11405,
+                  "count": 8
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11200,
+                  "endOffset": 11404,
+                  "count": 5
+                },
+                {
+                  "startOffset": 11260,
+                  "endOffset": 11326,
+                  "count": 3
+                },
+                {
+                  "startOffset": 11326,
+                  "endOffset": 11403,
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11442,
+                  "endOffset": 11589,
+                  "count": 11
+                },
+                {
+                  "startOffset": 11484,
+                  "endOffset": 11570,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11539,
+                  "endOffset": 11568,
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 11753,
+                  "endOffset": 11823,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11874,
+                  "endOffset": 12225,
+                  "count": 2
+                },
+                {
+                  "startOffset": 11919,
+                  "endOffset": 12224,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 12273,
+                  "endOffset": 12345,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 12394,
+                  "endOffset": 12428,
+                  "count": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "document": "username",
+      "entries": [
+        {
+          "url": "http://127.0.0.1:4197/account.js",
+          "scriptId": "6335",
+          "source": "const byId = id => document.getElementById(id);\nconst choice = byId('account-state');\nconst fixture = byId('account-fixture');\nconst longContent = byId('long-content');\nconst feedback = byId('account-feedback');\nconst panels = [...document.querySelectorAll('[data-panel]')];\nconst views = {\n  login: ['Qué bueno verte de vuelta', 'Entra con tu usuario o correo y sigue encontrando tu próximo reto.', ['idle', 'invalid', 'submitting', 'error', 'confirmed']],\n  register: ['Tu próxima partidita empieza aquí', 'Crea tu cuenta para practicar y compartir el reto con la gente.', ['idle', 'invalid', 'submitting', 'sent', 'error']],\n  verification: ['Confirma tu correo, a tu ritmo', 'Un paso para cuidar tu acceso y prepararte para competir.', ['idle', 'invalid', 'submitting', 'sent', 'error', 'expired', 'confirm', 'confirmed']],\n  recovery: ['Volvamos a encontrarnos jugando', 'Te acompañamos a recuperar tu acceso, paso a paso.', ['idle', 'invalid', 'submitting', 'sent', 'error']],\n  reset: ['Prepara tu regreso', 'Una nueva contraseña y vuelves a escoger tu próximo reto.', ['idle', 'invalid', 'submitting', 'expired', 'confirmed']],\n  settings: ['Tu espacio para seguir jugando', 'Revisa tus datos y cuida el acceso a tu cuenta.', ['idle', 'invalid', 'submitting', 'sent', 'error', 'confirm', 'confirmed', 'reauthenticate']],\n  username: ['Ponle nombre a tu juego', 'Un nombre para que la gente te reconozca en la próxima partida.', ['idle', 'invalid', 'submitting', 'confirmed']],\n};\nconst labels = { idle: 'Listo para completar', invalid: 'Campos por revisar', submitting: 'En proceso · muestra fija', sent: 'Solicitud recibida · muestra', error: 'No se pudo completar', expired: 'Enlace vencido o inválido', confirm: 'Enlace válido · confirmar', confirmed: 'Confirmado · muestra', reauthenticate: 'Acceso reciente requerido' };\nconst params = new URLSearchParams(location.search);\nconst allowedView = value => Object.hasOwn(views, value) ? value : 'login';\nlet view = allowedView(params.get('view'));\nlet currentEmail = 'arepita@example.invalid';\nfixture.value = ['unverified', 'older-terms'].includes(params.get('account')) ? params.get('account') : 'verified';\nlongContent.checked = params.get('long') === '1';\n\nfunction validate(form, focus = true) {\n  let first;\n  for (const field of form.querySelectorAll('[data-rule]')) {\n    const value = field.value;\n    const bytes = new TextEncoder().encode(value).length;\n    let error = '';\n    switch (field.dataset.rule) {\n      case 'username':\n        if (!/^[A-Za-z0-9_]{3,20}$/.test(value)) error = 'Usa de 3 a 20 letras de la A a la Z, números o guiones bajos.';\n        break;\n      case 'email':\n        if (value.length > 160 || !/^[^@,;\\s\\x00]+@[^@,;\\s\\x00]+$/u.test(value)) error = 'Revisa el correo: debe tener @, sin espacios, y hasta 160 caracteres.';\n        if (view === 'settings' && value.toLowerCase() === currentEmail.toLowerCase()) error = 'Escribe un correo distinto al actual.';\n        break;\n      case 'password': {\n        const length = [...new Intl.Segmenter('es', { granularity: 'grapheme' }).segment(value)].length;\n        if (length < 12 || length > 72 || bytes > 72 || value.includes('\\0')) error = 'Usa de 12 a 72 caracteres y hasta 72 bytes UTF-8, sin caracteres nulos.';\n        break;\n      }\n      case 'login-password':\n        if (!value || bytes > 72 || value.includes('\\0')) error = 'Escribe tu contraseña de hasta 72 bytes, sin caracteres nulos.';\n        break;\n      case 'confirmation':\n        if (!value || value !== form.querySelector('[data-rule=\"password\"]').value) error = 'Las contraseñas deben coincidir.';\n        break;\n      case 'identifier':\n        if (!value.trim() || value.length > 160 || value.includes('\\0')) error = 'Escribe tu usuario o correo de hasta 160 caracteres.';\n        break;\n      case 'terms':\n        if (!field.checked) error = 'Acepta los términos para crear tu cuenta.';\n        break;\n    }\n    field.setAttribute('aria-invalid', String(Boolean(error)));\n    const message = byId(`${field.id}-error`);\n    message.textContent = error ? `! ${error}` : '';\n    message.hidden = !error;\n    if (error && !first) first = field;\n  }\n  if (first && focus) first.focus();\n  return !first;\n}\n\nconst messages = {\n  login: { confirmed: '✓ Muestra de acceso correcto. No se inició sesión. Un correo sin confirmar permite explorar y practicar; confirma el correo antes de competir.', error: '! Usuario o contraseña inválidos. Revisa tus datos e intenta de nuevo.' },\n  register: { sent: '✓ Muestra de cuenta creada y verificación solicitada. No se creó una cuenta ni se envió correo. Inicia sesión con tu contraseña para confirmar el enlace.', error: '! Muestra: la cuenta se creó, pero no pudimos confirmar el envío del correo. Puedes iniciar sesión con tu contraseña. Espera al menos un minuto antes de solicitar otra verificación. Aquí no se creó una cuenta ni se envió correo.' },\n  verification: {\n    sent: 'ⓘ Si la cuenta necesita verificación, puedes recibir un enlace de 7 días. Espera al menos un minuto antes de reenviar; también hay límites por hora y por día. Tu enlace anterior sigue vigente hasta caducar. Muestra: no se envió correo.',\n    error: '! No pudimos confirmar el envío. Espera al menos un minuto antes de reenviar. Tu enlace anterior sigue vigente hasta caducar. Una falla de correo no habilita la competición sin confirmar.',\n    expired: '! El enlace es inválido, caducó o ya fue usado. Los enlaces duran 7 días. Puedes solicitar otra verificación.',\n    confirm: 'ⓘ Ejemplo de enlace válido. Inicia sesión en la cuenta de este correo y confirma el enlace en ese navegador. El enlace por sí solo no confirma el correo.',\n    confirmed: '✓ Correo confirmado en esta muestra. Este paso no inicia sesión ni cambia tu contraseña. En la aplicación puedes continuar con tu sesión o iniciar sesión con tu contraseña.',\n  },\n  recovery: {\n    sent: 'ⓘ Si la cuenta tiene un correo verificado, puedes recibir instrucciones. El enlace dura 15 minutos. Si no llega, intenta más tarde. Espera al menos un minuto antes de pedir otro; también hay límites por hora y por día. Tu enlace anterior sigue vigente hasta caducar. Muestra: no se envió correo.',\n    error: '! Si no recibes instrucciones, intenta más tarde. Espera al menos un minuto antes de pedir otro enlace. Tu enlace anterior sigue vigente hasta caducar. Solo el correo verificado puede recibir instrucciones.',\n  },\n  reset: { expired: '! El enlace es inválido, caducó, ya fue usado o no corresponde a tu sesión. Dura 15 minutos. Solicita otro enlace para continuar.', confirmed: '✓ Muestra: contraseña guardada. En la aplicación tus sesiones anteriores se cerrarán. Inicia sesión con tu nueva contraseña. Aquí no se cambió ninguna contraseña.' },\n  settings: { sent: 'ⓘ Muestra de confirmación solicitada al nuevo correo. Tu correo actual se conserva hasta que confirmes el cambio con acceso reciente. Abrir el enlace no cambia tu correo. Aquí no se envió correo.', error: '! No pudimos confirmar el envío. Vuelve a intentarlo más tarde y espera al menos un minuto antes de solicitar otro enlace. Conservas tu correo actual.', confirm: 'ⓘ Muestra del enlace para confirmar el nuevo correo. Tu acceso debe estar confirmado recientemente.', confirmed: '✓ Contraseña actualizada en esta muestra. No se guardó ningún cambio en una cuenta real.', reauthenticate: 'ⓘ Confirma tu acceso antes de cambiar el correo o la contraseña.' },\n  username: { confirmed: '✓ Nombre guardado en esta muestra. Será público y no se podrá cambiar. Aquí no se modificó una cuenta.' },\n};\n\nfunction renderFixture() {\n  byId('public-username').textContent = longContent.checked ? 'ArepitaConQuesoYGuasacacaDelÁvila' : 'Arepita_07';\n  byId('current-email').textContent = longContent.checked ? 'arepita.con.queso.y.guasacaca.para.revisar.el.espacio@example.invalid' : currentEmail;\n  byId('email-proof').textContent = fixture.value === 'unverified' ? 'ⓘ Correo sin confirmar. Puedes explorar y practicar.' : '✓ Correo confirmado';\n  byId('accepted-terms').textContent = fixture.value === 'older-terms' ? 'Versión 2026-10-01 · 1 de noviembre de 2026, 10:00 UTC (datos de muestra)' : 'Versión 2026-11-02 · 3 de noviembre de 2026, 10:00 UTC (datos de muestra)';\n}\n\nfunction renderState() {\n  const value = choice.value;\n  const busy = value === 'submitting';\n  const locked = value === 'reauthenticate';\n  const panel = byId(`${view}-panel`);\n  for (const form of panel.querySelectorAll('form')) {\n    form.setAttribute('aria-busy', String(busy));\n    for (const button of form.querySelectorAll('button[type=\"submit\"]')) {\n      button.dataset.rest ||= button.textContent;\n      button.textContent = busy ? button.dataset.busy : button.dataset.rest;\n      button.disabled = busy || locked;\n    }\n  }\n  feedback.hidden = value === 'idle';\n  feedback.dataset.kind = ['error', 'expired', 'invalid'].includes(value) ? 'error' : 'info';\n  feedback.textContent = value === 'invalid' ? '! Revisa los campos indicados para continuar.' : busy ? '… Muestra del estado en proceso. Conservamos tus datos mientras esperas.' : messages[view][value] || '';\n  byId('fixture-status').hidden = !busy;\n  byId('fixture-status').textContent = busy ? 'Muestra fija: No hay una solicitud en curso. Cambia el estado de muestra para continuar.' : '';\n  byId('verification-confirm').hidden = view !== 'verification' || value !== 'confirm';\n  byId('verification-form').hidden = view === 'verification' && ['confirm', 'confirmed'].includes(value);\n  byId('reset-form').hidden = view === 'reset' && value === 'expired';\n  byId('reset-recovery').hidden = view !== 'reset' || value !== 'expired';\n  byId('email-confirm').hidden = view !== 'settings' || value !== 'confirm';\n  byId('reauthenticate').hidden = !locked;\n}\n\nfunction renderView(nextView, state = 'idle', focus = false) {\n  view = allowedView(nextView);\n  panels.forEach(panel => { panel.hidden = panel.dataset.panel !== view; });\n  byId('account-title').textContent = views[view][0];\n  byId('account-intro-copy').textContent = views[view][1];\n  document.title = `${views[view][0]} · Juegamuchachón`;\n  choice.replaceChildren(...views[view][2].map(value => {\n    const option = document.createElement('option');\n    option.value = value;\n    option.textContent = labels[value];\n    return option;\n  }));\n  choice.value = views[view][2].includes(state) ? state : 'idle';\n  document.querySelectorAll('.specimen-nav a').forEach(link => {\n    if (link.dataset.view === view) link.setAttribute('aria-current', 'page');\n    else link.removeAttribute('aria-current');\n  });\n  renderState();\n  if (focus) byId('account-title').focus();\n}\n\ndocument.querySelectorAll('[data-view]').forEach(link => link.addEventListener('click', event => {\n  event.preventDefault();\n  history.pushState(null, '', `?view=${link.dataset.view}`);\n  renderView(link.dataset.view, 'idle', true);\n}));\nwindow.addEventListener('popstate', () => renderView(new URLSearchParams(location.search).get('view'), 'idle', true));\ndocument.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); byId('main').focus(); });\ndocument.querySelectorAll('form').forEach(form => form.addEventListener('submit', event => {\n  event.preventDefault();\n  if (!validate(form)) {\n    choice.value = 'invalid';\n    renderState();\n    return;\n  }\n  choice.value = form.dataset.success;\n  renderState();\n  feedback.focus();\n}));\nchoice.addEventListener('change', () => {\n  if (choice.value === 'invalid') byId(`${view}-panel`).querySelectorAll('form').forEach(form => validate(form, false));\n  renderState();\n});\nfixture.addEventListener('change', renderFixture);\nlongContent.addEventListener('change', renderFixture);\nbyId('confirm-verification').addEventListener('click', () => { choice.value = 'confirmed'; renderState(); feedback.focus(); });\nbyId('confirm-email').addEventListener('click', () => {\n  if (!validate(byId('email-form'))) { choice.value = 'invalid'; renderState(); return; }\n  currentEmail = byId('settings-email').value;\n  renderFixture();\n  choice.value = 'idle';\n  renderState();\n  feedback.hidden = false;\n  feedback.textContent = '✓ Correo actualizado en esta muestra. No cambió ninguna cuenta real.';\n  feedback.focus();\n});\nbyId('read-terms').addEventListener('click', () => { byId('terms-dialog').showModal(); byId('terms-title').focus(); });\nbyId('close-terms').addEventListener('click', () => byId('terms-dialog').close());\nrenderFixture();\nrenderView(view, params.get('state'));\n",
+          "functions": [
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 0,
+                  "endOffset": 12487,
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "functionName": "byId",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 13,
+                  "endOffset": 46,
+                  "count": 115
+                }
+              ]
+            },
+            {
+              "functionName": "allowedView",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 1907,
+                  "endOffset": 1961,
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "functionName": "validate",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 2220,
+                  "endOffset": 4222,
+                  "count": 3
+                },
+                {
+                  "startOffset": 2550,
+                  "endOffset": 2622,
+                  "count": 1
+                },
+                {
+                  "startOffset": 2644,
+                  "endOffset": 2970,
+                  "count": 0
+                },
+                {
+                  "startOffset": 2977,
+                  "endOffset": 3284,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3291,
+                  "endOffset": 3460,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3467,
+                  "endOffset": 3630,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3637,
+                  "endOffset": 3807,
+                  "count": 0
+                },
+                {
+                  "startOffset": 3814,
+                  "endOffset": 3923,
+                  "count": 0
+                },
+                {
+                  "startOffset": 4073,
+                  "endOffset": 4087,
+                  "count": 1
+                },
+                {
+                  "startOffset": 4088,
+                  "endOffset": 4092,
+                  "count": 2
+                },
+                {
+                  "startOffset": 4137,
+                  "endOffset": 4146,
+                  "count": 1
+                },
+                {
+                  "startOffset": 4148,
+                  "endOffset": 4162,
+                  "count": 1
+                },
+                {
+                  "startOffset": 4179,
+                  "endOffset": 4187,
+                  "count": 1
+                },
+                {
+                  "startOffset": 4189,
+                  "endOffset": 4203,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "renderFixture",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 7572,
+                  "endOffset": 8239,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "renderState",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 8241,
+                  "endOffset": 9763,
+                  "count": 10
+                }
+              ]
+            },
+            {
+              "functionName": "renderView",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 9765,
+                  "endOffset": 10635,
+                  "count": 3
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 9877,
+                  "endOffset": 9934,
+                  "count": 21
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 10154,
+                  "endOffset": 10306,
+                  "count": 13
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 10431,
+                  "endOffset": 10570,
+                  "count": 21
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 10686,
+                  "endOffset": 10872,
+                  "count": 19
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10725,
+                  "endOffset": 10871,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 10911,
+                  "endOffset": 10991,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11057,
+                  "endOffset": 11115,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 11160,
+                  "endOffset": 11405,
+                  "count": 8
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11200,
+                  "endOffset": 11404,
+                  "count": 2
+                },
+                {
+                  "startOffset": 11260,
+                  "endOffset": 11403,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11442,
+                  "endOffset": 11589,
+                  "count": 5
+                },
+                {
+                  "startOffset": 11484,
+                  "endOffset": 11570,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": true,
+              "ranges": [
+                {
+                  "startOffset": 11539,
+                  "endOffset": 11568,
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 11753,
+                  "endOffset": 11823,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 11874,
+                  "endOffset": 12225,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 12273,
+                  "endOffset": 12345,
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "functionName": "",
+              "isBlockCoverage": false,
+              "ranges": [
+                {
+                  "startOffset": 12394,
+                  "endOffset": 12428,
+                  "count": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

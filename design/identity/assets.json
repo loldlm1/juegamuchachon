@@ -770,5 +770,41 @@
     ],
     "artworkApproval": "Reuses accepted65 assets unchanged; new data compositions await package review",
     "evidence": "../../docs/work/spec64/issue-69.md"
+  },
+  "ticket70": {
+    "status": "account-presentation-local-review-candidate",
+    "entry": "account.html",
+    "styles": [
+      "tokens.css",
+      "styles.css",
+      "account.css"
+    ],
+    "behavior": "account.js",
+    "reusedAssets": [
+      "exports/wordmark.svg",
+      "exports/compact-mark.svg",
+      "exports/mascot-small.webp",
+      "fonts/montserrat.woff2"
+    ],
+    "newRasterAssets": [],
+    "components": [
+      {
+        "source": "account.html",
+        "role": "html-css-form-family",
+        "purpose": "Registration, login, verification/resend, recovery/reset, account settings and incomplete username; one terms checkbox and distinct accepted/latest terms metadata"
+      },
+      {
+        "source": "account.js",
+        "role": "bounded-presentation-state",
+        "purpose": "Synthetic retained-input validation, fixed submitting, requested/expired/confirmation/error samples; no transmission, storage or authentication"
+      },
+      {
+        "source": "catalog.js",
+        "role": "local-navigation",
+        "purpose": "Preserved full-name information dialog now links to actual local access/account specimens"
+      }
+    ],
+    "artworkApproval": "Reuses accepted #65 assets unchanged; account composition and whole-package acceptance remain separate",
+    "evidence": "../../docs/work/spec64/issue-70.md"
   }
 }

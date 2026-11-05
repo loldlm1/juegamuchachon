@@ -6,10 +6,12 @@ const dialog = byId('local-dialog');
 
 function showDialog(title, copy, returnToGame = false) {
   byId('practice-sample')?.remove();
+  byId('account-sample')?.remove();
   byId('dialog-title').textContent = title;
   byId('dialog-copy').textContent = copy;
   byId('dialog-close').textContent = returnToGame ? 'Volver al juego' : 'Cerrar';
   dialog.showModal();
+  byId('dialog-title').focus();
 }
 
 function showAccount() {
@@ -20,6 +22,13 @@ function showAccount() {
   } else {
     showDialog(byId('account-button').textContent, 'Correo confirmado. Puedes explorar juegos, practicar y revisar las salas antes de reservar.');
   }
+  const link = document.createElement('a');
+  link.id = 'account-sample';
+  link.className = 'button secondary';
+  const signedOut = accountChoice.value === 'signed-out';
+  link.href = signedOut ? './account.html?view=login' : `./account.html?view=settings&account=${accountChoice.value === 'unverified' ? 'unverified' : 'verified'}${longChoice.checked ? '&long=1' : ''}`;
+  link.textContent = signedOut ? 'Explorar acceso' : 'Explorar mi cuenta';
+  byId('dialog-close').before(link);
 }
 
 function showPractice() {

@@ -110,3 +110,14 @@ IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/id
 ```
 
 `IDENTITY_RESULTS_EVIDENCE_DIR` selects screenshot/contrast/V8 output; both opt-in flag and BASE_URL are required for this static seam. Ordinary application tests skip it. Account/chapita utility destinations are supplied by later tickets; no unavailable application route is linked from this master. Chromium responsive evidence remains separate from physical-device or Opera acceptance.
+## #70 — account access and recovery
+
+Use the catalog's **Entrar → Explorar acceso** or named profile's **Explorar mi cuenta**, or open [account.html](account.html). “Revisar cuenta” selects registration/login, verification/resend, recovery/reset, settings and incomplete-name examples; choose fixed invalid/submitting/sent/expired/confirmed states where applicable. “Cuenta de ejemplo” includes unverified and an earlier synthetic terms-acceptance record. Long stress names are only layout fixtures.
+
+The always-visible sample notice requires fictitious inputs. Forms neither transmit nor save fields, create accounts, log in, verify inboxes nor send mail. URL parameters select allowlisted illustrations; they confer no authentication. This page needs only the same local static server, pinned dependencies and browser already used by the other specimens.
+
+```sh
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_account.spec.ts --project=chromium --timeout=60000
+```
+
+Set `IDENTITY_ACCOUNT_EVIDENCE_DIR` for captures/contrast and separately captured, identical-source V8 coverage. Normal application-mode runs skip this target; opt-in requires BASE_URL. [Ticket evidence](../../docs/work/spec64/issue-70.md) records actual RED/GREEN and remaining review/physical-target limits. No new artwork/export/dependency is introduced; accepted masters/fonts/notices remain unchanged.
