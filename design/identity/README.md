@@ -44,3 +44,5 @@ IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/id
 ```
 
 Set `IDENTITY_ROOMS_EVIDENCE_DIR` to choose a room-specific screenshot/contrast/coverage output directory. Opted-in runs require BASE_URL; normal application-mode runs skip this standalone target. [Room evidence](../../docs/work/spec64/issue-67.md) records actual checks, the arithmetic source verification and browser limitations. [COPY.md](COPY.md), [STATES.md](STATES.md), [GUIDELINES.md](GUIDELINES.md) and [assets.json](assets.json) have labeled #67 extensions; they do not imply completion of the later competition or account families.
+
+The [independent review](../../docs/work/spec64/merge-67.md) records the pre-reservation gameplay-rules correction and current expanded-rule layout evidence. The original worker captures remain retained as that delivery's evidence.

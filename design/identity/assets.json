@@ -321,7 +321,7 @@
       {
         "source": "rooms.html",
         "role": "html-css-component",
-        "purpose": "Available/reserved wallet strip; offer terms, prize table, reserve action; waiting/countdown/rejoin/release feedback"
+        "purpose": "Available/reserved wallet strip; offer terms, saved gameplay rules disclosure, prize table, reserve action; waiting/countdown/rejoin/release feedback"
       }
     ],
     "artworkApproval": "Reuses owner-accepted #65 cover/mascot/marks without alteration; new room composition is a local review candidate",

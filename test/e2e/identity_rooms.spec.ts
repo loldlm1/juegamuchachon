@@ -41,7 +41,7 @@ async function contrast(page: Page) {
       const c = color.slice(0, 3).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
       return c[0] * .2126 + c[1] * .7152 + c[2] * .0722;
     };
-    return Object.fromEntries(['#view-title', '#view-intro', '.status-chip', '#available-balance', '.room-footnote', '.condition-numbers dt', '#reserve', '#lobby-status', '.participant-text span'].flatMap(selector => {
+    return Object.fromEntries(['#view-title', '#view-intro', '.status-chip', '#available-balance', '.room-footnote', '.condition-numbers dt', '#game-rules summary', '#game-rules p', '#reserve', '#lobby-status', '.participant-text span'].flatMap(selector => {
       const el = [...document.querySelectorAll(selector)].find(node => (node as HTMLElement).offsetWidth > 0);
       if (!el) return [];
       let background = [0, 0, 0, 0];
@@ -71,6 +71,23 @@ test('confirmed catalog visitor browses room conditions without reserving', asyn
   await expect(page.getByRole('table')).toContainText('120 / 50');
   await expect(page.getByRole('row', { name: /^4 / })).toContainText('122 / 98 / 75 / 45');
   await balance(page, '500', '0');
+});
+
+test('saved gameplay rules can be inspected before reserving an entry', async ({ page }) => {
+  await openRooms(page);
+  await conditions(page);
+  const summary = page.getByText('Cómo se juega esta partida', { exact: true });
+  await expect(summary).toBeVisible({ timeout: 3000 });
+  await summary.focus();
+  await page.keyboard.press('Enter');
+  const rules = page.locator('#game-rules');
+  for (const meaning of ['puntuación final', 'no son chapitas', 'arcos más amplios', '90 a 150', '250 ms', 'pagado antes', 'sin otra entrada', 'dos segundos de protección']) {
+    await expect(rules).toContainText(meaning);
+  }
+  await expect(rules).toContainText(/0%.*20%.*40%.*60%.*70%/);
+  await expect(rules).not.toContainText(/snake-|rules_version|adapter/);
+  await balance(page, '500', '0');
+  await expect(page.getByRole('button', { name: 'Reservar 100 chapitas y mi plaza', exact: true })).toBeEnabled();
 });
 
 test('full and unavailable rooms explain the boundary before offering another room', async ({ page }) => {
@@ -188,6 +205,10 @@ for (const [width, height] of [[320, 812], [390, 844], [844, 390], [1280, 800]])
     await page.getByLabel('Texto largo', { exact: true }).check();
     for (const stage of ['list', 'before', 'countdown', 'started', 'cancelled']) {
       if (stage !== 'list') await page.getByRole('combobox', { name: 'Momento de muestra', exact: true }).selectOption(stage);
+      if (stage === 'before') {
+        await page.getByText('Cómo se juega esta partida', { exact: true }).click();
+        await page.getByText('Cómo se reparte el bote', { exact: true }).click();
+      }
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       const ratios = await contrast(page);
       for (const [selector, ratio] of Object.entries(ratios)) expect(ratio, `${stage} ${selector}`).toBeGreaterThanOrEqual(4.5);

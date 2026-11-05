@@ -1,0 +1,47 @@
+{
+  "start_utc": "2026-11-05T14:54:05.091344+00:00",
+  "command": [
+    "npm",
+    "run",
+    "test:e2e",
+    "--",
+    "test/e2e/identity_rooms.spec.ts",
+    "test/e2e/identity_catalog.spec.ts",
+    "--project=chromium",
+    "--timeout=30000",
+    "--output=tmp/spec64-67-review-final-browser-4190"
+  ],
+  "base_url": "http://127.0.0.1:4190",
+  "exit_code": 0,
+  "end_utc": "2026-11-05T14:55:54.070626+00:00",
+  "elapsed_seconds": 108.98,
+  "server_pid": 2504302,
+  "server_exit": -15,
+  "tests_passed": 23,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "node": "24.16.0",
+  "npm": "11.13.0",
+  "playwright": "1.64.1",
+  "chromium": "156.0.8078.4",
+  "scope": "Static local identity bundle only; no Phoenix/PostgreSQL",
+  "rooms_js_sha256": "85c9be6ac7388dc781e4d1f19f51de13752a3f740e88d4ba351f89fee8c8978b",
+  "rooms_coverage": {
+    "metric": "executed V8 function/block ranges; nested ranges counted individually, not line/branch/byte coverage",
+    "covered": 73,
+    "total": 74,
+    "percent": 98.64864864864865,
+    "functionsCovered": 25,
+    "functionsTotal": 25,
+    "uncovered": [
+      {
+        "function": "",
+        "startOffset": 7330,
+        "endOffset": 7367,
+        "count": 0
+      }
+    ]
+  },
+  "original_worker_evidence_preserved": true,
+  "target_acceptance": "Not applicable to local-only ticket; package/device acceptance remains separate"
+}
