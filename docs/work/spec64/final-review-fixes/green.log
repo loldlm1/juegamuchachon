@@ -1,0 +1,11 @@
+> test:e2e
+> playwright test test/e2e/identity_render_lab.spec.ts --project=chromium --timeout=60000 --grep reviewer can change matched scenes --output=tmp/final-review-fixes/green-results
+
+
+Running 1 test using 1 worker
+
+(node:2899439) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › test/e2e/identity_render_lab.spec.ts:11:5 › reviewer can change matched scenes, start, stop and retain an interrupted attempt (10.0s)
+
+  1 passed (12.4s)

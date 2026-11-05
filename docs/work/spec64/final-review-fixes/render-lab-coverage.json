@@ -1,0 +1,866 @@
+[
+  {
+    "url": "http://127.0.0.1:4203/render-lab.js",
+    "scriptId": "7",
+    "source": "import { artSources } from './practice-art.js';\nimport { backingSize, makeScene, pose, protocol, summarize } from './render-model.mjs';\n\nconst $ = id => document.getElementById(id);\nconst canvas = $('scene'), context = canvas.getContext('2d');\nconst labels = { geometry: 'Geometr\u00eda actual aproximada', direct: 'Arte \u00b7 trazos repetidos', cached: 'Arte \u00b7 cach\u00e9' };\nconst densityLabels = { sparse: 'Despejada', crowded: 'Concurrida' };\nconst statusLabels = { running: 'En curso', complete: 'Completado', interrupted: 'Interrumpido', failed: 'Fallido' };\nconst modes = Object.keys(labels);\nconst initialization = { assets: [], decodedRasterPixels: 0 };\nlet heads, vectors, caches, surface, scale, active = false, stopReason = '', report = null;\nconst fixed = value => Number(value).toFixed(2);\n\nasync function fetchAsset(url, decode) {\n  const started = performance.now();\n  const response = await fetch(url);\n  if (!response.ok) throw new Error(`Recurso local no disponible: ${url}`);\n  const blob = await response.blob();\n  const row = { url, bytes: blob.size, fetchBodyMs: performance.now() - started };\n  const decodeStart = performance.now();\n  const value = await decode(blob);\n  row.decodeOrParseMs = performance.now() - decodeStart;\n  initialization.assets.push(row);\n  return value;\n}\nasync function imageFromBlob(blob) {\n  const image = new Image(), url = URL.createObjectURL(blob);\n  try { image.src = url; await image.decode(); } finally { URL.revokeObjectURL(url); }\n  initialization.decodedRasterPixels += image.naturalWidth * image.naturalHeight;\n  return image;\n}\nasync function readVectors(blob) {\n  const document = new DOMParser().parseFromString(await blob.text(), 'image/svg+xml');\n  return Object.fromEntries(['natural', 'collision'].map(id => [id, [...document.querySelectorAll(`#${id} > *`)].map(node => {\n    const path = new Path2D(node.getAttribute('d') || '');\n    if (node.tagName === 'circle') path.arc(Number(node.getAttribute('cx')), Number(node.getAttribute('cy')), Number(node.getAttribute('r')), 0, Math.PI * 2);\n    return { path, fill: node.getAttribute('fill'), stroke: node.getAttribute('stroke'), width: Number(node.getAttribute('stroke-width') || 1) };\n  })]));\n}\nfunction foodDetail(ctx, collision) {\n  for (const shape of vectors[collision ? 'collision' : 'natural']) {\n    if (shape.fill !== 'none') { ctx.fillStyle = shape.fill || '#000'; ctx.fill(shape.path); }\n    if (shape.stroke) { ctx.strokeStyle = shape.stroke; ctx.lineWidth = shape.width; ctx.stroke(shape.path); }\n  }\n}\nfunction bodyDetail(ctx, player, geometry = false) {\n  ctx.lineCap = 'round'; ctx.lineJoin = 'round';\n  const path = new Path2D();\n  player.body.forEach((point, index) => index ? path.lineTo(point.x, point.y) : path.moveTo(point.x, point.y));\n  if (geometry) { ctx.strokeStyle = player.id === 0 ? '#67ead2' : '#b39aff'; ctx.lineWidth = 12; ctx.stroke(path); return; }\n  ctx.strokeStyle = '#05091b'; ctx.lineWidth = 28; ctx.stroke(path);\n  ctx.strokeStyle = player.id === 0 ? '#20c8e6' : '#b294ff'; ctx.lineWidth = 22; ctx.stroke(path);\n  ctx.strokeStyle = player.id === 0 ? '#1562bc' : '#4c2b83'; ctx.lineWidth = player.id === 0 ? 18 : 8;\n  ctx.setLineDash(player.id === 0 ? [10, 20] : [1, 15]); ctx.lineCap = player.id === 0 ? 'butt' : 'round'; ctx.stroke(path); ctx.setLineDash([]);\n}\nfunction tile(width, height, x, y, draw) {\n  const image = document.createElement('canvas'); image.width = Math.ceil(width * scale); image.height = Math.ceil(height * scale);\n  const ctx = image.getContext('2d'); ctx.scale(scale, scale); ctx.translate(x, y); draw(ctx);\n  return { image, width, height, x, y };\n}\nfunction makeCaches() {\n  const started = performance.now();\n  caches = { food: [false, true].map(collision => tile(24, 24, 2, 2, ctx => foodDetail(ctx, collision))),\n    body: makeScene('crowded').players.map(player => tile(240, 64, 212, 32, ctx => bodyDetail(ctx, player))) };\n  initialization.cacheBuildMs = performance.now() - started;\n  initialization.cachePixels = [...caches.food, ...caches.body].reduce((n, item) => n + item.image.width * item.image.height, 0);\n}\nfunction drawTile(ctx, item) { ctx.drawImage(item.image, -item.x, -item.y, item.width, item.height); }\nfunction resize() {\n  const rect = canvas.getBoundingClientRect();\n  surface = { cssWidth: rect.width, cssHeight: rect.height, requestedDpr: window.devicePixelRatio, ...backingSize(rect.width, rect.height, window.devicePixelRatio) };\n  canvas.width = surface.width; canvas.height = surface.height;\n  scale = Math.min(surface.width / 1000, surface.height / 650);\n  if (heads) makeCaches();\n  $('surface').textContent = `\u00c1rea CSS ${fixed(rect.width)} \u00d7 ${fixed(rect.height)} px \u00b7 backing ${canvas.width} \u00d7 ${canvas.height} (${canvas.width * canvas.height} p\u00edxeles) \u00b7 DPR solicitado ${surface.requestedDpr}; aplicado ${fixed(surface.ratio)}.`;\n}\nfunction draw(mode, scene, frame) {\n  context.setTransform(1, 0, 0, 1, 0, 0); context.fillStyle = '#0a1530'; context.fillRect(0, 0, canvas.width, canvas.height);\n  context.setTransform(scale, 0, 0, scale, (canvas.width - 1000 * scale) / 2, (canvas.height - 650 * scale) / 2);\n  context.strokeStyle = '#15294d'; context.lineWidth = 1;\n  context.beginPath(); for (let x = 0; x < 1000; x += 50) { context.moveTo(x, 0); context.lineTo(x, 650); }\n  for (let y = 0; y < 650; y += 50) { context.moveTo(0, y); context.lineTo(1000, y); } context.stroke();\n  context.strokeStyle = '#ffd629'; context.lineWidth = 5; context.beginPath(); context.arc(500, 325, 295, 0, Math.PI * 2); context.stroke();\n  context.font = '800 15px Montserrat'; context.textAlign = 'center';\n  for (const food of scene.food) {\n    context.save(); context.translate(food.x - 10, food.y - 10);\n    if (mode === 'geometry') { context.fillStyle = food.value === null ? '#ffd761' : '#ff8d61'; context.beginPath(); context.arc(10, 10, food.value === null ? 3 : 7, 0, Math.PI * 2); context.fill(); }\n    else if (mode === 'cached') drawTile(context, caches.food[food.value === null ? 0 : 1]);\n    else foodDetail(context, food.value !== null);\n    context.restore();\n    if (food.value !== null) { context.strokeStyle = '#0a1530'; context.lineWidth = 4; context.strokeText(String(food.value), food.x, food.y - 14); context.fillStyle = '#f7f9ff'; context.fillText(String(food.value), food.x, food.y - 14); }\n  }\n  for (const player of [...scene.players].reverse()) {\n    const point = pose(player, frame); context.save(); context.translate(point.x, point.y);\n    if (mode === 'cached') drawTile(context, caches.body[player.id]); else bodyDetail(context, player, mode === 'geometry');\n    if (mode === 'geometry') {\n      context.fillStyle = player.id === 0 ? '#67ead2' : '#b39aff'; context.beginPath(); context.arc(0, 0, 8, 0, Math.PI * 2); context.fill();\n      context.fillStyle = '#10212b'; for (const y of [-3, 3]) { context.beginPath(); context.arc(4, y, 1.8, 0, Math.PI * 2); context.fill(); }\n    } else context.drawImage(heads[player.id === 0 ? 0 : 1], -26, -20, 60, 40);\n    context.fillStyle = '#f7f9ff'; context.strokeStyle = '#080d25'; context.lineWidth = 2;\n    if (player.id === 0) { context.beginPath(); context.moveTo(-40, -6); context.lineTo(-34, 0); context.lineTo(-40, 6); context.lineTo(-46, 0); context.closePath(); context.fill(); context.stroke(); }\n    else { context.beginPath(); context.arc(-24, -26, 11, 0, Math.PI * 2); context.fillStyle = '#101a3b'; context.fill(); context.strokeStyle = '#fff'; context.stroke(); context.fillStyle = '#fff'; context.font = '800 13px Montserrat'; context.fillText(String(player.id), -24, -21); }\n    context.font = '700 14px Montserrat'; context.strokeStyle = '#0a1530'; context.lineWidth = 4; context.strokeText(player.label, 0, -45); context.fillStyle = '#f7f9ff'; context.fillText(player.label, 0, -45); context.restore();\n  }\n}\nfunction preview() {\n  const scene = makeScene($('density').value);\n  canvas.dataset.counts = JSON.stringify(scene.counts);\n  $('workload').textContent = `${scene.counts.participants} participantes \u00b7 ${scene.counts.natural} comida natural \u00b7 ${scene.counts.collision} colisi\u00f3n y valores \u00b7 ${scene.counts.longBodies} cuerpos de 80 puntos, resto de 24 \u00b7 ${scene.counts.bodyPoints} puntos de cuerpo \u00b7 ${scene.counts.playerLabels} nombres \u00b7 semilla ${scene.seed}.`;\n  $('quality').textContent = $('treatment').value === 'geometry' ? 'Detalle reducido: geometr\u00eda actual aproximada; comparaci\u00f3n visual separada, no calidad equivalente.' : 'Calidad propuesta compartida: mismas cabezas WebP y formas SVG, cuerpo con bandas/puntos; sin blur ni glow por cuadro. La cach\u00e9 puede suavizar bordes subp\u00edxel: rev\u00edsalos.';\n  draw($('treatment').value, scene, 0);\n}\nasync function initialize() {\n  const started = performance.now();\n  await document.fonts.ready;\n  [heads, vectors] = await Promise.all([Promise.all([artSources.focused, artSources.relaxed].map(url => fetchAsset(url, imageFromBlob))), fetchAsset(artSources.elements, readVectors)]);\n  resize(); initialization.totalReadyMs = performance.now() - started;\n  $('initialization').textContent = JSON.stringify(initialization, null, 2);\n  preview(); $('run').disabled = false; $('status').textContent = 'Listo. La escena est\u00e1 quieta hasta ejecutar el protocolo.';\n}\nfunction measureAttempt(mode, scene, repeat) {\n  return new Promise(resolve => {\n    const attempt = { density: scene.density, mode, repeat, counts: scene.counts, status: 'running', cpuMsRaw: [], rafMsRaw: [] };\n    report.attempts.push(attempt);\n    let frame = 0, previous, request, settled = false;\n    const finish = (status, reason) => {\n      if (settled) return;\n      settled = true; cancelAnimationFrame(request); clearTimeout(deadline);\n      attempt.status = status; attempt.reason = reason || null; attempt.framesIncludingWarmup = frame;\n      attempt.stats = attempt.cpuMsRaw.length ? summarize(attempt.cpuMsRaw, attempt.rafMsRaw) : null;\n      resolve(attempt);\n    };\n    const deadline = setTimeout(() => finish(stopReason ? 'interrupted' : 'failed', stopReason || 'L\u00edmite de 8 s por intento'), 8000);\n    const callback = timestamp => {\n      if (stopReason) { finish('interrupted', stopReason); return; }\n      try {\n        const started = performance.now(); draw(mode, scene, frame); const cpu = performance.now() - started;\n        if (frame >= protocol.warmupFrames) { attempt.cpuMsRaw.push(cpu); attempt.rafMsRaw.push(timestamp - previous); }\n        previous = timestamp; frame++;\n        if (frame === protocol.warmupFrames + protocol.sampleFrames) finish('complete');\n        else request = requestAnimationFrame(callback);\n      } catch (error) { finish('failed', error.message); }\n    };\n    request = requestAnimationFrame(callback);\n  });\n}\nfunction showResults() {\n  $('results').replaceChildren();\n  for (const attempt of report.attempts) {\n    const row = document.createElement('tr'), stats = attempt.stats;\n    const values = [`${densityLabels[attempt.density]} / ${labels[attempt.mode]} / ${attempt.repeat}`, `${statusLabels[attempt.status]}${attempt.reason ? `: ${attempt.reason}` : ''}`,\n      stats ? `${fixed(stats.cpuMs.p50)} / ${fixed(stats.cpuMs.p95)}` : 'Sin muestras',\n      stats ? `${fixed(stats.rafMs.p50)} / ${fixed(stats.rafMs.p95)} / ${fixed(stats.rafMs.max)}` : 'Sin muestras',\n      stats ? String(stats.intervalsOver50ms) : '\u2014', stats ? fixed(stats.drawsPerSecond) : '\u2014'];\n    for (const value of values) { const cell = document.createElement('td'); cell.textContent = value; row.append(cell); }\n    $('results').append(row);\n  }\n}\nasync function run() {\n  if (active) return;\n  active = true; stopReason = '';\n  for (const id of ['run', 'download', 'density', 'treatment']) $(id).disabled = true;\n  $('stop').disabled = false;\n  report = { schema: 1, startedAt: new Date().toISOString(), protocol, surface: { ...surface, worldWidth: 1000, worldHeight: 650, backingWorldScale: scale },\n    environment: { userAgent: navigator.userAgent, viewport: { width: innerWidth, height: innerHeight }, visibility: document.visibilityState, hardwareConcurrency: navigator.hardwareConcurrency },\n    quality: { geometry: 'Reduced-detail current-style approximation; not unchanged runtime', direct: 'Kit heads + repeated SVG/body detail; no blur/glow', cached: 'Same source/detail cached at backing scale; subpixel filtering can differ' },\n    initialization: structuredClone(initialization), attempts: [] };\n  window.renderLabReport = report;\n  $('results').replaceChildren();\n  for (const density of ['sparse', 'crowded']) {\n    const scene = makeScene(density);\n    for (let repeat = 0; repeat < protocol.repeats && !stopReason; repeat++) {\n      const order = [...modes.slice(repeat), ...modes.slice(0, repeat)];\n      for (const mode of order) {\n        if (stopReason) break;\n        try {\n          $('density').value = density; $('treatment').value = mode; preview();\n          $('status').textContent = `Midiendo \u00b7 ${densityLabels[density]} \u00b7 ${labels[mode]} \u00b7 repetici\u00f3n ${repeat + 1}/3. Mant\u00e9n visible esta p\u00e1gina.`;\n          await measureAttempt(mode, scene, repeat + 1);\n        } catch (error) {\n          report.attempts.push({ density, mode, repeat: repeat + 1, counts: scene.counts, status: 'failed', reason: error.message, cpuMsRaw: [], rafMsRaw: [], stats: null });\n          stopReason = `Error de dibujo: ${error.message}`;\n        }\n        showResults();\n      }\n    }\n    if (stopReason) break;\n  }\n  report.finishedAt = new Date().toISOString(); report.stopReason = stopReason || null;\n  active = false;\n  for (const id of ['run', 'download', 'density', 'treatment']) $(id).disabled = false;\n  $('stop').disabled = true;\n  const failures = report.attempts.filter(attempt => attempt.status !== 'complete').length;\n  $('status').textContent = stopReason ? `Comparaci\u00f3n detenida: ${stopReason}. Se conservaron ${report.attempts.length} intentos.` : `Comparaci\u00f3n terminada: ${report.attempts.length} intentos; ${failures} incompletos o fallidos.`;\n  $('judgment').textContent = `Pendiente de revisi\u00f3n: ${failures ? 'hay intentos incompletos o fallidos; no concluyas una mejora.' : 'compara las tres repeticiones y el detalle visible antes de decidir.'} Este resultado local no aprueba GPU, Opera con ventana ni dispositivos f\u00edsicos pendientes.`;\n  if (!stopReason.startsWith('Error de dibujo:')) { resize(); preview(); }\n}\nfor (const id of ['density', 'treatment']) $(id).addEventListener('change', preview);\n$('run').addEventListener('click', run);\n$('stop').addEventListener('click', () => { stopReason = 'Solicitud de revisi\u00f3n'; });\n$('download').addEventListener('click', () => {\n  const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' }));\n  const link = document.createElement('a'); link.href = url; link.download = `culebreo-render-${report.startedAt.replaceAll(':', '-')}.json`; link.click();\n  setTimeout(() => URL.revokeObjectURL(url), 1000);\n});\nnew ResizeObserver(() => {\n  if (!heads) return;\n  const rect = canvas.getBoundingClientRect();\n  if (surface && rect.width === surface.cssWidth && rect.height === surface.cssHeight) return;\n  if (active) { stopReason = 'Superficie modificada'; return; }\n  resize(); preview();\n}).observe(canvas);\ndocument.addEventListener('visibilitychange', () => { if (active && document.hidden) stopReason = 'P\u00e1gina oculta'; });\ninitialize().catch(error => { $('status').textContent = `No se pudo preparar: ${error.message}. Recarga para reintentar.`; });\n",
+    "functions": [
+      {
+        "functionName": "",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 0,
+            "endOffset": 15411,
+            "count": 1
+          },
+          {
+            "startOffset": 14327,
+            "endOffset": 14369,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "functionName": "$",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 147,
+            "endOffset": 180,
+            "count": 137
+          }
+        ]
+      },
+      {
+        "functionName": "fixed",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 755,
+            "endOffset": 788,
+            "count": 6
+          }
+        ]
+      },
+      {
+        "functionName": "fetchAsset",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 791,
+            "endOffset": 1289,
+            "count": 3
+          },
+          {
+            "startOffset": 926,
+            "endOffset": 981,
+            "count": 0
+          }
+        ]
+      },
+      {
+        "functionName": "imageFromBlob",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 1290,
+            "endOffset": 1575,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "functionName": "readVectors",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 1576,
+            "endOffset": 2200,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "functionName": "",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 1756,
+            "endOffset": 2195,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "functionName": "",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 1816,
+            "endOffset": 2193,
+            "count": 4
+          },
+          {
+            "startOffset": 1877,
+            "endOffset": 1882,
+            "count": 2
+          },
+          {
+            "startOffset": 1920,
+            "endOffset": 2043,
+            "count": 2
+          },
+          {
+            "startOffset": 2181,
+            "endOffset": 2185,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "functionName": "foodDetail",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 2201,
+            "endOffset": 2520,
+            "count": 192
+          },
+          {
+            "startOffset": 2279,
+            "endOffset": 2292,
+            "count": 26
+          },
+          {
+            "startOffset": 2293,
+            "endOffset": 2304,
+            "count": 166
+          },
+          {
+            "startOffset": 2307,
+            "endOffset": 2518,
+            "count": 384
+          },
+          {
+            "startOffset": 2369,
+            "endOffset": 2378,
+            "count": 26
+          },
+          {
+            "startOffset": 2426,
+            "endOffset": 2514,
+            "count": 218
+          }
+        ]
+      },
+      {
+        "functionName": "bodyDetail",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 2521,
+            "endOffset": 3307,
+            "count": 104
+          },
+          {
+            "startOffset": 2780,
+            "endOffset": 2888,
+            "count": 52
+          },
+          {
+            "startOffset": 2816,
+            "endOffset": 2827,
+            "count": 16
+          },
+          {
+            "startOffset": 2828,
+            "endOffset": 2839,
+            "count": 36
+          },
+          {
+            "startOffset": 2888,
+            "endOffset": 2994,
+            "count": 52
+          },
+          {
+            "startOffset": 2994,
+            "endOffset": 3005,
+            "count": 6
+          },
+          {
+            "startOffset": 3006,
+            "endOffset": 3017,
+            "count": 46
+          },
+          {
+            "startOffset": 3093,
+            "endOffset": 3104,
+            "count": 6
+          },
+          {
+            "startOffset": 3105,
+            "endOffset": 3116,
+            "count": 46
+          },
+          {
+            "startOffset": 3150,
+            "endOffset": 3154,
+            "count": 6
+          },
+          {
+            "startOffset": 3155,
+            "endOffset": 3158,
+            "count": 46
+          },
+          {
+            "startOffset": 3194,
+            "endOffset": 3204,
+            "count": 6
+          },
+          {
+            "startOffset": 3205,
+            "endOffset": 3214,
+            "count": 46
+          },
+          {
+            "startOffset": 3247,
+            "endOffset": 3255,
+            "count": 6
+          },
+          {
+            "startOffset": 3256,
+            "endOffset": 3265,
+            "count": 46
+          }
+        ]
+      },
+      {
+        "functionName": "",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 2674,
+            "endOffset": 2761,
+            "count": 4400
+          },
+          {
+            "startOffset": 2698,
+            "endOffset": 2729,
+            "count": 4296
+          },
+          {
+            "startOffset": 2730,
+            "endOffset": 2761,
+            "count": 104
+          }
+        ]
+      },
+      {
+        "functionName": "tile",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 3308,
+            "endOffset": 3620,
+            "count": 28
+          }
+        ]
+      },
+      {
+        "functionName": "makeCaches",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 3621,
+            "endOffset": 4092,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "functionName": "",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 3719,
+            "endOffset": 3785,
+            "count": 4
+          }
+        ]
+      },
+      {
+        "functionName": "",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 3751,
+            "endOffset": 3784,
+            "count": 4
+          }
+        ]
+      },
+      {
+        "functionName": "",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 3831,
+            "endOffset": 3895,
+            "count": 24
+          }
+        ]
+      },
+      {
+        "functionName": "",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 3864,
+            "endOffset": 3894,
+            "count": 24
+          }
+        ]
+      },
+      {
+        "functionName": "",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 4032,
+            "endOffset": 4085,
+            "count": 28
+          }
+        ]
+      },
+      {
+        "functionName": "drawTile",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 4093,
+            "endOffset": 4195,
+            "count": 200
+          }
+        ]
+      },
+      {
+        "functionName": "resize",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 4196,
+            "endOffset": 4838,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "functionName": "draw",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 4839,
+            "endOffset": 7790,
+            "count": 25
+          },
+          {
+            "startOffset": 5231,
+            "endOffset": 5280,
+            "count": 500
+          },
+          {
+            "startOffset": 5317,
+            "endOffset": 5367,
+            "count": 325
+          },
+          {
+            "startOffset": 5630,
+            "endOffset": 6308,
+            "count": 718
+          },
+          {
+            "startOffset": 5726,
+            "endOffset": 5897,
+            "count": 356
+          },
+          {
+            "startOffset": 5768,
+            "endOffset": 5779,
+            "count": 308
+          },
+          {
+            "startOffset": 5780,
+            "endOffset": 5791,
+            "count": 48
+          },
+          {
+            "startOffset": 5854,
+            "endOffset": 5857,
+            "count": 308
+          },
+          {
+            "startOffset": 5858,
+            "endOffset": 5861,
+            "count": 48
+          },
+          {
+            "startOffset": 5897,
+            "endOffset": 6041,
+            "count": 362
+          },
+          {
+            "startOffset": 5930,
+            "endOffset": 5990,
+            "count": 174
+          },
+          {
+            "startOffset": 5980,
+            "endOffset": 5983,
+            "count": 152
+          },
+          {
+            "startOffset": 5984,
+            "endOffset": 5987,
+            "count": 22
+          },
+          {
+            "startOffset": 5990,
+            "endOffset": 6041,
+            "count": 188
+          },
+          {
+            "startOffset": 6094,
+            "endOffset": 6304,
+            "count": 94
+          },
+          {
+            "startOffset": 6308,
+            "endOffset": 6362,
+            "count": 23
+          },
+          {
+            "startOffset": 6362,
+            "endOffset": 7788,
+            "count": 106
+          },
+          {
+            "startOffset": 6483,
+            "endOffset": 6525,
+            "count": 26
+          },
+          {
+            "startOffset": 6525,
+            "endOffset": 6580,
+            "count": 80
+          },
+          {
+            "startOffset": 6610,
+            "endOffset": 6902,
+            "count": 52
+          },
+          {
+            "startOffset": 6654,
+            "endOffset": 6665,
+            "count": 16
+          },
+          {
+            "startOffset": 6666,
+            "endOffset": 6677,
+            "count": 36
+          },
+          {
+            "startOffset": 6816,
+            "endOffset": 6896,
+            "count": 104
+          },
+          {
+            "startOffset": 6902,
+            "endOffset": 6976,
+            "count": 54
+          },
+          {
+            "startOffset": 6948,
+            "endOffset": 6951,
+            "count": 7
+          },
+          {
+            "startOffset": 6952,
+            "endOffset": 6955,
+            "count": 47
+          },
+          {
+            "startOffset": 7093,
+            "endOffset": 7269,
+            "count": 23
+          },
+          {
+            "startOffset": 7269,
+            "endOffset": 7554,
+            "count": 83
+          },
+          {
+            "startOffset": 7788,
+            "endOffset": 7789,
+            "count": 23
+          }
+        ]
+      },
+      {
+        "functionName": "preview",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 7791,
+            "endOffset": 8638,
+            "count": 17
+          },
+          {
+            "startOffset": 8317,
+            "endOffset": 8420,
+            "count": 9
+          },
+          {
+            "startOffset": 8421,
+            "endOffset": 8595,
+            "count": 8
+          }
+        ]
+      },
+      {
+        "functionName": "initialize",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 8639,
+            "endOffset": 9198,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "functionName": "",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 8833,
+            "endOffset": 8870,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "functionName": "measureAttempt",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 9199,
+            "endOffset": 10669,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "functionName": "",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 9267,
+            "endOffset": 10665,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "functionName": "finish",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 9520,
+            "endOffset": 9880,
+            "count": 2
+          },
+          {
+            "startOffset": 9561,
+            "endOffset": 9568,
+            "count": 0
+          },
+          {
+            "startOffset": 9701,
+            "endOffset": 9708,
+            "count": 0
+          },
+          {
+            "startOffset": 9795,
+            "endOffset": 9842,
+            "count": 0
+          }
+        ]
+      },
+      {
+        "functionName": "",
+        "isBlockCoverage": false,
+        "ranges": [
+          {
+            "startOffset": 9914,
+            "endOffset": 10008,
+            "count": 0
+          }
+        ]
+      },
+      {
+        "functionName": "callback",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 10038,
+            "endOffset": 10613,
+            "count": 9
+          },
+          {
+            "startOffset": 10075,
+            "endOffset": 10121,
+            "count": 1
+          },
+          {
+            "startOffset": 10121,
+            "endOffset": 10288,
+            "count": 8
+          },
+          {
+            "startOffset": 10288,
+            "endOffset": 10364,
+            "count": 0
+          },
+          {
+            "startOffset": 10364,
+            "endOffset": 10473,
+            "count": 7
+          },
+          {
+            "startOffset": 10473,
+            "endOffset": 10492,
+            "count": 0
+          },
+          {
+            "startOffset": 10492,
+            "endOffset": 10548,
+            "count": 7
+          },
+          {
+            "startOffset": 10557,
+            "endOffset": 10607,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "functionName": "showResults",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 10670,
+            "endOffset": 11484,
+            "count": 3
+          },
+          {
+            "startOffset": 10770,
+            "endOffset": 11482,
+            "count": 4
+          },
+          {
+            "startOffset": 11017,
+            "endOffset": 11021,
+            "count": 0
+          },
+          {
+            "startOffset": 11037,
+            "endOffset": 11094,
+            "count": 0
+          },
+          {
+            "startOffset": 11125,
+            "endOffset": 11210,
+            "count": 0
+          },
+          {
+            "startOffset": 11241,
+            "endOffset": 11274,
+            "count": 0
+          },
+          {
+            "startOffset": 11288,
+            "endOffset": 11317,
+            "count": 0
+          },
+          {
+            "startOffset": 11358,
+            "endOffset": 11448,
+            "count": 24
+          }
+        ]
+      },
+      {
+        "functionName": "run",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 11485,
+            "endOffset": 14283,
+            "count": 2
+          },
+          {
+            "startOffset": 11522,
+            "endOffset": 11529,
+            "count": 0
+          },
+          {
+            "startOffset": 11628,
+            "endOffset": 11650,
+            "count": 8
+          },
+          {
+            "startOffset": 12555,
+            "endOffset": 12569,
+            "count": 4
+          },
+          {
+            "startOffset": 12688,
+            "endOffset": 13325,
+            "count": 5
+          },
+          {
+            "startOffset": 12714,
+            "endOffset": 12720,
+            "count": 2
+          },
+          {
+            "startOffset": 12720,
+            "endOffset": 13023,
+            "count": 3
+          },
+          {
+            "startOffset": 13023,
+            "endOffset": 13034,
+            "count": 2
+          },
+          {
+            "startOffset": 13034,
+            "endOffset": 13294,
+            "count": 1
+          },
+          {
+            "startOffset": 13294,
+            "endOffset": 13325,
+            "count": 3
+          },
+          {
+            "startOffset": 13442,
+            "endOffset": 13449,
+            "count": 0
+          },
+          {
+            "startOffset": 13533,
+            "endOffset": 13556,
+            "count": 8
+          },
+          {
+            "startOffset": 13809,
+            "endOffset": 13907,
+            "count": 0
+          },
+          {
+            "startOffset": 14040,
+            "endOffset": 14112,
+            "count": 0
+          },
+          {
+            "startOffset": 14257,
+            "endOffset": 14281,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "functionName": "",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 13628,
+            "endOffset": 13668,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "functionName": "",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 14447,
+            "endOffset": 14494,
+            "count": 1
+          }
+        ]
+      },
+      {
+        "functionName": "",
+        "isBlockCoverage": false,
+        "ranges": [
+          {
+            "startOffset": 14537,
+            "endOffset": 14864,
+            "count": 0
+          }
+        ]
+      },
+      {
+        "functionName": "",
+        "isBlockCoverage": true,
+        "ranges": [
+          {
+            "startOffset": 14886,
+            "endOffset": 15146,
+            "count": 1
+          },
+          {
+            "startOffset": 14915,
+            "endOffset": 15011,
+            "count": 0
+          },
+          {
+            "startOffset": 15012,
+            "endOffset": 15048,
+            "count": 0
+          },
+          {
+            "startOffset": 15050,
+            "endOffset": 15145,
+            "count": 0
+          }
+        ]
+      },
+      {
+        "functionName": "",
+        "isBlockCoverage": false,
+        "ranges": [
+          {
+            "startOffset": 15211,
+            "endOffset": 15281,
+            "count": 0
+          }
+        ]
+      },
+      {
+        "functionName": "",
+        "isBlockCoverage": false,
+        "ranges": [
+          {
+            "startOffset": 15303,
+            "endOffset": 15408,
+            "count": 0
+          }
+        ]
+      }
+    ]
+  }
+]

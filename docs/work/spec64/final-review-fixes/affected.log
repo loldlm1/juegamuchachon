@@ -1,0 +1,26 @@
+> test:e2e
+> playwright test test/e2e/identity_render_lab.spec.ts test/e2e/identity_catalog.spec.ts test/e2e/identity_handoff.spec.ts --project=chromium --timeout=60000 --grep reviewer can|all fixture|lab fits|surface changes|a missing|a recurring|local assets, font|review entry and assembled --output=tmp/final-review-fixes/affected-results
+
+
+Running 16 tests using 1 worker
+
+(node:2900303) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › test/e2e/identity_catalog.spec.ts:151:5 › local assets, font and browser effects stay inside the review bundle (2.6s)
+  ✓   2 [chromium] › test/e2e/identity_handoff.spec.ts:54:7 › review entry and assembled local destinations at 1280x800 (6.5s)
+  ✓   3 [chromium] › test/e2e/identity_handoff.spec.ts:54:7 › review entry and assembled local destinations at 390x844 (5.3s)
+  ✓   4 [chromium] › test/e2e/identity_handoff.spec.ts:54:7 › review entry and assembled local destinations at 844x390 (6.7s)
+  ✓   5 [chromium] › test/e2e/identity_handoff.spec.ts:54:7 › review entry and assembled local destinations at 320x812 (5.4s)
+  ✓   6 [chromium] › test/e2e/identity_handoff.spec.ts:54:7 › review entry and assembled local destinations at 375x812 (5.2s)
+  ✓   7 [chromium] › test/e2e/identity_render_lab.spec.ts:11:5 › reviewer can change matched scenes, start, stop and retain an interrupted attempt (9.4s)
+  ✓   8 [chromium] › test/e2e/identity_render_lab.spec.ts:42:5 › all fixture/mode previews use local assets and publish actual initialization and coverage (5.0s)
+  ✓   9 [chromium] › test/e2e/identity_render_lab.spec.ts:72:7 › lab fits 1280x800 with focus, controls and distinct quality wording (2.1s)
+  ✓  10 [chromium] › test/e2e/identity_render_lab.spec.ts:72:7 › lab fits 390x844 with focus, controls and distinct quality wording (1.7s)
+  ✓  11 [chromium] › test/e2e/identity_render_lab.spec.ts:72:7 › lab fits 844x390 with focus, controls and distinct quality wording (1.6s)
+  ✓  12 [chromium] › test/e2e/identity_render_lab.spec.ts:72:7 › lab fits 320x640 with focus, controls and distinct quality wording (1.4s)
+  ✓  13 [chromium] › test/e2e/identity_render_lab.spec.ts:72:7 › lab fits 375x667 with focus, controls and distinct quality wording (1.5s)
+  ✓  14 [chromium] › test/e2e/identity_render_lab.spec.ts:102:5 › surface changes preserve partial work and touch controls remain usable with reduced motion (1.1s)
+  ✓  15 [chromium] › test/e2e/identity_render_lab.spec.ts:117:5 › a missing local asset leaves a visible preparation error and no fabricated results (719ms)
+  ✓  16 [chromium] › test/e2e/identity_render_lab.spec.ts:126:5 › a recurring drawing exception retains failed attempts and restores export and setup (1.0s)
+
+  16 passed (1.0m)

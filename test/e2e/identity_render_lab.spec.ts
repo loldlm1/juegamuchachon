@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const enabled = process.env.IDENTITY_REVIEW === '1';
@@ -19,15 +19,23 @@ test('reviewer can change matched scenes, start, stop and retain an interrupted 
   await expect(page.locator('#quality')).toContainText('Calidad propuesta compartida');
   await page.getByRole('button', { name: 'Ejecutar comparación', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Detener y conservar', exact: true })).toBeEnabled({ timeout: 2000 });
+  await expect(page.getByRole('status')).toContainText('Midiendo · Despejada');
+  await expect(page.locator('#results')).toContainText('Completado', { timeout: 10000 });
   await page.getByRole('button', { name: 'Detener y conservar', exact: true }).click();
   await expect(page.getByRole('status')).toContainText('detenida', { timeout: 10000 });
-  await expect(page.locator('#results')).toContainText('interrupted');
+  await expect(page.locator('#results')).toContainText('Despejada');
+  await expect(page.locator('#results')).toContainText('Interrumpido');
   await expect(page.getByRole('button', { name: 'Guardar resultados JSON', exact: true })).toBeEnabled();
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Guardar resultados JSON', exact: true }).click();
   const exported = await download;
   expect(exported.suggestedFilename()).toMatch(/^culebreo-render-.*\.json$/);
   await exported.saveAs(`${evidence}/interrupted-download.json`);
+  const report = JSON.parse(readFileSync(`${evidence}/interrupted-download.json`, 'utf8'));
+  expect(report.schema).toBe(1);
+  expect(report.attempts[0].density).toBe('sparse');
+  expect(report.attempts[0].status).toBe('complete');
+  expect(report.attempts.at(-1).status).toBe('interrupted');
   await page.screenshot({ path: `${evidence}/interrupted-desktop.png`, fullPage: true });
 });
 
@@ -99,7 +107,8 @@ test('surface changes preserve partial work and touch controls remain usable wit
   await page.locator('#run').tap();
   await page.setViewportSize({ width: 844, height: 390 });
   await expect(page.getByRole('status')).toContainText('Superficie modificada', { timeout: 10000 });
-  await expect(page.locator('#results')).toContainText('interrupted');
+  await expect(page.locator('#results')).toContainText('Interrumpido');
+  expect(await page.evaluate(() => window.renderLabReport.attempts.at(-1).status)).toBe('interrupted');
   await expect(page.locator('#download')).toBeEnabled();
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   await context.close();
@@ -123,6 +132,7 @@ test('a recurring drawing exception retains failed attempts and restores export 
   });
   await expect(page.locator('#download')).toBeEnabled({ timeout: 5000 });
   await expect(page.locator('#run')).toBeEnabled();
-  await expect(page.locator('#results')).toContainText('failed');
+  await expect(page.locator('#results')).toContainText('Fallido');
+  expect(await page.evaluate(() => window.renderLabReport.attempts.at(-1).status)).toBe('failed');
   await expect(page.locator('#status')).toContainText('Error de dibujo');
 });

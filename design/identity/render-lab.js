@@ -4,6 +4,8 @@ import { backingSize, makeScene, pose, protocol, summarize } from './render-mode
 const $ = id => document.getElementById(id);
 const canvas = $('scene'), context = canvas.getContext('2d');
 const labels = { geometry: 'Geometría actual aproximada', direct: 'Arte · trazos repetidos', cached: 'Arte · caché' };
+const densityLabels = { sparse: 'Despejada', crowded: 'Concurrida' };
+const statusLabels = { running: 'En curso', complete: 'Completado', interrupted: 'Interrumpido', failed: 'Fallido' };
 const modes = Object.keys(labels);
 const initialization = { assets: [], decodedRasterPixels: 0 };
 let heads, vectors, caches, surface, scale, active = false, stopReason = '', report = null;
@@ -146,7 +148,7 @@ function showResults() {
   $('results').replaceChildren();
   for (const attempt of report.attempts) {
     const row = document.createElement('tr'), stats = attempt.stats;
-    const values = [`${attempt.density} / ${labels[attempt.mode]} / ${attempt.repeat}`, `${attempt.status}${attempt.reason ? `: ${attempt.reason}` : ''}`,
+    const values = [`${densityLabels[attempt.density]} / ${labels[attempt.mode]} / ${attempt.repeat}`, `${statusLabels[attempt.status]}${attempt.reason ? `: ${attempt.reason}` : ''}`,
       stats ? `${fixed(stats.cpuMs.p50)} / ${fixed(stats.cpuMs.p95)}` : 'Sin muestras',
       stats ? `${fixed(stats.rafMs.p50)} / ${fixed(stats.rafMs.p95)} / ${fixed(stats.rafMs.max)}` : 'Sin muestras',
       stats ? String(stats.intervalsOver50ms) : '—', stats ? fixed(stats.drawsPerSecond) : '—'];
@@ -173,7 +175,7 @@ async function run() {
         if (stopReason) break;
         try {
           $('density').value = density; $('treatment').value = mode; preview();
-          $('status').textContent = `Midiendo ${density} · ${labels[mode]} · repetición ${repeat + 1}/3. Mantén visible esta página.`;
+          $('status').textContent = `Midiendo · ${densityLabels[density]} · ${labels[mode]} · repetición ${repeat + 1}/3. Mantén visible esta página.`;
           await measureAttempt(mode, scene, repeat + 1);
         } catch (error) {
           report.attempts.push({ density, mode, repeat: repeat + 1, counts: scene.counts, status: 'failed', reason: error.message, cpuMsRaw: [], rafMsRaw: [], stats: null });
