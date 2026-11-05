@@ -66,12 +66,27 @@ ordinary menu/button clicks support current and earlier layouts without changing
 sequence1 or acceptance gates;11 fresh browser/native checks passed. D2's actual
 trace-proof hook is being prepared separately and has no executed artifact proof.
 
-The coordinator's exclusive whole-backend repeat is active on28a2ad0, retaining
-seed529211, four schedulers, max_cases8 and the owned PostgreSQL partition. Old
-failed exported coverage was preserved privately and removed from this owned
-run's coverage inputs; only the new run's export will be measured with
-`mix test.coverage`. Forced compile and application/worker assets already passed
-again. A passing full-suite/coverage result is still pending.
+The first post-correction whole run on28a2ad0 actually exited2 at **789/790
+passed**,465.235s command/441.9s tests, with one remaining fixture failure:
+the separate250-record suspended-writer case also exported before asynchronous
+drain completed. The earlier256-record case and both raw reconnect regressions
+passed. Unchanged unchunkedN12 catch-up passed at3.670570s under the five-second
+caller. Forced compile/assets passed again; no passing coverage is inferred.
+
+Primary60c4f8c adds exactly the same two completion/liveness assertions to that
+250-record case, preserving all250 admitted/exported, mailbox<=256, post-stop
+drop and the five-second production API. A full suspension/bulk audit found no
+other diagnostic bulk fixture with that gap. Journal9/9 passed,2.3s; independent
+proportional acceptance at24f9ad5 confirmed the two assertions and unchanged
+runtime/client/configuration/build inputs without claiming another test run.
+[Fixture acceptance](merge-stabilization-trace-control.md).
+
+The coordinator's third whole run is active on60c4f8c, retaining seed529211,
+four schedulers, max_cases8 and the same owned PostgreSQL partition. Application
+and build inputs are byte-identical to28a2ad0, so passing compile/assets are
+reused. Both failed exports were preserved privately and removed from this
+owned run's coverage inputs; only its new export will be measured with
+`mix test.coverage`. A passing full-suite/coverage result is still pending.
 
 ## Combined verification before the control correction
 
