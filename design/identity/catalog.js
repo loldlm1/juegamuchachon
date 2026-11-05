@@ -7,6 +7,7 @@ const dialog = byId('local-dialog');
 function showDialog(title, copy, returnToGame = false) {
   byId('practice-sample')?.remove();
   byId('account-sample')?.remove();
+  byId('chapitas-sample')?.remove();
   byId('dialog-title').textContent = title;
   byId('dialog-copy').textContent = copy;
   byId('dialog-close').textContent = returnToGame ? 'Volver al juego' : 'Cerrar';
@@ -21,6 +22,12 @@ function showAccount() {
     showDialog(byId('account-button').textContent, 'Correo sin confirmar. Puedes explorar los juegos y practicar. Confirma tu correo para ver salas, competir y usar las operaciones con chapitas.');
   } else {
     showDialog(byId('account-button').textContent, 'Correo confirmado. Puedes explorar juegos, practicar y revisar las salas antes de reservar.');
+    const link = document.createElement('a');
+    link.id = 'chapitas-sample';
+    link.className = 'button secondary';
+    link.href = './chapitas.html?account=signed-in';
+    link.textContent = 'Ver mis chapitas';
+    byId('dialog-close').before(link);
   }
   const link = document.createElement('a');
   link.id = 'account-sample';
@@ -61,6 +68,16 @@ function showRooms() {
     copy = 'Inicia sesión con correo confirmado para ver las salas y competir. Antes de reservar podrás revisar las condiciones y la entrada.';
   }
   showDialog('Primero, conoce la sala', copy, true);
+}
+
+function showChapitas() {
+  if (accountChoice.value === 'signed-in') {
+    location.href = './chapitas.html?account=signed-in';
+    return;
+  }
+  showDialog('Tus chapitas, con acceso confirmado', accountChoice.value === 'unverified'
+    ? 'Confirma tu correo para consultar el saldo y usar las operaciones con chapitas. Mientras tanto, puedes explorar los juegos y practicar.'
+    : 'Inicia sesión con correo confirmado para consultar y usar tus chapitas de prueba. Puedes seguir explorando los juegos.');
 }
 
 function renderAccount() {
@@ -172,6 +189,7 @@ document.querySelectorAll('[data-action]').forEach(button => {
   button.addEventListener('click', () => {
     const action = button.dataset.action;
     if (action === 'account') showAccount();
+    if (action === 'chapitas') showChapitas();
     if (action === 'practice') showPractice();
     if (action === 'rooms') showRooms();
     if (action === 'ranking') location.href = './ranking.html';

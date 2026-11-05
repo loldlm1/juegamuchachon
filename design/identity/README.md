@@ -121,3 +121,12 @@ IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/id
 ```
 
 Set `IDENTITY_ACCOUNT_EVIDENCE_DIR` for captures/contrast and separately captured, identical-source V8 coverage. Normal application-mode runs skip this target; opt-in requires BASE_URL. [Ticket evidence](../../docs/work/spec64/issue-70.md) records actual RED/GREEN and remaining review/physical-target limits. No new artwork/export/dependency is introduced; accepted masters/fonts/notices remain unchanged.
+## #71 — chapitas and activity review
+
+Open [chapitas.html](chapitas.html), or choose the confirmed catalog's **Chapitas** / **Ver mis chapitas** action or the room navigation link. Direct access selects a visibly synthetic confirmed fixture; `?account=signed-out` and `?account=unverified` demonstrate the existing access gate. The native forms validate actual entered text, retain values and show pending sample requests. Separate **Revisar chapitas** controls inspect completed/failed outcomes, empty/loading/error/partial/unavailable/recovered history and long exact amounts. “Preparar otra muestra” resets the synthetic request, not a real pending operation.
+
+```sh
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4198 npm run test:e2e -- test/e2e/identity_chapitas.spec.ts --project=chromium
+```
+
+`IDENTITY_CHAPITAS_EVIDENCE_DIR` selects screenshot/contrast/V8 coverage output. Default runs skip; opted-in missing `BASE_URL` fails explicitly. All money arithmetic uses exact integer hundredths; no live wallet, request, storage, mail, backend or provider is touched. Reuses existing local assets without new graphics/export tooling. [Ticket evidence](../../docs/work/spec64/issue-71.md) records the source policy checks, browser results and limitations; the later whole-package and physical-target review remains separate.

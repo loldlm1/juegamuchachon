@@ -806,5 +806,42 @@
     ],
     "artworkApproval": "Reuses accepted #65 assets unchanged; account composition and whole-package acceptance remain separate",
     "evidence": "../../docs/work/spec64/issue-70.md"
+  },
+  "ticket71": {
+    "status": "local-review-candidate",
+    "entry": "chapitas.html",
+    "styles": [
+      "tokens.css",
+      "styles.css",
+      "chapitas.css"
+    ],
+    "behavior": "chapitas.js",
+    "reusedAssets": [
+      "exports/wordmark.svg",
+      "exports/compact-mark.svg",
+      "exports/mascot-small.webp",
+      "fonts/montserrat.woff2"
+    ],
+    "newRasterAssets": [],
+    "newVectorAssets": [],
+    "components": [
+      {
+        "source": "chapitas.html",
+        "role": "semantic-html-css-composition",
+        "purpose": "Available/reserved cards with nonwrapping exact numeric tokens and wrapping units; labeled native amount forms; request status/heading feedback and stacked labeled history movements"
+      },
+      {
+        "source": "chapitas.js",
+        "role": "bounded-synthetic-state",
+        "purpose": "Exact BigInt hundredths, existing whole recarga/exact withdrawal and capacity policies, pending/completed/failed snapshots, retained input, access/history recovery fixtures; no storage or requests"
+      },
+      {
+        "source": "catalog.js",
+        "role": "local-navigation",
+        "purpose": "Confirmed-only chapitas navigation; signed-out and unverified access explanations; existing catalog/game/future/account/ranking routes preserved"
+      }
+    ],
+    "artworkApproval": "Existing owner-accepted identity reused without alteration; this utility composition and full-package acceptance remain outstanding",
+    "evidence": "../../docs/work/spec64/issue-71.md"
   }
 }
