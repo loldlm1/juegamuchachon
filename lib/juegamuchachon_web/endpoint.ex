@@ -51,6 +51,8 @@ defmodule JuegamuchachonWeb.Endpoint do
     event_prefix: [:phoenix, :endpoint],
     log: {__MODULE__, :request_log_level, []}
 
+  plug JuegamuchachonWeb.DiagnosticBodyLimit
+
   plug Plug.Parsers,
     parsers: [:urlencoded, :multipart, :json],
     pass: ["*/*"],

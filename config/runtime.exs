@@ -15,6 +15,13 @@ environment =
 config :juegamuchachon, :environment, environment
 config :juegamuchachon, :release_revision, System.get_env("SOURCE_REVISION", "development")
 
+# Diagnostics are independent of benchmark and game availability flags. A missing
+# or unsafe directory disables recording safely; it must never prevent boot.
+config :juegamuchachon,
+       :game_incident_directory,
+       System.get_env("GAME_INCIDENT_DIR") ||
+         if(environment in [:staging, :production], do: "/var/lib/juegamuchachon/incidents")
+
 # Public identity only; plaintext bootstrap passwords are transient operator stdin.
 case System.get_env("OWNER_EMAIL") do
   nil ->

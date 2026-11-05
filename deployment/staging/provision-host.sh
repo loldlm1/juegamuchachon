@@ -30,6 +30,7 @@ install -m 0700 -d /etc/juegamuchachon/staging /var/lib/juegamuchachon/staging /
 install -m 0755 -d /opt/juegamuchachon/staging
 # UIDs are verified against the pinned official images. Parent directories stay private.
 install -o 70 -g 70 -m 0700 -d /var/lib/juegamuchachon/staging/postgres
+install -o 10002 -g 10002 -m 0700 -d /var/lib/juegamuchachon/staging/incidents
 install -o 10001 -g 10001 -m 0700 -d /var/lib/juegamuchachon/staging/caddy-data /var/lib/juegamuchachon/staging/caddy-config
 ufw allow 80/tcp comment 'Juegamuchachon staging HTTP validation'
 ufw allow 443/tcp comment 'Juegamuchachon staging HTTPS'

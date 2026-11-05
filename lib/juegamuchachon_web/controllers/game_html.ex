@@ -3,6 +3,7 @@ defmodule JuegamuchachonWeb.GameHTML do
   alias JuegamuchachonWeb.GameComponents
 
   def show(assigns) do
+    assigns = Map.put_new(assigns, :diagnostic, %{token: nil})
     assigns = Map.put(assigns, :snake?, assigns.contract["game_key"] == "snake-primitive")
 
     ~H"""
@@ -18,6 +19,7 @@ defmodule JuegamuchachonWeb.GameHTML do
       id="authoritative-game"
       class="snake-game"
       data-match-id={@match_id}
+      data-diagnostic-context={@diagnostic.token}
       data-game-adapter={@contract["adapter"]}
       data-game-release={@contract["game_release"]}
       data-user-id={@user_id}
@@ -99,6 +101,7 @@ defmodule JuegamuchachonWeb.GameHTML do
     <section
       id="authoritative-game"
       data-match-id={@match_id}
+      data-diagnostic-context={@diagnostic.token}
       data-game-adapter={@contract["adapter"]}
       data-game-release={@contract["game_release"]}
       data-user-id={@user_id}

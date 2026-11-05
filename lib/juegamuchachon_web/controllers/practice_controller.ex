@@ -6,8 +6,18 @@ defmodule JuegamuchachonWeb.PracticeController do
 
   def snake(conn, _params) do
     case Juegamuchachon.Practice.snake_profile() do
-      {:ok, profile} -> render(conn, :snake, profile: profile)
-      _ -> conn |> put_status(:not_found) |> html("No disponible.")
+      {:ok, profile} ->
+        render(conn, :snake,
+          profile: profile,
+          diagnostic:
+            Juegamuchachon.Diagnostics.practice_context(
+              conn.assigns.current_scope.user.id,
+              profile
+            )
+        )
+
+      _ ->
+        conn |> put_status(:not_found) |> html("No disponible.")
     end
   end
 
