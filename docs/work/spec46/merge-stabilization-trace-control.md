@@ -55,8 +55,10 @@ All four final production SHA256 values exactly match preliminary source review:
 Private copied dependencies/build outputs use locked Ecto 3.14.3 from accepted
 mechanics; the root's stale 3.14.2 tree is not used or mutated. The approved local
 `.env.dev` copy is 0600, with owned PostgreSQL partition `_trace_control_merge`.
-No raw `.envrc`, target credential, SSH, owner/MFA identity or external service
-was read or used. ECC security-review and verification-loop guided this check.
+No raw `.envrc`, target credential, target SSH session, owner/MFA identity or
+mail service was read or used. The authorized repository branch push uses its
+ordinary Git transport. ECC security-review and verification-loop guided this
+check.
 
 Commands below ran with `MIX_ENV=test MIX_TEST_PARTITION=_trace_control_merge
 ERL_FLAGS='+S 4:4'` in the isolated worktree:
