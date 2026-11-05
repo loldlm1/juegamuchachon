@@ -135,10 +135,9 @@ test('started/rejoin and cancellation distinguish committed entry from released 
   await expect(page.getByText('Entrada comprometida: 100 chapitas.', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Salir y liberar reserva', exact: true })).not.toBeVisible();
   await page.getByRole('button', { name: 'Volver a mi partida', exact: true }).click();
-  await expect(page.getByRole('dialog')).toContainText('La vista de competencia está pendiente');
-  await expect(page.getByRole('dialog')).toContainText('el tiempo continúa');
-  await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: 'Volver a mi partida', exact: true })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'Volviendo a tu partida', exact: true })).toBeVisible();
+  await page.getByRole('dialog').getByRole('link', { name: 'Volver a las salas', exact: true }).click();
+  await review(page);
   await page.getByRole('combobox', { name: 'Momento de muestra', exact: true }).selectOption('cancelled');
   await expect(page.getByRole('heading', { name: 'La sala fue cancelada', exact: true })).toBeVisible();
   await balance(page, '500', '0');
@@ -249,7 +248,6 @@ test('room demonstrations measure meaningful Chromium V8 ranges', async ({ page 
   await page.locator('#ready').click(); await page.locator('#ready').click();
   for (const phase of ['countdown', 'started', 'cancelled', 'released', 'before', 'waiting']) {
     await page.getByRole('combobox', { name: 'Momento de muestra', exact: true }).selectOption(phase);
-    if (phase === 'started') { await page.locator('#rejoin').click(); await page.getByRole('button', { name: 'Volver a la sala', exact: true }).click(); }
   }
   await page.locator('#leave').click(); await page.locator('#find-room').click();
   const entries = (await page.coverage.stopJSCoverage()).filter(entry => entry.url.endsWith('/rooms.js'));

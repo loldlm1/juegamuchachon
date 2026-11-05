@@ -29,13 +29,13 @@ Set both `IDENTITY_REVIEW=1` and `BASE_URL`: the flag opts into this separate re
 
 To rebuild the existing display exports, run `python3 design/identity/tools/export-assets.py`. It uses the retained source files, Python FontTools/Brotli and ImageMagick `convert`; it neither downloads nor generates artwork. Vector masters are copied to their standalone exports, preserving manual source edits. The optional `--refresh-vectors` flag deliberately reconstructs all three vector masters from the editable geometry/lettering recipe in that script; it replaces manual edits and should only be used for a deliberate source revision. Update `assets.json` after changing sources/exports. Those host tools are prerequisites, not repository dependencies. Built-in hosted generation access is separate from cloning this repository, and no API credentials are included or required to review the package.
 
-The catalog uses the selected Culebreo display concept. The running application's Serpientes identifiers, releases, account rules, game mechanics and financial boundaries are unchanged. Gameplay, room/lobby, full account, chapita/ranking screens, final future-game artwork, rendering benchmarks and the portable identity skill belong to later tickets. Actual Opera/physical-tablet evidence is separate from local Chromium rendering.
+The catalog uses the selected Culebreo display concept. The running application's Serpientes identifiers, releases, account rules, game mechanics and financial boundaries are unchanged. Subsequent ticket sections below extend this package within that boundary. Actual Opera/physical-tablet evidence is separate from local Chromium rendering.
 
 ## #67 — rooms and lobby review
 
 The confirmed-account catalog's **“Ver salas para jugar”** now opens [rooms.html](rooms.html). Signed-out/unverified example accounts retain their access explanation. Directly opening the page selects the clearly identified synthetic confirmed-account fixture; it does not establish a real session or bypass application authorization.
 
-Inspect available/full/unavailable offers, review terms before reserving and exercise the local reserve/ready/release controls. The separate **“Revisar estados”** panel supplies independent waiting/countdown/started/pre-start-cancelled moments, loading/empty/error/partial/recovered lists, a known unsuccessful reservation and long content. Fixed moments do not run a game clock or call a server. Rejoin currently explains that competition presentation is pending #68. The running application and all its routes/financial behavior remain untouched.
+Inspect available/full/unavailable offers, review terms before reserving and exercise the local reserve/ready/release controls. The separate **“Revisar estados”** panel supplies independent waiting/countdown/started/pre-start-cancelled moments, loading/empty/error/partial/recovered lists, a known unsuccessful reservation and long content. Fixed moments do not run a game clock or call a server. Rejoin now opens the local competitive specimen delivered by #68. The running application and all its routes/financial behavior remain untouched.
 
 Use the same loopback server, with the focused command:
 
@@ -62,6 +62,42 @@ IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4188 npm run test:e2e -- test/e2e/id
 ```
 
 New head exports can be reproduced with existing ImageMagick: for each `focused`/`relaxed` master `masters/culebreo-head-<expression>-v1.png`, resize to 192×128, strip export metadata and encode WebP quality88 for `exports/culebreo-head-<expression>.webp`; resize to 96×64 for the `-small.webp` export. Preserve the masters and alpha; these are resize exports, not new variants. `masters/culebreo-elements.svg` copies byte-for-byte to its SVG export. The #65 exporter still rebuilds its original assets only; the exact #66 commands and prompts are in [PROVENANCE.md](PROVENANCE.md). No package installation or generation API key is needed to view/re-export the files; fresh raster generation requires separate hosted-tool availability.
+
+## Ticket #72 — future-game catalog proposals
+
+Corredera and Pinta la Zona now have separate detailed, text-free covers and editable title sources in the local catalog. Open `#corredera` or `#pinta-la-zona`, or use each card's “Ver propuesta” link. Both remain visibly “En proyecto” / “Aún no disponible”; “Ver Culebreo” opens existing information. No game, map, movement, avatar, tools, capacity, payout or release is defined by the art. These new samples await owner review; the accepted #65 baseline remains accepted.
+
+[Future-game proof](future-catalog-proof.html) shows large/small artwork and titles. [#72 evidence](../../docs/work/spec64/issue-72.md) records actual browser/TDD/coverage/exports and review limits. The canonical [guide](GUIDELINES.md), [copy](COPY.md), [states](STATES.md), [inventory](assets.json) and [provenance/prompts](PROVENANCE.md) contain clearly labeled #72 additions.
+
+Rebuild only these assets with `python3 design/identity/tools/export-future-catalog.py`. It uses the existing host FontTools/ImageMagick and retained font, preserves raster masters and manual SVG source edits, and requires no new dependency or generation access. `--refresh-titles` deliberately rebuilds title sources from the recipe. Both titles have live text sources plus real per-glyph paths; neither is a bitmap wrapped in SVG. Review needs no hosted tool, API credential or CDN.
+
+With a local static server running, the additional opt-in checks use the existing pinned dependencies:
+
+```sh
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_future_catalog.spec.ts --project=chromium --output=tmp/spec64-72-results
+```
+
+Without `IDENTITY_REVIEW=1` these nine future-catalog checks skip; opted-in missing `BASE_URL` fails explicitly. Existing catalog checks remain applicable. No running Phoenix application or database is exercised.
+
+## #68 — competitive presentation
+
+Open [competition.html](competition.html) directly or use the started room fixture's **“Volver a mi partida”** action. The connecting panel begins the fixed review flow; **“Ver escena activa”** displays the accepted Culebreo kit in a 2-participant competitive composition. **“Revisar competencia”** selects connecting/active/reconnecting/partial/unavailable/end moments and long names. Menu settings reuse the existing left/right joystick and upper/lower opposite-side Impulso controls; no preference is saved.
+
+The clock and points are fixed synthetic instants. No connection, authoritative simulation, transport, countdown, input-to-visible response or performance metric runs here. Menu/disconnection copy preserves continuing server time; reconnect never collects another entry, pauses, substitutes bots or promises a refund. Escape closes a panel while retaining its connection/end status and last displayed points/effect. The ended moment leads to a real local **“Resultado por confirmar”** section; the eventual #69 destination remains for assembled navigation review, without a missing-page link or invented settlement.
+
+```sh
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4194 npm run test:e2e -- test/e2e/identity_competition.spec.ts test/e2e/identity_rooms.spec.ts --project=chromium
+```
+
+`IDENTITY_COMPETITION_EVIDENCE_DIR` selects screenshot/contrast/V8-range output. Default runs skip this standalone suite and selected runs require BASE_URL. See [ticket evidence](../../docs/work/spec64/issue-68.md) for actual checks and limits. This specimen introduces no new artwork; acceptance of the initial #66 game sample does not establish owner acceptance of this new composition or the full package.
+
+## #73 — rendering lab
+
+Open [render-lab.html](render-lab.html), also linked from the practice art proof's reviewer area. It is a bounded deterministic art comparison with Spanish setup, scene previews, start/stop, retained partial attempts and JSON export. Run the same loopback server; it requires no app, database or real browser profile. The [protocol](../../docs/work/spec64/render-lab/protocol.md) defines exact counts, seed, quality, warmup/repeats, backing cap, metrics, ordering and pending physical targets. [Ticket evidence](../../docs/work/spec64/issue-73.md) records actual RED/GREEN and results.
+
+Use `node --test --experimental-test-coverage --test-coverage-include='**/render-model.mjs' test/benchmark/identity_render_lab.test.mjs` for deterministic model/statistics checks. Browser checks opt in with `IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4193 npm run test:e2e -- test/e2e/identity_render_lab.spec.ts --project=chromium --timeout=60000`; `IDENTITY_RENDER_EVIDENCE_DIR` selects evidence output. Default mode skips this foreign target; opt-in without BASE_URL fails before launching the app.
+
+For a finite actual measurement, run `BASE_URL=http://127.0.0.1:4193 node design/identity/tools/measure-render-lab.mjs chromium`, then separately `opera` on a host with `/usr/bin/opera`. `RENDER_RESULT_DIR` selects a result folder and `RENDER_CONDITIONS` records observed host contention. Save results before running again: each browser result filename is replaced deliberately. The helper defaults to temporary isolated headless profiles; `RENDER_HEADED=1` uses an existing display and writes a separate `opera-headed.json` (for example, `RENDER_HEADED=1 BASE_URL=http://127.0.0.1:4193 node design/identity/tools/measure-render-lab.mjs opera`). It records versions/hardware/graphics/focus and does not install or stop user software. Serialize browser suites and measurements on modest hardware. Raw results distinguish pinned Chromium, failed headless Opera and completed isolated headed Opera with AMD Mesa graphics. Headed/headless graphics are separate conditions; physical-tablet/phone and normal owner-profile/full-game performance are not established.
 
 ## #69 — results and rankings review
 

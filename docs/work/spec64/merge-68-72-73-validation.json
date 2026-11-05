@@ -1,0 +1,277 @@
+{
+  "assets": {
+    "verified": 39,
+    "priorRecordsPreservedExactly": 27,
+    "newPending": 12,
+    "approvalCounts": {
+      "reference-or-third-party-source-not-artwork-approval": 7,
+      "initial-baseline-owner-accepted": 12,
+      "initial-culebreo-game-sample-owner-accepted-2026-11-05": 8,
+      "pending-owner-review-concept-only": 12
+    }
+  },
+  "links": {
+    "localReferencesVerified": 238,
+    "htmlUniqueIdsAndFragments": true
+  },
+  "rawMeasurements": {
+    "chromium": {
+      "status": "complete",
+      "attempts": 18,
+      "samplePairs": 1620,
+      "sourceHashesMatch": true,
+      "rotatedOrderCountsAndStatisticsVerified": true,
+      "summaryMatches": true
+    },
+    "opera": {
+      "status": "partial-or-failed",
+      "attempts": 18,
+      "samplePairs": 0,
+      "sourceHashesMatch": true,
+      "rotatedOrderCountsAndStatisticsVerified": true,
+      "summaryMatches": true
+    },
+    "opera-headed": {
+      "status": "complete",
+      "attempts": 18,
+      "samplePairs": 1620,
+      "sourceHashesMatch": true,
+      "rotatedOrderCountsAndStatisticsVerified": true,
+      "summaryMatches": true
+    }
+  },
+  "limitations": [
+    "Exploratory raw predates source-hash field; retained as historical exploratory evidence.",
+    "Browser-layout evidence is not physical-device acceptance.",
+    "Art-performance judgment remains pending; reduced geometry is unequal quality."
+  ],
+  "reviewBaseline": "5dd1a6a0cfeb3efeb1784bfbbf9417a3796f0d00",
+  "candidateSources": {
+    "72": "04cdae98f48b169b12b4d25dc5625d6ef5a9a085",
+    "68": "cce3d23f3440447a220dbb1c2577580830edf6ad",
+    "73": "32c9da4eaea04d0499a56c7715776341a55d9692"
+  },
+  "mergedIntegration": "6f66f27",
+  "verifiedCommit": "e992ada826a02a3d27b1ec8a40a58e071ab43000",
+  "recordedAt": "2026-11-05T16:20:50.759056+00:00",
+  "runtimeSourceSha256": {
+    "catalog.js": "47e2edd9ec0ecc746462bfcc18ff63cdfdbf29213aecdc7bd9b9d913d39b01cd",
+    "competition.js": "c9fa7d1ce243f4b77000e9c4564bcc0c59bf2100c83fd36254799b2f04a62309",
+    "rooms.js": "190258b0de2f19d4c48c09df65b2e41dd7a70aa900039fb41e574e53bd6784df",
+    "practice.js": "11f57b62568e6d0312a9027fd8b751c4dfad479cee8ab0cdadd24764decaed54",
+    "practice-art.js": "d28cd0c7ab5692fde85fc9540bb6d524a064053099aec1474508dc410146b352",
+    "render-lab.js": "4720107eaccbb58de6a4d1b350b8d897cda5af03f9a54e531db32ee1a3866278",
+    "render-model.mjs": "7e25030e1d53805c0e9a8de49b6021512cf3b28953932e40c510bec83fd397af",
+    "tools/export-future-catalog.py": "2f4446f60acdd5bc29f08a04e36746cf95845f9e19d6fdfa80489723401659e9",
+    "tools/measure-render-lab.mjs": "361f0a51f6e772c10141a1b5d6cc0bc800d4ee95fbc2eff6428f50c7418520f2"
+  },
+  "browser": {
+    "startedAt": "2026-11-05T16:11:12.343293+00:00",
+    "port": 4196,
+    "sourceCommit": "e992ada826a02a3d27b1ec8a40a58e071ab43000",
+    "harnessCorrection": "Local-assets heading wait explicitly requires level1; no runtime behavior changed.",
+    "command": [
+      "npm",
+      "run",
+      "test:e2e",
+      "--",
+      "test/e2e/identity_catalog.spec.ts",
+      "test/e2e/identity_practice.spec.ts",
+      "test/e2e/identity_rooms.spec.ts",
+      "test/e2e/identity_future_catalog.spec.ts",
+      "test/e2e/identity_competition.spec.ts",
+      "test/e2e/identity_render_lab.spec.ts",
+      "--project=chromium",
+      "--timeout=60000",
+      "--reporter=list,json",
+      "--output=tmp/spec64-batch-review/browser-output"
+    ],
+    "browserStartedAt": "2026-11-05T16:11:12.696233+00:00",
+    "exitCode": 0,
+    "browserFinishedAt": "2026-11-05T16:17:59.167822+00:00",
+    "finishedAt": "2026-11-05T16:17:59.184491+00:00",
+    "stats": {
+      "startTime": "2026-11-05T16:11:15.457Z",
+      "duration": 403568.10599999997,
+      "expected": 63,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "reporter": "list,json",
+    "environment": {
+      "IDENTITY_REVIEW": "1",
+      "BASE_URL": "http://127.0.0.1:4196",
+      "workers": 1,
+      "project": "chromium",
+      "timeoutMs": 60000
+    },
+    "reportPath": "tmp/spec64-batch-review/playwright.json",
+    "reportSha256": "9de9f9e76ddb84e8e21280658dbe4d57e507ee486919b09321b66bb7ef0a17c3",
+    "logPath": "tmp/spec64-batch-review/browser.log",
+    "logSha256": "edb16d2b39216442dac4cdcb7586bf14a4750c7ecdf4e3bb5b50317ad46f6973",
+    "ownedServerAndBrowserClosed": true
+  },
+  "coverage": {
+    "metric": "Executed nested V8 function/block ranges counted individually, not line/branch/byte coverage.",
+    "sourceStringsMatchFinalModules": true,
+    "measurements": [
+      {
+        "scope": "catalog",
+        "coveredRanges": 62,
+        "totalRanges": 72,
+        "percent": 86.11,
+        "coveredFunctions": 20,
+        "totalFunctions": 21
+      },
+      {
+        "scope": "practice",
+        "coveredRanges": 87,
+        "totalRanges": 94,
+        "percent": 92.55,
+        "coveredFunctions": 26,
+        "totalFunctions": 27
+      },
+      {
+        "scope": "future",
+        "coveredRanges": 23,
+        "totalRanges": 23,
+        "percent": 100.0,
+        "coveredFunctions": 4,
+        "totalFunctions": 4
+      },
+      {
+        "scope": "competition",
+        "coveredRanges": 57,
+        "totalRanges": 60,
+        "percent": 95.0,
+        "coveredFunctions": 21,
+        "totalFunctions": 21
+      },
+      {
+        "scope": "rooms",
+        "coveredRanges": 71,
+        "totalRanges": 73,
+        "percent": 97.26,
+        "coveredFunctions": 23,
+        "totalFunctions": 24
+      },
+      {
+        "scope": "render-lab.js",
+        "coveredRanges": 105,
+        "totalRanges": 127,
+        "percent": 82.68,
+        "coveredFunctions": 33,
+        "totalFunctions": 37
+      },
+      {
+        "scope": "render-model.mjs",
+        "coveredRanges": 18,
+        "totalRanges": 22,
+        "percent": 81.82,
+        "coveredFunctions": 10,
+        "totalFunctions": 11
+      }
+    ],
+    "modelUnit": {
+      "command": "node --test --experimental-test-coverage --test-coverage-include='**/render-model.mjs' test/benchmark/identity_render_lab.test.mjs",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "linePercent": 100,
+      "branchPercent": 100,
+      "functionPercent": 100
+    }
+  },
+  "exportReproduction": {
+    "startedAt": "2026-11-05T16:18:09.354364+00:00",
+    "scenarios": [
+      {
+        "default": "PASS; manual SVG preserved and its export follows source; all4 cover exports byte-identical",
+        "stdout": "Corredera: two cover sizes + preserved outlined title exported; live text source retained\nPinta la Zona: two cover sizes + preserved outlined title exported; live text source retained"
+      },
+      {
+        "refreshTitles": "PASS; all12 original source/export hashes reproduced; repository files unchanged",
+        "stdout": "Corredera: two cover sizes + preserved outlined title exported; live text source retained\nPinta la Zona: two cover sizes + preserved outlined title exported; live text source retained"
+      }
+    ],
+    "finishedAt": "2026-11-05T16:19:52.349661+00:00",
+    "filesVerified": 12,
+    "repositoryUnchanged": true,
+    "unmeasuredFailures": [
+      "Missing host tools",
+      "Corrupt input",
+      "Filesystem permission errors"
+    ]
+  },
+  "isolation": {
+    "defaultMode": {
+      "command": "env -u IDENTITY_REVIEW BASE_URL=http://127.0.0.1:1 npm run test:e2e -- <all six identity suites> --project=chromium",
+      "exitCode": 0,
+      "skipped": 63
+    },
+    "selectedWithoutUrl": {
+      "command": "env -u BASE_URL IDENTITY_REVIEW=1 npm run test:e2e -- <all six identity suites> --project=chromium --list",
+      "exitCode": 1,
+      "explicitGuardErrors": 6
+    },
+    "measurementHelper": {
+      "remoteUrlRejectedBeforeOutputOrLaunch": true,
+      "unknownTargetRejectedBeforeOutputOrLaunch": true
+    }
+  },
+  "harnessCorrection": {
+    "file": "test/e2e/identity_catalog.spec.ts",
+    "behavior": "Post-Ver juego wait now targets the level-one Culebreo heading; parent observed ambiguous h3/h1 race during #69 replay.",
+    "classification": "Harness synchronization correction, not a feature RED.",
+    "sourceSha256": "3afa9f2adb9adef46d0225b62d9eb438f20543ce8f1fb6dc425a2e35308d8ffe",
+    "verifiedInComplete63CaseReplay": true
+  },
+  "syntaxAndScope": {
+    "nodeCheck": [
+      "catalog.js",
+      "competition.js",
+      "rooms.js",
+      "render-lab.js",
+      "render-model.mjs",
+      "tools/measure-render-lab.mjs"
+    ],
+    "pythonAst": "tools/export-future-catalog.py",
+    "packageOrLockChanges": false,
+    "applicationBackendOrDeploymentChanges": false,
+    "standaloneBuildTypeLintCommands": "None defined; actual Playwright TypeScript collection/execution used."
+  },
+  "evidencePaths": {
+    "catalog": "tmp/spec64-batch-review/evidence/catalog",
+    "practice": "tmp/spec64-batch-review/evidence/common",
+    "future": "tmp/spec64-batch-review/evidence/future",
+    "competition": "tmp/spec64-batch-review/evidence/competition",
+    "rooms": "tmp/spec64-batch-review/evidence/rooms",
+    "render": "tmp/spec64-batch-review/evidence/render"
+  },
+  "newArtworkSourceRoles": {
+    "exactTitles": [
+      "Corredera",
+      "Pinta la Zona"
+    ],
+    "liveTextAndPerGlyphPathsVerified": true,
+    "embeddedRasterInTitleSvgs": false,
+    "masters": {
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB"
+    },
+    "coverExports": [
+      {
+        "width": 1120,
+        "height": 630,
+        "mode": "RGB"
+      },
+      {
+        "width": 640,
+        "height": 360,
+        "mode": "RGB"
+      }
+    ]
+  }
+}

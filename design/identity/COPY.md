@@ -43,7 +43,7 @@ These proposals are rendered in [rooms.html](rooms.html), using synthetic partic
 | Availability | Current full/status checks | “Llena · 4 de 4” / “No admite nuevas reservas” | Conditions remain reviewable, but reservation is disabled and another-room navigation is available. |
 | Waiting | `rooms_live.ex:364–385` | “Tu plaza está reservada” / “Falta otra persona conectada…” | One connected example participant is below the minimum of two; Listo does not start it alone. |
 | Ready/countdown | `Rooms.refresh_locked/1`, connected minimum and saved deadline | “Nos estamos preparando” / “Inicio en 02:35” / “Listo puede adelantar el inicio; no autoriza otro cobro.” | Fixed review moment; starts at minimum connected, early if full/all ready; new arrivals do not extend, dropping below minimum resets; ready is not required at deadline. |
-| Disconnect/rejoin | `rooms_live.ex:352–355,387–400` | “La partida ya comenzó” / “Volver a mi partida” | Competitive time continues, entry remains committed, roster has no replacements, rejoin has no second entry. Competition view is explicitly pending #68. |
+| Disconnect/rejoin | `rooms_live.ex:352–355,387–400` | “La partida ya comenzó” / “Volver a mi partida” | Competitive time continues, entry remains committed, roster has no replacements, rejoin has no second entry. Rejoin opens the local connecting specimen in #68; no new entry. |
 | Pre-start exit | `rooms_live.ex:430–437`; `Rooms.release/6` | “Salir y liberar reserva” / “Reserva liberada” | Returns the held 100 to available without commission; distinct from refunding a committed entry or receiving a prize. |
 | Pre-start cancellation | `rooms_live.ex:301–303`; `Rooms.cancel_waiting_locked/1` | “La sala fue cancelada” / “Cancelada antes del inicio” | Explicit pre-start cause and released reservation. No unsupported post-start cancellation control is offered. |
 | Annulling a started match | Glossary / existing room explanation | “Si una partida ya iniciada se anula, se devuelve la entrada comprometida completa, sin comisión.” | Supporting explanation only; there is no participant annul/refund action in this slice. |
@@ -72,6 +72,50 @@ Exact prize examples use the existing adaptive schedule at entrada100 and commis
 | practice.access | `router.ex:110–115`, `page_controller.ex:43–50`; ADR0008 | “Entra para practicar” / “Tu correo puede seguir sin confirmar.” | Signed out must sign in; unverified signed-in practice allowed. No mail or auth operation in the mockup. |
 | practice.density | Art-only extension, no application copy change | “Lámina de arte concurrida; no representa la capacidad ni cambia Práctica a solas con un bot.” |12-participant stress specimen does not create multiplayer practice or new capacity. |
 | practice.future | Original neon board pictured imán/rayo/corona | “Ideas de la referencia · a futuro” / “No son objetos disponibles.” | Concepts only, no powers/mechanics/skin ownership. |
+
+## Ticket #72 — future-game concepts
+
+| ID / context | Current source / text | Proposed wording | Preserved meaning |
+| --- | --- | --- | --- |
+| future.corredera.summary | #65 provisional named card: “La próxima carrera todavía se está cocinando.” | “Una propuesta con ganas de carrera. Todavía estamos dándole forma.” | Obstacle-race proposal only; no playable release, course, movement or ability promised. |
+| future.pinta.summary | #65 provisional named card: “Una nueva forma de dejar tu huella. Más adelante.” | “Una propuesta para darle color al encuentro. Por ahora, sigue en proyecto.” | Territory-capture proposal only; no map, tools or mechanics promised. |
+| future.open | #65 had disabled unavailable cards only | “Ver propuesta” / accessible “Ver propuesta de Corredera” or “Ver propuesta de Pinta la Zona” | Opens concept information locally, never starts/queues/signs up for a game. |
+| future.status | #65 “En proyecto” and “Aún no disponible” | Same card status; detail: “Aún no disponible. Esta propuesta todavía se está preparando.” | Unavailability persists across account, catalog and route states. Icon plus text avoids color-only meaning. |
+| future.art.help | No final future-art context in #65 | “Esta es una ilustración de la propuesta. Los detalles del juego quedan por definir.” | Cover characters and shapes are conceptual identity, not approved gameplay/avatar/map choices. |
+| future.next | No future concept destination in #65 | “Mientras esta idea toma forma, puedes conocer Culebreo y sus opciones.” / “Ver Culebreo” | Existing available game information is the warm next step; does not start play or reserve an entrada. |
+| future.next.unavailable | Synthetic catalog-unavailable fixture | “Culebreo tampoco está disponible por ahora. Puedes conocerlo y volver más adelante.” | Does not claim playability when the current fixture says no games are available. |
+| future.long | Reviewer-only text stress, no current application counterpart | “La estamos pensando con calma; por ahora puedes conocer su ilustración y volver a los juegos disponibles.” after the genre-specific proposal sentence | Longer wrapping stress without added rules, date, capacity or reward. |
+
+Exact titles/accents remain **Juegamuchachón**, **Corredera** and **Pinta la Zona**. These expressions do not rename runtime identifiers/releases or change either proposal's mechanics. The full exact copy is in the local HTML/JavaScript specimen; the table records meaning and editorial traceability.
+
+## #68 — competition, connection and end transition
+
+Rendered in [competition.html](competition.html), using fixed synthetic moments. Existing source references preserve meaning only; no application change is made.
+
+| Key | Existing source / current meaning | Proposed visible copy | Preserved meaning |
+| --- | --- | --- | --- |
+| competition.connecting | `assets/js/snake/index.ts` / `transport.ts`: join/rejoin of fixed participant | “Volviendo a tu partida” / “Tu plaza ya pertenece a esta partida.” | Returning does not collect another entry. The review button selects a fixed active moment, not actual admission. |
+| competition.active | `snake/index.ts`: server state supplies remaining time and points; ADR0001 | “TIEMPO RESTANTE” / “PUNTOS” / “En curso · muestra fija” | Browser draws; server owns clock/result. 02:14 and 248 are synthetic fixed data, not a timer or fresh snapshot. |
+| competition.reconnecting | `snake/transport.ts`, room connection terms | “Se perdió la conexión” / “Conservamos la última vista…” | State may have advanced. Time continues; no automatic refund, bot replacement or repeated entry. “Reintentar conexión” returns to the connecting fixture. |
+| competition.menu | Existing `snake-game-menu`, preferences and controls | “Tu partida sigue” / “El tiempo de la partida continúa mientras revisas el menú.” | No competitive pause. Existing joystick side and opposite-side boost height are visual settings only; no persistence. |
+| competition.points | Glossary puntuación, `games/snake.ex` | “Los puntos son masa ganada, no chapitas.” | Food and boost affect earned mass, never wallet credit or collectible chapitas. |
+| competition.effects | Existing prepaid boost/protected reappearance | “Impulso · gasta masa” / “Reaparición protegida” | Only existing mutually exclusive signals; protection suppresses boost. No future pickups, skins or newly available powers. |
+| competition.partial | Browser last-view uncertainty, no proposed authority | “Datos parciales · última vista” | Last pictured data is incomplete; no fake fresh-state assertion, rank, RTT or FPS. |
+| competition.error | Bounded unavailable-view fixture | “No pudimos recuperar la vista” / “Reintentar conexión” | Cannot confirm current match from this view. Error does not stop server time or guarantee refund; retry consults the same match. |
+| competition.ended | ADR0002 finite match, ADR0005 durable final result/settlement | “El tiempo llegó a cero” / “312 puntos” / “Ver estado del resultado” | End-of-clock is distinct from confirmed result/positions/prizes/settlement. No authoritative outcome, wallet credit or ranking write. |
+| competition.result-pending | #69 destination not yet delivered | “Resultado por confirmar” / “No hay premio ni saldo confirmado en esta muestra.” | Real same-page transition is bounded pending feedback, not a fake completed result or 404. Final #74 handoff reconciles the eventual link. |
+| competition.dismiss | Existing native panel close convention, prior #66 correction | Escape / “Volver a la escena” | Closes presentation only; does not erase terminal state, retry, reset last points/effect or pause competition. |
+
+## #73 — reviewer-only rendering copy
+
+| Context | Wording | Preserved boundary |
+| --- | --- | --- |
+| Entry | “Abrir laboratorio de dibujo” / “REVISIÓN LOCAL · SOLO ARTE” | Reviewer tool outside player controls; no playable game. |
+| Baseline | “Geometría actual aproximada · detalle reducido” | Approximation with lower detail, never unchanged whole-game or quality-equivalent baseline. |
+| Matched pair | “Arte propuesto · trazos repetidos” / “Arte propuesto · detalle en caché” | Same visual source/detail; cache filtering can differ at edges. |
+| Actions | “Ejecutar comparación” / “Detener y conservar” / “Guardar resultados JSON” | Explicit local sampling, bounded buffer and intentional export. No automatic gameplay or telemetry. |
+| Metrics | “CPU”, “Intervalo rAF”, “Dibujos/s” with on-page definitions | CPU call duration and callback cadence, not finished GPU presentation or network/input latency. |
+| Targets | “Dispositivos pendientes” | Physical SM-T725 Chrome and unidentified phone require their own observations. |
 
 ## #69 — results, ranking and long-form reading
 

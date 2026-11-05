@@ -95,6 +95,32 @@ The native menu exposes the existing left/right joystick and upper/lower opposit
 
 The separately labeled “Ideas de la referencia · a futuro” sheet documents the board's magnet/bolt/crown concepts without pickups, powers, skin ownership or cosmetic inventory. A future head/body appearance must preserve the neck anchor, contact geometry, owner/other patterns, food values and boost/protection signals.
 
+## Ticket #72 — individual future-game catalog expression
+
+Corredera and Pinta la Zona now have finished **proposed catalog identities**, replacing #65's provisional named entries. These new covers/title treatments await owner review; #65's accepted marks, mascot, cover, font and hashes remain unchanged. See [the #72 evidence](../../docs/work/spec64/issue-72.md) and per-asset approval fields in [assets.json](assets.json).
+
+Corredera uses a coral/amber comet-like character, sculptural cobalt obstacles, a golden sweep and a forward-slanted white title with a warm yellow underline. Pinta la Zona uses a teal faceted tile spirit, broad interlocking color regions and an upright white title with a cyan stepped underline. Both inherit the navy shell, Montserrat, restrained violet/cyan rim light, rounded forms and clear yellow next action. Neither borrows Culebreo's snake or the controller mascot. Painterly cover texture is for discovery artwork, not recommended in-game geometry.
+
+Characters, obstacles and colored regions are illustrative identity proposals. They do not define selectable avatars, abilities, movement, jumping, laps, checkpoints, paint tools, maps, scoring, participant counts, payouts or releases. Art is text-free; exact **Corredera** and **Pinta la Zona** titles remain separate editable HTML/SVG. Live text sources require the bundled Montserrat; outlined exports are self-contained per-glyph paths plus simple editable underline geometry.
+
+The catalog retains “En proyecto”, disabled “Aún no disponible” and an enabled “Ver propuesta” information link. Each local destination repeats its concept status and explains that details remain to be defined. “Ver Culebreo” opens existing game information; it never starts play. In the synthetic unavailable state, the next-step copy also says Culebreo is unavailable. No fake play, queue, signup or notification action exists.
+
+Use the 640×360 small cover at up to320CSSpx/2× and the1120×630 cover for approximately560–600CSSpx cards/details (roughly2×). Covers are intentionally opaque. Preserve the whole16:9 composition with centered cropping so the face and major obstacle/color silhouettes survive at288px. Place copy on a stable navy surface, never over the busy art. [The proof sheet](future-catalog-proof.html) shows both covers large and at288px, plus separate titles. Export from retained masters with `python3 design/identity/tools/export-future-catalog.py`; the default preserves manual SVG master edits. `--refresh-titles` deliberately reconstructs their live text/path sources.
+
+## #68 — competitive composition
+
+[competition.html](competition.html) consumes the accepted `practice-art.js` sparse fixture, local exports/fonts and shared `practice.css` control/dialog primitives. `competition.css` adds only competitive composition, safe-area context and connection/result feedback. Keep the same dark cropped own-follow arena, player diamond/bands, numbered/dotted rival, food meanings and upward-wrapping owner label. No new raster asset, art style, skin or ability is introduced; ordinary competition shows 2 participants, consistent with the room example's fixed roster rather than borrowing Práctica's bot semantics.
+
+The compact HUD distinguishes remaining time, gameplay points and current effect. Fixed review moments are labeled as such. A textual connection/partial/error/end status and explanatory last-view notice remain visible after modal dismissal. Muted arena art during connection failure is supplementary; text communicates uncertainty. Never show unsupported network/performance measurements or treat a browser-drawn scene as a confirmed result.
+
+A contextual native dialog focuses its static heading after opening, keeping the opening context visible in short landscape windows. The menu permits the current opposite-side control arrangements and explicitly preserves continuing competitive time. Escape dismisses only the panel, retaining the chosen state and last points/effect. Retry returns to the same match's connecting presentation. End-of-clock leads to bounded pending-result feedback until the later result destination is connected; it never implies a prize, automatic refund or completed settlement. All such new composition/state work remains subject to whole-package review.
+
+## #73 — art rendering evidence boundary
+
+The [lab](render-lab.html) reuses #66's accepted heads and actual editable food symbols with deterministic sparse/crowded scenes. Current-style thin geometry has reduced visual detail and is only an approximation, never an unchanged whole-game baseline. Compare repeated proposed detail with its cached version for a matched source/detail comparison; inspect subpixel cache-edge differences. Heads remain compact preloaded WebP, food remains editable SVG, body detail has no per-frame glow/blur.
+
+Keep asset bytes, loading/decode, cache initialization, synchronous draw-call CPU, rAF intervals/stalls and draw rate separate. A completed drawing call does not prove completed GPU presentation, multiplayer freshness, heartbeat RTT or input-to-visible response. The art viewBox1000×650 differs from the runtime520-unit immersive short-side camera. Retain exact backing pixels, seed, workload, browser/graphics/headless conditions and interrupted attempts. [Protocol and judgments](../../docs/work/spec64/render-lab/protocol.md) govern interpretation; no universal image/procedural winner, new capacity,60FPS, battery or thermal promise follows. SM-T725 physical Chrome and the unspecified phone remain separate pending targets.
+
 ## #69 — result receipts, ranking/data master and prose
 
 Use [results.html](results.html) and [ranking.html](ranking.html) for the shared data family. Retain the approved navy surfaces, local Montserrat, yellow next actions and unchanged mascot/marks. Catalog Ranking now reaches the actual local master. A result receipt separates entrada, premio and beneficio neto; its additional refund field never substitutes for a prize. The receipt and ranking are synthetic review destinations, not authorization to see another account or settle a result.
