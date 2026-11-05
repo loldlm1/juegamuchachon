@@ -1,7 +1,8 @@
 {
   "schemaVersion": 1,
+  "designVersion": "0.1.0",
   "ticket": 65,
-  "status": "mixed-approval-see-per-asset-status-and-execution-record",
+  "status": "design-0.1.0-owner-accepted-see-per-asset-and-target-status",
   "assetRoot": "design/identity",
   "generatedOn": "2026-11-05",
   "sourcePolicy": "Detailed raster masters are distinct from optimized exports. SVG paths/shapes are editable vectors; live-text source requires bundled Montserrat installed. Runtime assets are all local.",
@@ -415,7 +416,7 @@
       "sha256": "fcd177144b8c7f676070e9a8b83c1fdcf900efa0110c7f082d508d7b85b5537c",
       "source": null,
       "provenance": "Native image_gen__imagegen; owner boards visually consulted, not attached to these calls",
-      "approval": "pending-owner-review-concept-only",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
       "approvalEvidence": "../../docs/work/spec-64.md",
       "width": 1672,
       "height": 941,
@@ -432,7 +433,7 @@
       "sha256": "ebd576fa5b178c4b3e4b7a8b5f157da889b2cdc8906b2e050d233aff8a2f93d9",
       "source": "masters/corredera-cover-master-v1.png",
       "provenance": "Native image_gen__imagegen; owner boards visually consulted, not attached to these calls",
-      "approval": "pending-owner-review-concept-only",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
       "approvalEvidence": "../../docs/work/spec-64.md",
       "width": 1120,
       "height": 630,
@@ -449,7 +450,7 @@
       "sha256": "301b94b19109fafec3eb755d99611212f2de2834ad629a02ad7675f96520f1b8",
       "source": "masters/corredera-cover-master-v1.png",
       "provenance": "Native image_gen__imagegen; owner boards visually consulted, not attached to these calls",
-      "approval": "pending-owner-review-concept-only",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
       "approvalEvidence": "../../docs/work/spec-64.md",
       "width": 640,
       "height": 360,
@@ -466,7 +467,7 @@
       "sha256": "77b529c3e60ee075e13505c02586467bb816e3779143b972da5f18a1acc8b3b6",
       "source": "fonts/Montserrat-wght.ttf",
       "provenance": "Original local geometry and retained Montserrat Black900; no raster wrapper",
-      "approval": "pending-owner-review-concept-only",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
       "approvalEvidence": "../../docs/work/spec-64.md",
       "viewBox": "0 0 490 132",
       "exactTitle": "Corredera"
@@ -481,7 +482,7 @@
       "sha256": "f25c54b8c739c025e925d1b42517b354b75efff338fd9999ab8d7331d4e8a570",
       "source": "masters/corredera-title-text.svg",
       "provenance": "Original local geometry and retained Montserrat Black900; no raster wrapper",
-      "approval": "pending-owner-review-concept-only",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
       "approvalEvidence": "../../docs/work/spec-64.md",
       "viewBox": "0 0 490 132",
       "exactTitle": "Corredera"
@@ -496,7 +497,7 @@
       "sha256": "f25c54b8c739c025e925d1b42517b354b75efff338fd9999ab8d7331d4e8a570",
       "source": "masters/corredera-title-outlined.svg",
       "provenance": "Original local geometry and retained Montserrat Black900; no raster wrapper",
-      "approval": "pending-owner-review-concept-only",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
       "approvalEvidence": "../../docs/work/spec-64.md",
       "viewBox": "0 0 490 132",
       "exactTitle": "Corredera"
@@ -511,7 +512,7 @@
       "sha256": "88a6fe3abeeef7444c8bfce27627a1ed9096d726c88b6c68c118f5c69f24a6a9",
       "source": null,
       "provenance": "Native image_gen__imagegen; owner boards visually consulted, not attached to these calls",
-      "approval": "pending-owner-review-concept-only",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
       "approvalEvidence": "../../docs/work/spec-64.md",
       "width": 1672,
       "height": 941,
@@ -528,7 +529,7 @@
       "sha256": "48e922dce4db8d6d3e38344c9c977bdfc27e9e1e23934de82d5aadc466c9bf4e",
       "source": "masters/pinta-la-zona-cover-master-v1.png",
       "provenance": "Native image_gen__imagegen; owner boards visually consulted, not attached to these calls",
-      "approval": "pending-owner-review-concept-only",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
       "approvalEvidence": "../../docs/work/spec-64.md",
       "width": 1120,
       "height": 630,
@@ -545,7 +546,7 @@
       "sha256": "9f1a738864b058f33cc174ccde521d05de0aa48f77c8d5b324734c6551ce3228",
       "source": "masters/pinta-la-zona-cover-master-v1.png",
       "provenance": "Native image_gen__imagegen; owner boards visually consulted, not attached to these calls",
-      "approval": "pending-owner-review-concept-only",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
       "approvalEvidence": "../../docs/work/spec-64.md",
       "width": 640,
       "height": 360,
@@ -562,7 +563,7 @@
       "sha256": "92254c36d67dbb5d928c273e074a8381a254cb16f044e5c35ffc7269a41c1942",
       "source": "fonts/Montserrat-wght.ttf",
       "provenance": "Original local geometry and retained Montserrat Black900; no raster wrapper",
-      "approval": "pending-owner-review-concept-only",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
       "approvalEvidence": "../../docs/work/spec-64.md",
       "viewBox": "0 0 627 132",
       "exactTitle": "Pinta la Zona"
@@ -577,7 +578,7 @@
       "sha256": "36fc7bee700216733f7e78d5d61d90bcfed5a7b0b959f4b035abfb8e52bff70c",
       "source": "masters/pinta-la-zona-title-text.svg",
       "provenance": "Original local geometry and retained Montserrat Black900; no raster wrapper",
-      "approval": "pending-owner-review-concept-only",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
       "approvalEvidence": "../../docs/work/spec-64.md",
       "viewBox": "0 0 627 132",
       "exactTitle": "Pinta la Zona"
@@ -592,7 +593,7 @@
       "sha256": "36fc7bee700216733f7e78d5d61d90bcfed5a7b0b959f4b035abfb8e52bff70c",
       "source": "masters/pinta-la-zona-title-outlined.svg",
       "provenance": "Original local geometry and retained Montserrat Black900; no raster wrapper",
-      "approval": "pending-owner-review-concept-only",
+      "approval": "initial-design-0.1.0-owner-accepted-concept-only-2026-11-05",
       "approvalEvidence": "../../docs/work/spec-64.md",
       "viewBox": "0 0 627 132",
       "exactTitle": "Pinta la Zona"
@@ -602,7 +603,7 @@
   "regeneration": "python3 design/identity/tools/export-assets.py; update this measured inventory after deliberate source/export changes; #66 head resize and SVG-copy commands in PROVENANCE.md; #72 python3 design/identity/tools/export-future-catalog.py",
   "approvalEvidence": "../../docs/work/spec-64.md",
   "ticket67": {
-    "status": "local-review-candidate",
+    "status": "local-design-0.1.0-owner-accepted",
     "entry": "rooms.html",
     "styles": [
       "tokens.css",
@@ -637,7 +638,7 @@
         "purpose": "Available/reserved wallet strip; offer terms, saved gameplay rules disclosure, prize table, reserve action; waiting/countdown/rejoin/release feedback"
       }
     ],
-    "artworkApproval": "Reuses owner-accepted #65 cover/mascot/marks without alteration; new room composition is a local review candidate",
+    "artworkApproval": "Reuses owner-accepted #65 cover/mascot/marks without alteration; room composition accepted within local design 0.1.0",
     "evidence": "../../docs/work/spec64/issue-67.md"
   },
   "deliveredExtensions": [
@@ -651,7 +652,7 @@
     },
     {
       "ticket": 68,
-      "status": "competitive-presentation-local-review-candidate",
+      "status": "competitive-presentation-design-0.1.0-owner-accepted",
       "entry": "competition.html",
       "evidence": "../../docs/work/spec64/issue-68.md",
       "resultDestination": "results.html?state=pending; later synthetic saved-result moment, no clock-triggered confirmation or settlement"
@@ -675,7 +676,7 @@
     },
     {
       "ticket": 74,
-      "status": "assembled-local-handoff-final-acceptance-pending",
+      "status": "assembled-local-design-0.1.0-owner-accepted-target-acceptance-pending",
       "entry": "review.html",
       "skill": "../../.agents/skills/juegamuchachon-identity/SKILL.md",
       "evidence": "../../docs/work/spec64/issue-74.md",
@@ -683,7 +684,7 @@
     }
   ],
   "futureCatalog72": {
-    "status": "local-review-candidate-owner-review-pending",
+    "status": "initial-design-0.1.0-owner-accepted-concepts-only",
     "scope": "Illustrative unavailable catalog proposals only; no mechanics, maps, avatars or availability/release claims",
     "provenance": "PROVENANCE.md#ticket-72--future-game-catalog-concepts",
     "exportRecipe": "python3 design/identity/tools/export-future-catalog.py",
@@ -693,7 +694,7 @@
     ]
   },
   "ticket68": {
-    "status": "local-review-candidate",
+    "status": "local-design-0.1.0-owner-accepted",
     "entry": "competition.html",
     "styles": [
       "tokens.css",
@@ -727,11 +728,11 @@
         "purpose": "Started participant rejoin now navigates to the actual local competition specimen; original provisional dialog retired"
       }
     ],
-    "artworkApproval": "Reuses owner-accepted #66 art without alteration; competitive composition and full-package acceptance remain outstanding",
+    "artworkApproval": "Reuses owner-accepted #66 art without alteration; competitive composition accepted within local design 0.1.0; physical/art-performance acceptance pending",
     "evidence": "../../docs/work/spec64/issue-68.md"
   },
   "ticket69": {
-    "status": "local-review-candidate",
+    "status": "local-design-0.1.0-owner-accepted",
     "entries": [
       "results.html",
       "ranking.html"
@@ -762,11 +763,11 @@
         "purpose": "Period controls, ranking table, own position, empty/partial/recovered data feedback and prose"
       }
     ],
-    "artworkApproval": "Reuses accepted65 assets unchanged; new data compositions await package review",
+    "artworkApproval": "Reuses accepted65 assets unchanged; data compositions accepted within local design 0.1.0",
     "evidence": "../../docs/work/spec64/issue-69.md"
   },
   "ticket70": {
-    "status": "account-presentation-local-review-candidate",
+    "status": "local-design-0.1.0-owner-accepted",
     "entry": "account.html",
     "styles": [
       "tokens.css",
@@ -798,11 +799,11 @@
         "purpose": "Preserved full-name information dialog now links to actual local access/account specimens"
       }
     ],
-    "artworkApproval": "Reuses accepted #65 assets unchanged; account composition and whole-package acceptance remain separate",
+    "artworkApproval": "Reuses accepted #65 assets unchanged; account composition accepted within local design 0.1.0",
     "evidence": "../../docs/work/spec64/issue-70.md"
   },
   "ticket71": {
-    "status": "local-review-candidate",
+    "status": "local-design-0.1.0-owner-accepted",
     "entry": "chapitas.html",
     "styles": [
       "tokens.css",
@@ -835,7 +836,7 @@
         "purpose": "Confirmed-only chapitas navigation; signed-out and unverified access explanations; existing catalog/game/future/account/ranking routes preserved"
       }
     ],
-    "artworkApproval": "Existing owner-accepted identity reused without alteration; this utility composition and full-package acceptance remain outstanding",
+    "artworkApproval": "Existing owner-accepted identity reused without alteration; utility composition accepted within local design 0.1.0",
     "evidence": "../../docs/work/spec64/issue-71.md"
   }
 }

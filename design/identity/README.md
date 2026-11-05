@@ -1,8 +1,8 @@
 # Juegamuchachón identity review package
 
-Assembled local package for [specification #64](../../docs/specs/visual-identity-package.md). Start at [the reviewer index](review.html), also linked below the catalog, for all six journeys, the account/chapita/ranking masters, artwork proofs and rendering lab. Each page identifies synthetic data and exposes its bounded review states. Local delivery is assembled; final acceptance remains open.
+Assembled local package for [specification #64](../../docs/specs/visual-identity-package.md). Start at [the reviewer index](review.html), also linked below the catalog, for all six journeys, the account/chapita/ranking masters, artwork proofs and rendering lab. Each page identifies synthetic data and exposes its bounded review states. The owner accepted the assembled local artwork, Spanish copy and mockups as the initial frontend design **0.1.0** on 2026-11-05. This design version is not an application/game release or tag.
 
-**Owner approved the initial #65 identity/catalog (`a673820`) and the corrected #66 Culebreo game-art/Práctica sample (`7bd5c19`) on 2026-11-05.** [The execution record](../../docs/work/spec-64.md) retains exact approval evidence. New #72 covers/title treatments, later compositions, art-performance judgment and the whole package remain pending. Physical SM-T725 Chrome is unavailable now; phone model/browser and evidence remain unspecified. These limits are not waived by emulation or prior representative approval.
+**Owner approved the initial #65 identity/catalog (`a673820`) and the corrected #66 Culebreo game-art/Práctica sample (`7bd5c19`) on 2026-11-05.** [The execution record](../../docs/work/spec-64.md) retains exact approval evidence. The subsequent assembled design 0.1.0 acceptance includes #72 covers/title treatments and the later local compositions; [the acceptance synchronization evidence](../../docs/work/spec64/design-0.1.0-acceptance.md) records this bounded update. Art-performance judgment and the original physical/full-target acceptance remain pending. Physical SM-T725 Chrome is unavailable now; phone model/browser and evidence remain unspecified. These limits are not waived by design approval or emulation.
 
 | Review surface | Entry / connected next step |
 | --- | --- |
@@ -59,7 +59,7 @@ Use the same loopback server, with the focused command:
 IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_rooms.spec.ts --project=chromium
 ```
 
-Set `IDENTITY_ROOMS_EVIDENCE_DIR` to choose a room-specific screenshot/contrast/coverage output directory. Opted-in runs require BASE_URL; normal application-mode runs skip this standalone target. [Room evidence](../../docs/work/spec64/issue-67.md) records actual checks, the arithmetic source verification and browser limitations. [COPY.md](COPY.md), [STATES.md](STATES.md), [GUIDELINES.md](GUIDELINES.md) and [assets.json](assets.json) include the delivered room/lobby family alongside the other current families; local checks do not imply final owner or target acceptance.
+Set `IDENTITY_ROOMS_EVIDENCE_DIR` to choose a room-specific screenshot/contrast/coverage output directory. Opted-in runs require BASE_URL; normal application-mode runs skip this standalone target. [Room evidence](../../docs/work/spec64/issue-67.md) records actual checks, the arithmetic source verification and browser limitations. [COPY.md](COPY.md), [STATES.md](STATES.md), [GUIDELINES.md](GUIDELINES.md) and [assets.json](assets.json) include the delivered room/lobby family alongside the other current families, now accepted within design 0.1.0. Local checks and design approval do not establish physical-target or art-performance acceptance.
 
 The [independent review](../../docs/work/spec64/merge-67.md) records the pre-reservation gameplay-rules correction and current expanded-rule layout evidence. The original worker captures remain retained as that delivery's evidence.
 
@@ -81,7 +81,7 @@ New head exports can be reproduced with existing ImageMagick: for each `focused`
 
 ## Ticket #72 — future-game catalog proposals
 
-Corredera and Pinta la Zona now have separate detailed, text-free covers and editable title sources in the local catalog. Open `#corredera` or `#pinta-la-zona`, or use each card's “Ver propuesta” link. Both remain visibly “En proyecto” / “Aún no disponible”; “Ver Culebreo” opens existing information. No game, map, movement, avatar, tools, capacity, payout or release is defined by the art. These new samples await owner review; the accepted #65 baseline remains accepted.
+Corredera and Pinta la Zona now have separate detailed, text-free covers and editable title sources in the local catalog. Open `#corredera` or `#pinta-la-zona`, or use each card's “Ver propuesta” link. Both remain visibly “En proyecto” / “Aún no disponible”; “Ver Culebreo” opens existing information. No game, map, movement, avatar, tools, capacity, payout or release is defined by the art. These covers and titles are owner accepted as part of the initial design 0.1.0 baseline; the exact earlier #65 approval remains unchanged.
 
 [Future-game proof](future-catalog-proof.html) shows large/small artwork and titles. [#72 evidence](../../docs/work/spec64/issue-72.md) records actual browser/TDD/coverage/exports and review limits. The canonical [guide](GUIDELINES.md), [copy](COPY.md), [states](STATES.md), [inventory](assets.json) and [provenance/prompts](PROVENANCE.md) contain clearly labeled #72 additions.
 
@@ -105,7 +105,7 @@ The clock and points are fixed synthetic instants. No connection, authoritative 
 IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4194 npm run test:e2e -- test/e2e/identity_competition.spec.ts test/e2e/identity_rooms.spec.ts --project=chromium
 ```
 
-`IDENTITY_COMPETITION_EVIDENCE_DIR` selects screenshot/contrast/V8-range output. Default runs skip this standalone suite and selected runs require BASE_URL. See [ticket evidence](../../docs/work/spec64/issue-68.md) for actual checks and limits. This specimen introduces no new artwork; acceptance of the initial #66 game sample does not establish owner acceptance of this new composition or the full package.
+`IDENTITY_COMPETITION_EVIDENCE_DIR` selects screenshot/contrast/V8-range output. Default runs skip this standalone suite and selected runs require BASE_URL. See [ticket evidence](../../docs/work/spec64/issue-68.md) for actual checks and limits. This specimen introduces no new artwork. Its local composition is included in the owner-accepted design 0.1.0 baseline; physical-target and art-performance acceptance remain separate.
 
 ## #73 — rendering lab
 
@@ -145,7 +145,7 @@ Open [chapitas.html](chapitas.html), or choose the confirmed catalog's **Chapita
 IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4198 npm run test:e2e -- test/e2e/identity_chapitas.spec.ts --project=chromium
 ```
 
-`IDENTITY_CHAPITAS_EVIDENCE_DIR` selects screenshot/contrast/V8 coverage output. Default runs skip; opted-in missing `BASE_URL` fails explicitly. All money arithmetic uses exact integer hundredths; no live wallet, request, storage, mail, backend or provider is touched. Reuses existing local assets without new graphics/export tooling. [Ticket evidence](../../docs/work/spec64/issue-71.md) records the source policy checks, browser results and limitations; the later whole-package and physical-target review remains separate.
+`IDENTITY_CHAPITAS_EVIDENCE_DIR` selects screenshot/contrast/V8 coverage output. Default runs skip; opted-in missing `BASE_URL` fails explicitly. All money arithmetic uses exact integer hundredths; no live wallet, request, storage, mail, backend or provider is touched. Reuses existing local assets without new graphics/export tooling. [Ticket evidence](../../docs/work/spec64/issue-71.md) records the source policy checks, browser results and limitations; this local utility composition is included in the accepted design 0.1.0 baseline, while physical-target and art-performance acceptance remain separate.
 
 ## Integrated utility navigation
 

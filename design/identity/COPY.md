@@ -1,6 +1,6 @@
 # Canonical Spanish copy inventory
 
-Status: initial catalog copy accepted with #65 on 2026-11-05; later families remain subject to their own review. Agent documentation is English; all player-facing proposed text is Spanish. Source pointers below refer to the unchanged application at the original review baseline `5dd1a6a0cfeb3efeb1784bfbbf9417a3796f0d00`. This record proposes later integration wording; it does not change application labels or routes. [ADR 0008](../../docs/adr/0008-registration-verification-and-consent.md) remains authoritative for verification and one terms acceptance.
+Status: the initial catalog copy retains its exact #65 approval on 2026-11-05. The assembled local Spanish copy, artwork and mockups were subsequently owner accepted as the initial frontend design **0.1.0** on the same date; physical/full-target and art-performance acceptance remain pending. Agent documentation is English; all player-facing proposed text is Spanish. Source pointers below refer to the unchanged application at the original review baseline `5dd1a6a0cfeb3efeb1784bfbbf9417a3796f0d00`. This record proposes later integration wording; it does not change application labels or routes. [ADR 0008](../../docs/adr/0008-registration-verification-and-consent.md) remains authoritative for verification and one terms acceptance.
 
 | ID / context | Current source / current text | Proposed catalog wording | Preserved meaning |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Status: initial catalog copy accepted with #65 on 2026-11-05; later families rem
 | catalog.long | Existing long candidate description, lines 67–70 | “Una partidita para estirar los reflejos” plus extended synthetic descriptive text | Stress specimen, no gameplay parameter or reward promise. |
 | catalog.return | No separate current game-information navigation | “Volver a juegos” / “Volver al juego” | Stable return action from detail/dialog. |
 
-The final rendered catalog is the source for exact visible punctuation and microcopy in this candidate. This table records the traceable editorial decision; the family sections below record the delivered context/current/proposed/meaning decisions. Their actual local pages are linked from the reviewer index; final owner/target acceptance remains separate.
+The final rendered catalog is the source for exact visible punctuation and microcopy in this candidate. This table records the traceable editorial decision; the family sections below record the delivered context/current/proposed/meaning decisions. Their actual local pages are linked from the reviewer index and included in the accepted design 0.1.0 baseline; physical-target and art-performance acceptance remain separate.
 
 ## #67 — rooms, conditions and lobby
 
@@ -192,6 +192,6 @@ Integrated account/settings actions: **Explorar mis chapitas** opens the confirm
 | Unverified rooms gate | Confirmation explanation with only return | “Confirmar correo” | Opens the actual unverified confirmation specimen; no verification, mail or room admission. Unverified Práctica stays available. |
 | Direct practice gate | Catalog return only | “Explorar acceso” plus “Volver al juego” | Sign-in next step without enabling the sample scene or requiring email confirmation for practice. |
 | Reviewer entry | Per-family reviewer controls | “Revisar paquete visual” / “Una mirada al paquete completo” | Reviewer-only index for six journeys, three shared masters, proofs and lab. No player feature or operation. |
-| Review status | Separate ticket acceptance records | “Qué está aprobado y qué falta revisar” | Distinguishes #65/#66 representative approvals from #72, later compositions, art-performance, unavailable/unspecified physical targets and final package acceptance. |
+| Review status | Separate ticket acceptance records | “Qué está aprobado y qué falta revisar” | Preserves exact #65/#66 approvals and records assembled design 0.1.0 acceptance, including #72 and later local compositions; art-performance and unavailable/unspecified physical-target acceptance remain pending. |
 
 Financial pending/review states are real domain meanings illustrated with synthetic data, not unfinished implementation destinations. Consultation never confirms settlement or repeats an operation. Exact reviewer paragraphs live in [review.html](review.html); current source meanings and earlier editorial evidence above remain applicable.

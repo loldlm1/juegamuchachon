@@ -1,13 +1,13 @@
 # Shared family/state inventory
 
-Current local family/state inventory for specification64. All six journeys and the three shared utility masters are delivered as bounded synthetic specimens; the detailed family sections below retain their actual checks. State values never represent deployed accounts or live game/financial data. Local delivery does not establish final owner, artwork, physical-target or performance acceptance.
+Current local family/state inventory for specification64. All six journeys and the three shared utility masters are delivered as bounded synthetic specimens; the detailed family sections below retain their actual checks. State values never represent deployed accounts or live game/financial data. The owner accepted the assembled local artwork, Spanish copy and mockups as the initial frontend design **0.1.0** on 2026-11-05. This design approval does not establish physical/full-target or art-performance acceptance, an application/game release or deployment.
 
 | Family | State / trigger | Visible feedback and safe next action | Current local delivery |
 | --- | --- | --- | --- |
 | Catalog | Signed out, default | Welcoming catalog and account access; inspect Culebreo. Practice information explains that the real practice route requires sign-in. | Implemented; final browser evidence below the ticket record. |
 | Catalog/navigation | Signed in, reviewer selection | Synthetic player name and local account information. Does not create a session or balance. | Implemented, including long-name stress. |
 | Catalog/permission | Unverified, reviewer selection | Persistent textual confirmation notice. Browse and practice remain enabled; competition information explains confirmation boundary. | Implemented, preserves ADR 0008. |
-| Catalog/content | Available/partial, default or reviewer selection | Culebreo information available; Corredera and Pinta la Zona show “En proyecto” and disabled unavailable actions; partial mode adds an explanatory notice. | Implemented; #72 proposed covers/title treatments are present, pending owner review. |
+| Catalog/content | Available/partial, default or reviewer selection | Culebreo information available; Corredera and Pinta la Zona show “En proyecto” and disabled unavailable actions; partial mode adds an explanatory notice. | Implemented; #72 concept covers/title treatments are included in the owner-accepted design 0.1.0 baseline. |
 | Catalog/content | Empty, reviewer selection | Specific empty message and local “Ver todos los juegos” recovery. | Implemented. |
 | Catalog/content | Error, reviewer selection | Specific failure message and local “Volver a intentar” recovery. | Implemented; no server/network error implied. |
 | Catalog/content | Unavailable, reviewer selection | Culebreo unavailable label, room and practice actions disabled; future concepts remain unavailable. | Implemented; does not simulate current participant rejoin. |
@@ -24,9 +24,9 @@ Current local family/state inventory for specification64. All six journeys and t
 | Results/rankings | Outcome/leaderboards/data/prose | [results.html](results.html), [ranking.html](ranking.html), detailed #69 states below. | Local checks pass; pending remains pending. |
 | Account | Registration, single terms, login, verification/resend, recovery/settings/name | [account.html](account.html), detailed #70 states below. | Local checks pass; ADR0008 and actual local gate links retained. |
 | Chapitas/activity | Balances/history/recharge/withdrawal | [chapitas.html](chapitas.html), detailed #71 states below. | Local checks pass; exact synthetic amounts/outcomes, no operations. |
-| Future games | Corredera/Pinta la Zona proposed identities | [future-catalog-proof.html](future-catalog-proof.html), detailed #72 states below. | Local checks pass; new artwork owner approval pending, both games unavailable. |
+| Future games | Corredera/Pinta la Zona proposed identities | [future-catalog-proof.html](future-catalog-proof.html), detailed #72 states below. | Local checks pass; artwork accepted within design 0.1.0, both games unavailable. |
 | Render lab | Matched workloads/cost measurements | [render-lab.html](render-lab.html), detailed #73 states below. | Chromium/Opera local observations retained; art-performance/physical acceptance pending. |
-| Handoff/identity skill | Assembled navigation and portable routing | [review.html](review.html), [repository skill](../../.agents/skills/juegamuchachon-identity/SKILL.md), [#74 evidence](../../docs/work/spec64/issue-74.md). | Local assembly/relocation/routing evidence; final human/target acceptance remains open. |
+| Handoff/identity skill | Assembled navigation and portable routing | [review.html](review.html), [repository skill](../../.agents/skills/juegamuchachon-identity/SKILL.md), [#74 evidence](../../docs/work/spec64/issue-74.md). | Local assembly/relocation/routing evidence; design 0.1.0 owner accepted, original physical/full-target and art-performance acceptance remain open. |
 
 No deployment, mail delivery, real account verification, chapita mutation, playable arena or new mechanics are executed by the review controls. No expiry or repeated terms prompts are invented. The same single terms decision remains in force; a separate adult declaration is absent by design.
 
@@ -175,7 +175,7 @@ Empty lists, live sessions, true mail/availability, real verification/reset toke
 | Recovered | Complete six-row example and success text; logical heading focus | Query recovery only, not financial completion. |
 | Long amounts/content | Exact large numeric tokens including final cent digits remain unbroken; labels/units stack | Layout stress uses a consistent alternate history, existing max, local assets and no new money policy. |
 
-No new artwork, mail, backend, provider selection, wallet mutation, persistence or runtime remote resources. Layout/browser evidence is local emulation, not physical-target or whole-package acceptance. See [ticket evidence](../../docs/work/spec64/issue-71.md).
+No new artwork, mail, backend, provider selection, wallet mutation, persistence or runtime remote resources. Layout/browser evidence remains local emulation; the owner-accepted design 0.1.0 baseline does not establish physical-target or art-performance acceptance. See [ticket evidence](../../docs/work/spec64/issue-71.md).
 
 ## Integrated account/chapita transitions
 
