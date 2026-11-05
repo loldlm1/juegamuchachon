@@ -72,3 +72,24 @@ Exact prize examples use the existing adaptive schedule at entrada100 and commis
 | practice.access | `router.ex:110–115`, `page_controller.ex:43–50`; ADR0008 | “Entra para practicar” / “Tu correo puede seguir sin confirmar.” | Signed out must sign in; unverified signed-in practice allowed. No mail or auth operation in the mockup. |
 | practice.density | Art-only extension, no application copy change | “Lámina de arte concurrida; no representa la capacidad ni cambia Práctica a solas con un bot.” |12-participant stress specimen does not create multiplayer practice or new capacity. |
 | practice.future | Original neon board pictured imán/rayo/corona | “Ideas de la referencia · a futuro” / “No son objetos disponibles.” | Concepts only, no powers/mechanics/skin ownership. |
+
+## #69 — results, ranking and long-form reading
+
+Rendered sources: [results.html](results.html), [ranking.html](ranking.html) and [results.js](results.js). These are synthetic specimens; the running application and its terms are unchanged.
+
+| Context | Current source / meaning | Proposed Spanish | Preserved boundary |
+| --- | --- | --- | --- |
+| Own result | `match_result_live.ex`, entrada/premio/net receipt; `Settlements.apply` records prize minus entry | “Cada chapita, clara” / “Entrada comprometida” / “Premio” / “Beneficio neto” | A positive prize is not necessarily profit. The entry is not charged again while reading. |
+| Positive / zero / negative | Glossary, `net_minor = prize - entry_minor` | “Beneficio neto positivo” / “Sin beneficio ni pérdida” / “Pérdida neta” | Signed exact hundredths plus explicit words; no profit styling for a positive prize below the entry. |
+| Partial recovery | Glossary “Recuperación parcial de la entrada” | “Recuperaste parte de lo aportado” | A loss reduced by a prize is distinct from a full interruption refund. |
+| Tie | `SnakeAdaptiveProfile.distribution/7` / `SnakeProfile.ranked/1` | “empate” / “Los empates comparten solo los premios de los puestos ocupados” | 1,2,2,4; only occupied awards split. Remainder hundredths follow saved participant order. |
+| Pending | `MatchResultLive.status/1`, `pending_settlement` | “Liquidación pendiente” / “Por confirmar” | No credited prize, net or settlement time is invented; consulting does not initiate settlement. |
+| Review | Existing settlement/recovery error status | “Resultado en revisión” / “No hay una liquidación confirmada” | No promise of award/refund, no participant resolution control. |
+| Full interruption refund | ADR0005 / `Recovery.refund/1`, `refund_minor=entry`, `net_minor=0`, fee0 | “Entrada devuelta completa” / “Sin ganancia por la devolución” | Full entry restored without commission, no prize, partial match not resumed. Distinct refund line; neutral zero net. |
+| Ranking | `Rankings.standings/2`, `RankingLive.render/1` | “Ranking de ganancias” / “Aquí cuenta la diferencia” / “Tu posición” | Settled accumulated net, not wallet balance or gross prizes; excludes recargas/retiros/practice. Top ten plus own position. |
+| Period | `Rankings` IANA SQL bounds | “Hoy” / “Esta semana” / “Hora de Caracas (America/Caracas)” | Fixed synthetic dates5Nov2026 and2–8Nov2026; Monday start; finished-at period once settled. |
+| Empty / loading / error / unavailable | Bounded data specimens | “Todavía no hay partidas liquidadas” / “Cargando la muestra…” / “No pudimos mostrar los datos” / “Estos datos no están disponibles” | Fixed loading, no unseen request or outcome. Show/recover action returns the same synthetic state. |
+| Partial / recovered | Bounded data specimens | “Vista parcial” / “Muestra completa recuperada” | Missing rows are explicitly disclosed; a recovered view is not a completed financial operation. |
+| Long-form | Shared data/type pattern; explanatory source/glossary text | “Leer las cuentas con calma” / “Leer el ranking con calma” | Readable explanations, no new terms policy or acceptance checkbox. ADR0008 single registration consent retained. |
+
+Exact punctuation and paragraphs live in the rendered sources. The financial fixtures and actual source invocations are recorded in [#69 evidence](../../docs/work/spec64/issue-69.md).

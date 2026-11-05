@@ -78,8 +78,8 @@ test('catalog navigation presents truthful room and practice choices and returns
   await page.getByRole('link', { name: 'Juegamuchachón, volver a juegos', exact: true }).click();
   await expect(page.getByRole('heading', { name: '¿A qué jugamos?', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Ranking', exact: true }).click();
-  await expect(page.getByRole('dialog')).toContainText('Practicar no suma al ranking');
-  await page.getByRole('button', { name: 'Cerrar', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Ranking de ganancias', exact: true })).toBeVisible();
+  await expect(page.locator('#ranking-rules')).toContainText('Práctica no cuentan');
 });
 
 
@@ -234,13 +234,14 @@ test('catalog demonstrations have measured Chromium V8 function and block covera
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
   await review(page);
-  await page.getByRole('button', { name: 'Ranking', exact: true }).click();
-  await page.getByRole('button', { name: 'Cerrar', exact: true }).click();
+  // Cross-document Ranking navigation is covered by identity_results. Keep
+  // this catalog-only coverage session in its original document.
   for (const account of ['signed-in', 'unverified', 'signed-out']) {
     await page.getByRole('combobox', { name: 'Cuenta de muestra', exact: true }).selectOption(account);
     await page.locator('#account-button').click();
     await page.getByRole('button', { name: 'Cerrar', exact: true }).click();
     await page.getByRole('button', { name: 'Ver juego', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Culebreo', exact: true, level: 1 })).toBeVisible();
     // Confirmed room navigation is exercised by identity_rooms; keep this
     // coverage session within the catalog document for truthful V8 accounting.
     for (const action of account === 'signed-in' ? ['A practicar'] : ['Ver salas para jugar', 'A practicar']) {

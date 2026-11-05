@@ -70,3 +70,22 @@ No automatic network progress, server timing, persistence, actual login, reserva
 The browser suite checks actual navigation/state feedback, labels/focus, rendered long-content fit, touch arrangements, local assets/fonts/GET-only effects, reduced motion and rendered contrast at 390×844,844×390,1280×800,320×812 and375×812. See [ticket evidence](../../docs/work/spec64/issue-66.md) for actual results, measured coverage and separate device review. The owner approved the initial #66 sample against corrected `7bd5c19`; the execution record is the current approval source.
 
 Escape dismisses presentation panels without reset/retry. Completed/error labels and the displayed score/effect remain until a deliberate reset/retry (or explicit reviewer state selection); the menu and catalog exit stay usable. The keyboard check also follows the skip link to the actual main element.
+
+## #69 — receipt, ranking and shared data family
+
+| Family/state | Visible feedback | Next action / boundary |
+| --- | --- | --- |
+| Settled positive | Entry100, prize122, net+22; complete400/60/340 pot/fee/pool; full standings | Rooms, ranking, explanatory prose. Source schedule; no real settlement. |
+| Settled partial recovery | Entry100, prize98, net−2; “Pérdida neta” | Same paths; prize below entry is not profit or interruption refund. |
+| Tied match places | 1,2,2,4 and86.50 prizes for occupied second/third places | Explains173/2, exact hundredths and saved remainder order. |
+| Zero net | Independent allowed2-person,0%-fee offer; tied first places each receive100 | Zero profit/loss; retained conditions distinguish this from the15% four-person offer. |
+| Pending / review | Separate labels, unconfirmed prize/net and no settled standings | Consult retains pending and announces it; no fake successful settlement. |
+| Full interruption refund | Refund100, no prize, zero net, no commission; no settled standings | Rooms or explanation; no participant annul action, partial match does not resume. |
+| Daily / weekly ranking | Fixed Caracas dates5Nov/2–8Nov2026;1,2,2,4 tied places; settled net totals | Native period buttons keep focus; ranking is not a balance or gross-prize list. |
+| Own position | Explicit synthetic player at12 outside top ten | Empty period instead says no settled matches; no invented place. |
+| Data loading / error / unavailable | Specific heading/status and bounded recovery | Reopens same synthetic state; no network request or financial result is claimed. |
+| Data empty | Empty-period explanation, no ranking rows; own empty position retained | Explore games or restore complete fixture. Empty receipt hides invented results. |
+| Data partial / success | Missing rows disclosed; recovery confirms only completed display | Restore complete sample with focus on its status; pending stays pending. |
+| Long content / prose | Source-valid large financial example, wrapping names and explanatory paragraphs | Keyboard disclosure and vertical reading; no new terms/consent policy. |
+
+All states use local assets and are independently reviewable without competition, application, database, accounts or balance mutations. The [#69 record](../../docs/work/spec64/issue-69.md) distinguishes browser assertions, actual screenshot inspection and remaining target evidence.

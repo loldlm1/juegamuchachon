@@ -124,7 +124,7 @@ document.querySelectorAll('[data-action]').forEach(button => {
     if (action === 'account') showAccount();
     if (action === 'practice') showPractice();
     if (action === 'rooms') showRooms();
-    if (action === 'ranking') showDialog('El ranking viene más adelante', 'Aquí verás la clasificación de las partidas. Practicar no suma al ranking. Por ahora puedes volver a escoger un juego.');
+    if (action === 'ranking') location.href = './ranking.html';
   });
 });
 renderAccount();

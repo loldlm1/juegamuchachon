@@ -62,3 +62,15 @@ IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4188 npm run test:e2e -- test/e2e/id
 ```
 
 New head exports can be reproduced with existing ImageMagick: for each `focused`/`relaxed` master `masters/culebreo-head-<expression>-v1.png`, resize to 192×128, strip export metadata and encode WebP quality88 for `exports/culebreo-head-<expression>.webp`; resize to 96×64 for the `-small.webp` export. Preserve the masters and alpha; these are resize exports, not new variants. `masters/culebreo-elements.svg` copies byte-for-byte to its SVG export. The #65 exporter still rebuilds its original assets only; the exact #66 commands and prompts are in [PROVENANCE.md](PROVENANCE.md). No package installation or generation API key is needed to view/re-export the files; fresh raster generation requires separate hosted-tool availability.
+
+## #69 — results and rankings review
+
+Open [results.html](results.html) for the complete synthetic result receipt and [ranking.html](ranking.html) for the daily/weekly ranking and shared data/type master. Catalog “Ranking” now reaches this local master. Stable competition destination: `results.html?state=pending` for the end transition; completed/refund/review fixtures are separate `state=settled`, `partial`, `tied`, `zero`, `review`, `refund` examples. Opening or changing a fixture never authenticates, settles, refunds or alters a balance.
+
+“Revisar estados” selects receipt outcomes, data loading/error/unavailable/empty/partial/recovered examples and source-valid long financial/name content. “Volver a consultar” preserves pending/review. The two long-form disclosures explain existing meanings without creating another terms policy. All artwork and font files reuse accepted assets unchanged; no new graphic source/export was required. [Ticket evidence](../../docs/work/spec64/issue-69.md) records source arithmetic, actual checks, rendered observations and limits.
+
+```sh
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_results.spec.ts --project=chromium --timeout=60000
+```
+
+`IDENTITY_RESULTS_EVIDENCE_DIR` selects screenshot/contrast/V8 output; both opt-in flag and BASE_URL are required for this static seam. Ordinary application tests skip it. Account/chapita utility destinations are supplied by later tickets; no unavailable application route is linked from this master. Chromium responsive evidence remains separate from physical-device or Opera acceptance.

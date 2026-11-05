@@ -1,0 +1,403 @@
+{
+  "metric": "V8 nested function/block ranges, not line or branch coverage",
+  "executedRanges": 47,
+  "totalRanges": 57,
+  "executedFunctions": 14,
+  "totalFunctions": 17,
+  "scripts": [
+    {
+      "url": "http://127.0.0.1:4195/results.js",
+      "scriptId": "2401",
+      "source": "// #69: source-controlled synthetic data only. No wallet, settlement or authorization API.\nconst byId = id => document.getElementById(id);\nconst ranking = document.body.dataset.view === 'ranking';\nconst query = new URLSearchParams(location.search);\nconst dataChoice = byId('data-state');\nconst resultChoice = byId('result-state');\nconst longChoice = byId('long-content');\nconst states = ['settled', 'partial', 'tied', 'zero', 'pending', 'review', 'refund'];\nlet period = query.get('period') === 'weekly' ? 'weekly' : 'daily';\nif (resultChoice) resultChoice.value = states.includes(query.get('state')) ? query.get('state') : 'settled';\n\nfunction amount(minor, signed = false) {\n  const absolute = minor < 0n ? -minor : minor;\n  const whole = (absolute / 100n).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.');\n  const fraction = (absolute % 100n).toString().padStart(2, '0');\n  return `${minor < 0n ? '−' : signed && minor > 0n ? '+' : ''}${whole},${fraction}`;\n}\nfunction text(id, value) { byId(id).textContent = value; }\nfunction name(index) {\n  return longChoice.checked\n    ? ['ArepitaConQuesoYGuasacacaDelÁvila', 'CachapaConQuesoDeManoYMásQueso', 'GuayoyoEnLaPlazaDelPueblo', 'MangoBajitoDesdeElOriente'][index % 4]\n    : ['Arepita', 'Cachapa', 'Guayoyo', 'MangoBajito'][index % 4];\n}\nfunction netMeaning(net) { return net > 0n ? 'Beneficio neto positivo' : net < 0n ? 'Pérdida neta' : 'Sin beneficio ni pérdida'; }\nfunction cell(row, tag, value) { const node = document.createElement(tag); node.textContent = value; row.append(node); return node; }\nfunction annotate(node, value, className = '') { const small = document.createElement('small'); small.textContent = value; small.className = className; node.append(small); }\n\nfunction renderReceipt() {\n  const state = resultChoice.value, zero = state === 'zero', refunded = state === 'refund';\n  const pending = state === 'pending' || state === 'review';\n  const entry = longChoice.checked ? 750000000000n : 10000n;\n  // Exact source schedule at each allowed saved entrada, not a scaled approximation.\n  let prizes = zero ? [entry, entry] : longChoice.checked ? [915000000000n, 734567901200n, 562932098800n, 337500000000n] : [12200n, 9800n, 7500n, 4500n];\n  if (state === 'tied') { const share = (prizes[1] + prizes[2]) / 2n; prizes = [prizes[0], share, share, prizes[3]]; }\n  const own = state === 'partial' || state === 'tied' ? 1 : 0;\n  const net = prizes[own] - entry;\n  text('own-name', name(own)); text('entry', amount(entry));\n  text('prize', pending ? 'Por confirmar' : refunded ? 'No aplica' : amount(prizes[own]));\n  text('net', pending ? 'Por confirmar' : refunded ? '0,00' : amount(net, true));\n  text('refund', amount(entry)); byId('refund-line').hidden = !refunded;\n  const status = pending ? state === 'review' ? 'ⓘ Resultado en revisión' : '◷ Liquidación pendiente' : refunded ? '↩ Entrada devuelta completa' : net > 0n ? '↑ Beneficio neto positivo' : net < 0n ? '↓ Recuperación parcial de la entrada' : '= Sin beneficio ni pérdida';\n  text('result-status', status);\n  byId('result-summary').dataset.tone = pending ? 'pending' : refunded || net === 0n ? 'neutral' : net > 0n ? 'positive' : 'loss';\n  text('result-explanation', pending\n    ? state === 'review' ? 'No hay una liquidación confirmada. La resolución necesita revisión; no se presenta ningún premio ni devolución como acreditados.' : 'Resultado final guardado. La liquidación sigue pendiente: todavía no hay un premio acreditado ni un beneficio neto confirmado.'\n    : refunded ? 'La interrupción de la plataforma dejó esta partida sin un resultado final válido guardado. Se anuló y la entrada del ejemplo se devolvió completa, sin comisión. No hay premio y la partida parcial no se reanuda.'\n      : net > 0n ? `El premio supera tu entrada en ${amount(net)} chapitas. La entrada ya estaba comprometida: no se descuenta otra vez al consultar.`\n        : net < 0n ? `Recibiste un premio, pero es menor que tu entrada. Recuperaste parte de lo aportado; la diferencia es una pérdida de ${amount(-net)} chapitas, no una devolución por anulación.`\n          : 'El premio iguala tu entrada. Recuperaste lo aportado mediante el premio: no hay beneficio ni pérdida, y no es una devolución por anulación.');\n  text('net-meaning', pending ? 'Todavía no está confirmado' : refunded ? 'Sin ganancia por la devolución' : `${netMeaning(net)} · premio menos entrada`);\n  byId('consult-result').hidden = !pending; byId('query-feedback').hidden = true;\n  const count = zero ? 2n : 4n, pot = entry * count, fee = zero || refunded ? 0n : pot * 1500n / 10000n;\n  text('conditions-copy', `Condiciones de esta muestra: ${count} participantes, entrada de ${amount(entry)} y comisión de ${zero ? '0' : '15'}%.`);\n  text('pot', amount(pot)); text('fee', pending ? 'Por confirmar' : amount(fee)); text('pool', pending ? 'Por confirmar' : refunded ? 'No aplica' : amount(pot - fee));\n  text('pot-explanation', pending ? 'El bote corresponde a las entradas del plantel inicial. Las condiciones conservan la comisión; no se presenta un reparto como acreditado antes de liquidar.' : refunded ? `Se devolvieron ${amount(pot)} chapitas en total al plantel. La comisión cotizada no se aplica; esta devolución no genera premios ni ganancias para el ranking.` : `${amount(pot)} de bote − ${amount(fee)} de comisión = ${amount(pot - fee)} para premios. La comisión se aplica una sola vez al bote real, no se resta otra vez a cada premio.`);\n  byId('settled-content').hidden = pending || refunded;\n  byId('result-rows').replaceChildren();\n  prizes.forEach((prize, index) => {\n    const row = document.createElement('tr'); row.dataset.own = String(index === own);\n    const tied = zero || state === 'tied' && (index === 1 || index === 2);\n    const rank = zero ? 1 : tied ? 2 : index + 1;\n    cell(row, 'th', `${rank}${tied ? ' · empate' : ''}`).scope = 'row';\n    const player = cell(row, 'td', name(index)); if (index === own) annotate(player, 'Tú');\n    annotate(player, `${zero ? 40 : [60, 40, state === 'tied' ? 40 : 30, 20][index]} puntos`);\n    cell(row, 'td', amount(prize)); const diff = cell(row, 'td', amount(prize - entry, true)); annotate(diff, netMeaning(prize - entry), 'net-label');\n    byId('result-rows').append(row);\n  });\n  text('tie-explanation', state === 'tied' ? longChoice.checked ? 'Los puestos 2 y 3 comparten sus premios: 6.487.500.000,00 por persona. El siguiente puesto es el 4.' : '98,00 + 75,00 = 173,00; entre 2: 86,50 por persona.' : zero ? 'Empate en el primer puesto: el bote completo sin comisión se divide entre 2. Cada persona recibe una entrada y su beneficio neto es cero.' : 'Un premio puede ser menor que la entrada. Por eso cada fila muestra también su beneficio o pérdida neta.');\n}\n\nfunction renderRanking() {\n  const weekly = period === 'weekly';\n  byId('period-daily').setAttribute('aria-pressed', String(!weekly)); byId('period-weekly').setAttribute('aria-pressed', String(weekly));\n  text('period-copy', `${weekly ? '02/11/2026 al 08/11/2026' : '05/11/2026'} · Hora de Caracas (America/Caracas)`);\n  // A synthetic period can include multiple settled matches. No wallet balance is used.\n  const win = longChoice.checked ? 165000000000n : 2200n;\n  const totals = [win * (weekly ? 100n : 10n), win, win, 0n, -200n, -400n, -600n, -1000n, -2500n, -5000n];\n  const labels = [name(0), name(1), name(2), 'Panita', 'CaféConLeche', 'Cocada', 'Mandarina', 'Papelón', 'Quesillo', name(3)];\n  const show = dataChoice.value === 'partial' ? 2 : 10;\n  byId('ranking-rows').replaceChildren();\n  totals.slice(0, show).forEach((net, index) => {\n    const row = document.createElement('tr'), tied = index === 1 || index === 2;\n    cell(row, 'th', `${tied ? 2 : index + 1}${tied ? ' · empate' : ''}`).scope = 'row';\n    cell(row, 'td', labels[index]); const diff = cell(row, 'td', amount(net, true)); annotate(diff, netMeaning(net), 'net-label');\n    byId('ranking-rows').append(row);\n  });\n  byId('own-position-copy').replaceChildren();\n  if (dataChoice.value === 'empty') { text('own-position-copy', 'Aún no tienes partidas liquidadas en este período.'); }\n  else { const copy = byId('own-position-copy'); const player = document.createElement('span'); player.textContent = `Puesto 12 · ${longChoice.checked ? 'TequeñoConMuchísimoQuesoYGuasacaca' : 'Tequeño'} · Tú`; copy.append(player); const net = document.createElement('strong'); net.textContent = '−55,00'; copy.append(net); annotate(copy, 'Pérdida neta acumulada · chapitas de prueba'); }\n}\n\nconst messages = {\n  loading: ['Cargando la muestra…', 'Ejemplo fijo de carga. No hay una consulta en curso: puedes volver a mostrar los datos de ejemplo cuando quieras.'],\n  error: ['No pudimos mostrar los datos', 'Falló la consulta del ejemplo. No deduzcas que una operación falló ni que cambió un saldo. Puedes volver a mostrar la misma muestra.'],\n  unavailable: ['Estos datos no están disponibles', 'No podemos mostrar este resultado ahora. Puedes volver al catálogo o recuperar la muestra local; no se concede acceso a información de otra cuenta.'],\n  empty: ['Todavía no hay partidas liquidadas', 'No hay resultados liquidados para mostrar en este ejemplo. Puedes explorar juegos o volver a la muestra completa.'],\n};\nfunction render() {\n  if (ranking) renderRanking(); else renderReceipt();\n  const state = dataChoice.value, message = messages[state];\n  // Empty ranking keeps the own-position explanation; receipt empty has no invented result.\n  byId('data-content').hidden = Boolean(message) && !(ranking && state === 'empty');\n  byId('data-message').hidden = !message;\n  if (message) { text('message-title', message[0]); text('message-copy', message[1]); }\n  if (ranking) byId('ranking-table').hidden = state === 'empty';\n  const feedback = byId('data-feedback'); feedback.replaceChildren(); feedback.hidden = !['partial', 'success'].includes(state);\n  if (state === 'partial') { feedback.append(document.createTextNode(ranking ? 'ⓘ Vista parcial: solo se muestran dos filas; no es el ranking completo. Tu posición de ejemplo está identificada por separado.' : 'ⓘ Vista parcial: puedes leer el resumen, pero faltan las filas del plantel. Esta consulta incompleta no confirma una liquidación ni cambia el resultado.')); const button = document.createElement('button'); button.type = 'button'; button.className = 'button secondary'; button.textContent = 'Ver la muestra completa'; button.addEventListener('click', recover); feedback.append(button); if (!ranking) byId('settled-content').hidden = true; }\n  if (state === 'success') feedback.textContent = '✓ Muestra completa recuperada. Solo cambió esta vista local; no se resolvió ni acreditó ninguna operación.';\n}\nfunction recover() { dataChoice.value = 'success'; render(); byId('data-feedback').tabIndex = -1; byId('data-feedback').focus(); }\nbyId('data-recovery').addEventListener('click', recover);\ndataChoice.addEventListener('change', render); longChoice.addEventListener('change', render);\nif (resultChoice) resultChoice.addEventListener('change', render);\nif (ranking) {\n  ['daily', 'weekly'].forEach(value => byId(`period-${value}`).addEventListener('click', () => { period = value; render(); }));\n} else {\n  byId('consult-result').addEventListener('click', () => { byId('query-feedback').hidden = false; text('query-feedback', 'Sigue pendiente. Esta consulta local no resuelve la liquidación ni acredita un premio.'); });\n}\ndocument.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); byId('main').focus(); });\nrender();\n",
+      "functions": [
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 0,
+              "endOffset": 11502,
+              "count": 1
+            },
+            {
+              "startOffset": 515,
+              "endOffset": 524,
+              "count": 0
+            },
+            {
+              "startOffset": 544,
+              "endOffset": 634,
+              "count": 0
+            },
+            {
+              "startOffset": 10949,
+              "endOffset": 10997,
+              "count": 0
+            },
+            {
+              "startOffset": 11142,
+              "endOffset": 11367,
+              "count": 0
+            }
+          ]
+        },
+        {
+          "functionName": "byId",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 104,
+              "endOffset": 137,
+              "count": 316
+            }
+          ]
+        },
+        {
+          "functionName": "amount",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 636,
+              "endOffset": 962,
+              "count": 142
+            },
+            {
+              "startOffset": 707,
+              "endOffset": 715,
+              "count": 84
+            },
+            {
+              "startOffset": 716,
+              "endOffset": 723,
+              "count": 58
+            },
+            {
+              "startOffset": 898,
+              "endOffset": 903,
+              "count": 84
+            },
+            {
+              "startOffset": 904,
+              "endOffset": 937,
+              "count": 58
+            },
+            {
+              "startOffset": 927,
+              "endOffset": 932,
+              "count": 44
+            },
+            {
+              "startOffset": 933,
+              "endOffset": 937,
+              "count": 14
+            }
+          ]
+        },
+        {
+          "functionName": "text",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 963,
+              "endOffset": 1021,
+              "count": 24
+            }
+          ]
+        },
+        {
+          "functionName": "name",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 1022,
+              "endOffset": 1288,
+              "count": 60
+            },
+            {
+              "startOffset": 1077,
+              "endOffset": 1219,
+              "count": 48
+            },
+            {
+              "startOffset": 1224,
+              "endOffset": 1285,
+              "count": 12
+            }
+          ]
+        },
+        {
+          "functionName": "netMeaning",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 1289,
+              "endOffset": 1419,
+              "count": 142
+            },
+            {
+              "startOffset": 1332,
+              "endOffset": 1359,
+              "count": 44
+            },
+            {
+              "startOffset": 1360,
+              "endOffset": 1416,
+              "count": 98
+            },
+            {
+              "startOffset": 1371,
+              "endOffset": 1387,
+              "count": 84
+            },
+            {
+              "startOffset": 1388,
+              "endOffset": 1416,
+              "count": 14
+            }
+          ]
+        },
+        {
+          "functionName": "cell",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 1420,
+              "endOffset": 1553,
+              "count": 426
+            }
+          ]
+        },
+        {
+          "functionName": "annotate",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 1554,
+              "endOffset": 1727,
+              "count": 156
+            }
+          ]
+        },
+        {
+          "functionName": "renderReceipt",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 1729,
+              "endOffset": 6720,
+              "count": 0
+            }
+          ]
+        },
+        {
+          "functionName": "renderRanking",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 6722,
+              "endOffset": 8471,
+              "count": 15
+            },
+            {
+              "startOffset": 6957,
+              "endOffset": 6985,
+              "count": 14
+            },
+            {
+              "startOffset": 6986,
+              "endOffset": 7000,
+              "count": 1
+            },
+            {
+              "startOffset": 7163,
+              "endOffset": 7178,
+              "count": 12
+            },
+            {
+              "startOffset": 7179,
+              "endOffset": 7186,
+              "count": 3
+            },
+            {
+              "startOffset": 7220,
+              "endOffset": 7226,
+              "count": 14
+            },
+            {
+              "startOffset": 7227,
+              "endOffset": 7232,
+              "count": 1
+            },
+            {
+              "startOffset": 7468,
+              "endOffset": 7471,
+              "count": 1
+            },
+            {
+              "startOffset": 7472,
+              "endOffset": 7476,
+              "count": 14
+            },
+            {
+              "startOffset": 7997,
+              "endOffset": 8081,
+              "count": 1
+            },
+            {
+              "startOffset": 8081,
+              "endOffset": 8469,
+              "count": 14
+            },
+            {
+              "startOffset": 8233,
+              "endOffset": 8271,
+              "count": 11
+            },
+            {
+              "startOffset": 8272,
+              "endOffset": 8283,
+              "count": 3
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 7552,
+              "endOffset": 7911,
+              "count": 142
+            },
+            {
+              "startOffset": 7635,
+              "endOffset": 7649,
+              "count": 127
+            },
+            {
+              "startOffset": 7679,
+              "endOffset": 7682,
+              "count": 29
+            },
+            {
+              "startOffset": 7683,
+              "endOffset": 7694,
+              "count": 113
+            },
+            {
+              "startOffset": 7702,
+              "endOffset": 7715,
+              "count": 29
+            },
+            {
+              "startOffset": 7716,
+              "endOffset": 7720,
+              "count": 113
+            }
+          ]
+        },
+        {
+          "functionName": "render",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 9198,
+              "endOffset": 10647,
+              "count": 15
+            },
+            {
+              "startOffset": 9249,
+              "endOffset": 9271,
+              "count": 0
+            },
+            {
+              "startOffset": 9475,
+              "endOffset": 9509,
+              "count": 4
+            },
+            {
+              "startOffset": 9568,
+              "endOffset": 9640,
+              "count": 4
+            },
+            {
+              "startOffset": 9862,
+              "endOffset": 10485,
+              "count": 1
+            },
+            {
+              "startOffset": 10043,
+              "endOffset": 10199,
+              "count": 0
+            },
+            {
+              "startOffset": 10445,
+              "endOffset": 10483,
+              "count": 0
+            },
+            {
+              "startOffset": 10513,
+              "endOffset": 10645,
+              "count": 6
+            }
+          ]
+        },
+        {
+          "functionName": "recover",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 10648,
+              "endOffset": 10778,
+              "count": 5
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 11043,
+              "endOffset": 11138,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 11102,
+              "endOffset": 11137,
+              "count": 2
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 11201,
+              "endOffset": 11363,
+              "count": 0
+            }
+          ]
+        },
+        {
+          "functionName": "",
+          "isBlockCoverage": true,
+          "ranges": [
+            {
+              "startOffset": 11431,
+              "endOffset": 11489,
+              "count": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

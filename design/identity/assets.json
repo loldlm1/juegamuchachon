@@ -478,5 +478,40 @@
       "evidence": "../../docs/work/spec64/issue-66.md",
       "approvalCandidate": "7bd5c19e764f20cd776d961c61205f072c708513"
     }
-  ]
+  ],
+  "ticket69": {
+    "status": "local-review-candidate",
+    "entries": [
+      "results.html",
+      "ranking.html"
+    ],
+    "styles": [
+      "tokens.css",
+      "styles.css",
+      "results.css"
+    ],
+    "behavior": "results.js",
+    "reusedAssets": [
+      "exports/wordmark.svg",
+      "exports/compact-mark.svg",
+      "exports/mascot-small.webp",
+      "fonts/montserrat.woff2"
+    ],
+    "newRasterAssets": [],
+    "newVectorAssets": [],
+    "components": [
+      {
+        "source": "results.html",
+        "role": "html-css-component",
+        "purpose": "Entry/prize/net/refund receipt, full standings, pending/review feedback and long-form disclosure"
+      },
+      {
+        "source": "ranking.html",
+        "role": "html-css-component",
+        "purpose": "Period controls, ranking table, own position, empty/partial/recovered data feedback and prose"
+      }
+    ],
+    "artworkApproval": "Reuses accepted65 assets unchanged; new data compositions await package review",
+    "evidence": "../../docs/work/spec64/issue-69.md"
+  }
 }
