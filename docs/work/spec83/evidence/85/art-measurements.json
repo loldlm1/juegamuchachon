@@ -1,0 +1,82 @@
+[
+  {
+    "path": "masters/culebreo-head-focused-v2.png",
+    "bytes": 1209952,
+    "sha256": "5a383be5d5bdf334a349c6187ea3bf77559bdc45501ea56c95044acf90f8750d",
+    "width": 1536,
+    "height": 1024,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "alpha128BoundsInclusive": [
+      289,
+      228,
+      1183,
+      797
+    ],
+    "opaque128Pixels": 381022,
+    "lowAlphaPixels": 9163,
+    "alpha240ColumnYInclusive": {
+      "200": null,
+      "280": null,
+      "290": [
+        484,
+        653
+      ],
+      "300": [
+        378,
+        674
+      ],
+      "320": [
+        378,
+        674
+      ],
+      "350": [
+        378,
+        674
+      ]
+    },
+    "selectedSource": "/home/loldlm/.codex/generated_images/01a1ae7d-441f-7983-b92e-2d4be4c152c6/exec-89392f69-4048-4ca2-adb0-14b496d79cb7.png"
+  },
+  {
+    "path": "masters/culebreo-head-relaxed-v2.png",
+    "bytes": 1181008,
+    "sha256": "46bce4801d5e28dd9a7df81cd82fb3fbf2a7c1f38a16a58679db612e6d6db070",
+    "width": 1536,
+    "height": 1024,
+    "alphaRange": [
+      0,
+      254
+    ],
+    "alpha128BoundsInclusive": [
+      289,
+      226,
+      1181,
+      771
+    ],
+    "opaque128Pixels": 371204,
+    "lowAlphaPixels": 8133,
+    "alpha240ColumnYInclusive": {
+      "200": null,
+      "280": null,
+      "290": [
+        381,
+        672
+      ],
+      "300": [
+        381,
+        672
+      ],
+      "320": [
+        380,
+        672
+      ],
+      "350": [
+        380,
+        672
+      ]
+    },
+    "selectedSource": "/home/loldlm/.codex/generated_images/01a1ae7d-441f-7983-b92e-2d4be4c152c6/exec-133a1d4f-6c70-4639-8d5a-564fec2a3625.png"
+  }
+]

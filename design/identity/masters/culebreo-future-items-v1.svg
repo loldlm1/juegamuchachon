@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-label="Conceptos originales de imán, rayo, corona y acabado estelar">
+<defs>
+ <linearGradient id="red" x2=".2" y2="1"><stop stop-color="#ffb0da"/><stop offset=".4" stop-color="#fa438b"/><stop offset="1" stop-color="#8d1f67"/></linearGradient>
+ <linearGradient id="blue" x2=".1" y2="1"><stop stop-color="#bbfbff"/><stop offset=".25" stop-color="#13d5f0"/><stop offset=".6" stop-color="#144cf2"/><stop offset="1" stop-color="#8c3fee"/></linearGradient>
+ <linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fffac3"/><stop offset=".3" stop-color="#ffe04a"/><stop offset=".65" stop-color="#f8ad12"/><stop offset="1" stop-color="#b26419"/></linearGradient>
+ <linearGradient id="violet" x2=".3" y2="1"><stop stop-color="#f2d3ff"/><stop offset=".35" stop-color="#b385ff"/><stop offset=".7" stop-color="#5830bd"/><stop offset="1" stop-color="#2b1b64"/></linearGradient>
+</defs>
+<rect width="960" height="280" rx="20" fill="#0a1530"/>
+<g stroke="#070b25" stroke-width="8" stroke-linejoin="round">
+ <path d="M59 69v76a61 61 0 0 0 122 0V69h-39v76a22 22 0 0 1-44 0V69Z" fill="url(#red)"/>
+ <path d="M59 69h39v40H59Z" fill="url(#blue)"/><path d="M142 69h39v40h-39Z" fill="url(#blue)"/>
+ <path d="M73 121v26a47 47 0 0 0 23 40" fill="none" stroke="#ffd1eb" stroke-width="6" stroke-linecap="round"/>
+ <path d="M367 47l-69 111h46l-18 75 78-122h-47l26-64Z" fill="url(#gold)"/>
+ <path d="M366 65l-44 78h26" fill="none" stroke="#fffac3" stroke-width="5" stroke-linecap="round"/>
+ <path d="M539 95l25 105h122l25-105-48 45-38-72-38 72Z" fill="url(#violet)"/>
+ <path d="M567 184h116v32H567Z" fill="url(#gold)"/>
+ <path d="M625 127l12 18-12 18-12-18Z" fill="#2ee2ee" stroke-width="4"/>
+ <circle cx="539" cy="94" r="10" fill="url(#gold)"/><circle cx="625" cy="68" r="10" fill="url(#gold)"/><circle cx="711" cy="94" r="10" fill="url(#gold)"/>
+ <path d="M795 169c35-80 67-72 114-11" fill="none" stroke-width="49" stroke-linecap="round"/>
+ <path d="M795 169c35-80 67-72 114-11" fill="none" stroke="url(#blue)" stroke-width="37" stroke-linecap="round"/>
+</g>
+<g fill="#f7f9ff" stroke="#080d25" stroke-width="2"><path d="M838 114l3 7 8 1-6 5 2 8-7-4-6 4 1-8-6-5 8-1Z"/><path d="M880 127l2 5 6 1-4 4 1 6-5-3-5 3 1-6-4-4 6-1Z"/></g>
+</svg>

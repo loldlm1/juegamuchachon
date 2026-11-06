@@ -211,3 +211,23 @@ The selected A family is [ranking.html](ranking.html); reviewer scenario/respons
 | Ties / large / long names | Shared positions and exact1.650.000.000,00; names wrap at all five viewports | Local Montserrat/marks/mascot, keyboard/44px touch/focus, explicit units; no new artwork. |
 
 Actual RED/GREEN, native model coverage, browser/V8 observations and remaining backend/physical-device limits: [#92 evidence](../../docs/work/spec83/issue-92.md).
+
+## Ticket 85 · current Culebreo practice family
+
+Owned by #85; current source [kit contract](culebreo-kit.md), [practice](practice.html), [joined/concept plate](culebreo-kit.html). Historical #66 states remain history.
+
+| Trigger | Observable state / boundary |
+| --- | --- |
+| Signed-out/invalid account fixture | Sign-in gate, disabled practice/menu controls, real local access link; query values never authorize an account. |
+| Signed-in, confirmed or unverified | Instructions with correct local solo+bot meaning; unverified note; open active scene. |
+| Active/menu | Own-follow crop, native bands/diamond and rival points/number, current food values, bounded keyboard/pointer/touch feedback; opposite control placement and safe areas. |
+| Held+paid+enabled | Actual shown boost trail and mass cost; held input separate from acceleration. |
+| Held+no paid credit or disabled profile | Held button can stay pressed; no trail, useful reason. |
+| Protected reappearance | Relaxed own face, dashed ring/shield, no boost trail regardless of input. |
+| Complete/error → Escape/menu | Terminal status and score preserved until explicit reset; menu focus returns correctly. |
+| Reset/retry | Zero score, no effect, no paid mass/credit; instructions or fresh active specimen; no financial/ranking change. |
+| Sparse/crowded/long labels |2/12 participants are art plates; actual practice remains two. Long owner name grows upward with ≥4px head/protection clearance. |
+| Joined art proof |32 cases: both expressions/patterns/scales/backgrounds, straight/tight curves and0/45/±90°; shared declared head-center/tangent, no contact inference from alpha. |
+| Future concept sheet | Original SVG magnet/bolt/crown/possible cosmetic; explicitly unavailable and independent from current effects. |
+
+Agent review under delegated owner direction accepts the revised artwork direction. Physical target, real runtime geometry/input/authentication and matched-art performance remain separate unperformed evidence.
