@@ -14,15 +14,15 @@ import {createControlResponseProbe} from './snake-probe-plan.mjs';
 import {dispatchSnakeMouse} from '../acceptance/snake-workload.mjs';
 import {steeringIntent} from './snake-protocol.mjs';
 import {amountMatches} from './amounts.mjs';
-import {createGrowthController, createExtendedGrowthController} from './culebreo-growth.mjs';
+import {createGrowthController, createExtendedGrowthController, createResourceGrowthController, createOuterOrbitController} from './culebreo-growth.mjs';
 import {createBrowserFailureDiagnostics} from '../acceptance/browser-failure-diagnostics.mjs';
 
 const target = localReplayPolicy({selection: process.env.CULEBREO_LOCAL_PROFILE || 'original-0.2.0', database: process.env.E2E_DATABASE, port: process.env.E2E_PORT});
 const run = process.env.BENCHMARK_RUN_ID, output = process.argv[2];
 const serverStartedAt = process.env.CULEBREO_SERVER_STARTED_AT, serverStarted = Date.parse(serverStartedAt || '');
 if (!Number.isFinite(serverStarted)) throw new Error('recorded_fresh_owned_server_start_required');
-if (![undefined, 'growth', 'extended-growth'].includes(process.argv[3])) throw new Error('exact_local_workload_required');
-const extended = process.argv[3] === 'extended-growth', growth = extended || process.argv[3] === 'growth', activeCount = growth ? 2 : 12;
+if (![undefined, 'growth', 'extended-growth', 'resource-growth-v2'].includes(process.argv[3])) throw new Error('exact_local_workload_required');
+const resource = process.argv[3] === 'resource-growth-v2', extended = process.argv[3] === 'extended-growth', growth = resource || extended || process.argv[3] === 'growth', activeCount = growth ? 2 : 12;
 if (!/^[a-f0-9-]{36}$/.test(run || '') || !output || !output.startsWith('/') || existsSync(output)) throw new Error('local_run_and_new_absolute_output_required');
 const owned = `/tmp/jm-benchmark-${run}.json`, stat = lstatSync(owned);
 if (!stat.isFile() || stat.size > 65536 || stat.mode & 0o077) throw new Error('private_owned_manifest_required');
@@ -39,11 +39,12 @@ const sourceChanges = execFileSync('git', ['diff', baseline, '--name-only', '--'
 if (target.selection === 'original-0.2.0' && sourceChanges.length) throw new Error('original_application_source_required');
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const helperFiles = ['culebreo-local.mjs', 'culebreo-local.sh', 'culebreo-candidate.sh', 'culebreo-replay-policy.mjs', 'culebreo-wallet-facts.mjs',
-  'culebreo-growth.mjs', 'culebreo-growth-verify.exs', 'culebreo-local-scenes.mjs', 'culebreo-local-observer.mjs', 'snake-source.mjs', 'snake-observer.mjs', 'snake-protocol.mjs', 'snake-visible.mjs', 'snake-probe-plan.mjs'];
+  'culebreo-growth.mjs', 'culebreo-growth-verify.exs', 'culebreo-local-scenes.mjs', 'culebreo-local-observer.mjs', 'snake-source.mjs', 'snake-observer.mjs', 'snake-protocol.mjs', 'snake-visible.mjs', 'snake-probe-plan.mjs',
+  '../acceptance/browser-failure-diagnostics.mjs', '../acceptance/snake-attach-diagnostics.mjs'];
 const report = {schema: 'jm-culebreo-local-replay-v2', ok: false, collection_result_only: true, run_id: run, selection: target.selection,
   server_process_started_at: serverStartedAt,
   artifact_role: target.selection === 'original-0.2.0' ? 'original-source application baseline' : 'combined current application candidate',
-  workload_profile: extended ? 'two rendered ordinary admitted/Listo players; retained turn-aware food targets across arena; no boost; 300 real seconds' : growth ? 'two rendered ordinary admitted/Listo players; regional forward-reachable food; no boost; 300 real seconds' : 'N12 nearest-food/contact/boost; one rendered and eleven native browser clients; then Práctica60s',
+  workload_profile: resource ? 'two rendered ordinary admitted/Listo players; observed-food collector with declared saved-curve dispatch and full rival connectors; yielding A-minus70 orbit peer; no boost; 300 real seconds; resource-growth-v2' : extended ? 'two rendered ordinary admitted/Listo players; retained turn-aware food targets across arena; no boost; 300 real seconds' : growth ? 'two rendered ordinary admitted/Listo players; regional forward-reachable food; no boost; 300 real seconds' : 'N12 nearest-food/contact/boost; one rendered and eleven native browser clients; then Práctica60s',
   started_at: new Date().toISOString(), original_application_source: baseline,
   checkout: execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim(),
   application_changes_from_original: sourceChanges,
@@ -56,7 +57,7 @@ const report = {schema: 'jm-culebreo-local-replay-v2', ok: false, collection_res
     'Snapshot arrival age is local time since last new authoritative state. Camera offset is latest-state to interpolated camera, not a general accepted-state response measurement.'],
   failures: [], clients: [], errors: {page: 0, console: 0, failed_requests: 0, http: 0}};
 let browser; const contexts = [], pages = [], eventLoop = monitorEventLoopDelay({resolution: 20});
-const failures = createBrowserFailureDiagnostics({origin: target.origin});
+const failures = createBrowserFailureDiagnostics({origin: target.origin, ownedLoopback: true});
 eventLoop.enable(); const cpu = process.cpuUsage();
 function observe(page) {
   page.on('pageerror', () => report.errors.page++);
@@ -138,7 +139,7 @@ try {
   report.attached_at = new Date().toISOString();
   pages.forEach((_, i) => failures.stage(i, 'active_game'));
   report.competition_canvas = await canvasMetadata(pages[0], '#game-canvas');
-  const probe = createControlResponseProbe(), growthControls = pages.map(() => extended ? createExtendedGrowthController() : createGrowthController()); let boost = false, sampled = 0;
+  const probe = createControlResponseProbe(), growthControls = pages.map((_, i) => resource ? i === 0 ? createResourceGrowthController() : createOuterOrbitController() : extended ? createExtendedGrowthController() : createGrowthController()); let boost = false, sampled = 0;
   report.concurrency = [];
   const end = performance.now() + 325000;
   while (performance.now() < end) {

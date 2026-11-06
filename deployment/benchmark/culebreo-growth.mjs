@@ -1,3 +1,5 @@
+import {segmentDistance} from '../../assets/js/snake/practice_engine.ts';
+
 // Local workload correction after the nearest-food generator failed to grow a
 // long body. Only ordinary requested heading changes; no game state mutation.
 export function createGrowthController() {
@@ -63,5 +65,139 @@ export function createExtendedGrowthController() {
     if (!path || !Number.isFinite(path.cost)) path = state.food.map(paths).filter(Boolean).sort((a, b) => a.cost - b.cost)[0];
     selected = path?.food.id ?? null;
     return {angle: wrap(path?.angle ?? Math.atan2(-own.y, -own.x)), boost: false};
+  };
+}
+
+const wrapped = angle => Math.atan2(Math.sin(angle), Math.cos(angle));
+const positiveAngle = angle => (angle % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+const pointDistance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+function segmentGap(a, b, c, d) {
+  const cross = (p, q, r) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+  if (Math.max(a.x, b.x) >= Math.min(c.x, d.x) && Math.min(a.x, b.x) <= Math.max(c.x, d.x) &&
+      Math.max(a.y, b.y) >= Math.min(c.y, d.y) && Math.min(a.y, b.y) <= Math.max(c.y, d.y) &&
+      cross(a, b, c) * cross(a, b, d) <= 0 && cross(c, d, a) * cross(c, d, b) <= 0) return 0;
+  return Math.min(segmentDistance(a, c, d), segmentDistance(b, c, d), segmentDistance(c, a, b), segmentDistance(d, a, b));
+}
+function observedRadius(state, own) {
+  if (['snake-configured-steering-rules-v1', 'snake-configured-impulso-rules-v1'].includes(state.rules_version))
+    return Math.min(state.arena_radius / 4, 30 + own.score / 2);
+  if (['snake-configured-coiling-rules-v1', 'snake-configured-feedback-rules-v1'].includes(state.rules_version))
+    return Math.min(state.arena_radius / 10, 30 + own.score / 16);
+  throw new Error('supported_saved_growth_rules_required');
+}
+function observedClearance(state, own, points) {
+  let travelled = 0;
+  const others = state.players.filter(player => player !== own);
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1], b = points[i];
+    if (Math.hypot(b.x, b.y) > state.arena_radius - 12) return false;
+    for (const other of others) {
+      if (travelled < 60 && segmentDistance(other, a, b) < 43) return false;
+      for (let j = 1; j < other.body.length; j++) {
+        const c = other.body[j - 1], d = other.body[j];
+        if (Math.max(a.x, b.x) + 24 < Math.min(c.x, d.x) || Math.min(a.x, b.x) - 24 > Math.max(c.x, d.x) ||
+            Math.max(a.y, b.y) + 24 < Math.min(c.y, d.y) || Math.min(a.y, b.y) - 24 > Math.max(c.y, d.y)) continue;
+        if (segmentGap(a, b, c, d) < 24) return false;
+      }
+    }
+    travelled += pointDistance(a, b);
+  }
+  return true;
+}
+function arcPoints(center, radius, start, arc, sign) {
+  const n = Math.max(1, Math.ceil(radius * arc / 6));
+  return Array.from({length: n + 1}, (_, i) => ({x: center.x + radius * Math.cos(start + sign * arc * i / n),
+    y: center.y + radius * Math.sin(start + sign * arc * i / n)}));
+}
+function growthPaths(state, own, food, radius, sign) {
+  const safeRadius = state.arena_radius - 12, distance = Math.hypot(food.x, food.y);
+  const ratio = distance > safeRadius ? safeRadius / distance : 1;
+  // A real pickup reaches11 units. The outermost natural center is397;
+  // an observed head target at388 remains inside the actual392 head boundary.
+  const goal = {x: food.x * ratio, y: food.y * ratio};
+  const center = {x: own.x - sign * radius * Math.sin(own.angle), y: own.y + sign * radius * Math.cos(own.angle)};
+  const start = own.angle - sign * Math.PI / 2, d = pointDistance(goal, center), paths = [];
+  const add = points => {
+    if (!observedClearance(state, own, points)) return;
+    const length = points.slice(1).reduce((sum, point, i) => sum + pointDistance(points[i], point), 0);
+    paths.push({food: food.id, sign, points, cost: length / (food.value || 1)});
+  };
+  if (d > radius + .01) {
+    const tangent = Math.atan2(goal.y - center.y, goal.x - center.x) - sign * Math.acos(radius / d);
+    const heading = tangent + sign * Math.PI / 2;
+    const canExit = [-1, 1].some(turn => Math.hypot(goal.x - turn * radius * Math.sin(heading), goal.y + turn * radius * Math.cos(heading)) + radius <= safeRadius);
+    if (canExit) add([...arcPoints(center, radius, start, positiveAngle(sign * (tangent - start)), sign), goal]);
+  }
+  // Same-direction circle/straight/circle approach supplies a tangential exit
+  // for outer food; there is no fixed inner territory or invented food point.
+  const radial = Math.atan2(goal.y, goal.x);
+  const targetCenter = {x: goal.x - radius * Math.cos(radial), y: goal.y - radius * Math.sin(radial)};
+  const between = pointDistance(center, targetCenter);
+  if (between > .01) {
+    const heading = Math.atan2(targetCenter.y - center.y, targetCenter.x - center.x);
+    const tangent = heading - sign * Math.PI / 2;
+    const first = arcPoints(center, radius, start, positiveAngle(sign * (tangent - start)), sign);
+    const second = arcPoints(targetCenter, radius, tangent, positiveAngle(sign * (radial - tangent)), sign);
+    add([...first, ...second]);
+  }
+  return paths;
+}
+
+// Distinct v2 workload: stable observed food/sign, full foreign connectors and
+// bounded heading-aware boundary paths. Actual saved curves are explicit inputs
+// to the SAME policy on both artifacts; they are never written into the game.
+export function createResourceGrowthController() {
+  let selected = null, heldSign = null, deaths = null;
+  return (state, user) => {
+    const own = state?.players?.find(player => String(player.user_id) === String(user));
+    if (!own) return null;
+    if (own.deaths !== deaths) {selected = null; heldSign = null; deaths = own.deaths;}
+    const radius = observedRadius(state, own);
+    let choices = [];
+    const held = state.food.find(food => food.id === selected);
+    if (held) choices = growthPaths(state, own, held, radius, heldSign);
+    if (!choices.length) choices = state.food.flatMap(food => [-1, 1].flatMap(sign => growthPaths(state, own, food, radius, sign)));
+    choices.sort((a, b) => a.cost - b.cost);
+    const path = choices[0];
+    if (path) {
+      selected = path.food; heldSign = path.sign;
+      let remaining = 60, goal = path.points.at(-1);
+      for (let i = 1; i < path.points.length; i++) {
+        const a = path.points[i - 1], b = path.points[i], distance = pointDistance(a, b);
+        if (distance >= remaining) {goal = {x: a.x + (b.x - a.x) * remaining / distance, y: a.y + (b.y - a.y) * remaining / distance}; break;}
+        remaining -= distance;
+      }
+      return {angle: Math.atan2(goal.y - own.y, goal.x - own.x), boost: false};
+    }
+    selected = null;
+    const turns = [-1, 1].map(sign => {
+      const center = {x: own.x - sign * radius * Math.sin(own.angle), y: own.y + sign * radius * Math.cos(own.angle)};
+      const points = arcPoints(center, radius, own.angle - sign * Math.PI / 2, 1, sign);
+      return {sign, safe: observedClearance(state, own, points), extent: Math.hypot(center.x, center.y) + radius};
+    }).sort((a, b) => Number(b.safe) - Number(a.safe) || a.extent - b.extent);
+    heldSign = turns[0].sign;
+    return {angle: wrapped(own.angle + heldSign), boost: false};
+  };
+}
+
+export function createOuterOrbitController() {
+  return (state, user) => {
+    const own = state?.players?.find(player => String(player.user_id) === String(user));
+    if (!own) return null;
+    const radial = Math.atan2(own.y, own.x), r = Math.hypot(own.x, own.y), target = state.arena_radius - 70;
+    const correction = Math.max(-.5, Math.min(.5, Math.atan((r - target) / 80)));
+    let angle = wrapped(radial + Math.PI / 2 + correction);
+    if (state.rules_version) {
+      const radius = observedRadius(state, own);
+      const points = [own, {x: own.x + 45 * Math.cos(angle), y: own.y + 45 * Math.sin(angle)}];
+      if (!observedClearance(state, own, points)) {
+        const turns = [-1, 1].map(sign => {
+          const center = {x: own.x - sign * radius * Math.sin(own.angle), y: own.y + sign * radius * Math.cos(own.angle)};
+          return {sign, safe: observedClearance(state, own, arcPoints(center, radius, own.angle - sign * Math.PI / 2, 1, sign)), extent: Math.hypot(center.x, center.y) + radius};
+        }).sort((a, b) => Number(b.safe) - Number(a.safe) || a.extent - b.extent);
+        angle = wrapped(own.angle + turns[0].sign);
+      }
+    }
+    return {angle, boost: false};
   };
 }

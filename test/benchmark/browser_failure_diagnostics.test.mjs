@@ -119,3 +119,29 @@ test('expected raw counts survive ring drops and freeze without discarding cance
  assert.equal(snapshot.events_dropped,6);assert.equal(snapshot.pages[0].events.length,64);assert.ok(snapshot.pages[0].events.every(event=>event.classification==='expected_optional_incident_response_canceled'));
  page.emit('requestfailed',request());assert.deepEqual(observer.freeze('catch'),snapshot);
 });
+
+test('explicit owned loopback HTTP records its actual transport and exact optional202 abort while HTTPS remains the default',()=>{
+ const local='http://127.0.0.1:4498',page=new EventEmitter();
+ const observer=createBrowserFailureDiagnostics({origin:local,ownedLoopback:true});observer.observe(page,0);
+ const req=request({url:()=>local+'/juegos/incidencias?token='+secret,method:()=> 'POST'});
+ page.emit('request',req);page.emit('response',{status:()=>202,request:()=>req});page.emit('requestfailed',req);
+ const frozen=observer.freeze('gate'),record=frozen.pages[0].events[0];
+ assert.equal(record.path,'incident_report');assert.equal(record.same_origin_https,false);assert.equal(record.same_origin_owned_loopback,true);
+ assert.equal(frozen.counts.failed_requests,1);assert.equal(frozen.expected_cancellations,1);assert.equal(frozen.unexpected_counts.failed_requests,0);
+ assert.doesNotMatch(JSON.stringify(frozen),new RegExp(secret+'|127\\.0\\.0\\.1'));
+ assert.equal(browserFailurePath(local+'/juegos/incidencias',local),'invalid_url');
+ for(const invalid of ['http://localhost:4498','http://127.0.0.2:4498','http://user:password@127.0.0.1:4498','https://127.0.0.1:4498','http://127.0.0.1'])
+  assert.throws(()=>createBrowserFailureDiagnostics({origin:invalid,ownedLoopback:true}),/owned_loopback/);
+});
+
+test('owned HTTP optin does not qualify foreign ports, userinfo, nonloopback or changed request predicates',()=>{
+ const local='http://127.0.0.1:4498';
+ for(const changed of [{url:()=> 'http://127.0.0.1:4499/juegos/incidencias'}, {url:()=> 'http://user:password@127.0.0.1:4498/juegos/incidencias'},
+  {url:()=> 'http://elsewhere.invalid:4498/juegos/incidencias'}, {url:()=>local+'/health'}, {method:()=> 'GET'},
+  {resourceType:()=> 'xhr'}, {isNavigationRequest:()=>true}, {failure:()=>({errorText:'net::ERR_FAILED'})}]){
+  const page=new EventEmitter(),observer=createBrowserFailureDiagnostics({origin:local,ownedLoopback:true});observer.observe(page,0);
+  const req=request({url:()=>local+'/juegos/incidencias',method:()=> 'POST',...changed});
+  page.emit('response',{status:()=>202,request:()=>req});page.emit('requestfailed',req);
+  const result=observer.freeze('gate');assert.equal(result.expected_cancellations,0);assert.equal(result.unexpected_counts.failed_requests,1);
+ }
+});
