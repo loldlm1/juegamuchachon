@@ -5,6 +5,12 @@ defmodule Juegamuchachon.Wallets do
   alias Juegamuchachon.Accounts.Scope
   alias Juegamuchachon.Wallets.{Wallet, Operation}
 
+  def activity(token, cursor \\ nil, watch \\ []),
+    do: Juegamuchachon.Wallets.Activity.read(token, cursor, watch)
+
+  def current_activity(token, context, watch),
+    do: Juegamuchachon.Wallets.Activity.read_current(token, context, watch)
+
   def overview(%Scope{user: %{id: id}}) do
     with %Accounts.User{} = user <- Repo.get(Accounts.User, id),
          true <- Accounts.User.eligible?(user) do

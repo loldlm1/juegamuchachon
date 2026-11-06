@@ -9,6 +9,7 @@ defmodule Juegamuchachon.Wallets.Operation do
     field :currency, :string, default: "VES_TEST"
     belongs_to :parent, __MODULE__, type: :binary_id
     field :last_attempt_at, :utc_datetime_usec
+    field :history_sequence, :integer, read_after_writes: true
     timestamps(type: :utc_datetime)
   end
 end
