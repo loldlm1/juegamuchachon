@@ -1,0 +1,11 @@
+{
+  "htmlIds": 84,
+  "localHtmlReferences": 12,
+  "localMarkdownLinks": 219,
+  "originalAssetRecordsPreserved": 39,
+  "originalAssetRecordsTotal": 39,
+  "forbiddenAccountJsApis": [],
+  "protectedChangedPaths": [],
+  "findings": [],
+  "kind": "direct local source/reference/scope/security checks, no credential or application execution"
+}

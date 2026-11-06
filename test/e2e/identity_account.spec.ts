@@ -13,7 +13,7 @@ test('catalog account action reaches the local login specimen and keeps profile 
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Inicia sesión para competir');
   await page.getByRole('link', { name: 'Explorar acceso', exact: true }).click({ timeout: 3000 });
-  await expect(page.getByRole('heading', { name: 'Qué bueno verte de vuelta', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Entra a tu cuenta', exact: true })).toBeVisible();
   await page.goto('/');
   await page.getByText('Revisar estados', { exact: true }).click();
   await page.getByRole('combobox', { name: 'Cuenta de muestra', exact: true }).selectOption('unverified');
@@ -27,7 +27,10 @@ test('catalog account action reaches the local login specimen and keeps profile 
 async function open(page: Page, view: string, suffix = '') {
   expect((await page.goto(`/account.html?view=${view}${suffix}`))?.status()).toBe(200);
 }
-async function state(page: Page, value: string) { await page.getByRole('combobox', { name: 'Estado de muestra', exact: true }).selectOption(value); }
+async function state(page: Page, value: string) {
+  if (!await page.locator('#account-state').isVisible()) await page.getByText('Revisar cuenta', { exact: true }).click();
+  await page.getByRole('combobox', { name: 'Estado de muestra', exact: true }).selectOption(value);
+}
 async function password(page: Page, form: string, value = 'muestra_sin_mayusculas') {
   await page.locator(form).getByLabel('Nueva contraseña', { exact: true }).fill(value);
   await page.locator(form).getByLabel('Confirmar nueva contraseña', { exact: true }).fill(value);
@@ -250,6 +253,69 @@ test('registration email uses the source character limit separately from login i
   await expect(page.locator('#account-feedback')).toContainText('No se creó una cuenta');
 });
 
+test('registration next step keeps the fictitious address without copying a password or granting access', async ({ page }) => {
+  await open(page, 'register', '&account=unverified&long=1');
+  await page.locator('#register-email').fill('direccion.ficticia@example.invalid');
+  await page.locator('#register-password').fill('solo_muestra_12345');
+  await page.locator('#register-terms').check();
+  await page.locator('#register-form button[type=submit]').click();
+  const next = page.getByRole('navigation', { name: 'Siguiente paso de cuenta', exact: true });
+  await next.getByRole('link', { name: 'Iniciar sesión con contraseña', exact: true }).click({ timeout: 3000 });
+  await expect(page.locator('#login-identifier')).toHaveValue('direccion.ficticia@example.invalid');
+  await expect(page.locator('#login-password')).toHaveValue('');
+  await expect(page).toHaveURL(/view=login&account=unverified&long=1/);
+  await page.getByRole('link', { name: 'Olvidé mi contraseña', exact: true }).click();
+  await expect(page.locator('#recovery-identifier')).toHaveValue('direccion.ficticia@example.invalid');
+  await expect(page.locator('#account-fixture')).toHaveValue('unverified');
+  await page.goBack();
+  await expect(page.locator('#login-panel')).toBeVisible();
+  await expect(page.locator('#login-identifier')).toHaveValue('direccion.ficticia@example.invalid');
+});
+
+test('an invalid settings action identifies only its own fields and keeps the other form untouched', async ({ page }) => {
+  await open(page, 'settings');
+  await page.locator('#settings-email').fill('correo sin arroba');
+  await page.locator('#email-form button[type=submit]').click();
+  await expect(page.locator('#settings-email')).toBeFocused();
+  await expect(page.locator('#settings-email-error')).toBeVisible();
+  await expect(page.locator('#settings-password-error')).toBeHidden();
+  await expect(page.locator('#settings-confirmation-error')).toBeHidden();
+  await expect(page.locator('#current-email')).toHaveText('arepita@example.invalid');
+  await page.locator('#settings-email').fill('nueva@example.invalid');
+  await page.locator('#email-form button[type=submit]').click();
+  await expect(page.locator('#settings-email-error')).toBeHidden();
+  await expect(page.locator('#settings-password-error')).toBeHidden();
+  await expect(page.locator('#account-feedback')).toContainText('Tu correo actual se conserva');
+});
+
+test('confirmed local access exposes truthful practice and competition next steps without verifying the fixture', async ({ page }) => {
+  await open(page, 'login', '&account=unverified');
+  await page.locator('#login-password').fill('solo_muestra');
+  await page.locator('#login-form button[type=submit]').click();
+  const next = page.getByRole('navigation', { name: 'Siguiente paso de cuenta', exact: true });
+  await expect(next.getByRole('link', { name: 'Explorar práctica de muestra', exact: true })).toHaveAttribute('href', './practice.html?account=unverified');
+  await next.getByRole('link', { name: 'Confirmar correo para competir', exact: true }).click();
+  await expect(page.locator('#verification-panel')).toBeVisible();
+  await expect(page.locator('#account-fixture')).toHaveValue('unverified');
+  await state(page, 'confirmed');
+  await expect(page.locator('#account-fixture')).toHaveValue('unverified');
+  await expect(page.locator('#account-feedback')).toContainText('no inicia sesión');
+  await expect(page.locator('#account-next')).toContainText('Iniciar sesión con contraseña');
+});
+
+test('wrong-account verification and expired email-change examples preserve proof and the current address', async ({ page }) => {
+  await open(page, 'verification', '&state=reauthenticate&account=unverified');
+  await expect(page.locator('#account-feedback')).toContainText('No se ha consumido');
+  await expect(page.locator('#confirm-verification')).toBeHidden();
+  await expect(page.locator('#account-next')).toContainText('Iniciar sesión con contraseña');
+  await open(page, 'settings', '&state=expired&account=older-terms');
+  await expect(page.locator('#account-feedback')).toContainText('enlace de cambio de correo');
+  await expect(page.locator('#account-feedback')).toContainText('7 días');
+  await expect(page.locator('#current-email')).toHaveText('arepita@example.invalid');
+  await expect(page.locator('#confirm-email')).toBeHidden();
+  await expect(page.locator('#accepted-terms')).toContainText('2026-10-01');
+});
+
 async function contrast(page: Page, selector: string, property = 'color') {
   return page.locator(selector).evaluate((element, property) => {
     const rgba = (value: string) => value.match(/[\d.]+/g)!.map(Number);
@@ -341,7 +407,7 @@ test('local account controls never transmit or store fields and union per-docume
   });
   const captures: any[] = [];
   for (const view of ['login', 'register', 'verification', 'recovery', 'reset', 'settings', 'username']) {
-    await page.coverage.startJSCoverage();
+    await page.coverage.startJSCoverage({ resetOnNavigation: false });
     await open(page, view);
     const options = await page.locator('#account-state option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value));
     for (const value of options) {
@@ -401,17 +467,31 @@ test('local account controls never transmit or store fields and union per-docume
   expect(await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length, cookies: document.cookie }))).toEqual({ local: 0, session: 0, cookies: '' });
   const sources = new Set(captures.flatMap(capture => capture.entries.map((entry: any) => entry.source)));
   expect(sources.size).toBe(1);
-  const functions = new Map<string, boolean>(), ranges = new Map<string, boolean>();
+  const functions = new Map<string, boolean>();
+  const observations = new Map<string, any[]>();
+  const ranges = new Map<string, { functionKey: string, start: number, end: number }>();
   for (const capture of captures) for (const entry of capture.entries) for (const fn of entry.functions) {
-    const key = `${fn.ranges[0].startOffset}:${fn.ranges[0].endOffset}`;
-    functions.set(key, functions.get(key) || fn.ranges[0].count > 0);
+    const root = fn.ranges[0];
+    const functionKey = `${root.startOffset}:${root.endOffset}`;
+    functions.set(functionKey, functions.get(functionKey) || root.count > 0);
+    observations.set(functionKey, [...observations.get(functionKey) || [], fn]);
     for (const range of fn.ranges) {
-      const offset = `${range.startOffset}:${range.endOffset}`;
-      ranges.set(offset, ranges.get(offset) || range.count > 0);
+      ranges.set(`${functionKey}/${range.startOffset}:${range.endOffset}`, { functionKey, start: range.startOffset, end: range.endOffset });
     }
   }
-  const covered = [...ranges.values()].filter(Boolean).length;
-  const result = { metric: 'union of identical-source V8 function/block offsets across separately captured documents; not line/branch/byte coverage', covered, total: ranges.size, percent: covered / ranges.size * 100, functionsCovered: [...functions.values()].filter(Boolean).length, functionsTotal: functions.size, uncoveredOffsets: [...ranges.entries()].filter(([, hit]) => !hit).map(([offset]) => offset), captures };
+  // V8 omits a nested range when its count equals its enclosing range. An absent
+  // exact offset is not a miss: use the most-specific containing observation in
+  // the same function, preserving an explicit nested zero when present.
+  const hits = [...ranges.entries()].map(([offset, range]) => {
+    const hit = observations.get(range.functionKey)!.some(fn => {
+      const enclosing = fn.ranges.filter(item => item.startOffset <= range.start && item.endOffset >= range.end)
+        .sort((a, b) => (a.endOffset - a.startOffset) - (b.endOffset - b.startOffset))[0];
+      return enclosing.count > 0;
+    });
+    return { offset, hit };
+  });
+  const covered = hits.filter(range => range.hit).length;
+  const result = { metric: 'union of identical-source V8 function/block entry offsets across captured journeys, all navigations retained; absent nested offsets use the most-specific enclosing count in the same function; not native line/branch/byte coverage', covered, total: ranges.size, percent: covered / ranges.size * 100, functionsCovered: [...functions.values()].filter(Boolean).length, functionsTotal: functions.size, uncoveredOffsets: hits.filter(range => !range.hit).map(range => range.offset), captures };
   writeFileSync(`${evidence}/coverage.json`, JSON.stringify(result, null, 2));
   writeFileSync(`${evidence}/browser-safety.json`, JSON.stringify({ faults, external, writes, sourceCount: sources.size }, null, 2));
   expect(faults).toEqual([]);
