@@ -31,7 +31,12 @@ defmodule JuegamuchachonWeb.PracticeHTML do
           <p id="practice-time">Tiempo de práctica: {div(@profile["duration_ms"], 1000)} segundos.</p>
           <p id="snake-score">Masa ganada: 0 puntos</p>
           <p
-            :if={@profile["rules_version"] == "snake-configured-impulso-rules-v1"}
+            :if={
+              @profile["rules_version"] in [
+                "snake-configured-impulso-rules-v1",
+                "snake-configured-coiling-rules-v1"
+              ]
+            }
             id="snake-impulso"
             aria-live="off"
           >

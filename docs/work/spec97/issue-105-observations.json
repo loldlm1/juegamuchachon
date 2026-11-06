@@ -1,0 +1,337 @@
+{
+  "schema": "jm-coiling-local-functional-v1",
+  "original_review_baseline": "e3fbde0dcb579cf3cadfff2155c006240542526c",
+  "initial_accepted_integration": "780ee9e8787defb56db8a6f6e928e4738703b61d",
+  "game_release": "0.4.0",
+  "rules_version": "snake-configured-coiling-rules-v1",
+  "movement_version": "coil-radius-v1",
+  "source_sha256": {
+    "assets/js/snake/controls.ts": "73e5db062de2c7d5224e8761561430b2470de67f25cb95897326f5524b7b6d84",
+    "assets/js/snake/practice_engine.ts": "63df4cc67fc3822247532ec3e573b3d2540d748f1ee950096a195a97eb032c0a",
+    "assets/js/snake/protocol.ts": "8aa2a8eab1699c4a3699d6c27d2f39762893d962516cc1737ad2607ea93353c3",
+    "assets/js/game.js": "760e64eb068711da0ba538f86d3ddd02f80a3ed215eab83501a8a7efe4fd7eba",
+    "lib/juegamuchachon/games/snake_coiling_profile.ex": "6d9e7c5eb4dd0d242f2c94cffc4f2a40d8fb6e12dd55cc9095ffa487c861c54d",
+    "lib/juegamuchachon/games/snake_steering.ex": "0b1258e31814835ca4cd69cecf5b7b7344237e969ef6f792c58b251c6969d35d",
+    "lib/juegamuchachon/games/snake.ex": "a8b75e63243702123a2e4a93bd479e58fba83ae14e95cc97664cae8fd638368a",
+    "lib/juegamuchachon/games/integration.ex": "d09c33486f18392755ef2c9e34403f22658e2634c2e6ce0f4fed1f275f4fc05b",
+    "lib/juegamuchachon/catalog.ex": "814aea34a6c3bee3ce5ae140b0079cb84148f2046730da16af9f4c57efb84912",
+    "lib/juegamuchachon/practice.ex": "91b2a22d475d37ff4168847f5eb28efd706fdc8d5f98641c9179182133939fa8",
+    "lib/juegamuchachon/rooms.ex": "e60fbabc3742f92ce859ba8afa53ad5712ec8ec404aac68e903e2610b2338204",
+    "lib/juegamuchachon/rooms/game_settings.ex": "fd866b5b841e1c6ad9bd8d04460dd407abb2f7d3e1ade5502d9959f8e0713f26",
+    "lib/juegamuchachon_web/components/game_components.ex": "36c0d520d299b5d137ca1012f08a8c327167e442fc675f0621153d3e8f06d23c",
+    "lib/juegamuchachon_web/controllers/game_html.ex": "436a6212309aa10d00696072c5fb6b662ffbb6a5f145d3d2582cdd7563e2d415",
+    "lib/juegamuchachon_web/controllers/practice_html.ex": "1f4e889b1d58e44e3f278d43cbbabf564cfa68f9aaf9933d7dc5a35d24333c18",
+    "lib/juegamuchachon_web/controllers/admin_room_settings_html.ex": "59b3a632fd8558da5bdf902035db81a21d3b7b024a9248845aeebf31790dba86"
+  },
+  "browser": {
+    "competitive": {
+      "game_release": "0.4.0",
+      "movement_version": "coil-radius-v1",
+      "geometry": {
+        "width": 1280,
+        "height": 720,
+        "backing_width": 1280,
+        "backing_height": 720,
+        "css_scale": 1.3846153846153846
+      },
+      "clockwise": {
+        "samples": 81,
+        "elapsed_ms": 9935,
+        "direction": 1,
+        "turns": 4.330912619241669,
+        "reverse_steps": 0,
+        "maximum_body_points": 48,
+        "maximum_body_arc": 208.00120395256562,
+        "minimum_distant_trail_distance": 0.04850681567397112,
+        "distant_segment_first_index": 40,
+        "first_distant_contact_elapsed_ms": 4375,
+        "alive_after_contact_ms": 9814
+      },
+      "counterclockwise": {
+        "samples": 80,
+        "elapsed_ms": 9521,
+        "direction": -1,
+        "turns": 4.067163385984779,
+        "reverse_steps": 0,
+        "maximum_body_points": 50,
+        "maximum_body_arc": 216.0010742454455,
+        "minimum_distant_trail_distance": 0.076269107450656,
+        "distant_segment_first_index": 40,
+        "first_distant_contact_elapsed_ms": 18007,
+        "alive_after_contact_ms": 8777
+      }
+    },
+    "practice": {
+      "game_release": "0.4.0",
+      "movement_version": "coil-radius-v1",
+      "geometry": {
+        "width": 390,
+        "height": 844,
+        "backing_width": 390,
+        "backing_height": 844,
+        "css_scale": 0.75
+      },
+      "native_touch": [
+        {
+          "samples": 96,
+          "elapsed_ms": 9500,
+          "direction": 1,
+          "turns": 4.101381698749534,
+          "reverse_steps": 0,
+          "maximum_body_points": 48,
+          "maximum_body_arc": 208.00122566017433,
+          "minimum_distant_trail_distance": 0.07267006361189793,
+          "distant_segment_first_index": 40,
+          "first_distant_contact_elapsed_ms": 3401,
+          "alive_after_contact_ms": 8700
+        },
+        {
+          "samples": 97,
+          "elapsed_ms": 9600,
+          "direction": -1,
+          "turns": 4.108543671188669,
+          "reverse_steps": 0,
+          "maximum_body_points": 48,
+          "maximum_body_arc": 208.00125543011768,
+          "minimum_distant_trail_distance": 0.07247787274905,
+          "distant_segment_first_index": 40,
+          "first_distant_contact_elapsed_ms": 19402,
+          "alive_after_contact_ms": 6299
+        }
+      ],
+      "native_touch_commands": 134,
+      "completed": true
+    }
+  },
+  "provenance": {
+    "competitive": {
+      "log_sha256": "30e1ae16b672dab49bedd74b873967aff24f7342ebf92dca074a99a98cc46c18",
+      "result": "1/1 PASS, ordinary 90-second deadline, exact settlement readback"
+    },
+    "practice": {
+      "log_sha256": "59e10d7012a5052358cd00aaf4b3ed285cca75efa546de2595308d8a3a89b62f",
+      "result": "1/1 practice PASS in separately attributed 1/2 whole attempt; competitive pointer failed in that attempt"
+    }
+  },
+  "screenshots": {
+    "practice-hud.png": "e797f0a098c5d9d17bdb2d61b296baa15824d2052f10dc8da9e2d64cfbb96bd1",
+    "competitive-coil.png": "b2630cacad3738da0e50c3a5ac5cd14837d0dbfe113da83373f2e4bef907455a",
+    "practice-boost.png": "5077d62e92275ab098fc4bfcb95b4622bfd6b62d232b3e5d9a9367118248f550"
+  },
+  "limits": [
+    "Owned dense initial food and selected local RNG geometry; all growth uses ordinary pickup.",
+    "Functional short scenes; not an ordinary-distribution, matched 300-second budget or capacity result.",
+    "Chromium local desktop and emulated touch; no physical-device or staging acceptance."
+  ],
+  "environment": {
+    "node": "v24.16.0",
+    "playwright": "1.64.1",
+    "installed_chromium_revision": "1248",
+    "installed_chromium_version": "156.0.8078.4",
+    "erl_flags": "+S 4:4",
+    "postgresql": "127.0.0.1:55476",
+    "browser_database": "juegamuchachon_e2e_spec97_i105",
+    "browser_port": 4505,
+    "test_partition": "spec97_i105"
+  },
+  "runtime": [
+    {
+      "direction": 1,
+      "game_release": "0.4.0",
+      "roster": 2,
+      "elapsed_ms": 20000,
+      "boosted": false,
+      "turns": 8.814743646241018,
+      "nearest_distant_trail": 0.07259165271851525,
+      "maximum_body_points": 48,
+      "maximum_body_arc": 208.00112763496662,
+      "advance_microseconds": {
+        "maximum": 3516,
+        "mean": 832.125
+      },
+      "private_snapshot_bytes": 4613
+    },
+    {
+      "direction": 1,
+      "game_release": "0.3.0",
+      "roster": 2,
+      "elapsed_ms": 20000,
+      "boosted": false,
+      "turns": 5.724184483621734,
+      "nearest_distant_trail": 85.3056040656181,
+      "maximum_body_points": 49,
+      "maximum_body_arc": 212.00068637494584,
+      "advance_microseconds": {
+        "maximum": 6860,
+        "mean": 788.0
+      },
+      "private_snapshot_bytes": 4584
+    },
+    {
+      "direction": 1,
+      "game_release": "0.4.0",
+      "roster": 6,
+      "elapsed_ms": 20000,
+      "boosted": true,
+      "turns": 8.594314050058726,
+      "nearest_distant_trail": 0.05352343834589984,
+      "maximum_body_points": 119,
+      "maximum_body_arc": 528.0013401002215,
+      "advance_microseconds": {
+        "maximum": 8061,
+        "mean": 1689.57
+      },
+      "private_snapshot_bytes": 11829
+    },
+    {
+      "direction": -1,
+      "game_release": "0.3.0",
+      "roster": 2,
+      "elapsed_ms": 20000,
+      "boosted": false,
+      "turns": 5.726412652825017,
+      "nearest_distant_trail": 85.30585047345815,
+      "maximum_body_points": 49,
+      "maximum_body_arc": 212.00085863458517,
+      "advance_microseconds": {
+        "maximum": 4855,
+        "mean": 771.195
+      },
+      "private_snapshot_bytes": 4611
+    },
+    {
+      "direction": -1,
+      "game_release": "0.4.0",
+      "roster": 2,
+      "elapsed_ms": 20000,
+      "boosted": false,
+      "turns": 8.814743646241018,
+      "nearest_distant_trail": 0.07259165271851525,
+      "maximum_body_points": 48,
+      "maximum_body_arc": 208.00112763496662,
+      "advance_microseconds": {
+        "maximum": 1518,
+        "mean": 788.44
+      },
+      "private_snapshot_bytes": 4645
+    },
+    {
+      "direction": -1,
+      "game_release": "0.4.0",
+      "roster": 6,
+      "elapsed_ms": 20000,
+      "boosted": true,
+      "turns": 8.594314050058726,
+      "nearest_distant_trail": 0.05352343834589984,
+      "maximum_body_points": 119,
+      "maximum_body_arc": 528.0013401002215,
+      "advance_microseconds": {
+        "maximum": 3818,
+        "mean": 1625.92
+      },
+      "private_snapshot_bytes": 11995
+    }
+  ],
+  "runtime_method": "Real PostgreSQL HTTP/LiveView/Channel admission and validated inputs; 40/120 earned initial pickups, 100ms simulation intervals and 30ms test wall pacing. Matched saved0.3.0 versus candidate0.4.0 functional N2 contrasts; N6 grows120, moves10s ordinary then10s boosted. Advance timings are short local functional observations, not #98 budgets.",
+  "passing_backend_line_coverage": [
+    {
+      "module": "Juegamuchachon.Games.SnakeCoilingProfile",
+      "covered": 17,
+      "percent": 94.44,
+      "source_lines": 18
+    },
+    {
+      "module": "Juegamuchachon.Games.SnakeSteering",
+      "covered": 5,
+      "percent": 100.0,
+      "source_lines": 5
+    },
+    {
+      "module": "Juegamuchachon.Games.Snake",
+      "covered": 194,
+      "percent": 93.27,
+      "source_lines": 208
+    },
+    {
+      "module": "Juegamuchachon.GameRuntime.Session",
+      "covered": 159,
+      "percent": 92.98,
+      "source_lines": 171
+    },
+    {
+      "module": "Juegamuchachon.GameRuntime",
+      "covered": 67,
+      "percent": 83.75,
+      "source_lines": 80
+    },
+    {
+      "module": "Juegamuchachon.Games.Integration",
+      "covered": 21,
+      "percent": 55.26,
+      "source_lines": 38
+    },
+    {
+      "module": "Juegamuchachon.Practice",
+      "covered": 5,
+      "percent": 50.0,
+      "source_lines": 10
+    },
+    {
+      "module": "Juegamuchachon.Rooms.GameSettings",
+      "covered": 29,
+      "percent": 90.63,
+      "source_lines": 32
+    },
+    {
+      "module": "JuegamuchachonWeb.GameHTML",
+      "covered": 26,
+      "percent": 66.67,
+      "source_lines": 39
+    },
+    {
+      "module": "JuegamuchachonWeb.PracticeHTML",
+      "covered": 14,
+      "percent": 73.68,
+      "source_lines": 19
+    },
+    {
+      "module": "JuegamuchachonWeb.GameComponents",
+      "covered": 37,
+      "percent": 86.05,
+      "source_lines": 43
+    }
+  ],
+  "passing_checks": {
+    "backend": {
+      "tests": 47,
+      "seed": 801057,
+      "seconds": 110.2,
+      "export": "cover/issue105-passing.coverdata"
+    },
+    "client": {
+      "tests": 123,
+      "seconds": 23.301226583,
+      "lines_percent": 95.4,
+      "branches_percent": 89.25,
+      "functions_percent": 89.6
+    },
+    "wire_parity": {
+      "frames": 70,
+      "maximum_raw_angle_difference": 4.440892098500626e-16,
+      "maximum_geometry_difference": 0.0009999999999998899,
+      "geometry_tolerance": 0.001,
+      "resource_and_policy_comparison": "exact"
+    }
+  },
+  "log_sha256": {
+    "backend-passing.log": "0f6c681e41128ac9c960c338929ca563bd1c1211624343eaed01b72aaa6ceccc",
+    "backend-final.log": "de33867851b1ed140309f71cf699c6f1413c3c47180155e7243871d2915064ae",
+    "node-passing.log": "134dab297cb4f5ac74e5f6d4cf65cb0bb6c372d0819cf8aeb3d8c607893cdb0f",
+    "node-final.log": "f92c9c2ee31eb10070cd827937653b8b7f78ea3da1ea506a8052cae4090a55c4",
+    "browser-first.log": "8c9a9be62120f5f6048c238786f5b8ca7c558c5c259d7608726bdc7feec3cd2c",
+    "browser-second.log": "3955be644a532316c64a5a86746f69d10b5558230469070c840bcfd7a2bebb2b",
+    "browser-third.log": "59e10d7012a5052358cd00aaf4b3ed285cca75efa546de2595308d8a3a89b62f",
+    "browser-competitive-final.log": "30e1ae16b672dab49bedd74b873967aff24f7342ebf92dca074a99a98cc46c18"
+  },
+  "final_integrated_base": "e1f14ac68897df8cf270091a320a606afab69b84"
+}

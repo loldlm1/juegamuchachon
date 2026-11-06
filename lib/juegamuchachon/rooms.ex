@@ -194,7 +194,7 @@ defmodule Juegamuchachon.Rooms do
 
   defp current_quote(%{game_key: "snake-primitive"} = settings),
     do:
-      Juegamuchachon.Games.SnakeImpulsoProfile.quote(
+      Juegamuchachon.Games.SnakeCoilingProfile.quote(
         Map.take(settings, [:entry_minor, :fee_basis_points, :max_players, :duration_seconds])
       )
 

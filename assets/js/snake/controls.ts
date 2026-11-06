@@ -17,7 +17,10 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
   let preferences = validatePreferences(initial) || defaults()
   let desired: number | null = null, target: Point | null = null, disposed = false
   let keyBoost = false, mouseBoost = false, boostPointer: number | null = null, stickPointer: number | null = null
-  const boundedTurning = ['0.2.0', '0.3.0'].includes(root.dataset?.gameRelease || '')
+  const boundedTurning = ['0.2.0', '0.3.0', '0.4.0'].includes(root.dataset?.gameRelease || '')
+  // The coiling candidate needs enough finite lead to bridge ordinary snapshot/send delay.
+  // Saved earlier controls retain their exact half-radian bound.
+  const headingLead = root.dataset?.gameRelease === '0.4.0' ? 1 : .5
   const keys = new Set<string>(), nativeBoostKeys = new Set<string>(), listeners: (() => void)[] = []
   const boost = root.querySelector?.<HTMLButtonElement>('#snake-boost')
   const joystick = root.querySelector?.<HTMLButtonElement>('#snake-joystick')
@@ -144,8 +147,8 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
           // small lead on the authoritative head so shortest-angle wrapping
           // never turns a sustained key into its opposite direction.
           const offset = normalizeAngle(desired - head.angle)
-          const lead = direction > 0 ? Math.min(.5, Math.max(0, offset))
-            : direction < 0 ? Math.max(-.5, Math.min(0, offset)) : 0
+          const lead = direction > 0 ? Math.min(headingLead, Math.max(0, offset))
+            : direction < 0 ? Math.max(-headingLead, Math.min(0, offset)) : 0
           desired = normalizeAngle(head.angle + lead)
         }
       }
