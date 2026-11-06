@@ -52,4 +52,3 @@ cp design/identity/masters/culebreo-future-items-v1.svg design/identity/exports/
 ```
 
 No crop, raster paint, filter, API fallback, local model, dependency or application asset build was used. Native generation exposes no model/cost/quota receipt; none is inferred. [Ticket evidence](../../docs/work/spec83/issue-85.md) records actual checks and scope.
-
