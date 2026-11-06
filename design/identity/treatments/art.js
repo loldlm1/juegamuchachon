@@ -1,7 +1,7 @@
-// Editable native SVG geometry. Shared scene paths/counts/frames make the art comparison matched.
-// Raster head/cover are reused unchanged only by A; B's external symbols are actual native vectors.
+// Selected A editable native SVG geometry; fixed art specimen, never game/contact geometry.
+// Reuses the existing approved raster head unchanged. Neck/glow refinement belongs to ticket 85.
 const ns = 'http://www.w3.org/2000/svg';
-export const headSources = Object.freeze({ illustrated: '../exports/culebreo-head-focused.webp', clean: './exports/clean-art.svg' });
+export const headSource = '../exports/culebreo-head-focused.webp';
 function node(parent, tag, attributes, text) {
   const element = document.createElementNS(ns, tag);
   for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, String(value));
@@ -9,18 +9,17 @@ function node(parent, tag, attributes, text) {
   parent.append(element);
   return element;
 }
-function head(parent, treatment, x, y) {
-  return node(parent, treatment === 'illustrated' ? 'image' : 'use', { href: headSources[treatment] + (treatment === 'clean' ? '#head' : ''), x, y, width: 96, height: 64 });
+function head(parent, x, y) {
+  return node(parent, 'image', { href: headSource, x, y, width: 96, height: 64 });
 }
-export function renderHeads(treatment) {
-  document.querySelectorAll('.head-frame').forEach(frame => { frame.replaceChildren(); head(frame, treatment, 0, 0); });
+export function renderHeads() {
+  document.querySelectorAll('.head-frame').forEach(frame => { frame.replaceChildren(); head(frame, 0, 0); });
 }
-export function renderArena(svg, treatment) {
+export function renderArena(svg) {
   svg.replaceChildren();
-  const rich = treatment === 'illustrated';
   const defs = node(svg, 'defs', {});
   const grid = node(defs, 'pattern', { id: 'grid', width: 50, height: 50, patternUnits: 'userSpaceOnUse' });
-  node(grid, 'path', { d: 'M50 0H0V50', fill: 'none', stroke: rich ? '#163578' : '#24365a', 'stroke-width': 1 });
+  node(grid, 'path', { d: 'M50 0H0V50', fill: 'none', stroke: '#163578', 'stroke-width': 1 });
   const blue = node(defs, 'linearGradient', { id: 'blue-material', x1: '0%', y1: '0%', x2: '10%', y2: '100%' });
   for (const [offset, color] of [[0, '#96ffff'], [.26, '#20d4e8'], [.48, '#145aff'], [.75, '#1633a4'], [1, '#b34cf0']]) node(blue, 'stop', { offset, 'stop-color': color });
   const violet = node(defs, 'linearGradient', { id: 'violet-material', x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
@@ -34,7 +33,7 @@ export function renderArena(svg, treatment) {
   for (let index = 0; index < 12; index++) {
     const angle = index * 2.399963, radius = 75 + index * 31 % 175;
     const x = 500 + Math.cos(angle) * radius, y = 325 + Math.sin(angle) * radius;
-    node(svg, 'circle', { cx: x, cy: y, r: 6, fill: rich ? 'url(#food-material)' : '#ffd629', stroke: '#080d25', 'stroke-width': 2 });
+    node(svg, 'circle', { cx: x, cy: y, r: 6, fill: 'url(#food-material)', stroke: '#080d25', 'stroke-width': 2 });
   }
   for (const [x, y, value] of [[410, 245, 12], [650, 430, 5]]) {
     node(svg, 'path', { d: `M${x} ${y - 10}l10 10-10 10-10-10Z`, fill: '#ff93ce', stroke: '#080d25', 'stroke-width': 2 });
@@ -46,10 +45,10 @@ export function renderArena(svg, treatment) {
     const group = node(svg, 'g', { 'data-owner': own });
     const shape = { d: path, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
     node(group, 'path', { ...shape, stroke: '#05091b', 'stroke-width': 28 });
-    node(group, 'path', { ...shape, stroke: rich ? own ? 'url(#blue-material)' : 'url(#violet-material)' : own ? '#145aff' : '#a18be0', 'stroke-width': 22 });
+    node(group, 'path', { ...shape, stroke: own ? 'url(#blue-material)' : 'url(#violet-material)', 'stroke-width': 22 });
     node(group, 'path', { ...shape, stroke: own ? '#50e8e0' : '#34245f', 'stroke-width': own ? 22 : 5, 'stroke-dasharray': own ? '10 20' : '1 15', 'stroke-linecap': own ? 'butt' : 'round' });
-    if (rich) node(group, 'path', { ...shape, stroke: '#c0ffff', 'stroke-width': 3, opacity: .65, transform: 'translate(0 -5)', 'stroke-dasharray': '9 21' });
-    head(group, treatment, x - 42, y - 32);
+    node(group, 'path', { ...shape, stroke: '#c0ffff', 'stroke-width': 3, opacity: .65, transform: 'translate(0 -5)', 'stroke-dasharray': '9 21' });
+    head(group, x - 42, y - 32);
     if (own) node(group, 'path', { d: `M${x - 58} ${y - 6}l6 6-6 6-6-6Z`, fill: '#fff', stroke: '#080d25', 'stroke-width': 2 });
     else {
       node(group, 'circle', { cx: x - 26, cy: y - 25, r: 13, fill: '#101a3b', stroke: '#fff', 'stroke-width': 2 });
@@ -57,7 +56,7 @@ export function renderArena(svg, treatment) {
     }
   }
   const trails = node(svg, 'g', { id: 'boost-trails' });
-  for (const [x, y] of [[430, 303], [417, 355], [370, 318]]) node(trails, 'path', { d: `M${x} ${y}h-26m5 8h-14`, stroke: '#ffd629', 'stroke-width': rich ? 5 : 3, 'stroke-linecap': 'round' });
+  for (const [x, y] of [[430, 303], [417, 355], [370, 318]]) node(trails, 'path', { d: `M${x} ${y}h-26m5 8h-14`, stroke: '#ffd629', 'stroke-width': 5, 'stroke-linecap': 'round' });
   node(svg, 'circle', { id: 'protection-ring', cx: 529, cy: 325, r: 54, fill: 'none', stroke: '#f7f9ff', 'stroke-width': 4, 'stroke-dasharray': '9 7' });
   const anchor = node(svg, 'g', { id: 'anchor-proof', fill: 'none', stroke: '#f7f9ff', 'stroke-width': 1 });
   node(anchor, 'rect', { x: 483, y: 293, width: 96, height: 64, 'stroke-dasharray': '3 3' });

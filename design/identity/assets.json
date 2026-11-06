@@ -600,43 +600,16 @@
     },
     {
       "ticket": 84,
-      "path": "treatments/masters/clean-art.svg",
-      "role": "editable-vector-master",
-      "purpose": "Cleaner native vector cover, expressive head and food symbols; no raster or filter",
-      "format": "SVG",
-      "bytes": 2712,
-      "sha256": "18df6e1588cd85af2d86eafd09280b75090aa4b98387bc4c8e5f671fea8effa2",
-      "source": null,
-      "provenance": "Original locally authored native SVG geometry; see treatments/README.md",
-      "approval": "candidate-pending-actual-owner-selection",
-      "viewBox": "0 0 1120 630",
-      "hasEmbeddedRaster": false
-    },
-    {
-      "ticket": 84,
-      "path": "treatments/exports/clean-art.svg",
-      "role": "display-export",
-      "purpose": "Identical self-contained SVG cover and reusable head symbols",
-      "format": "SVG",
-      "bytes": 2712,
-      "sha256": "18df6e1588cd85af2d86eafd09280b75090aa4b98387bc4c8e5f671fea8effa2",
-      "source": "treatments/masters/clean-art.svg",
-      "provenance": "Original locally authored native SVG geometry; see treatments/README.md",
-      "approval": "candidate-pending-actual-owner-selection",
-      "viewBox": "0 0 1120 630",
-      "hasEmbeddedRaster": false
-    },
-    {
-      "ticket": 84,
       "path": "treatments/art.js",
       "role": "editable-vector-geometry-source",
-      "purpose": "Matched arena/body/food/effect geometry; material A versus flat B; unchanged approved raster head used by A",
+      "purpose": "Selected A arena/body/food/effect geometry; unchanged approved raster head; neck/halo refinement belongs to #85",
       "format": "JavaScript",
-      "bytes": 5949,
-      "sha256": "fac8d74b49f8028b0a4d1a665dd3f503bded730ea3eebf5f5ff798c7e505be11",
+      "bytes": 5589,
+      "sha256": "1967700fc1857ff8bcc3c26069ab4048c86f370a96ca2ba54dbd333796ec1947",
       "source": null,
       "provenance": "Original locally authored native SVG geometry; see treatments/README.md",
-      "approval": "candidate-pending-actual-owner-selection"
+      "approval": "owner-selected-direction-refinement-pending",
+      "approvalEvidence": "../../docs/work/spec83/selection-84.md"
     }
   ],
   "deferredAssets": [],
@@ -885,10 +858,18 @@
       "ticket": 84,
       "entry": "treatments/index.html",
       "sourceRecord": "treatments/README.md",
-      "status": "candidate-pending-actual-owner-selection",
-      "selectedTreatment": null,
-      "reviewedRevision": null,
-      "retirementPolicy": "Retire rejected candidate implementation and unused assets after actual selection and reference review; retain purposeful historical evidence."
+      "status": "owner-selected-direction",
+      "selectedTreatment": "illustrated",
+      "reviewedRevision": "7f1cc5b75bf555fc58d54cca52ac7f0bc4a564c3",
+      "retirementPolicy": "Rejected B renderer/selector/assets retired; original comparison sources resolve at 803aebe0fe77572f950604b8a9a08fa4c522576e and original packet/images remain historical evidence.",
+      "ownerSelection": {
+        "selectedTreatment": "illustrated",
+        "label": "A · Ilustración viva",
+        "reviewedRevision": "7f1cc5b75bf555fc58d54cca52ac7f0bc4a564c3",
+        "artSourceRevision": "803aebe0fe77572f950604b8a9a08fa4c522576e",
+        "evidence": "../../docs/work/spec83/selection-84.md",
+        "scope": "Actual representative direction selected; requested neck/halo refinement and expanded package not yet accepted"
+      }
     }
   ]
 }

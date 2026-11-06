@@ -2,12 +2,7 @@ import { renderArena, renderHeads, setEffect } from './art.js';
 
 // Local presentation fixtures only. No storage, game imports, worker, account or financial calls.
 const $ = id => document.getElementById(id);
-const candidates = {
-  illustrated: { cover: '../exports/culebreo-cover.webp', copy: 'Ilustración expresiva, cuerpo con volumen y luz contenida.' },
-  clean: { cover: './exports/clean-art.svg', copy: 'Formas nítidas, bandas claras y superficies sin resplandor.' },
-};
-let treatment = new URLSearchParams(location.search).get('treatment');
-if (!Object.hasOwn(candidates, treatment)) treatment = 'illustrated';
+const retiredTreatment = new URLSearchParams(location.search).get('treatment') === 'clean';
 let effect = 'normal';
 const dialog = document.querySelector('dialog');
 let trigger;
@@ -16,19 +11,6 @@ function showCatalog() {
   $('catalog').hidden = false;
   $('detail').hidden = true;
   $('catalog-title').scrollIntoView({ block: 'nearest' });
-}
-function updateTreatment(next) {
-  treatment = next;
-  document.body.dataset.treatment = next;
-  document.querySelectorAll('[data-treatment]').forEach(button => {
-    if (button.tagName === 'BUTTON') button.setAttribute('aria-pressed', String(button.dataset.treatment === next));
-  });
-  $('cover').src = candidates[next].cover;
-  $('candidate-copy').textContent = candidates[next].copy;
-  renderArena($('arena'), next);
-  setEffect($('arena'), effect);
-  $('anchor-proof').toggleAttribute('hidden', !$('anchor').checked);
-  renderHeads(next);
 }
 function updateAccount() {
   const account = $('account').value;
@@ -53,7 +35,6 @@ function openAction(action, source) {
   dialog.showModal();
   $('access-title').focus();
 }
-document.querySelectorAll('button[data-treatment]').forEach(button => button.addEventListener('click', () => updateTreatment(button.dataset.treatment)));
 document.querySelectorAll('[data-action]').forEach(button => button.addEventListener('click', () => openAction(button.dataset.action, button)));
 document.querySelectorAll('button[data-effect]').forEach(button => button.addEventListener('click', () => {
   effect = button.dataset.effect;
@@ -74,5 +55,9 @@ document.querySelectorAll('a[href="#catalog"]').forEach(link => link.addEventLis
 document.querySelector('.skip').addEventListener('click', () => $('main').focus());
 $('close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => trigger.focus());
-updateTreatment(treatment);
+$('retired-treatment-notice').hidden = !retiredTreatment;
+renderArena($('arena'));
+setEffect($('arena'), effect);
+$('anchor-proof').toggleAttribute('hidden', !$('anchor').checked);
+renderHeads();
 updateAccount();

@@ -1,12 +1,14 @@
 # Ticket 84 — representative treatment checkpoint
 
+Historical checkpoint at source [`803aebe`](https://github.com/loldlm1/juegamuchachon/blob/803aebe0fe77572f950604b8a9a08fa4c522576e/design/identity/treatments/README.md). Its pending-choice statements and measurements describe that capture; current selection/retirement is recorded separately in [selection-84.md](selection-84.md). Historical source paths and packet hashes resolve against that exact committed snapshot.
+
 **Design 0.2.0 candidates; actual owner selection pending.** This implements the reviewable candidate portion of [#84](https://github.com/loldlm1/juegamuchachon/issues/84), not completion of the ticket, expanded families or the whole package. Coordinator-owned continuity remains [spec-83.md](../spec-83.md). No owner choice or new artwork/package acceptance is recorded here.
 
 ## Scope and revision pointers
 
 - Worker: `worker/spec83-84-treatments`, isolated from seed `94c16900b2a0969482fd67a42aaf5c46fb58c3ae`; current integration `0666732ae7e2f3d80af8d4144e4e96127c88724b` merged before final verification. Immutable original review baseline remains `main` at `7397594a8fcfbec40fad067218653678ead8c799`.
-- Entry: [comparison](../../../design/identity/treatments/index.html), linked from the maintained [review index](../../../design/identity/review.html). Serve `design/identity` and open `/treatments/`; direct queries are `?treatment=illustrated` and `?treatment=clean`.
-- [Source/export/integration notes](../../../design/identity/treatments/README.md) identify the actual existing backend support and later artwork integration needs. The candidate revision is the scoped commit containing this record; its exact Git SHA is returned to the coordinator. [Review packet](evidence/84/review-packet.json) retains portable source/screenshot hashes and local check summaries.
+- Entry: [comparison](https://github.com/loldlm1/juegamuchachon/blob/803aebe0fe77572f950604b8a9a08fa4c522576e/design/identity/treatments/index.html), linked from the maintained [review index](https://github.com/loldlm1/juegamuchachon/blob/803aebe0fe77572f950604b8a9a08fa4c522576e/design/identity/review.html). Serve `design/identity` and open `/treatments/`; direct queries are `?treatment=illustrated` and `?treatment=clean`.
+- [Source/export/integration notes](https://github.com/loldlm1/juegamuchachon/blob/803aebe0fe77572f950604b8a9a08fa4c522576e/design/identity/treatments/README.md) identify the actual existing backend support and later artwork integration needs. The candidate revision is the scoped commit containing this record; its exact Git SHA is returned to the coordinator. [Review packet](evidence/84/review-packet.json) retains portable source/screenshot hashes and local check summaries.
 - Routine task commit authorization comes from the selected hybrid implement-spec invocation. ECC TDD replaces delegated Matt TDD; extra RED/GREEN checkpoint commits were explicitly not selected. No application code, dependencies, game/release identities, contact/mechanic/financial rules, deployment, owner credentials or shared tracker writes changed.
 
 ## Delivered candidate slice
