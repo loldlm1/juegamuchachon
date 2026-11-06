@@ -25,7 +25,8 @@ test('scene receipt separates snapshot arrival age, camera interpolation offset 
   assert.equal(measure.observe(state(-1), 120), false);
   const canvas = {width: 800, height: 600, dataset: {cameraX: '-3', cameraY: '-4', cameraCssScale: '1'},
     getBoundingClientRect: () => ({width: 800, height: 600})};
-  measure.draw(canvas, 150, 1, {angle: 1, boost: true, seq: 7});
+  measure.draw(canvas, 150, 1, {angle: 1, boost: true, seq: 7}, {mode: 'safe_turn', preferred_mode: 'food_path', guard_override: true,
+    target_generation: 2, target_age_ms: 2500, preferred_path_cost: 70, target_distance: 30, token: 'forbidden', food_id: 9901});
   measure.observe(state(1000, 20), 1100);
   measure.draw(canvas, 1110, 1);
   measure.observe(state(2000, 50), 2100);
@@ -45,6 +46,9 @@ test('scene receipt separates snapshot arrival age, camera interpolation offset 
   assert.equal(report.samples[0].authoritative_seq, 3);
   assert.equal(report.samples[0].own_angle, 0);
   assert.equal(report.samples[0].camera_x, -3);
+  assert.deepEqual(report.samples[0].controller, {mode: 'safe_turn', preferred_mode: 'food_path', guard_override: true,
+    target_generation: 2, target_age_ms: 2500, preferred_path_cost: 70, target_distance: 30});
+  assert.equal(JSON.stringify(report).includes('forbidden'), false);
   assert.equal(report.samples[2].backing_pixels, 480000);
   report.samples[0].elapsed_ms = 999;
   assert.equal(measure.report().samples[0].elapsed_ms, 0);

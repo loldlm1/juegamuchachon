@@ -117,16 +117,16 @@ function growthPaths(state, own, food, radius, sign) {
   const goal = {x: food.x * ratio, y: food.y * ratio};
   const center = {x: own.x - sign * radius * Math.sin(own.angle), y: own.y + sign * radius * Math.cos(own.angle)};
   const start = own.angle - sign * Math.PI / 2, d = pointDistance(goal, center), paths = [];
-  const add = points => {
+  const add = (points, kind) => {
     if (!observedClearance(state, own, points)) return;
     const length = points.slice(1).reduce((sum, point, i) => sum + pointDistance(points[i], point), 0);
-    paths.push({food: food.id, sign, points, cost: length / (food.value || 1)});
+    paths.push({food: food.id, sign, points, kind, cost: length / (food.value || 1)});
   };
   if (d > radius + .01) {
     const tangent = Math.atan2(goal.y - center.y, goal.x - center.x) - sign * Math.acos(radius / d);
     const heading = tangent + sign * Math.PI / 2;
     const canExit = [-1, 1].some(turn => Math.hypot(goal.x - turn * radius * Math.sin(heading), goal.y + turn * radius * Math.cos(heading)) + radius <= safeRadius);
-    if (canExit) add([...arcPoints(center, radius, start, positiveAngle(sign * (tangent - start)), sign), goal]);
+    if (canExit) add([...arcPoints(center, radius, start, positiveAngle(sign * (tangent - start)), sign), goal], 'point_tangent');
   }
   // Same-direction circle/straight/circle approach supplies a tangential exit
   // for outer food; there is no fixed inner territory or invented food point.
@@ -138,7 +138,7 @@ function growthPaths(state, own, food, radius, sign) {
     const tangent = heading - sign * Math.PI / 2;
     const first = arcPoints(center, radius, start, positiveAngle(sign * (tangent - start)), sign);
     const second = arcPoints(targetCenter, radius, tangent, positiveAngle(sign * (radial - tangent)), sign);
-    add([...first, ...second]);
+    add([...first, ...second], 'circle_tangent');
   }
   return paths;
 }
@@ -146,20 +146,24 @@ function growthPaths(state, own, food, radius, sign) {
 // Distinct v2 workload: stable observed food/sign, full foreign connectors and
 // bounded heading-aware boundary paths. Actual saved curves are explicit inputs
 // to the SAME policy on both artifacts; they are never written into the game.
-function resourceGrowthController(stableFallback = false) {
+function resourceGrowthController(stableFallback = false, progress = false) {
   let selected = null, heldSign = null, deaths = null;
+  let generation = 0, selectedAt = 0;
   return (state, user) => {
     const own = state?.players?.find(player => String(player.user_id) === String(user));
     if (!own) return null;
     if (own.deaths !== deaths) {selected = null; heldSign = null; deaths = own.deaths;}
     const radius = observedRadius(state, own);
     let choices = [];
-    const held = state.food.find(food => food.id === selected);
+    let held = null, nearest = Infinity;
+    // One existing target-lookup pass also supplies bounded progress facts.
+    for (const food of state.food) {if (food.id === selected) held = food;if (progress) nearest = Math.min(nearest, pointDistance(food, own));}
     if (held) choices = growthPaths(state, own, held, radius, heldSign);
     if (!choices.length) choices = state.food.flatMap(food => [-1, 1].flatMap(sign => growthPaths(state, own, food, radius, sign)));
     choices.sort((a, b) => a.cost - b.cost);
     const path = choices[0];
     if (path) {
+      if (progress && (selected !== path.food || heldSign !== path.sign)) {generation++;selectedAt = state.elapsed_ms;}
       selected = path.food; heldSign = path.sign;
       let remaining = 60, goal = path.points.at(-1);
       for (let i = 1; i < path.points.length; i++) {
@@ -169,7 +173,9 @@ function resourceGrowthController(stableFallback = false) {
       }
       const food = state.food.find(food => food.id === path.food);
       return {angle: Math.atan2(goal.y - own.y, goal.x - own.x), boost: false,
-        diagnostic: {mode: 'food_path', food_x: food.x, food_y: food.y, turn_sign: path.sign, turn_radius: radius}};
+        diagnostic: {mode: 'food_path', food_x: food.x, food_y: food.y, turn_sign: path.sign, turn_radius: radius,
+          ...(progress ? {target_generation: generation, target_age_ms: state.elapsed_ms - selectedAt, target_distance: pointDistance(food, own),
+            preferred_path_cost: path.cost, path_kind: path.kind, nearest_food_distance: Number.isFinite(nearest) ? nearest : null} : {})}};
     }
     selected = null;
     const turns = [-1, 1].map(sign => {
@@ -178,7 +184,8 @@ function resourceGrowthController(stableFallback = false) {
       return {sign, safe: observedClearance(state, own, points), extent: Math.hypot(center.x, center.y) + radius};
     }).sort((a, b) => Number(b.safe) - Number(a.safe) || a.extent - b.extent);
     heldSign = (stableFallback ? turns.find(turn => turn.safe && turn.sign === heldSign) : null)?.sign ?? turns[0].sign;
-    return {angle: wrapped(own.angle + heldSign), boost: false, diagnostic: {mode: 'safe_turn', turn_sign: heldSign, turn_radius: radius}};
+    return {angle: wrapped(own.angle + heldSign), boost: false, diagnostic: {mode: 'safe_turn', turn_sign: heldSign, turn_radius: radius,
+      ...(progress ? {nearest_food_distance: Number.isFinite(nearest) ? nearest : null} : {})}};
   };
 }
 export function createResourceGrowthController() {return resourceGrowthController();}
@@ -207,11 +214,12 @@ export function createOuterOrbitController() {
 
 // v3 measurement policy: inspect the discrete 50ms motion that an ordinary
 // command actually requests. Keep the frozen v2 controller available above.
-function commandClearance(state, own, angle, rivalSpeed) {
+function commandClearance(state, own, angle, rivalSpeed, model = {hold_ticks: 0, previous_angle: own.angle}) {
   const radius = observedRadius(state, own), turn = Math.min(.15, 4.5 / radius), points = [{...own}];
   let p = {...own}, physical = Infinity, head = Infinity;
-  for (let tick = 0; tick < 12; tick++) {
-    p = {...p, angle: wrapped(p.angle + Math.max(-turn, Math.min(turn, wrapped(angle - p.angle))))};
+  for (let tick = 0; tick < model.hold_ticks + 12; tick++) {
+    const target = tick < model.hold_ticks ? model.previous_angle : angle;
+    p = {...p, angle: wrapped(p.angle + Math.max(-turn, Math.min(turn, wrapped(target - p.angle))))};
     p.x += 4.5 * Math.cos(p.angle);p.y += 4.5 * Math.sin(p.angle);points.push(p);
     physical = Math.min(physical, state.arena_radius - 12 - Math.hypot(p.x, p.y));
     if (p.x * Math.cos(p.angle) + p.y * Math.sin(p.angle) > 0) {
@@ -229,26 +237,45 @@ function commandClearance(state, own, angle, rivalSpeed) {
   }
   return {physical, head, clearance: Math.min(physical, head)};
 }
-function guardedController(create, rivalPolicy) {
+function guardedController(create, rivalPolicy, latencyAware = false) {
   const rivalSpeed = rivalPolicy === 'unboosted-90' ? 90 : rivalPolicy === 'practice-150' ? 150 : null;
   if (rivalSpeed === null) throw new Error('exact_guarded_rival_policy_required');
   const preferred = create();
-  return (state, user) => {
+  return (state, user, transport) => {
     const own = state?.players?.find(player => String(player.user_id) === String(user));
     if (!own) return null;
-    const intent = preferred(state, user), current = commandClearance(state, own, intent.angle, rivalSpeed);
-    if (current.clearance >= 0) return {...intent, diagnostic: {...intent.diagnostic, command_safe: true, command_clearance: current.clearance, rival_speed_bound: rivalSpeed}};
+    const intent = preferred(state, user);
+    const latest = transport?.latest_sent;
+    const known = Number.isInteger(transport?.epoch) && transport.epoch > 0 && Number.isFinite(latest?.angle) && latest.boost === false &&
+      Number.isInteger(latest.seq) && latest.seq > 0 && (transport.acknowledged_seq === latest.seq || state.sequences?.[user] >= latest.seq);
+    const observedAge = Number.isFinite(transport?.snapshot_arrival_age_ms) && transport.snapshot_arrival_age_ms >= 0 ? transport.snapshot_arrival_age_ms : null;
+    // Assumption, not a guaranteed network/acceptance bound:200ms retained
+    // target allowance + observed arrival age +50ms local delivery allowance.
+    // Actual rendered flush minimum is100ms, additionally gated by RAF/inFlight.
+    const model = latencyAware ? {hold_ticks: Math.min(30, Math.ceil((250 + Math.min(observedAge ?? 100, 1000)) / 50)),
+      previous_angle: known ? latest.angle : own.angle} : {hold_ticks: 0, previous_angle: own.angle};
+    const modelDiagnostic = latencyAware ? {...intent.diagnostic, preferred_mode: intent.diagnostic.mode, previous_target_known: known, modelled_prior_hold_ms: model.hold_ticks * 50,
+      observed_arrival_age_ms: observedAge, transport_epoch: transport?.epoch ?? null,
+      prior_sent_seq: latest?.seq ?? null, prior_acknowledged_seq: transport?.acknowledged_seq ?? null} : {};
+    const current = commandClearance(state, own, intent.angle, rivalSpeed, model);
+    if (current.clearance >= 0) return {...intent, diagnostic: {...intent.diagnostic, command_safe: true, command_clearance: current.clearance, rival_speed_bound: rivalSpeed,
+      ...modelDiagnostic, ...(latencyAware ? {guard_override: false, preferred_rejection: 'none'} : {})}};
     const angles = [-1, 1].map(sign => ({angle: wrapped(own.angle + sign), sign}));
     angles.push({angle: Math.atan2(-own.y, -own.x), sign: 0}, {angle: own.angle, sign: 0}, {angle: intent.angle, sign: 0});
-    const options = angles.map(option => ({...option, ...commandClearance(state, own, option.angle, rivalSpeed)}))
+    const options = angles.map(option => ({...option, ...commandClearance(state, own, option.angle, rivalSpeed, model)}))
       .sort((a, b) => Number(b.physical >= 0) - Number(a.physical >= 0) ||
         (a.physical < 0 && b.physical < 0 ? b.physical - a.physical : 0) ||
         Number(b.clearance >= 0) - Number(a.clearance >= 0) ||
         (a.clearance >= 0 && b.clearance >= 0 ? Math.abs(wrapped(a.angle - intent.angle)) - Math.abs(wrapped(b.angle - intent.angle)) : b.clearance - a.clearance));
     const selected = options[0];
-    return {angle: selected.angle, boost: false, diagnostic: {mode: 'safe_turn', turn_sign: selected.sign, turn_radius: observedRadius(state, own),
-      command_safe: selected.clearance >= 0, command_clearance: selected.clearance, rival_speed_bound: rivalSpeed}};
+    return {angle: selected.angle, boost: false, diagnostic: {...modelDiagnostic, mode: 'safe_turn', turn_sign: selected.sign, turn_radius: observedRadius(state, own),
+      command_safe: selected.clearance >= 0, command_clearance: selected.clearance, rival_speed_bound: rivalSpeed,
+      ...(latencyAware ? {guard_override: Math.abs(wrapped(selected.angle - intent.angle)) > 1e-6,
+        preferred_rejection: current.physical < 0 ? 'boundary_or_body' : 'future_head'} : {})}};
   };
 }
 export function createGuardedResourceGrowthController({rivalPolicy = 'unboosted-90'} = {}) {return guardedController(() => resourceGrowthController(true), rivalPolicy);}
 export function createGuardedOuterOrbitController({rivalPolicy = 'unboosted-90'} = {}) {return guardedController(createOuterOrbitController, rivalPolicy);}
+
+export function createLatencyAwareResourceGrowthController({rivalPolicy = 'unboosted-90'} = {}) {return guardedController(() => resourceGrowthController(true, true), rivalPolicy, true);}
+export function createLatencyAwareOuterOrbitController({rivalPolicy = 'unboosted-90'} = {}) {return guardedController(createOuterOrbitController, rivalPolicy, true);}

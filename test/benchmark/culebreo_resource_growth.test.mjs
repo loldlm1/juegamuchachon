@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createResourceGrowthController, createOuterOrbitController, createGuardedOuterOrbitController, createGuardedResourceGrowthController} from '../../deployment/benchmark/culebreo-growth.mjs';
+import {createResourceGrowthController, createOuterOrbitController, createGuardedOuterOrbitController, createGuardedResourceGrowthController, createLatencyAwareOuterOrbitController, createLatencyAwareResourceGrowthController} from '../../deployment/benchmark/culebreo-growth.mjs';
 import {segmentDistance, createPractice, snapshot, input, advance} from '../../assets/js/snake/practice_engine.ts';
 import {profile as base} from '../../assets/js/snake/practice_test_profile.ts';
 
@@ -55,6 +55,36 @@ test('guarded workload reports a trapped public geometry without claiming a safe
   const state = {arena_radius: 400, rules_version: 'snake-configured-steering-rules-v1', players: [player, rival], food: []};
   const intent = createGuardedOuterOrbitController()(state, 1);
   assert.equal(intent.diagnostic.command_safe, false);assert.ok(intent.diagnostic.command_clearance < 0);
+});
+
+test('guarded orbit includes the previously sent target during the observed-age and renderer-pump hold', () => {
+  const player = own({x: 300, angle: 0}), rival = {user_id: 2, x: 270, y: 218, angle: 2.278, score: 47,
+    protected_ms: 0, body: [{x: 270, y: 218}, {x: 358, y: 115}, {x: 358, y: 15}]};
+  const state = {elapsed_ms: 5000, sequences: {1: 5}, arena_radius: 400, rules_version: 'snake-configured-steering-rules-v1', players: [player, rival], food: []};
+  const transport = {epoch: 1, latest_sent: {angle: 0, boost: false, seq: 5, age_ms: 30}, acknowledged_seq: 5,
+    snapshot_elapsed_ms: 5000, snapshot_arrival_age_ms: 50};
+  const intent = createLatencyAwareOuterOrbitController()(state, 1, transport), p = {...player};let nearest = Infinity;
+  for (let tick = 0; tick < 16; tick++) {
+    const angle = tick < 6 ? transport.latest_sent.angle : intent.angle;
+    p.angle += Math.max(-.15, Math.min(.15, Math.atan2(Math.sin(angle - p.angle), Math.cos(angle - p.angle))));
+    p.x += 4.5 * Math.cos(p.angle);p.y += 4.5 * Math.sin(p.angle);
+    for (let i = 1; i < rival.body.length; i++) nearest = Math.min(nearest, segmentDistance(p, rival.body[i - 1], rival.body[i]));
+  }
+  assert.ok(nearest >= 24, `immediate-new-command prediction missed prior-target hold; actual clearance ${nearest}`);
+  assert.equal(intent.diagnostic.previous_target_known, true);assert.ok(intent.diagnostic.modelled_prior_hold_ms >= 300);
+});
+
+test('v4 reports finite preferred progress separately from final guard choice without food identities', () => {
+  const control = createLatencyAwareResourceGrowthController(), player = own();
+  const state = {elapsed_ms: 0, arena_radius: 400, rules_version: 'snake-configured-steering-rules-v1', players: [player], food: [{id: 9901, x: 300, y: 0, value: 1}]};
+  const first = control(state, 1).diagnostic;
+  assert.equal(first.target_generation, 1);assert.equal(first.target_age_ms, 0);assert.equal(first.preferred_mode, 'food_path');
+  assert.equal(first.preferred_path_cost, 160);assert.equal(first.target_distance, 160);assert.equal(first.nearest_food_distance, 160);
+  assert.equal(first.guard_override, false);assert.equal(first.previous_target_known, false);
+  state.elapsed_ms = 1000;player.x = 149;
+  const next = control(state, 1).diagnostic;
+  assert.equal(next.target_generation, 1);assert.equal(next.target_age_ms, 1000);assert.equal(next.target_distance, 151);
+  assert.equal(next.preferred_path_cost, 151);assert.equal(JSON.stringify(next).includes('9901'), false);
 });
 
 test('legacy-contract controller debug retains earned food through delayed sampled inputs and a moving practice rival', () => {

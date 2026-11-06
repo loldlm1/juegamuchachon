@@ -14,15 +14,15 @@ import {createControlResponseProbe} from './snake-probe-plan.mjs';
 import {dispatchSnakeMouse} from '../acceptance/snake-workload.mjs';
 import {steeringIntent} from './snake-protocol.mjs';
 import {amountMatches} from './amounts.mjs';
-import {createGrowthController, createExtendedGrowthController, createResourceGrowthController, createOuterOrbitController, createGuardedResourceGrowthController, createGuardedOuterOrbitController} from './culebreo-growth.mjs';
+import {createGrowthController, createExtendedGrowthController, createResourceGrowthController, createOuterOrbitController, createGuardedResourceGrowthController, createGuardedOuterOrbitController, createLatencyAwareResourceGrowthController, createLatencyAwareOuterOrbitController} from './culebreo-growth.mjs';
 import {createBrowserFailureDiagnostics} from '../acceptance/browser-failure-diagnostics.mjs';
 
 const target = localReplayPolicy({selection: process.env.CULEBREO_LOCAL_PROFILE || 'original-0.2.0', database: process.env.E2E_DATABASE, port: process.env.E2E_PORT});
 const run = process.env.BENCHMARK_RUN_ID, output = process.argv[2];
 const serverStartedAt = process.env.CULEBREO_SERVER_STARTED_AT, serverStarted = Date.parse(serverStartedAt || '');
 if (!Number.isFinite(serverStarted)) throw new Error('recorded_fresh_owned_server_start_required');
-if (![undefined, 'growth', 'extended-growth', 'resource-growth-v2', 'resource-growth-v3'].includes(process.argv[3])) throw new Error('exact_local_workload_required');
-const guardedResource = process.argv[3] === 'resource-growth-v3', resource = guardedResource || process.argv[3] === 'resource-growth-v2', extended = process.argv[3] === 'extended-growth', growth = resource || extended || process.argv[3] === 'growth', activeCount = growth ? 2 : 12;
+if (![undefined, 'growth', 'extended-growth', 'resource-growth-v2', 'resource-growth-v3', 'resource-growth-v4'].includes(process.argv[3])) throw new Error('exact_local_workload_required');
+const latencyResource = process.argv[3] === 'resource-growth-v4', guardedResource = latencyResource || process.argv[3] === 'resource-growth-v3', resource = guardedResource || process.argv[3] === 'resource-growth-v2', extended = process.argv[3] === 'extended-growth', growth = resource || extended || process.argv[3] === 'growth', activeCount = growth ? 2 : 12;
 if (!/^[a-f0-9-]{36}$/.test(run || '') || !output || !output.startsWith('/') || existsSync(output)) throw new Error('local_run_and_new_absolute_output_required');
 const owned = `/tmp/jm-benchmark-${run}.json`, stat = lstatSync(owned);
 if (!stat.isFile() || stat.size > 65536 || stat.mode & 0o077) throw new Error('private_owned_manifest_required');
@@ -44,7 +44,7 @@ const helperFiles = ['culebreo-local.mjs', 'culebreo-local.sh', 'culebreo-candid
 const report = {schema: 'jm-culebreo-local-replay-v2', ok: false, collection_result_only: true, run_id: run, selection: target.selection,
   server_process_started_at: serverStartedAt,
   artifact_role: target.selection === 'original-0.2.0' ? 'original-source application baseline' : 'combined current application candidate',
-  workload_profile: guardedResource ? 'two rendered ordinary admitted/Listo players; v3 retained safe fallback turn, actual600ms discrete-command and moving-head clearance; unchanged collector chord follower; yielding orbit peer; no boost;300 real seconds;resource-growth-v3' : resource ? 'two rendered ordinary admitted/Listo players; observed-food collector with declared saved-curve dispatch and full rival connectors; yielding A-minus70 orbit peer; no boost; 300 real seconds; resource-growth-v2' : extended ? 'two rendered ordinary admitted/Listo players; retained turn-aware food targets across arena; no boost; 300 real seconds' : growth ? 'two rendered ordinary admitted/Listo players; regional forward-reachable food; no boost; 300 real seconds' : 'N12 nearest-food/contact/boost; one rendered and eleven native browser clients; then Práctica60s',
+  workload_profile: latencyResource ? 'two rendered ordinary admitted/Listo players; v4 previous-SENT-target hold model plus bounded preferred/final path progress; unchanged chord follower; yielding orbit peer; no boost;300 real seconds;resource-growth-v4' : guardedResource ? 'two rendered ordinary admitted/Listo players; v3 retained safe fallback turn, actual600ms discrete-command and moving-head clearance; unchanged collector chord follower; yielding orbit peer; no boost;300 real seconds;resource-growth-v3' : resource ? 'two rendered ordinary admitted/Listo players; observed-food collector with declared saved-curve dispatch and full rival connectors; yielding A-minus70 orbit peer; no boost; 300 real seconds; resource-growth-v2' : extended ? 'two rendered ordinary admitted/Listo players; retained turn-aware food targets across arena; no boost; 300 real seconds' : growth ? 'two rendered ordinary admitted/Listo players; regional forward-reachable food; no boost; 300 real seconds' : 'N12 nearest-food/contact/boost; one rendered and eleven native browser clients; then Práctica60s',
   started_at: new Date().toISOString(), original_application_source: baseline,
   checkout: execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim(),
   application_changes_from_original: sourceChanges,
@@ -55,6 +55,7 @@ const report = {schema: 'jm-culebreo-local-replay-v2', ok: false, collection_res
     'Real elapsed match duration is retained. No clock, score, food or outcome override.',
     growth ? 'Two rendered mouse players; ten unused ownership-cohort accounts never admitted; no competitive bots.' : 'One rendered mouse/keyboard player plus eleven browser-page typed input clients; these are load generators, not competitive bots.',
     'Snapshot arrival age is local time since last new authoritative state. Camera offset is latest-state to interpolated camera, not a general accepted-state response measurement.'],
+  guard_model: latencyResource ? {scope: 'measurement-controller assumptions, not guaranteed state age, acceptance time or network latency', rendered_flush_min_ms: 100, offered_controller_period_ms: 200, retained_target_allowance_ms: 200, additional_delivery_allowance_ms: 50, measured_age: 'local time since last authoritative snapshot arrival; not one-way delay', unknown_previous_target: 'public current heading estimate; explicitly counted', model_tick_ms: 50, continuation_ms: 600, rival_speed_bound: 90} : null,
   failures: [], clients: [], errors: {page: 0, console: 0, failed_requests: 0, http: 0}};
 let browser; const contexts = [], pages = [], eventLoop = monitorEventLoopDelay({resolution: 20});
 const failures = createBrowserFailureDiagnostics({origin: target.origin, ownedLoopback: true});
@@ -147,7 +148,7 @@ try {
   report.attached_at = new Date().toISOString();
   pages.forEach((_, i) => failures.stage(i, 'active_game'));
   report.competition_canvas = await canvasMetadata(pages[0], '#game-canvas');
-  const probe = createControlResponseProbe(), growthControls = pages.map((_, i) => guardedResource ? i === 0 ? createGuardedResourceGrowthController() : createGuardedOuterOrbitController() : resource ? i === 0 ? createResourceGrowthController() : createOuterOrbitController() : extended ? createExtendedGrowthController() : createGrowthController()); let boost = false, sampled = 0;
+  const probe = createControlResponseProbe(), growthControls = pages.map((_, i) => latencyResource ? i === 0 ? createLatencyAwareResourceGrowthController() : createLatencyAwareOuterOrbitController() : guardedResource ? i === 0 ? createGuardedResourceGrowthController() : createGuardedOuterOrbitController() : resource ? i === 0 ? createResourceGrowthController() : createOuterOrbitController() : extended ? createExtendedGrowthController() : createGrowthController()); let boost = false, sampled = 0;
   report.concurrency = [];
   const end = performance.now() + 325000;
   while (performance.now() < end) {
@@ -155,9 +156,11 @@ try {
     if (state.status && state.status !== 'running') break;
     if (growth && state.status === 'running') {
       for (let i = 0; i < pages.length; i++) {
-        const snapshot = await pages[i].evaluate(() => window.__snakeProbe.state());
+        const observed = await pages[i].evaluate(() => ({snapshot: window.__snakeProbe.state(), transport: window.__snakeProbe.control()}));
+        const snapshot = observed.snapshot;
         if (snapshot?.status === 'running') {
-          const intent = growthControls[i](snapshot, manifest.actors[i].id);
+          const began = performance.now(), intent = growthControls[i](snapshot, manifest.actors[i].id, latencyResource ? observed.transport : undefined);
+          if (latencyResource) intent.diagnostic.decision_compute_ms = performance.now() - began;
           await pages[i].evaluate(value => window.__snakeProbe.requested(value), intent);
           await dispatchSnakeMouse(pages[i], await pages[i].locator('#game-canvas').boundingBox(), intent);
         }

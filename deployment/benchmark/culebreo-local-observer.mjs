@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {stripTypeScriptTypes} from 'node:module';
 import {createSceneMeasurements} from './culebreo-local-scenes.mjs';
+import {boundedControllerDiagnostic} from './culebreo-death-trace.mjs';
 import {parsePractice} from '../../assets/js/snake/practice_protocol.ts';
 
 // Injected only by the local replay. It does not ship in the application.
@@ -59,7 +60,7 @@ export function installLocalSceneObserver() {
     if (['game-canvas', 'practice-canvas'].includes(this.canvas?.id) && started !== null) {
       const completed = performance.now(); h.draw_cpu.add(completed - started); started = null; draws++;
       const own = this.canvas.id === 'practice-canvas' ? 1 : document.querySelector('#authoritative-game')?.dataset.userId;
-      scenes.draw(this.canvas, completed, own, intent);
+      scenes.draw(this.canvas, completed, own, intent, window.__snakeProbe?.controllerDiagnostic());
     }
     return value;
   };
@@ -70,5 +71,5 @@ export function installLocalSceneObserver() {
 export function localSceneObserverSource() {
   const parser = stripTypeScriptTypes(readFileSync(new URL('../../assets/js/snake/protocol.ts', import.meta.url), 'utf8'));
   const practice = stripTypeScriptTypes(readFileSync(new URL('../../assets/js/snake/practice_protocol.ts', import.meta.url), 'utf8')).replace(/^import .*\n/m, '');
-  return `(()=>{${parser.replace(/\bexport /g, '')}\n${practice.replace(/\bexport /g, '')}\n${createSceneMeasurements}\n${installLocalSceneObserver}\ninstallLocalSceneObserver();})();`;
+  return `(()=>{${parser.replace(/\bexport /g, '')}\n${practice.replace(/\bexport /g, '')}\n${boundedControllerDiagnostic}\n${createSceneMeasurements}\n${installLocalSceneObserver}\ninstallLocalSceneObserver();})();`;
 }

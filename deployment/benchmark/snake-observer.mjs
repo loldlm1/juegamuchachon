@@ -5,6 +5,7 @@ import {createDeathTransitionTrace} from './culebreo-death-trace.mjs';
 export function installSnakeObserver(selection='original-0.2.0',deathTransitions=false){
  const hist=()=>{const bounds=[.05,.1,.25,.5,1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,60000,Infinity];const bins=bounds.map(()=>0);let count=0,sum=0,max=0;return {add(n){if(!Number.isFinite(n)||n<0)return;const i=bounds.findIndex(b=>n<=b);bins[i<0?bins.length-1:i]++;count++;sum+=n;max=Math.max(max,n);},report(){const pct=p=>{let n=0;for(let i=0;i<bins.length;i++){n+=bins[i];if(n>=Math.ceil(count*p))return Number.isFinite(bounds[i])?bounds[i]:null;}return null;};return {count,mean_ms:count?sum/count:null,max_ms:count?max:null,p95_upper_ms:count?pct(.95):null,bucket_upper_ms:bounds.map(n=>Number.isFinite(n)?n:null),bucket_counts:[...bins]};}};};
  const h={draw_interval:hist(),draw_cpu:hist(),event_to_send:hist(),control_event_to_matching_ack:hist(),matched_ack_rtt:hist(),control_event_to_visible_response:hist()};
+ let transportEpoch=0,lastTransportSent=null,transportAck=null,lastStateArrived=null;
  const pending=new Map();let lastEvent=null,lastDraw=null,drawing=null,current=null,ownId=null,ownName='Jugador',ids=[],match=null,activityState=null,native=null,activeLifecycle=null;
  const stats={boost_commands:0,draws:0,visible_draws:0,hidden_draws:0,sent:0,acked:0,rejected:0,invalid:0,timeouts:0,snapshots:0,first_acked_at_ms:null,last_acked_at_ms:null,first_acked_sequence:null,last_acked_sequence:null,first_state_elapsed_ms:null,last_state_elapsed_ms:null,eligible_control_events:0,matched_control_events:0,received_bytes:0,sent_bytes:0,max_pending:0,terminal_rejoins:0,native_errors:0,recovery_requests:0,interrupted_inputs:0,native_offers:0,native_coalesced:0,max_ack_gap_ms:0,terminal_observed_at_ms:null,control_leave_sends:0,control_leave_acks:0};
  const visible=createVisibleBoostProbe({state:()=>current,user:()=>ownId,record:n=>h.control_event_to_visible_response.add(n)});
@@ -18,13 +19,13 @@ export function installSnakeObserver(selection='original-0.2.0',deathTransitions
  if(decoded.control_leave){lifecycle.leaveRef=null;stats.control_leave_acks++;return;}
  if(decoded.ref&&pending.has(decoded.ref)&&pending.get(decoded.ref).topic===decoded.topic&&pending.get(decoded.ref).lifecycle===lifecycle){
   const item=pending.get(decoded.ref);pending.delete(decoded.ref);clearTimeout(item.timer);
-  if(decoded.reply?.seq===item.seq){visible.ack(item);deathTrace?.ack(item.seq);const now=performance.now();if(stats.last_acked_at_ms!==null)stats.max_ack_gap_ms=Math.max(stats.max_ack_gap_ms,now-stats.last_acked_at_ms);stats.acked++;h.matched_ack_rtt.add(now-item.sent);stats.first_acked_at_ms??=now;stats.last_acked_at_ms=now;stats.first_acked_sequence??=item.seq;stats.last_acked_sequence=item.seq;if(item.event!==null)h.control_event_to_matching_ack.add(now-item.event);}
+  if(decoded.reply?.seq===item.seq){visible.ack(item);deathTrace?.ack(item.seq);transportAck=item.seq;const now=performance.now();if(stats.last_acked_at_ms!==null)stats.max_ack_gap_ms=Math.max(stats.max_ack_gap_ms,now-stats.last_acked_at_ms);stats.acked++;h.matched_ack_rtt.add(now-item.sent);stats.first_acked_at_ms??=now;stats.last_acked_at_ms=now;stats.first_acked_sequence??=item.seq;stats.last_acked_sequence=item.seq;if(item.event!==null)h.control_event_to_matching_ack.add(now-item.event);}
   else {visible.reject(item);if(decoded.rejected)stats.rejected++;}
  }
  const s=decoded.state;if(!s)return;
  if(s.status!=='running'){visible.interrupt();current=s;stats.terminal_observed_at_ms=performance.now();for(const p of pending.values()){clearTimeout(p.timer);stats.interrupted_inputs++;}pending.clear();return;}
  if(current?.status==='running'&&s.elapsed_ms<current.elapsed_ms)return;
- current=s;stats.snapshots++;stats.first_state_elapsed_ms??=s.elapsed_ms;stats.last_state_elapsed_ms=s.elapsed_ms;activityState.observe(s,ownId);
+ current=s;lastStateArrived=performance.now();stats.snapshots++;stats.first_state_elapsed_ms??=s.elapsed_ms;stats.last_state_elapsed_ms=s.elapsed_ms;activityState.observe(s,ownId);
  deathTrace?.observe(s,ownId);
  visible.observe(s);
 
@@ -37,7 +38,7 @@ export function installSnakeObserver(selection='original-0.2.0',deathTransitions
  const p=f[4];if(!p||Object.keys(p).sort().join(',')!=='angle,boost,seq'||!Number.isFinite(p.angle)||Math.abs(p.angle)>Math.PI||typeof p.boost!=='boolean'||!Number.isInteger(p.seq)) {stats.invalid++;return;}
  if(pending.size>=4){stats.invalid++;return;}
  const now=performance.now(),own=current?.players?.find(p=>String(p.user_id)===ownId);stats.sent++;stats.sent_bytes+=new TextEncoder().encode(raw).byteLength;
- deathTrace?.sent(p);if(p.boost)stats.boost_commands++;
+ lastTransportSent={angle:p.angle,boost:p.boost,seq:p.seq,at_elapsed_ms:current?.elapsed_ms??null,at:now};deathTrace?.sent(p);if(p.boost)stats.boost_commands++;
  const event=lastEvent&&now-lastEvent.at<=300?lastEvent.at:null,boostEvent=event!==null&&lastEvent.boost?event:null;lastEvent=null;if(event!==null){h.event_to_send.add(now-event);stats.matched_control_events++;}
  const item={lifecycle,ref:String(f[1]),topic:f[2],seq:p.seq,requested_angle:p.angle,requested_boost:p.boost,sent:now,event,boostEvent,angle:own?.angle,boost:own?.boosting,deaths:own?.deaths};visible.sent(item);item.timer=setTimeout(()=>{pending.delete(String(f[1]));visible.reject(item);stats.timeouts++;},5000);pending.set(String(f[1]),item);stats.max_pending=Math.max(stats.max_pending,pending.size);
  }
@@ -63,7 +64,7 @@ export function installSnakeObserver(selection='original-0.2.0',deathTransitions
  const Original=WebSocket;window.WebSocket=new Proxy(Original,{construct(Target,args){const socket=Reflect.construct(Target,args);if(new URL(String(args[0]),location.href).pathname==='/game/websocket'){
  const lifecycle={leaveRef:null};
  function reset(clearState=true){for(const p of pending.values()){clearTimeout(p.timer);stats.interrupted_inputs++;}pending.clear();visible.reset();lastEvent=null;if(clearState||current?.status==='running')current=null;}
- reset();activeLifecycle=lifecycle;
+ reset();transportEpoch++;lastTransportSent=null;transportAck=null;lastStateArrived=null;activeLifecycle=lifecycle;
  const send=socket.send;socket.send=function(raw){sent(raw,lifecycle);return send.call(this,raw);};socket.addEventListener('message',e=>{if(typeof e.data==='string')receive(e.data,lifecycle);});
  for(const event of ['close','error'])socket.addEventListener(event,()=>{if(activeLifecycle===lifecycle)reset(false);});
  }return socket;}});
@@ -78,6 +79,8 @@ export function installSnakeObserver(selection='original-0.2.0',deathTransitions
  window.__snakeProbe={
   configure,
   requested:value=>deathTrace?.requested(value),
+  controllerDiagnostic:()=>deathTrace?.latest()??null,
+  control:()=>({epoch:transportEpoch,latest_sent:lastTransportSent?{angle:lastTransportSent.angle,boost:lastTransportSent.boost,seq:lastTransportSent.seq,at_elapsed_ms:lastTransportSent.at_elapsed_ms,age_ms:performance.now()-lastTransportSent.at}:null,acknowledged_seq:transportAck,snapshot_elapsed_ms:current?.elapsed_ms??null,snapshot_arrival_age_ms:lastStateArrived===null?null:performance.now()-lastStateArrived}),
   state:()=>current,
   intent:index=>current?.status==='running'?{status:current.status,elapsed_ms:current.elapsed_ms,intent:steeringIntent(current,ownId,index),response_probe:visible.readiness()}:{status:current?.status},
   report:()=>({...stats,last_ack_age_ms:stats.last_acked_at_ms===null?null:performance.now()-stats.last_acked_at_ms,visibility:document.visibilityState,configured_controls:loadPreferences().preferences,control_targets:['game-canvas','snake-joystick','snake-boost','data-snake-angle'],clock:'browser performance.now',draw_scope:'draw intervals require visible document; CPU times actual Canvas completion, including any separately counted hidden draws',canvas:'actual game-canvas clearRect to restore; JavaScript completion, not presentation',input_to_visible_response:visible.report(),state_to_render_response:{unavailable:true,reason:'general passive elapsed marker cannot prove exact draw incorporation of one accepted state'},control_event_association:'eligible configured key or actual canvas/joystick/boost event to next command within300ms; each event consumed once; matching ACK proves acceptance, not visible response',activity:activityState?.report(),death_transitions:deathTrace?.report(),histograms:Object.fromEntries(Object.entries(h).map(([k,v])=>[k,v.report()])),terminal:current?.status,terminal_outcome:current?.outcome}),

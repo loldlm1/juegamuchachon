@@ -31,9 +31,21 @@ test('death trace retains exactly eight pre and two post public samples and asso
 
 test('bounded diagnostic counts every requested command even after its event window ceiling', () => {
   const trace = createDeathTransitionTrace();
-  for (let i = 0; i < 100; i++) trace.requested({angle: 0, boost: false, diagnostic: {mode: 'safe_turn', command_safe: i % 2 === 0}});
+  for (let i = 0; i < 100; i++) trace.requested({angle: 0, boost: false, diagnostic: {mode: 'safe_turn', preferred_mode: 'food_path',
+    command_safe: i % 2 === 0, guard_override: true, preferred_rejection: 'future_head', previous_target_known: false}});
   assert.deepEqual(trace.report().request_counts, {total: 100, safe: 50, safety_unavailable: 50, unspecified: 0});
   assert.equal(trace.report().events.length, 0);
+  assert.deepEqual(trace.report().controller_counts, {preferred: {food_path: 100, safe_turn: 0, outer_orbit: 0, unspecified: 0},
+    final: {food_path: 0, safe_turn: 100, outer_orbit: 0, unspecified: 0}, overrides: 100, previous_target_unknown: 100,
+    preferred_rejections: {none: 0, boundary_or_body: 0, future_head: 100, unspecified: 0}});
+});
+
+test('derived path cost statistics distinguish same-target increases without retaining food identities', () => {
+  const trace = createDeathTransitionTrace();
+  for (const [generation, cost] of [[1, 400], [1, 405], [1, 1000], [2, 100], [2, 500]])
+    trace.requested({angle: 0, boost: false, diagnostic: {mode: 'food_path', target_generation: generation, preferred_path_cost: cost}});
+  assert.deepEqual(trace.report().path_cost_statistics, {samples: 5, min: 100, max: 1000, same_target_increases: 3,
+    same_target_large_increases: 2, large_increase_threshold: 100});
 });
 
 test('death trace has a fixed sixteen-event ceiling, rejects stale samples, and never changes observed game state', () => {
