@@ -1187,6 +1187,23 @@
       "workload": "Sparse2participants/12natural/2collision, SVG viewBox22075 600440, bounded12000ms local translations",
       "evidence": "../../docs/work/spec83/issue-86.md",
       "limits": "No live match/activity, application/backend/worker/audio/mechanics/financial change or measured efficiency; physical and94 measurement pending"
+    },
+    {
+      "designVersion": "0.2.0",
+      "ticket": 88,
+      "entry": "competition.html",
+      "sourceRecord": "competition-integration.md",
+      "status": "agent-reviewed-under-owner-delegation",
+      "evidence": "../../docs/work/spec83/issue-88.md",
+      "sourceSha256": {
+        "competition.html": "ee16995070b9cabb96833f2d1b99036bf055983cbfff92e9b8a3309487a78406",
+        "competition.js": "e4a27620a86041803192173bad52be29e40a163c02034fe15ab5ccc01f6dd627",
+        "competition.css": "d9cec0eb57a6a031bff69bcc1fced57a8fc5bdc9f2d7a26b5df474b8679a9ff0",
+        "practice.html": "b86d9e28929752755cb89a70a577b5f210182584629d746b1895ca668bd4b999",
+        "practice-art.js": "e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631",
+        "culebreo-art-model.mjs": "d9d2453ab28fe6903da88966d84d4ded83a748fd4d0706d221c87e76d865d22c"
+      },
+      "limits": "Standalone fixed presentation only; physical devices, actual game transport/input/contact and revised-art performance remain pending."
     }
   ],
   "retiredSources": [
@@ -1201,5 +1218,54 @@
       "replacement": "catalog-preview.js",
       "evidence": "../../docs/work/spec83/issue-86.md"
     }
-  ]
+  ],
+  "ticket88": {
+    "status": "agent-reviewed-under-owner-delegation",
+    "designVersion": "0.2.0",
+    "entry": "competition.html",
+    "styles": [
+      "tokens.css",
+      "practice.css",
+      "competition.css"
+    ],
+    "behavior": "competition.js",
+    "reusablePresentation": [
+      "practice-art.js",
+      "culebreo-art-model.mjs"
+    ],
+    "reusedAssets": [
+      "exports/compact-mark.svg",
+      "exports/culebreo-head-focused-v2.webp",
+      "exports/culebreo-head-relaxed-v2.webp",
+      "exports/culebreo-elements-v2.svg",
+      "fonts/montserrat.woff2"
+    ],
+    "newRasterAssets": [],
+    "newVectorAssets": [],
+    "components": [
+      {
+        "source": "competition.html",
+        "role": "html-svg-css-composition",
+        "purpose": "Selected-A compact time/mass/effect HUD, own-centered shared kit, safe opposing controls, fixed2-person roster and explicitly separate12-person art plate"
+      },
+      {
+        "source": "competition.js",
+        "role": "bounded-presentation-state",
+        "purpose": "Fixed connection/recovery/partial/error/end and truthful later pending-receipt navigation; held/released synthetic input with shared paid/empty/disabled/protected mapping; no transport"
+      },
+      {
+        "source": "practice.html",
+        "role": "render-only-camera-correction",
+        "purpose": "Center the same logical head525/325 without moving art/game/world geometry; discovered after85 with own RED/GREEN evidence"
+      }
+    ],
+    "handoff": "competition-integration.md",
+    "artworkApproval": "Agent visual review under explicit owner delegation of selected A; no direct owner approval of unseen88 composition, application/game/release/physical/performance acceptance",
+    "historicalPredecessor": {
+      "ticket": 68,
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "evidence": "../../docs/work/spec64/issue-68.md"
+    },
+    "evidence": "../../docs/work/spec83/issue-88.md"
+  }
 }
