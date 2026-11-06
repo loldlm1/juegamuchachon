@@ -3,6 +3,7 @@ import {renameSync, writeFileSync} from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { expect, test } from './support/private';
 import { registerAndConfirm } from './support/player';
+import { steerButton } from './support/snake_ui';
 
 // Pinned Playwright can retain automatic ARIA error snapshots even with traces off.
 process.env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
@@ -43,6 +44,8 @@ test.afterEach(async ({}, info) => {
 });
 
 test('owner selects snake conditions while player retains original quote and fixture settings stay independent', async ({page,browser,baseURL}) => {
+  const database = process.env.E2E_DATABASE!;
+  if (!['juegamuchachon_e2e_spec46_57','juegamuchachon_e2e_spec46_53','juegamuchachon_e2e_spec97_i108'].includes(database)) throw new Error('Expected the isolated settings browser database');
   const emails: string[] = [], roomIds: string[] = [];
   const context = await browser.newContext({baseURL,locale:'es-VE'});
   const opponentContext = await browser.newContext({baseURL,locale:'es-VE'});
@@ -60,7 +63,7 @@ test('owner selects snake conditions while player retains original quote and fix
     await page.setViewportSize({width:390,height:844});
     await page.getByLabel('Juego a configurar').selectOption('snake-primitive');
     await page.getByRole('button',{name:'Seleccionar juego',exact:true}).click();
-    await expect(page.locator('#selected-game-title')).toContainText('Serpientes');
+    await expect(page.locator('#selected-game-title')).toContainText('Culebreo');
     await expect(page.locator('#future-entry')).toHaveValue('100,00');
     await expect(page.locator('#future-duration')).toHaveValue('300');
     await expect(page.getByRole('heading',{name:'Puerta de acceso de la plataforma',exact:true})).toBeVisible();
@@ -71,7 +74,7 @@ test('owner selects snake conditions while player retains original quote and fix
     await page.getByRole('button',{name:'Guardar para nuevas ofertas'}).click();
     await expect(page.locator('#future-duration')).toHaveValue('60');
     await expect(page.locator('#flash-info')).toContainText('nuevas ofertas');
-    const output = operator('{:ok, room} = Juegamuchachon.Rooms.open_game_room("snake-primitive"); IO.puts("FUTURE_ROOM:" <> room.id)');
+    const output = operator('{:ok, room} = Juegamuchachon.Rooms.open_game_room("snake-primitive"); true = room.game_release == "0.5.0"; true = room.rules_version == "snake-configured-feedback-rules-v1"; IO.puts("FUTURE_ROOM:" <> room.id)');
     const id = output.match(/FUTURE_ROOM:([0-9a-f-]{36})/)?.[1];
     if (!id) throw new Error('The configured game offer was not created.'); roomIds.push(id);
     const player = await context.newPage(); emails.push(await registerAndConfirm(player,'future-player'));
@@ -83,6 +86,16 @@ test('owner selects snake conditions while player retains original quote and fix
     await expect(player.locator('#prize-schedule-6')).toBeVisible();
     await player.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();
     await expect(player.locator('#room-reserved')).toHaveText('25 chapitas');
+    // Keep the original room connection: leaving its last waiting connection
+    // intentionally releases the reservation under the existing lifecycle.
+    const discovery = await context.newPage();
+    try {
+      await discovery.goto('/');
+      await expect(discovery.getByRole('link',{name:'Volver a mi sala',exact:true})).toHaveAttribute('href',`/salas/${id}`);
+      await discovery.getByRole('link',{name:'Volver a mi sala',exact:true}).click();
+      await expect(discovery.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
+      await expect(discovery.locator('#room-reserved')).toHaveText('25 chapitas');
+    } finally { await discovery.close(); }
     await page.locator('#future-entry').fill('1'); await page.locator('#future-fee').fill('100');
     await page.getByRole('button',{name:'Guardar para nuevas ofertas'}).click();
     await expect(page.getByRole('group',{name:'Entrada y comisión',exact:true})).toContainText('todos los planteles');
@@ -117,7 +130,7 @@ test('owner selects snake conditions while player retains original quote and fix
     await page.getByRole('button',{name:'Guardar disponibilidad',exact:true}).click();
     await page.locator('#maximum-players').fill('2'); await page.locator('#future-entry').fill('25');
     await page.getByRole('button',{name:'Guardar para nuevas ofertas'}).click();
-    const playOutput = operator('{:ok, room} = Juegamuchachon.Rooms.open_game_room("snake-primitive"); IO.puts("FUTURE_ROOM:" <> room.id)');
+    const playOutput = operator('{:ok, room} = Juegamuchachon.Rooms.open_game_room("snake-primitive"); true = room.game_release == "0.5.0"; true = room.rules_version == "snake-configured-feedback-rules-v1"; IO.puts("FUTURE_ROOM:" <> room.id)');
     const playId = playOutput.match(/FUTURE_ROOM:([0-9a-f-]{36})/)?.[1];
     if (!playId) throw new Error('The configured playable offer was not created.'); roomIds.push(playId);
     const opponent = await opponentContext.newPage(); emails.push(await registerAndConfirm(opponent,'future-player'));
@@ -132,17 +145,20 @@ test('owner selects snake conditions while player retains original quote and fix
     for (const p of [player,opponent]) {
       await expect(p.locator('#open-game')).toBeVisible(); await p.locator('#open-game').click();
       await expect(p.locator('#authoritative-game')).toHaveAttribute('data-status','running');
-      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-adapter','snake-configured-contact-v1');
+      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-adapter','snake-configured-feedback-v1');
+      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-release','0.5.0');
       await expect(p.locator('#snake-contact-rules')).toContainText('ambas pierden una sola vez');
       await expect(p.locator('#game-time')).toHaveText(/^Tiempo restante: (?:[12]?\d|30),\d s$/);
       await expect(p.locator('#game-state')).toContainText('Masa ganada');
-      await p.locator('#snake-east').click();
+      await steerButton(p, '#snake-east');
     }
     await page.locator('#platform-competition-enabled').uncheck(); await page.locator('#platform-practice-enabled').uncheck();
     await page.getByRole('button',{name:'Guardar puerta de la plataforma',exact:true}).click();
     await expect(player.locator('#authoritative-game')).toHaveAttribute('data-status','running');
-    const database = process.env.E2E_DATABASE!;
-    if (!['juegamuchachon_e2e_spec46_57','juegamuchachon_e2e_spec46_53'].includes(database)) throw new Error('Expected the isolated settings browser database');
+    await player.goto('/');
+    await player.getByRole('link',{name:'Volver a mi sala',exact:true}).click();
+    await player.locator('#open-game').click();
+    await expect(player.locator('#authoritative-game')).toHaveAttribute('data-status','running');
     const clock = `/tmp/${database}_snake_clock`, next = `${clock}.next-${process.pid}`;
     writeFileSync(next,'30000',{mode:0o600,flag:'wx'}); renameSync(next,clock);
     await expect(player.locator('#authoritative-game')).toHaveAttribute('data-status',/^(pending_settlement|settled)$/,{timeout:20000});
