@@ -89,19 +89,26 @@ test('candidate desktop taps/reconnect and held touch expose only precise own av
     await expect(root).toHaveAttribute('data-status', 'running');
     await expect(page.locator('#game-state')).toContainText(/Masa ganada: [1-9]\d* puntos/);
     await page.keyboard.down('ArrowRight'); await second.keyboard.down('ArrowRight');
+    for (const p of [page, second]) {
+      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-status', 'running');
+      await expect(p.locator('#snake-impulso')).toBeVisible();
+      await expect(p.locator('#snake-impulso')).toHaveCSS('white-space', 'normal');
+      expect(await p.locator('#snake-impulso').evaluate(el => {const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight})).toBe(true);
+    }
     await page.keyboard.down('Space');
     await expect.poll(() => desktopStates.some(s => s.impulso?.credit_ms > 0 && s.impulso.boosting && s.players.find((p: any) => p.user_id === s.impulso.user_id)?.score === 0)).toBe(true);
     await page.keyboard.up('Space');
     await expect.poll(() => desktopInputs.at(-1)?.boost).toBe(false);
-    await expect(page.locator('#game-state')).toContainText(/Impulso detenido · disponible: \d+ ms ya pagados/);
+    await expect(page.locator('#snake-impulso')).toContainText(/Impulso detenido · disponible: \d+ ms ya pagados/);
+    await page.locator('.snake-hud').screenshot({path: '/tmp/jm-spec97-104-impulso-hud.png'});
     const credit = desktopStates.at(-1).impulso.credit_ms;
     const before = desktopStates.length;
     await page.reload();
     await expect(root).toHaveAttribute('data-status', 'running');
     expect(desktopStates.slice(before).find(s => s.impulso)?.impulso.credit_ms).toBe(credit);
-    await expect(page.locator('#game-state')).toContainText(/disponible: \d+ ms ya pagados/);
+    await expect(page.locator('#snake-impulso')).toContainText(/disponible: \d+ ms ya pagados/);
     await page.keyboard.down('ArrowRight'); await page.keyboard.down('Space');
-    await expect(page.locator('#game-state')).toContainText('sin masa ni tiempo pagado');
+    await expect(page.locator('#snake-impulso')).toContainText('sin masa ni tiempo pagado');
     await page.keyboard.up('Space'); await page.keyboard.up('ArrowRight');
     const boost = second.locator('#snake-boost');
     await expect(boost).toBeEnabled();
@@ -113,7 +120,7 @@ test('candidate desktop taps/reconnect and held touch expose only precise own av
     await expect.poll(() => mobileInputs.at(-1)?.boost).toBe(false);
     await cdp.detach(); await second.keyboard.up('ArrowRight');
     // Actual ordinary movement continues to its protected-return lifecycle.
-    await expect(page.locator('#game-state')).toContainText('no disponible durante la protección', {timeout: 12_000});
+    await expect(page.locator('#snake-impulso')).toContainText('no disponible durante la protección', {timeout: 12_000});
     for (const s of [...desktopStates, ...mobileStates]) {
       expect(s.impulso).toBeDefined();
       expect(Object.keys(s.impulso).sort()).toEqual(['available','boosting','credit_ms','reason','user_id']);
@@ -125,6 +132,7 @@ test('candidate desktop taps/reconnect and held touch expose only precise own av
     for (const input of [...desktopInputs, ...mobileInputs]) expect(Object.keys(input).sort()).toEqual(['angle','boost','seq']);
     await expect(root).toHaveAttribute('data-status', /^(pending_settlement|settled)$/, {timeout: 35_000});
     await expect(page.locator('#snake-boost')).toBeDisabled();
+    await expect(page.locator('#snake-impulso')).toHaveText('Impulso no disponible. La partida no está en curso.');
     await page.locator('#view-match-result').click();
     await expect(page.locator('#match-result')).toHaveAttribute('data-status', 'settled');
     await expect(page.locator('#match-prize')).toHaveText('85 chapitas');

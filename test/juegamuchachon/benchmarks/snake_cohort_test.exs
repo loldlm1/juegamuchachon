@@ -10,10 +10,18 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
     Rooms
   }
 
+  defmodule RuntimeWallClock do
+    @behaviour Juegamuchachon.Clock
+    def utc_now do
+      DateTime.add(DateTime.utc_now(:second), div(GameFixtures.Clock.monotonic_ms(), 1000))
+    end
+  end
+
   setup do
     GameFixtures.runtime_setup()
-    keys = [:benchmark_fixture_enabled, :snake_preview_enabled]
+    keys = [:benchmark_fixture_enabled, :snake_preview_enabled, :clock]
     old = Map.new(keys, &{&1, Application.fetch_env(:juegamuchachon, &1)})
+    Application.put_env(:juegamuchachon, :clock, RuntimeWallClock)
     Application.put_env(:juegamuchachon, :benchmark_fixture_enabled, true)
     Application.put_env(:juegamuchachon, :snake_preview_enabled, true)
 
@@ -209,7 +217,8 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
 
     assert SnakeCohort.verify(saved).operation_ids == result.operation_ids
     Repo.update!(Ecto.Changeset.change(p, prize_minor: p.prize_minor + 1))
-    assert_raise MatchError, fn -> SnakeCohort.verify(saved) end
+    # The ranking reader excludes an invalid saved award before this verifier's own amount check.
+    assert_raise BadMapError, fn -> SnakeCohort.verify(saved) end
   end
 
   test "cleanup retains private ownership while pending transfers or held balances exist, then deletes only the twelve actors" do

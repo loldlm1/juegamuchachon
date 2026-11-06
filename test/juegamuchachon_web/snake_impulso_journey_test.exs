@@ -193,6 +193,21 @@ defmodule JuegamuchachonWeb.SnakeImpulsoJourneyTest do
     assert s["impulso"]["credit_ms"] == 200
   end
 
+  test "own availability is in the visible playing HUD outside the closed menu in both modes", %{
+    conn: conn
+  } do
+    {match, first, _second, _a, _b} = start(conn)
+
+    for {path, root} <- [
+          {"/partidas/#{match.id}", "#authoritative-game"},
+          {"/practica/serpientes", "#snake-practice"}
+        ] do
+      page = get(first.conn, path) |> html_response(200) |> LazyHTML.from_document()
+      assert Enum.count(LazyHTML.query(page, "#{root} > header.snake-hud #snake-impulso")) == 1
+      assert Enum.count(LazyHTML.query(page, "#snake-game-menu #snake-impulso")) == 0
+    end
+  end
+
   test "foreign and revoked sessions cannot request another participant's private availability",
        %{conn: conn} do
     {match, first, _second, a, _b} = start(conn)

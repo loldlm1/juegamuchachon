@@ -4,6 +4,8 @@ defmodule Juegamuchachon.Games.SnakeImpulsoOffersTest do
   alias Juegamuchachon.Rooms.Room
 
   test "the saved candidate changes only identity and prepaid quantum, with exact PostgreSQL release/rules pairing" do
+    assert {:ok, defaults} = SnakeImpulsoProfile.quote()
+    assert defaults.duration_seconds == 300
     {:ok, q} = SnakeImpulsoProfile.quote(%{duration_seconds: 30})
     {:ok, old_q} = SnakeSteeringProfile.quote(%{duration_seconds: 30})
     {:ok, old_room} = Repo.insert(struct(Room, old_q))
@@ -18,6 +20,7 @@ defmodule Juegamuchachon.Games.SnakeImpulsoOffersTest do
     assert {:ok, Juegamuchachon.Games.SnakeBoost} = Integration.adapter(candidate)
     refute SnakeImpulsoProfile.valid_contract?(Map.put(candidate, "boost_quantum_ms", 250))
     refute SnakeSteeringProfile.valid_contract?(candidate)
+    assert {:error, :invalid_outcome} = Contracts.validate_outcome(nil, candidate, [1, 2])
 
     assert {:error, :unsupported_contract} =
              Integration.adapter(Map.put(candidate, "game_release", "0.2.0"))

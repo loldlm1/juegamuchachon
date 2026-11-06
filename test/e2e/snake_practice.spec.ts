@@ -60,14 +60,15 @@ test('candidate worker earns and prepays a whole point, retains unused time at z
  await page.route('**/practica/serpientes/worker.js',async route=>{const response=await route.fetch();const source=await response.text();await route.fulfill({response,body:`const originalRandom=Math.random;let randomCall=0;Math.random=()=>{const i=randomCall++;return i<80?(i===0?(140/397)**2:i===1?.5:i%2===0?(300/397)**2:.75):originalRandom()};\n${source}`})});
  await page.goto('/practica/serpientes');await running(page);
  await expect(page.locator('#snake-practice')).toHaveAttribute('data-game-release','0.3.0');
+ await expect(page.locator('#snake-impulso')).toBeVisible();
  await expect(page.locator('#practice-state')).toContainText('Masa ganada: 1 puntos');
- await expect(page.locator('#practice-state')).toContainText('el primer toque paga 1 punto entero por 500 ms');
+ await expect(page.locator('#snake-impulso')).toContainText('el primer toque paga 1 punto entero por 500 ms');
  await page.keyboard.down('ArrowRight');await page.keyboard.down('Space');
  await expect.poll(()=>page.evaluate(()=>(window as any).__localStates.some((m:any)=>m.state?.impulso?.boosting&&m.state.impulso.credit_ms>0&&m.state.players[0].score===0))).toBe(true);
- await page.keyboard.up('Space');await expect(page.locator('#practice-state')).toContainText(/Impulso detenido · disponible: \d+ ms ya pagados/);
+ await page.keyboard.up('Space');await expect(page.locator('#snake-impulso')).toContainText(/Impulso detenido · disponible: \d+ ms ya pagados/);
  const paid=await page.evaluate(()=>(window as any).__localStates.filter((m:any)=>m.type==='view_state').at(-1).state.impulso.credit_ms);
  await expect.poll(()=>page.evaluate(()=>(window as any).__localStates.filter((m:any)=>m.type==='view_state').at(-1).state.impulso.credit_ms)).toBe(paid);
- await page.keyboard.down('Space');await expect(page.locator('#practice-state')).toContainText('sin masa ni tiempo pagado');await page.keyboard.up('Space');await page.keyboard.up('ArrowRight');
+ await page.keyboard.down('Space');await expect(page.locator('#snake-impulso')).toContainText('sin masa ni tiempo pagado');await page.keyboard.up('Space');await page.keyboard.up('ArrowRight');
  await page.locator('#practice-reset').click();await expect.poll(()=>page.evaluate(()=>(window as any).__localWorkers.filter((w:any)=>w.live).length)).toBe(1);
  const reset=await page.evaluate(()=>(window as any).__localStates.filter((m:any)=>m.type==='view_state'&&m.state.elapsed_ms===0).at(-1).state);
  expect(reset.impulso.credit_ms).toBe(0);expect(reset.players[0].score).toBe(0);
