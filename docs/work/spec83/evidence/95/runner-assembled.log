@@ -1,0 +1,15 @@
+test_nonzero_status_and_cleanup (__main__.RenderRunnerLifecycleTest.test_nonzero_status_and_cleanup) ... {"case": "test_nonzero_status_and_cleanup", "status": 23, "expected_status": 23, "owned_live_after_exit": []}
+ok
+test_sigterm_escalates_for_resistant_command (__main__.RenderRunnerLifecycleTest.test_sigterm_escalates_for_resistant_command) ... {"case": "test_sigterm_escalates_for_resistant_command", "status": 143, "expected_status": 143, "owned_live_after_exit": []}
+ok
+test_sigterm_stops_healthy_owned_server_and_command (__main__.RenderRunnerLifecycleTest.test_sigterm_stops_healthy_owned_server_and_command) ... {"case": "test_sigterm_stops_healthy_owned_server_and_command", "status": 143, "expected_status": 143, "owned_live_after_exit": []}
+ok
+test_sigterm_stops_resistant_descendant_after_command_exits (__main__.RenderRunnerLifecycleTest.test_sigterm_stops_resistant_descendant_after_command_exits) ... {"case": "test_sigterm_stops_resistant_descendant_after_command_exits", "status": 143, "expected_status": 143, "owned_live_after_exit": []}
+ok
+test_success_status_and_cleanup (__main__.RenderRunnerLifecycleTest.test_success_status_and_cleanup) ... {"case": "test_success_status_and_cleanup", "status": 0, "expected_status": 0, "owned_live_after_exit": []}
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 7.403s
+
+OK

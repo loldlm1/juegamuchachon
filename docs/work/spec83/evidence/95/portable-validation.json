@@ -1,6 +1,6 @@
 {
   "result": "PASS",
-  "sourceRevision": "d453d5ddca1ac02453e0dd952a98d44bf386b4ed",
+  "sourceRevision": "e643d16b6f04ed9ec6c8f13b4e2ce1169486d0ab",
   "relocation": "Tracked Git archive extracted to a separate /tmp project root; no personal files, node_modules, credentials or global tools copied",
   "browser": "156.0.8078.4",
   "viewingServer": "Python3 loopback4199 from relocated project root",
@@ -88,8 +88,8 @@
     "/rooms.js",
     "/styles.css",
     "/tokens.css",
-    "http://127.0.0.1:4199/866948e9-7c4c-42dc-8851-d59194596fff",
-    "http://127.0.0.1:4199/8989a746-7b7e-4218-a5e1-67e5e341f374"
+    "http://127.0.0.1:4199/15927c61-2f44-4492-8104-5c84bd8d10ff",
+    "http://127.0.0.1:4199/fa1c26a7-44cb-4191-9d61-3643e2f57d18"
   ],
   "errors": [],
   "unexpectedRequests": [],
@@ -117,5 +117,16 @@
   "noCopiedEnvrc": true,
   "browserLocalBlobProofResources": 2,
   "httpLocalResourcePaths": 65,
-  "resourceNote": "Two local Blob proof images are reported by Chromium with same-origin inner URLs; they make no external request or persistent storage. Other entries are actual loopback HTTP paths."
+  "resourceNote": "Two browser-local Blob proof images appear as same-origin inner URLs; no external request or persistent storage. Other entries are actual loopback HTTP paths.",
+  "launcher": "Current relocated repository signal-safe run-render-review.py, serialized with flock; command exit0, own4199 closed afterward.",
+  "currentDocumentationOverlay": {
+    "scope": "Two current documentation-only updates copied over the tracked snapshot before viewing; no tools/dependencies/credentials copied.",
+    "sha256": {
+      "design/identity/README.md": "4868747c7cda94678db20f9fb5245d8a52003e1571667b6b73144c3424208cf9",
+      "docs/work/spec83/issue-95.md": "0d5323accfae0f5629d976e6be58a9c807372a1eb1c9023f9055749a65e03413"
+    },
+    "meaning": "Actual copied bytes during relocated viewing; later evidence-only wording may differ without changing routing or runtime."
+  },
+  "own4199ListenerAfterExit": false,
+  "root4174StillReachable": true
 }
