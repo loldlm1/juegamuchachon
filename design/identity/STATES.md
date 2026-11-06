@@ -19,7 +19,7 @@ Current local family/state inventory for specification64. All six journeys and t
 | Catalog/motion | Reduced-motion preference | Nonessential decorative animation disabled; no state meaning depends on motion. | Implemented and inspected. |
 | Platform assets | Large/small/light/dark | Same controller master at different sizes; outlined wordmark and compact mark at actual navigation/favicon sizes. | Proof sheet and screenshots. |
 | Culebreo gameplay/Práctica | Instructions, active, finish/reset, existing boost/protection signals | [practice.html](practice.html?account=unverified), detailed #66 states below. | Local checks pass; initial sample owner approved. Fixed scene, no game engine. |
-| Rooms/lobby | Selection/conditions, reserve/wait, ready/countdown, rejoin | [rooms.html](rooms.html), detailed #67 states below. | Local checks pass; synthetic actions only. |
+| Rooms/lobby | Selection/conditions, reserve/wait, ready/countdown, rejoin | [rooms.html](rooms.html), detailed #87 states below. | Local checks pass; synthetic actions only. |
 | Competition | Connect/run/reconnect/end | [competition.html](competition.html), detailed #68 states below. | Local checks pass; later pending receipt connected. |
 | Results/rankings | Outcome/leaderboards/data/prose | [results.html](results.html), [ranking.html](ranking.html), detailed #69 states below. | Local checks pass; pending remains pending. |
 | Account | Registration, single terms, login, verification/resend, recovery/settings/name | [account.html](account.html), detailed #70 states below. | Local checks pass; ADR0008 and actual local gate links retained. |
@@ -30,9 +30,9 @@ Current local family/state inventory for specification64. All six journeys and t
 
 No deployment, mail delivery, real account verification, chapita mutation, playable arena or new mechanics are executed by the review controls. No expiry or repeated terms prompts are invented. The same single terms decision remains in force; a separate adult declaration is absent by design.
 
-## #67 — room/lobby extension
+## #87 — selected A room/lobby extension
 
-Implemented by [rooms.html](rooms.html); [ticket evidence](../../docs/work/spec64/issue-67.md). The overview above reflects current local delivery; this section preserves the bounded room/lobby detail.
+Current implementation: [rooms.html](rooms.html), [fixed presentation seam](rooms-model.mjs) and [#87 evidence](../../docs/work/spec83/issue-87.md). Replaces the #67 composition, retained at [its exact historical baseline](https://github.com/loldlm1/juegamuchachon/tree/7397594a8fcfbec40fad067218653678ead8c799/design/identity). Selected A reviewed under owner delegation; no direct owner review of unseen revised art is claimed.
 
 | Family/state | Trigger and visible feedback | Supported next action / limitation |
 | --- | --- | --- |
@@ -42,12 +42,15 @@ Implemented by [rooms.html](rooms.html); [ticket evidence](../../docs/work/spec6
 | Ready/countdown | Reviewer picks fixed countdown moment |Two connected participants, 02:35 remaining, own Listo toggle; other participant remains not-ready, so own toggle alone does not start. No timer/server/runtime is invented. |
 | Started/rejoin | Reviewer picks independent started moment |400 available/0 reserved;100 committed once. No exit/release control; rejoin opens the #68 connecting specimen and explains continuing time. |
 | Cancelled/released | Reviewer picks pre-start cancellation, or participant exits before start |500/0 and explicit cause/success;release without commission, no prize/refund claim. Find another room. |
+| Last connection lost before start | Reviewer selects independent released-connection moment |500/0; explicit last-connection cause, no waiting-seat return entitlement. Find another room. |
+| Lobby loading/partial/stale/error | Independent reviewer reading choice after a waiting/countdown/started moment |Last confirmed names/counts/amounts remain labeled; ready/release/rejoin unavailable until local retry restores confirmation; no money changes. Fixed loading has no request/timer. |
+| Public rows/counts | Waiting1, countdown2, started frozen2 |Public name + Tú + text connection/readiness; own Listo only changes own readiness/count; a person silhouette indicates occupancy, with ✓ reserved for Listo. Started unused seats are crossed, never offered as replacements. Started Guayoyo can be disconnected while remaining in the frozen roster. |
 | Empty/loading/error | Reviewer selects list fixture |Specific explanation and local consult/show/retry control; fixed loading explicitly has no active request. |
 | Partial/success | Partial choice or local recovery |One known offer remains; textual partial feedback; recovered state has an explicit success notice. |
 | Reservation failure | Reviewer selects known unsuccessful outcome then reserves |Error alert,500/0 unchanged;retry after selecting successful independent outcome. |
 | Long content / narrow / landscape | Reviewer checkbox and viewport |Room and participant names wrap, terms/table stay within page width; native disclosure keeps long payout details readable. |
 | Keyboard/navigation | Skip link; condition/ready/action controls; competitive rejoin | Focus moves to new heading; visible control focus; rejoin navigates to the local competitive page. |
-| Assets/motion/errors | Local bundle loads and reduced motion |Accepted cover/mascot/wordmark/font reused; inline editable seat SVG and numbered participant badges; no request writes, external assets or decorative animation. |
+| Assets/motion/errors | Local bundle loads and reduced motion |Accepted cover/mascot/wordmark/font reused; inline editable open/occupied/closed seat SVG and initial participant badges; no request writes, external assets or decorative animation. |
 
 No automatic network progress, server timing, persistence, actual login, reservation, game launch or balance operation is provided. Independent reviewer controls reset only their synthetic fixture. Post-start annulment/refund is explained but not simulated as a participant action; it belongs to actual platform outcomes, not a convenient lobby transition. The #68 local competitive destination now replaces the original pending dialog.
 

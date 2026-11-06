@@ -1,0 +1,238 @@
+{
+  "ticket": 87,
+  "reviewBaseline": "7397594a8fcfbec40fad067218653678ead8c799",
+  "workerStartingIntegration": "651372c7ebc120718ee98a85401663697ef691e2",
+  "scope": "Standalone static design, synthetic fixtures only; no application/backend/dependency changes",
+  "environment": {
+    "os": "Linux",
+    "node": "24.16.0",
+    "npm": "11.13.0",
+    "playwright": "1.64.1",
+    "project": "chromium",
+    "baseUrl": "http://127.0.0.1:4193",
+    "lock": "/tmp/jm-spec83-browser.lock",
+    "serverLifecycle": "finite own static server started after flock acquisition, exact child finally cleanup"
+  },
+  "nativeTests": {
+    "passed": 4,
+    "failed": 0,
+    "linesPercent": 100,
+    "branchesPercent": 100,
+    "functionsPercent": 100,
+    "scope": "rooms-model.mjs fixed presentation only"
+  },
+  "browserTests": {
+    "passed": 16,
+    "failed": 0,
+    "duration": "1.6m",
+    "viewports": [
+      [
+        1280,
+        800
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        320,
+        812
+      ],
+      [
+        375,
+        812
+      ]
+    ],
+    "checks": [
+      "conditions before reservation",
+      "saved terms/rules and payout",
+      "held/committed/released balances",
+      "names/self/connection/readiness",
+      "read uncertainty and recovery",
+      "started frozen roster/rejoin",
+      "last connection prestart release",
+      "long Spanish/names",
+      "skip/focus and local destination dialog",
+      "44px targets",
+      "no overflow",
+      "text contrast",
+      "decoded local assets/font",
+      "GET-only, no outside requests or browser errors",
+      "reduced motion"
+    ]
+  },
+  "browserV8": {
+    "metric": "executed V8 function/block ranges; nested ranges counted individually, not line/branch/byte coverage",
+    "covered": 90,
+    "total": 92,
+    "percent": 97.82608695652173,
+    "functionsCovered": 28,
+    "functionsTotal": 29
+  },
+  "contrast": {
+    "textSamples": 270,
+    "minimumTextRatio": 8.589890558065976,
+    "minimumTextSample": [
+      "contrast-countdown-390x844.json",
+      ".participant-text span"
+    ],
+    "computedNativeGraphicsRatios": {
+      "freeClosedOutlineSymbolVsSurface": 9.879,
+      "occupiedPersonVsFill": 8.894,
+      "occupiedOutlineVsFill": 6.224,
+      "badgeTextVsFill": 8.894
+    },
+    "graphicsMethod": "sRGB WCAG luminance from authored solid CSS values; direct geometry/capture inspection separate from text browser samples"
+  },
+  "frozenSources": {
+    "design/identity/rooms.html": "0d00b09bc33d392ee2bcad4ac090b2da3ed5a67834286c04903b1d56c5458019",
+    "design/identity/rooms.css": "7f9af55cb69e3fd0bf7cd9ee3f1e1921fe0f288f3f5705b8fc8fc72e7e88ab3c",
+    "design/identity/rooms.js": "8d4f1411dc83ec7b0181878a7c96dd41d5d77c02adc09f2f4176d331dd2d3bf1",
+    "design/identity/rooms-model.mjs": "2e06ed12ac37184515f2bc3594389f8c13d2920a0326752e900d3a2afad6f842",
+    "test/e2e/identity_rooms.spec.ts": "ace5eca7f55daa3c9ebbe225f9cf36f06a15696964ff6bb9de394c212903a8c8",
+    "test/benchmark/identity_rooms.test.mjs": "8e1ba9a8d8f9f040a5b6c280295ba1289084d8c8766a915d4934d7196aff676b"
+  },
+  "inspectedBackendSha256": {
+    "lib/juegamuchachon/rooms.ex": "8f424b23f2ae28d5d11bf4a5eef781700833f97168333d25511609bcc32cdf64",
+    "lib/juegamuchachon/rooms/room.ex": "248eb521e112512104c8dab487d525955382119a538f8254c66f88ef123747bb",
+    "lib/juegamuchachon/games.ex": "966e7acfc95cc02e51f206508dab508c76920ef950b3ba54ba7058c547582223",
+    "lib/juegamuchachon/money.ex": "df1947797af3ad68d355b9c616bced32bbacd41bcefb574e945c7283af93d27b",
+    "lib/juegamuchachon/games/snake_adaptive_profile.ex": "4679a299198cfe800a3b2d1204b76583b60f7ca6107e41f1d3f2c0c6edb39209",
+    "lib/juegamuchachon/settlements.ex": "78027d9d8f1f62a88f7b2d0226ba27b725a459fffb4f56ac3d786e5119827b96",
+    "lib/juegamuchachon_web/live/rooms_live.ex": "6de7ab491b53533c09d30dc21afc4e143996f58f6906f8decfa58d613e82b33e",
+    "lib/juegamuchachon_web/controllers/game_controller.ex": "14fa9cd0cd68bfa3a2cd68875ac9377bede8eada728474206e8f516fd629fe9d"
+  },
+  "proofs": {
+    "rooms-list-1280.png": {
+      "sha256": "d2c54b8b3eee24f37140710cf45d51567159a8b0e9c567aa4ae1b8102703dca1",
+      "bytes": 191933,
+      "origin": "unchanged Chromium screenshot, no image manipulation",
+      "rawCapture": "/tmp/jm-spec83-87-final/normal-list-1280x800.png"
+    },
+    "rooms-conditions-320.png": {
+      "sha256": "95ece06bbe1107fe3047be9a58b92dd899d5a136cfa4359498e9629559051680",
+      "bytes": 286135,
+      "origin": "unchanged Chromium screenshot, no image manipulation",
+      "rawCapture": "/tmp/jm-spec83-87-final/before-320x812.png"
+    },
+    "rooms-lobby-long-390.png": {
+      "sha256": "bd222eb40e3039e6e59bfcdf9e2b25bea571e5c5d6cde9f4721c3a5a7241f651",
+      "bytes": 161808,
+      "origin": "unchanged Chromium screenshot, no image manipulation",
+      "rawCapture": "/tmp/jm-spec83-87-preflight/countdown-390x844.png"
+    },
+    "rooms-started-long-390.png": {
+      "sha256": "80fd5d479d8ad570ff2a3041e0124ae5b41814c77b4266ee7b081404deb131c6",
+      "bytes": 155041,
+      "origin": "unchanged Chromium screenshot, no image manipulation",
+      "rawCapture": "/tmp/jm-spec83-87-preflight/started-390x844.png"
+    },
+    "rooms-stale-long-390.png": {
+      "sha256": "2dcc067894adb9113f5274e562baee88d891113348033fc35ec366ce182ae98b",
+      "bytes": 235782,
+      "origin": "unchanged Chromium screenshot, no image manipulation",
+      "rawCapture": "/tmp/jm-spec83-87-final/stale-390x844.png"
+    },
+    "rooms-released-390.png": {
+      "sha256": "ce7f128c69af82a3cf35d362c0b231219f719289beee4f81f22b8d4a2abbc3de",
+      "bytes": 200127,
+      "origin": "unchanged Chromium screenshot, no image manipulation",
+      "rawCapture": "/tmp/jm-spec83-87-final/connection-lost-390x844.png"
+    },
+    "seat-diagrams-actual-size.png": {
+      "sha256": "651111934f8a3b07ae83b4dbf52f4330ad45247e1e896570a6a67f0e6719b56c",
+      "bytes": 60348,
+      "origin": "unchanged Chromium screenshot, no image manipulation",
+      "rawCapture": "/tmp/jm-spec83-87-final/seat-diagrams-actual-size.png"
+    },
+    "participant-badges-actual-size.png": {
+      "sha256": "36b1c812843a3e49b79fa94a1a8d4bbf38b486439a47f4a4ad37c89b025265e2",
+      "bytes": 5808,
+      "origin": "unchanged Chromium screenshot, no image manipulation",
+      "rawCapture": "/tmp/jm-spec83-87-final/participant-badges-actual-size.png"
+    }
+  },
+  "visualReview": {
+    "actor": "worker and coordinator agents under explicit owner delegation, not direct owner approval of unseen art",
+    "coordinatorViewed": [
+      "rooms-lobby-long-390.png",
+      "rooms-started-long-390.png",
+      "seat-diagrams-actual-size.png"
+    ],
+    "decisions": [
+      "calm selected-A hierarchy accepted",
+      "long public names wrap",
+      "mascot restrained",
+      "person occupancy replaces ambiguous readiness check",
+      "started unused places closed, no replacement implication"
+    ],
+    "physicalAcceptance": "pending SM-T725 Chrome, still-unspecified phone/browser, actual touch and art performance"
+  },
+  "notExecuted": [
+    "backend/application/database tests or race reproduction",
+    "new API/query/privacy/performance/load verification",
+    "physical devices/actual touch/art performance",
+    "main merge/release/deployment"
+  ],
+  "commands": {
+    "browserLauncher": "JM87_RUN=final /usr/bin/flock -x /tmp/jm-spec83-browser.lock python3 /tmp/jm87-browser.py",
+    "browserChild": "IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4193 IDENTITY_ROOMS_EVIDENCE_DIR=/tmp/jm-spec83-87-final npm run test:e2e -- test/e2e/identity_rooms.spec.ts --project=chromium --timeout=20000 --output=/tmp/jm87-test-results",
+    "native": "node --test --experimental-test-coverage --test-coverage-include='**/rooms-model.mjs' --test-coverage-lines=80 --test-coverage-branches=80 test/benchmark/identity_rooms.test.mjs",
+    "syntax": [
+      "node --check design/identity/rooms.js",
+      "node --check design/identity/rooms-model.mjs",
+      "node --check test/benchmark/identity_rooms.test.mjs"
+    ],
+    "buildTypeLint": "No standalone build/typecheck/lint scripts configured; not executed or claimed"
+  },
+  "tddEvidence": [
+    {
+      "behavior": "native occupancy diagrams and uncertain-read controls",
+      "red": "2 failed: open seats expected4/received0; lobby-read combobox absent",
+      "redLog": "/tmp/jm87-red.log",
+      "green": "same focused target2/2 PASS,5.2s",
+      "greenLog": "/tmp/jm87-focused-green.log",
+      "redLogSha256": "2729608f274d3d67e6f9db932cae0a4a8cce926bc6e89d5aa013e4dd6a66ebe4",
+      "greenLogSha256": "3588a48e2538d1907135b216d16f99bdcb60604392c50ce4ace2f43215d4eab5"
+    },
+    {
+      "behavior": "saved rules available after reservation",
+      "red": "1 failed: held-lobby saved-rules disclosure absent",
+      "redLog": "/tmp/jm87-rules-red.log",
+      "green": "same focused target1/1 PASS,3.2s",
+      "greenLog": "/tmp/jm87-rules-green.log",
+      "redLogSha256": "a871fcd6b35550f5b68a8bca95285c021487e7edf6c281dcd29d266474fb64e6",
+      "greenLogSha256": "923070ff0577b3945eb9949f78646bcc1e15e9dfd47dbbeb008e58f1f0797fb7"
+    },
+    {
+      "behavior": "started unused places closed rather than open for replacement",
+      "red": "1 failed: closed seats expected2/received0",
+      "redLog": "/tmp/jm87-closed-red.log",
+      "green": "preflight4/4 PASS and final16/16 PASS assert occupied2/closed2/open0",
+      "greenLog": "/tmp/jm87-final.log",
+      "redLogSha256": "a4c46097320f6f851586e70ac812384b15ae0a7dbc337c5b3d5cf9523254c1d2",
+      "greenLogSha256": "2e7d6cc06ebe828410f234bea0a6a0121ab0dc5fedad9ec3b57aaca90c30bfcb"
+    }
+  ],
+  "rawEvidence": {
+    "browserLog": "/tmp/jm87-final.log",
+    "nativeLog": "/tmp/jm87-unit-final.log",
+    "preflightLog": "/tmp/jm87-preflight.log",
+    "controllerV8": "/tmp/jm-spec83-87-final/coverage.json",
+    "contrast": "/tmp/jm-spec83-87-final/contrast-*.json",
+    "availability": "Temporary host paths are not a portable availability guarantee; issue-87.md preserves concise results."
+  },
+  "recoveryVerification": {
+    "frozenSourcesMatched": 6,
+    "proofHashesMatched": 8,
+    "inspectedBackendHashesMatched": 8,
+    "backendMatchesOriginalBaseline": true,
+    "nativeRerun": "4/4 PASS;100% lines/branches/functions",
+    "runtimeChanged": false,
+    "note": "Documentation/packet completion only; preserved final browser result is verified against frozen bytes and embedded V8 controller source."
+  }
+}

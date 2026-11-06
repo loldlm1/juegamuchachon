@@ -615,8 +615,8 @@
   "deferredAssets": [],
   "regeneration": "python3 design/identity/tools/export-assets.py; update this measured inventory after deliberate source/export changes; #66 head resize and SVG-copy commands in PROVENANCE.md; #72 python3 design/identity/tools/export-future-catalog.py",
   "approvalEvidence": "../../docs/work/spec-64.md",
-  "ticket67": {
-    "status": "local-design-0.1.0-owner-accepted",
+  "ticket87": {
+    "status": "selected-A-agent-review-under-owner-delegation",
     "entry": "rooms.html",
     "styles": [
       "tokens.css",
@@ -624,6 +624,8 @@
       "rooms.css"
     ],
     "behavior": "rooms.js",
+    "fixedPresentation": "rooms-model.mjs",
+    "supersededSource": "https://github.com/loldlm1/juegamuchachon/tree/7397594a8fcfbec40fad067218653678ead8c799/design/identity",
     "reusedAssets": [
       "exports/wordmark.svg",
       "exports/compact-mark.svg",
@@ -636,14 +638,14 @@
       {
         "source": "rooms.js",
         "role": "inline-native-svg",
-        "purpose": "Decorative four-seat room diagram; textual occupancy/status remain authoritative",
-        "viewBox": "0 0 44 44",
+        "purpose": "Editable +/person/crossed four-seat occupancy; textual counts/status authoritative;112x80 desktop and84x60 narrow CSSpx",
+        "viewBox": "0 0 112 80",
         "hasEmbeddedRaster": false
       },
       {
         "source": "rooms.js",
         "role": "html-css-component",
-        "purpose": "Numbered participant badge, own-player label and textual connected/ready state"
+        "purpose": "44x44 initial badge with shaped outline; public name/Tú, explicit connection/readiness and supplemental seat ordinal"
       },
       {
         "source": "rooms.html",
@@ -651,8 +653,8 @@
         "purpose": "Available/reserved wallet strip; offer terms, saved gameplay rules disclosure, prize table, reserve action; waiting/countdown/rejoin/release feedback"
       }
     ],
-    "artworkApproval": "Reuses owner-accepted #65 cover/mascot/marks without alteration; room composition accepted within local design 0.1.0",
-    "evidence": "../../docs/work/spec64/issue-67.md"
+    "artworkApproval": "Unchanged owner-accepted cover/mascot/marks; selected A revised composition reviewed by agent under owner delegation, not directly viewed by owner; physical review pending",
+    "evidence": "../../docs/work/spec83/issue-87.md"
   },
   "deliveredExtensions": [
     {
