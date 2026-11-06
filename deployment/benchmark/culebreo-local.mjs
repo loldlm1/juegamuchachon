@@ -8,7 +8,7 @@ import {performance, monitorEventLoopDelay} from 'node:perf_hooks';
 import {createHash} from 'node:crypto';
 import {snakeObserverSource} from './snake-source.mjs';
 import {localSceneObserverSource} from './culebreo-local-observer.mjs';
-import {localReplayPolicy, validateReplayManifest, headlessBrowserLaunch} from './culebreo-replay-policy.mjs';
+import {localReplayPolicy, validateReplayManifest, headlessBrowserLaunch, withFinalInputObservations} from './culebreo-replay-policy.mjs';
 import {walletFinancialFacts} from './culebreo-wallet-facts.mjs';
 import {createControlResponseProbe} from './snake-probe-plan.mjs';
 import {dispatchSnakeMouse} from '../acceptance/snake-workload.mjs';
@@ -201,7 +201,7 @@ try {
   // The existing off-play metrics read gives final replies time to arrive.
   // Refresh only bounded input accounting before disposing the observers;
   // active-play histograms and control policy are unchanged.
-  report.clients = await Promise.all(pages.map(page => page.evaluate(() => window.__snakeProbe.report())));
+  report.clients = withFinalInputObservations(report.clients, await Promise.all(pages.map(page => page.evaluate(() => window.__snakeProbe.report()))));
   for (const page of pages) await page.evaluate(() => window.__snakeProbe.stop());
   if (!report.clients.every(c => ['pending_settlement', 'settled'].includes(c.terminal))) throw new Error('all_twelve_finite_outcomes_required');
   let verified;
