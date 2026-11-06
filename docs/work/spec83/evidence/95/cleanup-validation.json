@@ -1,0 +1,30 @@
+{
+  "sourceSnapshot": "cfe7274611f76c604230f7bb654482cdb8a663c3",
+  "immutableReviewBaseline": "7397594a8fcfbec40fad067218653678ead8c799",
+  "result": "PASS",
+  "checks": 1688,
+  "passed": 1688,
+  "currentAssets": 45,
+  "rasterDimensions": 20,
+  "nativeSvgFiles": 16,
+  "sourceChains": 31,
+  "retainedEvidenceFilesByteIdentical": 314,
+  "retiredFiles": 211,
+  "retiredBytes": 43212953,
+  "parsedJsonFiles": 182,
+  "htmlLocalReferences": 201,
+  "markdownLocalReferences": 425,
+  "exactCommittedMarkdownLinks": 97,
+  "assemblyOwnedPendingLinks": [
+    "design/identity/INTEGRATION.md",
+    "docs/work/spec83/issue-95.md",
+    "docs/work/spec83/story-acceptance-95.md"
+  ],
+  "failedChecks": [],
+  "scope": "Direct cleanup/inventory/source/export/link verification only; no browser, timing, test-coverage or whole95 acceptance claim.",
+  "registryExactCommittedLinkCheck": {
+    "result": "PASS",
+    "uniqueArtifacts": 35,
+    "method": "Recursively collect immutable Git URLs from assets.json and verify each revision:path using git cat-file -e"
+  }
+}

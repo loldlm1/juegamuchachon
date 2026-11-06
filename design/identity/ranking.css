@@ -1,5 +1,8 @@
 /* Selected A ranking family. Exact values, population and own result form one read. */
 .ranking-page { padding-top: 1rem; }
+.detail-ranking > h2 { margin-bottom: .75rem; }
+.detail-ranking > p { margin-bottom: 1rem; }
+.ranking-review-fields { margin-top: 1.5rem; padding: 1rem; border: 1px solid var(--color-border); border-radius: var(--radius-control); }
 .specimen-label { border-left: 3px solid var(--color-action); padding-left: .75rem; font-size: .75rem; color: var(--color-muted); }
 .ranking-test-label { margin-left: auto; color: var(--color-muted); font-size: .75rem; }
 .ranking-heading { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; margin: 2rem 0; }

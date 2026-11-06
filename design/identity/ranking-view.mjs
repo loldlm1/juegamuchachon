@@ -6,7 +6,7 @@ export function describeRange(scope) {
   return scope.period === 'history' ? `Todo el historial disponible: ${start} hasta el corte ${localTime(scope.cutoff)}` : `${start} al ${last} · ${scope.period === 'weekly' ? 'Semana desde el lunes' : 'Día de Caracas'}`;
 }
 const meaning = net => net > 0n ? 'Beneficio neto positivo' : net < 0n ? 'Pérdida neta acumulada' : 'Sin beneficio ni pérdida';
-const longNames = ['ArepitaConQuesoYGuasacacaDelÁvila','CachapaConQuesoDeManoYMásQueso','GuayoyoEnLaPlazaDelPueblo','MangoBajitoDesdeElOriente'];
+const longNames = ['ArepitaConQuesoYGuasacacaDelÁvila','BocaditoConCaféDesdeElÁvila','CachapaConQuesoDeManoYMásQueso','DulceDeLecheDesdeElOriente'];
 // Bounded reusable presentation seam: root owns these data attributes, state is one coherent bundle.
 export function renderRanking(root, state, { ownId, longNames: long = false } = {}) {
   const find = name => root.querySelector(`[data-ranking="${name}"]`);
@@ -26,7 +26,7 @@ export function renderRanking(root, state, { ownId, longNames: long = false } = 
   set('cutoff',snapshot ? `Datos hasta ${localTime(snapshot.scope.cutoff)} · Caracas${stale ? ' · Lectura anterior' : ''}` : 'Sin corte completo confirmado');
   find('rows').replaceChildren();
   if (!snapshot) return;
-  const displayName = row => long ? longNames[[...String(row.accountId)].reduce((sum, character) => sum + character.codePointAt(0), 0) % longNames.length] : row.name;
+  const displayName = row => long ? longNames[({ A:0, B:1, C:2, D:3 })[row.accountId]] ?? `${row.name}DesdeLaPlazaDelPueblo` : row.name;
   snapshot.top.forEach(entry => {
     const row = document.createElement('tr'); row.dataset.own = String(entry.accountId === ownId);
     const tied = entry.tied;

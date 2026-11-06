@@ -1,0 +1,42 @@
+{
+  "metric": "V8 function/block ranges, not line/branch coverage",
+  "browserVersion": "156.0.8078.4",
+  "report": [
+    {
+      "url": "http://127.0.0.1:4199/ranking.mjs",
+      "functions": 12,
+      "executedFunctions": 12,
+      "ranges": 14,
+      "executedRanges": 13
+    },
+    {
+      "url": "http://127.0.0.1:4199/ranking-controller.mjs",
+      "functions": 13,
+      "executedFunctions": 11,
+      "ranges": 16,
+      "executedRanges": 13
+    },
+    {
+      "url": "http://127.0.0.1:4199/ranking-fixtures.mjs",
+      "functions": 15,
+      "executedFunctions": 13,
+      "ranges": 36,
+      "executedRanges": 34
+    },
+    {
+      "url": "http://127.0.0.1:4199/ranking-model.mjs",
+      "functions": 28,
+      "executedFunctions": 28,
+      "ranges": 120,
+      "executedRanges": 106
+    },
+    {
+      "url": "http://127.0.0.1:4199/ranking-view.mjs",
+      "functions": 11,
+      "executedFunctions": 11,
+      "ranges": 70,
+      "executedRanges": 67
+    }
+  ],
+  "scope": "Five actual loaded ranking modules in the standalone utility; V8 nested function/block executable ranges, not native line/branch/byte coverage. Full raw instrumentation is temporary in tmp/spec83-95-final/ranking/coverage.json."
+}

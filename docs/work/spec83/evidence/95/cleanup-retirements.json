@@ -1,0 +1,1483 @@
+{
+  "scope": "Historical-only #83 cleanup; original bytes independently matched before retirement",
+  "baseline": "7397594a8fcfbec40fad067218653678ead8c799",
+  "retiredFiles": [
+    {
+      "path": "design/identity/masters/culebreo-head-focused-v1.png",
+      "bytes": 1217715,
+      "sha256": "9c5df3eaa1b768ac4f5cfe379e2f319e1766593dadf74b236d0977ce3af8dda5",
+      "revision": "7bd5c19e764f20cd776d961c61205f072c708513",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/masters/culebreo-head-focused-v1.png"
+    },
+    {
+      "path": "design/identity/masters/culebreo-head-relaxed-v1.png",
+      "bytes": 1211036,
+      "sha256": "d2669214a80b4500007f3bec23e1079fbef40b7cfd81e2bac41bfae9f4962852",
+      "revision": "7bd5c19e764f20cd776d961c61205f072c708513",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/masters/culebreo-head-relaxed-v1.png"
+    },
+    {
+      "path": "design/identity/masters/culebreo-elements.svg",
+      "bytes": 2423,
+      "sha256": "605871f916ac63fef329229253ed3836d7c704e3dd739fd20f97a6358fc439f1",
+      "revision": "7bd5c19e764f20cd776d961c61205f072c708513",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/masters/culebreo-elements.svg"
+    },
+    {
+      "path": "design/identity/exports/culebreo-elements.svg",
+      "bytes": 2423,
+      "sha256": "605871f916ac63fef329229253ed3836d7c704e3dd739fd20f97a6358fc439f1",
+      "revision": "7bd5c19e764f20cd776d961c61205f072c708513",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/exports/culebreo-elements.svg"
+    },
+    {
+      "path": "design/identity/exports/culebreo-head-focused.webp",
+      "bytes": 4592,
+      "sha256": "0259ab3ce50ee345a3e7aea54e46d55e4bca53e8618efe23381e9737308719e8",
+      "revision": "7bd5c19e764f20cd776d961c61205f072c708513",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/exports/culebreo-head-focused.webp"
+    },
+    {
+      "path": "design/identity/exports/culebreo-head-focused-small.webp",
+      "bytes": 2026,
+      "sha256": "dc14f85cc64eee52679b8bf0c3ace4572ff4d4cb53de79c5e0ca348cd8c1b8de",
+      "revision": "7bd5c19e764f20cd776d961c61205f072c708513",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/exports/culebreo-head-focused-small.webp"
+    },
+    {
+      "path": "design/identity/exports/culebreo-head-relaxed.webp",
+      "bytes": 4514,
+      "sha256": "6bd66c6e19cac00d499375efd83a08081b82f37b7b30e3969aa17cfca11d1140",
+      "revision": "7bd5c19e764f20cd776d961c61205f072c708513",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/exports/culebreo-head-relaxed.webp"
+    },
+    {
+      "path": "design/identity/exports/culebreo-head-relaxed-small.webp",
+      "bytes": 1922,
+      "sha256": "9b30808a2394931e4b79b0e8f479920171de5c52595e2d44fa54ba37a3b97021",
+      "revision": "7bd5c19e764f20cd776d961c61205f072c708513",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/exports/culebreo-head-relaxed-small.webp"
+    },
+    {
+      "path": "design/identity/evidence/account/login-error-1280.png",
+      "bytes": 116943,
+      "sha256": "0f302a1f542d93bfdf9a170144bbfa172123ed5e35eb2cdcc5e73683ced59668",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/login-error-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/account/recovery-sent-1280.png",
+      "bytes": 138976,
+      "sha256": "d4e305a5decae9437ffa0bdbc7a75addfe18fced6828a2cc74ed7ed0c8ddad5e",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/recovery-sent-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/account/register-error-1280.png",
+      "bytes": 166092,
+      "sha256": "871458d5680eb9b29c727f6d87b8bad4e286f6a1ee2e9bc8ad316bd5607d619b",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/register-error-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/account/register-errors-1280x800.png",
+      "bytes": 160824,
+      "sha256": "2f11caa3daaf10e5747e9362dd6ba27e356bc5149b7fbcc1b807c5633f5e124b",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/register-errors-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/account/register-errors-320x812.png",
+      "bytes": 134695,
+      "sha256": "6bc446d2734065d06d0178f78e9f01caed2a2095e148a961e8f471064687005b",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/register-errors-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/account/register-errors-375x812.png",
+      "bytes": 133643,
+      "sha256": "059137bcb2c0db341a2f0c7762922abbd7fb7d21411dab852261e647782fcf03",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/register-errors-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/account/register-errors-390x844.png",
+      "bytes": 133555,
+      "sha256": "127de65a75a020baf77b2c7e094ed62707e41bac7a918bae3cad5eec93dc2f0d",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/register-errors-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/account/register-errors-844x390.png",
+      "bytes": 163294,
+      "sha256": "e69ba305feb45119a0dac08e887f094313740f553154a436f3abb0ab68341e5f",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/register-errors-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/account/register-sent-1280.png",
+      "bytes": 162432,
+      "sha256": "fdfc686d7e838d34a9acaf7773ae70597019c05512855f8bac4516e337055701",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/register-sent-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/account/reset-confirmed-1280.png",
+      "bytes": 131425,
+      "sha256": "e221033cf8153c04d5064ab5cfd40eafae6c0d16b00c7fec217e9e6fe681e477",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/reset-confirmed-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/account/reset-expired-1280.png",
+      "bytes": 109927,
+      "sha256": "2b12811d612a1eb8139e319f4434e63247f9e71964b8e58c54beb6716c095cf3",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/reset-expired-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/account/settings-confirm-1280.png",
+      "bytes": 174061,
+      "sha256": "db2deebf3ed9bdb6e52566fa8906ef95bd25e59edad44769f7ce725ed5327b2e",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/settings-confirm-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/account/settings-long-1280x800.png",
+      "bytes": 157374,
+      "sha256": "06242125a264a3d7fe92f2b44f94018fe92fd03ef773787c89229e9299e73fc7",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/settings-long-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/account/settings-long-320x812.png",
+      "bytes": 131534,
+      "sha256": "e53838c3c1576629970f2fbf983edc5eefe84c97d6706f6d976584ce4906210f",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/settings-long-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/account/settings-long-375x812.png",
+      "bytes": 130377,
+      "sha256": "4f0026d9145e4f87095138ede6cbcadd83981ce2e09ec617881a4191b5a5de63",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/settings-long-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/account/settings-long-390x844.png",
+      "bytes": 130139,
+      "sha256": "5dccc17c339cad30a3d09ae346ef817bda2add70f652273cce0fca4e8ab975be",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/settings-long-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/account/settings-long-844x390.png",
+      "bytes": 156937,
+      "sha256": "8fad64dc4a230db651ed68b52aee3136c6071e186498979e0c1f2cd00a763280",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/settings-long-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/account/settings-reauthenticate-1280.png",
+      "bytes": 170783,
+      "sha256": "164697118d3ff5acd7c2a4bf5c75f4995fba3d5e57eba8cceefedecdcfe23e69",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/settings-reauthenticate-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/account/settings-sent-1280.png",
+      "bytes": 171018,
+      "sha256": "7b20a8b130e7124f63e6130b329a8b9cf76203b6bdb40c933143c7ac8e29d56f",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/settings-sent-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/account/terms-1280x800.png",
+      "bytes": 70072,
+      "sha256": "883b589fd84d601651127a70ae6607c4e4501e7803c598d74746c8a72d871d2e",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/terms-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/account/terms-320x812.png",
+      "bytes": 38760,
+      "sha256": "06130dd29ad1fd5949a4419f1f296c2777510853062327252b2c7623532ca89b",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/terms-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/account/terms-375x812.png",
+      "bytes": 42050,
+      "sha256": "eba196279034492850f93adcc79f9ec73d22705b5a8815887261a2f2dbfcb6ed",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/terms-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/account/terms-390x844.png",
+      "bytes": 42831,
+      "sha256": "49147a3e857544d8ebad76d0175a833b3ac3e137846432cc88c3e4708aee048e",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/terms-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/account/terms-844x390.png",
+      "bytes": 43346,
+      "sha256": "b908926036fe854a04180f967800765a8cdd9275f7f31aab36c53a6fb41e1b92",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/terms-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/account/username-invalid-1280.png",
+      "bytes": 120117,
+      "sha256": "d0d655a2f496a08499845595a4718b4d27f59c42984f468ecf8e59d008bf7017",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/username-invalid-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/account/verification-confirmed-1280.png",
+      "bytes": 128058,
+      "sha256": "834c879499712832466b8349fbff0cd8a6490afed980e88a97534a8846c6e5de",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/verification-confirmed-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/account/verification-expired-1280.png",
+      "bytes": 136269,
+      "sha256": "5ce1f49c0cf5e709f7ec022972d987ce1fe3b3fcd9880ccd4670cc11263ce572",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/verification-expired-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/account/verification-sent-1280.png",
+      "bytes": 143864,
+      "sha256": "87363549b5e9808c8cf5f300744c9b01daab7faea44de8c665e396db949211dc",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/verification-sent-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/catalog-1280x800.png",
+      "bytes": 333718,
+      "sha256": "d5e3d0e5da3c066e68edd247efbf5e33c0c7c02466f6530e36f80a1b59e1ad25",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/catalog-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/catalog-320x812.png",
+      "bytes": 147097,
+      "sha256": "5627378defdb45027c6ffef714fbce82aef9e52a7496eac7d2c942a616eecba2",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/catalog-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/catalog-375x812.png",
+      "bytes": 172665,
+      "sha256": "c39df7589cc050ac9ddc950098c474f9fb961e0bb236bd94735e6b45c49a79c5",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/catalog-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/catalog-390x844.png",
+      "bytes": 180229,
+      "sha256": "45f5122ccdf96cbfab94bfff3f3589c031b7293ddd8a63f05754b193845304b3",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/catalog-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/catalog-844x390.png",
+      "bytes": 273477,
+      "sha256": "0f8c62dddd2829363629b9bc4cb81b28eda16ce9bf357e6f88fa3448ad12f2d3",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/catalog-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/chapitas/chapitas-long-1280x800.png",
+      "bytes": 260900,
+      "sha256": "71d6fe4057cf558ff82e2677fe8e3d94f76002b25a4ce855eeebb974816ae956",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/chapitas/chapitas-long-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/chapitas/chapitas-long-320x812.png",
+      "bytes": 251095,
+      "sha256": "40c98f41f6600f5d3cac8b8fbc0df6538b608c5f032287c63b51a089d258deba",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/chapitas/chapitas-long-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/chapitas/chapitas-long-375x812.png",
+      "bytes": 256340,
+      "sha256": "234b3451eac7c55e772fc15acf729bfe484ad36263c91ceb2e8a4e7f7592e453",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/chapitas/chapitas-long-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/chapitas/chapitas-long-390x844.png",
+      "bytes": 255662,
+      "sha256": "6ed1a122c8c3273ff36582f14859ac6cacc179c05aefae41ca10abd792f02675",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/chapitas/chapitas-long-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/chapitas/chapitas-long-844x390.png",
+      "bytes": 265008,
+      "sha256": "feb1fa08faffe3af23676a94f1f5828b24b23e53bb25bf5ff24706b573aad873",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/chapitas/chapitas-long-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/chapitas/empty-wallet-1280.png",
+      "bytes": 191109,
+      "sha256": "8035b48daef527df571d3f02742efe0be80e4eff8e8494b7068cea618366ddb2",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/chapitas/empty-wallet-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/chapitas/recharge-completed-1280.png",
+      "bytes": 280218,
+      "sha256": "96dd966efea119e963691abc9e5aed162607123725573791024173de2eee981c",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/chapitas/recharge-completed-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/chapitas/recharge-failed-1280.png",
+      "bytes": 279096,
+      "sha256": "12a0cf666699ec61f99dc0a71fefcfcc1652a49959b411dd6ffa787a1071f2a6",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/chapitas/recharge-failed-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/chapitas/recharge-pending-1280.png",
+      "bytes": 241520,
+      "sha256": "b9039361e1570bd330aa6dd74e54e8cef1d3969fa40321dec23d54ef67b39795",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/chapitas/recharge-pending-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/chapitas/retained-input-1280.png",
+      "bytes": 217749,
+      "sha256": "541609ac9b03db511d7e533cbc41cc50c3e4d24895daa9829299897c55559a83",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/chapitas/retained-input-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/chapitas/withdrawal-completed-1280.png",
+      "bytes": 279333,
+      "sha256": "5074c15bc19ddaaf3a29fa07fbb8f16dd97453c4f3aae1dc4834dba109200641",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/chapitas/withdrawal-completed-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/chapitas/withdrawal-failed-1280.png",
+      "bytes": 278659,
+      "sha256": "fca0553a184133db6b5775403d4ac01d8737ebe77e7a935efb2f3eb4dc9ec0e9",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/chapitas/withdrawal-failed-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/chapitas/withdrawal-pending-1280.png",
+      "bytes": 244527,
+      "sha256": "27a7991e2f2a2cad90ed8d42cee3908cff7cf5244625e5a866d20bd300fc8170",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/chapitas/withdrawal-pending-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/connecting-1280.png",
+      "bytes": 86052,
+      "sha256": "332fce9b71980a3a2d2e7a5c26e58e97113571de0ba76e0a81e4f735406c5549",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/connecting-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/ended-1280x800.png",
+      "bytes": 142726,
+      "sha256": "c7dda49f127ac4710e0a24f849fc0a1f57e27f5c84c1634a13b8b7853ce121c0",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/ended-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/ended-320x812.png",
+      "bytes": 116158,
+      "sha256": "6e8063411219173eee04b05e89f5ee5ee8909ce88721d2330dde1fbe6d38a0d1",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/ended-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/ended-375x812.png",
+      "bytes": 117701,
+      "sha256": "3da4d7fced1d23e0d6416d0792a69bc7fa41552a7df8a7d07b00f3620ea12379",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/ended-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/ended-390x844.png",
+      "bytes": 117194,
+      "sha256": "bb63796094235adefb682836e13cee57b1e62912294a5c98fe6fae5ebd90d6da",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/ended-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/ended-844x390.png",
+      "bytes": 112286,
+      "sha256": "d3cefb087ae680bbc2bd4c7cdd22f749f13bbe6eaeb77a4bf290ab000e009ae6",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/ended-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/error-1280.png",
+      "bytes": 110332,
+      "sha256": "8d8d9232bf6abe87b35311b8533a2370ee7f89422f0352210e99081162123c3e",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/error-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/menu-1280x800.png",
+      "bytes": 121353,
+      "sha256": "7e81807ada7292a22f4ea9911a12904bd6fb101514a08eb89221d68d1562fa9b",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/menu-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/menu-320x812.png",
+      "bytes": 92446,
+      "sha256": "bff4379f954ac35d88a17d0a5ea2f260b838952da1c9097947695821cc0e0eaa",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/menu-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/menu-375x812.png",
+      "bytes": 93318,
+      "sha256": "569a4f86519d4ee8e522f656da294872dde37e739c154a9e64f1d2bbe3109ac6",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/menu-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/menu-390x844.png",
+      "bytes": 95947,
+      "sha256": "09e7473a7479077b4e7f63f290266eccdc03714e25785ebeb53d61b267cad74b",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/menu-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/menu-844x390.png",
+      "bytes": 90030,
+      "sha256": "7c2702648cc2b52393284a31628646e43acbad26f977dc4824643bee09303cfd",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/menu-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/protected-long-1280x800.png",
+      "bytes": 163950,
+      "sha256": "1f059fd370cb17e4088a99baf60db9dbb55e5ce8a4a8a40e0849ace79c778e0d",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/protected-long-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/protected-long-320x812.png",
+      "bytes": 121344,
+      "sha256": "da624a0d5da507d195632e4e97dddddc8ed51e6908ff8a3aee1f9c2ac2bbd07f",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/protected-long-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/protected-long-375x812.png",
+      "bytes": 124997,
+      "sha256": "321c570389e61bb0a7f14ca26448dd804a573d474ccfb7c2d4387abb942ae0fe",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/protected-long-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/protected-long-390x844.png",
+      "bytes": 127180,
+      "sha256": "53d48ea131678b9a3f101964931f8e9930e81f30e5306f5dd5c4bb33fdfbe1b2",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/protected-long-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/protected-long-844x390.png",
+      "bytes": 118009,
+      "sha256": "6aa7183c65548d6852579d4ddbb73bf7998b84a26e2e82964a70176a824482ce",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/protected-long-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/reconnecting-1280.png",
+      "bytes": 122338,
+      "sha256": "606dcde463a060cd784e4abf4666ff0af3b458b37c0f6009acf6a3f819889057",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/reconnecting-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/competition/result-transition-1280.png",
+      "bytes": 174845,
+      "sha256": "8179e6e644fd5ff0e73b23d91e2e58881acdad6886dffaead72ef2f974ee528c",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/competition/result-transition-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/catalog-long-1280x800.png",
+      "bytes": 916761,
+      "sha256": "b54d9371ce52517913837a3c6d8d6ed651a59ef7da5229f54dd682a63a7f143a",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/catalog-long-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/catalog-long-320x812.png",
+      "bytes": 347223,
+      "sha256": "4c9ae84247558ebd8ca9d748bf78b7404fbb514d1b961a064c6af8fc6f1b9059",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/catalog-long-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/catalog-long-375x812.png",
+      "bytes": 426411,
+      "sha256": "dbf953e15e103280ea4cd8e833aa8504edaea6fe9435d68540771a90bf6ace03",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/catalog-long-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/catalog-long-390x844.png",
+      "bytes": 446088,
+      "sha256": "21f619189f4b2b25d8ed52cfb09a9bba76639497ee67a0b654fd652fc5adbf59",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/catalog-long-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/catalog-long-844x390.png",
+      "bytes": 597139,
+      "sha256": "7fdf24fec6d75399de48e6a81abbc294ea3202f826ca34944b6337b14b9ac8d2",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/catalog-long-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/corredera-card-1280x800.png",
+      "bytes": 245587,
+      "sha256": "51c6bfd9c069ee261efabe73b510fd5d7374db40cbf8ab5ea361fa1f9a477357",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/corredera-card-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/corredera-card-320x812.png",
+      "bytes": 87653,
+      "sha256": "d0c0d06993aaa041c7905f49b9647dcd643b4cfbb20ff90118f329d2bea92587",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/corredera-card-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/corredera-card-375x812.png",
+      "bytes": 111038,
+      "sha256": "5ddf79eaa6ac69691f6364a1a4d3aab3c53dbff2aaf59c1d8603c6160a887e77",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/corredera-card-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/corredera-card-390x844.png",
+      "bytes": 116175,
+      "sha256": "7d724937218cfd44ea16935467a62fe85fbf03d487784cb76282d8f1350b0113",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/corredera-card-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/corredera-card-844x390.png",
+      "bytes": 124862,
+      "sha256": "5085fc62cf4229c4f789ea6fe9456f5264c6ffd891f8a3e92ee74aae8e73b829",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/corredera-card-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/corredera-detail-1280x800.png",
+      "bytes": 306731,
+      "sha256": "2c539b63f068d3072e86c56fe5d1290285c55c0a6d628fbb242755740e395109",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/corredera-detail-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/corredera-detail-320x812.png",
+      "bytes": 120850,
+      "sha256": "bada391b02ddb403aaa34c1f986dc45cafdcd90d5d1292ab4e5537c916ec5e6f",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/corredera-detail-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/corredera-detail-375x812.png",
+      "bytes": 143740,
+      "sha256": "186c93f8e38c70bc3086e9d83b4c9aff09f231ea70c8739f9e19729ead4ab9e0",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/corredera-detail-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/corredera-detail-390x844.png",
+      "bytes": 152005,
+      "sha256": "7e97de647f903ae57bd324e526102c99166459ed652e5456c168df099db9858d",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/corredera-detail-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/corredera-detail-844x390.png",
+      "bytes": 184186,
+      "sha256": "13343bb0b566fef00acfee87a481f3a0a27ac8a460efd3f799ca089d7fc08295",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/corredera-detail-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/corredera-long-1280x800.png",
+      "bytes": 331195,
+      "sha256": "82a4a556cf5cd4a43ad308506225a136548a69a4897e46deafc4b9ba5dbdff31",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/corredera-long-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/corredera-long-320x812.png",
+      "bytes": 144426,
+      "sha256": "e1e29fb2aaeb92debbbcff30a94f62f561ec13927cd2a7901f21fdd796fc05c0",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/corredera-long-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/corredera-long-375x812.png",
+      "bytes": 169125,
+      "sha256": "aec25a2dc9b4c3bb582aa9a5f057606cb5b7eac572b0ea92808cb29823ad192e",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/corredera-long-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/corredera-long-390x844.png",
+      "bytes": 175849,
+      "sha256": "a33587c06b58ce856b9bc9097f1557be017a11a26c243b9c17f3c4d7ad469cae",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/corredera-long-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/corredera-long-844x390.png",
+      "bytes": 211110,
+      "sha256": "6925fe91a708d11c329491fe9f9f3ce28a497fdb5cdeac012b321c38fc374cd5",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/corredera-long-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/future-catalog-proof-1280x800.png",
+      "bytes": 1650991,
+      "sha256": "1839f91519eb82e8e80bd44c567ce05db6f18651b793d814ea204e99b8de9461",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/future-catalog-proof-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/pinta-la-zona-card-1280x800.png",
+      "bytes": 296810,
+      "sha256": "61ce93894183dab2fe36cf2b1feaf219d7a7a3ac0b8f4901ae3a59afbe2e33b4",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/pinta-la-zona-card-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/pinta-la-zona-card-320x812.png",
+      "bytes": 97824,
+      "sha256": "92c1da3b35eb660d1f0dee806268d9e0387f0cfd039b7e4736b94730ec56ef84",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/pinta-la-zona-card-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/pinta-la-zona-card-375x812.png",
+      "bytes": 126810,
+      "sha256": "7eb36a850abbae06c6b976fd29fe5bcadad1ae8fa0c60642d1cb55bb2373b785",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/pinta-la-zona-card-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/pinta-la-zona-card-390x844.png",
+      "bytes": 135191,
+      "sha256": "5f88de7f23104b29014ee77991e56a092e84836a136319eea2c4411127ed3899",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/pinta-la-zona-card-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/pinta-la-zona-card-844x390.png",
+      "bytes": 152313,
+      "sha256": "87e9ea86bb49724bb67e52b38a8c5b9b69878986e5f161dfb16291a7465b4ce8",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/pinta-la-zona-card-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/pinta-la-zona-detail-1280x800.png",
+      "bytes": 363857,
+      "sha256": "8463c479f1f5de0920950ff47300fa7b00496c495915fee3a9327d92df851803",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/pinta-la-zona-detail-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/pinta-la-zona-detail-320x812.png",
+      "bytes": 130424,
+      "sha256": "a18ead6dcb0f996b8733058f6a16e0785b468b27a2133c35f86f2bfa03f3d44a",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/pinta-la-zona-detail-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/pinta-la-zona-detail-375x812.png",
+      "bytes": 161327,
+      "sha256": "9ca91044ddb92cc925d697dc2d010ac8667d7e17ec0f6fad47316bc610438641",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/pinta-la-zona-detail-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/pinta-la-zona-detail-390x844.png",
+      "bytes": 170100,
+      "sha256": "bb591175c6f55b02b47220b81284c2fd671642b119c55b6bc2e0341dc4dce74e",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/pinta-la-zona-detail-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/pinta-la-zona-detail-844x390.png",
+      "bytes": 206559,
+      "sha256": "70ff368c0ba31213707e77e0123debd96259514a829ff57b098262d994771c90",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/pinta-la-zona-detail-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/pinta-la-zona-long-1280x800.png",
+      "bytes": 389595,
+      "sha256": "447d22c2c7abffb89f7da20cb9fde5dc283c3ead33841af3a704a3b12aaf36f4",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/pinta-la-zona-long-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/pinta-la-zona-long-320x812.png",
+      "bytes": 152549,
+      "sha256": "28fabcc7d302f799e08ad7d05baa275df7b3f25636dfd3f99db6fca163280cc5",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/pinta-la-zona-long-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/pinta-la-zona-long-375x812.png",
+      "bytes": 186206,
+      "sha256": "c193e4ce4d501df973cffeb279e5294b4e65f9bb5624e7aeeeae9f2b5c57861c",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/pinta-la-zona-long-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/pinta-la-zona-long-390x844.png",
+      "bytes": 193158,
+      "sha256": "579db11d4138ee1d0661fe55a19cd5beec3ca4f745164af6af4714133b514a1e",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/pinta-la-zona-long-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/issue-72/pinta-la-zona-long-844x390.png",
+      "bytes": 231674,
+      "sha256": "3de453294e8ffff23083af4096f721072a2a74dcf864222e440e733ef5e4c00b",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/issue-72/pinta-la-zona-long-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/long-unverified-1280x800.png",
+      "bytes": 388833,
+      "sha256": "a4035ff553e1c101eef24c2760f3c9a5355b78c3adf1d652250b8f6b80c974f0",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/long-unverified-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/long-unverified-320x812.png",
+      "bytes": 172482,
+      "sha256": "3d7916bba45a5dd2776545ef920f0651850453b7a1ce894391781e6e19986c22",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/long-unverified-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/long-unverified-375x812.png",
+      "bytes": 199938,
+      "sha256": "7606f05d1f9501246fda2ee4d9abbead8a29f9665893b6d4f2fe675a1e5c7330",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/long-unverified-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/long-unverified-390x844.png",
+      "bytes": 206070,
+      "sha256": "d6f06911aefb2e0259329b38071a1df5e4c3055f7f0b45bedffcd4b37bbfb839",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/long-unverified-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/long-unverified-844x390.png",
+      "bytes": 329446,
+      "sha256": "e88652deaf28b5f8e401c1f4bc3551ad4e64d7213aeb5651a7cc897cc03b8e0b",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/long-unverified-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/permission-1280x800.png",
+      "bytes": 201819,
+      "sha256": "c4fe979f1eae53286135b26e5cc0139068838a6da78e047683a78934d8feda01",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/permission-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/permission-320x812.png",
+      "bytes": 76450,
+      "sha256": "b71ece8c7d0653b168d4ed467cb12568366a67f622ac27cd3fa2141c6155ed28",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/permission-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/permission-375x812.png",
+      "bytes": 77108,
+      "sha256": "e9845016f02a0d101e57ec7473d48dc63d241e3d6549f6104d5c31bb105c3c87",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/permission-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/permission-390x844.png",
+      "bytes": 75808,
+      "sha256": "ec89eefed241b12344b87b5cb1428faa7dafef8a945442cf78ef23ac69182538",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/permission-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/permission-844x390.png",
+      "bytes": 221039,
+      "sha256": "33d16aa2a550b9210dbc182ae6b86663b82e2e7aeb832336fa968713e16a7604",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/permission-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/art-proof-1280.png",
+      "bytes": 389761,
+      "sha256": "5a47b743ba857795a8a2490546e60bc7eac7c830aa9e44280f6a3c697da4ab36",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/art-proof-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/completed-1280x800.png",
+      "bytes": 241529,
+      "sha256": "63cb57449759f79e3d0031285df66a13903a2f1dd5922170a92ff2f94a0388ca",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/completed-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/completed-320x812.png",
+      "bytes": 188183,
+      "sha256": "be1f7211cdc6df705e8763eadac7cc421ed846f1137a15261019e9ff516563d3",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/completed-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/completed-375x812.png",
+      "bytes": 191175,
+      "sha256": "623f359eec278d104461201cb55ba6262a147cd285afb7f87c4f2f0bc1ba6a1f",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/completed-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/completed-390x844.png",
+      "bytes": 197935,
+      "sha256": "fbf2c345f60e3726f54c6d0f610e7db987a5f9b17100aa3eb94b31dbce7a75dc",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/completed-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/completed-844x390.png",
+      "bytes": 212134,
+      "sha256": "119fecdd1c55aa98206a4d15eb1a8afe81182da45de1ab3c4ab3006c2148a7be",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/completed-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/crowded-1280x800.png",
+      "bytes": 412582,
+      "sha256": "4d208cd8837bfb8c9452c12b76cf982ab2dda86ba4f696c163b99b1c55ce41a6",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/crowded-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/crowded-320x812.png",
+      "bytes": 267896,
+      "sha256": "f36d20193c44049bafcc05a572e8e6a4fef13b23ed1a8edecf26a2d560418ce0",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/crowded-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/crowded-375x812.png",
+      "bytes": 284636,
+      "sha256": "cd607ff345d77de56a651f31cbbe2fd4aca84530e67df0a8c851d71a60e4f925",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/crowded-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/crowded-390x844.png",
+      "bytes": 292904,
+      "sha256": "48f731c086636ccf75a8b02a67afee0b444dfe24830a6921853d4170850383c7",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/crowded-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/crowded-844x390.png",
+      "bytes": 299072,
+      "sha256": "81aec06c371fb92729eb3a679a6b7c0f53d251c8c76afb1e43aee6d96c4e07b4",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/crowded-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/error-1280.png",
+      "bytes": 225120,
+      "sha256": "84bba36b8eefd3adee03a9b877a2aa7139248b8762a9146af4208179243e908c",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/error-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/instructions-1280x800.png",
+      "bytes": 212411,
+      "sha256": "4004de2089300409da918e24a3ad3f74f356392fa3c9ad238ad6335ae12b6c7f",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/instructions-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/instructions-320x812.png",
+      "bytes": 148869,
+      "sha256": "df2296e02cfabeed41715cb57b13cf553e7c6a59f48fd1f30b24352e63298cf7",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/instructions-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/instructions-375x812.png",
+      "bytes": 147918,
+      "sha256": "d981c0805ef9f4041da4edc75c8ec621cb5c65bfb9983e459b04896172ab8069",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/instructions-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/instructions-390x844.png",
+      "bytes": 154438,
+      "sha256": "ebf428542801bfe9a87eeee3a76656bf70ec0a99c48ab4745684d0ccdf18dcc6",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/instructions-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/instructions-844x390.png",
+      "bytes": 178896,
+      "sha256": "02eb8c00be0085249b324223206b98bb016a53aeefbe6eb10e62bc482450d457",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/instructions-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/menu-1280.png",
+      "bytes": 195538,
+      "sha256": "a8d27dfad4c8477776ec39d1a77c63ffa4461f7e5a57e9b5ca68207d64ff553d",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/menu-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/protected-1280x800.png",
+      "bytes": 419738,
+      "sha256": "22e074d17f98e3c03894d60f6703f0e35e7fb514950519d7850bc82e9e403788",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/protected-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/protected-320x812.png",
+      "bytes": 274425,
+      "sha256": "201ec557d2fc39a4d2a9c878594ba929fa407d2b57c76e60f3b62e677cb31d6d",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/protected-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/protected-375x812.png",
+      "bytes": 290152,
+      "sha256": "3c89afd18a872a1904ecbd973b3be37a3a7955ec3b186a5cfcea4299c1c8f4af",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/protected-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/protected-390x844.png",
+      "bytes": 297969,
+      "sha256": "944abed69194546a1ec00bb4051cb2aaff49885537015c01d513a057e80436db",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/protected-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/protected-844x390.png",
+      "bytes": 304035,
+      "sha256": "cc2133c7f0b968affb528f3ececf9841cc62f273eab3546bec0f85c38d4f50b9",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/protected-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/reset-1280.png",
+      "bytes": 254959,
+      "sha256": "33c57dc36aacadfcb93e20ec509a20488ca1a7e785d24986c463ee8bfd02960e",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/reset-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/practice/sparse-1280.png",
+      "bytes": 231056,
+      "sha256": "4a85bed7dc94277607ff499b54184da1ce01ad8a2dbb7648d58a6bedbac874da",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/practice/sparse-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/profile-long-320x812.png",
+      "bytes": 38799,
+      "sha256": "04dfc57fcb3ffba255832ed5dd149a353559268e55632d5a3683149695fa1d7b",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/profile-long-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/render-lab/crowded-cached.png",
+      "bytes": 222077,
+      "sha256": "325ea3e804645c34a607a5b3419db0668d8640362728f2a2cd8d6272f971aa9f",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/render-lab/crowded-cached.png"
+    },
+    {
+      "path": "design/identity/evidence/render-lab/crowded-direct.png",
+      "bytes": 212695,
+      "sha256": "9fb61d1f3e0fc576d2e08fdadc25ce501a88e045d1edded8ac23ba597ee8c04d",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/render-lab/crowded-direct.png"
+    },
+    {
+      "path": "design/identity/evidence/render-lab/crowded-geometry.png",
+      "bytes": 145713,
+      "sha256": "bd1c391e906c108f8ddd83ea0ca65914d043bec1f850ba4bb738d28b0c8d54cf",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/render-lab/crowded-geometry.png"
+    },
+    {
+      "path": "design/identity/evidence/render-lab/interrupted-desktop.png",
+      "bytes": 292402,
+      "sha256": "ff33701f61a2be8e6b0d5bece94fd749bd966395601abc185c0a99184a39164b",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/render-lab/interrupted-desktop.png"
+    },
+    {
+      "path": "design/identity/evidence/render-lab/lab-1280x800.png",
+      "bytes": 303678,
+      "sha256": "4b027da5a944bb88fa621978361ac8a105e9187b1e63eaa79960c87bc0e7e324",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/render-lab/lab-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/render-lab/lab-320x640.png",
+      "bytes": 230636,
+      "sha256": "c676fa766b7f916a1ace0e76c8e1135cd043aef74d0e323737ec0147d8e191f2",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/render-lab/lab-320x640.png"
+    },
+    {
+      "path": "design/identity/evidence/render-lab/lab-375x667.png",
+      "bytes": 226181,
+      "sha256": "28b13c6fb2756d374436fb47f436e6feb5686c39ca797fb2ecf5fba5ad3f6bfc",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/render-lab/lab-375x667.png"
+    },
+    {
+      "path": "design/identity/evidence/render-lab/lab-390x844.png",
+      "bytes": 227238,
+      "sha256": "08978729998a5f3e98571e2f37493f6f18016aa98518aa6ca728ec6735e0b536",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/render-lab/lab-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/render-lab/lab-844x390.png",
+      "bytes": 283987,
+      "sha256": "eca6e787909f54cc00e326c3d2d8bae6960861fe0332f7d72f3a705503a6d8c8",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/render-lab/lab-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/render-lab/sparse-cached.png",
+      "bytes": 85988,
+      "sha256": "e328b63df21a5b172cb7f5f785eb59032848ef14c3028ff96ff8c1b84a85ab10",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/render-lab/sparse-cached.png"
+    },
+    {
+      "path": "design/identity/evidence/render-lab/sparse-direct.png",
+      "bytes": 83708,
+      "sha256": "176f7919c004c38cfd678c04dd13267b6fb7729ed936720ddc3da6cafa494672",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/render-lab/sparse-direct.png"
+    },
+    {
+      "path": "design/identity/evidence/render-lab/sparse-geometry.png",
+      "bytes": 67394,
+      "sha256": "8164e7e4983dcad3af19c27b6d5089d152ba96ed323132a5bbe3a02dd4ad0af8",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/render-lab/sparse-geometry.png"
+    },
+    {
+      "path": "design/identity/evidence/results/ranking-empty-1280.png",
+      "bytes": 147927,
+      "sha256": "0dbd2eba9798d3b59977c1c242ccf26e78652d694951d99c2f73e82aa66cf73a",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/results/ranking-empty-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/results/ranking-long-1280x800.png",
+      "bytes": 232353,
+      "sha256": "aeabf85f8f9af6087aa9209811fa822fb64db97a9c322d32343358423923ae87",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/results/ranking-long-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/results/ranking-long-320x812.png",
+      "bytes": 218583,
+      "sha256": "82ef0e7a86a8a42c9d653b26d231594eb07d314502cfa39c6361283652ac2a64",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/results/ranking-long-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/results/ranking-long-375x812.png",
+      "bytes": 222581,
+      "sha256": "90d2a39b6ad26e26a0fb1db28b60cb8c7f7b91e66662423be0374565bba51973",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/results/ranking-long-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/results/ranking-long-390x844.png",
+      "bytes": 220527,
+      "sha256": "c12d793d768e9821ba2b96ff8d94ae4903b306b674eaeaf786a5e9a8a9e8326f",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/results/ranking-long-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/results/ranking-long-844x390.png",
+      "bytes": 229418,
+      "sha256": "a546e08dd5c8591b47c25e5f747aa50a66a1762655dfbccb0aedc7f45b4302f9",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/results/ranking-long-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/results/ranking-weekly-1280.png",
+      "bytes": 153932,
+      "sha256": "6d5511a3e882ec6039ac2c5057fc5078e54e24c58b1a0d76f848b03e3d6a240c",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/results/ranking-weekly-1280.png"
+    },
+    {
+      "path": "design/identity/evidence/results/receipt-partial-390x844.png",
+      "bytes": 174228,
+      "sha256": "4671889fe6702b21e30e58b47c712f639e117bf6c24efffe6f39658f2367eebe",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/results/receipt-partial-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/results/receipt-pending-390x844.png",
+      "bytes": 135135,
+      "sha256": "88946f0819b130d61dc37de7eacf4ffb7740e12d21eed7ad7de5463358dddd5f",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/results/receipt-pending-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/results/receipt-refund-390x844.png",
+      "bytes": 133872,
+      "sha256": "b283af818418af364afb2de2f620f475e8ffe0f6315dd76f225a40f103032d81",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/results/receipt-refund-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/results/receipt-review-390x844.png",
+      "bytes": 131541,
+      "sha256": "0c7596cab395190c8b7459bdfa98d6abba033fe8998368bafcf789e6782a53c6",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/results/receipt-review-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/results/receipt-settled-390x844.png",
+      "bytes": 173745,
+      "sha256": "bb3c930af96ebdeb0c3ee0c32f73a6e84b10472d2d8e4071b057dc4e1f0db8d2",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/results/receipt-settled-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/results/receipt-zero-390x844.png",
+      "bytes": 161985,
+      "sha256": "f3d8f7a2bafb8558a64f83804b1d2739abce817189905b6ba83c4f505c9242e9",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/results/receipt-zero-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/results/results-long-1280x800.png",
+      "bytes": 262725,
+      "sha256": "effb070603a23f9d26529b26601ec18c61f931503e2fae6a1f3ed0717c2160bd",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/results/results-long-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/results/results-long-320x812.png",
+      "bytes": 238805,
+      "sha256": "b39002872df37b96c18dc00082a0fc2aad4110681bee121fec7992d6cb6edceb",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/results/results-long-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/results/results-long-375x812.png",
+      "bytes": 240522,
+      "sha256": "809896a5f6f73a502de9f26e5dd1da072fc89929570d9f550ee38fa7b937f989",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/results/results-long-375x812.png"
+    },
+    {
+      "path": "design/identity/evidence/results/results-long-390x844.png",
+      "bytes": 238267,
+      "sha256": "144a307cfc2ce8ae8f72ddcf058b0158c7cc479412b4d6200e3b8e37535dc724",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/results/results-long-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/results/results-long-844x390.png",
+      "bytes": 259553,
+      "sha256": "4a6b9102899f63b92aa117159eff59f345543a9b5a3d21f2dd99d3c93a95d66c",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/results/results-long-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/before-1280x800.png",
+      "bytes": 237115,
+      "sha256": "d5fb5dc75063c9261994c453f8e084e5a0a79c617cd807fcf8dbcf3fb9c349d2",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/before-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/before-320x812.png",
+      "bytes": 179271,
+      "sha256": "c55973dcca54cd96c64612a2ea38d562f54133177fa0e14c6564f5308eec0b2e",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/before-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/before-390x844.png",
+      "bytes": 172316,
+      "sha256": "18951c6af9d1cd4fa0271d32ba36b159d85c37de634d0fed229a9b9b76c3b2a8",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/before-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/before-844x390.png",
+      "bytes": 236153,
+      "sha256": "d6de5875edb0b5b78774a1f8e6a1cd5cdd5aab946b53a5bcd58959cde1ccea9b",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/before-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/cancelled-1280x800.png",
+      "bytes": 184438,
+      "sha256": "984bc41aee3ec781b1b80bbb3753d4e158756bf99b4a10c664f337024dafe72f",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/cancelled-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/cancelled-320x812.png",
+      "bytes": 130429,
+      "sha256": "792e9f1f09936c88ebf38060dd734facf1f317b44e69173183bd74993a64d68d",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/cancelled-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/cancelled-390x844.png",
+      "bytes": 127094,
+      "sha256": "fb7afe0c5e1a716b5769bfe26b4b0a0a62f3315efc87463f934a5fa93b37f442",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/cancelled-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/cancelled-844x390.png",
+      "bytes": 172712,
+      "sha256": "a7ce5f1e16688fcf5714fa192a6b9ca613963392fe57a9dc199c7f30f651b2fc",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/cancelled-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/countdown-1280x800.png",
+      "bytes": 200676,
+      "sha256": "05a7f7fdf85fe71f0cd429f8674bda787844dbea4cddaebb2c86deb121967653",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/countdown-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/countdown-320x812.png",
+      "bytes": 147498,
+      "sha256": "1a946f4ed5c1b01e76533a0c368518b84f40f1118e8159918bb163a5c8e60ca5",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/countdown-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/countdown-390x844.png",
+      "bytes": 145720,
+      "sha256": "5512d904a8e078e51d7d3088c4930355cc169facc14aa9ea7e10e851e5b413a8",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/countdown-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/countdown-844x390.png",
+      "bytes": 186199,
+      "sha256": "44c245c913a6361ba9eb7a1e5a1fb41fb8a085b901157ff240e8e012b8fb1197",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/countdown-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/list-1280x800.png",
+      "bytes": 182558,
+      "sha256": "eee5aa397fdabfb368430f45778cda073d8733b9367827c83a63a3372ccd25f4",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/list-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/list-320x812.png",
+      "bytes": 151834,
+      "sha256": "e4d573e4847b1e5007f18c6e8584e6f6407eda90f21a267d75309f444c243118",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/list-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/list-390x844.png",
+      "bytes": 150381,
+      "sha256": "e56e6b179aacebf3d557e01fa129b9bbb744fdb441491a14e3b516c380d2d011",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/list-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/list-844x390.png",
+      "bytes": 188563,
+      "sha256": "7c30b8a3c3107f28196269f7acc7cb8605f610098c48b64d8313f0e53a06827c",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/list-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/normal-list-1280x800.png",
+      "bytes": 136765,
+      "sha256": "dc98267049abdbca2e2aaaf94fa7155e417e146651754a5a8e7b82190310d62a",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/normal-list-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/normal-list-320x812.png",
+      "bytes": 103806,
+      "sha256": "c300ec53e5ed42ebfdba58dca075cccca9009b63718ec59e228e9e2f6746b6e8",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/normal-list-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/normal-list-390x844.png",
+      "bytes": 101669,
+      "sha256": "86c31a61d7f14ee1e1aabf1227a4956ffe4d4e559340fcb5932cd8ebfe41a7e7",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/normal-list-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/normal-list-844x390.png",
+      "bytes": 142879,
+      "sha256": "6a438d1b412fe688b9d181037385d94afbdd053f559380398d1b75c1b05b4fdf",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/normal-list-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/started-1280x800.png",
+      "bytes": 198273,
+      "sha256": "01e99973c5dab1523547c6e28cba6a98e1a7c51ecd3ef029d8c78ca4f6b42c13",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/started-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/started-320x812.png",
+      "bytes": 143398,
+      "sha256": "42d4dbcc5faf6c6bfe98903e12c30f5c04de663229aa4fd614faad07f0490f56",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/started-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/started-390x844.png",
+      "bytes": 140815,
+      "sha256": "ffa5ce209f83f2158d802ea96a341678bd6271fef84b1d408b0b8af25746a6c8",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/started-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms/started-844x390.png",
+      "bytes": 184704,
+      "sha256": "fa8ffe9d1db28f1ec9c28808e04cabdac2f134c470b4a4ef0bdd9cffcf510a7e",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms/started-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms-review/rules-and-payout-1280x800.png",
+      "bytes": 354608,
+      "sha256": "66807541559c156f94bb38a141dbc3e0749b983d73dab763210653bdd3d92f72",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms-review/rules-and-payout-1280x800.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms-review/rules-and-payout-320x812.png",
+      "bytes": 280921,
+      "sha256": "15d2d9a3dd258b6aa27b67c1d21b88b75588ea0629baf61b40f9b256174797d7",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms-review/rules-and-payout-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms-review/rules-and-payout-390x844.png",
+      "bytes": 266325,
+      "sha256": "a6302dadcf1adc7476b2746b37adf3b36dd785771f336fbd199119227dcd1ea1",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms-review/rules-and-payout-390x844.png"
+    },
+    {
+      "path": "design/identity/evidence/rooms-review/rules-and-payout-844x390.png",
+      "bytes": 373475,
+      "sha256": "baf604e871f12c57150027bbc4415c337d9fd6a418b25e53b3560e0be9eba9e2",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/rooms-review/rules-and-payout-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/utility-review/account-register-errors-320x812.png",
+      "bytes": 141251,
+      "sha256": "93a55a685921330e5485912124a5e6a7b813882ce61f7fe3d09f830ebae6f05f",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/utility-review/account-register-errors-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/utility-review/account-settings-long-320x812.png",
+      "bytes": 138636,
+      "sha256": "6892dbf6378e7fef63aca4e7cca283e790d50be3e4b19576aa0e55cfaa1fbb6c",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/utility-review/account-settings-long-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/utility-review/account-terms-844x390.png",
+      "bytes": 43170,
+      "sha256": "f8d561c3e4d6e756d94ae2aa3a32e809b9fa9f5fa92073234c208089dd623cbe",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/utility-review/account-terms-844x390.png"
+    },
+    {
+      "path": "design/identity/evidence/utility-review/chapitas-chapitas-long-320x812.png",
+      "bytes": 251095,
+      "sha256": "40c98f41f6600f5d3cac8b8fbc0df6538b608c5f032287c63b51a089d258deba",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/utility-review/chapitas-chapitas-long-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/utility-review/results-ranking-long-320x812.png",
+      "bytes": 226170,
+      "sha256": "b5465ce3ca281a27947a073d99ddf9191ac85f42bc31eb5e1eabc888d43378c3",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/utility-review/results-ranking-long-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/utility-review/results-results-long-320x812.png",
+      "bytes": 249556,
+      "sha256": "ac9a57c1eadbc39da7670f622d386b70deb2a2249785f41da0c0c875a6830e5f",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/utility-review/results-results-long-320x812.png"
+    },
+    {
+      "path": "design/identity/evidence/account/red-server.log",
+      "bytes": 956,
+      "sha256": "bcef8637b4e7187ecfa7594d1f507752f3a737597480572b352cd10d71682cff",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/red-server.log"
+    },
+    {
+      "path": "design/identity/evidence/account/final-server.log",
+      "bytes": 36808,
+      "sha256": "0df113d5c5956897a354759f7faf959d9e9be262fb78563f3c7b1a90dcac994b",
+      "revision": "7397594a8fcfbec40fad067218653678ead8c799",
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/evidence/account/final-server.log"
+    }
+  ]
+}

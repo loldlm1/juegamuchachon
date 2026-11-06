@@ -1,39 +1,63 @@
 # Canonical Spanish copy inventory
 
-Status: the initial catalog copy retains its exact #65 approval on 2026-11-05. The assembled local Spanish copy, artwork and mockups were subsequently owner accepted as the initial frontend design **0.1.0** on the same date; physical/full-target and art-performance acceptance remain pending. Agent documentation is English; all player-facing proposed text is Spanish. Source pointers below refer to the unchanged application at the original review baseline `5dd1a6a0cfeb3efeb1784bfbbf9417a3796f0d00`. This record proposes later integration wording; it does not change application labels or routes. [ADR 0008](../../docs/adr/0008-registration-verification-and-consent.md) remains authoritative for verification and one terms acceptance.
+Current **design 0.2.0 candidate**, A · Ilustración viva. Player/reviewer text is Spanish; agent documentation is English. Use mature, direct invitations and explicit synthetic notices. [Owner delegation](../../docs/work/spec83/owner-direction.md) permits agent review of revised work; [current assembly evidence](../../docs/work/spec83/issue-95.md) records actual acceptance. [INTEGRATION.md](INTEGRATION.md) routes each family to its inspected source revision, field/action meaning and later validation. Source references within a family retain that family's recorded revision; this inventory changes no application labels, routes or domain contract.
 
-The following first table preserves the **historical0.1 catalog** editorial decisions; exact [initial source](https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/index.html) retains the accepted punctuation. Current0.2 catalog wording is below.
+[Historical 0.1 copy and its original source mapping](https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/COPY.md), including initial diminutives, stays historical. [ADR0008](../../docs/adr/0008-registration-verification-and-consent.md) governs verification and one terms acceptance. Per-asset approval, local design review and pending physical/art-performance evidence are distinct.
 
-| ID / context | Current source / current text | Historical0.1 catalog wording | Preserved meaning |
+## #86 — maintained selected catalog and expanded information
+
+| Context | Current proposed Spanish | Meaning / source |
+| --- | --- | --- |
+| Invitation | “Tu próxima jugada.” / “Entra a la arena. Encuentra tu espacio.” | Mature skill-focused discovery; game and direct actions lead. |
+| Main actions | “Ver salas para jugar” / “Practicar” / “Ver juego” | Inspect room conditions before reservation; signed-in solo practice permits unverified email; fuller information is separate. |
+| Game description | “Recoge comida, encuentra tu espacio y decide cuándo usar el impulso.” | Existing food/earned-mass boost; no reward/ability promise. |
+| Artwork | “Vista previa de juego” / “Escena local de muestra. No es una partida en directo.” | Synthetic noninteractive local scene, never observed players. |
+| Motion | “Pausar vista previa” / “Reanudar vista previa” / “Usar imagen fija” / “Animación desactivada” | Deliberate choice survives view and visibility changes. Reduced motion defaults static. |
+| Failure | “No pudimos mostrar la vista previa. La imagen fija y las acciones siguen disponibles.” / “Reintentar vista previa” | “Preparando vista previa” / “Vista previa no disponible” are disabled controls while loading/failed. Loading/drawing failure leaves truthful actions and fallback; no match or financial implication. |
+| Expanded information | “Práctica a tu ritmo” / “Competencia por salas” / “Cada impulso cuenta” | Current sign-in/confirmation, saved conditions, earned-mass cost and protection meanings; see the source-backed [handoff](catalog-preview.md). |
+| Ranking | “Ranking de Culebreo” / “Ver ranking de Culebreo” | The actual #92 ranking/read lifecycle is shared with expanded Culebreo information by #95, with complete counts and the same synthetic account own result. No backend query is introduced. |
+
+Historical 0.1 labels are preserved as history, not guidance to reintroduce diminutives. The current welcome/description long fixture stresses natural wrapping without inventing parameters.
+
+
+## #85 — current Práctica and game-art meaning
+
+| ID / context | Current source / meaning | Proposed wording | Preserved meaning |
 | --- | --- | --- | --- |
-| catalog.title | `lib/juegamuchachon_web/controllers/page_html/home.html.heex:5`: “Catálogo de juegos” | “¿A qué jugamos?” | A catalog invitation, with games directly below it. |
-| catalog.welcome | Same file, line 6: “Descubre nuestros juegos y sus modalidades.” | “Una partidita, un buen reto y ganas de pasarla bien.” | A brief warm welcome, not a claim about supported modes or unlimited games. |
-| catalog.support | Same file, lines 67–70: technical candidate/arena paragraphs | “Muévete con maña, recoge comida y encuentra tu espacio en la arena.” | Brief game discovery copy; detailed room/release conditions are not removed from their future destination. |
-| game.identity | Same file, lines 64–70: current Serpientes candidate display | “Culebreo” | Selected display concept in this package only; no runtime identifier, release or route rename. |
-| catalog.open | No corresponding separate information action; existing cards directly launch a mode | “Ver juego” | Opens local game information, does not enter a match. |
-| game.competition | Same file, lines 72–76: “Entrar a competición” | “Ver salas para jugar” | Starts room selection. Player must review its conditions before entering; no immediate match or prize promised. |
-| game.competition.help | `lib/juegamuchachon_web/live/rooms_live.ex:268`: choose a room and review conditions | “Elige una sala y revisa sus condiciones antes de entrar.” | Preserves the room/conditions boundary. No invented entry value, duration, payout or player count in catalog copy. |
-| game.practice | `lib/juegamuchachon_web/controllers/page_html/home.html.heex:78`: Práctica mode | “A practicar” | Browser-local solo practice, not competitive admission. |
-| game.practice.help | Same file, line 70; `components/game_components.ex:117`: local bots, no entry/prizes/balance changes; `router.ex:110–115` and `page_controller.ex:43–50`: sign-in required | “A tu ritmo” with local-bot explanation and sign-in boundary | Signed-in practice needs no email confirmation and has no entrada/prizes/balance/ranking effects. Anonymous visitors may browse, then sign in to practice. This specimen does not implement a game. |
-| account.signed-out | `lib/juegamuchachon_web/components/layouts.ex:38`: “Iniciar sesión” | “Entrar” | Account access label. Practice requires sign-in; competition and room access require confirmed email. No real login or automatic account action occurs. |
-| account.signed-in | Same file, signed-in navigation | Synthetic player name, with accessible “Perfil de …” | Compact navigation may ellipsize; full name is accessible and visibly wraps in profile information. No real profile, balance or logout is performed. |
-| account.unverified | `lib/juegamuchachon_web/controllers/page_html/home.html.heex:12`: “Puedes explorar y practicar. Verifica tu correo para competir y usar saldo.” | “Confirma tu correo para competir. Mientras tanto, puedes explorar y practicar.” | Browsing/practice remain available to an unverified signed-in player; confirmation needed for room access, competition and financial actions. No resend mail is sent from the catalog. |
-| account.permission | `lib/juegamuchachon_web/controllers/page_controller.ex:67`: “Verifica tu correo antes de competir.” and `router.ex:90–96`: confirmed room access | “Confirma tu correo para competir y ver salas” | Does not silently verify, log in, expire verification or add an adult declaration. |
-| catalog.future | `lib/juegamuchachon_web/controllers/page_html/home.html.heex:92`: “Estamos preparando este juego. Aún no está disponible.” | “En proyecto” + “Aún no disponible” | Corredera/Pinta la Zona are future unavailable concepts; no release date or playable mechanics promised. |
-| catalog.unavailable | Same file, lines 58–62 and 82: modes closed for new access | “No disponible por ahora” | Clear temporary unavailability, both mode actions disabled in this fixture; no fake reconnect/reservation rule implied. |
-| catalog.empty | No corresponding visible empty catalog specimen | “Todavía no hay juegos por aquí” / “Ver todos los juegos” | Explains synthetic empty content and gives an immediate local recovery action. |
-| catalog.error | No corresponding visible catalog error specimen | “No pudimos mostrar los juegos” / “Volver a intentar” | Explicit synthetic error, recoverable inside the bundle without network or external effects. |
-| catalog.loading | No corresponding visible fixed loading specimen | “Buscando tu próxima partida…” / “Mostrar catálogo” | Explicit fixed synthetic loading example; does not imply an active network request. |
-| catalog.partial | No corresponding catalog feedback specimen | “Puedes explorar Culebreo. Las próximas propuestas siguen en proyecto.” | Available game and future unavailable concepts coexist without promising implementation. |
-| catalog.success | No corresponding catalog recovery specimen | “Listo, ya puedes volver a explorar los juegos.” | Local fixture recovery only, no account/game/financial success implied. |
-| catalog.long | Existing long candidate description, lines 67–70 | “Una partidita para estirar los reflejos” plus extended synthetic descriptive text | Stress specimen, no gameplay parameter or reward promise. |
-| catalog.return | No separate current game-information navigation | “Volver a juegos” / “Volver al juego” | Stable return action from detail/dialog. |
+| practice.invite | `page_html/home.html.heex:78`, signed-in practice route | “Practicar” → “Explorar práctica” in the review dialog | Sign-in required; email confirmation not required. Sample link is local, no real session. |
+| practice.instructions | `components/game_components.ex` practice instructions; ADR0004 | “Agárrale el truco” / “A solas con un bot, en tu navegador.” | Browser-local solo practice, no competitive room or human opponent implied. |
+| practice.no-effects | Same component and glossary Práctica | “Sin entrada, premios ni cambios en tus chapitas o ranking.” | No admission, balance, reward or ranking operation. |
+| practice.points | `games/snake.ex` natural food value1; glossary puntuación | “Recoge comida natural: cada una suma un punto de masa ganada. Crecer aumenta tu cuerpo.” | Points/earned mass are not chapitas or prizes. No invented exact length formula. |
+| practice.collision-food | `games/snake_comeback.ex` collision food derived from lost earned mass | “Comida de colisión · valor indicado” / diamond with exact number | Collision food is distinct from natural food and represents mass, not a monetary pickup. |
+| practice.boost | `games/snake.ex:325–345` prepaid earned-mass boost | “Mantén Impulso … consume masa ganada, nunca chapitas.” | Current acceleration cost consumes earned score/mass; no free collectible power. |
+| practice.protection | `games/snake_comeback.ex` temporary protection; `snake.ex:199–201` suppresses boost | “Reaparición protegida: no hay impulso durante la protección.” | Current temporary return state, not a purchasable/collectible shield. No new duration or collision behavior. |
+| practice.controls | `assets/js/snake/preferences.ts`, `controls.ts` | Mouse/left-right arrows; Space or main mouse button for Impulso; touch joystick and held Impulso; “Lado de la palanca” / “Altura de Impulso” | Existing control arrangements. Sample buttons show feedback only; no simulation or stored preferences. |
+| practice.menu | Existing practice controls/menu | “Tu rato de práctica” / “Volver a la escena” / “Empezar de cero” | A local practice menu, without implying competitive pause semantics. |
+| practice.completed | Existing practice local terminal flow | “¡Buena vuelta!” / “248 puntos” / “Tus chapitas y tu ranking siguen igual.” | Synthetic nonmonetary result; no premio or balance credit. |
+| practice.reset | Existing local restart action | “Volver a practicar” / “Empezamos de cero.” | Reset local practice presentation, no new partida/entrada. |
+| practice.error | Existing bounded local practice failure seam | “La práctica tropezó” / “Volver a intentar” | Clear local error and restart; no account/balance operations claimed. |
+| practice.access | `router.ex:110–115`, `page_controller.ex:43–50`; ADR0008 | “Entra para practicar” / “Tu correo puede seguir sin confirmar.” | Signed out must sign in; unverified signed-in practice allowed. No mail or auth operation in the mockup. |
+| practice.density | Art-only extension, no application copy change | “Lámina de arte concurrida; no representa la capacidad ni cambia Práctica a solas con un bot.” |12-participant stress specimen does not create multiplayer practice or new capacity. |
+| practice.future | Original neon board pictured imán/rayo/corona | “Ideas de la referencia · a futuro” / “No son objetos disponibles.” | Concepts only, no powers/mechanics/skin ownership. |
 
-The initial0.1 catalog at the exact link above is the source for that historical punctuation; the maintained main catalog now uses the0.2 wording below. This table records the traceable editorial decision; the family sections below record the delivered context/current/proposed/meaning decisions. Their actual local pages are linked from the reviewer index and included in the accepted design 0.1.0 baseline; physical-target and art-performance acceptance remain separate.
+| Surface/state | Current Spanish copy / meaning |
+| --- | --- |
+| Current character | “Las cabezas y el cuerpo comparten nuca recta, brillo contenido y acabado azul, cian y violeta.” Shared center/heading; decorative widths never become contact. |
+| Natural/collision | “Natural · +1”; “Colisión · valor indicado”. Exact12/5 labels in sparse plate; mass never chapitas. |
+| Paid availability | “Tramo pagado con masa”; “Sin masa ni crédito”; “Perfil sin impulso”. The displayed1/250ms is this inspected profile example, never a global cost. |
+| Held but unpaid | “Sin masa pagada ni crédito disponible: pulsar no activa la estela.” |
+| Profile disabled | “Este perfil no permite impulso. Pulsar no activa la estela.” |
+| Protected | “Reaparición protegida: no hay impulso durante la protección. Señal de muestra.” |
+| Bounded controls | “Muestra fija: los controles enseñan señales, sin mover una serpiente ni sumar puntos.” Current keyboard/pointer/touch instructions remain explicit. |
+| Access/local meaning | Sign in to practice; unverified accounts allowed; solo+bot, local, no entrada/prize/balance/ranking effect. |
+| Future sheet | “No están disponibles.” Original magnet/bolt/crown/possible stellar finish, no pickups, powers, ownership, buying or complete inventory. |
+
+New raster/vector candidates were reviewed by the coordinating agent under owner delegation; this wording does not claim direct owner approval or application/performance acceptance.
+
 
 ## #87 — rooms, conditions and named lobby
 
-Current selected A proposals are rendered in [rooms.html](rooms.html), using synthetic public names and chapitas only. [#87 evidence](../../docs/work/spec83/issue-87.md) supersedes the current #67 composition; its exact [historical accepted source](https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/rooms.html) remains identifiable. The existing source is the meaning reference, not an instruction to alter its behavior.
+Current selected A proposals are rendered in [rooms.html](rooms.html), using synthetic public names and chapitas only. [#87 evidence](../../docs/work/spec83/issue-87.md) supersedes the historical #67 composition; its exact [historical accepted source](https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/rooms.html) remains identifiable. The existing source is the meaning reference, not an instruction to alter its behavior.
 
 | Context | Current source / meaning | Proposed Spanish | Preserved boundary |
 | --- | --- | --- | --- |
@@ -59,47 +83,10 @@ Current selected A proposals are rendered in [rooms.html](rooms.html), using syn
 
 Exact prize examples use the existing adaptive schedule at entrada100 and commission 15%: two players 120/50 plus 30 commission; three 121/86/48 plus 45; four 122/98/75/45 plus 60. Empty places never fund prizes. Tie and net-benefit explanations retain existing meaning. Account gating in the catalog stays in effect: confirmed example accounts reach room review; signed-out/unverified examples retain the truthful access dialog and browsing/Práctica access rules.
 
-## #66 — Práctica/game-art copy
-
-| ID / context | Current source / meaning | Proposed wording | Preserved meaning |
-| --- | --- | --- | --- |
-| practice.invite | `page_html/home.html.heex:78`, signed-in practice route | “A practicar” → “Explorar práctica” in the review dialog | Sign-in required; email confirmation not required. Sample link is local, no real session. |
-| practice.instructions | `components/game_components.ex` practice instructions; ADR0004 | “Agárrale el truco” / “A solas con un bot, en tu navegador.” | Browser-local solo practice, no competitive room or human opponent implied. |
-| practice.no-effects | Same component and glossary Práctica | “Sin entrada, premios ni cambios en tus chapitas o ranking.” | No admission, balance, reward or ranking operation. |
-| practice.points | `games/snake.ex` natural food value1; glossary puntuación | “Recoge comida natural: cada una suma un punto de masa ganada. Crecer aumenta tu cuerpo.” | Points/earned mass are not chapitas or prizes. No invented exact length formula. |
-| practice.collision-food | `games/snake_comeback.ex` collision food derived from lost earned mass | “Comida de colisión · valor indicado” / diamond with exact number | Collision food is distinct from natural food and represents mass, not a monetary pickup. |
-| practice.boost | `games/snake.ex:325–345` prepaid earned-mass boost | “Mantén Impulso … consume masa ganada, nunca chapitas.” | Current acceleration cost consumes earned score/mass; no free collectible power. |
-| practice.protection | `games/snake_comeback.ex` temporary protection; `snake.ex:199–201` suppresses boost | “Reaparición protegida: no hay impulso durante la protección.” | Current temporary return state, not a purchasable/collectible shield. No new duration or collision behavior. |
-| practice.controls | `assets/js/snake/preferences.ts`, `controls.ts` | Mouse/left-right arrows; Space or main mouse button for Impulso; touch joystick and held Impulso; “Lado de la palanca” / “Altura de Impulso” | Existing control arrangements. Sample buttons show feedback only; no simulation or stored preferences. |
-| practice.menu | Existing practice controls/menu | “Tu rato de práctica” / “Volver a la escena” / “Empezar de cero” | A local practice menu, without implying competitive pause semantics. |
-| practice.completed | Existing practice local terminal flow | “¡Buena vuelta!” / “248 puntos” / “Tus chapitas y tu ranking siguen igual.” | Synthetic nonmonetary result; no premio or balance credit. |
-| practice.reset | Existing local restart action | “Volver a practicar” / “Empezamos de cero.” | Reset local practice presentation, no new partida/entrada. |
-| practice.error | Existing bounded local practice failure seam | “La práctica tropezó” / “Volver a intentar” | Clear local error and restart; no account/balance operations claimed. |
-| practice.access | `router.ex:110–115`, `page_controller.ex:43–50`; ADR0008 | “Entra para practicar” / “Tu correo puede seguir sin confirmar.” | Signed out must sign in; unverified signed-in practice allowed. No mail or auth operation in the mockup. |
-| practice.density | Art-only extension, no application copy change | “Lámina de arte concurrida; no representa la capacidad ni cambia Práctica a solas con un bot.” |12-participant stress specimen does not create multiplayer practice or new capacity. |
-| practice.future | Original neon board pictured imán/rayo/corona | “Ideas de la referencia · a futuro” / “No son objetos disponibles.” | Concepts only, no powers/mechanics/skin ownership. |
-
-## #93 — current future-game concepts
-
-The original #72 meanings are retained in the revised A static family; its [exact0.1 source](https://github.com/loldlm1/juegamuchachon/blob/37b79f005547bb4852176cfb1f9a0a2ffeb03d07/design/identity/COPY.md#ticket-72--future-game-concepts) and approval remain historical. Current cover/title review is delegated agent review; these player-facing labels establish no availability or mechanics.
-
-| ID / context | Current source / text | Proposed wording | Preserved meaning |
-| --- | --- | --- | --- |
-| future.corredera.summary | #65 provisional named card: “La próxima carrera todavía se está cocinando.” | “Una propuesta con ganas de carrera. Todavía estamos dándole forma.” | Obstacle-race proposal only; no playable release, course, movement or ability promised. |
-| future.pinta.summary | #65 provisional named card: “Una nueva forma de dejar tu huella. Más adelante.” | “Una propuesta para darle color al encuentro. Por ahora, sigue en proyecto.” | Territory-capture proposal only; no map, tools or mechanics promised. |
-| future.open | #65 had disabled unavailable cards only | “Ver propuesta” / accessible “Ver propuesta de Corredera” or “Ver propuesta de Pinta la Zona” | Opens concept information locally, never starts/queues/signs up for a game. |
-| future.status | #65 “En proyecto” and “Aún no disponible” | Same card status; detail: “Aún no disponible. Esta propuesta todavía se está preparando.” | Unavailability persists across account, catalog and route states. Icon plus text avoids color-only meaning. |
-| future.art.failure | Native illustration/title delivery error, not a game load or service outage | “No pudimos cargar esta ilustración. La propuesta sigue en proyecto.” plus native text heading if title art fails | Status, proposal name and Culebreo navigation remain available; no simulated game or operation. |
-| future.art.help | No final future-art context in #65 | “Esta es una ilustración de la propuesta. Los detalles del juego quedan por definir.” | Cover characters and shapes are conceptual identity, not approved gameplay/avatar/map choices. |
-| future.next | No future concept destination in #65 | “Mientras esta idea toma forma, puedes conocer Culebreo y sus opciones.” / “Ver Culebreo” | Existing available game information is the warm next step; does not start play or reserve an entrada. |
-| future.next.unavailable | Synthetic catalog-unavailable fixture | “Culebreo tampoco está disponible por ahora. Puedes conocerlo y volver más adelante.” | Does not claim playability when the current fixture says no games are available. |
-| future.long | Reviewer-only text stress, no current application counterpart | “La estamos pensando con calma; por ahora puedes conocer su ilustración y volver a los juegos disponibles.” after the genre-specific proposal sentence | Longer wrapping stress without added rules, date, capacity or reward. |
-
-Exact titles/accents remain **Juegamuchachón**, **Corredera** and **Pinta la Zona**. These expressions do not rename runtime identifiers/releases or change either proposal's mechanics. The full exact copy is in the local HTML/JavaScript specimen; the table records meaning and editorial traceability.
 
 ## #88 — selected A competition, connection and end transition
 
-Current [competition.html](competition.html) uses fixed synthetic moments and the ONE current kit. The original #68 [copy/source](https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/COPY.md#68--competition-connection-and-end-transition) and [evidence](../../docs/work/spec64/issue-68.md) retain their historical design0.1 scope. Exact inspected revisions, fields/units/freshness, support/deltas and later scenarios are in [the handoff](competition-integration.md).
+Current [competition.html](competition.html) uses fixed synthetic moments and the ONE current kit. The original #68 [copy/source](https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/COPY.md#68--competition-connection-and-end-transition) and [evidence](../../docs/work/spec64/issue-68.md) retain their historical design 0.1 scope. Exact inspected revisions, fields/units/freshness, support/deltas and later scenarios are in [the handoff](competition-integration.md).
 
 | Key | Existing source / current meaning | Visible copy | Preserved meaning |
 | --- | --- | --- | --- |
@@ -116,17 +103,6 @@ Current [competition.html](competition.html) uses fixed synthetic moments and th
 | competition.dismiss | Native dialog context | Escape / “Volver a la escena” | Dismiss only the panel, return menu focus and preserve state/last snapshot. No reset/retry/settlement through Escape. |
 | competition.crowded | Separate reviewer-only art plate | “REVISIÓN DE ARTE · FUERA DE LA PARTIDA” / “No modifica la partida de 2 participantes” |12 figures/70natural/10collision is composition stress only, no new capacity, roster member or admission. |
 
-## #73 / #94 — reviewer-only rendering copy
-
-| Context | Wording | Preserved boundary |
-| --- | --- | --- |
-| Entry | “Abrir laboratorio de dibujo” / “REVISIÓN LOCAL · SOLO ARTE” | Reviewer tool outside player controls; no playable game. |
-| Baseline | “Geometría actual aproximada · detalle reducido” | Approximation with lower detail, never unchanged whole-game or quality-equivalent baseline. |
-| Matched pair | “Arte actual · trazos repetidos” / “Arte actual · detalle en caché” | Same visual source/detail; cache filtering can differ at edges. |
-| Actions | “Ejecutar comparación” / “Detener y conservar” / “Guardar resultados JSON” | Explicit local sampling, bounded buffer and intentional export. No automatic gameplay or telemetry. |
-| Metrics | “CPU”, “Intervalo rAF”, “Dibujos/s” with on-page definitions | CPU call duration and callback cadence, not finished GPU presentation or network/input latency. |
-| Current sources | “Protocolo actual, vista previa y evidencia” / “Revisar vista previa real en catálogo y detalle” | Current measurement guide and actual movable SVG; separate Canvas submission versus preview callback/GPU costs. |
-| Targets | “Dispositivos pendientes” | Physical SM-T725 Chrome and unidentified phone require their own observations. |
 
 ## #89 — current result receipt and long-form reading
 
@@ -148,6 +124,8 @@ Rendered sources: [results.html](results.html), [ranking.html](ranking.html) and
 | Long-form | Shared data/type pattern; explanatory source/glossary text | “Leer las cuentas con calma” / “Leer el ranking con calma” | Readable explanations, no new terms policy or acceptance checkbox. ADR0008 single registration consent retained. |
 
 Exact punctuation lives in the maintained sources. [#89 evidence](../../docs/work/spec83/issue-89.md) and [source handoff](results-integration.md) supersede the receipt presentation; [#69 evidence](../../docs/work/spec64/issue-69.md) retains original exact fixture arithmetic/history. “Ver Culebreo”, rooms and the Culebreo ranking are real local destinations. No new asset, financial policy or direct owner approval is claimed.
+
+
 ## #90 — selected A account access, confirmation and recovery
 
 Current [account.html](account.html) is the calm selected A revision under [owner delegation](../../docs/work/spec83/owner-direction.md). [ADR 0008](../../docs/adr/0008-registration-verification-and-consent.md) and the unchanged source govern policy; the [source-backed handoff](account-integration.md) distinguishes support, required bindings and later validation. [#90 evidence](../../docs/work/spec83/issue-90.md) records current checks. [#70 evidence](../../docs/work/spec64/issue-70.md) remains historical. All outcomes identify the local sample; no account or mail event occurs.
@@ -174,6 +152,8 @@ Current [account.html](account.html) is the calm selected A revision under [owne
 | Email-change expiry | `settings.ex:115–143`, `UserToken:11,133–149` | “El enlace de cambio de correo es inválido, caducó o ya fue usado. Dura 7 días. Conservas tu correo actual.” | Distinct from password-reset expiry and verified-address expiry. A deliberate new request is available. |
 | Connected next steps | Registration redirect/login flash and existing practice/confirmed routes | “Iniciar sesión con contraseña” / “Ver cuenta de muestra” / “Explorar práctica de muestra” / “Confirmar correo para competir” | Retain entered fictitious identifier between forms, never copy a password or place inputs in URLs. Fixture links grant no session or mailbox proof. |
 | Error/process | Changesets/disable-with labels | “Revisa los campos indicados para continuar” / “Creando cuenta…” / “Solicitando…” | Visible ! plus text, associated field errors and retained input. Submitting is a fixed sample, not an active request/timer. |
+
+
 ## #91 — current chapitas and activity
 
 Current [chapitas.html](chapitas.html) and [source contract](chapitas-integration.md) preserve #71's finance meanings in the selected-A utility. [Exact historical #71 source](https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/chapitas.html) retains its original approval; no direct owner approval of this unseen revision is claimed.
@@ -198,29 +178,6 @@ Current [chapitas.html](chapitas.html) and [source contract](chapitas-integratio
 
 Verified settings still reach confirmed chapitas, unverified settings/access reach the verification specimen and signed-out access reaches login. Reviewer outcomes remain outside ordinary player choices.
 
-## #74 — assembled navigation and reviewer copy
-
-| Context | Previous local context | Proposed Spanish | Preserved meaning |
-| --- | --- | --- | --- |
-| Signed-out practice/rooms gate | Truthful explanation with only return/close | “Explorar acceso” | Opens the actual local login specimen; no automatic login, practice or competitive access. |
-| Unverified rooms gate | Confirmation explanation with only return | “Confirmar correo” | Opens the actual unverified confirmation specimen; no verification, mail or room admission. Unverified Práctica stays available. |
-| Direct practice gate | Catalog return only | “Explorar acceso” plus “Volver al juego” | Sign-in next step without enabling the sample scene or requiring email confirmation for practice. |
-| Reviewer entry | Per-family reviewer controls | “Revisar paquete visual” / “Una mirada al paquete completo” | Reviewer-only index for six journeys, three shared masters, proofs and lab. No player feature or operation. |
-| Review status | Separate ticket acceptance records | “Qué está aprobado y qué falta revisar” | Preserves exact #65/#66 approvals and records assembled design 0.1.0 acceptance, including #72 and later local compositions; art-performance and unavailable/unspecified physical-target acceptance remain pending. |
-
-Financial pending/review states are real domain meanings illustrated with synthetic data, not unfinished implementation destinations. Consultation never confirms settlement or repeats an operation. Exact reviewer paragraphs live in [review.html](review.html); current source meanings and earlier editorial evidence above remain applicable.
-
-## Ticket #84 — selected seed copy
-
-The [main selected-A catalog](index.html) supplies the current0.2.0 catalog copy; the former seed now routes there. The owner chose Ilustración viva at PR #96/head `7f1cc5b` (source `803aebe`); see [selection evidence](../../docs/work/spec83/selection-84.md). The accepted 0.1.0 inventory above retains its scope.
-
-| Meaning | Selected Spanish | Boundary |
-| --- | --- | --- |
-| Returning-player hierarchy | “Tu próxima jugada.” / “Entra a la arena. Lee el espacio. Juega con intención.” | Catalog/game choice; no instant-play or profit promise. |
-| Direct actions | “Ver salas” / “Practicar” / secondary “Ver juego” | Existing sign-in/confirmation gates and real local specimen destinations; conditions before reservation. |
-| Current effects/food | “Impulso: consume masa ganada, nunca chapitas.” / “Reaparición protegida: no hay impulso durante la protección.” / exact collision-food 12/5 | Presentation fixture, no pickups, score mutation or gameplay simulation. |
-| Reviewer status | “A · Ilustración viva elegida por el propietario.” / reviewed source identifiers / expanded work still in review | Records the actual choice; no unseen refinement or final package acceptance. |
-| Old B link | “El tratamiento B · Formas claras se retiró tras la elección del propietario. Este enlace muestra A · Ilustración viva.” | Presentation fallback only; no rejected renderer or new account permission. |
 
 ## #92 — complete Culebreo ranking and read lifecycle
 
@@ -236,36 +193,52 @@ The [main selected-A catalog](index.html) supplies the current0.2.0 catalog copy
 | Correction | “Una partida liquidada más tarde o una corrección puede cambiar un período anterior” | Finish date remains authoritative; reading cannot settle, refund or award money. |
 | Units | “Chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje. No son Bs reales.” | Exact signed hundredths; premio already reflects commission. No conversion or new financial policy. |
 
-## Ticket 85 · selected-A Culebreo practice and concepts
 
-Owned by #85. Current [practice](practice.html), [joined proof/concepts](culebreo-kit.html) and [source contract](culebreo-kit.md) supersede the old separate-head/flat-body description for this family; earlier acceptance history remains unchanged.
+## #93 — current future-game concepts
 
-| Surface/state | Current Spanish copy / meaning |
-| --- | --- |
-| Current character | “Las cabezas y el cuerpo comparten nuca recta, brillo contenido y acabado azul, cian y violeta.” Shared center/heading; decorative widths never become contact. |
-| Natural/collision | “Natural · +1”; “Colisión · valor indicado”. Exact12/5 labels in sparse plate; mass never chapitas. |
-| Paid availability | “Tramo pagado con masa”; “Sin masa ni crédito”; “Perfil sin impulso”. The displayed1/250ms is this inspected profile example, never a global cost. |
-| Held but unpaid | “Sin masa pagada ni crédito disponible: pulsar no activa la estela.” |
-| Profile disabled | “Este perfil no permite impulso. Pulsar no activa la estela.” |
-| Protected | “Reaparición protegida: no hay impulso durante la protección. Señal de muestra.” |
-| Bounded controls | “Muestra fija: los controles enseñan señales, sin mover una serpiente ni sumar puntos.” Current keyboard/pointer/touch instructions remain explicit. |
-| Access/local meaning | Sign in to practice; unverified accounts allowed; solo+bot, local, no entrada/prize/balance/ranking effect. |
-| Future sheet | “No están disponibles.” Original magnet/bolt/crown/possible stellar finish, no pickups, powers, ownership, buying or complete inventory. |
+The original #72 meanings are retained in the revised A static family; its [exact0.1 source](https://github.com/loldlm1/juegamuchachon/blob/37b79f005547bb4852176cfb1f9a0a2ffeb03d07/design/identity/COPY.md#ticket-72--future-game-concepts) and approval remain historical. Current cover/title review is delegated agent review; these player-facing labels establish no availability or mechanics.
 
-New raster/vector candidates were reviewed by the coordinating agent under owner delegation; this wording does not claim direct owner approval or application/performance acceptance.
+| ID / context | Current source / text | Proposed wording | Preserved meaning |
+| --- | --- | --- | --- |
+| future.corredera.summary | #65 provisional named card: “La próxima carrera todavía se está cocinando.” | “Una propuesta con ganas de carrera. Todavía estamos dándole forma.” | Obstacle-race proposal only; no playable release, course, movement or ability promised. |
+| future.pinta.summary | #65 provisional named card: “Una nueva forma de dejar tu huella. Más adelante.” | “Una propuesta para darle color al encuentro. Por ahora, sigue en proyecto.” | Territory-capture proposal only; no map, tools or mechanics promised. |
+| future.open | #65 had disabled unavailable cards only | “Ver propuesta” / accessible “Ver propuesta de Corredera” or “Ver propuesta de Pinta la Zona” | Opens concept information locally, never starts/queues/signs up for a game. |
+| future.status | #65 “En proyecto” and “Aún no disponible” | Same card status; detail: “Aún no disponible. Esta propuesta todavía se está preparando.” | Unavailability persists across account, catalog and route states. Icon plus text avoids color-only meaning. |
+| future.art.failure | Native illustration/title delivery error, not a game load or service outage | “No pudimos cargar esta ilustración. La propuesta sigue en proyecto.” plus native text heading if title art fails | Status, proposal name and Culebreo navigation remain available; no simulated game or operation. |
+| future.art.help | No final future-art context in #65 | “Esta es una ilustración de la propuesta. Los detalles del juego quedan por definir.” | Cover characters and shapes are conceptual identity, not approved gameplay/avatar/map choices. |
+| future.next | No future concept destination in #65 | “Mientras esta idea toma forma, puedes conocer Culebreo y sus opciones.” / “Ver Culebreo” | Existing available game information is the warm next step; does not start play or reserve an entrada. |
+| future.next.unavailable | Synthetic catalog-unavailable fixture | “Culebreo tampoco está disponible por ahora. Puedes conocerlo y volver más adelante.” | Does not claim playability when the current fixture says no games are available. |
+| future.long | Reviewer-only text stress, no current application counterpart | “La estamos pensando con calma; por ahora puedes conocer su ilustración y volver a los juegos disponibles.” after the genre-specific proposal sentence | Longer wrapping stress without added rules, date, capacity or reward. |
+
+Exact titles/accents remain **Juegamuchachón**, **Corredera** and **Pinta la Zona**. These expressions do not rename runtime identifiers/releases or change either proposal's mechanics. The full exact copy is in the local HTML/JavaScript specimen; the table records meaning and editorial traceability.
 
 
-## #86 — maintained selected catalog and expanded information
+## #73 / #94 — reviewer-only rendering copy
 
-| Context | Current proposed Spanish | Meaning / source |
+| Context | Wording | Preserved boundary |
 | --- | --- | --- |
-| Invitation | “Tu próxima jugada.” / “Entra a la arena. Encuentra tu espacio.” | Mature skill-focused discovery; game and direct actions lead. |
-| Main actions | “Ver salas para jugar” / “Practicar” / “Ver juego” | Inspect room conditions before reservation; signed-in solo practice permits unverified email; fuller information is separate. |
-| Game description | “Recoge comida, encuentra tu espacio y decide cuándo usar el impulso.” | Existing food/earned-mass boost; no reward/ability promise. |
-| Artwork | “Vista previa de juego” / “Escena local de muestra. No es una partida en directo.” | Synthetic noninteractive local scene, never observed players. |
-| Motion | “Pausar vista previa” / “Reanudar vista previa” / “Usar imagen fija” / “Animación desactivada” | Deliberate choice survives view and visibility changes. Reduced motion defaults static. |
-| Failure | “No pudimos mostrar la vista previa. La imagen fija y las acciones siguen disponibles.” / “Reintentar vista previa” | “Preparando vista previa” / “Vista previa no disponible” are disabled controls while loading/failed. Loading/drawing failure leaves truthful actions and fallback; no match or financial implication. |
-| Expanded information | “Práctica a tu ritmo” / “Competencia por salas” / “Cada impulso cuenta” | Current sign-in/confirmation, saved conditions, earned-mass cost and protection meanings; see the source-backed [handoff](catalog-preview.md). |
-| Ranking | “Ranking de Culebreo” / “Ver ranking de Culebreo” | Real local selected-game ranking destination; #95 embeds the completed #92 read/view into this section. No synthetic numbers are added here. |
+| Entry | “Abrir laboratorio de dibujo” / “REVISIÓN LOCAL · SOLO ARTE” | Reviewer tool outside player controls; no playable game. |
+| Baseline | “Geometría actual aproximada · detalle reducido” | Approximation with lower detail, never unchanged whole-game or quality-equivalent baseline. |
+| Matched pair | “Arte actual · trazos repetidos” / “Arte actual · detalle en caché” | Same visual source/detail; cache filtering can differ at edges. |
+| Actions | “Ejecutar comparación” / “Detener y conservar” / “Guardar resultados JSON” | Explicit local sampling, bounded buffer and intentional export. No automatic gameplay or telemetry. |
+| Metrics | “CPU”, “Intervalo rAF”, “Dibujos/s” with on-page definitions | CPU call duration and callback cadence, not finished GPU presentation or network/input latency. |
+| Current sources | “Protocolo actual, vista previa y evidencia” / “Revisar vista previa real en catálogo y detalle” | Current measurement guide and actual movable SVG; separate Canvas submission versus preview callback/GPU costs. |
+| Targets | “Dispositivos pendientes” | Physical SM-T725 Chrome and unidentified phone require their own observations. |
 
-Historical0.1 labels are preserved as history, not guidance to reintroduce diminutives. The current welcome/description long fixture stresses natural wrapping without inventing parameters.
+
+## #95 — assembled navigation and reviewer copy
+
+| Context | Previous local context | Proposed Spanish | Preserved meaning |
+| --- | --- | --- | --- |
+| Signed-out practice/rooms gate | Truthful explanation with only return/close | “Explorar acceso” | Opens the actual local login specimen; no automatic login, practice or competitive access. |
+| Unverified rooms gate | Confirmation explanation with only return | “Confirmar correo” | Opens the actual unverified confirmation specimen; no verification, mail or room admission. Unverified Práctica stays available. |
+| Direct practice gate | Catalog return only | “Explorar acceso” plus “Volver al juego” | Sign-in next step without enabling the sample scene or requiring email confirmation for practice. |
+| Reviewer entry | Per-family reviewer controls | “Revisar paquete visual” / “Una mirada al paquete completo” | Reviewer-only index for six journeys, three shared masters, proofs and lab. No player feature or operation. |
+| Review status | Separate ticket acceptance records | “Qué está aprobado y qué falta revisar” | States selected A, agent review under explicit owner delegation and exact historical 0.1 approval; physical targets and Opera/art-performance judgment remain pending. |
+
+Financial pending/review states are real domain meanings illustrated with synthetic data, not unfinished implementation destinations. Consultation never confirms settlement or repeats an operation. Exact reviewer paragraphs live in [review.html](review.html); current source meanings and earlier editorial evidence above remain applicable.
+
+
+## Compatibility and selection history
+
+The [former treatment route](treatments/) now opens the maintained catalog. `treatment=clean` explains in Spanish that B · Formas claras was retired after the owner selected A. Missing/unknown treatment opens A without that notice. [Selection evidence](../../docs/work/spec83/selection-84.md) and [historical seed notes](treatments/README.md) retain exact comparison sources. The source selection supplies no unseen-art or target approval.

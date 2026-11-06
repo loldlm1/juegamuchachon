@@ -1,6 +1,6 @@
 # Shared family/state inventory
 
-Current local family/state inventory, originally delivered for specification64 and revised by the specification83 family sections below. All six journeys and the three shared utility masters are bounded synthetic specimens; those sections retain their actual checks and review scope. State values never represent deployed accounts or live game/financial data. The owner accepted the original assembled local artwork, Spanish copy and mockups as the initial frontend design **0.1.0** on 2026-11-05. That historical approval does not preapprove revised #93 artwork, which is agent-reviewed under owner delegation, or establish physical/full-target or art-performance acceptance, an application/game release or deployment.
+Current **design 0.2.0 candidate**, A · Ilustración viva. Six journeys and three utility masters expose bounded synthetic states; they do not represent deployed accounts or live game/financial data. [INTEGRATION.md](INTEGRATION.md) routes to current component/source/field/recovery contracts; [#95 evidence](../../docs/work/spec83/issue-95.md) and [all 140 stories](../../docs/work/spec83/story-acceptance-95.md) record assembled verification and delegated local review. [Historical 0.1 states/approval](https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/STATES.md) remain historical. Physical SM-T725/phone, actual-size/touch and art-performance remain pending; Opera art/preview is revise/pending.
 
 | Family | State / trigger | Visible feedback and safe next action | Current local delivery |
 | --- | --- | --- | --- |
@@ -14,21 +14,55 @@ Current local family/state inventory, originally delivered for specification64 a
 | Catalog/content | Long labels/text, reviewer checkbox | Descriptions/actions wrap. The compact header ellipsizes the synthetic long username with its complete accessible name; profile information visibly displays the full wrapping name. | Implemented. |
 | Catalog/loading | Fixed loading, reviewer selection | Explicit fixed synthetic loading message and “Mostrar catálogo” recovery. No active request, artificial delay or indefinite spinner is implied. | Implemented. |
 | Catalog/success | Return or local recovery | Restored game catalog/detail and clear next action. No real account/game transaction success is shown. | Implemented through navigation/recovery. |
-| Catalog/detail | Open Culebreo and return | Cover/title/short description with separate “Ver salas para jugar” and “A practicar”; dialogs explain truthful next action and preserve account access rules. | Implemented; confirmed room/practice actions and gated account next steps connect actual local specimens. |
+| Catalog/detail | Open Culebreo and return | One shared preview/fallback, description and complete selected-game ranking with separate “Ver salas para jugar” and “Practicar”; dialogs explain truthful next action and preserve account access rules. | Implemented; confirmed room/practice actions and gated account next steps connect actual local specimens. |
 | Catalog/dialog | Open/close/Escape | Native modal, accessible title, visible close/return; focus restoration. | Implemented, browser exercised. |
 | Catalog/motion | Reduced-motion preference | Nonessential decorative animation disabled; no state meaning depends on motion. | Implemented and inspected. |
 | Platform assets | Large/small/light/dark | Same controller master at different sizes; outlined wordmark and compact mark at actual navigation/favicon sizes. | Proof sheet and screenshots. |
-| Culebreo gameplay/Práctica | Instructions, active, finish/reset, existing boost/protection signals | [practice.html](practice.html?account=unverified), detailed #66 states below. | Local checks pass; initial sample owner approved. Fixed scene, no game engine. |
+| Culebreo gameplay/Práctica | Instructions, active, finish/reset, existing boost/protection signals | [practice.html](practice.html?account=unverified), detailed #85 states below. | Local checks pass; revised composition reviewed under delegation. Fixed scene, no game engine. |
 | Rooms/lobby | Selection/conditions, reserve/wait, ready/countdown, rejoin | [rooms.html](rooms.html), detailed #87 states below. | Local checks pass; synthetic actions only. |
-| Competition | Connect/run/reconnect/end | [competition.html](competition.html), detailed #68 states below. | Local checks pass; later pending receipt connected. |
-| Results/rankings | Outcome/leaderboards/data/prose | [results.html](results.html), [ranking.html](ranking.html), detailed #69 states below. | Local checks pass; pending remains pending. |
-| Account | Registration, single terms, login, verification/resend, recovery/settings/name | [account.html](account.html), detailed #70 states below. | Local checks pass; ADR0008 and actual local gate links retained. |
-| Chapitas/activity | Balances/history/recharge/withdrawal | [chapitas.html](chapitas.html), detailed #71 states below. | Local checks pass; exact synthetic amounts/outcomes, no operations. |
+| Competition | Connect/run/reconnect/end | [competition.html](competition.html), detailed #88 states below. | Local checks pass; later pending receipt connected. |
+| Results/rankings | Outcome/leaderboards/data/prose | [results.html](results.html), [ranking.html](ranking.html), detailed #89/#92 states below. | Local checks pass; pending remains pending. |
+| Account | Registration, single terms, login, verification/resend, recovery/settings/name | [account.html](account.html), detailed #90 states below. | Local checks pass; ADR0008 and actual local gate links retained. |
+| Chapitas/activity | Balances/history/recharge/withdrawal | [chapitas.html](chapitas.html), detailed #91 states below. | Local checks pass; exact synthetic amounts/outcomes, no operations. |
 | Future games | Corredera/Pinta la Zona proposed identities | [future-catalog-proof.html](future-catalog-proof.html), detailed #93 states below. | Local checks pass; current revised artwork is agent-reviewed under owner delegation, both games unavailable. Original #72/design 0.1.0 approval remains historical. |
 | Render lab | Matched workloads/cost measurements | [render-lab.html](render-lab.html), current [protocol](render-measurements.md) and detailed states below. | Chromium/Opera local observations retained; art-performance/physical acceptance pending. |
-| Handoff/identity skill | Assembled navigation and portable routing | [review.html](review.html), [repository skill](../../.agents/skills/juegamuchachon-identity/SKILL.md), [#74 evidence](../../docs/work/spec64/issue-74.md). | Local assembly/relocation/routing evidence; design 0.1.0 owner accepted, original physical/full-target and art-performance acceptance remain open. |
+| Handoff/identity skill | Assembled navigation and portable routing | [review.html](review.html), [repository skill](../../.agents/skills/juegamuchachon-identity/SKILL.md), [#95 evidence](../../docs/work/spec83/issue-95.md). | Current assembly/relocation/routing evidence is revision-linked; delegated review and pending physical/Opera/art-performance judgments remain separate. |
 
 No deployment, mail delivery, real account verification, chapita mutation, playable arena or new mechanics are executed by the review controls. No expiry or repeated terms prompts are invented. The same single terms decision remains in force; a separate adult declaration is absent by design.
+
+## #86 — one local catalog/detail preview
+
+The maintained main catalog and expanded Culebreo view move the same figure; future or unavailable-content views suspend drawing. Current states are preparing (approved cover/actions), running, explicit paused, static choice/reduced motion, temporary suspended, drawing/preparation error with fallback/retry, and disposed. [The lifecycle table](catalog-preview.md#one-scene-and-lifecycle) is canonical. Pause survives navigation/visibility changes; reduced motion defaults static; error recovery preserves all room/practice/info actions and deliberate choices. No audio, workers, live feed, input, scores, funds or participation are created. Resize/orientation and repeated history entry release prior drawing/observation. Existing signed-out/unverified/confirmed and catalog state fixtures remain available; their selectors never establish authentication.
+
+Static future concepts, chapitas, account, results and ranking remain truthful existing local destinations. `#detail-ranking` contains the actual shared #92 ranking/read lifecycle assembled under #95, using the same synthetic account identity as the header. Existing account gates and conditions-before-reservation remain unchanged.
+
+Ticket94 uses the same lab lifecycle with current shared cylindrical art; real catalog/detail preview lifecycle remains owned by86. The finite current collector retains complete Chromium attempts, failed headless scheduling smoke and failed headed-art attempts, plus a separate successful plain diagnostic. Failure is never relabeled as zero-cost success. Actual result/source/physical-target limits: [evidence](../../docs/work/spec83/issue-94.md).
+
+
+## #85 — current Culebreo practice family
+
+Owned by #85; current source [kit contract](culebreo-kit.md), [practice](practice.html), [joined/concept plate](culebreo-kit.html). Original #66 source/approval stays at the exact historical snapshot linked above.
+
+| Trigger | Observable state / boundary |
+| --- | --- |
+| Signed-out/invalid account fixture | Sign-in gate, disabled practice/menu controls, real local access link; query values never authorize an account. |
+| Signed-in, confirmed or unverified | Instructions with correct local solo+bot meaning; unverified note; open active scene. |
+| Active/menu | Own-follow crop, native bands/diamond and rival points/number, current food values, bounded keyboard/pointer/touch feedback; opposite control placement and safe areas. |
+| Held+paid+enabled | Actual shown boost trail and mass cost; held input separate from acceleration. |
+| Held+no paid credit or disabled profile | Held button can stay pressed; no trail, useful reason. |
+| Protected reappearance | Relaxed own face, dashed ring/shield, no boost trail regardless of input. |
+| Complete/error → Escape/menu | Terminal status and score preserved until explicit reset; menu focus returns correctly. |
+| Reset/retry | Zero score, no effect, no paid mass/credit; instructions or fresh active specimen; no financial/ranking change. |
+| Sparse/crowded/long labels |2/12 participants are art plates; actual practice remains two. Long owner name grows upward with ≥4px head/protection clearance. |
+| Joined art proof |32 cases: both expressions/patterns/scales/backgrounds, straight/tight curves and0/45/±90°; shared declared head-center/tangent, no contact inference from alpha. |
+| Future concept sheet | Original SVG magnet/bolt/crown/possible cosmetic; explicitly unavailable and independent from current effects. |
+
+Agent review under delegated owner direction accepts the revised artwork direction. Physical target, real runtime geometry/input/authentication and matched-art performance remain separate unperformed evidence.
+
+
+
+Initial instructions focus the native dialog heading; long content scrolls in short windows. Escape dismisses without reset/retry and returns menu focus. Completed/error score and effect remain until deliberate reset/retry or reviewer moment selection. The menu retains opposite control arrangements without saving preferences; the skip link reaches main. Local signed-out gates offer the actual login specimen.
+
 
 ## #87 — selected A room/lobby extension
 
@@ -40,7 +74,7 @@ Current implementation: [rooms.html](rooms.html), [fixed presentation seam](room
 | Before reservation | “Ver condiciones” | Terms, readable saved gameplay rules and prize schedule precede the separate reservation action;500 available/0 reserved unchanged. Native rules disclosure creates no extra consent step. |
 | Reserved/waiting | Local reservation example succeeds |400 available/100 reserved; one connected participant; mark/unmark Listo or release. Native saved-conditions and gameplay disclosures reuse offered text without leaving the lobby or changing the hold/readiness. |
 | Ready/countdown | Reviewer picks fixed countdown moment |Two connected participants, 02:35 remaining, own Listo toggle; other participant remains not-ready, so own toggle alone does not start. No timer/server/runtime is invented. |
-| Started/rejoin | Reviewer picks independent started moment |400 available/0 reserved;100 committed once. No exit/release control; rejoin opens the #68 connecting specimen and explains continuing time. |
+| Started/rejoin | Reviewer picks independent started moment |400 available/0 reserved;100 committed once. No exit/release control; rejoin opens the #88 connecting specimen and explains continuing time. |
 | Cancelled/released | Reviewer picks pre-start cancellation, or participant exits before start |500/0 and explicit cause/success;release without commission, no prize/refund claim. Find another room. |
 | Last connection lost before start | Reviewer selects independent released-connection moment |500/0; explicit last-connection cause, no waiting-seat return entitlement. Find another room. |
 | Lobby loading/partial/stale/error | Independent reviewer reading choice after a waiting/countdown/started moment |Last confirmed names/counts/amounts remain labeled; ready/release/rejoin unavailable until local retry restores confirmation; no money changes. Fixed loading has no request/timer. |
@@ -52,43 +86,8 @@ Current implementation: [rooms.html](rooms.html), [fixed presentation seam](room
 | Keyboard/navigation | Skip link; condition/ready/action controls; competitive rejoin | Focus moves to new heading; visible control focus; rejoin navigates to the local competitive page. |
 | Assets/motion/errors | Local bundle loads and reduced motion |Accepted cover/mascot/wordmark/font reused; inline editable open/occupied/closed seat SVG and initial participant badges; no request writes, external assets or decorative animation. |
 
-No automatic network progress, server timing, persistence, actual login, reservation, game launch or balance operation is provided. Independent reviewer controls reset only their synthetic fixture. Post-start annulment/refund is explained but not simulated as a participant action; it belongs to actual platform outcomes, not a convenient lobby transition. The #68 local competitive destination now replaces the original pending dialog.
+No automatic network progress, server timing, persistence, actual login, reservation, game launch or balance operation is provided. Independent reviewer controls reset only their synthetic fixture. Post-start annulment/refund is explained but not simulated as a participant action; it belongs to actual platform outcomes, not a convenient lobby transition. The current local competitive destination now replaces the original pending dialog.
 
-## #66 — Practice family
-
-| State / trigger | Visible feedback and next action | Evidence boundary |
-| --- | --- | --- |
-| Catalog signed out / A practicar | Existing sign-in explanation; no practice-sample link. | Browser-local fixture, no authentication. |
-| Catalog signed in or unverified / A practicar | Existing explanation plus “Explorar práctica” link. | Allowlisted synthetic account parameter only; unverified practice allowed. |
-| Direct practice without an accepted fixture | “Entra para practicar”; menu/state actions disabled, return to catalog. Reviewer can choose synthetic account. | A URL never establishes a real session. |
-| Initial instructions | Native modal opens at its visible heading: local solo+bot, growth/food/points/boost and protection explanations; “Ver la escena”. | Long content scrolls within short windows. Escape dismisses the panel to the fixed scene and focuses the menu; it does not reset or retry. Catalog return remains available. |
-| Active, default sparse | Owner-follow crop, compact points/HUD, body/food/identity legend and touch controls; textual control response. | Fixed synthetic art, not a playable engine. |
-| Menu | Native modal with left/right joystick, upper/lower opposite-side boost, scene/reset/catalog. Escape dismisses the panel and restores menu focus, retaining any completed/error status. | Preferences do not persist or touch application controls. |
-| Crowded/long-name art review | 12 participants, 70 natural,10 collision; name wraps, patterns/numbers, documented density. | Explicit art-only stress sheet; Práctica remains owner+one bot. |
-| Boost/protection review | Mutually exclusive trails/pressed state or dashed protection ring; text explains earned-mass cost or boost suppression. | Existing effects only; no pickups/new mechanics. |
-| Completed | “¡Buena vuelta!”,248 synthetic points, unchanged chapitas/ranking; “Volver a practicar”. | No result submission or wallet/ranking write. |
-| Reset |0 displayed points, normal effect, instructions or active state according to chosen return. | Resets local presentation only. |
-| Local error / retry | “La práctica tropezó”; no balance/ranking effects; retry returns to instructions. | Fixed error fixture, no deliberate worker crash or false network request. |
-
-The browser suite checks actual navigation/state feedback, labels/focus, rendered long-content fit, touch arrangements, local assets/fonts/GET-only effects, reduced motion and rendered contrast at 390×844,844×390,1280×800,320×812 and375×812. See [ticket evidence](../../docs/work/spec64/issue-66.md) for actual results, measured coverage and separate device review. The owner approved the initial #66 sample against corrected `7bd5c19`; the execution record is the current approval source.
-
-Escape dismisses presentation panels without reset/retry. Completed/error labels and the displayed score/effect remain until a deliberate reset/retry (or explicit reviewer state selection); the menu and catalog exit stay usable. The keyboard check also follows the skip link to the actual main element.
-
-## #93 — current future-game catalog destinations
-
-Current artwork and title composition replace the #72 presentation in place. The [original state inventory](https://github.com/loldlm1/juegamuchachon/blob/37b79f005547bb4852176cfb1f9a0a2ffeb03d07/design/identity/STATES.md#ticket-72--future-game-catalog-destinations) remains historical; no future game becomes playable. See [#93 evidence](../../docs/work/spec83/issue-93.md) and [source-backed handoff](future-concepts-integration.md).
-
-| Family | State / trigger | Visible feedback and safe next action | #72 evidence |
-| --- | --- | --- | --- |
-| Future concept/catalog | Available or partial catalog | Two distinct covers/title treatments; “En proyecto”, disabled “Aún no disponible”, enabled “Ver propuesta”. | Browser navigation and five viewport captures. |
-| Future concept/detail | Open card, direct `#corredera` / `#pinta-la-zona`, browser back/forward | Named focusable heading, genre, same cover, explicit unavailable status and illustrative-proposal caveat. Return to games or “Ver Culebreo” information. | Both direct routes, history and next action exercised. |
-| Future concept/permission | Signed out, confirmed or unverified synthetic account | Proposal remains browsable/unavailable regardless of account; no fake login, notification or registration action. | All three account fixtures exercised. |
-| Future concept/unavailable | Catalog reviewer chooses unavailable | Both remain in project; detail next action explicitly says Culebreo also unavailable. Information link remains honest. | Browser exercised, no mode action added. |
-| Future concept/empty | Catalog reviewer chooses empty | Existing empty message/recovery restores the catalog and proposal links. | Browser exercised; no new network state. |
-| Future concept/long | Reviewer text checkbox | Longer genre-specific proposals wrap within the same card/detail hierarchy. | Five target viewport captures; no horizontal overflow. |
-| Future concept/assets | Large1120px and small640px exports, title vectors | Text-free opaque masters/export crops with visible faces, separate exact title layers. | Local decode/network checks, proof sheet, actual rendered review. |
-
-#93 delivers bounded static catalog concepts, not either game. Image delivery failure shows “No pudimos cargar esta ilustración. La propuesta sigue en proyecto.” and hides the failed cover; failed detail title art reveals its native text heading. Successful delivery restores artwork. Names, unavailable state and navigation remain usable. Dedicated future-game loading/error/success/registration states do not apply: opening a proposal is immediate in-document information, with no download operation, submission, queue or match. Existing catalog empty/error/fixed-loading/recovery states remain unchanged. Shared shell/account/game tests retain their own scope; full-game/device acceptance remains outstanding.
 
 ## #88 — selected A competitive family
 
@@ -110,20 +109,6 @@ Current [competition](competition.html), [source-backed handoff](competition-int
 | Long names / five sizes | Upward wrapping with≥4px clearance;44px controls, visible focus, native heading/Escape/return and opposing touch placements. | Emulation only; required physical devices/performance remain pending. |
 | Empty/account/funds | No empty arena for an already-started participant; existing gated upstream navigation retained. | No authentication, storage, workers, sockets, money/result/ranking operations. |
 
-## #73 / #94 — rendering lab states
-
-| Trigger/state | Visible feedback and next action | Boundary |
-| --- | --- | --- |
-| Initial loading | “Preparando recursos locales…”; run disabled | Actual local font/head/SVG preparation; no network service. |
-| Ready/no attempts | Quiet fixed scene, workload/backing/quality labels, pending judgment; run | No decorative motion or fabricated timing. |
-| Density/treatment selection | Same seed/counts and pose; explicit reduced/matched quality label | Sparse2/12/2 and crowded12/70/10 art-only fixtures. |
-| Running | Current density/treatment/repeat status; stop enabled, setup locked |30warmup+90measured frames,3repeats, rotated order, bounded18attempts. |
-| Interrupted/partial | Retained completed/partial rows and reason; export or rerun | Reviewer stop, hidden page or changed surface cancels; no successful zero-fill. |
-| Failed attempt | Retained reason/samples; remaining bounded protocol or export |8s deadline or drawing exception is not discarded. |
-| Complete |18attempts, distributions and cautious judgment; export/rerun | Local observations only; no automatic target-performance approval. |
-| Resource error | Specific preparation error, reload to retry | Run stays unavailable; no fake success. |
-
-Permission/account state is inapplicable: this review page has no account or external operation. Actual hardware/browser targets and new-game mechanics remain outside this scene.
 
 ## #89 — current receipt and shared data family
 
@@ -143,6 +128,8 @@ Permission/account state is inapplicable: this review page has no account or ext
 | Long content / prose | Source-valid large financial example, wrapping names and explanatory paragraphs | Keyboard disclosure and vertical reading; no new terms/consent policy. |
 
 All states use unchanged local assets and are independently reviewable without competition, application, database, accounts or balance mutations. [#89 evidence](../../docs/work/spec83/issue-89.md) records the current presentation/finality checks and remaining target gaps; [#69](../../docs/work/spec64/issue-69.md) preserves original arithmetic evidence. The competition's pending URL opens an explicitly later independent saved-result sample, never a clock-triggered award.
+
+
 ## #90 — selected A account family
 
 [account.html](account.html) supplies seven calm selected A local families with one shared shell/form/notice treatment and a restrained existing mascot; [browser target](../../test/e2e/identity_account.spec.ts) exercises their behavior. [Current evidence](../../docs/work/spec83/issue-90.md) and [source-backed handoff](account-integration.md) supersede the historical [#70 composition/evidence](../../docs/work/spec64/issue-70.md). Query values are allowlisted fixture selectors, never authentication. No storage, account, mail or deployed service is used.
@@ -162,6 +149,8 @@ All states use unchanged local assets and are independently reviewable without c
 | Terms dialog | Open, heading focus, keyboard/Escape, touch close | Scrollable native modal in short landscape; focus returns to trigger. Existing terms paraphrased, no new policy. |
 
 Empty lists, live sessions, true mail/availability, real verification/reset tokens, MFA and request timing are outside this seam. Five sizes and touch contexts supply local layout evidence, not physical-device acceptance. No state depends on motion or color alone.
+
+
 ## #91 — current chapitas/activity extension
 
 [chapitas.html](chapitas.html) keeps exact #71 base383,33 available/100 reserved:500−100+83,33−100, gameplay net−16,67. Long fixture is90.000.000.000−100+99,99−100 =89.999.999.899,99 available/100 reserved, net−0,01. A failed10recarga contributes nothing. Unknown account query fails signed out. [Source/fields/read contract](chapitas-integration.md) separates existing support from future completeness binding; [historical #71 acceptance](../../docs/work/spec64/issue-71.md) remains identifiable.
@@ -184,21 +173,6 @@ Empty lists, live sessions, true mail/availability, real verification/reset toke
 
 Account/long/new-wallet population switches reset requests; activity read switches preserve them. Local static controls never store/transmit input or call a wallet/provider/mail/API. Current application's last100 cap is explicit; no cursor/complete-history contract is invented. [#91 evidence](../../docs/work/spec83/issue-91.md) records actual browser checks and remaining physical/target limits.
 
-## Integrated account/chapita transitions
-
-Verified settings (including the older-terms metadata fixture) reach the confirmed chapita specimen. Unverified settings and chapita gates reach the actual verification view with the unverified fixture retained; signed-out gates reach login. Explicit confirmed new-email selection updates the local settings link with the verified destination. These are local sample transitions, with no authentication or financial authorization. Ranking and the competition-to-pending-receipt route remain unchanged.
-
-## #74 — assembled access and reviewer navigation
-
-Signed-out catalog practice/room dialogs offer the actual local login specimen. The unverified room dialog offers the actual unverified confirmation view. Switching contexts clears the previous action, preserving one relevant next step; signed-in/unverified practice still leads to its own scene. The direct signed-out practice gate offers login while its scene remains hidden. These fixture links never grant permission.
-
-The reviewer index connects all six journeys and account/chapita/ranking masters, proofs and lab. Conditions/lobby retain their explicit local offer/reservation steps. Real pending-settlement or pending-request semantics remain separate from implementation status; neither consultation nor navigation advances a financial outcome. See the #74 evidence for actual browser/relocation checks and retained human/target limits.
-
-## Ticket #84 — selected treatment seed
-
-The [historical selected seed](https://github.com/loldlm1/juegamuchachon/tree/cb4f2df57a242ba0d8d31c2623e8958b8cfd4779/design/identity/treatments) presented selected A with catalog/info navigation, access fixtures and art proofs. Its current route now opens the maintained main catalog; joined art/effect/anchor checks live in the kit and Práctica. Its existing gate destinations and natural/valued-collision-food meanings are preserved. Protection hides boost trails; those selectors were reviewer fixtures, never game controls. `treatment=clean` shows A with an explicit B-retirement notice. Unknown/missing treatment values show A without that notice. No storage, worker, game socket, account or financial operation occurs.
-
-The owner selected the actual direction at PR #96/head `7f1cc5b`, source `803aebe`; [selection evidence](../../docs/work/spec83/selection-84.md) and the [source record](treatments/README.md) preserve exact scope, original comparison and inherited physical/performance gaps. Requested neck/halo refinement belongs to #85; expanded families and the complete design 0.2.0 package retain their separate acceptance status.
 
 ## #92 — ranking, complete participation and own result
 
@@ -219,31 +193,54 @@ The selected A family is [ranking.html](ranking.html); reviewer scenario/respons
 
 Actual RED/GREEN, native model coverage, browser/V8 observations and remaining backend/physical-device limits: [#92 evidence](../../docs/work/spec83/issue-92.md).
 
-## Ticket 85 · current Culebreo practice family
 
-Owned by #85; current source [kit contract](culebreo-kit.md), [practice](practice.html), [joined/concept plate](culebreo-kit.html). Historical #66 states remain history.
+## #93 — current future-game catalog destinations
 
-| Trigger | Observable state / boundary |
-| --- | --- |
-| Signed-out/invalid account fixture | Sign-in gate, disabled practice/menu controls, real local access link; query values never authorize an account. |
-| Signed-in, confirmed or unverified | Instructions with correct local solo+bot meaning; unverified note; open active scene. |
-| Active/menu | Own-follow crop, native bands/diamond and rival points/number, current food values, bounded keyboard/pointer/touch feedback; opposite control placement and safe areas. |
-| Held+paid+enabled | Actual shown boost trail and mass cost; held input separate from acceleration. |
-| Held+no paid credit or disabled profile | Held button can stay pressed; no trail, useful reason. |
-| Protected reappearance | Relaxed own face, dashed ring/shield, no boost trail regardless of input. |
-| Complete/error → Escape/menu | Terminal status and score preserved until explicit reset; menu focus returns correctly. |
-| Reset/retry | Zero score, no effect, no paid mass/credit; instructions or fresh active specimen; no financial/ranking change. |
-| Sparse/crowded/long labels |2/12 participants are art plates; actual practice remains two. Long owner name grows upward with ≥4px head/protection clearance. |
-| Joined art proof |32 cases: both expressions/patterns/scales/backgrounds, straight/tight curves and0/45/±90°; shared declared head-center/tangent, no contact inference from alpha. |
-| Future concept sheet | Original SVG magnet/bolt/crown/possible cosmetic; explicitly unavailable and independent from current effects. |
+Current artwork and title composition replace the #72 presentation in place. The [original state inventory](https://github.com/loldlm1/juegamuchachon/blob/37b79f005547bb4852176cfb1f9a0a2ffeb03d07/design/identity/STATES.md#ticket-72--future-game-catalog-destinations) remains historical; no future game becomes playable. See [#93 evidence](../../docs/work/spec83/issue-93.md) and [source-backed handoff](future-concepts-integration.md).
 
-Agent review under delegated owner direction accepts the revised artwork direction. Physical target, real runtime geometry/input/authentication and matched-art performance remain separate unperformed evidence.
+| Family | State / trigger | Visible feedback and safe next action | Local check boundary |
+| --- | --- | --- | --- |
+| Future concept/catalog | Available or partial catalog | Two distinct covers/title treatments; “En proyecto”, disabled “Aún no disponible”, enabled “Ver propuesta”. | Browser navigation and five viewport captures. |
+| Future concept/detail | Open card, direct `#corredera` / `#pinta-la-zona`, browser back/forward | Named focusable heading, genre, same cover, explicit unavailable status and illustrative-proposal caveat. Return to games or “Ver Culebreo” information. | Both direct routes, history and next action exercised. |
+| Future concept/permission | Signed out, confirmed or unverified synthetic account | Proposal remains browsable/unavailable regardless of account; no fake login, notification or registration action. | All three account fixtures exercised. |
+| Future concept/unavailable | Catalog reviewer chooses unavailable | Both remain in project; detail next action explicitly says Culebreo also unavailable. Information link remains honest. | Browser exercised, no mode action added. |
+| Future concept/empty | Catalog reviewer chooses empty | Existing empty message/recovery restores the catalog and proposal links. | Browser exercised; no new network state. |
+| Future concept/long | Reviewer text checkbox | Longer genre-specific proposals wrap within the same card/detail hierarchy. | Five target viewport captures; no horizontal overflow. |
+| Future concept/assets | Large1120px and small640px exports, title vectors | Text-free opaque masters/export crops with visible faces, separate exact title layers. | Local decode/network checks, proof sheet, actual rendered review. |
+
+#93 delivers bounded static catalog concepts, not either game. Image delivery failure shows “No pudimos cargar esta ilustración. La propuesta sigue en proyecto.” and hides the failed cover; failed detail title art reveals its native text heading. Successful delivery restores artwork. Names, unavailable state and navigation remain usable. Dedicated future-game loading/error/success/registration states do not apply: opening a proposal is immediate in-document information, with no download operation, submission, queue or match. Existing catalog empty/error/fixed-loading/recovery states remain unchanged. Shared shell/account/game tests retain their own scope; full-game/device acceptance remains outstanding.
 
 
-## #86 — one local catalog/detail preview
+## #73 / #94 — rendering lab states
 
-The maintained main catalog and expanded Culebreo view move the same figure; future or unavailable-content views suspend drawing. Current states are preparing (approved cover/actions), running, explicit paused, static choice/reduced motion, temporary suspended, drawing/preparation error with fallback/retry, and disposed. [The lifecycle table](catalog-preview.md#one-scene-and-lifecycle) is canonical. Pause survives navigation/visibility changes; reduced motion defaults static; error recovery preserves all room/practice/info actions and deliberate choices. No audio, workers, live feed, input, scores, funds or participation are created. Resize/orientation and repeated history entry release prior drawing/observation. Existing signed-out/unverified/confirmed and catalog state fixtures remain available; their selectors never establish authentication.
+| Trigger/state | Visible feedback and next action | Boundary |
+| --- | --- | --- |
+| Initial loading | “Preparando recursos locales…”; run disabled | Actual local font/head/SVG preparation; no network service. |
+| Ready/no attempts | Quiet fixed scene, workload/backing/quality labels, pending judgment; run | No decorative motion or fabricated timing. |
+| Density/treatment selection | Same seed/counts and pose; explicit reduced/matched quality label | Sparse2/12/2 and crowded12/70/10 art-only fixtures. |
+| Running | Current density/treatment/repeat status; stop enabled, setup locked |30warmup+90measured frames,3repeats, rotated order, bounded18attempts. |
+| Interrupted/partial | Retained completed/partial rows and reason; export or rerun | Reviewer stop, hidden page or changed surface cancels; no successful zero-fill. |
+| Failed attempt | Retained reason/samples; remaining bounded protocol or export |8s deadline or drawing exception is not discarded. |
+| Complete |18attempts, distributions and cautious judgment; export/rerun | Local observations only; no automatic target-performance approval. |
+| Resource error | Specific preparation error, reload to retry | Run stays unavailable; no fake success. |
 
-Static future concepts, chapitas, account, results and ranking remain truthful existing local destinations. `#detail-ranking` supplies the selected-game ranking link for #95's completed #92 embedding. Existing account gates and conditions-before-reservation remain unchanged.
+Permission/account state is inapplicable: this review page has no account or external operation. Actual hardware/browser targets and new-game mechanics remain outside this scene.
 
-Ticket94 uses the same lab lifecycle with current shared cylindrical art; real catalog/detail preview lifecycle remains owned by86. The finite current collector retains complete Chromium attempts, failed headless scheduling smoke and failed headed-art attempts, plus a separate successful plain diagnostic. Failure is never relabeled as zero-cost success. Actual result/source/physical-target limits: [evidence](../../docs/work/spec83/issue-94.md).
+
+## Integrated account/chapita transitions
+
+Verified settings (including the older-terms metadata fixture) reach the confirmed chapita specimen. Unverified settings and chapita gates reach the actual verification view with the unverified fixture retained; signed-out gates reach login. Explicit confirmed new-email selection updates the local settings link with the verified destination. These are local sample transitions, with no authentication or financial authorization. Ranking and the competition-to-pending-receipt route remain unchanged.
+
+
+## #95 — assembled access and reviewer navigation
+
+Signed-out catalog practice/room dialogs offer the actual local login specimen. The unverified room dialog offers the actual unverified confirmation view. Switching contexts clears the previous action, preserving one relevant next step; signed-in/unverified practice still leads to its own scene. The direct signed-out practice gate offers login while its scene remains hidden. These fixture links never grant permission.
+
+The reviewer index connects all six journeys and account/chapita/ranking masters, proofs and lab. Conditions/lobby retain their explicit local offer/reservation steps. Real pending-settlement or pending-request semantics remain separate from implementation status; neither consultation nor navigation advances a financial outcome. See [#95 evidence](../../docs/work/spec83/issue-95.md) for assembled browser/relocation checks, delegated local review and retained target limits.
+
+
+## Ticket #84 — selected treatment seed
+
+The [historical selected seed](https://github.com/loldlm1/juegamuchachon/tree/cb4f2df57a242ba0d8d31c2623e8958b8cfd4779/design/identity/treatments) presented selected A with catalog/info navigation, access fixtures and art proofs. Its current route now opens the maintained main catalog; joined art/effect/anchor checks live in the kit and Práctica. Its existing gate destinations and natural/valued-collision-food meanings are preserved. Protection hides boost trails; those selectors were reviewer fixtures, never game controls. `treatment=clean` shows A with an explicit B-retirement notice. Unknown/missing treatment values show A without that notice. No storage, worker, game socket, account or financial operation occurs.
+
+The owner selected the actual direction at PR #96/head `7f1cc5b`, source `803aebe`; [selection evidence](../../docs/work/spec83/selection-84.md) and the [source record](treatments/README.md) preserve exact scope, original comparison and inherited physical/performance gaps. Requested neck/halo refinement belongs to #85; expanded families and the complete design 0.2.0 package retain their separate acceptance status.

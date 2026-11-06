@@ -1,0 +1,56 @@
+✔ preview lifecycle separates preparation, errors, static choice and deliberate pause (4.300289ms)
+✔ hidden, offscreen and detached work suspends without forgetting pause (4.101435ms)
+✔ the original local scene follows a bounded repeat without gameplay state (5.737471ms)
+✔ art center maps to the unchanged logical head in every heading, scale and expression (7.752938ms)
+✔ heading follows the outward tangent and rejects absent or degenerate trails (0.758851ms)
+✔ sampled tube retains the logical start and curve endpoints, including tight turns (2.346893ms)
+✔ boost artwork follows paid availability and protection, independently of held input (0.629216ms)
+✔ all signed constituent results precede positive filtering and unique full counts (14.069099ms)
+✔ eligibility, finish boundaries and cutoff exclude unrelated or unresolved activity (1.632252ms)
+✔ exact arbitrary-size hundredths, shared positions and deterministic name order (1.276897ms)
+✔ Caracas day, Monday week and all available history have distinct exact bounds (3.43334ms)
+✔ no population differs from nonpositive population; complete bundle validates together (1.078948ms)
+✔ store reads only on entry, change and refresh; suppresses duplicate pending work (2.030205ms)
+✔ A to B to A rejects earlier A and preserves only matching complete cache (51.197664ms)
+✔ failed first read, corrected refresh and subscriber disposal have truthful success metadata (1.986049ms)
+✔ a synchronously failing reader recovers through unavailable instead of a stuck loading view (1.452471ms)
+✔ invalid population identity or contradictory own result cannot masquerade as a complete bundle (3.018697ms)
+✔ a tied group remains identified when the visible limit cuts through the group (1.585336ms)
+✔ all periods share the same exclusive cutoff for both finish and settlement (2.558304ms)
+(node:889549) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec83-95-handoff/design/identity/practice-art.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec83-95-handoff/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ backing resolution preserves the renderer cap, floors pixels and allows sub-one ratios (5.107279ms)
+✔ fixtures reuse art counts with deterministic seed and meaningful long-body/value-label costs (5.213874ms)
+✔ motion is frame-indexed and returns an identical pose for every treatment (0.957855ms)
+✔ summaries preserve distributions and distinguish draw CPU, callback cadence and stalls (1.618705ms)
+✔ revised adapter uses current cylindrical strips, pattern and tangent on every actual body point (9.697971ms)
+✔ preview report retains failures and unavailable cadence without fabricated statistics (1.258954ms)
+✔ fixed moments distinguish spendable held committed and released entry (7.695456ms)
+✔ Listo changes readiness alone without starting or bypassing the connected minimum (0.757329ms)
+✔ started roster keeps disconnected participant and never presents waiting-seat entitlement (0.968634ms)
+✔ unconfirmed reads preserve the fixture amounts but withhold actions and freshness claims (0.854706ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 575.548963
+ℹ start of coverage report
+ℹ ----------------------------------------------------------------------------
+ℹ file                        | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------------------------
+ℹ design                      |        |          |         | 
+ℹ  identity                   |        |          |         | 
+ℹ   catalog-preview-model.mjs | 100.00 |   100.00 |  100.00 | 
+ℹ   culebreo-art-model.mjs    | 100.00 |   100.00 |  100.00 | 
+ℹ   ranking-model.mjs         | 100.00 |    97.73 |  100.00 | 
+ℹ   render-model.mjs          | 100.00 |   100.00 |  100.00 | 
+ℹ   rooms-model.mjs           | 100.00 |   100.00 |  100.00 | 
+ℹ ----------------------------------------------------------------------------
+ℹ all files                   | 100.00 |    98.81 |  100.00 | 
+ℹ ----------------------------------------------------------------------------
+ℹ end of coverage report
