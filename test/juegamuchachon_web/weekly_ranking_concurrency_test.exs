@@ -67,6 +67,9 @@ defmodule JuegamuchachonWeb.WeeklyRankingConcurrencyTest do
     }
 
     {:ok, match} = Games.save_outcome(match.id, match.runtime_instance_id, outcome)
+    # The settlement arrives two weeks after this saved finish. All selections
+    # must still observe one old or new tuple attributed to the original period.
+    Clock.set(DateTime.add(now, 14 * 86400, :second))
     ids = Enum.map(users, & &1.id)
 
     on_exit(fn ->
@@ -146,8 +149,11 @@ defmodule JuegamuchachonWeb.WeeklyRankingConcurrencyTest do
       assert_receive {:settlement_written, writer}, 5000
       assert writer == task.pid
 
-      for _ <- 1..3 do
-        result = Rankings.standings(:weekly, Scope.for_user(winner))
+      day = match.finished_at |> DateTime.add(-4 * 3600, :second) |> DateTime.to_date()
+      selections = [{:weekly, day}, {:daily, day}, {:historical, nil}]
+
+      for _ <- 1..3, {period, anchor} <- selections do
+        result = Rankings.standings(period, Scope.for_user(winner), anchor)
         assert result.complete
         assert result.positive_count == 0
         assert result.eligible_count == 0
@@ -157,12 +163,17 @@ defmodule JuegamuchachonWeb.WeeklyRankingConcurrencyTest do
 
       send(writer, :commit)
       assert {:ok, %{status: "settled"}} = Task.await(task, 10_000)
-      result = Rankings.standings(:weekly, Scope.for_user(winner))
-      assert result.complete
-      assert result.positive_count == 1
-      assert result.eligible_count == 2
-      assert [result.own |> Map.drop([:state, :outside_leaders])] == result.top
-      assert result.own.net_minor == 2000
+
+      for {period, anchor} <- selections do
+        result = Rankings.standings(period, Scope.for_user(winner), anchor)
+        assert result.complete
+        assert result.positive_count == 1
+        assert result.eligible_count == 2
+        assert [result.own |> Map.drop([:state, :outside_leaders])] == result.top
+        assert result.own.net_minor == 2000
+        assert result.history_starts_at == match.finished_at
+        assert result.history_ends_at == match.finished_at
+      end
     after
       send(task.pid, :commit)
       :telemetry.detach(handler)

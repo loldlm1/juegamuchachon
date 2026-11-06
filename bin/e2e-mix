@@ -25,8 +25,21 @@ case "${E2E_SNAKE_PREVIEW:-0}" in
         [[ $# == 0 ]] || { echo "Unexpected E2E server arguments." >&2; exit 1; }
         printf '0' > "$E2E_SNAKE_CLOCK_FILE"
         chmod 600 "$E2E_SNAKE_CLOCK_FILE"
+        # Separate-process persisted-history fixtures own their settlement and
+        # runtime boot. Reuse the existing explicit worker controls in this
+        # isolated harness; ordinary snake browser runs retain both defaults.
+        case "${E2E_SETTLEMENT_WORKER:-1}" in
+          1) snake_settlement=true ;;
+          0) snake_settlement=false ;;
+          *) echo "E2E_SETTLEMENT_WORKER must be0 or1." >&2; exit 1 ;;
+        esac
+        case "${E2E_RECOVERY:-1}" in
+          1) snake_recovery=true ;;
+          0) snake_recovery=false ;;
+          *) echo "E2E_RECOVERY must be0 or1." >&2; exit 1 ;;
+        esac
         export PHX_SERVER=true
-        exec mix run --no-start --no-halt -r test/e2e/support/snake_harness.ex -e "$snake_setup; Application.put_env(:juegamuchachon, :rooms_runtime_enabled, true); Application.put_env(:juegamuchachon, :game_runtime_enabled, true); Application.put_env(:juegamuchachon, :settlement_worker_enabled, true); Application.put_env(:juegamuchachon, :game_recovery_enabled, true); {:ok, _} = Application.ensure_all_started(:juegamuchachon)"
+        exec mix run --no-start --no-halt -r test/e2e/support/snake_harness.ex -e "$snake_setup; Application.put_env(:juegamuchachon, :rooms_runtime_enabled, true); Application.put_env(:juegamuchachon, :game_runtime_enabled, true); Application.put_env(:juegamuchachon, :settlement_worker_enabled, $snake_settlement); Application.put_env(:juegamuchachon, :game_recovery_enabled, $snake_recovery); {:ok, _} = Application.ensure_all_started(:juegamuchachon)"
         ;;
       run)
         shift
