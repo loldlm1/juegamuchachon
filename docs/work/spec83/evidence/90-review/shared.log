@@ -1,0 +1,12 @@
+
+Running 5 tests using 1 worker
+
+(node:778864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › test/e2e/identity_catalog.spec.ts:101:5 › synthetic account states preserve unverified browsing and practice (2.7s)
+  ✓  2 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out Practicar gate connects its actual account next step (1.6s)
+  ✓  3 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out Ver salas para jugar gate connects its actual account next step (1.9s)
+  ✓  4 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › unverified Ver salas para jugar gate connects its actual account next step (2.1s)
+  ✓  5 [chromium] › test/e2e/identity_handoff.spec.ts:32:5 › standalone practice gate connects login without enabling the scene (977ms)
+
+  5 passed (11.8s)

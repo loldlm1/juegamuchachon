@@ -1,0 +1,31 @@
+
+Running 24 tests using 1 worker
+
+(node:776682) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › test/e2e/identity_account.spec.ts:11:5 › catalog account action reaches the local login specimen and keeps profile information (2.1s)
+  ✓   2 [chromium] › test/e2e/identity_account.spec.ts:39:5 › registration retains input, associates errors and accepts only one terms decision (2.4s)
+  ✓   3 [chromium] › test/e2e/identity_account.spec.ts:64:5 › password boundaries preserve byte limits without inventing a complexity policy (1.5s)
+  ✓   4 [chromium] › test/e2e/identity_account.spec.ts:82:5 › login failure retains identifier and unverified access stays separate from verification (985ms)
+  ✓   5 [chromium] › test/e2e/identity_account.spec.ts:98:5 › verification resend, failure, expired and confirmation never imply password reset or login (971ms)
+  ✓   6 [chromium] › test/e2e/identity_account.spec.ts:114:5 › recovery uses a verified address and distinct fifteen minute link with safe generic feedback (1.1s)
+  ✓   7 [chromium] › test/e2e/identity_account.spec.ts:130:5 › settings distinguish accepted terms, immutable username, email confirmation and sensitive access (3.0s)
+  ✓   8 [chromium] › test/e2e/identity_account.spec.ts:153:5 › incomplete username validates public immutable choice without repeating consent (1.0s)
+  ✓   9 [chromium] › test/e2e/identity_account.spec.ts:167:5 › submitting fixtures are fixed, disabled, keyboard recoverable and retain input (824ms)
+  ✓  10 [chromium] › test/e2e/identity_account.spec.ts:183:5 › review validation keeps valid representative input without inventing a field error (1.7s)
+  ✓  11 [chromium] › test/e2e/identity_account.spec.ts:201:5 › explicit new-email confirmation verifies the selected destination for an unverified sample (958ms)
+  ✓  12 [chromium] › test/e2e/identity_account.spec.ts:211:5 › account settings connect verified chapitas and route unverified access to confirmation (1.7s)
+  ✓  13 [chromium] › test/e2e/identity_account.spec.ts:234:5 › login identifier enforces the actual UTF-8 byte ceiling (864ms)
+  ✓  14 [chromium] › test/e2e/identity_account.spec.ts:245:5 › registration email uses the source character limit separately from login identifier bytes (804ms)
+  ✓  15 [chromium] › test/e2e/identity_account.spec.ts:256:5 › registration next step keeps the fictitious address without copying a password or granting access (1.6s)
+  ✓  16 [chromium] › test/e2e/identity_account.spec.ts:275:5 › an invalid settings action identifies only its own fields and keeps the other form untouched (1.0s)
+  ✓  17 [chromium] › test/e2e/identity_account.spec.ts:291:5 › confirmed local access exposes truthful practice and competition next steps without verifying the fixture (952ms)
+  ✓  18 [chromium] › test/e2e/identity_account.spec.ts:306:5 › wrong-account verification and expired email-change examples preserve proof and the current address (769ms)
+  ✓  19 [chromium] › test/e2e/identity_account.spec.ts:334:7 › account forms and long identity remain readable at 320x812 (2.4s)
+  ✓  20 [chromium] › test/e2e/identity_account.spec.ts:334:7 › account forms and long identity remain readable at 375x812 (2.5s)
+  ✓  21 [chromium] › test/e2e/identity_account.spec.ts:334:7 › account forms and long identity remain readable at 390x844 (3.1s)
+  ✓  22 [chromium] › test/e2e/identity_account.spec.ts:334:7 › account forms and long identity remain readable at 844x390 (3.5s)
+  ✓  23 [chromium] › test/e2e/identity_account.spec.ts:334:7 › account forms and long identity remain readable at 1280x800 (3.0s)
+  ✓  24 [chromium] › test/e2e/identity_account.spec.ts:396:5 › local account controls never transmit or store fields and union per-document V8 coverage (29.4s)
+
+  24 passed (1.2m)
