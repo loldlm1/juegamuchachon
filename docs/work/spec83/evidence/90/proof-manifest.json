@@ -1,0 +1,91 @@
+{
+  "kind": "actual source/proof identity at coordinator visual review; original review baseline remains separate",
+  "review": "coordinating agent viewed register-errors390 and settings-long320 and accepted current composition under owner delegation; no owner-viewing claim",
+  "sources": [
+    {
+      "path": "design/identity/account.html",
+      "sha256": "b48b0c53d00a3646b7a4cb6ed2c05d340fc95b43e7e6b7b707da333badb46a68"
+    },
+    {
+      "path": "design/identity/account.js",
+      "sha256": "484510d31ef7346d39e099dbee5e0b78a1d700c3a2dcda969d5bece243edad4a"
+    },
+    {
+      "path": "design/identity/account.css",
+      "sha256": "01f922b2780af1b0aeef267e235f4ddea584379d13a3cfbfb95425092045899f"
+    },
+    {
+      "path": "design/identity/tokens.css",
+      "sha256": "4cd113b816c6ee26e80411cf7a343938e768b05db6907080bfd8b1fd19cc7c33"
+    },
+    {
+      "path": "design/identity/styles.css",
+      "sha256": "95de3ad3fdb0b1dc372e80f91c1c2eab8850ea19f149b7a782ce9a1bed7031ad"
+    },
+    {
+      "path": "test/e2e/identity_account.spec.ts",
+      "sha256": "350109f563a429b060ddffb9869013d7277fe5cb9e076ca6f13ca39c02169eef"
+    },
+    {
+      "path": "test/e2e/identity_handoff.spec.ts",
+      "sha256": "3a842e4ebbc660defcb0eedf016eae4f3e76d5b7006d78d83d045c12fe9c9f53"
+    }
+  ],
+  "proofs": [
+    {
+      "path": "docs/work/spec83/evidence/90/login-ready-1280x800.png",
+      "sha256": "317a8b5603eae243ae267278a38dcd8babcb1475aa81af7a8626952311c2060e",
+      "bytes": 74270
+    },
+    {
+      "path": "docs/work/spec83/evidence/90/login-ready-390x844.png",
+      "sha256": "cdfa8f8fdd0a549e6b0cfbd2886a0d1b70c379f8bcb6ebd6a9ffa94436bfb413",
+      "bytes": 66318
+    },
+    {
+      "path": "docs/work/spec83/evidence/90/recovery-sent-390x844.png",
+      "sha256": "8f37a00bf570c97b1e7221588f9715dd7df22f413bdae4106184d83f928f11da",
+      "bytes": 85056
+    },
+    {
+      "path": "docs/work/spec83/evidence/90/register-errors-1280x800.png",
+      "sha256": "54a6060a8225be080699ca6361bdfadd639e3322e924b17ba94bf674dbebaa06",
+      "bytes": 129101
+    },
+    {
+      "path": "docs/work/spec83/evidence/90/register-errors-390x844.png",
+      "sha256": "3214eb7f2f29779f1bd3c8ed0194eae962e0328c5f005013fe4e7ca960569d5e",
+      "bytes": 111972
+    },
+    {
+      "path": "docs/work/spec83/evidence/90/register-ready-390x844.png",
+      "sha256": "b5123cfab4aec05431bfdb81753dd87f89abda11c917453bbff8a29db05ef22d",
+      "bytes": 96764
+    },
+    {
+      "path": "docs/work/spec83/evidence/90/register-sent-1280x720.png",
+      "sha256": "54f2fba20b6e075fee208e347ecdd9a566b43a10ebf749ea051b445117955ba8",
+      "bytes": 157102
+    },
+    {
+      "path": "docs/work/spec83/evidence/90/reset-expired-390x844.png",
+      "sha256": "8d87f7dae938f49925312cf5b0e3204c1b8a470201ea44990e5d79afc1992abf",
+      "bytes": 71627
+    },
+    {
+      "path": "docs/work/spec83/evidence/90/settings-long-320x812.png",
+      "sha256": "6bf4b2bdc9c314250df9fa888ddabc48d53a8db9b6cd7ef93a56fbd8539ec054",
+      "bytes": 107661
+    },
+    {
+      "path": "docs/work/spec83/evidence/90/terms-844x390.png",
+      "sha256": "1f5db56fb8d331ceecebc7dd9b6fbae5f308f634aa9f00c631a73278bd7e773f",
+      "bytes": 43379
+    },
+    {
+      "path": "docs/work/spec83/evidence/90/verification-reauthenticate-390x844.png",
+      "sha256": "72dc10388afd482744f00dc76253ec1f760347aafa5b3d85e0915929fbd03f69",
+      "bytes": 82065
+    }
+  ]
+}

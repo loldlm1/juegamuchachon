@@ -1,0 +1,95 @@
+{
+  "immutableReviewBaseline": "7397594a8fcfbec40fad067218653678ead8c799",
+  "inspectedWorkerBase": "966c0c3fd84d1f8315433682a08de060646c3ac6",
+  "kind": "static source and bundled-byte inspection; not runtime auth/mail acceptance",
+  "applicationAndPolicySources": [
+    {
+      "path": "lib/juegamuchachon/accounts.ex",
+      "sha256": "70a95e2d0959a1ae5f80d00a27600e102aca8b7e1ce7c820e871ef8f2913154c",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon/accounts/user.ex",
+      "sha256": "bd8365db04f3abd75ab7c833ca28729a1b12f993296868001e10a17327bf23b8",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon/accounts/user_token.ex",
+      "sha256": "b16a5499a54aabfaa667ca71fb66383ada0cdaa45cc0360c0ecc2b1709475ae0",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon/accounts/email_proof.ex",
+      "sha256": "6ce028bf5af9af77227d553e1f5c69840e75bbe5b9490bef6204540aefa32eb2",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon/mail/account_delivery.ex",
+      "sha256": "9362ae83e135ffbc8aaec3e743cac34f169f170180f9ac78dedbf4ed32d7a386",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon_web/account_mail_request.ex",
+      "sha256": "7cdd5f459b9c21d7a69ed30a3d34e3e912c3cf5a25343c2835b6c4264458f683",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon_web/controllers/email_verification_controller.ex",
+      "sha256": "ca6da09588f2ecbdb64fec0200d2148b6e19999e4742cc169ccc1d2740161d7c",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon_web/controllers/password_reset_controller.ex",
+      "sha256": "fac5300e2b883b82bc370b5ae6f2d0568e4d3318356f424ddfb5191ad0ce67f8",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon_web/controllers/user_session_controller.ex",
+      "sha256": "a60aa9eb5255807e2eda7be033b0b74fbe300aa7fb121b0b87946eeeade66509",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon_web/controllers/username_controller.ex",
+      "sha256": "d266ef5ba7ee64740c70db46810967bd0a4797d2fb2353bdd84bf4680c017a1a",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon_web/live/user_live/registration.ex",
+      "sha256": "6228ad0124ed691f28759a0215f8637a8eff78361c6e6f0cbf70f92f859bf09e",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon_web/live/user_live/login.ex",
+      "sha256": "d2065f09ad5b2a05f914042008595ba4d459481854c184c0b63ef990ba5ae313",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon_web/live/user_live/settings.ex",
+      "sha256": "f49c66fc7de2209024565469cea0ab6b22721d0b0db9fd452d5257bdc0a6da52",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon_web/router.ex",
+      "sha256": "89e3c5743b348019c8e2b51e30344a10802eb4f0c5ea48b768665032737d5800",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon_web/user_auth.ex",
+      "sha256": "223a0bbcf433fd1b550adecd41b380308de0f12744096a37bad62cc2a3a917e2",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "docs/adr/0008-registration-verification-and-consent.md",
+      "sha256": "5d8cf9001d90008f9728885642306104eb23a6558c48ce3d3712f45bde38e9fa",
+      "identicalToImmutableBaseline": true
+    }
+  ],
+  "assetInventoryCount": 53,
+  "assetHashOrByteFailures": [],
+  "noAssetChangesRequired": true,
+  "mascotExport": "design/identity/exports/mascot-small.webp",
+  "mascotSha256": "13f1200a9af54863ee1aa4a5cc2f297c243d1e93a992d3fed0c75f2af1241178",
+  "fontAndNoticesRetained": true,
+  "postmergeIntegrationTip": "9a30191d1038d56de65506c364e3b4481fe73e15",
+  "postmergeSourcesUnchanged": true
+}

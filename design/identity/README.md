@@ -129,9 +129,9 @@ IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/id
 ```
 
 `IDENTITY_RESULTS_EVIDENCE_DIR` selects screenshot/contrast/V8 output; both opt-in flag and BASE_URL are required for this static seam. Ordinary application tests skip it. Catalog/profile, account settings and chapita access gates now connect the actual local utility masters. Chromium responsive evidence remains separate from physical-device or Opera acceptance.
-## #70 — account access and recovery
+## #90 — selected A account access and recovery
 
-Use the catalog's **Entrar → Explorar acceso** or named profile's **Explorar mi cuenta**, or open [account.html](account.html). “Revisar cuenta” selects registration/login, verification/resend, recovery/reset, settings and incomplete-name examples; choose fixed invalid/submitting/sent/expired/confirmed states where applicable. “Cuenta de ejemplo” includes unverified and an earlier synthetic terms-acceptance record. Long stress names are only layout fixtures.
+Use the catalog's **Entrar → Explorar acceso** or named profile's **Explorar mi cuenta**, or open [account.html](account.html). The player flow keeps the existing mascot small and the form hierarchy calm. Successful local actions expose their next step and carry useful fictitious identifiers between forms, without copying passwords. “Revisar cuenta” is collapsed outside that flow and selects registration/login, verification/resend, recovery/reset, settings and incomplete-name examples; choose fixed invalid/submitting/sent/expired/confirmed states where applicable. “Cuenta de ejemplo” includes unverified and an earlier synthetic terms-acceptance record. Long stress names are only layout fixtures.
 
 The always-visible sample notice requires fictitious inputs. Forms neither transmit nor save fields, create accounts, log in, verify inboxes nor send mail. URL parameters select allowlisted illustrations; they confer no authentication. This page needs only the same local static server, pinned dependencies and browser already used by the other specimens.
 
@@ -139,7 +139,7 @@ The always-visible sample notice requires fictitious inputs. Forms neither trans
 IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_account.spec.ts --project=chromium --timeout=60000
 ```
 
-Set `IDENTITY_ACCOUNT_EVIDENCE_DIR` for captures/contrast and separately captured, identical-source V8 coverage. Normal application-mode runs skip this target; opt-in requires BASE_URL. [Ticket evidence](../../docs/work/spec64/issue-70.md) records actual RED/GREEN and remaining review/physical-target limits. No new artwork/export/dependency is introduced; accepted masters/fonts/notices remain unchanged.
+Set `IDENTITY_ACCOUNT_EVIDENCE_DIR` for captures/contrast and separately captured, identical-source V8 coverage. Normal application-mode runs skip this target; opt-in requires BASE_URL. [Current ticket evidence](../../docs/work/spec83/issue-90.md) records actual RED/GREEN and local review limits; [#70 evidence](../../docs/work/spec64/issue-70.md) remains historical. The [account integration contract](account-integration.md) maps actions, fields, policies, required presentation bindings and later validation. Wrong-account verification preserves proof; change-email expiry preserves the current address. No new artwork/export/dependency is introduced; accepted masters/fonts/notices remain unchanged.
 ## #71 — chapitas and activity review
 
 Open [chapitas.html](chapitas.html), or choose the confirmed catalog's **Chapitas** / **Ver mis chapitas** action or the room navigation link. Direct access selects a visibly synthetic confirmed fixture; `?account=signed-out` and `?account=unverified` demonstrate the existing access gate. The native forms validate actual entered text, retain values and show pending sample requests. Separate **Revisar chapitas** controls inspect completed/failed outcomes, empty/loading/error/partial/unavailable/recovered history and long exact amounts. “Preparar otra muestra” resets the synthetic request, not a real pending operation.
