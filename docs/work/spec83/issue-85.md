@@ -51,7 +51,7 @@ Broken server sessions (`ERR_CONNECTION_REFUSED`), one interrupted shell143 and 
 
 #86/#88 consume this actual kit/mapping; #94 must migrate the historical lab body/frame and equivalent cache before revised-art measurements. The measurement helper now hashes actual artSources/model and explicitly labels its legacy body/frame scope; the current missing-resource test follows actual loaded resources. No new timing/profiling or performance result is claimed.
 
-Source inspection is not reproduced authoritative collision/input/authentication behavior. Physical SM-T725 Chrome, specified phone, actual-size physical/touch and revised-art performance remain unperformed. Root owns independent integration review and completion of the remaining spec83 tickets. Final main merge/release/deployment remain ungranted.
+Source inspection is not reproduced authoritative collision/input/authentication behavior. Physical SM-T725 Chrome, a phone whose model/browser remain unspecified, actual-size physical/touch and revised-art performance remain unperformed. Root owns independent integration review and completion of the remaining spec83 tickets. Final main merge/release/deployment remain ungranted.
 
 
 Local ticket85 implementation/artwork evidence is complete for root independent integration review. The next action is to review/integrate the scoped worker commit and reuse the kit in #86/#88; continue #94/#95 evidence/retirement separately. This does not complete parent #83 or authorize main merge.
