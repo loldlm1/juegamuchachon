@@ -8,7 +8,7 @@ import {performance, monitorEventLoopDelay} from 'node:perf_hooks';
 import {createHash} from 'node:crypto';
 import {snakeObserverSource} from './snake-source.mjs';
 import {localSceneObserverSource} from './culebreo-local-observer.mjs';
-import {localReplayPolicy, validateReplayManifest} from './culebreo-replay-policy.mjs';
+import {localReplayPolicy, validateReplayManifest, headlessBrowserLaunch} from './culebreo-replay-policy.mjs';
 import {walletFinancialFacts} from './culebreo-wallet-facts.mjs';
 import {createControlResponseProbe} from './snake-probe-plan.mjs';
 import {dispatchSnakeMouse} from '../acceptance/snake-workload.mjs';
@@ -98,7 +98,9 @@ const persistedFacts = value => ({contract: value.contract, outcome: value.outco
   house_minor: value.house_minor, pool_minor: value.pool_minor, commits: value.commits,
   settlements: value.settlements, pot_minor: value.pot_minor, reserved_minor: value.reserved_minor, incoming_minor: value.incoming_minor});
 try {
-  browser = await chromium.launch({headless: true}); report.environment.browser = await browser.version();
+  const launch = headlessBrowserLaunch(target, process.env);
+  report.environment.browser_display = launch.metadata;
+  browser = await chromium.launch(launch.launch); report.environment.browser = await browser.version();
   for (let i = 0; i < activeCount; i++) {
     const context = await browser.newContext({baseURL: target.origin, viewport: {width: 1280, height: 1000}, locale: 'es-VE'});
     contexts.push(context); context.setDefaultTimeout(15000);
@@ -106,6 +108,12 @@ try {
     const page = await context.newPage(); pages.push(page); observe(page); failures.observe(page, i);
     const health = await page.goto('/health'), peer = await health.serverAddr();
     if (peer?.ipAddress !== '127.0.0.1' || peer.port !== target.port) throw new Error('owned_loopback_peer_required');
+    const nativeFrame = await page.evaluate(() => new Promise(resolve => {
+      const timer = setTimeout(() => resolve(false), 1500);
+      requestAnimationFrame(() => {clearTimeout(timer);resolve(true);});
+    }));
+    if (nativeFrame !== true) throw new Error('native_browser_frame_unavailable');
+    (report.native_frame_preflight ??= []).push({page: i, available: true, scope: 'untimed owned health page; actual native requestAnimationFrame'});
     await login(page, manifest.actors[i]);
   }
   const metrics = operator('metrics').metrics;

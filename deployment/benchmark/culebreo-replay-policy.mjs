@@ -22,3 +22,16 @@ export function validateReplayManifest(m, policy) {
     seats: 12, duration_ms: 300000, input_hz: 5};
   return Object.entries(expected).every(([key, value]) => m.profile[key] === value);
 }
+
+// Only this owned browser child loses desktop display variables. The parent,
+// BEAM, PostgreSQL, binary, flags and private non-display settings are preserved.
+export function headlessBrowserLaunch(policy, environment) {
+  const checked = localReplayPolicy({selection: policy?.selection, database: policy?.database, port: policy?.port});
+  if (policy.origin !== checked.origin || policy.rules !== checked.rules || policy.manifest_name !== checked.manifest_name)
+    throw new Error('owned_local_browser_required');
+  const env = {...environment};
+  delete env.DISPLAY;delete env.WAYLAND_DISPLAY;
+  return {launch: {headless: true, env}, metadata: {mode: 'owned-browser-child-display-isolation-v1',
+    parent_display_present: Object.hasOwn(environment, 'DISPLAY'), parent_wayland_display_present: Object.hasOwn(environment, 'WAYLAND_DISPLAY'),
+    child_display_present: false, child_wayland_display_present: false}};
+}
