@@ -87,6 +87,15 @@ defmodule JuegamuchachonWeb.WalletActivityTest do
     assert {:ok, %{history: first}} = Wallets.activity(token)
     assert {:ok, %{history: second}} = Wallets.activity(token, first.next_cursor)
     assert second.first == 26
+    same_owner_token = Accounts.generate_user_session_token(c.user)
+    assert {:error, :invalid_cursor} = Wallets.activity(same_owner_token, first.next_cursor)
+    expired_session_at = DateTime.add(Juegamuchachon.Clock.utc_now(), -15 * 86_400, :second)
+
+    Repo.update_all(from(t in Accounts.UserToken, where: t.token == ^same_owner_token),
+      set: [inserted_at: expired_session_at]
+    )
+
+    assert {:error, :ineligible} = Wallets.activity(same_owner_token)
 
     {:ok, payload} =
       Phoenix.Token.verify(JuegamuchachonWeb.Endpoint, "wallet-activity-v1", first.next_cursor)
@@ -108,9 +117,13 @@ defmodule JuegamuchachonWeb.WalletActivityTest do
 
     assert {:error, :ineligible} = Wallets.activity(nil)
     {:ok, view, _} = live(c.conn, "/saldo")
+    {:ok, older_view, _} = live(c.conn, "/saldo")
+    older_view |> element("#wallet-older") |> render_click()
     Accounts.delete_user_session_token(token)
     render_click(view, "wallet_older", %{})
     assert_redirect(view, "/users/log-in")
+    send(older_view.pid, :wallet_updated)
+    assert_redirect(older_view, "/users/log-in")
     assert {:error, :ineligible} = Wallets.activity(token, first.next_cursor)
   end
 
