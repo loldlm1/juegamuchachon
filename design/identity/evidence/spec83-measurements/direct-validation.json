@@ -1,7 +1,7 @@
 {
   "status": "pass",
-  "checks": 339,
-  "relativeLinksChecked": 131,
+  "checks": 342,
+  "relativeLinksChecked": 134,
   "failures": [],
   "details": {
     "chromium clean measured source": true,
@@ -255,6 +255,7 @@
     "link docs/work/spec83/issue-94.md ../../../design/identity/evidence/spec83-measurements/lab-320x640.png": true,
     "link docs/work/spec83/issue-94.md ../../../design/identity/evidence/spec83-measurements/browser-coverage-summary.json": true,
     "link docs/work/spec83/issue-94.md ../../../design/identity/evidence/spec83-measurements/interrupted-download.json": true,
+    "link docs/work/spec83/issue-94.md ../../../design/identity/evidence/spec83-measurements/direct-validation.json": true,
     "link design/identity/README.md ../../docs/specs/visual-identity-package.md": true,
     "link design/identity/README.md review.html": true,
     "link design/identity/README.md ../../docs/work/spec-64.md": true,
@@ -287,7 +288,10 @@
     "link design/identity/README.md ../../docs/work/spec64/merge-66.md": true,
     "link design/identity/README.md future-catalog-proof.html": true,
     "link design/identity/README.md ../../docs/work/spec64/issue-72.md": true,
+    "link design/identity/README.md competition-integration.md": true,
+    "link design/identity/README.md ../../docs/work/spec83/issue-88.md": true,
     "link design/identity/README.md ../../docs/work/spec64/issue-68.md": true,
+    "link design/identity/README.md culebreo-kit.md": true,
     "link design/identity/README.md render-lab.html": true,
     "link design/identity/README.md render-measurements.md": true,
     "link design/identity/README.md ../../docs/work/spec64/issue-73.md": true,
@@ -303,7 +307,6 @@
     "link design/identity/README.md ../../docs/work/spec83/selection-84.md": true,
     "link design/identity/README.md ../../docs/work/spec83/issue-92.md": true,
     "link design/identity/README.md culebreo-kit.html": true,
-    "link design/identity/README.md culebreo-kit.md": true,
     "link design/identity/README.md ../../docs/work/spec83/issue-85.md": true,
     "link design/identity/README.md PROVENANCE.md#ticket-85-straight-neck-siblings-and-current-kit": true,
     "link design/identity/README.md ../../docs/work/spec83/issue-86.md": true,
@@ -340,7 +343,9 @@
     "SVG culebreo-elements-v2.svg": true,
     "SVG compact-mark.svg": true,
     "scope unchanged app": true,
-    "whitespace": true
+    "whitespace": true,
+    "remote URL rejected": true,
+    "unknown browser rejected": true
   },
   "operationalRejectionChecks": [
     {
