@@ -95,7 +95,7 @@ defmodule JuegamuchachonWeb.MatchResultLive do
           <p id="result-status" role="status">{status(@result)}</p>
           <p id="result-points-status">
             {if @result.points_state == :saved,
-              do: "Puntos y puestos guardados. Los puntos son masa ganada, no chapitas.",
+              do: "Puntos y puestos guardados. Los puntos no son chapitas.",
               else: "Sin resultado final de puntos ni puestos disponible."}
           </p>
           <ul id="result-players" aria-label="Clasificación de participantes" class="space-y-4">

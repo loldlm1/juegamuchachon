@@ -77,8 +77,8 @@ try{
   expect(snapshot().find(m=>m.id===failedId).status).toBe('running');
   await stop(true);phase='actual VM crash and automatic full refund';expect(await start()).not.toBe(firstPid);
   for(const p of pages.slice(0,2)){await p.goto(`/partidas/${failedId}/resultado`);await expect(p.locator('#match-result')).toHaveAttribute('data-status','refunded',{timeout:15000});await expect(p.locator('#match-refund')).toHaveText('10 chapitas');await expect(p.locator('#match-net')).toHaveText('0 chapitas');await expect(p.locator('#match-fee')).toHaveText('0,00% · 0 chapitas');}
-  for(const p of pages){await p.goto('/saldo');await expect(p.locator('#available-balance')).toHaveText('100 chapitas');await expect(p.locator('#reserved-balance')).toHaveText('0 chapitas');}
   const refunded=snapshot().find(m=>m.id===failedId);expect(refunded.outcome).toBeNull();expect(refunded.receipt.decision).toBe('refunded');
+  phase='refunded result excludes final standings and internal identities';
   for(const p of pages.slice(0,2)){
     await expect(p.locator('#result-players [data-result-row]')).toHaveCount(0);
     await expect(p.locator('#result-points-status')).toContainText('Sin resultado final');
@@ -89,6 +89,8 @@ try{
   }
   mkdirSync('docs/work/spec97/evidence/103',{recursive:true});
   await pages[0].locator('#match-result').screenshot({path:'docs/work/spec97/evidence/103/result-refunded.png'});
+  phase='full-refund wallets and released waiting reservation';
+  for(const p of pages){await p.goto('/saldo');await expect(p.locator('#available-balance')).toHaveText('100 chapitas');await expect(p.locator('#reserved-balance')).toHaveText('0 chapitas');}
   await stop();phase='saved valid outcome without background settlement';await start({pending:true});
   const finite=openRoom(true);await enter(pages[0],finite);await enter(pages[1],finite);const savedId=await match(pages[0]);
   await pages[0].goto(`/partidas/${savedId}/resultado`);await expect.poll(async()=>{await pages[0].reload();return pages[0].locator('#match-result').getAttribute('data-status');},{timeout:20000,intervals:[1000]}).toBe('pending_settlement');

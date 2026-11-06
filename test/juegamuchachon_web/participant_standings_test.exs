@@ -289,6 +289,58 @@ defmodule JuegamuchachonWeb.ParticipantStandingsTest do
     assert unknown.finality == :review
   end
 
+  test "review notifications follow committed error changes while ordinary retries stay financially idempotent",
+       %{conn: conn} do
+    %{match: match, actors: [actor | _]} = GameFixtures.game_fixture()
+    finish(match)
+    {:ok, view, _} = live(log_in_user(conn, actor.user), "/partidas/#{match.id}/resultado")
+    Phoenix.PubSub.subscribe(Juegamuchachon.PubSub, "match:#{match.id}")
+    wallet = Repo.get!(Wallet, actor.user.id)
+    Repo.update!(Ecto.Changeset.change(wallet, incoming_capacity_minor: 0))
+    before = facts()
+
+    assert {:error, :invalid_capacity} = Settlements.settle(match.id)
+    assert_receive :match_updated
+    assert has_element?(view, "#match-result[data-finality='review']")
+    first = Repo.get!(Rooms.Match, match.id)
+    assert first.settlement_error == "invalid_capacity"
+
+    for _ <- 1..2 do
+      assert {:error, :invalid_capacity} = Settlements.settle(match.id)
+      refute_receive :match_updated, 100
+    end
+
+    retried = Repo.get!(Rooms.Match, match.id)
+
+    assert DateTime.compare(retried.settlement_last_attempt_at, first.settlement_last_attempt_at) ==
+             :gt
+
+    assert facts() == before
+    saved = retried.outcome
+    Repo.update!(Ecto.Changeset.change(retried, outcome: Map.put(saved, "version", -1)))
+    assert {:error, :invalid_outcome} = Settlements.settle(match.id)
+    assert_receive :match_updated
+    assert has_element?(view, "#result-points-status", "Sin resultado final")
+    assert {:error, :invalid_outcome} = Settlements.settle(match.id)
+    refute_receive :match_updated, 100
+    assert facts() == before
+
+    Repo.update!(Ecto.Changeset.change(Repo.get!(Rooms.Match, match.id), outcome: saved))
+
+    Repo.update!(
+      Ecto.Changeset.change(Repo.get!(Wallet, actor.user.id),
+        incoming_capacity_minor: wallet.incoming_capacity_minor
+      )
+    )
+
+    assert {:ok, %{status: "settled"}} = Settlements.settle(match.id)
+    assert_receive :match_updated
+    assert has_element?(view, "#match-result[data-finality='settled']")
+    assert has_element?(view, "#match-prize", "8,50 chapitas")
+    assert Repo.aggregate(from(o in Operation, where: o.kind == "match_settlement"), :count) == 2
+    assert Repo.aggregate(from(o in Operation, where: o.kind == "match_refund"), :count) == 0
+  end
+
   defp finish(match) do
     GameFixtures.Clock.advance(10_000)
     assert {:ok, %{"status" => "pending_settlement"}} = GameRuntime.advance(match.id)
