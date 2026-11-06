@@ -21,6 +21,6 @@ The actual preview controller remains unchanged; the injected tool-only observer
 
 ## Measurement and judgment
 
-Pending actual frozen-source collection. Historical [Chromium success, headless Opera failure and isolated headed Opera success](../spec64/render-lab/observations.md) remain unchanged with original hashes and conditions; installed Opera is now139.0.6053.38, so old139.0.6053.22results are not current-browser acceptance.
+Pending actual frozen-source collection. Historical measured source32c9da4eaea04d0499a56c7715776341a55d9692matches all six original raw source/asset hashes in final Chromium/headlessOpera/headedOpera, separate from immutable main review baseline7397594; exploratory evidence lacks that hash map and keeps its original attribution. Historical [Chromium success, headless Opera failure and isolated headed Opera success](../spec64/render-lab/observations.md) remain unchanged with original hashes and conditions; installed Opera is now139.0.6053.38, so old139.0.6053.22results are not current-browser acceptance.
 
 Physical SM-T725 Chrome, phone model/browser identification, actual physical-size/touch/art-performance remain pending. [Guide resolver](../../../design/identity/render-measurements.md#evidence-and-unresolved-acceptance) names the next authorized operator checks; delegated art review cannot supply missing physical measurements.

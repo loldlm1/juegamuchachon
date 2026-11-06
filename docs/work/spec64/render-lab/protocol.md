@@ -1,6 +1,6 @@
 # Rendering lab protocol — revision 1
 
-This is an isolated Canvas2D artwork experiment, not the deployed game, a whole-renderer benchmark or a gameplay capacity result. Actual [observations and pending judgment](observations.md), [derived summary](summary.json) and [raw results](raw/) are retained beside this protocol. [Original source](https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/render-lab.js), [original deterministic model](https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/render-model.mjs), [original review UI](https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/render-lab.html), [ticket evidence](../issue-73.md).
+This is an isolated Canvas2D artwork experiment, not the deployed game, a whole-renderer benchmark or a gameplay capacity result. Actual [observations and pending judgment](observations.md), [derived summary](summary.json) and [raw results](raw/) are retained beside this protocol. [Original source](https://github.com/loldlm1/juegamuchachon/blob/32c9da4eaea04d0499a56c7715776341a55d9692/design/identity/render-lab.js), [original deterministic model](https://github.com/loldlm1/juegamuchachon/blob/32c9da4eaea04d0499a56c7715776341a55d9692/design/identity/render-model.mjs), [original review UI](https://github.com/loldlm1/juegamuchachon/blob/32c9da4eaea04d0499a56c7715776341a55d9692/design/identity/render-lab.html), [ticket evidence](../issue-73.md).
 
 ## Workload and quality
 
