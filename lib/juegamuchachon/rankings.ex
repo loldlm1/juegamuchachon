@@ -10,15 +10,25 @@ defmodule Juegamuchachon.Rankings do
   @eligibility "saved-culebreo-settlement-v1"
 
   def period("daily"), do: :daily
+  def period("historical"), do: :historical
   def period(_), do: :weekly
 
-  def read(period, scope) do
-    Repo.transact(fn -> {:ok, standings(period, scope)} end)
+  def anchor(value) when is_binary(value) and byte_size(value) == 10 do
+    case Date.from_iso8601(value) do
+      {:ok, %Date{year: year} = day} when year in 1..9999 -> day
+      _ -> nil
+    end
+  end
+
+  def anchor(_), do: nil
+
+  def read(period, scope, day \\ nil) do
+    Repo.transact(fn -> {:ok, standings(period, scope, day)} end)
   rescue
     _ in [DBConnection.ConnectionError, Postgrex.Error] -> {:error, :unavailable}
   end
 
-  def standings(period, scope) when period in [:daily, :weekly] do
+  def standings(period, scope, day \\ nil) when period in [:daily, :weekly, :historical] do
     cutoff = Clock.utc_now()
     unit = if period == :weekly, do: "week", else: "day"
 
@@ -29,7 +39,9 @@ defmodule Juegamuchachon.Rankings do
       Repo.all(
         from(
           b in fragment(
-            "(SELECT date_trunc(?::text, ?::timestamp AT TIME ZONE 'UTC' AT TIME ZONE 'America/Caracas') AS local_start, statement_timestamp() AT TIME ZONE 'UTC' AS read_at, pg_current_snapshot()::text AS snapshot)",
+            "(SELECT date_trunc(?::text, LEAST(COALESCE(?::date, today), today)::timestamp) AS local_start, date_trunc(?::text, today::timestamp) AS current_start, statement_timestamp() AT TIME ZONE 'UTC' AS read_at, pg_current_snapshot()::text AS snapshot FROM (SELECT (?::timestamp AT TIME ZONE 'UTC' AT TIME ZONE 'America/Caracas')::date AS today) d)",
+            ^unit,
+            ^day,
             ^unit,
             ^DateTime.to_naive(cutoff)
           ),
@@ -37,6 +49,14 @@ defmodule Juegamuchachon.Rankings do
           on:
             m.status == "settled" and m.finished_at <= ^cutoff and m.settled_at <= ^cutoff and
               fragment("?->>'game_key' = ?", m.contract, ^@game),
+          left_lateral_join:
+            f in fragment(
+              "(SELECT date_trunc(?::text, ? AT TIME ZONE 'UTC' AT TIME ZONE 'America/Caracas') AS local_start, (? AT TIME ZONE 'UTC' AT TIME ZONE 'America/Caracas')::date AS local_day)",
+              ^unit,
+              m.finished_at,
+              m.finished_at
+            ),
+          on: true,
           left_join: r in Rooms.Room,
           on: r.id == m.room_id,
           left_join: p in Rooms.Participation,
@@ -72,6 +92,65 @@ defmodule Juegamuchachon.Rankings do
                 ),
                 :utc_datetime_usec
               ),
+            finished_day: type(f.local_day, :date),
+            available_bounds: %{
+              first_day: type(fragment("?::date", f.local_start), :date),
+              last_day:
+                type(
+                  fragment(
+                    "(? + CASE WHEN ? = 'week' THEN interval '1 week' ELSE interval '1 day' END - interval '1 day')::date",
+                    f.local_start,
+                    ^unit
+                  ),
+                  :date
+                ),
+              starts_at:
+                type(
+                  fragment(
+                    "(? AT TIME ZONE 'America/Caracas' AT TIME ZONE 'UTC')",
+                    f.local_start
+                  ),
+                  :utc_datetime_usec
+                ),
+              ends_at:
+                type(
+                  fragment(
+                    "((? + CASE WHEN ? = 'week' THEN interval '1 week' ELSE interval '1 day' END) AT TIME ZONE 'America/Caracas' AT TIME ZONE 'UTC')",
+                    f.local_start,
+                    ^unit
+                  ),
+                  :utc_datetime_usec
+                )
+            },
+            current_bounds: %{
+              first_day: type(fragment("?::date", b.current_start), :date),
+              last_day:
+                type(
+                  fragment(
+                    "(? + CASE WHEN ? = 'week' THEN interval '1 week' ELSE interval '1 day' END - interval '1 day')::date",
+                    b.current_start,
+                    ^unit
+                  ),
+                  :date
+                ),
+              starts_at:
+                type(
+                  fragment(
+                    "(? AT TIME ZONE 'America/Caracas' AT TIME ZONE 'UTC')",
+                    b.current_start
+                  ),
+                  :utc_datetime_usec
+                ),
+              ends_at:
+                type(
+                  fragment(
+                    "((? + CASE WHEN ? = 'week' THEN interval '1 week' ELSE interval '1 day' END) AT TIME ZONE 'America/Caracas' AT TIME ZONE 'UTC')",
+                    b.current_start,
+                    ^unit
+                  ),
+                  :utc_datetime_usec
+                )
+            },
             read_at: type(b.read_at, :utc_datetime_usec),
             snapshot: b.snapshot,
             match: m,
@@ -93,11 +172,51 @@ defmodule Juegamuchachon.Rankings do
       |> Enum.group_by(& &1.match.id)
       |> Enum.flat_map(fn {_id, group} -> eligible_match(group) end)
 
+    history_start = eligible |> Enum.map(&elem(&1, 0)) |> Enum.min(DateTime, fn -> nil end)
+    history_end = eligible |> Enum.map(&elem(&1, 0)) |> Enum.max(DateTime, fn -> nil end)
+    oldest = Enum.find(rows, &(&1.match && &1.match.finished_at == history_start))
+    newest = Enum.find(rows, &(&1.match && &1.match.finished_at == history_end))
+
+    # Anchors select a day/week, never an accounting cutoff. Clamp to the actual
+    # validated history and current Caracas period from this same statement.
+    bounds =
+      cond do
+        period == :historical ->
+          %{
+            first_day: oldest && oldest.finished_day,
+            last_day: newest && newest.finished_day,
+            starts_at: history_start,
+            ends_at: cutoff
+          }
+
+        is_nil(oldest) ->
+          metadata.current_bounds
+
+        Date.compare(metadata.first_day, oldest.available_bounds.first_day) == :lt ->
+          oldest.available_bounds
+
+        true ->
+          Map.take(metadata, [:first_day, :last_day, :starts_at, :ends_at])
+      end
+
+    step = if period == :weekly, do: 7, else: 1
+
+    previous_day =
+      if period != :historical and not is_nil(oldest) and
+           Date.compare(bounds.first_day, oldest.available_bounds.first_day) == :gt,
+         do: Date.add(bounds.first_day, -step)
+
+    next_day =
+      if period != :historical and
+           Date.compare(bounds.first_day, metadata.current_bounds.first_day) == :lt,
+         do: Date.add(bounds.first_day, step)
+
     totals =
       eligible
       |> Enum.filter(fn {finish, _, _, _} ->
-        DateTime.compare(finish, metadata.starts_at) != :lt and
-          DateTime.compare(finish, metadata.ends_at) == :lt
+        period == :historical or
+          (DateTime.compare(finish, bounds.starts_at) != :lt and
+             DateTime.compare(finish, bounds.ends_at) == :lt)
       end)
       |> Enum.group_by(fn {_, id, _, _} -> id end)
       |> Enum.map(fn {id, entries} ->
@@ -142,15 +261,20 @@ defmodule Juegamuchachon.Rankings do
       cohort: @cohort,
       eligibility: @eligibility,
       period: period,
-      first_day: metadata.first_day,
-      last_day: metadata.last_day,
-      starts_at: metadata.starts_at,
-      ends_at: metadata.ends_at,
+      first_day: bounds.first_day,
+      last_day: bounds.last_day,
+      starts_at: bounds.starts_at,
+      ends_at: bounds.ends_at,
+      previous_day: previous_day,
+      next_day: next_day,
       cutoff: cutoff,
       read_at: metadata.read_at,
       snapshot: metadata.snapshot,
       complete: true,
-      history_starts_at: eligible |> Enum.map(&elem(&1, 0)) |> Enum.min(DateTime, fn -> nil end),
+      history_starts_at: history_start,
+      history_ends_at: history_end,
+      history_first_day: oldest && oldest.finished_day,
+      history_last_day: newest && newest.finished_day,
       positive_count: length(positives),
       eligible_count: length(totals),
       top: Enum.take(positives, 10),

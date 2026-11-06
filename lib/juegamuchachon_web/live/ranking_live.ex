@@ -4,11 +4,17 @@ defmodule JuegamuchachonWeb.RankingLive do
 
   def handle_params(params, _uri, socket) do
     period = Rankings.period(params["period"])
-    same_scope = socket.assigns[:period] == period
+    day = if period != :historical, do: Rankings.anchor(params["day"])
+
+    same_scope =
+      socket.assigns[:period] == period and
+        (period == :historical or (not is_nil(day) and socket.assigns[:selection_day] == day))
 
     {:noreply,
      socket
      |> assign(:period, period)
+     |> assign(:selection_day, day)
+     |> assign(:read_state, if(same_scope, do: socket.assigns[:read_state], else: nil))
      |> assign(:result, if(same_scope, do: socket.assigns[:result], else: nil))
      |> read()}
   end
@@ -16,10 +22,19 @@ defmodule JuegamuchachonWeb.RankingLive do
   def handle_event("refresh", _, socket), do: {:noreply, read(socket)}
 
   defp read(socket) do
-    case Rankings.read(socket.assigns.period, socket.assigns.current_scope) do
+    case Rankings.read(
+           socket.assigns.period,
+           socket.assigns.current_scope,
+           socket.assigns.selection_day
+         ) do
       {:ok, result} ->
         recovered = socket.assigns[:read_state] in [:stale, :unavailable]
-        assign(socket, result: result, read_state: if(recovered, do: :recovered, else: :complete))
+
+        assign(socket,
+          result: result,
+          selection_day: if(result.period != :historical, do: result.first_day),
+          read_state: if(recovered, do: :recovered, else: :complete)
+        )
 
       {:error, :unavailable} ->
         assign(socket, :read_state, if(socket.assigns.result, do: :stale, else: :unavailable))
@@ -41,20 +56,25 @@ defmodule JuegamuchachonWeb.RankingLive do
         <p id="ranking-provenance">
           Chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje. No son Bs reales.
         </p>
-        <nav aria-label="Período del ranking" class="flex gap-3">
+        <nav aria-label="Período del ranking" class="flex flex-wrap gap-3">
           <.link
             id="ranking-daily"
             patch={~p"/ranking?period=daily"}
             class="btn"
-            aria-current={if @period == :daily, do: "page"}
+            aria-current={if (@period == :daily and @result) && is_nil(@result.next_day), do: "page"}
           >Hoy</.link>
           <.link
             id="ranking-weekly"
             patch={~p"/ranking"}
             class="btn"
-            aria-current={if @period == :weekly, do: "page"}
+            aria-current={if (@period == :weekly and @result) && is_nil(@result.next_day), do: "page"}
           >Esta semana</.link>
-          <button class="btn" disabled title="Próximamente">Histórico</button>
+          <.link
+            id="ranking-historical"
+            patch={~p"/ranking?period=historical"}
+            class="btn"
+            aria-current={if @period == :historical, do: "page"}
+          >Histórico</.link>
         </nav>
         <button id="ranking-refresh" class="btn" phx-click="refresh" phx-disable-with="Consultando…">
           {if @read_state in [:stale, :unavailable],
@@ -71,10 +91,38 @@ defmodule JuegamuchachonWeb.RankingLive do
           Ranking actualizado. La lectura vuelve a estar disponible.
         </p>
         <%= if @result do %>
-          <p id="ranking-period">
+          <p :if={@period != :historical} id="ranking-period">
             {date(@result.first_day)}<span :if={@period == :weekly}> al {date(@result.last_day)}</span>
             · Hora de Caracas (America/Caracas). La semana empieza el lunes.
           </p>
+          <p id="ranking-history">
+            <%= if @result.history_starts_at do %>
+              Historial elegible disponible: {date(@result.history_first_day)} al {date(
+                @result.history_last_day
+              )},
+              por fecha de finalización en Caracas. No acredita una historia completa anterior.
+            <% else %>
+              No hay historial elegible disponible en esta lectura.
+            <% end %>
+          </p>
+          <nav
+            :if={@period != :historical}
+            aria-label="Recorrer períodos disponibles"
+            class="flex flex-wrap gap-3"
+          >
+            <.link
+              :if={@result.previous_day}
+              id="ranking-previous"
+              patch={~p"/ranking?#{%{period: @period, day: Date.to_iso8601(@result.previous_day)}}"}
+              class="btn"
+            >Período anterior</.link>
+            <.link
+              :if={@result.next_day}
+              id="ranking-next"
+              patch={~p"/ranking?#{%{period: @period, day: Date.to_iso8601(@result.next_day)}}"}
+              class="btn"
+            >Período siguiente</.link>
+          </nav>
           <p id="ranking-freshness">
             Última lectura completa: {timestamp(@result.read_at)} UTC. Resultados liquidados hasta {timestamp(
               @result.cutoff
@@ -95,20 +143,20 @@ defmodule JuegamuchachonWeb.RankingLive do
               else: "No hay cuentas con beneficio positivo en este período."}
           </p>
           <div :if={@result.top != []} class="overflow-x-auto">
-            <table id="ranking-top" class="table w-full">
+            <table id="ranking-top" class="table w-full table-fixed">
               <caption class="text-left font-semibold">
                 Los diez primeros con beneficio positivo
               </caption>
-              <thead>
+              <thead class="whitespace-normal">
                 <tr>
-                  <th scope="col">Puesto</th><th scope="col">Usuario</th><th scope="col">
+                  <th scope="col" class="w-20">Puesto</th><th scope="col">Usuario</th><th scope="col">
                     Beneficio neto
                   </th>
                 </tr>
               </thead>
               <tbody>
                 <tr :for={entry <- @result.top}>
-                  <td>{entry.position}</td><td>{entry.username}</td><td>
+                  <td>{entry.position}</td><td class="break-all">{entry.username}</td><td class="break-words">
                     {Money.format(entry.net_minor)}
                   </td>
                 </tr>
