@@ -1,0 +1,28 @@
+{
+  "kind": "Nested V8 function/block ranges, not line/branch/byte coverage",
+  "sourceCommit": "c5539031a0f972b9cf6951138d0948ca06f5e3e6",
+  "rows": [
+    {
+      "source": "render-lab.js",
+      "coveredV8Ranges": 102,
+      "V8Ranges": 124,
+      "V8RangePercent": 82.26,
+      "coveredFunctions": 33,
+      "functions": 37
+    },
+    {
+      "source": "render-model.mjs",
+      "coveredV8Ranges": 36,
+      "V8Ranges": 41,
+      "V8RangePercent": 87.8,
+      "coveredFunctions": 16,
+      "functions": 18
+    }
+  ],
+  "modelNativeCoverage": {
+    "line": 100,
+    "branch": 100,
+    "function": 100
+  },
+  "limits": "Preview observer/finite launcher operational paths are not separately line/branch covered; actual full invocation and injected collector browser behavior are verified. Pure previewSamples has native coverage; script resource ranges below do not imply tool coverage."
+}

@@ -1,0 +1,74 @@
+Ticket85 ECC TDD evidence (2026-11-05)
+Actual npm runner resolved from package.json/lockfile; Node24.16.0, npm11.13.0.
+No extra RED/GREEN checkpoint commits were selected.
+
+MODEL RED:
+node --test test/benchmark/identity_culebreo_art.test.mjs
+ERR_MODULE_NOT_FOUND: planned culebreo-art-model.mjs did not exist.
+This was the intended new local API seam, not a missing installed dependency.
+MODEL GREEN:
+node --test --experimental-test-coverage --test-coverage-include='**/culebreo-art-model.mjs' test/benchmark/identity_culebreo_art.test.mjs
+4 tests PASS;100.00% lines,100.00% branches,100.00% functions.
+Existing render-model regression:4 additional PASS.
+
+MAPPING RED:
+identity_culebreo85 --grep 'body and head'
+Missing declared logical mapping: expected truthy, received null.
+The source also had an own15-unit body/head displacement and unrotated rival heads.
+MAPPING GREEN:
+Same target PASS; all12 actual screen-transformed image/path centers coincide,
+head outward heading matches the rendered trail tangent (<.03rad).
+
+RESET RED:
+identity_culebreo85 --grep 'held impulse'
+After reset score0, held boost still displayed owner trail:
+Expected hidden; received visible.
+RESET GREEN:
+Same target PASS after reset restores empty paid-mass/credit fixture.
+Paid/empty/disabled/protected cases and held-input separation pass.
+
+MATERIAL RED:
+Finite lock-owned server4190; identity_culebreo85 --grep 'native tube'
+Actual composited top green34, lower green223: expected upper >283, received34.
+MATERIAL GREEN:
+Same target PASS after shared head-to-tail normal offset order is corrected.
+Horizontal+45deg actual pixel-side checks pass; navy/light32-case proof rendered.
+
+LAB ERROR RED:
+identity_render_lab --grep 'missing local asset'
+Old v1 abort URL did not intercept current v2 resource.
+Expected 'No se pudo preparar'; received 'Listo. La escena está quieta...'.
+LAB ERROR GREEN:
+Actual loaded artSources resource URL selected from initialization; abort+reload.
+Healthy preparation + missing-resource visible-error checks:2/2 PASS. No timing run.
+
+ACTUAL CSS SIZE RED:
+identity_culebreo85 --grep 'straight-neck kit proof'
+Observable image screen matrix at1280: expected96; received111.60000000000001.
+ACTUAL CSS SIZE GREEN:
+Fixed240CSSpx scene plots; complete own8-check suite PASS after proof-only change.
+All32 tiles ×5 viewports=160 cases; transformed96/48CSS frames match expected
+with maximum float error2.842170943040401e-14; no page horizontal overflow.
+
+BROAD AFFECTED REPLAY:
+/usr/bin/flock -x /tmp/jm-spec83-browser.lock python3 /tmp/jm-spec83-browser85.py acceptance test/e2e/identity_practice.spec.ts test/e2e/identity_treatments.spec.ts test/e2e/identity_culebreo85.spec.ts test/e2e/identity_competition.spec.ts
+46/46 PASS on integration185bb08, final runtime art e401722a.
+A subsequent kitCSS/test-only size correction used the focused8/8 replay above.
+Current integration651372c merged before handoff; owned runtime hashes unchanged.
+Shared README/COPY/STATES append conflicts preserved both85/92 sections.
+No new broad replay is claimed against92 source; its independent review is separate.
+
+NON-RED / NON-ACCEPTANCE ATTEMPTS:
+An expired own4188 server caused ERR_CONNECTION_REFUSED in queued checks;
+one shell exited143 before testing. A first test-only lab URL repair attempted
+Node import of import.meta JavaScript under Playwright CommonJS and failed setup.
+None is counted as intendedRED or finalGREEN. Final finite launchers acquired
+flock before starting server4190, used exact subprocess cleanup and never sent
+signals to root4174/other worker servers. Old33/36/45 passes predate final fixes.
+
+FINAL CURRENT VISUAL REVIEW:
+Coordinating agent under owner delegation accepted renderer e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631,
+proofCSS f606ac1c00e9db8267bfc23bd8f7227a3691f091a4d314ee897d0b8092ff9d59,
+joined proof09452195704c1f79d7ceaa825870bc47a44c971e1780b2b7d2844a21be483e1c.
+Pre-size f2f01511 proof is historical material evidence only.
+No direct owner approval, physical-device or revised-art performance claim.

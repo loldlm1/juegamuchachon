@@ -1,0 +1,12 @@
+
+Running 5 tests using 1 worker
+
+(node:768196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › test/e2e/identity_account.spec.ts:11:5 › catalog account action reaches the local login specimen and keeps profile information (2.1s)
+  ✓  2 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out Practicar gate connects its actual account next step (1.2s)
+  ✓  3 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › signed-out Ver salas para jugar gate connects its actual account next step (1.2s)
+  ✓  4 [chromium] › test/e2e/identity_handoff.spec.ts:16:7 › unverified Ver salas para jugar gate connects its actual account next step (1.2s)
+  ✓  5 [chromium] › test/e2e/identity_handoff.spec.ts:32:5 › standalone practice gate connects login without enabling the scene (767ms)
+
+  5 passed (8.3s)

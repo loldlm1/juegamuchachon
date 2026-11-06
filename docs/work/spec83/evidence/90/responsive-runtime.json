@@ -1,0 +1,1475 @@
+{
+  "browser": "156.0.8078.4",
+  "cases": [
+    {
+      "view": "login",
+      "width": 320,
+      "height": 812,
+      "targets": 7,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "register",
+      "width": 320,
+      "height": 812,
+      "targets": 8,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "verification",
+      "width": 320,
+      "height": 812,
+      "targets": 6,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "recovery",
+      "width": 320,
+      "height": 812,
+      "targets": 5,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "reset",
+      "width": 320,
+      "height": 812,
+      "targets": 5,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "settings",
+      "width": 320,
+      "height": 812,
+      "targets": 7,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "username",
+      "width": 320,
+      "height": 812,
+      "targets": 3,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "login",
+      "width": 375,
+      "height": 812,
+      "targets": 7,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "register",
+      "width": 375,
+      "height": 812,
+      "targets": 8,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "verification",
+      "width": 375,
+      "height": 812,
+      "targets": 6,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "recovery",
+      "width": 375,
+      "height": 812,
+      "targets": 5,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "reset",
+      "width": 375,
+      "height": 812,
+      "targets": 5,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "settings",
+      "width": 375,
+      "height": 812,
+      "targets": 7,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "username",
+      "width": 375,
+      "height": 812,
+      "targets": 3,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "login",
+      "width": 390,
+      "height": 844,
+      "targets": 7,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "register",
+      "width": 390,
+      "height": 844,
+      "targets": 8,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "verification",
+      "width": 390,
+      "height": 844,
+      "targets": 6,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "recovery",
+      "width": 390,
+      "height": 844,
+      "targets": 5,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "reset",
+      "width": 390,
+      "height": 844,
+      "targets": 5,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "settings",
+      "width": 390,
+      "height": 844,
+      "targets": 7,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "username",
+      "width": 390,
+      "height": 844,
+      "targets": 3,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "login",
+      "width": 844,
+      "height": 390,
+      "targets": 7,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "register",
+      "width": 844,
+      "height": 390,
+      "targets": 8,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "verification",
+      "width": 844,
+      "height": 390,
+      "targets": 6,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "recovery",
+      "width": 844,
+      "height": 390,
+      "targets": 5,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "reset",
+      "width": 844,
+      "height": 390,
+      "targets": 5,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "settings",
+      "width": 844,
+      "height": 390,
+      "targets": 7,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "username",
+      "width": 844,
+      "height": 390,
+      "targets": 3,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "login",
+      "width": 1280,
+      "height": 800,
+      "targets": 7,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "register",
+      "width": 1280,
+      "height": 800,
+      "targets": 8,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "verification",
+      "width": 1280,
+      "height": 800,
+      "targets": 6,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "recovery",
+      "width": 1280,
+      "height": 800,
+      "targets": 5,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "reset",
+      "width": 1280,
+      "height": 800,
+      "targets": 5,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "settings",
+      "width": 1280,
+      "height": 800,
+      "targets": 7,
+      "horizontalOverflow": false
+    },
+    {
+      "view": "username",
+      "width": 1280,
+      "height": 800,
+      "targets": 3,
+      "horizontalOverflow": false
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=login&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=register&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=verification&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=recovery&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=reset&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=settings&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=username&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=login&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=register&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=verification&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=recovery&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=reset&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=settings&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=username&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=login&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=register&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=verification&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=recovery&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=reset&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=settings&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=username&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=login&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=register&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=verification&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=recovery&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=reset&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=settings&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=username&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=login&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=register&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=verification&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=recovery&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=reset&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=settings&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=username&account=older-terms&long=1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=verification&state=reauthenticate&account=unverified"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=reset&state=expired&account=unverified"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.html?view=recovery&state=sent&account=unverified"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/tokens.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/styles.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.css"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/account.js"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/wordmark.svg"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/exports/mascot-small.webp"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4203/fonts/montserrat.woff2"
+    }
+  ],
+  "storage": {
+    "local": 0,
+    "session": 0,
+    "cookies": ""
+  },
+  "errors": [],
+  "kind": "local Chromium emulation and static loopback resources; no physical or application acceptance"
+}

@@ -5,7 +5,8 @@ import { resolve } from 'node:path';
 const enabled = process.env.IDENTITY_REVIEW === '1';
 if (enabled && !process.env.BASE_URL) throw new Error('IDENTITY_REVIEW=1 requires BASE_URL for the standalone review server.');
 test.skip(!enabled, 'Standalone identity bundle only; opt in with IDENTITY_REVIEW=1 and BASE_URL.');
-const evidence = resolve(process.env.IDENTITY_FUTURE_EVIDENCE_DIR || 'tmp/spec64-72-ui-evidence');
+test.use({ hasTouch: true });
+const evidence = resolve(process.env.IDENTITY_FUTURE_EVIDENCE_DIR || 'tmp/spec83-93-ui-evidence');
 if (enabled) mkdirSync(evidence, { recursive: true });
 const concepts = [
   { key: 'corredera', name: 'Corredera', genre: 'Carreras de obstáculos' },
@@ -44,20 +45,41 @@ async function contrast(target: Locator) {
 }
 
 test('each finished cover opens an honest concept and returns through available Culebreo', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   for (const concept of concepts) {
     const card = page.getByRole('article', { name: concept.name, exact: true });
     await expect(card.locator('.future-art img')).toBeVisible();
     await expect(card).toContainText('En proyecto');
     await expect(card.getByRole('button', { name: 'Aún no disponible', exact: true })).toBeDisabled();
-    await card.getByRole('link', { name: `Ver propuesta de ${concept.name}`, exact: true }).click();
+    await card.getByRole('link', { name: `Ver propuesta de ${concept.name}`, exact: true }).tap();
     await expect(page).toHaveURL(new RegExp(`#${concept.key}$`));
     const destination = page.locator('#future-view');
     await expect(destination.getByRole('heading', { name: concept.name, exact: true })).toBeFocused();
     await expect(destination).toContainText(concept.genre);
     await expect(destination.getByRole('status')).toContainText('Aún no disponible');
     await expect(destination).toContainText('ilustración de la propuesta');
+    await expect(destination.locator('#future-title-art')).toHaveAttribute('src', `./exports/${concept.key}-title.svg`);
     await expect(destination.getByRole('button', { name: /jugar|practicar|reservar|anotarme/i })).toHaveCount(0);
+    await destination.getByRole('link', { name: 'Ver Culebreo', exact: true }).tap();
+    await expect(page.getByRole('heading', { name: 'Culebreo', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'Volver a juegos', exact: true }).tap();
+  }
+});
+
+test('failed concept artwork keeps readable names, honest status and the route to Culebreo', async ({ page }) => {
+  await page.route(/\/exports\/(corredera|pinta-la-zona)-(cover(?:-small)?\.webp|title\.svg)$/, route => route.fulfill({ status: 200, contentType: 'image/webp', body: 'invalid local image specimen' }));
+  await page.goto('/');
+  for (const concept of concepts) {
+    const card = page.getByRole('article', { name: concept.name, exact: true });
+    await expect(card.getByText('No pudimos cargar esta ilustración. La propuesta sigue en proyecto.', { exact: true })).toBeVisible();
+    await expect(card.getByRole('heading', { name: concept.name, exact: true })).toBeVisible();
+    await card.getByRole('link', { name: `Ver propuesta de ${concept.name}`, exact: true }).click();
+    const destination = page.locator('#future-view');
+    await expect(destination.getByText('No pudimos cargar esta ilustración. La propuesta sigue en proyecto.', { exact: true })).toBeVisible();
+    await expect(destination.locator('#future-title-text')).toBeVisible();
+    await expect(destination.getByRole('heading', { name: concept.name, exact: true })).toBeFocused();
+    await expect(destination.getByRole('status')).toContainText('Aún no disponible');
     await destination.getByRole('link', { name: 'Ver Culebreo', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Culebreo', exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Volver a juegos', exact: true }).click();
@@ -92,7 +114,7 @@ test('direct links, history, account and unavailable/empty demonstrations keep c
   await expect(page.getByRole('link', { name: 'Ver propuesta de Pinta la Zona', exact: true })).toBeVisible();
   for (const hash of ['otra-cosa', '__proto__', 'constructor', '%3Cscript%3E', 'corredera/../../else']) {
     await page.goto(`/#${hash}`);
-    await expect(page.getByRole('heading', { name: '¿A qué jugamos?', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Tu próxima jugada.', exact: true })).toBeVisible();
     await expect(page.locator('#future-view')).toBeHidden();
   }
 });
@@ -193,8 +215,17 @@ test('future-concept navigation has measured V8 function/block range coverage', 
     await page.getByRole('link', { name: `Ver propuesta de ${concept.name}`, exact: true }).click();
   }
   await page.getByRole('link', { name: 'Juegos', exact: true }).click();
+  await page.route(/\/exports\/pinta-la-zona-(cover(?:-small)?\.webp|title\.svg)$/, route => route.fulfill({ status: 200, contentType: 'image/webp', body: 'invalid local image specimen' }));
+  await page.getByRole('link', { name: 'Ver propuesta de Pinta la Zona', exact: true }).click();
+  await expect(page.locator('#future-view .future-art-error')).toBeVisible();
+  await expect(page.locator('#future-title-text')).toBeVisible();
+  await page.unrouteAll();
+  await page.getByRole('button', { name: 'Volver a juegos', exact: true }).click();
+  await page.getByRole('link', { name: 'Ver propuesta de Corredera', exact: true }).click();
+  await ready(page);
+  await expect(page.locator('#future-title-art')).toBeVisible();
   const entries = (await page.coverage.stopJSCoverage()).filter(entry => entry.url.endsWith('/catalog.js'));
-  const names = ['renderFutureConcept', 'showView'];
+  const names = ['bindFutureArtwork', 'renderFutureConcept', 'showView'];
   const allFunctions = entries.flatMap(entry => entry.functions);
   const owners = allFunctions.filter(fn => names.includes(fn.functionName));
   const functions = allFunctions.filter(fn => owners.some(owner => fn.ranges[0].startOffset >= owner.ranges[0].startOffset && fn.ranges[0].endOffset <= owner.ranges[0].endOffset) || fn.functionName === 'returnFromFutureConcept');

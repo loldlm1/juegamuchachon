@@ -1,9 +1,11 @@
-import { renderScene } from './practice-art.js';
+import { renderScene, renderArenaBase } from './practice-art.js';
+import { boostPresentation } from './culebreo-art-model.mjs';
 const byId = id => document.getElementById(id);
 const dialog = byId('practice-dialog');
 const account = byId('practice-account');
 const stateChoice = byId('sample-state');
 const stage = byId('practice-stage');
+renderArenaBase(byId('arena-backdrop'));
 const panels = ['instructions', 'menu', 'completed', 'error'];
 let terminalState = null;
 const titles = { instructions: 'Agárrale el truco', menu: 'Tu rato de práctica', completed: '¡Buena vuelta!', error: 'La práctica tropezó' };
@@ -17,12 +19,14 @@ function draw() {
 }
 function effect() {
   const current = byId('effect').value;
-  stage.dataset.effect = current;
-  byId('owner-protection').toggleAttribute('hidden', current !== 'protected');
-  byId('owner-trail').toggleAttribute('hidden', current !== 'boost');
-  byId('effect-label').textContent = current === 'protected' ? '◌ Reaparición protegida' : current === 'boost' ? '» Impulso · gasta masa' : '● Sin efecto';
+  const availability = byId('boost-availability').value;
+  const { effect: shown } = boostPresentation({ held:current === 'boost', enabled:availability !== 'disabled', paid:availability === 'paid', protected:current === 'protected' });
+  stage.dataset.effect = shown;
+  byId('owner-protection').toggleAttribute('hidden', shown !== 'protected');
+  byId('owner-trail').toggleAttribute('hidden', shown !== 'boost');
+  byId('effect-label').textContent = shown === 'protected' ? '◌ Reaparición protegida' : shown === 'boost' ? '» Impulso · gasta masa' : shown === 'unavailable' ? '» Sin impulso disponible' : '● Sin efecto';
   byId('boost').setAttribute('aria-pressed', String(current === 'boost'));
-  byId('control-feedback').textContent = current === 'protected' ? 'Reaparición protegida: no hay impulso durante la protección. Señal de muestra.' : current === 'boost' ? 'Señal: Impulso; consume masa ganada, nunca chapitas.' : 'Sin efecto. Prueba los controles: solo muestran su respuesta visual.';
+  byId('control-feedback').textContent = shown === 'protected' ? 'Reaparición protegida: no hay impulso durante la protección. Señal de muestra.' : shown === 'boost' ? 'Señal: Impulso; consume masa ganada, nunca chapitas. Tramo pagado: 1 de masa por 250 ms en este perfil de muestra.' : shown === 'unavailable' ? availability === 'disabled' ? 'Este perfil no permite impulso. Pulsar no activa la estela.' : 'Sin masa pagada ni crédito disponible: pulsar no activa la estela.' : 'Sin efecto. Prueba los controles: solo muestran su respuesta visual.';
   draw();
 }
 function show(next) {
@@ -45,6 +49,7 @@ function reset(next) {
   terminalState = null;
   byId('score').textContent = '0';
   byId('effect').value = 'normal';
+  byId('boost-availability').value = 'empty';
   effect();
   byId('control-feedback').textContent = 'Empezamos de cero. Tus chapitas y tu ranking siguen igual.';
   show(next);
@@ -79,6 +84,7 @@ stateChoice.addEventListener('change', () => {
 account.addEventListener('change', access);
 byId('density').addEventListener('change', draw);
 byId('effect').addEventListener('change', effect);
+byId('boost-availability').addEventListener('change', effect);
 byId('long-names').addEventListener('change', event => {
   byId('player-name').textContent = event.target.checked ? 'TÚ · ArepitaConQuesoYGuasacacaDelÁvila' : 'TÚ · Arepita';
 });
@@ -89,7 +95,7 @@ byId('boost').addEventListener('click', () => {
   }
   byId('effect').value = byId('effect').value === 'boost' ? 'normal' : 'boost';
   effect();
-  byId('control-feedback').textContent = byId('effect').value === 'boost' ? 'Impulso: consume masa ganada, nunca chapitas. Señal de muestra.' : 'Impulso suelto. Señal de muestra.';
+  if (byId('effect').value !== 'boost') byId('control-feedback').textContent = 'Impulso suelto. Señal de muestra.';
 });
 byId('joystick').addEventListener('click', () => { byId('control-feedback').textContent = 'Dirección: derecha. Señal de muestra; la escena sigue fija.'; });
 byId('joystick').addEventListener('keydown', event => {

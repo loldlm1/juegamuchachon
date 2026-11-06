@@ -1,0 +1,74 @@
+{
+  "reviewedIntegration": "9a30191d1038d56de65506c364e3b4481fe73e15",
+  "worker": "3733d6313df5f3250a816304be45c43b3b435406",
+  "reviewMerge": "360f8644fe06fc765d0629a7494e07ce7fafb8bc",
+  "browser": "156.0.8078.4",
+  "accountTests": {
+    "passed": 24,
+    "failed": 0
+  },
+  "sharedGateTests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "responsive": {
+    "passed": 35,
+    "viewports": [
+      [
+        320,
+        812
+      ],
+      [
+        375,
+        812
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        1280,
+        800
+      ]
+    ],
+    "localGETs": 288,
+    "faults": [],
+    "storage": {
+      "local": 0,
+      "session": 0,
+      "cookies": ""
+    },
+    "dialog": "heading/Tab/reverseTab/Escape/return passed"
+  },
+  "direct": {
+    "sourceHashes": 16,
+    "sourceProofHashes": 7,
+    "proofHashes": 11,
+    "currentAssets": 53,
+    "originalAssetsPreserved": 39,
+    "rawCoverageRecomputed": {
+      "covered": 123,
+      "total": 125,
+      "functionsCovered": 25,
+      "functionsTotal": 25,
+      "explicitZeroOverridesInCaptures": 191,
+      "uncovered": [
+        "11904:12103/12056:12079",
+        "15004:15439/15205:15232"
+      ]
+    }
+  },
+  "references": {
+    "htmlIds": 84,
+    "localHtmlReferences": 12,
+    "localMarkdownLinks": 231,
+    "jsonParsed": 12,
+    "conflictMarkers": 0,
+    "forbiddenAccountJsApis": []
+  },
+  "scope": "standalone design and source handoff; no application or target acceptance"
+}

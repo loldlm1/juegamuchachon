@@ -1,8 +1,23 @@
+import { createCatalogPreview } from './catalog-preview.js';
+import { createRankingController } from './ranking-controller.mjs';
+import { createFixtureReader } from './ranking-fixtures.mjs';
 const byId = id => document.getElementById(id);
 const accountChoice = byId('account-state');
 const catalogChoice = byId('catalog-state');
 const longChoice = byId('long-content');
 const dialog = byId('local-dialog');
+const preview = createCatalogPreview(byId('catalog-preview'));
+let dialogTrigger;
+let ranking;
+const rankingReader = createFixtureReader({ scenario: () => byId('ranking-scenario').value, outcome: () => byId('data-state').value });
+const ownIdentity = () => accountChoice.value === 'signed-out' ? null : 'A';
+function ensureRanking() {
+  if (!ranking) ranking = createRankingController({
+    root: byId('ranking-component'), reader: rankingReader, ownId: ownIdentity(), longNames: () => longChoice.checked,
+    onRender: () => { byId('read-count').textContent = `${rankingReader.count} lecturas locales · ${rankingReader.pending} retenidas · sin consultas al servidor`; },
+  });
+}
+
 
 function showDialog(title, copy, returnToGame = false) {
   byId('practice-sample')?.remove();
@@ -11,6 +26,7 @@ function showDialog(title, copy, returnToGame = false) {
   byId('dialog-title').textContent = title;
   byId('dialog-copy').textContent = copy;
   byId('dialog-close').textContent = returnToGame ? 'Volver al juego' : 'Cerrar';
+  dialogTrigger = document.activeElement;
   dialog.showModal();
   byId('dialog-title').focus();
 }
@@ -101,11 +117,11 @@ function renderAccount() {
   byId('account-button').setAttribute('aria-label', signedOut ? 'Entrar' : `Perfil de ${name}`);
   byId('account-notice').hidden = accountChoice.value !== 'unverified';
   byId('welcome-copy').textContent = longChoice.checked
-    ? 'Una partidita para estirar los reflejos, compartir con la gente y disfrutar el rato, aunque tu nombre de jugador sea larguísimo.'
-    : 'Una partidita, un buen reto y ganas de pasarla bien.';
+    ? 'Encuentra tu espacio en la arena, practica a tu ritmo y revisa las condiciones antes de elegir una sala para competir.'
+    : 'Entra a la arena. Encuentra tu espacio.';
   byId('game-description').textContent = longChoice.checked
-    ? 'Muévete con maña, recoge comida y encuentra tu espacio entre las serpientes de la arena. Si es tu primera vuelta, entra a Práctica y ve agarrándole el truco con calma.'
-    : 'Muévete con maña, recoge comida y encuentra tu espacio en la arena.';
+    ? 'Recoge comida, encuentra tu espacio entre cuerpos cada vez más largos y decide cuándo usar el impulso. Si es tu primera vuelta, practica a tu ritmo.'
+    : 'Recoge comida, encuentra tu espacio y decide cuándo usar el impulso.';
 }
 
 const messages = {
@@ -119,6 +135,7 @@ function renderCatalog() {
   const message = messages[state];
   byId('games-grid').hidden = Boolean(message);
   byId('catalog-message').hidden = !message;
+  syncPreview();
   if (message) {
     ['message-title', 'message-copy', 'catalog-recovery', 'message-icon'].forEach((id, index) => {
       byId(id).textContent = message[index];
@@ -126,7 +143,7 @@ function renderCatalog() {
   }
   const unavailable = state === 'unavailable';
   document.querySelectorAll('[data-action="practice"], [data-action="rooms"]').forEach(button => { button.disabled = unavailable; });
-  byId('availability-text').textContent = unavailable ? 'No disponible por ahora' : 'Para jugar';
+  byId('availability-text').textContent = unavailable ? 'No disponible por ahora' : 'Disponible';
   byId('detail-unavailable').hidden = !unavailable;
   byId('catalog-feedback').hidden = !['partial', 'success', 'unavailable'].includes(state);
   byId('catalog-feedback').textContent = state === 'partial'
@@ -139,15 +156,40 @@ const futureConcepts = {
     title: 'Corredera', genre: 'Carreras de obstáculos',
     short: 'Una propuesta con ganas de carrera. Todavía estamos dándole forma.',
     long: 'Una propuesta de carreras de obstáculos con energía para compartir. La estamos pensando con calma; por ahora puedes conocer su ilustración y volver a los juegos disponibles.',
-    alt: 'Personaje coral y dorado entre formas azules: ilustración conceptual de Corredera',
+    alt: 'Personaje coral y ámbar de gesto confiado entre formas escultóricas azules: ilustración conceptual de Corredera',
   },
   'pinta-la-zona': {
     title: 'Pinta la Zona', genre: 'Captura de territorio',
     short: 'Una propuesta para darle color al encuentro. Por ahora, sigue en proyecto.',
     long: 'Una propuesta de captura de territorio para darle color al encuentro. La estamos pensando con calma; por ahora puedes conocer su ilustración y volver a los juegos disponibles.',
-    alt: 'Personaje turquesa entre regiones abstractas de colores: ilustración conceptual de Pinta la Zona',
+    alt: 'Personaje turquesa facetado de gesto sereno sobre planos abstractos de color: ilustración conceptual de Pinta la Zona',
   },
 };
+
+// A missing illustration never removes the proposal's name, status or next action.
+function bindFutureArtwork() {
+  document.querySelectorAll('.future-art, .future-detail-art').forEach(picture => {
+    const image = picture.querySelector('img');
+    const fallback = picture.nextElementSibling;
+    const update = () => {
+      const failed = image.complete && image.naturalWidth === 0;
+      picture.hidden = failed;
+      fallback.hidden = !failed;
+    };
+    image.addEventListener('load', update);
+    image.addEventListener('error', update);
+    if (image.complete) update();
+  });
+  const title = byId('future-title-art');
+  const updateTitle = () => {
+    const failed = title.complete && title.naturalWidth === 0;
+    title.hidden = failed;
+    byId('future-title-text').classList.toggle('visually-hidden', !failed);
+  };
+  title.addEventListener('load', updateTitle);
+  title.addEventListener('error', updateTitle);
+  if (title.complete) updateTitle();
+}
 
 function renderFutureConcept() {
   document.querySelectorAll('[data-future-description]').forEach(element => {
@@ -157,7 +199,8 @@ function renderFutureConcept() {
   const key = location.hash.slice(1);
   const concept = Object.hasOwn(futureConcepts, key) ? futureConcepts[key] : null;
   if (!concept) return false;
-  byId('future-detail-title').textContent = concept.title;
+  byId('future-title-text').textContent = concept.title;
+  byId('future-title-art').src = `./exports/${key}-title.svg`;
   byId('future-genre').textContent = concept.genre;
   byId('future-description').textContent = longChoice.checked ? concept.long : concept.short;
   byId('future-cover').src = `./exports/${key}-cover.webp`;
@@ -169,12 +212,20 @@ function renderFutureConcept() {
   return concept;
 }
 
+function syncPreview() {
+  const detail = location.hash === '#culebreo';
+  const future = Object.hasOwn(futureConcepts, location.hash.slice(1));
+  preview.move(future || (!detail && messages[catalogChoice.value]) ? null : byId(detail ? 'detail-preview-slot' : 'catalog-preview-slot'));
+}
+
 function showView() {
   const detail = location.hash === '#culebreo';
   const future = renderFutureConcept();
   byId('catalog-view').hidden = detail || Boolean(future);
   byId('game-view').hidden = !detail;
   byId('future-view').hidden = !future;
+  if (detail) ensureRanking();
+  syncPreview();
   document.title = detail ? 'Culebreo · Juegamuchachón' : future ? `${future.title} · Juegamuchachón` : 'Juegamuchachón · Juegos';
   (detail ? byId('detail-title') : future ? byId('future-detail-title') : byId('main')).focus({ preventScroll: !future });
 }
@@ -193,12 +244,17 @@ byId('catalog-recovery').addEventListener('click', () => {
   byId('view-game').focus();
 });
 byId('dialog-close').addEventListener('click', () => dialog.close());
-accountChoice.addEventListener('change', renderAccount);
+dialog.addEventListener('close', () => dialogTrigger?.focus());
+accountChoice.addEventListener('change', () => { renderAccount(); ranking?.reset(ownIdentity()); });
 catalogChoice.addEventListener('change', renderCatalog);
 catalogChoice.addEventListener('change', renderFutureConcept);
 longChoice.addEventListener('change', renderAccount);
+longChoice.addEventListener('change', () => ranking?.render());
 longChoice.addEventListener('change', renderFutureConcept);
 window.addEventListener('hashchange', showView);
+byId('apply-ranking-scenario').addEventListener('click', () => { if (location.hash === '#culebreo') { ensureRanking(); ranking.reset(ownIdentity()); } });
+byId('release-ranking-read').addEventListener('click', () => { rankingReader.release(); ranking?.render(); });
+window.catalogRankingReview = Object.freeze({ release: (index = 0) => { rankingReader.release(index); ranking?.render(); }, get reads() { return rankingReader.count; }, get pending() { return rankingReader.pending; } });
 document.querySelectorAll('[data-action]').forEach(button => {
   button.addEventListener('click', () => {
     const action = button.dataset.action;
@@ -209,6 +265,8 @@ document.querySelectorAll('[data-action]').forEach(button => {
     if (action === 'ranking') location.href = './ranking.html';
   });
 });
+byId('retired-treatment-notice').hidden = new URLSearchParams(location.search).get('treatment') !== 'clean';
+bindFutureArtwork();
 renderAccount();
 renderCatalog();
 // Keep the skip link first in the initial keyboard order.

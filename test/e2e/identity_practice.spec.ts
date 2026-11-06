@@ -17,13 +17,13 @@ async function ready(page: Page) {
 
 test('catalog opens the practice sample only for signed-in fixtures, including unverified accounts', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'A practicar', exact: true }).click();
+  await page.getByRole('button', { name: 'Practicar', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Inicia sesión para practicar');
   await expect(page.getByRole('link', { name: 'Explorar práctica', exact: true })).toHaveCount(0);
   await page.keyboard.press('Escape');
   await page.getByText('Revisar estados', { exact: true }).click();
   await page.getByRole('combobox', { name: 'Cuenta de muestra', exact: true }).selectOption('unverified');
-  await page.getByRole('button', { name: 'A practicar', exact: true }).click();
+  await page.getByRole('button', { name: 'Practicar', exact: true }).click();
   await page.getByRole('link', { name: 'Explorar práctica', exact: true }).click({ timeout: 3000 });
   await expect(page).toHaveURL(/practice.html\?account=unverified$/);
   await expect(page.getByRole('heading', { name: 'Agárrale el truco', exact: true })).toBeVisible();
@@ -129,6 +129,15 @@ for (const [width, height] of [[390, 844], [844, 390], [1280, 800], [320, 812], 
     await page.getByLabel('Nombres largos').check();
     await page.getByRole('combobox', { name: 'Señal actual', exact: true }).selectOption('protected');
     await page.locator('#practice-stage').scrollIntoViewIfNeeded();
+    const cameraError = await page.locator('#practice-stage').evaluate(stage => {
+      const svg = stage.querySelector('svg')!;
+      const own = svg.querySelector('[data-owner="true"]')!;
+      const [x, y] = own.getAttribute('data-head-center')!.split(',').map(Number);
+      const point = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM()!);
+      const box = stage.getBoundingClientRect();
+      return { x: Math.abs(point.x - box.x - box.width / 2), y: Math.abs(point.y - box.y - box.height / 2) };
+    });
+    expect(cameraError.x).toBeLessThan(1); expect(cameraError.y).toBeLessThan(1);
     const labelBox = (await page.locator('.owner-label').boundingBox())!;
     const headBox = (await page.locator('.arena-participant[data-owner="true"] image').boundingBox())!;
     const protectionBox = (await page.locator('#owner-protection').boundingBox())!;

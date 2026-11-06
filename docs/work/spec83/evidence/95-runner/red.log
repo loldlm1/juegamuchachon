@@ -1,0 +1,24 @@
+test_sigterm_stops_healthy_owned_server_and_command (__main__.RenderRunnerLifecycleTest.test_sigterm_stops_healthy_owned_server_and_command) ... {"case": "test_sigterm_stops_healthy_owned_server_and_command", "status": -15, "expected_status": 143, "owned_live_after_exit": [883243, 883265]}
+FAIL
+
+======================================================================
+FAIL: test_sigterm_stops_healthy_owned_server_and_command (__main__.RenderRunnerLifecycleTest.test_sigterm_stops_healthy_owned_server_and_command)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec83-95-runner-signal/test/benchmark/identity_render_runner_test.py", line 155, in test_sigterm_stops_healthy_owned_server_and_command
+    self.assert_stopped(143)
+  File "/home/loldlm/elixir_projects/juegamuchachon/tmp/agent-worktrees/spec83-95-runner-signal/test/benchmark/identity_render_runner_test.py", line 147, in assert_stopped
+    self.assertEqual(survivors, [], "Owned server/command survived the wrapper")
+AssertionError: Lists differ: [883243, 883265] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+883243
+
+- [883243, 883265]
++ [] : Owned server/command survived the wrapper
+
+----------------------------------------------------------------------
+Ran 1 test in 0.618s
+
+FAILED (failures=1)

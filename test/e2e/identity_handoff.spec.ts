@@ -9,9 +9,9 @@ const evidence = resolve(process.env.IDENTITY_HANDOFF_EVIDENCE_DIR || 'tmp/spec6
 if (identityReview) mkdirSync(evidence, { recursive: true });
 
 for (const [account, action, target, heading] of [
-  ['signed-out', 'A practicar', './account.html?view=login', 'Qué bueno verte de vuelta'],
-  ['signed-out', 'Ver salas para jugar', './account.html?view=login', 'Qué bueno verte de vuelta'],
-  ['unverified', 'Ver salas para jugar', './account.html?view=verification&account=unverified', 'Tu correo, un paso más cerca'],
+  ['signed-out', 'Practicar', './account.html?view=login', 'Entra a tu cuenta'],
+  ['signed-out', 'Ver salas para jugar', './account.html?view=login', 'Entra a tu cuenta'],
+  ['unverified', 'Ver salas para jugar', './account.html?view=verification&account=unverified', 'Verifica tu dirección'],
 ]) {
   test(`${account} ${action} gate connects its actual account next step`, async ({ page }) => {
     await page.goto('/');
@@ -35,17 +35,17 @@ test('standalone practice gate connects login without enabling the scene', async
   const login = page.locator('#access-gate').getByRole('link', { name: 'Explorar acceso', exact: true });
   await expect(login).toHaveAttribute('href', './account.html?view=login');
   await login.click();
-  await expect(page.getByRole('heading', { name: 'Qué bueno verte de vuelta', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Entra a tu cuenta', exact: true })).toBeVisible();
 });
 
 test('changing catalog dialogs clears the previous gated next step', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'A practicar', exact: true }).click();
+  await page.getByRole('button', { name: 'Practicar', exact: true }).click();
   await expect(page.getByRole('dialog').getByRole('link')).toHaveCount(1);
   await page.keyboard.press('Escape');
   await page.getByText('Revisar estados', { exact: true }).click();
   await page.getByRole('combobox', { name: 'Cuenta de muestra', exact: true }).selectOption('unverified');
-  await page.getByRole('button', { name: 'A practicar', exact: true }).click();
+  await page.getByRole('button', { name: 'Practicar', exact: true }).click();
   await expect(page.getByRole('dialog').getByRole('link')).toHaveCount(1);
   await expect(page.getByRole('dialog').getByRole('link')).toHaveAttribute('href', './practice.html?account=unverified');
 });

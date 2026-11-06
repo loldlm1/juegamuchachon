@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-05",
+  "node": "24.16.0",
+  "npm": "11.13.0",
+  "browser": "Pinned repository Playwright Chromium, headless isolated fixtures",
+  "immutableReviewBaseline": "7397594a8fcfbec40fad067218653678ead8c799",
+  "mergedIntegration": "651372c7ebc120718ee98a85401663697ef691e2",
+  "checks": {
+    "affectedBrowserReplay": {
+      "passed": 46,
+      "total": 46,
+      "integration": "185bb084c3b5b4baec6e8b6b5b97257ece49b74f",
+      "suites": [
+        "identity_practice",
+        "identity_treatments",
+        "identity_culebreo85",
+        "identity_competition"
+      ],
+      "sourceRecord": "verified-source-hashes.json"
+    },
+    "proofOnlySubsequentReplay": {
+      "passed": 8,
+      "total": 8,
+      "suite": "identity_culebreo85",
+      "scope": "Only kitCSS and proof-size assertion changed after broad replay; all other85sources unchanged",
+      "viewports": [
+        "1280x800",
+        "390x844",
+        "844x390",
+        "320x812",
+        "375x812"
+      ],
+      "matrixCases": 160,
+      "maxFrameCssError": 2.842170943040401e-14
+    },
+    "labHealthyAndMissingAsset": {
+      "passed": 2,
+      "total": 2,
+      "timingStarted": false
+    },
+    "pureModel": {
+      "passed": 4,
+      "total": 4,
+      "line": 100,
+      "branch": 100,
+      "functions": 100,
+      "command": "node --test --experimental-test-coverage --test-coverage-include='**/culebreo-art-model.mjs' test/benchmark/identity_culebreo_art.test.mjs"
+    },
+    "inheritedLabModelRegression": {
+      "passed": 4,
+      "total": 4
+    },
+    "assetInventory": {
+      "current": 53,
+      "hashBytesMatch": true,
+      "original39RecordsUnchanged": true
+    },
+    "svg": {
+      "xmlParsed": 4,
+      "sourceExportPairsEqual": 2,
+      "embeddedRaster": false
+    },
+    "syntax": "6 current JavaScript/module syntax checks PASS",
+    "whitespace": "git diff --check PASS",
+    "typesBuildLint": "No standalone static-specimen scripts; relevant specs compile/run under existing Playwright, no application source changed",
+    "security": "Local allowlisted account fixtures/textContent/module-relative assets; no new storage/API/credentials/financial code; local-only browser checks PASS",
+    "localMarkdownReferences": 204,
+    "sharedDocs": "README/COPY/STATES85+92 sections preserved; GUIDELINES independent sections preserved; no conflict markers"
+  },
+  "browserCoverage": {
+    "practice": {
+      "metric": "Executed V8 function/block ranges; nested ranges counted individually, not line/branch/byte coverage",
+      "covered": 92,
+      "total": 102,
+      "percent": 90.19607843137256,
+      "functionsCovered": 31,
+      "functionsTotal": 32
+    },
+    "selected": {
+      "metric": "V8 function/block ranges, nested ranges counted separately; not line/byte coverage",
+      "covered": 69,
+      "total": 69,
+      "percent": 100,
+      "functionsCovered": 24,
+      "functionsTotal": 24
+    },
+    "availability": {
+      "metric": "V8 executed function/block ranges, not line/branch coverage",
+      "covered": 87,
+      "total": 113
+    }
+  },
+  "review": {
+    "kind": "coordinating-agent-under-explicit-owner-delegation",
+    "sourceSha256": "e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631",
+    "proofCssSha256": "f606ac1c00e9db8267bfc23bd8f7227a3691f091a4d314ee897d0b8092ff9d59",
+    "proofSha256": "09452195704c1f79d7ceaa825870bc47a44c971e1780b2b7d2844a21be483e1c",
+    "directOwnerApproval": false
+  },
+  "unperformed": [
+    "Physical SM-T725/phone actual-size/touch acceptance",
+    "Authoritative runtime collision/steering/input/authentication reproduction",
+    "Matched revised-art performance (#94)",
+    "Application integration/game release/deployment"
+  ]
+}

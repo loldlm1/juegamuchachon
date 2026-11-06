@@ -1,0 +1,31 @@
+{
+  "revision": "9a30191d1038d56de65506c364e3b4481fe73e15",
+  "scope": "Read-only current unavailable-game support inspection, no future gameplay exists to audit",
+  "sources": [
+    {
+      "path": "lib/juegamuchachon/catalog.ex",
+      "sha256": "1ed548214aa0269cab3dbe0c9d4a9598c9293ee8469fb5b63932c33d8759891e",
+      "gitBlob": "546f2876e39f584b04df46f05b6f9ff5e7d6140f"
+    },
+    {
+      "path": "lib/juegamuchachon/catalog/game.ex",
+      "sha256": "1970916ab6b10b251ed20851816280ea2e43f749e170989921f115d80c9fa664",
+      "gitBlob": "8938e8525662ce92b097a072ab775409972053dd"
+    },
+    {
+      "path": "lib/juegamuchachon/games/integration.ex",
+      "sha256": "25bab7dfe1167a1fd4852278b4be008e561a35b2fba3e59ed42642703e884fcc",
+      "gitBlob": "97f13c255121da342cb8790387c1d603b1467f0a"
+    },
+    {
+      "path": "lib/juegamuchachon_web/controllers/page_controller.ex",
+      "sha256": "c40fa427d7d73d4e9214f580ae992c79572d31ac90617430bc608095ccecebea",
+      "gitBlob": "9a6806492613d64bf4ba97321d7cc59528ada4cc"
+    },
+    {
+      "path": "lib/juegamuchachon_web/controllers/page_html/home.html.heex",
+      "sha256": "d7acc20934404fd3363b7ad1cc0a94f6628a140c5d275e85e18c434201b5bd6b",
+      "gitBlob": "c17a3dd61d34a24f0b43addcc33f84795f1fb319"
+    }
+  ]
+}

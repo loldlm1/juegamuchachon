@@ -1,4 +1,5 @@
 import test from 'node:test';
+import * as model from '../../design/identity/render-model.mjs';
 import assert from 'node:assert/strict';
 import { backingSize, makeScene, pose, summarize, protocol } from '../../design/identity/render-model.mjs';
 
@@ -37,4 +38,35 @@ test('summaries preserve distributions and distinguish draw CPU, callback cadenc
   assert.throws(() => summarize([1, 2], [10]), RangeError);
   assert.throws(() => summarize([NaN], [10]), RangeError);
   assert.equal(protocol.repeats, 3); assert.equal(protocol.warmupFrames, 30);
+});
+
+test('revised adapter uses current cylindrical strips, pattern and tangent on every actual body point', () => {
+  const [own, rival] = makeScene('sparse').players;
+  const {bodyLayers, bodyBounds} = model;
+  const layers = bodyLayers(own);
+  assert.equal(layers.length, 11);
+  assert.equal(layers[0].width, 18.75);
+  assert.equal(layers[1].fill, '#a6dfff');
+  assert.equal(layers[9].fill, '#df37fc');
+  assert.equal(layers[10].opacity, .5);
+  assert.deepEqual(layers[10].dash, [6, 24]);
+  assert.deepEqual(bodyLayers(rival)[10].dash, [1, 14]);
+  assert.equal(bodyLayers(rival)[10].opacity, .9);
+  assert.match(layers[1].d, /^M/);
+  assert.equal((layers[0].d.match(/L/g) || []).length, own.body.length - 1);
+  const bounds = bodyBounds(own);
+  assert.ok(bounds.x < Math.min(...own.body.map(p => p.x)));
+  assert.ok(bounds.y < Math.min(...own.body.map(p => p.y)));
+  assert.ok(bounds.x + bounds.width > Math.max(...own.body.map(p => p.x)));
+  assert.ok(bounds.y + bounds.height > Math.max(...own.body.map(p => p.y)));
+});
+
+test('preview report retains failures and unavailable cadence without fabricated statistics', () => {
+  assert.deepEqual(model.previewSamples({cpu:[],intervals:[],frames:0}), {cpuMsRaw:[],rafMsRaw:[],framesIncludingWarmup:0,stats:null});
+  const complete = model.previewSamples({cpu:Array(120).fill(2),intervals:[null,...Array(119).fill(16)],frames:120});
+  assert.equal(complete.cpuMsRaw.length,90); assert.equal(complete.stats.cpuMs.mean,2);
+  const broken = model.previewSamples({cpu:Array(32).fill(2),intervals:Array(32).fill(null),frames:32});
+  assert.equal(broken.stats,null); assert.deepEqual(broken.rafMsRaw,[null,null]);
+  const partial = model.previewSamples({cpu:Array(32).fill(2),intervals:Array(32).fill(20),frames:32});
+  assert.equal(partial.stats.draws,2);
 });

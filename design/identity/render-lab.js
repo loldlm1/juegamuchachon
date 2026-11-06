@@ -1,5 +1,6 @@
+import { artMapping, headingFromTrail } from './culebreo-art-model.mjs';
 import { artSources } from './practice-art.js';
-import { backingSize, makeScene, pose, protocol, summarize } from './render-model.mjs';
+import { backingSize, makeScene, pose, protocol, summarize, bodyLayers, bodyBounds } from './render-model.mjs';
 
 const $ = id => document.getElementById(id);
 const canvas = $('scene'), context = canvas.getContext('2d');
@@ -43,15 +44,17 @@ function foodDetail(ctx, collision) {
     if (shape.stroke) { ctx.strokeStyle = shape.stroke; ctx.lineWidth = shape.width; ctx.stroke(shape.path); }
   }
 }
+const preparedBodies = new Map();
 function bodyDetail(ctx, player, geometry = false) {
-  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  const path = new Path2D();
-  player.body.forEach((point, index) => index ? path.lineTo(point.x, point.y) : path.moveTo(point.x, point.y));
-  if (geometry) { ctx.strokeStyle = player.id === 0 ? '#67ead2' : '#b39aff'; ctx.lineWidth = 12; ctx.stroke(path); return; }
-  ctx.strokeStyle = '#05091b'; ctx.lineWidth = 28; ctx.stroke(path);
-  ctx.strokeStyle = player.id === 0 ? '#20c8e6' : '#b294ff'; ctx.lineWidth = 22; ctx.stroke(path);
-  ctx.strokeStyle = player.id === 0 ? '#1562bc' : '#4c2b83'; ctx.lineWidth = player.id === 0 ? 18 : 8;
-  ctx.setLineDash(player.id === 0 ? [10, 20] : [1, 15]); ctx.lineCap = player.id === 0 ? 'butt' : 'round'; ctx.stroke(path); ctx.setLineDash([]);
+  const layers = preparedBodies.get(player.id);
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  if (geometry) { ctx.strokeStyle = player.id === 0 ? '#67ead2' : '#b39aff'; ctx.lineWidth = 12; ctx.stroke(layers[0].path); return; }
+  for (const layer of layers) {
+    ctx.globalAlpha = layer.opacity ?? 1;
+    if (layer.fill) { ctx.fillStyle = layer.fill; ctx.fill(layer.path); }
+    else { ctx.strokeStyle = layer.stroke; ctx.lineWidth = layer.width; ctx.lineCap = layer.cap || 'round'; ctx.setLineDash(layer.dash || []); ctx.lineDashOffset = layer.offset || 0; ctx.stroke(layer.path); }
+  }
+  ctx.globalAlpha = 1; ctx.setLineDash([]); ctx.lineDashOffset = 0;
 }
 function tile(width, height, x, y, draw) {
   const image = document.createElement('canvas'); image.width = Math.ceil(width * scale); image.height = Math.ceil(height * scale);
@@ -61,7 +64,7 @@ function tile(width, height, x, y, draw) {
 function makeCaches() {
   const started = performance.now();
   caches = { food: [false, true].map(collision => tile(24, 24, 2, 2, ctx => foodDetail(ctx, collision))),
-    body: makeScene('crowded').players.map(player => tile(240, 64, 212, 32, ctx => bodyDetail(ctx, player))) };
+    body: makeScene('crowded').players.map(player => { const b = bodyBounds(player); return tile(b.width, b.height, -b.x, -b.y, ctx => bodyDetail(ctx, player)); }) };
   initialization.cacheBuildMs = performance.now() - started;
   initialization.cachePixels = [...caches.food, ...caches.body].reduce((n, item) => n + item.image.width * item.image.height, 0);
 }
@@ -77,10 +80,11 @@ function resize() {
 function draw(mode, scene, frame) {
   context.setTransform(1, 0, 0, 1, 0, 0); context.fillStyle = '#0a1530'; context.fillRect(0, 0, canvas.width, canvas.height);
   context.setTransform(scale, 0, 0, scale, (canvas.width - 1000 * scale) / 2, (canvas.height - 650 * scale) / 2);
-  context.strokeStyle = '#15294d'; context.lineWidth = 1;
+  context.strokeStyle = '#163578'; context.lineWidth = 1;
   context.beginPath(); for (let x = 0; x < 1000; x += 50) { context.moveTo(x, 0); context.lineTo(x, 650); }
   for (let y = 0; y < 650; y += 50) { context.moveTo(0, y); context.lineTo(1000, y); } context.stroke();
-  context.strokeStyle = '#ffd629'; context.lineWidth = 5; context.beginPath(); context.arc(500, 325, 295, 0, Math.PI * 2); context.stroke();
+  context.strokeStyle = '#ffd629'; context.lineWidth = 3; context.beginPath(); context.arc(500, 325, 295, 0, Math.PI * 2); context.stroke();
+  context.strokeStyle = '#b9c5e5'; context.lineWidth = 1.5; context.setLineDash([6,9]); context.beginPath(); context.arc(500,325,286,0,Math.PI*2); context.stroke(); context.setLineDash([]);
   context.font = '800 15px Montserrat'; context.textAlign = 'center';
   for (const food of scene.food) {
     context.save(); context.translate(food.x - 10, food.y - 10);
@@ -96,10 +100,13 @@ function draw(mode, scene, frame) {
     if (mode === 'geometry') {
       context.fillStyle = player.id === 0 ? '#67ead2' : '#b39aff'; context.beginPath(); context.arc(0, 0, 8, 0, Math.PI * 2); context.fill();
       context.fillStyle = '#10212b'; for (const y of [-3, 3]) { context.beginPath(); context.arc(4, y, 1.8, 0, Math.PI * 2); context.fill(); }
-    } else context.drawImage(heads[player.id === 0 ? 0 : 1], -26, -20, 60, 40);
+    } else {
+      const angle = headingFromTrail(player.body[0], player.body[1]);
+      context.save(); context.rotate(angle); context.drawImage(heads[player.id === 0 ? 0 : 1], -artMapping.center.x, -artMapping.center.y, artMapping.frame.width, artMapping.frame.height); context.restore();
+    }
     context.fillStyle = '#f7f9ff'; context.strokeStyle = '#080d25'; context.lineWidth = 2;
-    if (player.id === 0) { context.beginPath(); context.moveTo(-40, -6); context.lineTo(-34, 0); context.lineTo(-40, 6); context.lineTo(-46, 0); context.closePath(); context.fill(); context.stroke(); }
-    else { context.beginPath(); context.arc(-24, -26, 11, 0, Math.PI * 2); context.fillStyle = '#101a3b'; context.fill(); context.strokeStyle = '#fff'; context.stroke(); context.fillStyle = '#fff'; context.font = '800 13px Montserrat'; context.fillText(String(player.id), -24, -21); }
+    if (player.id === 0) { context.beginPath(); const angle = headingFromTrail(player.body[0], player.body[1]), mx = -53*Math.cos(angle), my = -53*Math.sin(angle); context.moveTo(mx, my-6); context.lineTo(mx+6, my); context.lineTo(mx, my+6); context.lineTo(mx-6, my); context.closePath(); context.fill(); context.stroke(); }
+    else { context.beginPath(); context.arc(-25, -31, 12, 0, Math.PI * 2); context.fillStyle = '#101a3b'; context.fill(); context.strokeStyle = '#fff'; context.stroke(); context.fillStyle = '#fff'; context.font = '800 13px Montserrat'; context.fillText(String(player.id), -25, -27); }
     context.font = '700 14px Montserrat'; context.strokeStyle = '#0a1530'; context.lineWidth = 4; context.strokeText(player.label, 0, -45); context.fillStyle = '#f7f9ff'; context.fillText(player.label, 0, -45); context.restore();
   }
 }
@@ -107,13 +114,17 @@ function preview() {
   const scene = makeScene($('density').value);
   canvas.dataset.counts = JSON.stringify(scene.counts);
   $('workload').textContent = `${scene.counts.participants} participantes · ${scene.counts.natural} comida natural · ${scene.counts.collision} colisión y valores · ${scene.counts.longBodies} cuerpos de 80 puntos, resto de 24 · ${scene.counts.bodyPoints} puntos de cuerpo · ${scene.counts.playerLabels} nombres · semilla ${scene.seed}.`;
-  $('quality').textContent = $('treatment').value === 'geometry' ? 'Detalle reducido: geometría actual aproximada; comparación visual separada, no calidad equivalente.' : 'Calidad propuesta compartida: mismas cabezas WebP y formas SVG, cuerpo con bandas/puntos; sin blur ni glow por cuadro. La caché puede suavizar bordes subpíxel: revísalos.';
+  $('quality').textContent = $('treatment').value === 'geometry' ? 'Detalle reducido: geometría actual aproximada; comparación visual separada, no calidad equivalente.' : 'Calidad propuesta compartida: mismas cabezas WebP 96×64 y formas SVG actuales, cuerpo cilíndrico de nueve bandas y patrones compartidos; sin blur ni glow por cuadro. La caché puede suavizar bordes subpíxel: revísalos.';
   draw($('treatment').value, scene, 0);
 }
 async function initialize() {
   const started = performance.now();
   await document.fonts.ready;
   [heads, vectors] = await Promise.all([Promise.all([artSources.focused, artSources.relaxed].map(url => fetchAsset(url, imageFromBlob))), fetchAsset(artSources.elements, readVectors)]);
+  const bodyStart = performance.now();
+  for (const player of makeScene('crowded').players) preparedBodies.set(player.id, bodyLayers(player).map(layer => ({...layer, path:new Path2D(layer.d)})));
+  initialization.bodyPathPreparationMs = performance.now() - bodyStart;
+  initialization.adapter = 'Current shared9-strip ribbon/material,18.75 outline,96x64 head centered42,32.9375 with trail tangent; authored geometry only';
   resize(); initialization.totalReadyMs = performance.now() - started;
   $('initialization').textContent = JSON.stringify(initialization, null, 2);
   preview(); $('run').disabled = false; $('status').textContent = 'Listo. La escena está quieta hasta ejecutar el protocolo.';
@@ -163,7 +174,7 @@ async function run() {
   $('stop').disabled = false;
   report = { schema: 1, startedAt: new Date().toISOString(), protocol, surface: { ...surface, worldWidth: 1000, worldHeight: 650, backingWorldScale: scale },
     environment: { userAgent: navigator.userAgent, viewport: { width: innerWidth, height: innerHeight }, visibility: document.visibilityState, hardwareConcurrency: navigator.hardwareConcurrency },
-    quality: { geometry: 'Reduced-detail current-style approximation; not unchanged runtime', direct: 'Kit heads + repeated SVG/body detail; no blur/glow', cached: 'Same source/detail cached at backing scale; subpixel filtering can differ' },
+    quality: { geometry: 'Reduced-detail current-style approximation; not unchanged runtime', direct: 'Current kit96x64 mapped heads +9 shared ribbon strips, pattern + actual SVG food; no blur/glow', cached: 'Same source/detail cached at backing scale; subpixel filtering can differ' },
     initialization: structuredClone(initialization), attempts: [] };
   window.renderLabReport = report;
   $('results').replaceChildren();

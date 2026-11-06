@@ -1,167 +1,71 @@
 # Juegamuchachón identity review package
 
-Assembled local package for [specification #64](../../docs/specs/visual-identity-package.md). Start at [the reviewer index](review.html), also linked below the catalog, for all six journeys, the account/chapita/ranking masters, artwork proofs and rendering lab. Each page identifies synthetic data and exposes its bounded review states. The owner accepted the assembled local artwork, Spanish copy and mockups as the initial frontend design **0.1.0** on 2026-11-05. This design version is not an application/game release or tag.
+This is the maintained standalone **design 0.2.0 candidate** for [specification #83](../../docs/specs/visual-identity-upgrade.md), selected treatment **A · Ilustración viva**. Start at [the Spanish reviewer index](review.html) for all six journeys, account, chapitas/activity, ranking/data, artwork proofs and the rendering lab. Each surface labels its synthetic data and bounded review controls. The owner's [direction and delegation](../../docs/work/spec83/owner-direction.md) authorize subsequent agent design review; they do not mean the owner viewed unseen artwork.
 
-**Owner approved the initial #65 identity/catalog (`a673820`) and the corrected #66 Culebreo game-art/Práctica sample (`7bd5c19`) on 2026-11-05.** [The execution record](../../docs/work/spec-64.md) retains exact approval evidence. The subsequent assembled design 0.1.0 acceptance includes #72 covers/title treatments and the later local compositions; [the acceptance synchronization evidence](../../docs/work/spec64/design-0.1.0-acceptance.md) records this bounded update. Art-performance judgment and the original physical/full-target acceptance remain pending. Physical SM-T725 Chrome is unavailable now; phone model/browser and evidence remain unspecified. These limits are not waived by design approval or emulation.
+[INTEGRATION.md](INTEGRATION.md) is the agent handoff index: current journey/component/state contracts, inspected application sources, existing support, required additions, optional improvements, unknowns and later validation. [Final assembly evidence](../../docs/work/spec83/issue-95.md) and [all 140 stories](../../docs/work/spec83/story-acceptance-95.md) own current package verification and delegated local acceptance. [The execution record](../../docs/work/spec-83.md) owns integration/review state. A candidate label or passing browser check alone establishes no artwork, application or physical-target acceptance.
 
 | Review surface | Entry / connected next step |
 | --- | --- |
-| Welcome/catalog | [Catalog](index.html); Culebreo information; actual account/practice/room gates |
-| Room selection | [Rooms](rooms.html); “Ver condiciones” |
-| Conditions/lobby | Same room page; inspect saved terms/rules, reserve the synthetic offer, review readiness/release/start |
+| Welcome/catalog | [Catalog](index.html); expanded Culebreo information and its selected-game ranking; account/practice/room gates |
+| Room selection | [Rooms](rooms.html); “Ver condiciones” before the distinct reservation action |
+| Conditions/lobby | Same room page; saved terms/rules, named roster, readiness, release and started rejoin |
 | Práctica | [Unverified signed-in example](practice.html?account=unverified); instructions, active/menu, completed/reset/error |
 | Competition | [Connecting scene](competition.html); active/reconnect/end; later pending receipt |
-| Results | [Pending receipt](results.html?state=pending); distinct settled/tie/zero/review/refund fixtures |
-| Shared account | [Account](account.html); registration, single terms, login, verification, recovery, settings/name |
-| Shared chapitas/activity | [Chapitas](chapitas.html); exact amounts, access gates, requests and history |
-| Shared ranking/data | [Ranking](ranking.html); daily/weekly net standings and reading master |
+| Results | [Pending receipt](results.html?state=pending); separate settled/tie/zero/review/refund fixtures |
+| Shared account | [Account](account.html); registration, one terms acceptance, login, verification, recovery and settings |
+| Shared chapitas/activity | [Chapitas](chapitas.html); exact balances, access gates, requests and scoped activity |
+| Shared ranking/data | [Ranking](ranking.html); Culebreo week/day/history, complete participation and own result |
 
-From the repository root:
+From any repository checkout root:
 
 ```sh
 python3 -m http.server 4173 --bind 127.0.0.1 --directory design/identity
 ```
 
-Open <http://127.0.0.1:4173/review.html> for the reviewer index, <http://127.0.0.1:4173/> for the catalog and <http://127.0.0.1:4173/asset-proof.html> for the master/mark proof sheet. The catalog's “Revisar estados” controls are synthetic review controls. They do not authenticate, send mail, join a room or alter a balance. Future games remain visibly conceptual and unavailable. Local GET requests are sufficient; the bundle has no Phoenix, PostgreSQL, CDN or external-font runtime requirement.
+Open <http://127.0.0.1:4173/review.html>. Local GET requests suffice: no Phoenix, database, CDN, external font, account, payment provider or hosted generation access is required. Reviewer controls create no accounts, mail, reservations, balances, ranking results or matches. Future games remain unavailable. Application/game identifiers, independent releases, saved conditions and access/financial rules remain unchanged.
 
-In another terminal, using the existing pinned project dependencies and Chromium:
+## Canonical sources
 
-```sh
-IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_catalog.spec.ts --project=chromium
-```
+- [GUIDELINES.md](GUIDELINES.md) describes maintained identity/use rules; [tokens.css](tokens.css) is the single role/value source.
+- [COPY.md](COPY.md) and [STATES.md](STATES.md) describe current Spanish meaning and synthetic state boundaries.
+- [assets.json](assets.json) records current local files, actual source/export metadata and per-asset review; retired sources have exact historical links.
+- [PROVENANCE.md](PROVENANCE.md) retains exact native prompts, input roles, historical approvals and current export routes. [Font source](fonts/SOURCE.json), TTF and [OFL notice](fonts/OFL.txt) stay bundled.
+- [Identity proof](asset-proof.html) retains mascot/cover/mark size and transparency review. [Joined Culebreo kit](culebreo-kit.html) and [future concept proof](future-catalog-proof.html) show current game artwork.
+- [Rendering measurements](render-measurements.md) retain exact source/environment attribution and pending judgments. Frozen #94 page-load timing precedes #93/#95 catalog changes; it is not current page-wide timing.
+- [Cleanup evidence](../../docs/work/spec83/cleanup-95.md) records retired historical-only assets/captures, exact Git alternatives and direct validation.
 
-Set both `IDENTITY_REVIEW=1` and `BASE_URL`: the flag opts into this separate review target, and its missing `BASE_URL` is an error. Without the flag, these eleven specimen tests skip so normal application runs do not try to exercise the foreign target. The default project browser harness starts the application and database when `BASE_URL` is absent. No package installation or dependency change is part of this delivery. On another machine, install the repository's locked npm dependencies and its Chromium browser using the existing project setup before running browser checks.
-
-- [Canonical guide](GUIDELINES.md): reference observations and use rules.
-- [Token CSS](tokens.css): the single maintained role/value source consumed by the specimen.
-- [Asset inventory](assets.json), [provenance and prompts](PROVENANCE.md), [font provenance](fonts/SOURCE.json) and bundled [font license](fonts/OFL.txt).
-- [Copy inventory](COPY.md) and [family/state inventory](STATES.md): current delivered families, source meanings and bounded synthetic states.
-- [Art/brand proof sheet](asset-proof.html): large/small rasters, alpha on light/dark, standalone vector marks.
-- [Assembled handoff/review packet](../../docs/work/spec64/issue-74.md): revision, retained family evidence, RED/GREEN, portability/routing checks, approval status and target gaps. Earlier ticket evidence remains linked below.
-
-`masters/` retains detailed PNG illustration originals and editable vector sources. `exports/` contains the display assets. A WebP resized from the same master is an export, not a new mascot pose or variant. This master revision is accepted; any needed derivatives must preserve its approved design and stay within the bounded journey inventory. The illustrated mascot is raster art; the wordmark and compact mark are genuine vector shapes/paths. The live text SVG remains separately editable with the bundled Montserrat installed; the exported wordmark is self-contained outlines and requires no font load inside an image.
-
-To rebuild the existing display exports, run `python3 design/identity/tools/export-assets.py`. It uses the retained source files, Python FontTools/Brotli and ImageMagick `convert`; it neither downloads nor generates artwork. Vector masters are copied to their standalone exports, preserving manual source edits. The optional `--refresh-vectors` flag deliberately reconstructs all three vector masters from the editable geometry/lettering recipe in that script; it replaces manual edits and should only be used for a deliberate source revision. Update `assets.json` after changing sources/exports. Those host tools are prerequisites, not repository dependencies. Built-in hosted generation access is separate from cloning this repository, and no API credentials are included or required to review the package.
-
-The [repository identity skill](../../.agents/skills/juegamuchachon-identity/SKILL.md), linked from root `AGENTS.md`, routes relevant future web/game design to these maintained sources. Native Codex repository discovery uses `.agents/skills` with automatic selection enabled by default; no global installation or explicit-only policy is needed. If an existing session does not show an updated skill, restart it. Skill schema validation and dry routing are distinct from observing native automatic selection.
-
-The catalog uses the selected Culebreo display concept. The running application's Serpientes identifiers, releases, account rules, game mechanics and financial boundaries are unchanged. Subsequent ticket sections below extend this package within that boundary. Actual Opera/physical-tablet evidence is separate from local Chromium rendering.
-
-## #67 — rooms and lobby review
-
-The confirmed-account catalog's **“Ver salas para jugar”** now opens [rooms.html](rooms.html). Signed-out/unverified example accounts retain their access explanation. Directly opening the page selects the clearly identified synthetic confirmed-account fixture; it does not establish a real session or bypass application authorization.
-
-Inspect available/full/unavailable offers, review terms before reserving and exercise the local reserve/ready/release controls. The separate **“Revisar estados”** panel supplies independent waiting/countdown/started/pre-start-cancelled moments, loading/empty/error/partial/recovered lists, a known unsuccessful reservation and long content. Fixed moments do not run a game clock or call a server. Rejoin now opens the local competitive specimen delivered by #68. The running application and all its routes/financial behavior remain untouched.
-
-Use the same loopback server, with the focused command:
-
-```sh
-IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_rooms.spec.ts --project=chromium
-```
-
-Set `IDENTITY_ROOMS_EVIDENCE_DIR` to choose a room-specific screenshot/contrast/coverage output directory. Opted-in runs require BASE_URL; normal application-mode runs skip this standalone target. [Room evidence](../../docs/work/spec64/issue-67.md) records actual checks, the arithmetic source verification and browser limitations. [COPY.md](COPY.md), [STATES.md](STATES.md), [GUIDELINES.md](GUIDELINES.md) and [assets.json](assets.json) include the delivered room/lobby family alongside the other current families, now accepted within design 0.1.0. Local checks and design approval do not establish physical-target or art-performance acceptance.
-
-The [independent review](../../docs/work/spec64/merge-67.md) records the pre-reservation gameplay-rules correction and current expanded-rule layout evidence. The original worker captures remain retained as that delivery's evidence.
-
-## #66 — Culebreo practice review
-
-Open [practice.html](practice.html) and choose a synthetic account under “Revisar práctica”, or follow “A practicar” → “Explorar práctica” from a signed-in/unverified catalog fixture. Direct `practice.html?account=unverified` is a portable review convenience, never real authentication. Initial instructions, active scene/control feedback, menu arrangements, completed/reset and error/retry are connected. The crowded 12-participant illustration is explicitly separate from ordinary solo practice with one bot.
-
-The same page includes actual-size/alpha art proofs, editable body/food/signal vectors and a labeled future-reference sheet. Focused/relaxed heads are raster derivatives of the accepted cover; the owner approved this initial game-art/practice sample on 2026-11-05 against corrected `7bd5c19` (see the execution record). [practice-art.js](practice-art.js) exposes bounded `artSources`, `sceneSpecimens` and `renderScene` consumed by the delivered competition/lab slices. It has no engine or application imports. [Ticket evidence](../../docs/work/spec64/issue-66.md) records checks/screenshots/coverage and current limitations.
-
-The [independent integration review](../../docs/work/spec64/merge-66.md) records the combined room/practice checks and the correction that keeps opening dialog headings visible in short landscape windows.
-
-Run against an already running loopback static server, adjusting the port as needed:
-
-```sh
-IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4188 npm run test:e2e -- test/e2e/identity_practice.spec.ts --project=chromium --timeout=25000
-```
-
-New head exports can be reproduced with existing ImageMagick: for each `focused`/`relaxed` master `masters/culebreo-head-<expression>-v1.png`, resize to 192×128, strip export metadata and encode WebP quality88 for `exports/culebreo-head-<expression>.webp`; resize to 96×64 for the `-small.webp` export. Preserve the masters and alpha; these are resize exports, not new variants. `masters/culebreo-elements.svg` copies byte-for-byte to its SVG export. The #65 exporter still rebuilds its original assets only; the exact #66 commands and prompts are in [PROVENANCE.md](PROVENANCE.md). No package installation or generation API key is needed to view/re-export the files; fresh raster generation requires separate hosted-tool availability.
-
-## Ticket #72 — future-game catalog proposals
-
-Corredera and Pinta la Zona now have separate detailed, text-free covers and editable title sources in the local catalog. Open `#corredera` or `#pinta-la-zona`, or use each card's “Ver propuesta” link. Both remain visibly “En proyecto” / “Aún no disponible”; “Ver Culebreo” opens existing information. No game, map, movement, avatar, tools, capacity, payout or release is defined by the art. These covers and titles are owner accepted as part of the initial design 0.1.0 baseline; the exact earlier #65 approval remains unchanged.
-
-[Future-game proof](future-catalog-proof.html) shows large/small artwork and titles. [#72 evidence](../../docs/work/spec64/issue-72.md) records actual browser/TDD/coverage/exports and review limits. The canonical [guide](GUIDELINES.md), [copy](COPY.md), [states](STATES.md), [inventory](assets.json) and [provenance/prompts](PROVENANCE.md) contain clearly labeled #72 additions.
-
-Rebuild only these assets with `python3 design/identity/tools/export-future-catalog.py`. It uses the existing host FontTools/ImageMagick and retained font, preserves raster masters and manual SVG source edits, and requires no new dependency or generation access. `--refresh-titles` deliberately rebuilds title sources from the recipe. Both titles have live text sources plus real per-glyph paths; neither is a bitmap wrapped in SVG. Review needs no hosted tool, API credential or CDN.
-
-With a local static server running, the additional opt-in checks use the existing pinned dependencies:
-
-```sh
-IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_future_catalog.spec.ts --project=chromium --output=tmp/spec64-72-results
-```
-
-Without `IDENTITY_REVIEW=1` these nine future-catalog checks skip; opted-in missing `BASE_URL` fails explicitly. Existing catalog checks remain applicable. No running Phoenix application or database is exercised.
-
-## #68 — competitive presentation
-
-Open [competition.html](competition.html) directly or use the started room fixture's **“Volver a mi partida”** action. The connecting panel begins the fixed review flow; **“Ver escena activa”** displays the accepted Culebreo kit in a 2-participant competitive composition. **“Revisar competencia”** selects connecting/active/reconnecting/partial/unavailable/end moments and long names. Menu settings reuse the existing left/right joystick and upper/lower opposite-side Impulso controls; no preference is saved.
-
-The clock and points are fixed synthetic instants. No connection, authoritative simulation, transport, countdown, input-to-visible response or performance metric runs here. Menu/disconnection copy preserves continuing server time; reconnect never collects another entry, pauses, substitutes bots or promises a refund. Escape closes a panel while retaining its connection/end status and last displayed points/effect. The ended moment retains “Resultado por confirmar” context and links to [the pending receipt](results.html?state=pending). The link explicitly opens a later synthetic moment with a saved result, still without settlement; the clock or navigation itself does not establish that result.
-
-```sh
-IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4194 npm run test:e2e -- test/e2e/identity_competition.spec.ts test/e2e/identity_rooms.spec.ts --project=chromium
-```
-
-`IDENTITY_COMPETITION_EVIDENCE_DIR` selects screenshot/contrast/V8-range output. Default runs skip this standalone suite and selected runs require BASE_URL. See [ticket evidence](../../docs/work/spec64/issue-68.md) for actual checks and limits. This specimen introduces no new artwork. Its local composition is included in the owner-accepted design 0.1.0 baseline; physical-target and art-performance acceptance remain separate.
-
-## #73 — rendering lab
-
-Open [render-lab.html](render-lab.html), also linked from the practice art proof's reviewer area. It is a bounded deterministic art comparison with Spanish setup, scene previews, start/stop, retained partial attempts and JSON export. Run the same loopback server; it requires no app, database or real browser profile. The [protocol](../../docs/work/spec64/render-lab/protocol.md) defines exact counts, seed, quality, warmup/repeats, backing cap, metrics, ordering and pending physical targets. [Ticket evidence](../../docs/work/spec64/issue-73.md) records actual RED/GREEN and results.
-
-Use `node --test --experimental-test-coverage --test-coverage-include='**/render-model.mjs' test/benchmark/identity_render_lab.test.mjs` for deterministic model/statistics checks. Browser checks opt in with `IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4193 npm run test:e2e -- test/e2e/identity_render_lab.spec.ts --project=chromium --timeout=60000`; `IDENTITY_RENDER_EVIDENCE_DIR` selects evidence output. Default mode skips this foreign target; opt-in without BASE_URL fails before launching the app.
-
-For a finite actual measurement, run `BASE_URL=http://127.0.0.1:4193 node design/identity/tools/measure-render-lab.mjs chromium`, then separately `opera` on a host with `/usr/bin/opera`. `RENDER_RESULT_DIR` selects a result folder and `RENDER_CONDITIONS` records observed host contention. Save results before running again: each browser result filename is replaced deliberately. The helper defaults to temporary isolated headless profiles; `RENDER_HEADED=1` uses an existing display and writes a separate `opera-headed.json` (for example, `RENDER_HEADED=1 BASE_URL=http://127.0.0.1:4193 node design/identity/tools/measure-render-lab.mjs opera`). It records versions/hardware/graphics/focus and does not install or stop user software. Serialize browser suites and measurements on modest hardware. Raw results distinguish pinned Chromium, failed headless Opera and completed isolated headed Opera with AMD Mesa graphics. Headed/headless graphics are separate conditions; physical-tablet/phone and normal owner-profile/full-game performance are not established.
-
-## #69 — results and rankings review
-
-Open [results.html](results.html) for the complete synthetic result receipt and [ranking.html](ranking.html) for the daily/weekly ranking and shared data/type master. Catalog “Ranking” now reaches this local master. Stable competition destination: `results.html?state=pending` for the end transition; completed/refund/review fixtures are separate `state=settled`, `partial`, `tied`, `zero`, `review`, `refund` examples. Opening or changing a fixture never authenticates, settles, refunds or alters a balance.
-
-“Revisar estados” selects receipt outcomes, data loading/error/unavailable/empty/partial/recovered examples and source-valid long financial/name content. “Volver a consultar” preserves pending/review. The two long-form disclosures explain existing meanings without creating another terms policy. All artwork and font files reuse accepted assets unchanged; no new graphic source/export was required. [Ticket evidence](../../docs/work/spec64/issue-69.md) records source arithmetic, actual checks, rendered observations and limits.
-
-```sh
-IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_results.spec.ts --project=chromium --timeout=60000
-```
-
-`IDENTITY_RESULTS_EVIDENCE_DIR` selects screenshot/contrast/V8 output; both opt-in flag and BASE_URL are required for this static seam. Ordinary application tests skip it. Catalog/profile, account settings and chapita access gates now connect the actual local utility masters. Chromium responsive evidence remains separate from physical-device or Opera acceptance.
-## #70 — account access and recovery
-
-Use the catalog's **Entrar → Explorar acceso** or named profile's **Explorar mi cuenta**, or open [account.html](account.html). “Revisar cuenta” selects registration/login, verification/resend, recovery/reset, settings and incomplete-name examples; choose fixed invalid/submitting/sent/expired/confirmed states where applicable. “Cuenta de ejemplo” includes unverified and an earlier synthetic terms-acceptance record. Long stress names are only layout fixtures.
-
-The always-visible sample notice requires fictitious inputs. Forms neither transmit nor save fields, create accounts, log in, verify inboxes nor send mail. URL parameters select allowlisted illustrations; they confer no authentication. This page needs only the same local static server, pinned dependencies and browser already used by the other specimens.
-
-```sh
-IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_account.spec.ts --project=chromium --timeout=60000
-```
-
-Set `IDENTITY_ACCOUNT_EVIDENCE_DIR` for captures/contrast and separately captured, identical-source V8 coverage. Normal application-mode runs skip this target; opt-in requires BASE_URL. [Ticket evidence](../../docs/work/spec64/issue-70.md) records actual RED/GREEN and remaining review/physical-target limits. No new artwork/export/dependency is introduced; accepted masters/fonts/notices remain unchanged.
-## #71 — chapitas and activity review
-
-Open [chapitas.html](chapitas.html), or choose the confirmed catalog's **Chapitas** / **Ver mis chapitas** action or the room navigation link. Direct access selects a visibly synthetic confirmed fixture; `?account=signed-out` and `?account=unverified` demonstrate the existing access gate. The native forms validate actual entered text, retain values and show pending sample requests. Separate **Revisar chapitas** controls inspect completed/failed outcomes, empty/loading/error/partial/unavailable/recovered history and long exact amounts. “Preparar otra muestra” resets the synthetic request, not a real pending operation.
-
-```sh
-IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4198 npm run test:e2e -- test/e2e/identity_chapitas.spec.ts --project=chromium
-```
-
-`IDENTITY_CHAPITAS_EVIDENCE_DIR` selects screenshot/contrast/V8 coverage output. Default runs skip; opted-in missing `BASE_URL` fails explicitly. All money arithmetic uses exact integer hundredths; no live wallet, request, storage, mail, backend or provider is touched. Reuses existing local assets without new graphics/export tooling. [Ticket evidence](../../docs/work/spec64/issue-71.md) records the source policy checks, browser results and limitations; this local utility composition is included in the accepted design 0.1.0 baseline, while physical-target and art-performance acceptance remain separate.
-
-## Integrated utility navigation
-
-Verified account settings offer **Explorar mis chapitas** at `chapitas.html?account=signed-in`. Unverified settings offer **Confirmar correo para usar chapitas**. Both the catalog Chapitas gate and standalone chapita gate lead to `account.html?view=login` or `account.html?view=verification&account=unverified` as appropriate. These links select synthetic illustrations and never authenticate. Catalog dialogs clear previous practice/account/chapita actions before showing a different context.
-
-For a combined replay, use separate evidence folders for each family. `IDENTITY_PRACTICE_EVIDENCE_DIR` overrides the older shared `IDENTITY_EVIDENCE_DIR` for Práctica, preserving the catalog and practice coverage records independently. [Utility integration review](../../docs/work/spec64/merge-69-70-71.md) records the assembled checks and remaining acceptance limits.
+Current heads, body/food/effects and future concepts use the [Culebreo kit](culebreo-kit.md); catalog/detail use [one bounded preview](catalog-preview.md). The [handoff index](INTEGRATION.md) routes to the rooms, competition, result, account, chapitas and future-game source contracts. Reuse these contracts rather than creating another prose or asset inventory.
 
 ## Portable setup, editing and export
 
-Copy or clone the repository tree, preserving `AGENTS.md`, `.agents/skills`, `design/identity`, `GLOSSARY.md`, `docs/agents`, `docs/adr`, specification/evidence links, root npm lockfile/config and `test/`. Copying only `design/identity` supports viewing specimens but leaves contributor references and checks incomplete. Never copy ignored credentials, `.envrc`, browser profiles or `node_modules` as part of this handoff. A clone supplies files; it does not install global tools, transfer credentials or grant hosted generation access.
+A full clone preserves contributor routing, source evidence and checks: keep `AGENTS.md`, `.agents/skills`, `design/identity`, `GLOSSARY.md`, `docs/agents`, `docs/adr`, specifications/evidence, root npm lockfile/config and `test/`. Copying only `design/identity` supports viewing but omits those contributor references. Never include ignored credentials, `.envrc`, browser profiles or `node_modules`. Cloning transfers files, not installed global tools, credentials or hosted entitlement.
 
-- **View:** Python 3 for the loopback server above, or an equivalent static HTTP server, plus a modern browser. Runtime fonts/assets are bundled. No npm, font installation or generation access is needed just to view.
-- **Browser checks:** Node `>=22 <27`, repository-selected npm `11.13.0`, the pinned lockfile dependencies (`npm ci`) and existing Chromium (`npm run test:e2e:install` when provisioning a fresh machine). Inspect those prerequisites before running; a clone has not installed them. Use `IDENTITY_REVIEW=1` plus explicit `BASE_URL` to avoid the ordinary application/database harness. Each slice's command below stays applicable. The focused assembly command is `IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_handoff.spec.ts --project=chromium --timeout=60000`.
-- **Re-export:** Python 3, FontTools with Brotli WOFF2 support and ImageMagick's actual `convert` executable with WebP read/write. The unchanged helpers call `convert`, so a `magick` executable alone is insufficient. Probe with `python3 -c 'from fontTools.ttLib import TTFont; import brotli'`, `convert -version` and `convert -list format` before exporting. Viewing existing exports requires none of these export tools. Do not silently install another optimizer/service/model.
-- **Edit lettering:** the retained TTF and OFL notice support live-text SVG editing. Outlined SVG masters/exports have editable paths, not live letters. Editing a `*-text.svg` does not automatically update its outlined sibling. Either edit the outlined source deliberately, or update the lettering recipe and intentionally use the applicable refresh flag; refresh reconstructs sources and replaces manual edits.
+- **View:** Python 3 or an equivalent loopback static HTTP server and a modern browser. Fonts and display assets are local; viewing needs no npm or font installation.
+- **Browser checks:** Node `>=22 <27`, repository-selected npm `11.13.0`, locked project dependencies and pinned Playwright Chromium. Inspect availability first. On a fresh host, use the project's existing `npm ci` and `npm run test:e2e:install` provisioning when authorized; this delivery adds no dependency. Set both `IDENTITY_REVIEW=1` and explicit `BASE_URL`. Without opt-in, standalone specimen cases skip; opted-in missing BASE_URL fails. Omitting BASE_URL in ordinary application mode starts the application/database harness.
+- **Re-export:** Python 3, FontTools/Brotli and ImageMagick's actual `convert` with WebP support. Probe `python3 -c 'from fontTools.ttLib import TTFont; import brotli'`, `convert -version` and `convert -list format`. A `magick` executable alone does not satisfy helpers calling `convert`.
+- **Edit lettering:** retained Montserrat TTF/OFL supports live `*-text.svg` editing. Outlined siblings contain editable per-glyph paths, not live letters. Changing a text source does not automatically change its outline. Deliberate refresh flags reconstruct sources and replace manual vector edits.
 
-From the repository root, `python3 design/identity/tools/export-assets.py` rebuilds #65 exports/font from retained sources; `python3 design/identity/tools/export-future-catalog.py` rebuilds #72 exports. Both resolve files relative to their own script, not personal paths. The #66 heads/elements use the five exact commands in [PROVENANCE.md](PROVENANCE.md#66--gameplay-head-derivatives-and-native-vectors), separately from these exporters. These are bounded recipes, not one general asset build. Preserve masters; after an intentional asset change reconcile measured bytes/dimensions/hashes and approval in `assets.json`. Refresh flags regenerate vector recipes and require deliberate source-edit intent. Review at actual display size, on light/dark backgrounds for alpha, and retain font notices.
+| Current source family | Export route from the repository root |
+| --- | --- |
+| Mascot, Culebreo cover, marks and runtime font | `python3 design/identity/tools/export-assets.py`; default preserves manual vectors; `--refresh-vectors` deliberately reconstructs them |
+| Straight-neck heads, current elements and separate future items | [Exact current commands](culebreo-kit.md#editing-and-export) |
+| Corredera/Pinta covers and separate titles | `python3 design/identity/tools/export-future-catalog.py`; default preserves manual titles; `--refresh-titles` deliberately reconstructs them |
 
-For new raster art, first discover the host's installed supported tools and native hosted-image capability. This session exposed native hosted generation; that availability, entitlement and remaining allowance do not transfer with the clone. Hosted generation consumes its applicable usage allowance and is neither unlimited nor guaranteed free. API generation has a separate billing boundary. If native access or an export prerequisite is missing, report the gap; do not silently fall back to a separately billed API, another paid design service or a local model install. Existing artwork needs no fresh generation to verify this handoff. Prompts document the process, not deterministic regeneration or independently established reference rights.
+These recipes resize/copy retained sources; they do not generate raster artwork. Preserve alpha, framing, masters, editable/outlined pairs and font notices. After an intentional revision, reconcile actual bytes/dimensions/hashes and review scope in `assets.json`. Original #66 exports are retired; their exact commands and native edit inputs remain in [the accepted historical snapshot](https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/PROVENANCE.md#66--gameplay-head-derivatives-and-native-vectors).
+
+For new raster art, discover installed supported tools and native hosted-image availability first. Existing prompts preserve process intent, not deterministic regeneration, reference rights, price, quota or transferable allowance. Missing native/export access is a reported limit; it does not authorize an API/paid-service fallback or local model installation. Existing artwork needs no new generation to review or verify.
+
+## Local verification and review limits
+
+Use the existing static server, pinned dependencies and focused suites described in [assembly evidence](../../docs/work/spec83/issue-95.md) and each owning family record. For example:
+
+```sh
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_handoff.spec.ts --project=chromium --timeout=60000
+node --test --experimental-test-coverage --test-coverage-include='**/ranking-model.mjs' --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 test/benchmark/identity_ranking.test.mjs
+```
+
+On the shared execution host serialize browser work under `/usr/bin/flock -x /tmp/jm-spec83-browser.lock` before starting an owned finite server. [The existing launcher](tools/run-render-review.py) owns and cleans its exact child/server processes; [measurement guidance](render-measurements.md) documents finite use. Preserve other servers/profiles. No standalone build, TypeScript or lint script exists; actual JS syntax, Playwright browser execution, native model coverage and direct resource/export checks apply. [Focused launcher lifecycle evidence](../../docs/work/spec83/runner-95.md) records signal cleanup, status propagation and its separately unmeasured Python coverage. Browser V8 executed ranges are distinct from native line/branch/function coverage.
+
+The [repository identity skill](../../.agents/skills/juegamuchachon-identity/SKILL.md), linked by root `AGENTS.md`, routes future work to these canonical sources from any checkout. Native repository discovery uses `.agents/skills`; no copied global skill/tool is required. Restart an existing session to discover a changed skill; schema/dry routing validation differs from observing native automatic selection.
+
+The [initial design 0.1.0 acceptance](https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/docs/work/spec64/design-0.1.0-acceptance.md) preserves direct owner approval at that historical revision, including original #65/#66/#72 assets. Revised families have agent review under explicit delegation, with per-asset status authoritative. Physical SM-T725 Chrome, unspecified phone/browser, actual-size/touch and art-performance evidence remain pending; Opera art/preview measurement is revise/pending with cause unresolved. Emulation, old approval and delegation supply none of that evidence. Local package acceptance is separate from application integration, real Bs availability, final merge, release or deployment.

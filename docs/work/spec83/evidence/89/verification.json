@@ -1,0 +1,194 @@
+{
+  "ticket": 89,
+  "scope": "Standalone selected-A receipt; no application/API/schema/financial mechanics change",
+  "workerStart": "966c0c3fd84d1f8315433682a08de060646c3ac6",
+  "immutableBaseline": "7397594a8fcfbec40fad067218653678ead8c799",
+  "runtime": {
+    "node": "24.16.0",
+    "npm": "11.13.0",
+    "playwright": "1.64.1",
+    "browser": "156.0.8078.4",
+    "server": "Own finite loopback4201; server starts only within /usr/bin/flock -x /tmp/jm-spec83-browser.lock and stops in finally"
+  },
+  "tdd": [
+    {
+      "behavior": "Own saved points independent of pending money and unfinished-refund finality",
+      "red": "Healthy pending page: own-points element missing; one executed assertion failure",
+      "redLogSha256": "c439aa2bff04f4638ce97a7fd50d868ddc7db27617a628fcec25e3f448f541e8",
+      "green": "Same focused target1/1 pass (2.7s)"
+    },
+    {
+      "behavior": "Refund zero net explains reintegrated entry, not prize-minus-entry for a nonapplicable prize",
+      "red": "Healthy refund page contained generic premio menos entrada caption; executed assertion failed",
+      "redLogSha256": "badd77c2f40bb467bd35b996d6a7db01bc8c630e0598350f99c7e04ff31f0f5d",
+      "green": "Corrected final same target plus complete receipt suite14/14 pass (29.1s)"
+    }
+  ],
+  "final": {
+    "command": "IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4201 IDENTITY_RESULTS_EVIDENCE_DIR=/tmp/jm-spec83-89-final-corrected/results npm run test:e2e -- test/e2e/identity_results.spec.ts --project=chromium --timeout=60000 --output=/tmp/jm-spec83-89-final-corrected/output",
+    "passed": 14,
+    "failed": 0,
+    "durationSeconds": 29.1,
+    "runLogSha256": "578e293482fcf84cf56a361544d06e1725dde5d565b1787cf991636a53bed238",
+    "rawTemporaryDirectory": "/tmp/jm-spec83-89-final-corrected"
+  },
+  "coverage": {
+    "metric": "V8 nested function/block offsets for the receipt-only script; not line, branch or byte coverage",
+    "browserVersion": "156.0.8078.4",
+    "executedRanges": 139,
+    "totalRanges": 140,
+    "executedFunctions": 14,
+    "totalFunctions": 14,
+    "uncoveredRanges": [
+      "458:478"
+    ]
+  },
+  "coverageLimits": "V8 nested executable ranges/functions only, not native line/branch/byte coverage. No new pure module/dependency or native coverage machinery; tiny receipt controller retains existing DOM/browser seam. Native line/branch percentage not measured or claimed.",
+  "contrast": {
+    "receiptTextByViewport": {
+      "results-contrast-320x812.json": {
+        "h1": 18.224873502629112,
+        ".specimen-label": 11.12798360994924,
+        "td small": 8.589890558065976,
+        "#long-form p": 18.224873502629112
+      },
+      "results-contrast-375x812.json": {
+        "h1": 18.224873502629112,
+        ".specimen-label": 11.12798360994924,
+        "td small": 8.589890558065976,
+        "#long-form p": 18.224873502629112
+      },
+      "results-contrast-844x390.json": {
+        "h1": 18.224873502629112,
+        ".specimen-label": 11.12798360994924,
+        "td small": 8.589890558065976,
+        "#long-form p": 18.224873502629112
+      },
+      "results-contrast-1280x800.json": {
+        "h1": 18.224873502629112,
+        ".specimen-label": 11.12798360994924,
+        "td small": 8.589890558065976,
+        "#long-form p": 18.224873502629112
+      },
+      "results-contrast-390x844.json": {
+        "h1": 18.224873502629112,
+        ".specimen-label": 11.12798360994924,
+        "td small": 8.589890558065976,
+        "#long-form p": 18.224873502629112
+      }
+    },
+    "status": [
+      {
+        "state": "↑ Beneficio neto positivo",
+        "fg": "rgb(247, 249, 255)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "contrast": 16.18007028448813
+      },
+      {
+        "state": "↓ Recuperación parcial de la entrada",
+        "fg": "rgb(247, 249, 255)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "contrast": 16.18007028448813
+      },
+      {
+        "state": "↓ Recuperación parcial de la entrada",
+        "fg": "rgb(247, 249, 255)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "contrast": 16.18007028448813
+      },
+      {
+        "state": "= Sin beneficio ni pérdida",
+        "fg": "rgb(247, 249, 255)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "contrast": 16.18007028448813
+      },
+      {
+        "state": "◷ Liquidación pendiente",
+        "fg": "rgb(247, 249, 255)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "contrast": 16.18007028448813
+      },
+      {
+        "state": "ⓘ Resultado en revisión",
+        "fg": "rgb(247, 249, 255)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "contrast": 16.18007028448813
+      },
+      {
+        "state": "↩ Entrada devuelta completa",
+        "fg": "rgb(247, 249, 255)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "contrast": 16.18007028448813
+      }
+    ],
+    "nontext": {
+      "focus": 15.26473562181555,
+      "border": 3.3050778389615876
+    }
+  },
+  "static": {
+    "assetRecordsVerified": 53,
+    "assetMismatch": 0,
+    "sourceBaselineByteEqualityFiles": 7,
+    "missingOwnedLinks": 0,
+    "jsSyntax": "PASS",
+    "diffWhitespace": "PASS",
+    "configuredStaticBuildTypeLint": "No configured static build, tsc or lint scripts; JS syntax and actual Playwright TS parsing/browser checks apply",
+    "security": "Fixed allowlisted result URL, textContent, local GET-only/resources; no requests/storage/financial writes/credentials/unsafe HTML/transport/polling; source inspection only for authorization/backend"
+  },
+  "sources": {
+    "design/identity/results.html": {
+      "bytes": 9042,
+      "sha256": "712bf940ec3e8bc5a5d0dd6ef49a1f42a6ae8014f5a63117e28445ece316b11d"
+    },
+    "design/identity/results.css": {
+      "bytes": 8145,
+      "sha256": "549d691203cd560bd09b084cd4054358613b07ab78c4776f617ee03c8a06293d"
+    },
+    "design/identity/results.js": {
+      "bytes": 10201,
+      "sha256": "34303f2226df4937caaf30330145a19cc20983cef45568818f477c54502b7a46"
+    },
+    "design/identity/results-integration.md": {
+      "bytes": 9904,
+      "sha256": "707dd314c081e70f35e271be827d58524fadc0d805936e2af25367899a29326f"
+    },
+    "test/e2e/identity_results.spec.ts": {
+      "bytes": 21256,
+      "sha256": "a58e7b33b444bea6d6aa3d8ae86f6a0766e1122ca1fcdca12ce9d9fe42c3cd65"
+    }
+  },
+  "proofs": {
+    "receipt-settled-1280.png": {
+      "bytes": 200022,
+      "sha256": "29406cd221cb256e26c487d53351bdb22fd8082ee3343c517b5596cb3e247895"
+    },
+    "receipt-partial-390.png": {
+      "bytes": 202626,
+      "sha256": "97a6854b1b00d208cc52033e5527da892972f3ff700131e88abefcb9a4714b91"
+    },
+    "receipt-tied-390.png": {
+      "bytes": 207170,
+      "sha256": "46061c09227501c423e36c4b240e61cfe98c071f1ce7f97401ccce7b001a728b"
+    },
+    "receipt-pending-390.png": {
+      "bytes": 161996,
+      "sha256": "f841e1273cc55002cae5a5d584402ada8906b6dfa2d0484158e50da347cc4307"
+    },
+    "receipt-refund-390.png": {
+      "bytes": 162614,
+      "sha256": "348f570031b37e2dc0ba65ccf2bdfb79c675c7bf21e3144d87b97ae414b0aea6"
+    },
+    "receipt-long-320.png": {
+      "bytes": 276143,
+      "sha256": "c3764c399b1374d512d8bbfed0b93200e5b612bd540c62836e214530b391bea5"
+    }
+  },
+  "review": "Worker viewed desktop default/long1280/320, partial390 and corrected refund390 actual captures. Coordinator viewed desktop settled1280, long320 and corrected refund390, accepted the selected-A hierarchy and refund clarification under owner delegation; exact proof SHA256 preserved below. Neither review claims direct owner or physical acceptance. Fresh independent integration review pending.",
+  "limits": [
+    "Application/backend tests and bindings not executed",
+    "Other-player prize/net binding needs an authorized allowlisted projection or approved derivation; internal financial receipt remains private",
+    "SM-T725 Chrome/unspecified phone physical/touch/art-performance acceptance inherited pending",
+    "No target merge/release/deployment authorized"
+  ]
+}

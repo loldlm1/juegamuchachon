@@ -1,0 +1,15 @@
+{
+  "integrationMerged": "9a30191d1038d56de65506c364e3b4481fe73e15",
+  "htmlIds": 84,
+  "localHtmlReferences": 12,
+  "localMarkdownLinks": 231,
+  "originalAssetRecordsPreserved": 39,
+  "originalAssetRecordsTotal": 39,
+  "currentAssetHashChecks": 53,
+  "assetFailures": [],
+  "sourceProofManifestChangesAfterMerge": [],
+  "forbiddenAccountJsApis": [],
+  "protectedChangedPathsSinceImmutableBaseline": [],
+  "findings": [],
+  "kind": "postmerge direct local source/reference/scope/security checks; no credential or application execution"
+}

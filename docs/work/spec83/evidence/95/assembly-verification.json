@@ -1,0 +1,170 @@
+{
+  "sourceRevision": "e643d16b6f04ed9ec6c8f13b4e2ce1169486d0ab",
+  "scope": "Standalone synthetic design0.2 assembly; no application/backend/database/deploy/device/timing acceptance.",
+  "runtime": {
+    "node": "24.16.0",
+    "npm": "11.13.0",
+    "playwright": "1.64.1",
+    "chromium": "156.0.8078.4"
+  },
+  "native": {
+    "tests": 29,
+    "passed": 29,
+    "linesPercent": 100,
+    "branchesPercent": 98.81,
+    "functionsPercent": 100,
+    "files": {
+      "catalog-preview-model.mjs": [
+        100,
+        100,
+        100
+      ],
+      "culebreo-art-model.mjs": [
+        100,
+        100,
+        100
+      ],
+      "ranking-model.mjs": [
+        100,
+        97.73,
+        100
+      ],
+      "render-model.mjs": [
+        100,
+        100,
+        100
+      ],
+      "rooms-model.mjs": [
+        100,
+        100,
+        100
+      ]
+    },
+    "gap": "2.27% native ranking-model branches unobserved; no native controller/DOM metric claimed. Models unchanged by later cleanup/helper/href fixes.",
+    "replayedAfterHelperIntegration": true
+  },
+  "browser": {
+    "focusedPreUniqueAliasFix": {
+      "passed": 20,
+      "total": 20
+    },
+    "uniqueAliasCorrection": {
+      "red": "Actual outside-top-ten own alias also rendered by a different account: expected0 public cells, received1",
+      "green": {
+        "passed": 1,
+        "total": 1
+      }
+    },
+    "combinedAfterCleanup": {
+      "passed": 66,
+      "total": 71,
+      "failed": 5,
+      "failure": "Inherited catalog helper included hidden detail summary and dereferenced null boundingBox. Browser run completed all71; launcher command separately exited143 and left own server, recorded in source-and-scope.json."
+    },
+    "affectedAfterVisibleTargetAndCaptureCorrection": {
+      "passed": 10,
+      "total": 10,
+      "scope": "Five catalog rendered-target checks plus five long-detail/capture checks; no single71/71 run claimed."
+    },
+    "initialIntendedRed": "Healthy detail missing embedded summary: expected12 de14; semantic element absent. Other setup/locator/modality failures are not productRED claims.",
+    "laterReturnLinkCorrection": {
+      "red": "Healthy embedded catalog return expectedArepita but receivedEntrar; same-documenthref preserves context",
+      "green": {
+        "passed": 1,
+        "total": 1
+      },
+      "setupAttempt": "Reviewer controls scrolled preview offscreen so suspended was correct; not targetRED."
+    }
+  },
+  "v8": {
+    "metric": "Nested executable function/block ranges in five actual loaded ranking modules; not native line/branch/byte coverage",
+    "files": [
+      "ranking.mjs",
+      "ranking-controller.mjs",
+      "ranking-fixtures.mjs",
+      "ranking-model.mjs",
+      "ranking-view.mjs"
+    ],
+    "executedFunctions": 75,
+    "functions": 79,
+    "executedRanges": 233,
+    "ranges": 256,
+    "detail": "ranking-v8-summary.json; each script >=80% observed functions/ranges"
+  },
+  "syntax": {
+    "files": 22,
+    "result": "PASS",
+    "scope": "Current top-level identityJS/MJS plus measurement toolsMJS; Playwright parsed/transpiled actual selectedTS tests."
+  },
+  "buildTypesLint": "No configured standalonebuild/tsc/lint scripts; no unrelatedMix/DB result claimed.",
+  "security": {
+    "result": "PASS",
+    "scope": "Owned ranking/catalog code uses textContent/createElement, allowlisted periods/concepts, synthetic reviewer-only identities, no fetch/WebSocket/EventSource/Worker/storage/eval/innerHTML primitives. No credential/authority/private-data/backend/financial change."
+  },
+  "whitespace": "PASS",
+  "targets": {
+    "physicalSM_T725Chrome": "pending",
+    "unspecifiedPhoneBrowser": "pending",
+    "physicalActualSizeTouch": "pending",
+    "artPerformance": "pending",
+    "OperaArtPreview": "revise/pending; deadline failures and separate plain720callbacks12s retained; cause unresolved"
+  },
+  "next": "Fresh independent combined95 review and root final Standards/Spec review; final main merge/release/deployment remain ungranted.",
+  "localVisualAcceptance": {
+    "reviewer": "root coordinator agent under explicit owner delegation",
+    "captureSourceRevision": "d453d5ddca1ac02453e0dd952a98d44bf386b4ed",
+    "actuallyViewedCaptures": [
+      "catalog-390x844.png",
+      "detail-long-1280x800.png",
+      "detail-ranking-large-320x812.png",
+      "detail-ranking-unavailable.png",
+      "review-390x844.png"
+    ],
+    "result": "ACCEPTED local design package; pending physical/Opera/real integration/final merge limits remain"
+  },
+  "runnerLifecycle": {
+    "integratedCommit": "a32fe6380805f17382526ee020ee06a36729891b",
+    "assembledRevision": "e643d16b6f04ed9ec6c8f13b4e2ce1169486d0ab",
+    "command": "/usr/bin/flock -x /tmp/jm-spec83-browser.lock python3 test/benchmark/identity_render_runner_test.py -v",
+    "tests": 5,
+    "passed": 5,
+    "durationSeconds": 7.403,
+    "exit": 0,
+    "ownedLiveMembersAfterEachCase": [],
+    "listener4199AfterEachCase": false,
+    "lineBranchFunctionCoverage": "unmeasured Python; separate from29native-model coverage",
+    "limits": "Linux/proc probe; full420s deadline/busy-port/startup/repeatedTERM not separately exercised; SIGKILL cannot be handled; see runner-95.md"
+  },
+  "directCombined": {
+    "result": "PASS",
+    "checks": 2118,
+    "passed": 2118,
+    "currentAssets": 45,
+    "rasterDimensions": 20,
+    "nativeSvgFiles": 16,
+    "sourceChains": 31,
+    "retainedEvidenceFilesByteIdentical": 314,
+    "retiredFiles": 211,
+    "retiredBytes": 43212953,
+    "parsedJsonFiles": 195,
+    "htmlLocalReferences": 202,
+    "markdownLocalReferences": 798,
+    "exactCommittedMarkdownLinks": 148,
+    "assemblyOwnedPendingLinks": []
+  },
+  "portableCurrent": {
+    "result": "PASS",
+    "sourceRevision": "e643d16b6f04ed9ec6c8f13b4e2ce1169486d0ab",
+    "reviewDestinations": 14,
+    "extraDirectDetail": true,
+    "loopbackHttpPaths": 65,
+    "browserLocalBlobProofResources": 2,
+    "runtimeHttpUnintendedRequestErrors": 0,
+    "resolvedSkillTargets": 14,
+    "copiedCredentialsDependenciesGlobalTools": false,
+    "automaticSkillSelectionObserved": false,
+    "own4199Closed": true,
+    "root4174Reachable": true
+  },
+  "overall": "Local design implementation/affected verification complete; exact package accepted under owner delegation. Fresh independent combined95 and root Standards/Spec reviews remain, with target/Opera limitations explicit."
+}

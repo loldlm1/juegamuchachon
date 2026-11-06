@@ -1,0 +1,75 @@
+{
+  "sourceRevision": "d453d5ddca1ac02453e0dd952a98d44bf386b4ed",
+  "scope": "Unretouched current Chromium captures; final five long/catalog proofs recaptured after capture-only focus normalization and visible-target test adaptation. No artwork generation/edit or physical acceptance.",
+  "proofs": [
+    {
+      "path": "docs/work/spec83/evidence/95/detail-long-1280x800.png",
+      "sha256": "9314bdf1430a7b8be61a8cb006ed94ac44166b5717deb2c52020f5f46b06289f",
+      "bytes": 322600,
+      "captureRun": "affected10"
+    },
+    {
+      "path": "docs/work/spec83/evidence/95/detail-long-320x812.png",
+      "sha256": "926969b1b845d855a0ee7f7031fbf6ba031d9d49435faa5b1a240428a2d7f0d9",
+      "bytes": 299256,
+      "captureRun": "affected10"
+    },
+    {
+      "path": "docs/work/spec83/evidence/95/detail-long-844x390.png",
+      "sha256": "98f0eb2f2b328a1f45b363175df10d9db0cffdcfe59a9ebea4aafd324e83730a",
+      "bytes": 326520,
+      "captureRun": "affected10"
+    },
+    {
+      "path": "docs/work/spec83/evidence/95/detail-ranking-large-320x812.png",
+      "sha256": "630f53ce8429f594364df931b10e42511cf863aa0971cdf5636d6aae79461c9f",
+      "bytes": 247880,
+      "captureRun": "affected10"
+    },
+    {
+      "path": "docs/work/spec83/evidence/95/detail-ranking-stale.png",
+      "sha256": "ec0fa5cdce586970c8aa57dd8382c69bcf8325e64d23fd2105c8d9a6eeb0a79d",
+      "bytes": 146679,
+      "captureRun": "combined71"
+    },
+    {
+      "path": "docs/work/spec83/evidence/95/detail-ranking-unavailable.png",
+      "sha256": "bd0e65718c151a4ccb786c297c844fa214afbedcbfe42f0853d8d2f757fac591",
+      "bytes": 105417,
+      "captureRun": "combined71"
+    },
+    {
+      "path": "docs/work/spec83/evidence/95/catalog-1280x800.png",
+      "sha256": "c9fde9eebd32b75dbcd013687d48e7ec39fd058e311f88fcb2409e5bb2ba6460",
+      "bytes": 482046,
+      "captureRun": "affected10"
+    },
+    {
+      "path": "docs/work/spec83/evidence/95/catalog-390x844.png",
+      "sha256": "8d4b26958179a63d4a794ca6c69c475fd00df4c5b2015793094d2793fd95f309",
+      "bytes": 274196,
+      "captureRun": "affected10"
+    },
+    {
+      "path": "docs/work/spec83/evidence/95/review-390x844.png",
+      "sha256": "881e86b4e4a15401bfb070a36e711659adf4074688bd4cce8f4d58886cbbe544",
+      "bytes": 174430,
+      "captureRun": "combined71"
+    }
+  ],
+  "sourceRevisionMeaning": "Committed checkpoint containing the exact page source bytes used in these captures, not a claim that GitHEAD had already advanced when pixels were captured.",
+  "captureHead": "3112843f4b51aa8c6dce5281c77d67583faedbad",
+  "captureRuns": {
+    "combined71": "Stale/unavailable and review-hub captures from broad66PASS/5test-query-failure run at3112843.",
+    "affected10": "Catalog and long/large detail captures after visible-target/capture-only test edits; those exact test edits were committed asd453d5d. Page/render source bytes match both3112843 andd453d5d."
+  },
+  "laterNonvisualChange": "Embedded returnhref changes to#juegos after captures; future signal-helper fix has separate current functional/source evidence. No false recapture claim.",
+  "capturedPageSourceHashes": {
+    "design/identity/index.html": "4c496310cdb9708bc44540d960381ddebb068662d6d8704343de8adc528f4d5f",
+    "design/identity/catalog.js": "942954ac9816e0dba4f21e64d586078bba2976747c2a233caba62627e8b9d594",
+    "design/identity/ranking-controller.mjs": "5af0814b6432cc306f56b3195836ea48db411bfe7ddb69c23927ec3b4914cbe2",
+    "design/identity/ranking-view.mjs": "e509ceab12b6f6ef79d92e4a28220dded7b856028bf5382bae103f2d847a1b7a",
+    "design/identity/ranking.css": "db7ac833a296386d18ad3948cef30ef9668442a27557698d9d60b3012a148e36",
+    "design/identity/styles.css": "6dd91d58ce4aa484bd80a85f13039cf0adacb696a1448ccc6cac89d816696b89"
+  }
+}

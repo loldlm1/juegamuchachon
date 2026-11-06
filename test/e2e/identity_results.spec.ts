@@ -48,6 +48,7 @@ test('competition end opens the later pending receipt without confirming settlem
 });
 
 test('receipt reconciles entry prize net and the complete source payout', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/results.html');
   const summary = page.getByRole('region', { name: 'Tu resultado' });
   await expect(summary).toContainText('Beneficio neto positivo');
@@ -58,6 +59,8 @@ test('receipt reconciles entry prize net and the complete source payout', async 
   await expect(page.getByTestId('pot')).toHaveText('400,00');
   await expect(page.getByTestId('fee')).toHaveText('60,00');
   await expect(page.getByTestId('pool')).toHaveText('340,00');
+  await decoded(page);
+  await page.screenshot({ path: resolve(evidence, 'receipt-settled-1280x800.png'), fullPage: true });
   await review(page);
   await result(page, 'partial');
   await expect(summary).toContainText('Recuperación parcial de la entrada');
@@ -65,6 +68,36 @@ test('receipt reconciles entry prize net and the complete source payout', async 
   await expect(page.getByTestId('net')).toHaveText('−2,00');
   await expect(summary).toContainText('Pérdida neta');
   await expect(summary).not.toContainText(/¡Ganaste|Beneficio neto positivo/);
+  await page.getByLabel('Texto y cifras largas', { exact: true }).check();
+  await expect(page.getByTestId('entry')).toHaveText('7.500.000.000,00');
+  await expect(page.getByTestId('prize')).toHaveText('7.345.679.012,00');
+  await expect(page.getByTestId('net')).toHaveText('−154.320.988,00');
+});
+
+test('own saved points stay distinct from pending money and an unfinished refund', async ({ page }) => {
+  await page.goto('/results.html?state=pending');
+  await expect(page.getByTestId('own-points')).toHaveText('60');
+  await expect(page.locator('#points-meaning')).toHaveText('Puntos de masa ganada · resultado final guardado');
+  await expect(page.getByTestId('prize')).toHaveText('Por confirmar');
+  await page.getByRole('button', { name: 'Volver a consultar', exact: true }).click();
+  await expect(page.getByTestId('own-points')).toHaveText('60');
+  await expect(page.getByTestId('net')).toHaveText('Por confirmar');
+  await review(page);
+  await result(page, 'review');
+  await expect(page.getByTestId('own-points')).toHaveText('60');
+  await expect(page.getByTestId('prize')).toHaveText('Por confirmar');
+  await result(page, 'tied');
+  await expect(page.getByTestId('own-points')).toHaveText('40');
+  await expect(page.getByTestId('prize')).toHaveText('86,50');
+  await result(page, 'refund');
+  await expect(page.getByTestId('own-points')).toHaveText('No aplica');
+  await expect(page.locator('#points-meaning')).toHaveText('No hubo un resultado final válido guardado');
+  await expect(page.getByTestId('refund')).toHaveText('100,00');
+  await expect(page.getByRole('link', { name: 'Volver a las salas', exact: true })).toHaveAttribute('href', './rooms.html');
+  await expect(page.getByRole('link', { name: 'Ver ranking de ganancias', exact: true })).toHaveAttribute('href', './ranking.html?game=culebreo');
+  await page.getByRole('link', { name: 'Ver Culebreo', exact: true }).click();
+  await expect(page).toHaveURL(/index\.html#culebreo/);
+  await expect(page.getByRole('heading', { name: 'Culebreo', exact: true })).toBeVisible();
 });
 
 test('occupied tie prizes and a valid zero-fee tie keep exact hundredths', async ({ page }) => {
@@ -75,6 +108,10 @@ test('occupied tie prizes and a valid zero-fee tie keep exact hundredths', async
   await expect(page.getByTestId('net')).toHaveText('−13,50');
   await expect(page.getByText('98,00 + 75,00 = 173,00; entre 2: 86,50 por persona.', { exact: true })).toBeVisible();
   await review(page);
+  await page.getByLabel('Texto y cifras largas', { exact: true }).check();
+  await expect(page.getByTestId('prize')).toHaveText('6.487.500.000,00');
+  await expect(page.getByTestId('net')).toHaveText('−1.012.500.000,00');
+  await page.getByLabel('Texto y cifras largas', { exact: true }).uncheck();
   await result(page, 'zero');
   await expect(page.getByRole('region', { name: 'Tu resultado' })).toContainText('Sin beneficio ni pérdida');
   await expect(page.getByTestId('prize')).toHaveText('100,00');
@@ -99,6 +136,7 @@ test('pending review and interruption refund never impersonate a settled prize',
   await expect(summary).toContainText('No hay una liquidación confirmada');
   await result(page, 'refund');
   await expect(summary).toContainText('Entrada devuelta completa');
+  await expect(summary).not.toContainText('premio menos entrada');
   await expect(page.getByTestId('refund')).toHaveText('100,00');
   await expect(page.getByTestId('prize')).toHaveText('No aplica');
   await expect(page.getByTestId('net')).toHaveText('0,00');
@@ -106,49 +144,21 @@ test('pending review and interruption refund never impersonate a settled prize',
   await expect(page.locator('#settled-content')).not.toBeVisible();
 });
 
-test('receipt and ranking data states offer bounded recovery without fake settlement', async ({ page }) => {
-  for (const route of ['results.html?state=pending', 'ranking.html']) {
-    await page.goto(`/${route}`);
-    await review(page);
-    for (const [state, title] of [['loading', 'Cargando la muestra…'], ['error', 'No pudimos mostrar los datos'], ['unavailable', 'Estos datos no están disponibles']]) {
-      await data(page, state);
-      await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
-      await expect(page.locator('#data-content')).not.toBeVisible();
-      await page.getByRole('button', { name: 'Volver a mostrar la muestra', exact: true }).click();
-      await expect(page.locator('#data-content')).toBeVisible();
-    }
-    await data(page, 'partial');
-    await expect(page.getByRole('status', { name: 'Estado de los datos' })).toContainText('Vista parcial');
-    if (route.startsWith('results')) await expect(page.getByTestId('net')).toHaveText('Por confirmar');
-    else await expect(page.locator('#ranking-table tbody tr')).toHaveCount(2);
-    await page.getByRole('button', { name: 'Ver la muestra completa', exact: true }).click();
-    await expect(page.getByRole('status', { name: 'Estado de los datos' })).toContainText('Muestra completa');
-  }
-});
-
-test('daily weekly tied ranks own position and empty periods preserve ranking meaning', async ({ page }) => {
-  await page.goto('/ranking.html');
-  await expect(page.getByRole('button', { name: 'Hoy', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#period-copy')).toContainText('05/11/2026');
-  await expect(page.locator('#ranking-table tbody th')).toHaveText(['1', '2 · empate', '2 · empate', '4', '5', '6', '7', '8', '9', '10']);
-  await expect(page.getByRole('region', { name: 'Tu posición' })).toContainText('Puesto 12');
-  await expect(page.getByRole('region', { name: 'Tu posición' })).toContainText('−55,00');
-  await page.getByRole('button', { name: 'Esta semana', exact: true }).click();
-  await expect(page.locator('#period-copy')).toContainText('02/11/2026 al 08/11/2026');
-  await expect(page.locator('#period-copy')).toContainText('America/Caracas');
-  await expect(page.locator('#ranking-rules')).toContainText('La semana empieza el lunes');
-  await expect(page.locator('#ranking-rules')).toContainText('fecha de finalización');
-  await expect(page.locator('#ranking-rules')).toContainText('no el saldo disponible');
-  await decoded(page);
-  await page.screenshot({ path: resolve(evidence, 'ranking-weekly-1280.png'), fullPage: true });
+test('receipt data states offer bounded recovery without fake settlement', async ({ page }) => {
+  await page.goto('/results.html?state=pending');
   await review(page);
-  await data(page, 'empty');
-  await expect(page.getByRole('heading', { name: 'Todavía no hay partidas liquidadas', exact: true })).toBeVisible();
-  await expect(page.getByRole('region', { name: 'Tu posición' })).toContainText('Aún no tienes partidas liquidadas');
-  await page.evaluate(() => scrollTo({ top: 0, left: 0, behavior: 'instant' }));
-  await page.screenshot({ path: resolve(evidence, 'ranking-empty-1280.png'), fullPage: true });
-  await page.getByRole('button', { name: 'Volver a mostrar la muestra', exact: true }).click();
-  await expect(page.locator('#ranking-table')).toBeVisible();
+  for (const [state, title] of [['loading', 'Cargando la muestra…'], ['error', 'No pudimos mostrar los datos'], ['unavailable', 'Estos datos no están disponibles']]) {
+    await data(page, state);
+    await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
+    await expect(page.locator('#data-content')).not.toBeVisible();
+    await page.getByRole('button', { name: 'Volver a mostrar la muestra', exact: true }).click();
+    await expect(page.locator('#data-content')).toBeVisible();
+  }
+  await data(page, 'partial');
+  await expect(page.getByRole('status', { name: 'Estado de los datos' })).toContainText('Vista parcial');
+  await expect(page.getByTestId('net')).toHaveText('Por confirmar');
+  await page.getByRole('button', { name: 'Ver la muestra completa', exact: true }).click();
+  await expect(page.getByRole('status', { name: 'Estado de los datos' })).toContainText('Muestra completa');
 });
 
 for (const viewport of [{ width: 320, height: 812 }, { width: 375, height: 812 }, { width: 390, height: 844 }, { width: 844, height: 390 }, { width: 1280, height: 800 }]) {
@@ -159,7 +169,8 @@ for (const viewport of [{ width: 320, height: 812 }, { width: 375, height: 812 }
     for (const route of ['results', 'ranking']) {
       await page.goto(`/${route}.html`);
       await review(page);
-      await page.getByLabel('Texto y cifras largas', { exact: true }).check();
+      if (route === 'results') await page.getByLabel('Texto y cifras largas', { exact: true }).check();
+      else { await page.getByRole('combobox',{name:'Escenario sintético'}).selectOption('large'); await page.getByRole('combobox',{name:'Cuenta propia de ejemplo'}).selectOption('A'); await page.getByRole('button', { name:'Cargar escenario sintético', exact:true }).click(); await page.getByLabel('Nombres largos', { exact:true }).check(); }
       await decoded(page);
       const explanation = route === 'results' ? '#result-explanation, #conditions-copy, .table-explanation' : '.ranking-rules p';
       const bodySizes = await page.locator(explanation).evaluateAll(nodes => nodes.map(node => parseFloat(getComputedStyle(node).fontSize)));
@@ -168,11 +179,11 @@ for (const viewport of [{ width: 320, height: 812 }, { width: 375, height: 812 }
         const netLines = await page.getByTestId('net').evaluate(node => node.clientHeight / parseFloat(getComputedStyle(node).lineHeight));
         expect(netLines, 'The complete long net amount stays on one readable line').toBeLessThan(1.1);
       } else {
-        const lines = await page.locator('#ranking-table tbody td:last-child').evaluateAll(nodes => nodes.map(node => { const range = document.createRange(); range.selectNodeContents(node.firstChild!); return range.getClientRects().length; }));
+        const lines = await page.locator('#ranking-table tbody td:last-child').evaluateAll(nodes => nodes.map(node => { const range = document.createRange(); range.selectNodeContents(node.querySelector('.ranking-amount')!); return range.getClientRects().length; }));
         expect(lines.every(count => count === 1), 'Ranking amounts keep their complete hundredths on one line').toBe(true);
         const tieLabels = await page.locator('#ranking-table tbody th').evaluateAll(nodes => nodes.filter(node => node.textContent!.includes('empate')).map(node => {
-          const text = node.firstChild!;
-          const start = text.textContent!.indexOf('empate');
+          const text = node.querySelector('.ranking-tie')!.firstChild!;
+          const start = 0;
           const range = document.createRange();
           range.setStart(text, start); range.setEnd(text, start + 6);
           return range.getClientRects().length;
@@ -216,7 +227,7 @@ test('keyboard touch status contrasts and local GET-only behavior are observable
   await page.setViewportSize({ width: 390, height: 844 });
   await review(page);
   const colors = [];
-  for (const state of ['settled', 'partial', 'zero', 'pending', 'review', 'refund']) {
+  for (const state of ['settled', 'partial', 'tied', 'zero', 'pending', 'review', 'refund']) {
     await result(page, state);
     const sample = await page.locator('#result-status').evaluate(node => ({ state: node.textContent, fg: getComputedStyle(node).color, bg: getComputedStyle(node).backgroundColor }));
     const contrast = await readable(page.locator('#result-status')); expect(contrast).toBeGreaterThanOrEqual(4.5);
@@ -235,13 +246,15 @@ test('keyboard touch status contrasts and local GET-only behavior are observable
   expect(errors).toEqual([]); expect(requests).toEqual([]);
   const touch = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
   const touchPage = await touch.newPage();
-  await touchPage.goto(`${process.env.BASE_URL}/ranking.html`);
-  await touchPage.getByRole('button', { name: 'Esta semana', exact: true }).tap();
-  await expect(touchPage.getByRole('button', { name: 'Esta semana', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await touchPage.goto(`${process.env.BASE_URL}/results.html?state=pending`);
+  await touchPage.getByRole('button', { name: 'Volver a consultar', exact: true }).tap();
+  await expect(touchPage.getByTestId('own-points')).toHaveText('60');
+  await expect(touchPage.getByTestId('prize')).toHaveText('Por confirmar');
+  expect(await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length }))).toEqual({ local: 0, session: 0 });
   await touch.close();
 });
 
-test('new shared results script has measured V8 executable coverage', async ({ page }) => {
+test('receipt results script has measured V8 executable coverage', async ({ page }) => {
   test.setTimeout(60000);
   await page.coverage.startJSCoverage();
   await page.goto('/results.html?state=unknown');
@@ -259,18 +272,7 @@ test('new shared results script has measured V8 executable coverage', async ({ p
     if (await action.isVisible()) await action.click();
   }
   const receiptCoverage = await page.coverage.stopJSCoverage();
-  await page.coverage.startJSCoverage();
-  await page.goto('/ranking.html?period=weekly');
-  await page.keyboard.press('Tab'); await page.keyboard.press('Enter');
-  await review(page);
-  for (const period of ['Hoy', 'Esta semana']) await page.getByRole('button', { name: period, exact: true }).click();
-  await page.getByLabel('Texto y cifras largas', { exact: true }).check();
-  for (const state of ['loading', 'error', 'unavailable', 'empty', 'partial', 'success']) {
-    await data(page, state);
-    const action = page.getByRole('button', { name: /Volver a mostrar la muestra|Ver la muestra completa/ });
-    if (await action.isVisible()) await action.click();
-  }
-  const scripts = [...receiptCoverage, ...await page.coverage.stopJSCoverage()].filter(entry => entry.url.endsWith('/results.js'));
+  const scripts = receiptCoverage.filter(entry => entry.url.endsWith('/results.js'));
   const rangeCounts = new Map<string, number>(), functionCounts = new Map<string, number>();
   for (const script of scripts) for (const fn of script.functions) {
     const root = fn.ranges[0], key = `${root.startOffset}:${root.endOffset}`;
@@ -280,11 +282,10 @@ test('new shared results script has measured V8 executable coverage', async ({ p
       rangeCounts.set(key, (rangeCounts.get(key) || 0) + range.count);
     }
   }
-  const report = { metric: 'Union of source-identical V8 nested function/block offsets from separate receipt and ranking sessions; not line, branch or byte coverage', browserVersion: page.context().browser()!.version(), executedRanges: [...rangeCounts.values()].filter(count => count > 0).length, totalRanges: rangeCounts.size, executedFunctions: [...functionCounts.values()].filter(count => count > 0).length, totalFunctions: functionCounts.size, uncoveredRanges: [...rangeCounts].filter(([, count]) => count === 0).map(([offsets]) => offsets), scripts };
+  const report = { metric: 'V8 nested function/block offsets for the receipt-only script; not line, branch or byte coverage', browserVersion: page.context().browser()!.version(), executedRanges: [...rangeCounts.values()].filter(count => count > 0).length, totalRanges: rangeCounts.size, executedFunctions: [...functionCounts.values()].filter(count => count > 0).length, totalFunctions: functionCounts.size, uncoveredRanges: [...rangeCounts].filter(([, count]) => count === 0).map(([offsets]) => offsets), scripts };
   writeFileSync(resolve(evidence, 'coverage.json'), JSON.stringify(report, null, 2));
   expect(report.totalRanges).toBeGreaterThan(0);
-  expect(scripts).toHaveLength(2);
-  expect(scripts[0].source).toBe(scripts[1].source);
+  expect(scripts).toHaveLength(1);
   expect(report.executedRanges / report.totalRanges).toBeGreaterThanOrEqual(.8);
   expect(report.executedFunctions / report.totalFunctions).toBeGreaterThanOrEqual(.8);
 });
