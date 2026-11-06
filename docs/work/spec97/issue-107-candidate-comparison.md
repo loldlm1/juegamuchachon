@@ -1,31 +1,55 @@
-# Ticket107 candidate comparison
+# Ticket 107 candidate comparison
 
-This is interim coordinator evidence, not107 acceptance. Current scope, authorization and next action remain in the single [execution record](../spec-97.md). The [original matrix](issue-107-original-reference.md), [fixed98 limits](issue-98.md) and [prospective resource limits](issue-107-resource-budget.json) remain unchanged.
+This is interim coordinator evidence, not ticket 107 acceptance. Scope, authorization and next action remain in the single [execution record](../spec-97.md). The [original matrix](issue-107-original-reference.md), [fixed #98 limits](issue-98.md) and [prospective resource limits](issue-107-resource-budget.json) remain unchanged.
 
 ## First matched N12 and separate Práctica
 
-Frozen candidate `d6e8c2de3bb7860af65f87d4944fb27456240283` completes307.516s wall/saved300000ms with12terminal participants. Its five revised diagnostic helpers match original helper `d1a7790f25c6624b08b7ec2ffb32214babfb70dc` byte for byte; the numerical original matrix remains attributed to earlier68a, whose product is exactly immutable baselinee3. Private report `candidate-n12-01/report.json` is771056bytes, SHA256 `6878dc14fe0a0493622201ec1a8460621ebdbe7d11bfc988a424c8ad70fd06e0`. Owned server stop and12-account cleanup pass.
+Frozen candidate `d6e8c2de3bb7860af65f87d4944fb27456240283` completes 307.516s wall / saved 300000ms with 12 terminal participants. Its five revised diagnostic helpers match original helper `d1a7790f25c6624b08b7ec2ffb32214babfb70dc` byte for byte; the numerical original matrix remains attributed to earlier 68a, whose product is exactly immutable baseline e3. Private report `candidate-n12-01/report.json` is 771056 bytes, SHA256 `6878dc14fe0a0493622201ec1a8460621ebdbe7d11bfc988a424c8ad70fd06e0`. Owned server stop and 12-account cleanup pass.
 
-**Required visible-response failure:** six strict paid-visible samples have mean802.416667ms against808.450ms and maximum1823.300ms against884ms. Independent completed-packet/source audit confirms31of32 scalar comparisons pass and this maximum fails. All six samples and every original cap remain. Coarse bins cannot establish exactly how many exceed884ms; no outlier is discarded or reclassified.
+**Required visible-response failure:** six strict paid-visible samples have mean 802.416667ms against 808.450ms and maximum 1823.300ms against 884ms. Independent completed-packet/source audit confirms 31 of 32 scalar comparisons pass and this maximum fails. All six samples and every original cap remain. Coarse bins cannot establish exactly how many exceed 884ms; no outlier is discarded or reclassified.
 
 | Candidate N12 observation | Actual |
 | --- | --- |
-| Canvas CPU mean /p95 bucket |2.369184ms /10ms|
-| Visible draw cadence mean /p95 bucket |39.749169ms /100ms|
-| Matching ACK mean /p95 bucket |100.590265ms /500ms|
-| Running update mean /p95 bucket |16.565216ms /100ms|
-| Channel handler /actual queue mean |54.659623ms /32.327653ms|
-| Whole collector VM maximum |209069488bytes|
-| Overruns /scheduled; skipped /recipients |377/4236;86/27795|
+| Canvas CPU mean / p95 bucket | 2.369184ms / 10ms |
+| Visible draw cadence mean / p95 bucket | 39.749169ms / 100ms |
+| Matching ACK mean / p95 bucket | 100.590265ms / 500ms |
+| Running update mean / p95 bucket | 16.565216ms / 100ms |
+| Channel handler / actual queue mean | 54.659623ms / 32.327653ms |
+| Whole collector VM maximum | 209069488 bytes |
+| Overruns / scheduled; skipped / recipients | 377/4236; 86/27795 |
 
-All7522 measured draws are visible. Final input accounting is16121sent=16110ACK+9rejected+2interrupted, with0pending/timeouts/unresolved. Bounded provenance identifies all nine candidate rejections as `finished`; this does not retrospectively explain older original rejections. Native/page/console/unexpected HTTP/PG/invalid errors are0. Nine positively observed optional-incident202 cancellations remain counted.
+All 7522 measured draws are visible. Final input accounting is 16121 sent = 16110 ACK + 9 rejected + 2 interrupted, with 0 pending/timeouts/unresolved. Bounded provenance identifies all nine candidate rejections as `finished`; this does not retrospectively explain older original rejections. Native/page/console/unexpected HTTP/PG/invalid errors are 0. Nine positively observed optional-incident 202 cancellations remain counted.
 
-Exact120000gross/18000house/102000poolminor,12commitments/settlements and0pot/reservations/incoming pass. Separate real60s Práctica passes CPU0.399615ms/p95≤1, draw19.386348ms/p95≤50 and arrival103.600ms; ordinary exit disposes the worker, with0competitive/financial traffic and unchanged complete48-operation/wallet facts. This is local evidence, not physical or combined-target acceptance.
+Exact 120000 gross / 18000 house / 102000 pool minor, 12 commitments/settlements and 0 pot/reservations/incoming pass. Separate real 60s Práctica passes CPU 0.399615ms / p95 ≤1, draw 19.386348ms / p95 ≤50 and arrival 103.600ms; ordinary exit disposes the worker, with 0 competitive/financial traffic and unchanged complete 48-operation/wallet facts. This is local evidence, not physical or combined-target acceptance.
 
-## Failure diagnosis and next measurement
+## Completed regional N2
 
-Retained aggregates contain no correlated per-attempt event/send/ACK/first-authoritative-boost/first-halo/paid-completion timeline. Generic event timings can refer to later mouse/pointer events, so their maxima cannot bound the original visible boost event. Source permits retained prepaid credit or food gains to postpone the strict net-score-below-baseline gate after a halo appears, but neither is proved to cause this actual outlier. A game defect or probe defect is not yet established.
+Independent audit confirms **31/31 applicable fixed #98 gates pass** on the same d6 candidate: 302.147s wall / saved 300000ms; all 25 interval histograms, 10 counter differences and 17 listed helper hashes verified. Private `candidate-regional-01/report.json` is 621455 bytes, SHA256 `c5aeb450462fdad1cfff1d909ec10a90e25bb5156f2a1249c62d2d596a806472`. CPU mean 0.504405ms, draw cadence 30.344258ms, ACK 24.429674ms, handler 14.434239ms, actual queue 1.244238ms and whole VM maximum 96418192 bytes pass their regional ceilings; overruns/skips/errors are 0.
 
-The unchanged-source regional and resource comparisons continue first. Then an additive bounded diagnostic will retain the existing correlated attempt stages separately, without extra pixel readbacks, raw identities, changed qualification, changed timing arithmetic or relaxed caps. A classified halo stroke will be labeled as such, not first pixel-proved visibility. ECC counterexample RED/GREEN and symmetric original/candidate helper verification precede fresh matched evidence. The failed packet remains part of the record.
+Observed body coordinates reach 67 per player / 125 total, food 37–40; all outputs remain included. Main has 194 and peer 169 joint ≥48-coordinate/208-arc samples. This profile does not reach the separate upper-size resource envelope. Main 1258 sent = 1257 ACK + 1 explicitly observed `finished` reply; peer 1231/1231 ACK. Runtime rejection count 0 is a different boundary. All ten raw optional-incident cancellations meet the narrow prior-202 predicate. Exact 20000/3000/17000 gross/house/pool minor, two settlements and zero pot/holds/incoming pass. Server stop/cleanup are worker receipts, not independently probed in this audit.
 
-Private0600 independent audit `audit-candidate-n12-visible-01.md` and safe derived metrics remain under the owned107 state root. Final tuning, compatibility/parity, all required matched gates and independent107 integration still precede109 and final combined checks/reviews.
+The executed candidate growth-verification wrapper is frozen in Git but absent from the 17-file helper hash list; that hash claim covers the listed files only. Future freezes must inventory the wrapper too, without modifying completed packets.
+
+## First resource comparison: failures retained
+
+Worker reports completion at unchanged d6, 302.164s wall / saved 300000ms. Private `candidate-resource-01/report.json` is 1003075 bytes, SHA256 `db5900eb09d10fbaef7dcbf45d94535170bdaa7a046a2202b17da07340b81d40`. Source-only independent audit is pending. Reported maximum 130 body coordinates / 580.000430 world arc reaches beyond the required upper envelope; strict joint counts and complete distributions remain subject to audit. Larger outputs remain in every whole-window statistic, as prospectively required.
+
+| Required resource gate | Reported actual | Frozen limit | Result |
+| --- | --- | --- | --- |
+| Canvas CPU mean | 0.573293ms | 0.550ms | FAIL |
+| Draw interval mean | 34.889104ms | 30.044ms | FAIL |
+| ACK mean | 25.772971ms | 23.544ms | FAIL |
+| ACK p95 bucket | 100ms | 50ms | FAIL |
+| Control-to-ACK mean | 28.458611ms | 26.256ms | FAIL |
+| Heartbeat mean | 23.379710ms | 22.205ms | FAIL |
+| Channel handler mean | 15.181725ms | 14.091ms | FAIL |
+
+Worker reports queue 1.242364ms, step 0.321283ms and whole VM maximum 101713216 bytes pass; overruns/skips/errors/rejections are 0. Main 1158/1158 and peer 1147/1147 ACK; exact 20000/3000/17000 financial totals, two settlements, zero pot/holds/incoming and owned server-stop/cleanup pass. Neither larger bodies nor shared-host variability establishes the cause of a failed gate or permits a waiver.
+
+## Diagnosis and next measurement
+
+N12 aggregates lack a correlated attempt timeline. Generic event timings can refer to later mouse/pointer events, so their maxima cannot bound the original visible boost event. Source permits prepaid credit or food gains to postpone the strict net-score-below-baseline gate after a halo appears, but neither is proved to cause this actual outlier. A game defect or probe defect is not established.
+
+Additive bounded attempt traces follow ECC counterexample RED/GREEN: original event, send, matching ACK, newer authoritative boost, joint net-score qualification, classified halo and existing strict completion/cancellation/expiry. First state/halo may precede ACK. No extra pixel/DOM reads, raw identities, changed qualification, moved timing boundaries or relaxed caps are selected. Classified halo strokes are not first pixel-proved visibility. Common helper bytes must match across fresh original/candidate diagnostics; expected product-parser bundle differences retain exact source attribution. Every failed packet remains recorded.
+
+Private audits and safe projections stay under the owned 107 state root. [Published failure progress](https://github.com/loldlm1/juegamuchachon/issues/107#issuecomment-6698865112) retains the N12 verdict. Resource diagnosis, passing final tuning/compatibility/parity, all matched gates and independent 107 integration still precede 109 and final combined checks/reviews.
