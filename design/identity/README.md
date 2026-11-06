@@ -14,7 +14,7 @@ Assembled local package for [specification #64](../../docs/specs/visual-identity
 | Results | [Pending receipt](results.html?state=pending); distinct settled/tie/zero/review/refund fixtures |
 | Shared account | [Account](account.html); registration, single terms, login, verification, recovery, settings/name |
 | Shared chapitas/activity | [Chapitas](chapitas.html); exact amounts, access gates, requests and history |
-| Shared ranking/data | [Ranking](ranking.html); daily/weekly net standings and reading master |
+| Shared ranking/data | [Ranking](ranking.html); Culebreo week/day/history, complete participation and own result |
 
 From the repository root:
 

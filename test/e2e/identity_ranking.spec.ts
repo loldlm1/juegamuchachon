@@ -102,3 +102,18 @@ test('the same account keeps one public name across list and own result during l
  const listedName=await page.locator('#ranking-rows tr[data-own="true"] td:first-of-type').evaluate(node=>node.firstChild!.textContent);
  await expect(page.locator('[data-ranking="own-name"]')).toHaveText(`${listedName} · Tú`);
 });
+test('an unapplied own-account choice preserves the loaded identity through rendering and refresh',async({page})=>{
+ await page.goto('/ranking.html');await review(page);await scenario(page,'four','C');
+ const reads=await readCount(page);
+ await page.getByRole('combobox',{name:'Cuenta propia de ejemplo',exact:true}).selectOption('A');
+ await page.getByLabel('Nombres largos',{exact:true}).check();
+ expect(await readCount(page)).toBe(reads);
+ await expect(page.locator('#ranking-rows tr[data-own="true"]')).toHaveCount(0);
+ await expect(page.locator('[data-ranking="own-net"]')).toHaveText('−10,00');
+ await page.getByRole('button',{name:'Actualizar ranking',exact:true}).click();
+ await expect(page.locator('#ranking-rows tr[data-own="true"]')).toHaveCount(0);
+ await expect(page.locator('[data-ranking="own-net"]')).toHaveText('−10,00');
+ await page.getByRole('button',{name:'Cargar escenario sintético',exact:true}).click();
+ await expect(page.locator('[data-ranking="own-net"]')).toHaveText('+10,00');
+ await expect(page.locator('#ranking-rows tr[data-own="true"]')).toHaveCount(1);
+});

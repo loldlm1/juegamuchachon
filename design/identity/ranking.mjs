@@ -5,17 +5,18 @@ const byId = id => document.getElementById(id);
 const root = byId('ranking-component');
 const scenario = byId('ranking-scenario'), outcome = byId('data-state'), own = byId('ranking-own-choice'), long = byId('long-content');
 const reader = createFixtureReader({ scenario:()=>scenario.value, outcome:()=>outcome.value });
-let store, unsubscribe;
+let store, unsubscribe, appliedOwnId;
 const readScope = period => scopeFor(period,reader.cutoff());
 function render() {
-  renderRanking(root,store.state,{ownId:own.value || null,longNames:long.checked});
+  renderRanking(root,store.state,{ownId:appliedOwnId,longNames:long.checked});
   for (const period of ['daily','weekly','history']) byId(`period-${period}`).setAttribute('aria-pressed',String(period === store.state.scope.period));
   for (const id of ['ranking-refresh','ranking-retry']) byId(id).disabled = store.state.status === 'loading';
   byId('read-count').textContent=`${reader.count} lecturas locales · ${reader.pending} retenidas · sin consultas al servidor`;
 }
 function start(period) {
   unsubscribe?.();
-  store=createRankingStore({read:reader.read,scope:readScope(period),ownId:own.value || null});
+  appliedOwnId=own.value || null;
+  store=createRankingStore({read:reader.read,scope:readScope(period),ownId:appliedOwnId});
   unsubscribe=store.subscribe(render);render();store.load();render();
 }
 for (const period of ['daily','weekly','history']) byId(`period-${period}`).addEventListener('click',()=>{store.select(readScope(period));render();});
