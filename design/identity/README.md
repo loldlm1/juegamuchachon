@@ -47,21 +47,20 @@ The [repository identity skill](../../.agents/skills/juegamuchachon-identity/SKI
 
 The catalog uses the selected Culebreo display concept. The running application's Serpientes identifiers, releases, account rules, game mechanics and financial boundaries are unchanged. Subsequent ticket sections below extend this package within that boundary. Actual Opera/physical-tablet evidence is separate from local Chromium rendering.
 
-## #67 — rooms and lobby review
+## #87 — selected A rooms and named lobby
 
-The confirmed-account catalog's **“Ver salas para jugar”** now opens [rooms.html](rooms.html). Signed-out/unverified example accounts retain their access explanation. Directly opening the page selects the clearly identified synthetic confirmed-account fixture; it does not establish a real session or bypass application authorization.
+[Rooms](rooms.html) is the current selected A family. The confirmed-account catalog leads to condition review before a distinct synthetic reservation. Available/full/unavailable/no-room offers, saved rules/prizes,500/0→400/100→400/0 or500/0, readiness, fixed deadline, started rejoin and before-start release retain the existing platform meaning. Public-name rows, Tú, connection/readiness labels and open/person/closed native seat geometry make occupancy legible without color. The restrained existing mascot and cover are unchanged exports.
 
-Inspect available/full/unavailable offers, review terms before reserving and exercise the local reserve/ready/release controls. The separate **“Revisar estados”** panel supplies independent waiting/countdown/started/pre-start-cancelled moments, loading/empty/error/partial/recovered lists, a known unsuccessful reservation and long content. Fixed moments do not run a game clock or call a server. Rejoin now opens the local competitive specimen delivered by #68. The running application and all its routes/financial behavior remain untouched.
+“Revisar estados” provides independent fixed moments and list/reservation outcomes. “Lectura del lobby” supplies complete/loading/partial/stale/error views; uncertain reads label last confirmed names/counts/amounts and offer local recovery without another reservation. The last-connection-loss fixture before start releases the place; it does not promise a waiting reconnect entitlement. A started frozen roster allows return without another entry and without paused time/refund promises. No backend, request, clock, storage, admission or financial operation runs.
 
-Use the same loopback server, with the focused command:
+Use the existing static server and pinned dependencies:
 
 ```sh
+node --test --experimental-test-coverage --test-coverage-include='**/rooms-model.mjs' --test-coverage-lines=80 --test-coverage-branches=80 test/benchmark/identity_rooms.test.mjs
 IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_rooms.spec.ts --project=chromium
 ```
 
-Set `IDENTITY_ROOMS_EVIDENCE_DIR` to choose a room-specific screenshot/contrast/coverage output directory. Opted-in runs require BASE_URL; normal application-mode runs skip this standalone target. [Room evidence](../../docs/work/spec64/issue-67.md) records actual checks, the arithmetic source verification and browser limitations. [COPY.md](COPY.md), [STATES.md](STATES.md), [GUIDELINES.md](GUIDELINES.md) and [assets.json](assets.json) include the delivered room/lobby family alongside the other current families, now accepted within design 0.1.0. Local checks and design approval do not establish physical-target or art-performance acceptance.
-
-The [independent review](../../docs/work/spec64/merge-67.md) records the pre-reservation gameplay-rules correction and current expanded-rule layout evidence. The original worker captures remain retained as that delivery's evidence.
+`IDENTITY_ROOMS_EVIDENCE_DIR` selects raw screenshots/contrast/V8 ranges; normal application mode skips the standalone suite, opted-in mode requires BASE_URL. Serialize browser work on shared hosts. Native line/branch coverage measures only the fixed presentation seam; browser controller V8 ranges are a separate metric. [#87 handoff/evidence](../../docs/work/spec83/issue-87.md) records inspected APIs, required waiting-read delta, proposed privacy/snapshot contract and later real validation. [#67 evidence](../../docs/work/spec64/issue-67.md) retains its exact historical acceptance; this revision has delegated agent review, with physical/device/performance acceptance still pending.
 
 ## #66 — Culebreo practice review
 
