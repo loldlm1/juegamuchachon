@@ -1,24 +1,51 @@
-/* Competitive composition; shared art, controls and dialog styles stay in practice.css. */
-.practice-header { padding-top: max(8px, env(safe-area-inset-top)); }
-.practice-header h1 { margin: 0; font: inherit; }
-.competition-stage { height: max(420px, calc(100svh - 220px)); }
+/* Selected A competitive composition; art, controls and dialog primitives use the ONE kit. */
+.practice-header { padding-top: max(8px, env(safe-area-inset-top)); background: var(--color-canvas); }
+.practice-header h1 { margin: 0; font: inherit; letter-spacing: -.04em; }
+.practice-header small { margin-top: 3px; letter-spacing: .14em; }
+#menu-open { border-radius: var(--radius-pill); }
+.match-context { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 7px max(16px, env(safe-area-inset-right)) 7px max(16px, env(safe-area-inset-left)); color: var(--color-muted); background: var(--color-surface); font-size: 11px; }
+#snapshot-freshness { color: var(--color-action); font-weight: 700; }
+.hud { display: grid; grid-template-columns: 1fr 1fr minmax(100px, .8fr); gap: 16px; padding-block: 12px; border-top: 1px solid #34496e; border-bottom: 1px solid #34496e; }
+.hud > span:nth-child(2) { border-left: 1px solid #34496e; padding-left: 16px; }
+.hud strong { display: block; font-size: 30px; font-weight: 850; line-height: 1.2; font-variant-numeric: tabular-nums; letter-spacing: -.035em; }
+.hud small { margin-bottom: 4px; font-size: 10px; letter-spacing: .06em; }
+#match-clock { color: var(--color-action); }
+.status-pill { justify-self: end; max-width: 15rem; padding-left: 10px; color: var(--color-text); font-weight: 650; line-height: 1.4; }
+.competition-stage { height: max(420px, calc(100svh - 248px)); }
 .competition-stage[data-state="connecting"] .arena,
 .competition-stage[data-state="reconnecting"] .arena,
-.competition-stage[data-state="error"] .arena { opacity: .6; }
-#competition-status { color: var(--color-cyan); }
-.data-notice { margin: 0; padding: 8px 16px; font-size: 12px; background: var(--color-surface); color: var(--color-muted); }
+.competition-stage[data-state="error"] .arena,
+.competition-stage[data-state="partial"] .arena { opacity: .6; }
+.camera-note { padding: 4px 8px; border: 1px solid #34496e; border-radius: var(--radius-pill); }
+.control-note { position: absolute; left: 50%; bottom: 15px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 220px); color: var(--color-muted); background: #0a1530; font-size: 10px; text-align: center; }
+.joystick, .boost { touch-action: none; user-select: none; }
+.scene-footer { padding-block: 10px; border-block: 1px solid #34496e; }
+#competition-status { color: var(--color-cyan); font-weight: 700; }
+#control-feedback { max-width: 52rem; }
+.data-notice { margin: 0; padding: 10px 16px; font-size: 12px; background: var(--color-surface); color: var(--color-muted); }
 .competition-note { margin: 8px auto 16px; max-width: 70rem; padding: 0 16px; text-align: center; color: var(--color-muted); font-size: 12px; }
 .result-transition { max-width: 44rem; margin: 1.5rem auto; padding: 24px; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }
 .result-transition p { overflow-wrap: anywhere; }
+.crowded-plate { max-width: 75rem; margin: 32px auto; padding: 20px; border: 1px dashed var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }
+.crowded-plate h2 { font-size: 24px; }
+.crowded-plate p { max-width: 68ch; color: var(--color-muted); }
+.crowded-plate svg { display: block; width: 100%; height: clamp(380px, 60svh, 650px); overflow: hidden; border-radius: 12px; }
 dialog { max-height: calc(100svh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
 dialog .button { margin: 5px 6px 5px 0; }
 @media(max-width: 600px) {
-  .competition-stage { height: max(420px, calc(100svh - 220px)); }
-  .hud { gap: 8px; }
-  .hud small { font-size: 9px; }
-  .result-transition { margin-inline: 12px; padding: 18px; }
+  .competition-stage { height: max(420px, calc(100svh - 248px)); }
+  .hud { grid-template-columns: .9fr 1fr 1fr; gap: 8px; }
+  .hud strong { font-size: 26px; }
+  .hud small { font-size: 9px; letter-spacing: 0; }
+  .hud > span:nth-child(2) { padding-left: 8px; }
+  .status-pill { padding-left: 0; font-size: 10px; }
+  .control-note { bottom: 122px; max-width: calc(100% - 24px); }
+  .result-transition, .crowded-plate { margin-inline: 12px; padding: 18px; }
 }
 @media(max-height: 450px) and (min-width: 600px) {
-  .competition-stage { height: max(240px, calc(100svh - 150px)); }
+  .competition-stage { height: max(240px, calc(100svh - 180px)); }
   .practice-header { min-height: 58px; }
+  .hud { padding-block: 6px; }
+  .hud strong { font-size: 24px; }
+  .match-context { padding-block: 4px; }
 }

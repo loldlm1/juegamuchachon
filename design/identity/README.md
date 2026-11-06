@@ -96,17 +96,21 @@ IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/id
 
 Without `IDENTITY_REVIEW=1` these nine future-catalog checks skip; opted-in missing `BASE_URL` fails explicitly. Existing catalog checks remain applicable. No running Phoenix application or database is exercised.
 
-## #68 — competitive presentation
+## #88 — selected A competitive presentation
 
-Open [competition.html](competition.html) directly or use the started room fixture's **“Volver a mi partida”** action. The connecting panel begins the fixed review flow; **“Ver escena activa”** displays the accepted Culebreo kit in a 2-participant competitive composition. **“Revisar competencia”** selects connecting/active/reconnecting/partial/unavailable/end moments and long names. Menu settings reuse the existing left/right joystick and upper/lower opposite-side Impulso controls; no preference is saved.
+Open [competition.html](competition.html) or the started room's **Volver a mi partida**. **Ver escena activa** selects the fixed2-person scene; the menu changes current opposite-side control placements without saving. **Revisar competencia** exposes connecting, active, reconnecting, partial, error, recovered and ended examples, long names, synthetic effect/availability and a visibly separate crowded art plate. A local button hold uses pointer or focused Space/Enter; release/cancel/blur/menu/state clears its request. It sends no game input and moves no snake. The effect selector is an independent fixed snapshot cue. Empty/disabled/protected never produce a boost trail from holding alone.
 
-The clock and points are fixed synthetic instants. No connection, authoritative simulation, transport, countdown, input-to-visible response or performance metric runs here. Menu/disconnection copy preserves continuing server time; reconnect never collects another entry, pauses, substitutes bots or promises a refund. Escape closes a panel while retaining its connection/end status and last displayed points/effect. The ended moment retains “Resultado por confirmar” context and links to [the pending receipt](results.html?state=pending). The link explicitly opens a later synthetic moment with a saved result, still without settlement; the clock or navigation itself does not establish that result.
+Last-view labels persist under uncertainty. Menus/disconnects never pause competitive time or promise automatic refund/replacement. Recovery means same match/roster/entry; the explicit local recovered action does not establish real transport recovery. Ended00:00/312 links to `results.html?state=pending`, an explicitly later independent saved-result/pending fixture. Clock end/consultation does not save or settle it.
+
+The [integration contract](competition-integration.md) maps actual existing support versus required bindings/conditional additions/unknowns and future scenarios. [Evidence](../../docs/work/spec83/issue-88.md) identifies current source/proof hashes and delegated agent review. The original #68 [README](https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/README.md#68--competitive-presentation) and [checks](../../docs/work/spec64/issue-68.md) remain historical. No new artwork, dependency, application import or export recipe was needed; reused v2 sources/provenance stay in the [kit](culebreo-kit.md).
+
+With the static server started as described above, run the existing seam:
 
 ```sh
-IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4194 npm run test:e2e -- test/e2e/identity_competition.spec.ts test/e2e/identity_rooms.spec.ts --project=chromium
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4174 npm run test:e2e -- test/e2e/identity_competition.spec.ts test/e2e/identity_rooms.spec.ts test/e2e/identity_practice.spec.ts --project=chromium --timeout=60000
 ```
 
-`IDENTITY_COMPETITION_EVIDENCE_DIR` selects screenshot/contrast/V8-range output. Default runs skip this standalone suite and selected runs require BASE_URL. See [ticket evidence](../../docs/work/spec64/issue-68.md) for actual checks and limits. This specimen introduces no new artwork. Its local composition is included in the owner-accepted design 0.1.0 baseline; physical-target and art-performance acceptance remain separate.
+The same responsive widths1280×800,390×844,844×390,320/375px and touch emulation remain local checks. They do not establish physical SM-T725 Chrome, unspecified-phone touch/actual-size, real game recovery/collision/input, or revised-art performance acceptance.
 
 ## #73 — rendering lab
 
