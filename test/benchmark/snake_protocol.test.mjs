@@ -51,3 +51,23 @@ test('contact and steering join replies retain optional safe correlation without
   response.players.pop();assert.equal(decodeSnakeFrame(JSON.stringify(['1','1','game:'+match,'phx_reply',{status:'ok',response}]),match,ids),null);
  }
 });
+
+test('explicit feedback measurement reader keeps original defaults and binds personalized packets to the actual actor',()=>{
+ const current={...state(),rules_version:'snake-configured-feedback-rules-v1',
+  impulso:{user_id:1,available:false,reason:'no_resource',credit_ms:0,boosting:false},
+  encounter:{user_id:1,cause:null,retained_mass:0}};
+ const policy={selection:'feedback-0.5.0',ownId:'1'};
+ assert.equal(decodeSnakeFrame(wire(current),match,ids),null);
+ assert.equal(decodeSnakeFrame(wire(current),match,ids,null,policy)?.state.rules_version,current.rules_version);
+ for(const invalid of [{...policy,selection:'latest'},{...policy,ownId:'2'},{...policy,ownId:'13'},
+  {...policy,game_release:'0.6.0'},{}])
+  assert.equal(decodeSnakeFrame(wire(current),match,ids,null,invalid),null);
+ for(const invalid of [{...current,impulso:{...current.impulso,credit_ms:501}},
+  {...current,encounter:{...current.encounter,user_id:2}},
+  {...current,rules_version:'snake-configured-coiling-rules-v1'},
+  {...current,duration_ms:30000}])assert.equal(decodeSnakeFrame(wire(invalid),match,ids,null,policy),null);
+ const terminal={status:'pending_settlement',outcome:{version:1,rules_version:current.rules_version,
+  elapsed_ms:300000,payout_version:'snake-adaptive-v1',players:ids.map(id=>({user_id:Number(id),score:0,rank:1}))}};
+ assert.equal(decodeSnakeFrame(wire(terminal),match,ids,null,policy)?.state.status,'pending_settlement');
+ assert.equal(decodeSnakeFrame(wire(terminal),match,ids),null);
+});

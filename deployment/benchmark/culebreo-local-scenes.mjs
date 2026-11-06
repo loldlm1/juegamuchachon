@@ -1,4 +1,5 @@
 // Private local baseline aggregates. No raw frames, identities or credentials.
+import {boundedControllerDiagnostic} from './culebreo-death-trace.mjs';
 export function localBaselineTarget({database, port}) {
   if (!/^juegamuchachon_e2e_spec97_i98(?:_[a-z0-9]+)?$/.test(database || '') ||
       !/^[1-9][0-9]{3,4}$/.test(String(port)) || Number(port) > 65535)
@@ -28,7 +29,7 @@ export function createSceneMeasurements() {
       add(result.total_body_points, state.players.reduce((n, p) => n + p.body.length, 0));
       return true;
     },
-    draw(canvas, at, user, intent = null) {
+    draw(canvas, at, user, intent = null, controller = null) {
       if (!current || !Number.isFinite(at) || at < arrived) return;
       const own = current.players.find(p => String(p.user_id) === String(user));
       if (!own) return;
@@ -44,6 +45,7 @@ export function createSceneMeasurements() {
       result.samples.push({elapsed_ms: current.elapsed_ms, own_score: own.score, own_body_points: own.body.length,
         own_x: own.x, own_y: own.y, own_angle: own.angle, authoritative_seq: current.sequences?.[user] ?? null,
         camera_x: x, camera_y: y, intent: intent ? {angle: intent.angle, boost: intent.boost, seq: intent.seq} : null,
+        controller: boundedControllerDiagnostic(controller),
         own_body_arc: own.body.slice(1).reduce((n, p, i) => n + Math.hypot(p.x - own.body[i].x, p.y - own.body[i].y), 0),
         participants: current.players.length, total_body_points: current.players.reduce((n, p) => n + p.body.length, 0),
         food: current.food.length, nearby_opponents: current.players.filter(p => p !== own && Math.hypot(p.x - own.x, p.y - own.y) <= 260).length,

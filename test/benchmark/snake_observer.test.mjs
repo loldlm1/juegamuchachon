@@ -55,3 +55,24 @@ test('native rejected snapshots and terminal-before-ACK are bounded and release 
  assert.equal(terminal.interrupted_inputs,1);assert.equal(terminal.timeouts,0);assert.equal(terminal.native_errors,0);assert.equal(terminal.terminal_rejoins,0);assert.equal(terminal.terminal,'pending_settlement');
  }finally{await browser.close();}
 });
+
+test('feedback observer explicitly reads only the configured own candidate packet without widening the original observer',async()=>{
+ const browser=await chromium.launch({headless:true});try{
+ const page=await browser.newPage();await page.goto('about:blank');
+ await page.evaluate(()=>{window.WebSocket=class extends EventTarget{send(){};};});
+ await page.evaluate(snakeObserverSource({selection:'feedback-0.5.0'}));
+ const result=await page.evaluate(()=>{
+  window.__snakeProbe.configure(1,['1','2'],'m');const socket=new WebSocket('https://example.test/game/websocket');
+  const state={status:'running',rules_version:'snake-configured-feedback-rules-v1',elapsed_ms:0,duration_ms:300000,arena_radius:400,
+   natural_introduced:40,boost_enabled:true,sequences:{1:0,2:0},players:[1,2].map(user_id=>({user_id,x:0,y:0,angle:0,score:0,
+    body:[{x:0,y:0}],boosting:false,protected_ms:0,deaths:0,last_loss:0,last_drop:0,last_collision_ms:0})),food:[],
+   impulso:{user_id:1,available:false,reason:'no_resource',credit_ms:0,boosting:false},encounter:{user_id:1,cause:null,retained_mass:0}};
+  const receive=s=>socket.dispatchEvent(new MessageEvent('message',{data:JSON.stringify(['1',null,'game:m','state',s])}));
+  receive(state);const own=window.__snakeProbe.state();
+  receive({...state,elapsed_ms:50,impulso:{...state.impulso,user_id:2},encounter:{...state.encounter,user_id:2}});
+  const report=window.__snakeProbe.report();window.__snakeProbe.stop();return {own,report};
+ });
+ assert.equal(result.own?.rules_version,'snake-configured-feedback-rules-v1');
+ assert.equal(result.own?.impulso.user_id,1);assert.equal(result.report.snapshots,1);assert.equal(result.report.invalid,1);
+ }finally{await browser.close();}
+});

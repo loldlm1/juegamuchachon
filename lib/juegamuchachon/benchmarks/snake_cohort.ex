@@ -43,8 +43,161 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohort do
     |> Map.new()
   end
 
-  def verify(m) do
+  def verify(m), do: verify(m, :original)
+  def verify_candidate(m), do: verify(m, :feedback)
+
+  def verify_growth_candidate(m) do
     :ok = guard()
+    true = m["profile"]["name"] == "snake12-feedback"
+    ids = owned_ids!(m)
+    active = Enum.take(ids, 2)
+    [room_id] = m["rooms"]
+    [match] = Repo.all(from row in Match, where: row.room_id == ^room_id)
+    true = match.status == "settled"
+    room = Repo.get!(Room, room_id)
+    c = match.contract
+    true = Contracts.valid?(c, room)
+
+    true =
+      {c["game_release"], c["rules_version"], c["adapter"], c["duration_ms"], c["entry_minor"],
+       c["fee_basis_points"], c["boost_quantum_ms"], c["movement_version"]} ==
+        {"0.5.0", "snake-configured-feedback-rules-v1", "snake-configured-feedback-v1", 300_000,
+         10_000, 1500, 500, "coil-radius-v1"}
+
+    :ok = Contracts.validate_outcome(match.outcome, c, active)
+    scores = Enum.sort_by(match.outcome["players"], &{-&1["score"], &1["user_id"]})
+    [first, second] = scores
+    amounts = if first["score"] == second["score"], do: [8500, 8500], else: [12_000, 5000]
+    awards = Map.new(Enum.zip(scores, amounts), fn {row, amount} -> {row["user_id"], amount} end)
+    ps = Repo.all(from row in Participation, where: row.user_id in ^ids, order_by: row.user_id)
+    true = Enum.map(ps, & &1.user_id) == Enum.sort(active)
+    true = Enum.all?(ps, &(&1.match_id == match.id and &1.room_id == room_id))
+    operations = Repo.all(from row in Wallets.Operation, where: row.user_id in ^ids)
+    true = length(operations) == 18
+    op_ids = Enum.map(operations, & &1.id)
+    entries = Repo.all(from row in Wallets.Entry, where: row.operation_id in ^op_ids)
+    true = MapSet.new(Enum.map(entries, & &1.operation_id)) == MapSet.new(op_ids)
+
+    true =
+      Enum.all?(
+        operations,
+        &(&1.status == "completed" and &1.currency == "VES_TEST" and &1.amount_minor == 10_000)
+      )
+
+    for id <- ids do
+      actor = Enum.find(m["actors"], &(&1["id"] == id))
+      owned = Enum.filter(operations, &(&1.user_id == id))
+      funding = {actor["funding_operation_id"], "recharge", nil}
+
+      funding_legs =
+        {actor["funding_operation_id"],
+         [{"user:#{id}:available", 10_000}, {"system:test_issuance", -10_000}]}
+
+      p = Enum.find(ps, &(&1.user_id == id))
+
+      {expected_ops, expected_legs, available} =
+        if p do
+          prize = Map.fetch!(awards, id)
+          true = {p.status, p.prize_minor, p.net_minor} == {"finished", prize, prize - 10_000}
+          receipt = Settlements.owner_receipt(match, id)
+
+          true =
+            {receipt["entry_minor"], receipt["prize_minor"], receipt["net_minor"]} ==
+              {10_000, prize, prize - 10_000}
+
+          {[
+             funding,
+             {p.join_operation_id, "room_reservation", nil},
+             {p.commit_operation_id, "room_commit", nil},
+             {p.settlement_operation_id, "match_settlement", p.commit_operation_id}
+           ],
+           [
+             funding_legs,
+             {p.join_operation_id,
+              [{"user:#{id}:available", -10_000}, {"user:#{id}:reserved", 10_000}]},
+             {p.commit_operation_id,
+              [{"user:#{id}:reserved", -10_000}, {"match:#{match.id}:pot", 10_000}]},
+             {p.settlement_operation_id,
+              [
+                {"match:#{match.id}:pot", -(prize + 1500)},
+                {"user:#{id}:available", prize},
+                {"system:test_house_fee", 1500}
+              ]}
+           ], prize}
+        else
+          {[funding], [funding_legs], 10_000}
+        end
+
+      true =
+        Enum.sort(Enum.map(owned, &{&1.id, &1.kind, &1.parent_id})) == Enum.sort(expected_ops)
+
+      for {operation, expected} <- expected_legs do
+        legs =
+          for row <- entries, row.operation_id == operation, do: {row.account, row.delta_minor}
+
+        true = Enum.sort(legs) == Enum.sort(expected)
+        true = Enum.sum(Enum.map(legs, &elem(&1, 1))) == 0
+      end
+
+      wallet = Repo.get!(Wallets.Wallet, id)
+
+      true =
+        {wallet.available_minor, wallet.reserved_minor, wallet.incoming_capacity_minor} ==
+          {available, 0, 0}
+    end
+
+    true =
+      {match.financial_receipt["gross_minor"], match.financial_receipt["fee_minor"],
+       match.financial_receipt["pool_minor"]} == {20_000, 3000, 17_000}
+
+    true =
+      Enum.sum(for row <- entries, row.account == "match:#{match.id}:pot", do: row.delta_minor) ==
+        0
+
+    true =
+      Enum.sum(for row <- entries, row.account == "system:test_house_fee", do: row.delta_minor) ==
+        3000
+
+    true = Enum.sum(Map.values(awards)) + 3000 == 20_000
+
+    players =
+      for p <- ps do
+        %{
+          user_id: p.user_id,
+          prize_minor: p.prize_minor,
+          net_minor: p.net_minor,
+          available_minor: p.prize_minor,
+          join_operation_id: p.join_operation_id,
+          commit_operation_id: p.commit_operation_id,
+          settlement_operation_id: p.settlement_operation_id
+        }
+      end
+
+    %{
+      ok: true,
+      match_id: match.id,
+      contract: c,
+      outcome: match.outcome,
+      players: players,
+      gross_minor: 20_000,
+      house_minor: 3000,
+      pool_minor: 17_000,
+      commits: 2,
+      settlements: 2,
+      unused_owned_accounts: 10,
+      operation_ids: Enum.sort(op_ids),
+      pot_minor: 0,
+      reserved_minor: 0,
+      incoming_minor: 0
+    }
+  end
+
+  defp verify(m, selection) do
+    :ok = guard()
+
+    true =
+      m["profile"]["name"] == if(selection == :feedback, do: "snake12-feedback", else: "snake12")
+
     ids = owned_ids!(m)
     [room_id] = m["rooms"]
     [match] = Repo.all(from r in Match, where: r.room_id == ^room_id)
@@ -55,13 +208,22 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohort do
 
     profile = {m["profile"]["rules"], c["rules_version"], c["adapter"], c["game_release"]}
 
-    true =
-      profile in [
-        {"snake-configured-contact-rules-v1", "snake-configured-contact-rules-v1",
-         "snake-configured-contact-v1", "0.1.0"},
-        {"snake-configured-steering-rules-v1", "snake-configured-steering-rules-v1",
-         "snake-configured-steering-v1", "0.2.0"}
-      ]
+    accepted =
+      if selection == :feedback do
+        [
+          {"snake-configured-feedback-rules-v1", "snake-configured-feedback-rules-v1",
+           "snake-configured-feedback-v1", "0.5.0"}
+        ]
+      else
+        [
+          {"snake-configured-contact-rules-v1", "snake-configured-contact-rules-v1",
+           "snake-configured-contact-v1", "0.1.0"},
+          {"snake-configured-steering-rules-v1", "snake-configured-steering-rules-v1",
+           "snake-configured-steering-v1", "0.2.0"}
+        ]
+      end
+
+    true = profile in accepted
 
     true =
       {c["duration_ms"], c["entry_minor"], c["fee_basis_points"], c["tie_order"]} ==
@@ -71,6 +233,13 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohort do
       do:
         true =
           {c["movement_version"], c["camera"]} == {"size-aware-radius-v1", "own-follow-520"}
+
+    if selection == :feedback,
+      do:
+        true =
+          {c["boost_quantum_ms"], c["speed_per_second"], c["boost_speed_per_second"],
+           c["movement_version"], c["camera"], c["feedback_version"]} ==
+            {500, 90, 150, "coil-radius-v1", "own-follow-520", "encounter-v1"}
 
     :ok = Contracts.validate_outcome(match.outcome, c, ids)
     expected = prizes(match.outcome["players"])
@@ -276,7 +445,9 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohort do
     {:ok, id} = Ecto.UUID.cast(m["run_id"])
 
     true =
-      m["schema"] == "jm-benchmark-actors-v1" and m["profile"]["name"] == "snake12" and
+      m["schema"] == "jm-benchmark-actors-v1" and
+        m["profile"]["name"] in ["snake12", "snake12-feedback"] and
+        Juegamuchachon.Benchmarks.Operator.valid_saved_profile?(m["profile"]) and
         length(m["actors"]) == 12 and length(Enum.uniq_by(m["actors"], & &1["id"])) == 12 and
         length(m["rooms"]) <= 1
 
