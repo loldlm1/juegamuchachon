@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync, mkdirSync, copyFileSync, writeFileSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+
+function launch({environment = {}, defaults = ''} = {}) {
+  const root = mkdtempSync(join(tmpdir(), 'culebreo-local-guard-'));
+  try {
+    mkdirSync(join(root, 'deployment', 'benchmark'), {recursive: true});
+    mkdirSync(join(root, 'bin'));
+    const script = join(root, 'deployment', 'benchmark', 'culebreo-local.sh');
+    copyFileSync(new URL('../../deployment/benchmark/culebreo-local.sh', import.meta.url), script);
+    // A synthetic checkout never loads the operator's private defaults or Mix.
+    writeFileSync(join(root, 'bin', 'e2e-mix'), '#!/usr/bin/env bash\nprintf "owned-launcher-called\\n"\n', {mode: 0o700});
+    if (defaults) writeFileSync(join(root, '.env.dev'), defaults, {mode: 0o600});
+    return spawnSync('bash', [script, 'metrics'], {cwd: root, encoding: 'utf8',
+      env: {PATH: process.env.PATH, E2E_DATABASE: 'juegamuchachon_e2e_spec97_i98', E2E_PORT: '4498',
+        BENCHMARK_RUN_ID: '00000000-0000-4000-8000-000000000098', ...environment}});
+  } finally {rmSync(root, {recursive: true, force: true});}
+}
+
+function refused(result) {
+  assert.notEqual(result.status, 0, 'unsafe replay must stop before the application launcher');
+  assert.equal(result.stdout.includes('owned-launcher-called'), false);
+}
+
+test('local replay refuses inherited clock and internal fixture harnesses', () => {
+  for (const name of ['E2E_SNAKE_PREVIEW', 'E2E_INTERNAL_FIXTURE']) {
+    for (const value of ['1', 'invalid']) refused(launch({environment: {[name]: value}}));
+  }
+});
+
+test('local replay refuses harness overrides loaded from synthetic development defaults', () => {
+  for (const name of ['E2E_SNAKE_PREVIEW', 'E2E_INTERNAL_FIXTURE'])
+    refused(launch({environment: {[name]: '0'}, defaults: `${name}=1\n`}));
+});
+
+test('local replay refuses foreign and conflicting selected database or port defaults', () => {
+  for (const defaults of ['E2E_DATABASE=juegamuchachon_dev\n',
+    'E2E_DATABASE=juegamuchachon_e2e_other\n',
+    'E2E_DATABASE=juegamuchachon_e2e_spec97_i98_other\n',
+    'E2E_PORT=4499\n', 'E2E_PORT=65536\n']) refused(launch({defaults}));
+});
+
+test('local replay refuses development defaults that redirect its selected ownership cohort', () => {
+  refused(launch({defaults: 'BENCHMARK_RUN_ID=00000000-0000-4000-8000-000000000099\n'}));
+});
+
+test('local replay accepts matching owned targets and ordinary harness defaults', () => {
+  for (const defaults of ['', 'E2E_DATABASE=juegamuchachon_e2e_spec97_i98\nE2E_PORT=4498\nE2E_SNAKE_PREVIEW=0\nE2E_INTERNAL_FIXTURE=0\n']) {
+    const result = launch({defaults});
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout.trim(), 'owned-launcher-called');
+  }
+});

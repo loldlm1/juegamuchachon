@@ -24,6 +24,8 @@ N12 persisted gross 120000 minor, house 18000, pool 102000, 12 commits and 12 se
 
 These are conservative local comparison ceilings, not a claim that the slow N12 baseline is satisfactory. CPU/memory permit 10% regression; already-slow cadence/ACK/full-update means permit none (ceilings round upward by≤0.001 ms). Histogram p95 values are bucket upper bounds and may not increase a bucket. Compare the same profile, observer, environment and eligible workload, never N12 against N2.
 
+Packet provenance: Canvas CPU, draw interval and control/ACK timing use `runs[].renderer_input_histograms`, the original `__snakeProbe` observer; N2 takes the worst of that and `secondary_renderer_input_histograms`. The new observer's `local_histograms.draw_cpu` includes additional wrapper/probe completion work and is a distinct measurement, not the table's CPU source. Heartbeat uses `local_histograms`/`secondary_histograms`; arrival age and camera offset use `scenes`/`secondary_scenes`. Runtime means/p95s use `runtime.histograms.<metric>.mean_delta`/`p95_upper_delta`, with microseconds converted to milliseconds; memory uses `vm_memory_bytes.whole_collector_max`. Práctica uses its separate `practice.histograms` and `practice.scenes`.
+
 | Metric | N12 candidate ceiling | N2 growth candidate ceiling |
 | --- | --- | --- |
 | Actual Canvas CPU mean; p95 bucket | 6.386 ms; 20 ms | 1.186 ms; 5 ms |
@@ -53,7 +55,7 @@ Another contributor compares as follows:
 ## Failures and limitations retained
 
 - Initial offline cohort preparation exceeded its 15 s checkout during normal bcrypt registration/password verification. The transaction rolled back before admission. Only `snake_prepare` now uses 120 s; the application/game Repo timeout is unchanged. Retrying the same absent cohort then passed.
-- The N12 collection succeeded financially but failed the required long-body coverage; its collision-heavy nearest-food generator peaked at 3 own points and 9 across observed players. The separate regional growth policy corrected that measurement limitation through ordinary inputs, without changing mechanics.
+- The N12 collection succeeded financially but failed the required long-body coverage; its collision-heavy nearest-food generator's observed earned score peaked at 3 for the renderer and 9 across clients. These are scores, not submitted body-point counts. The separate regional growth policy corrected that measurement limitation through ordinary inputs, without changing mechanics.
 - Growth attempt 1 raced the owned listener: bounded diagnostics recorded login-health document GET / `net::ERR_CONNECTION_REFUSED`, before any admission. The replay procedure now waits explicitly for `/health`; attempt 2 used the untouched cohort.
 - N2 readback initially compared PostgreSQL bigint `SUM`'s Decimal with integer 0. The actual read-only command failed at the pot assertion, then passed after summing typed ledger legs as the established N12 reader does. The same persisted match was reused; no game/financial state changed. Retry count was not retained.
 - First N12 report counted 5 failed requests across its whole workflow/cleanup without phase attribution. They remain unknown. The followup retained 10 POST/fetch requests with prior HTTP 202 and unfinished response bodies, then `net::ERR_ABORTED` during rendering/start; no page/console/HTTP≥400 errors. The reused sanitizer requires HTTPS, so paths are unavailable on owned HTTP and all 10 remain classified unexpected. This is consistent with bounded optional diagnostic delivery but is not per-request route/durability proof or a zero-failure pass. Future comparisons must retain/classify failures and may not silently discard them.
@@ -88,13 +90,14 @@ The original private raw receipts remain under `/home/loldlm/.local/state/juegam
 
 TDD/verification evidence: package detector selected npm from package.json/lock; actual runners are Node native tests, existing Playwright/Chrome and `bin/e2e-mix`. New measurement exports first failed compile-time with `ERR_MODULE_NOT_FOUND` (the intended absent implementation). A separate executed regression failed because sent intent was absent rather than distinguished from authoritative heading/sequence/camera; adding only bounded fields made the same test GREEN. Practice's direct observer test exposed an absent parser binding, then passed after reusing the real parser. Growth policy tests first failed for its absent implementation and now guarantee reachable forward-food selection, initial-half preference, inward boundary steering, valid angle/boost=false and no state mutation. New focused tests 7/7 PASS; all three new JS measurement/policy modules 100%lines, branches 85.71/83.33/93.55%; imported unchanged parsers make the focused aggregate 91.12%lines/78.86%branches. Existing observer/parser/visible-response/probe regressions 15/15 PASS; final combined rerun 22/22 PASS (36.06 s), 95.65% lines /80.85% branches /92.59% functions. The CLI and read-only `.exs` reader are exercised by the actual replays and failure/recovery commands; they are not included in that Node coverage denominator, so no percentage is invented for them. Node syntax, shell syntax, formatted verifier syntax, owned app/assets build and actual browser/runtime/financial replay pass. No application code changed; no prose-assertion tests or new dependency/framework was added. Extra checkpoint commits were not opted in.
 
-Actual focused regression/coverage command (22/22 PASS):
+Focused regression/coverage command (the original seven-file run passed 22/22; the current command also includes the later replay-guard regressions):
 
 ```sh
 node --experimental-test-coverage --test \
   test/benchmark/culebreo_local.test.mjs \
   test/benchmark/culebreo_local_observer.test.mjs \
   test/benchmark/culebreo_growth.test.mjs \
+  test/benchmark/culebreo_local_guard.test.mjs \
   test/benchmark/snake_protocol.test.mjs \
   test/benchmark/snake_observer.test.mjs \
   test/benchmark/snake_visible.test.mjs \
@@ -108,3 +111,5 @@ git diff --check
 ```
 
 After merging integration tip `e457a53`, the new seven focused tests, portable JSON, diff/format/syntax checks and the unchanged-application-source comparison were repeated successfully. The integration merge changes only the shared execution record; it does not supply a new application measurement.
+
+Independent review found that inherited alternate-harness flags or `.env.dev` overrides could redirect the replay before the existing launcher checks. The scoped wrapper fix rejects clock/initializer/internal fixture flags and resolves the existing trusted development defaults before validating the selected database, port and ownership UUID. The existing `bin/e2e-mix`, application/target/TLS/cgroup gates and financial/cleanup guards are unchanged. New synthetic-checkout tests never load the operator's real `.env.dev`, run Mix or touch a database: the first executed RED was **3 unsafe groups failed/1 ordinary group passed**, then **4/4 GREEN**; the added cohort-redirection regression was **1 intended failure/4 passed**, then **5/5 GREEN**. Shell syntax and diff checks pass. This post-measurement hardening does not change the measured game or claim another 300-second run. Node coverage excludes the shell wrapper; its guard behavior is exercised directly by these subprocess tests.
