@@ -44,6 +44,10 @@ _Avoid_: Sala, partida (como sinónimos)
 La superficie visible dedicada a jugar una partida o Práctica, con la porción de la arena que observa el jugador, sus indicadores y sus controles. Se distingue de la arena completa y de la sala que aloja la partida.
 _Avoid_: Arena, sala (como sinónimos de vista de juego)
 
+**Vista previa de juego**:
+Una presentación no interactiva que permite conocer el aspecto de un juego antes de practicar o competir. No constituye una partida en curso ni Práctica y no genera resultados de juego, entradas ni premios.
+_Avoid_: Práctica, partida en vivo, modo espectador (como sinónimos)
+
 **Comida natural**:
 El alimento que aparece en la arena como parte normal del juego y otorga un punto de masa ganada al recogerlo.
 _Avoid_: Premio, chapitas, comida de colisión (como sinónimos)
