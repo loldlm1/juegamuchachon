@@ -1,0 +1,295 @@
+{
+  "ticket": 91,
+  "baseIntegration": "9a30191d1038d56de65506c364e3b4481fe73e15",
+  "immutableReviewBaseline": "7397594a8fcfbec40fad067218653678ead8c799",
+  "environment": {
+    "node": "24.16.0",
+    "npm": "11.13.0",
+    "playwright": "1.64.1",
+    "browser": "156.0.8078.4",
+    "origin": "http://127.0.0.1:4207",
+    "scope": "local synthetic Chromium headless; no physical/application/payment acceptance"
+  },
+  "tdd": [
+    {
+      "behavior": "unknown/retained/read recovery and incoming capacity",
+      "red": "2/2 intended failures: missing #activity-scope and #incoming-capacity on healthy page",
+      "green": "same focused2/2 PASS5.1s"
+    },
+    {
+      "behavior": "known empty wallet refresh",
+      "red": "1/1 intended failure: expected0, got383,33",
+      "green": "same test passes in full20/20"
+    },
+    {
+      "behavior": "long own identity consistency",
+      "red": "320px target failed: expected full public name, got Arepita ✓",
+      "green": "same target passes at all5sizes in full20/20"
+    }
+  ],
+  "finalSuiteBeforeSiblingMerge": {
+    "tests": 20,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 59.7,
+    "command": "/usr/bin/flock -x /tmp/jm-spec83-browser.lock python /tmp/jm-91-run.py npm run test:e2e -- test/e2e/identity_chapitas.spec.ts --project=chromium --reporter=list",
+    "logSHA256": "0a00ab0c39cf2b212fa45bfeb37d7370698af6d1d3463a78ad831e537ecfb612"
+  },
+  "coverage": {
+    "metric": "V8 source-character offsets with smallest containing raw interval controlling each segment; zero nested intervals retained. One source/one navigation/resetOnNavigation:false. Not native line/branch/byte coverage.",
+    "sourceCharacters": 14820,
+    "executedCharacters": 14760,
+    "percent": 99.5951,
+    "rawFunctions": 29,
+    "functionsWithRootCountPositive": 28,
+    "rawRanges": 144,
+    "unexecuted": [
+      {
+        "start": 679,
+        "end": 697,
+        "excerpt": "? requestedAccount"
+      },
+      {
+        "start": 1112,
+        "end": 1124,
+        "excerpt": "return null;"
+      },
+      {
+        "start": 13094,
+        "end": 13101,
+        "excerpt": "return;"
+      },
+      {
+        "start": 14211,
+        "end": 14234,
+        "excerpt": "() => recoverActivity()"
+      }
+    ],
+    "rawSHA256": "115fbf0c00116910f085a773addabe4077c1e2412b36cf38e6fe9159c2273833",
+    "sourceSHA256": "ce19cea31029ef12880a53afcf9f090b16d8959f96bc48c41fc9e1b2b426b7e3",
+    "gaps": "maxlength>16 and guarded forbidden/duplicate submit do not execute through ordinary enabled controls; known URL branch and refresh callback covered functionally by other suite tests outside this capture; native line/branch unmeasured."
+  },
+  "layout": {
+    "sizes": [
+      [
+        320,
+        812
+      ],
+      [
+        375,
+        812
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        1280,
+        800
+      ]
+    ],
+    "allNumericTokens": "single line, within viewport, no page horizontal overflow",
+    "minimumSampledTextContrast": 9.879440694479252,
+    "focusContrast": "suite asserts >=3:1",
+    "touchControls": "request reset/recovery >=44px and center hit; supplementary visible control sweep >=44px both dimensions",
+    "normalBodyLabels": "suite >=14px"
+  },
+  "supplementaryBrowser": {
+    "sameOriginGETRequests": 7,
+    "pageErrors": [],
+    "cookies": [],
+    "storage": {
+      "local": 0,
+      "session": 0
+    },
+    "visibleControls": [
+      {
+        "tag": "A",
+        "id": "",
+        "text": "Saltar a mis chapitas",
+        "height": 48,
+        "width": 188
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "",
+        "height": 44,
+        "width": 205
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "Juegos",
+        "height": 44,
+        "width": 65
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "Chapitas",
+        "height": 44,
+        "width": 76
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "Ver salas →",
+        "height": 48,
+        "width": 350
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "Recarga simulada",
+        "height": 44,
+        "width": 128
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "Ir a mis movimientos ↓",
+        "height": 44,
+        "width": 163
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "Ver mi ranking",
+        "height": 44,
+        "width": 107
+      },
+      {
+        "tag": "INPUT",
+        "id": "recharge-amount",
+        "text": "",
+        "height": 48.375,
+        "width": 308
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "Solicitar recarga simulada gratis",
+        "height": 48,
+        "width": 263
+      },
+      {
+        "tag": "INPUT",
+        "id": "withdrawal-amount",
+        "text": "",
+        "height": 48.375,
+        "width": 308
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "Solicitar retiro simulado",
+        "height": 48,
+        "width": 206
+      },
+      {
+        "tag": "BUTTON",
+        "id": "request-reset",
+        "text": "Preparar otra muestra",
+        "height": 48,
+        "width": 194
+      },
+      {
+        "tag": "BUTTON",
+        "id": "activity-refresh",
+        "text": "Volver a consultar",
+        "height": 48,
+        "width": 164
+      },
+      {
+        "tag": "BUTTON",
+        "id": "activity-recovery",
+        "text": "Volver a ver movimientos",
+        "height": 48,
+        "width": 216
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "Volver a juegos →",
+        "height": 44,
+        "width": 350
+      },
+      {
+        "tag": "SUMMARY",
+        "id": "",
+        "text": "Revisar chapitas",
+        "height": 44,
+        "width": 125
+      },
+      {
+        "tag": "SELECT",
+        "id": "account-state",
+        "text": "Con sesión · correo confirmadoSin sesiónCon sesión · correo ",
+        "height": 44,
+        "width": 350
+      },
+      {
+        "tag": "SELECT",
+        "id": "activity-state",
+        "text": "Con movimientosCuenta nueva · sin movimientosCargando · mues",
+        "height": 44,
+        "width": 350
+      },
+      {
+        "tag": "SELECT",
+        "id": "request-state",
+        "text": "PendienteCompletadaFallida",
+        "height": 44,
+        "width": 350
+      }
+    ]
+  },
+  "direct": {
+    "uniqueIds": 47,
+    "localReferences": 18,
+    "knownCatalogHashRoute": "#juegos handled by catalog.js; not a native ID",
+    "unchangedApplicationSources": 7,
+    "assetByteHashRecords": 53,
+    "result": "PASS",
+    "siblingMetadata": "Entire merged inventory byte-equivalent as parsed JSON outside current91 addition and ticket71 historical pointers"
+  },
+  "sourceSHA256": {
+    "design/identity/chapitas.html": "b3e3c7fde2759a6c62ff5e4bc580596da1b84ba9abfb3f92ecfd8ef325673271",
+    "design/identity/chapitas.css": "46d5874d1f588f47c92078d4b2b21c46956a3765ca8cb17ac8310f984cf891a4",
+    "design/identity/chapitas.js": "ce19cea31029ef12880a53afcf9f090b16d8959f96bc48c41fc9e1b2b426b7e3",
+    "test/e2e/identity_chapitas.spec.ts": "b299feb35de14f94ee16a7511b53fa880a86883347c7f96c1e24740da9e55349",
+    "design/identity/chapitas-integration.md": "d49cb598b91a214a3e391ca814f0d793101c183e946007e553256fbfc889c384"
+  },
+  "proofSHA256": {
+    "docs/work/spec83/evidence/91/chapitas-default-1280.png": "19f45e7174b23ffb0a983a50e5935b8f62e9364a59ec5bf7d93bccaec2844b71",
+    "docs/work/spec83/evidence/91/chapitas-default-390.png": "240816d9abd4a8d2f21102dfa4fa28ae42c62f8745ed9710c35ee370faac016f",
+    "docs/work/spec83/evidence/91/chapitas-long-320.png": "3a8afbbc6548a51a723ca7cd4c3f8f69b5dbe192ac9736a093161795e62bd1d1",
+    "docs/work/spec83/evidence/91/chapitas-stale-pending-390.png": "8d1614e5982f68e2a165a827daa1d26d9665095d5d46874c33d422aa1fc42c61",
+    "docs/work/spec83/evidence/91/chapitas-unknown-pending-390.png": "cb5edd81fb45c3206a2ef1f5e5f8aed72d22e8010d27c567b5e6915cbc1b95cf",
+    "docs/work/spec83/evidence/91/withdrawal-completed-1280.png": "2dc668daed80c638f2c81a88eb113f7dd505983c1d125a3878b099b0de1a091a"
+  },
+  "review": "Coordinator accepted long390 direction and exact refreshed unknown/stale helper-copy proofs under owner delegation at controller ce19cea3. Postmerge recapture hashes compare in this final packet. No direct owner unseen-image approval; independent integration review remains separate.",
+  "limits": [
+    "native line/branch coverage unmeasured",
+    "physicalSM-T725Chrome/phone/actual size/touch pending",
+    "actual application, provider, payment and target acceptance not performed",
+    "real-payment provider/provenance/cost/privacy and historical read/pagination choices deferred"
+  ],
+  "mergedIntegration": "b78f9a6bd8d9020611d0c0fe0b26dbb0aac23754",
+  "finalSuiteAfterSiblingMerge": {
+    "tests": 20,
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 55.3,
+    "command": "/usr/bin/flock -x /tmp/jm-spec83-browser.lock python /tmp/jm-91-run.py npm run test:e2e -- test/e2e/identity_chapitas.spec.ts --project=chromium --reporter=list",
+    "logSHA256": "8574e5407079b9b666ed015dd5b97548b32892dc47f2f3be9ceb6ff5df370677",
+    "integration": "b78f9a6"
+  }
+}

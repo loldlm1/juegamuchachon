@@ -174,29 +174,29 @@ Current [account.html](account.html) is the calm selected A revision under [owne
 | Email-change expiry | `settings.ex:115–143`, `UserToken:11,133–149` | “El enlace de cambio de correo es inválido, caducó o ya fue usado. Dura 7 días. Conservas tu correo actual.” | Distinct from password-reset expiry and verified-address expiry. A deliberate new request is available. |
 | Connected next steps | Registration redirect/login flash and existing practice/confirmed routes | “Iniciar sesión con contraseña” / “Ver cuenta de muestra” / “Explorar práctica de muestra” / “Confirmar correo para competir” | Retain entered fictitious identifier between forms, never copy a password or place inputs in URLs. Fixture links grant no session or mailbox proof. |
 | Error/process | Changesets/disable-with labels | “Revisa los campos indicados para continuar” / “Creando cuenta…” / “Solicitando…” | Visible ! plus text, associated field errors and retained input. Submitting is a fixed sample, not an active request/timer. |
-## #71 — chapitas and activity
+## #91 — current chapitas and activity
 
-| Context | Current source / meaning | Proposed wording | Preserved meaning / recovery |
+Current [chapitas.html](chapitas.html) and [source contract](chapitas-integration.md) preserve #71's finance meanings in the selected-A utility. [Exact historical #71 source](https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/chapitas.html) retains its original approval; no direct owner approval of this unseen revision is claimed.
+
+| Key | Source meaning | Current Spanish proposal | Constraint |
 | --- | --- | --- | --- |
-| wallet.title | WalletLive “Chapitas de prueba” | “Tus chapitas, bien claras” | Chapitas de prueba remain the explicit unit and policy; no monetary value promised. |
-| wallet.policy | Glossary saldo/chapitas de prueba | “Son de prueba. Para jugar y explorar.” | Gratis, simuladas, sin valor monetario; no purchase, redemption, real withdrawal or later conversion to monetary credits/bolívares. |
-| wallet.available | `available_minor` | “Disponibles” / “Puedes usarlas en otra entrada u operación simulada.” | Available funds are separate from held entrada/withdrawal. |
-| wallet.reserved | `reserved_minor` | “Reservadas” / “apartadas para una entrada” | Reservation before start is not committed entry or a premio; pending withdrawal hold is identified separately. |
-| wallet.recharge | Whole positive Money input; payment outcome | “Unas chapitas para probar” / “Solicitar recarga simulada gratis” | Request != completion; only completed sample credits balance. No purchase or paid funding. |
-| wallet.withdrawal | Exact positive amount <= available | “Prueba un retiro simulado” / “Solicitar retiro simulado” | Holds requested amount while pending. No transfer, cash, collected prize or profit. |
-| wallet.invalid | WalletForm exact/whole amount policies | “Revisa el importe…” / “Prueba con un importe menor.” | Retains typed amount, labels error and focuses field. Existing maximum and total-capacity/available bounds apply. |
-| wallet.pending | Payments pending | “Solicitud recibida en esta muestra.” / “Todavía no se acreditó saldo.” | Explicit local demonstration; waiting does not guarantee completion or issue another request. |
-| wallet.completed | Payments confirmed completion | “Recarga simulada completada…” / “Retiro simulado completado…” | Explains actual sample credit/removal of hold; no real payment. |
-| wallet.failed | Definitive failure | “no se acreditó saldo” / “su reserva se liberó” | Recharge never credits; withdrawal returns held amount. Not a game refund or premio. |
-| wallet.history | WalletLive movements | “El recorrido de tus chapitas” | Labeled ordered movements keep source order and distinct operation/result meaning. |
-| wallet.empty | New wallet has zero/zero | “Todavía no hay movimientos.” | No pre-funded account promise. Free simulated recarga is an available example, not a purchase. |
-| wallet.loading | Fixed reviewer fixture | “Buscando tus movimientos…” | Immediately says fixed sample, no query in progress; local recovery exists. |
-| wallet.error/partial | History query/partial display | “El error de consulta no confirma ni repite una operación.” / “Solo se muestra parte del historial.” | No fake success, implied retry debit or sum of incomplete rows. |
-| wallet.unavailable/success | Local state demonstration | “El historial no está disponible por ahora.” / “Ya puedes revisar los movimientos otra vez.” | Query availability does not change operation state or promise funds. |
-| wallet.access | Router confirmed-user gate | “Primero, entra a tu cuenta” / “Un pasito más: confirma tu correo” / “Iniciar sesión” / “Confirmar correo” | Actual local login/verification destination; browsing/practice access preserved, balance/operations require confirmation. |
-| wallet.reset | Reviewer-only local sample boundary | “Preparar otra muestra” | Explicit demonstration reset retaining input; not cancelling/retrying a real pending operation. |
+| wallet.title/policy | WalletLive/test-chapita glossary/ADR0007 | “Tus chapitas, bien claras” / “Gratis, simuladas y sin valor monetario.” | No purchase, redemption, real withdrawal or later conversion. Unnecessary simulated Bs reference omitted without changing source policy. |
+| wallet.available/reserved | Wallet available/reserved fields and request holds | “Disponibles” / “Reservadas” / “apartadas para una entrada” | Entry before start is not committed entry; withdrawal hold is identified separately. |
+| wallet.incoming | Payments incoming_capacity_minor | “capacidad apartada… no es saldo disponible ni una reserva de entrada” | Pending recharge credits nothing and counts toward total capacity. |
+| wallet.request | Whole positive recharge; exact cents withdrawal | “Recarga simulada gratis” / “Retiro simulado” / “Solicitar…” | Fictitious entered text; preserve max/capacity/available bounds and correctable values. |
+| wallet.invalid | Money/WalletForm amount validation | “Revisa el importe…” / “Prueba con un importe menor.” | Associated error and field focus, no rounding or truncating into another valid amount. |
+| wallet.pending | Payments pending/uncertain | “Solicitud recibida en esta muestra.” | Request is not completion/delivery. Waiting/consulting does not repeat or settle. |
+| wallet.completed/failed | Distinct authoritative operation outcomes | “Recarga simulada completada…” / “Retiro simulado completado…” / “su reserva se liberó” | Completed simulation is no cash payout; failure credits nothing or releases only this withdrawal hold. |
+| wallet.scope/read | Own wallet + latest100 operations | “Solo tu cuenta” / “últimos 100 movimientos” / “6 movimientos de esta muestra” | Slice completeness is not full account history. Units are test chapitas, not game points or real Bs. |
+| wallet.unknown | No confirmed read | “Sin confirmar” / “Sin confirmar no significa cero.” | Missing data is not a zero/new account. |
+| wallet.partial/stale | Required retained-read presentation | “Último saldo confirmado” / “Los movimientos están desactualizados.” | Same-owner original timestamp; no summing visible rows or currentness promise. |
+| wallet.empty | Explicit known new wallet | “Todavía no hay movimientos.” / “Ver ejemplo con movimientos” |0/0 is known complete only here; normal refresh keeps empty. Example action explicitly changes fixture. |
+| wallet.loading/error/recovered | Query meaning, independent from operation status | “Buscando tus movimientos…” / “El error de consulta no confirma ni repite una operación.” / “Ya puedes revisar…” | Fixed sample/no actual request; recovery keeps pending request pending. |
+| wallet.access/next | Router confirmed financial gate | “Primero, entra a tu cuenta” / “confirma tu correo” / “Explorar práctica” / “Ver mi ranking” | Actual local links, fixture preserved; no authentication or verification. |
+| wallet.real | No provider/cash launch | “Las recargas y los retiros de dinero real no están disponibles.” | No Bs balance, paid withdrawal or provider/cost/privacy promise. |
+| wallet.reset | Separate demonstration reset | “Preparar otra muestra” | Retains amount input; not cancellation or automatic reissue. |
 
-Integrated account/settings actions: **Explorar mis chapitas** opens the confirmed local wallet specimen; **Confirmar correo para usar chapitas** opens the unverified confirmation specimen. The catalog gate retains **Explorar acceso** / **Confirmar correo**. These actions do not sign in, verify an inbox, change consent or move chapitas.
+Verified settings still reach confirmed chapitas, unverified settings/access reach the verification specimen and signed-out access reaches login. Reviewer outcomes remain outside ordinary player choices.
 
 ## #74 — assembled navigation and reviewer copy
 
