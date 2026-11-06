@@ -129,6 +129,73 @@ The owner selected A · Ilustración viva at PR #96/head `7f1cc5b75bf555fc58d54c
 
 B's unused master/export and renderer branch were retired after selection/reference review. Their truthful native-vector provenance remains at the exact [original master](https://github.com/loldlm1/juegamuchachon/blob/803aebe0fe77572f950604b8a9a08fa4c522576e/design/identity/treatments/masters/clean-art.svg), [export](https://github.com/loldlm1/juegamuchachon/blob/803aebe0fe77572f950604b8a9a08fa4c522576e/design/identity/treatments/exports/clean-art.svg) and [comparison source record](https://github.com/loldlm1/juegamuchachon/blob/803aebe0fe77572f950604b8a9a08fa4c522576e/design/identity/treatments/README.md). Original captured review-packet bytes/hashes and pending-at-capture owner selection remain unchanged. Current selection does not approve unseen refinements or final artwork/package/target acceptance.
 
+## Ticket 85 straight-neck siblings and current kit
+
+On 2026-11-05 the native built-in `image_gen__imagegen` was callable and completed four edit calls. The identity skill, original focused/relaxed and cover masters were read/viewed first; each local follow-up target was also inspected. All calls used `transparent_background:true` and explicit local `referenced_image_paths`; no CLI/API fallback, key, separately paid service, model installation, raster painting/filtering/cropping or dependency was used. The tool exposed no model, quota/cost or receipt; none is inferred. Call durations were approximately22.5/26.2/25.1/28.6seconds, not a cost or future-availability guarantee.
+
+The [owner direction](../../docs/work/spec83/owner-direction.md) selected A and delegated subsequent design choices. New candidates began pending at creation; the coordinating agent reviewed the actual joined navy/light browser proof and accepted the direction under that delegation. Final asset status is **agent-reviewed-under-owner-delegation**, not invented direct owner approval. Existing v1 originals, prompts, per-asset human approvals, original39 records and historical comparison/acceptance images remain unchanged.
+
+### 1 · Focused native edit
+
+Image1: masters/culebreo-head-focused-v1.png — edit target. Image2: masters/culebreo-cover-master-v1.png — approved identity/material reference only.
+
+Exact prompt:
+
+```text
+Use case: precise-object-edit. Asset: one transparent Culebreo gameplay head+short inline neck sprite. Image1 is the edit target; Image2 is the approved character/material reference only. Preserve Image1's right-facing three-quarter blue/cyan/purple snake, golden eyes, focused brows, grin, tongue, face proportions, position, overall apparent size and 1536×1024 framing. Change only the rear neck shape and uncontrolled exterior bloom. Replace the curled lower-left neck lobe with one short, straight, horizontal cylindrical neck joining from the LEFT on the head's horizontal centerline. It must read as one continuous character. The rear attachment is an open flush cross-section for continuation by a matching native body: no rounded terminal bulb, collar, ring, seam outline, dark vertical closing edge, dangling lobe or hole. Continue glossy cobalt material, cyan upper-light and restrained purple underside through the neck. Keep the thick dark top/bottom silhouette contour and contained highlights; eliminate diffuse exterior halo, especially behind and below the neck. Use the same canvas and face framing; within a normalized 96×64 frame the intended head origin is (42,32), neck rear cut about (18,32), neck centerline y32, skin diameter22, outer contour diameter28. These are attachment guides, not decorative graphics; do not draw guides. Genuine transparent alpha, no background/backdrop/shadow plane, no text/UI/props/power-ups, one head only. Preserve face identity and features; no extra body beyond this short neck.
+```
+
+Native output: `/home/loldlm/.codex/generated_images/01a1ae7d-441f-7983-b92e-2d4be4c152c6/exec-291ffc60-c8a0-4778-a618-ef950ee7a237.png`. Inspected; discarded: straight neck too low/narrow, rounded rear cut.
+
+### 2 · Focused attachment revision
+
+Image1: output of call1 — edit target.
+
+Exact prompt:
+
+```text
+Use case: precise-object-edit. Image1 is the only edit target: this Culebreo snake head. Preserve the exact face, golden eyes, eyebrows, tongue, cobalt/cyan/purple glossy material, face position and 1536×1024 canvas. Correct only the attachment and alpha. The short straight neck must be centered at source y512, with its straight upper contour at y336 and lower contour at y688, beginning at a flush vertical rear cut x288. It currently sits too low and is too narrow. Widen and move that short neck upward to those coordinates, blend naturally into the head. Keep dark contour only along top and bottom; rear cut has no dark vertical closing line, rounded end, collar or ring. Remove ALL diffuse exterior glow around the entire sprite; everything outside the crisp dark silhouette must be fully transparent, including behind the neck and below the chin. Keep brilliant glossy lighting strictly INSIDE the silhouette. Do not draw a background or shadow, do not shift or alter the face, and do not add a body or guides. Actual transparent alpha required.
+```
+
+Native output: `/home/loldlm/.codex/generated_images/01a1ae7d-441f-7983-b92e-2d4be4c152c6/exec-89392f69-4048-4ca2-adb0-14b496d79cb7.png`. Selected as masters/culebreo-head-focused-v2.png, SHA256 5a383be5d5bdf334a349c6187ea3bf77559bdc45501ea56c95044acf90f8750d. Actual dimensions reconciled by measurement rather than forcing requested guide coordinates.
+
+### 3 · Alpha-only follow-up
+
+Image1: selected focused call2 — edit target.
+
+Exact prompt:
+
+```text
+Use case: background-extraction. Image1 is the edit target. This is a gameplay sprite needing a CLEAN CUTOUT. Preserve the existing snake silhouette, face, eyes, expression, short straight left neck, canvas, exact placement and all colors INSIDE the silhouette. Remove every pixel of diffuse colored exterior halo/bloom and floating haze around the entire object, including at the flush left neck cut. Outside the hard dark outline must be truly transparent alpha, with only a narrow antialiased edge. No glow or cast shadow outside the contour. Do not change any anatomy or composition. Keep glossy light inside the object. Transparent background, no backdrop, no text, no additional objects.
+```
+
+Native output: `/home/loldlm/.codex/generated_images/01a1ae7d-441f-7983-b92e-2d4be4c152c6/exec-595ade96-d85c-4664-9e97-e8df743e5aef.png`. Inspected; discarded because it introduced a vertical dark closing edge. Raw RGB bloom seen in the viewer is mostly alpha0 in selected call2; actual navy/light browser composition is clean.
+
+### 4 · Relaxed matching sibling
+
+Image1: masters/culebreo-head-relaxed-v1.png — edit target. Image2: selected focused call2 — exact neck/material/framing reference, not expression reference.
+
+Exact prompt:
+
+```text
+Use case: precise-object-edit. Asset: relaxed sibling of the Culebreo inline-neck gameplay sprite. Image1 is the relaxed edit target; Image2 supplies the revised neck silhouette, attachment axis, material, exterior-alpha behavior and framing that must match. Preserve Image1's friendly wide golden eyes, lifted brows, closed small smile and retracted tongue, face proportions, same identity and right-facing three-quarter view. Replace only its old curled rear-neck lobe with Image2's straight centered short cylindrical neck and clean alpha. Keep identical 1536×1024 canvas, head-center anchor, silhouette scale, rear cross-section and flush continuation geometry as Image2. Neck rear cut x290; neck horizontal top about y380 and bottom y675. No dark vertical line on the rear cut, separate end bulb, collar, dangling lobe, floating shadow or diffuse exterior halo. Preserve rich cobalt/cyan/purple glossy interior shading, face identity and position; no flat-vector simplification. Genuine transparent background with crisp antialiasing. One head only; no body extension, guides, props, text, UI or watermark.
+```
+
+Native output: `/home/loldlm/.codex/generated_images/01a1ae7d-441f-7983-b92e-2d4be4c152c6/exec-133a1d4f-6c70-4639-8d5a-564fec2a3625.png`. Selected as masters/culebreo-head-relaxed-v2.png, SHA256 46bce4801d5e28dd9a7df81cd82fb3fbf2a7c1f38a16a58679db612e6d6db070.
+
+### Measurement, sources and current exports
+
+Both retained1536×1024 masters have alpha0–254. Focused alpha≥128 bounds inclusive(289,228)–(1183,797); relaxed(289,226)–(1181,771). At source x300 the alpha≥240 neck spans focused y378–674 and relaxed381–672. The shared declaration uses frame96×64, center(42,32.9375), rear(18.125,32.9375), forward+X, outer18.75/skin17.25 illustration units. Requested guide dimensions were approximate prompts; actual measured output informed the declaration. These are art-local coordinates, not saved game geometry, collision bounds or alpha-derived contact.
+
+Pixels200,500 and280,500 in selected focused source are fully transparent; the actual composited navy/light,96/48,focused/relaxed,own/rival and four-heading straight/tight proof resolves the raw-RGB preview concern. Small residual antialiasing/low-alpha pixels are measured, not manually erased. See [measurements](../../docs/work/spec83/evidence/85/art-measurements.json) and [joined proof](../../docs/work/spec83/evidence/85/joined-kit.png).
+
+Masters→versioned practical WebP exports preserve full framing/margins/alpha. Existing ImageMagick resize192×128 or96×64, metadata strip, quality88 only; exact recipes in [kit source guide](culebreo-kit.md#editing-and-export). `practice-art.js` is the one native SVG kit; `treatments/art.js` consumes it. The v2 elements and separate future-item/cosmetic plate are original locally authored editable SVG shapes/paths/gradients, not generated rasters or substituted Unicode glyphs. No raster is disguised as a vector. Concepts are future-only with no new availability/ownership/power/inventory claim. [assets.json](assets.json) records sources, dimensions, hashes and per-asset review scope.
+
+Original v1 assets remain for historical proofs/previous source contracts. The duplicate selected-arena renderer was retired to a compatibility adapter; no historical master, font, notice or original review packet was removed. The existing historical render-lab still needs #94's matched revised-art adapter and measurements. This artwork review establishes no physical-target, collision, GPU/FPS or performance acceptance.
+
+The attachment/material checkpoint explicitly accepted corrected cyan-top/violet-underside material against shared source SHA256 e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631 and joined proof SHA256 f2f01511d3a5e35264d6ea53dd204830fc07f71b8890ad562c6b71b330b8be25. This supersedes earlier prototype proof 11f85233bd99f2da4bee55f011ea3b286969fa6cac88582b9fdaba8b72749144, which covered direction/underlap before the material-normal correction. The selected raster masters are unchanged between those proofs. [Native call input/output hashes](../../docs/work/spec83/evidence/85/generation.json) preserve all four actual calls, selected copies and discarded-output reasons. No direct human approval, physical or performance acceptance is inferred.
+
+A final proof-only layout correction now fixes each240×180 scene plot at240CSSpx. Screen-matrix checks for all32 tiles at all5 established viewports verify exact96/48CSS head-frame scales (maximum float error2.84e-14). Final coordinating-agent review accepted current joined/size proof SHA256 09452195704c1f79d7ceaa825870bc47a44c971e1780b2b7d2844a21be483e1c, proofCSS f606ac1c00e9db8267bfc23bd8f7227a3691f091a4d314ee897d0b8092ff9d59, unchanged renderer e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631. Previous f2f01511 capture is historical pre-size-correction material evidence, not actual-size proof. The final [frame measurements](../../docs/work/spec83/evidence/85/actual-frame-sizes.json) and current proof supersede it for size acceptance.
 
 ## Ticket #87 — selected A room geometry and badges
 

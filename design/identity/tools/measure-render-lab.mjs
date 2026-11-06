@@ -2,7 +2,9 @@
 import { chromium } from '@playwright/test';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { resolve } from 'node:path';
+import { resolve, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { artSources } from '../practice-art.js';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 
@@ -16,11 +18,12 @@ await mkdir(output, { recursive: true });
 const flags = ['--disable-background-networking', '--disable-component-update', '--disable-sync', '--no-first-run', '--no-default-browser-check'];
 const artifact = { target, startedAt: new Date().toISOString(), host: { cpu: os.cpus()[0].model, visibleMemoryBytes: os.totalmem(), os: `${os.platform()} ${os.release()}`, node: process.version, loadAverageAtStart: os.loadavg() },
   conditions: { headless: !headed, ...(headed ? { display: process.env.DISPLAY || null } : {}), viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1, extraLaunchFlags: flags,
-    profile: 'Playwright isolated temporary profile; never owner profile', contention: process.env.RENDER_CONDITIONS || 'Not controlled; normal user processes left untouched. Record observer context alongside results.' }, status: 'started' };
+    profile: 'Playwright isolated temporary profile; never owner profile', artworkScope: 'Legacy lab body/frame with current v2 head assets; not matched revised-kit measurements until ticket94 adapter', contention: process.env.RENDER_CONDITIONS || 'Not controlled; normal user processes left untouched. Record observer context alongside results.' }, status: 'started' };
 const artifactPath = resolve(output, `${target}${headed ? '-headed' : ''}.json`);
 artifact.measurementToolSha256 = createHash('sha256').update(await readFile(new URL(import.meta.url))).digest('hex');
 artifact.sourceSha256 = {};
-for (const source of ['render-lab.js', 'render-model.mjs', 'practice-art.js', 'exports/culebreo-head-focused.webp', 'exports/culebreo-head-relaxed.webp', 'exports/culebreo-elements.svg']) {
+const assetRoot = fileURLToPath(new URL('../', import.meta.url));
+for (const source of ['render-lab.js', 'render-model.mjs', 'practice-art.js', 'culebreo-art-model.mjs', ...Object.values(artSources).map(source => relative(assetRoot, fileURLToPath(source)))]) {
   artifact.sourceSha256[source] = createHash('sha256').update(await readFile(new URL(`../${source}`, import.meta.url))).digest('hex');
 }
 await writeFile(artifactPath, JSON.stringify(artifact, null, 2));

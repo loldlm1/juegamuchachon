@@ -115,12 +115,24 @@ test('surface changes preserve partial work and touch controls remain usable wit
 });
 
 test('a missing local asset leaves a visible preparation error and no fabricated results', async ({ page }) => {
-  await page.route('**/culebreo-head-focused.webp', route => route.abort());
   await page.goto('/render-lab.html');
+  await expect(page.locator('#run')).toBeEnabled();
+  const initialization = JSON.parse(await page.locator('#initialization').textContent() || '{}');
+  const focused = initialization.assets.find(asset => /head-focused/.test(asset.url))?.url;
+  expect(focused, 'failure fixture targets the actual loaded artSources resource').toBeTruthy();
+  await page.route(focused, route => route.abort());
+  await page.reload();
   await expect(page.getByRole('status')).toContainText('No se pudo preparar');
   await expect(page.locator('#run')).toBeDisabled();
   await expect(page.locator('#results tr')).toHaveCount(0);
   await expect(page.getByRole('status')).toContainText('Recarga para reintentar');
+});
+
+test('current art resources prepare the lab without starting a timing run', async ({ page }) => {
+  await page.goto('/render-lab.html');
+  await expect(page.getByRole('status')).toContainText('Listo. La escena está quieta');
+  await expect(page.locator('#run')).toBeEnabled();
+  await expect(page.locator('#results tr')).toHaveCount(0);
 });
 
 test('a recurring drawing exception retains failed attempts and restores export and setup', async ({ page }) => {

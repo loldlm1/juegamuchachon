@@ -234,5 +234,20 @@
     "nativeRerun": "4/4 PASS;100% lines/branches/functions",
     "runtimeChanged": false,
     "note": "Documentation/packet completion only; preserved final browser result is verified against frozen bytes and embedded V8 controller source."
+  },
+  "integrationReconciliation": {
+    "integrationTip": "cb4f2df57a242ba0d8d31c2623e8958b8cfd4779",
+    "taskCommit": "4b30997",
+    "assetsMatched": 53,
+    "originalHistoricalRecordsUnchanged": 39,
+    "frozenSourcesMatched": 6,
+    "proofHashesMatched": 8,
+    "backendBaselineHashesMatched": 8,
+    "scopedLocalReferences": 214,
+    "exactHistoricalObjects": 31,
+    "svgParsed": 18,
+    "missingReferences": 0,
+    "conflictResolution": "PROVENANCE append conflict retained complete #85 section and #87 addition; all other integration JSON fields preserved except intentionally superseded current ticket67 family metadata.",
+    "browserReplay": "Not rerun for documentation/inventory-only reconciliation; no frozen room source/test or shared room runtime dependency changed."
   }
 }

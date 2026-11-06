@@ -224,3 +224,21 @@ The [selected A seed](treatments/) supplies the current 0.2.0 catalog copy. The 
 | Failed/incomplete read | “Resumen no disponible” / “Volver a intentar” | Unknown is not zero. Only an older complete snapshot of this same selection may remain, labeled with its original time. |
 | Correction | “Una partida liquidada más tarde o una corrección puede cambiar un período anterior” | Finish date remains authoritative; reading cannot settle, refund or award money. |
 | Units | “Chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje. No son Bs reales.” | Exact signed hundredths; premio already reflects commission. No conversion or new financial policy. |
+
+## Ticket 85 · selected-A Culebreo practice and concepts
+
+Owned by #85. Current [practice](practice.html), [joined proof/concepts](culebreo-kit.html) and [source contract](culebreo-kit.md) supersede the old separate-head/flat-body description for this family; earlier acceptance history remains unchanged.
+
+| Surface/state | Current Spanish copy / meaning |
+| --- | --- |
+| Current character | “Las cabezas y el cuerpo comparten nuca recta, brillo contenido y acabado azul, cian y violeta.” Shared center/heading; decorative widths never become contact. |
+| Natural/collision | “Natural · +1”; “Colisión · valor indicado”. Exact12/5 labels in sparse plate; mass never chapitas. |
+| Paid availability | “Tramo pagado con masa”; “Sin masa ni crédito”; “Perfil sin impulso”. The displayed1/250ms is this inspected profile example, never a global cost. |
+| Held but unpaid | “Sin masa pagada ni crédito disponible: pulsar no activa la estela.” |
+| Profile disabled | “Este perfil no permite impulso. Pulsar no activa la estela.” |
+| Protected | “Reaparición protegida: no hay impulso durante la protección. Señal de muestra.” |
+| Bounded controls | “Muestra fija: los controles enseñan señales, sin mover una serpiente ni sumar puntos.” Current keyboard/pointer/touch instructions remain explicit. |
+| Access/local meaning | Sign in to practice; unverified accounts allowed; solo+bot, local, no entrada/prize/balance/ranking effect. |
+| Future sheet | “No están disponibles.” Original magnet/bolt/crown/possible stellar finish, no pickups, powers, ownership, buying or complete inventory. |
+
+New raster/vector candidates were reviewed by the coordinating agent under owner delegation; this wording does not claim direct owner approval or application/performance acceptance.

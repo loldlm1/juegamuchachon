@@ -602,14 +602,286 @@
       "ticket": 84,
       "path": "treatments/art.js",
       "role": "editable-vector-geometry-source",
-      "purpose": "Selected A arena/body/food/effect geometry; unchanged approved raster head; neck/halo refinement belongs to #85",
+      "purpose": "Selected-A compatibility adapter consuming the one current v2 Culebreo kit; no duplicate body/food/head renderer",
       "format": "JavaScript",
-      "bytes": 5589,
-      "sha256": "1967700fc1857ff8bcc3c26069ab4048c86f370a96ca2ba54dbd333796ec1947",
+      "bytes": 1651,
+      "sha256": "a8072f5419130d3e9d90319240ee20556cecf1ca5f3fdd4f488309cd9ff3e0ab",
       "source": null,
-      "provenance": "Original locally authored native SVG geometry; see treatments/README.md",
-      "approval": "owner-selected-direction-refinement-pending",
-      "approvalEvidence": "../../docs/work/spec83/selection-84.md"
+      "provenance": "Native SVG adapter to ../practice-art.js; exact84 selection retained in historicalSelection",
+      "approval": "agent-reviewed-under-owner-delegation",
+      "approvalEvidence": "../../docs/work/spec83/issue-85.md",
+      "historicalSelection": {
+        "revision": "502f77f86b8cb0c15fe458dcae323d66d721a0cf",
+        "bytes": 5589,
+        "sha256": "1967700fc1857ff8bcc3c26069ab4048c86f370a96ca2ba54dbd333796ec1947",
+        "approval": "owner-selected-direction-refinement-pending",
+        "evidence": "../../docs/work/spec83/selection-84.md",
+        "source": "https://github.com/loldlm1/juegamuchachon/blob/502f77f86b8cb0c15fe458dcae323d66d721a0cf/design/identity/treatments/art.js"
+      },
+      "updatedByTicket": 85
+    },
+    {
+      "path": "masters/culebreo-head-focused-v2.png",
+      "role": "raster-master",
+      "purpose": "Focused straight-neck sibling",
+      "format": "PNG",
+      "bytes": 1209952,
+      "sha256": "5a383be5d5bdf334a349c6187ea3bf77559bdc45501ea56c95044acf90f8750d",
+      "source": "masters/culebreo-head-focused-v1.png",
+      "provenance": "Native hosted image edit; exact inputs/prompts in PROVENANCE.md; practical export by ImageMagick only",
+      "approval": "agent-reviewed-under-owner-delegation",
+      "approvalHistory": [
+        "pending-on-creation",
+        "coordinating-agent-reviewed-joined-proof-under-explicit-owner-delegation"
+      ],
+      "designVersion": "0.2.0",
+      "ticket": 85,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "path": "masters/culebreo-head-relaxed-v2.png",
+      "role": "raster-master",
+      "purpose": "Relaxed straight-neck sibling",
+      "format": "PNG",
+      "bytes": 1181008,
+      "sha256": "46bce4801d5e28dd9a7df81cd82fb3fbf2a7c1f38a16a58679db612e6d6db070",
+      "source": "masters/culebreo-head-relaxed-v1.png",
+      "provenance": "Native hosted image edit; exact inputs/prompts in PROVENANCE.md; practical export by ImageMagick only",
+      "approval": "agent-reviewed-under-owner-delegation",
+      "approvalHistory": [
+        "pending-on-creation",
+        "coordinating-agent-reviewed-joined-proof-under-explicit-owner-delegation"
+      ],
+      "designVersion": "0.2.0",
+      "ticket": 85,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ]
+    },
+    {
+      "path": "exports/culebreo-head-focused-v2.webp",
+      "role": "display-export",
+      "purpose": "focused head2x",
+      "format": "WebP",
+      "bytes": 4520,
+      "sha256": "99d16e8aa688e4ced457490dea6b5d28702748d6b743fb6ebde2bdc0db104ad8",
+      "source": "masters/culebreo-head-focused-v2.png",
+      "provenance": "Native hosted image edit; exact inputs/prompts in PROVENANCE.md; practical export by ImageMagick only",
+      "approval": "agent-reviewed-under-owner-delegation",
+      "approvalHistory": [
+        "pending-on-creation",
+        "coordinating-agent-reviewed-joined-proof-under-explicit-owner-delegation"
+      ],
+      "designVersion": "0.2.0",
+      "ticket": 85,
+      "width": 192,
+      "height": 128,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "exports/culebreo-head-focused-v2-small.webp",
+      "role": "small-display-export",
+      "purpose": "focused head small2x",
+      "format": "WebP",
+      "bytes": 1920,
+      "sha256": "e64daf52aac5b9644570a751769b0e6b4e7d9eced4b425d256ab8701ff945e3f",
+      "source": "masters/culebreo-head-focused-v2.png",
+      "provenance": "Native hosted image edit; exact inputs/prompts in PROVENANCE.md; practical export by ImageMagick only",
+      "approval": "agent-reviewed-under-owner-delegation",
+      "approvalHistory": [
+        "pending-on-creation",
+        "coordinating-agent-reviewed-joined-proof-under-explicit-owner-delegation"
+      ],
+      "designVersion": "0.2.0",
+      "ticket": 85,
+      "width": 96,
+      "height": 64,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "exports/culebreo-head-relaxed-v2.webp",
+      "role": "display-export",
+      "purpose": "relaxed head2x",
+      "format": "WebP",
+      "bytes": 4464,
+      "sha256": "54780ed252399429c5dceb818c261003d6c603e5ee982987e43c216285a52aff",
+      "source": "masters/culebreo-head-relaxed-v2.png",
+      "provenance": "Native hosted image edit; exact inputs/prompts in PROVENANCE.md; practical export by ImageMagick only",
+      "approval": "agent-reviewed-under-owner-delegation",
+      "approvalHistory": [
+        "pending-on-creation",
+        "coordinating-agent-reviewed-joined-proof-under-explicit-owner-delegation"
+      ],
+      "designVersion": "0.2.0",
+      "ticket": 85,
+      "width": 192,
+      "height": 128,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "exports/culebreo-head-relaxed-v2-small.webp",
+      "role": "small-display-export",
+      "purpose": "relaxed head small2x",
+      "format": "WebP",
+      "bytes": 1816,
+      "sha256": "444cdd9e597560362b503dd024d55784016e9bd89efe2cb0c3d1da289d4deb1a",
+      "source": "masters/culebreo-head-relaxed-v2.png",
+      "provenance": "Native hosted image edit; exact inputs/prompts in PROVENANCE.md; practical export by ImageMagick only",
+      "approval": "agent-reviewed-under-owner-delegation",
+      "approvalHistory": [
+        "pending-on-creation",
+        "coordinating-agent-reviewed-joined-proof-under-explicit-owner-delegation"
+      ],
+      "designVersion": "0.2.0",
+      "ticket": 85,
+      "width": 96,
+      "height": 64,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ]
+    },
+    {
+      "path": "masters/culebreo-elements-v2.svg",
+      "role": "editable-vector-master",
+      "purpose": "Current body/food/effects reference sheet",
+      "format": "SVG",
+      "bytes": 2921,
+      "sha256": "3febc3f160f391781eb66495617e2c6af87168811f2a544c3a124df75131e5b1",
+      "source": "masters/culebreo-elements.svg",
+      "provenance": "Original locally authored/edited native vector; see ticket85 provenance",
+      "approval": "agent-reviewed-under-owner-delegation",
+      "approvalHistory": [
+        "pending-on-creation",
+        "coordinating-agent-reviewed-joined-proof-under-explicit-owner-delegation"
+      ],
+      "designVersion": "0.2.0",
+      "ticket": 85,
+      "width": 440,
+      "height": 180,
+      "hasEmbeddedRaster": false
+    },
+    {
+      "path": "exports/culebreo-elements-v2.svg",
+      "role": "display-export",
+      "purpose": "Current SVG body/food/effects reference sheet",
+      "format": "SVG",
+      "bytes": 2921,
+      "sha256": "3febc3f160f391781eb66495617e2c6af87168811f2a544c3a124df75131e5b1",
+      "source": "masters/culebreo-elements-v2.svg",
+      "provenance": "Original locally authored/edited native vector; see ticket85 provenance",
+      "approval": "agent-reviewed-under-owner-delegation",
+      "approvalHistory": [
+        "pending-on-creation",
+        "coordinating-agent-reviewed-joined-proof-under-explicit-owner-delegation"
+      ],
+      "designVersion": "0.2.0",
+      "ticket": 85,
+      "width": 440,
+      "height": 180,
+      "hasEmbeddedRaster": false
+    },
+    {
+      "path": "masters/culebreo-future-items-v1.svg",
+      "role": "editable-vector-master",
+      "purpose": "Separate future-only magnet/bolt/crown/cosmetic concept sheet",
+      "format": "SVG",
+      "bytes": 2319,
+      "sha256": "25219d32b249f4f48384b185d62d6e6e16d9634742ef8c867357fe96237796d3",
+      "source": null,
+      "provenance": "Original locally authored/edited native vector; see ticket85 provenance",
+      "approval": "agent-reviewed-under-owner-delegation",
+      "approvalHistory": [
+        "pending-on-creation",
+        "coordinating-agent-reviewed-joined-proof-under-explicit-owner-delegation"
+      ],
+      "designVersion": "0.2.0",
+      "ticket": 85,
+      "width": 960,
+      "height": 280,
+      "hasEmbeddedRaster": false
+    },
+    {
+      "path": "exports/culebreo-future-items-v1.svg",
+      "role": "display-export",
+      "purpose": "Separate future-only concept sheet",
+      "format": "SVG",
+      "bytes": 2319,
+      "sha256": "25219d32b249f4f48384b185d62d6e6e16d9634742ef8c867357fe96237796d3",
+      "source": "masters/culebreo-future-items-v1.svg",
+      "provenance": "Original locally authored/edited native vector; see ticket85 provenance",
+      "approval": "agent-reviewed-under-owner-delegation",
+      "approvalHistory": [
+        "pending-on-creation",
+        "coordinating-agent-reviewed-joined-proof-under-explicit-owner-delegation"
+      ],
+      "designVersion": "0.2.0",
+      "ticket": 85,
+      "width": 960,
+      "height": 280,
+      "hasEmbeddedRaster": false
+    },
+    {
+      "ticket": 85,
+      "path": "practice-art.js",
+      "role": "editable-vector-geometry-source",
+      "purpose": "Shared native SVG participant/food/arena kit",
+      "format": "JavaScript",
+      "bytes": 5858,
+      "sha256": "e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631",
+      "source": null,
+      "provenance": "Original locally authored bounded native geometry/model; see culebreo-kit.md",
+      "approval": "agent-reviewed-under-owner-delegation",
+      "approvalEvidence": "../../docs/work/spec83/issue-85.md"
+    },
+    {
+      "ticket": 85,
+      "path": "culebreo-art-model.mjs",
+      "role": "editable-vector-geometry-source",
+      "purpose": "Pure art-local mapping, heading, tube ribbons and paid-boost presentation",
+      "format": "JavaScript",
+      "bytes": 1942,
+      "sha256": "d9d2453ab28fe6903da88966d84d4ded83a748fd4d0706d221c87e76d865d22c",
+      "source": null,
+      "provenance": "Original locally authored bounded native geometry/model; see culebreo-kit.md",
+      "approval": "agent-reviewed-under-owner-delegation",
+      "approvalEvidence": "../../docs/work/spec83/issue-85.md"
+    },
+    {
+      "ticket": 85,
+      "path": "culebreo-kit.js",
+      "role": "editable-vector-geometry-source",
+      "purpose": "32-case joined-character proof using the same kit",
+      "format": "JavaScript",
+      "bytes": 1644,
+      "sha256": "c4b79919413965837c940bbf14cb1e7a36c5022cd42944949af9d8399d31264b",
+      "source": null,
+      "provenance": "Original locally authored bounded native geometry/model; see culebreo-kit.md",
+      "approval": "agent-reviewed-under-owner-delegation",
+      "approvalEvidence": "../../docs/work/spec83/issue-85.md"
     }
   ],
   "deferredAssets": [],
@@ -872,6 +1144,36 @@
         "evidence": "../../docs/work/spec83/selection-84.md",
         "scope": "Actual representative direction selected; requested neck/halo refinement and expanded package not yet accepted"
       }
+    },
+    {
+      "designVersion": "0.2.0",
+      "ticket": 85,
+      "entry": "culebreo-kit.html",
+      "practice": "practice.html",
+      "sourceRecord": "culebreo-kit.md",
+      "provenance": "PROVENANCE.md#ticket-85-straight-neck-siblings-and-current-kit",
+      "status": "agent-reviewed-under-owner-delegation",
+      "reviewBasis": "Owner selected A and delegated subsequent recommended design choices; coordinating agent inspected joined navy/light32-case proof and accepted refined connection. No direct owner approval is invented.",
+      "assetSources": [
+        "practice-art.js",
+        "culebreo-art-model.mjs",
+        "treatments/art.js"
+      ],
+      "evidence": "../../docs/work/spec83/issue-85.md",
+      "limits": "Standalone presentation only; original v1 approvals unchanged, no application/game/release/physical/performance acceptance",
+      "reviewedArtSourceSha256": "e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631",
+      "reviewedProofSha256": "09452195704c1f79d7ceaa825870bc47a44c971e1780b2b7d2844a21be483e1c",
+      "supersededPrototypeProofSha256": "11f85233bd99f2da4bee55f011ea3b286969fa6cac88582b9fdaba8b72749144",
+      "supersededPrototypeScope": "Earlier agent review accepted straight-neck/underlap direction. Final current review explicitly includes corrected cyan-top/violet-underside material at the final hashes.",
+      "approvalHistory": [
+        "pending-on-creation",
+        "coordinator-reviewed-straight-neck-direction",
+        "coordinator-reviewed-final-attachment-and-material-under-explicit-owner-delegation",
+        "coordinator-reviewed-final-actual-size-proof-under-explicit-owner-delegation"
+      ],
+      "reviewedProofCssSha256": "f606ac1c00e9db8267bfc23bd8f7227a3691f091a4d314ee897d0b8092ff9d59",
+      "preSizeMaterialProofSha256": "f2f01511d3a5e35264d6ea53dd204830fc07f71b8890ad562c6b71b330b8be25",
+      "preSizeMaterialProofScope": "Agent accepted join/material direction; not actual96/48CSS evidence because SVG plot scaled to column width. Final current proof fixes plot width and verifies screen matrices at all5 viewports."
     }
   ]
 }

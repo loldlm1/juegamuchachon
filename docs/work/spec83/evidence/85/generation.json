@@ -1,0 +1,79 @@
+{
+  "tool": "native image_gen__imagegen",
+  "date": "2026-11-05",
+  "transparentBackground": true,
+  "noApiFallback": true,
+  "costModelQuotaReceipt": "not exposed by tool; not inferred",
+  "calls": [
+    {
+      "call": 1,
+      "promptRecord": "design/identity/PROVENANCE.md#1--focused-native-edit",
+      "inputs": [
+        {
+          "path": "design/identity/masters/culebreo-head-focused-v1.png",
+          "role": "edit target",
+          "sha256": "9c5df3eaa1b768ac4f5cfe379e2f319e1766593dadf74b236d0977ce3af8dda5"
+        },
+        {
+          "path": "design/identity/masters/culebreo-cover-master-v1.png",
+          "role": "approved material/identity reference only",
+          "sha256": "35ae94977cdcc557cf9fc52f9bd2c69a5371973f92799d2c540259eb22f85dd4"
+        }
+      ],
+      "output": "/home/loldlm/.codex/generated_images/01a1ae7d-441f-7983-b92e-2d4be4c152c6/exec-291ffc60-c8a0-4778-a618-ef950ee7a237.png",
+      "selected": false,
+      "reason": "Neck too low/narrow, rounded rear cut",
+      "outputSha256": "03cf24d8cf0acbf0b6de83dd12a273576df123e86909a646fcb018bf502b44fd"
+    },
+    {
+      "call": 2,
+      "promptRecord": "design/identity/PROVENANCE.md#2--focused-attachment-revision",
+      "inputs": [
+        {
+          "path": "/home/loldlm/.codex/generated_images/01a1ae7d-441f-7983-b92e-2d4be4c152c6/exec-291ffc60-c8a0-4778-a618-ef950ee7a237.png",
+          "role": "edit target from call1",
+          "sha256": "03cf24d8cf0acbf0b6de83dd12a273576df123e86909a646fcb018bf502b44fd"
+        }
+      ],
+      "output": "/home/loldlm/.codex/generated_images/01a1ae7d-441f-7983-b92e-2d4be4c152c6/exec-89392f69-4048-4ca2-adb0-14b496d79cb7.png",
+      "selected": true,
+      "projectCopy": "design/identity/masters/culebreo-head-focused-v2.png",
+      "outputSha256": "5a383be5d5bdf334a349c6187ea3bf77559bdc45501ea56c95044acf90f8750d"
+    },
+    {
+      "call": 3,
+      "promptRecord": "design/identity/PROVENANCE.md#3--alpha-only-follow-up",
+      "inputs": [
+        {
+          "path": "/home/loldlm/.codex/generated_images/01a1ae7d-441f-7983-b92e-2d4be4c152c6/exec-89392f69-4048-4ca2-adb0-14b496d79cb7.png",
+          "role": "edit target from call2",
+          "sha256": "5a383be5d5bdf334a349c6187ea3bf77559bdc45501ea56c95044acf90f8750d"
+        }
+      ],
+      "output": "/home/loldlm/.codex/generated_images/01a1ae7d-441f-7983-b92e-2d4be4c152c6/exec-595ade96-d85c-4664-9e97-e8df743e5aef.png",
+      "selected": false,
+      "reason": "Introduced vertical closing edge; selected call2 alpha/proof already clean",
+      "outputSha256": "e2bbc631d2d8aa1e4b1bf75015fa9c591f811acd3a1288436f4379cfa10ab4b4"
+    },
+    {
+      "call": 4,
+      "promptRecord": "design/identity/PROVENANCE.md#4--relaxed-matching-sibling",
+      "inputs": [
+        {
+          "path": "design/identity/masters/culebreo-head-relaxed-v1.png",
+          "role": "relaxed edit target",
+          "sha256": "d2669214a80b4500007f3bec23e1079fbef40b7cfd81e2bac41bfae9f4962852"
+        },
+        {
+          "path": "/home/loldlm/.codex/generated_images/01a1ae7d-441f-7983-b92e-2d4be4c152c6/exec-89392f69-4048-4ca2-adb0-14b496d79cb7.png",
+          "role": "selected focused neck/material/framing reference only",
+          "sha256": "5a383be5d5bdf334a349c6187ea3bf77559bdc45501ea56c95044acf90f8750d"
+        }
+      ],
+      "output": "/home/loldlm/.codex/generated_images/01a1ae7d-441f-7983-b92e-2d4be4c152c6/exec-133a1d4f-6c70-4639-8d5a-564fec2a3625.png",
+      "selected": true,
+      "projectCopy": "design/identity/masters/culebreo-head-relaxed-v2.png",
+      "outputSha256": "46bce4801d5e28dd9a7df81cd82fb3fbf2a7c1f38a16a58679db612e6d6db070"
+    }
+  ]
+}

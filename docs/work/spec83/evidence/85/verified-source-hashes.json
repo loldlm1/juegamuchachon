@@ -1,0 +1,65 @@
+{
+  "broadReplaySource": {
+    "design/identity/practice-art.js": "e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631",
+    "design/identity/practice.js": "8eab7395fea23ad8043182353812465654c4674dc9911051ae6fe93dee89aef3",
+    "design/identity/practice.html": "3aa103bb337633484979269c2f32be3c4af480d0b534a65a9bfa4d914d30f0d3",
+    "design/identity/culebreo-art-model.mjs": "d9d2453ab28fe6903da88966d84d4ded83a748fd4d0706d221c87e76d865d22c",
+    "design/identity/culebreo-kit.html": "463a2447181872dd50bcc0bbf98c4033399da2ebb8ce5587c7cb1bfe7ce27cc0",
+    "design/identity/culebreo-kit.js": "c4b79919413965837c940bbf14cb1e7a36c5022cd42944949af9d8399d31264b",
+    "design/identity/culebreo-kit.css": "d37718417cc256f63190c0e37478e10bcc2c8c0379b9369b808624c60c6950f4",
+    "design/identity/treatments/art.js": "a8072f5419130d3e9d90319240ee20556cecf1ca5f3fdd4f488309cd9ff3e0ab",
+    "design/identity/tools/measure-render-lab.mjs": "e66da4a6506ef5b6d1e58a6d55c2dd51227a9f53fa3dbd7787662aad247b7f47",
+    "design/identity/masters/culebreo-elements-v2.svg": "3febc3f160f391781eb66495617e2c6af87168811f2a544c3a124df75131e5b1",
+    "design/identity/exports/culebreo-elements-v2.svg": "3febc3f160f391781eb66495617e2c6af87168811f2a544c3a124df75131e5b1",
+    "design/identity/masters/culebreo-future-items-v1.svg": "25219d32b249f4f48384b185d62d6e6e16d9634742ef8c867357fe96237796d3",
+    "design/identity/exports/culebreo-future-items-v1.svg": "25219d32b249f4f48384b185d62d6e6e16d9634742ef8c867357fe96237796d3",
+    "design/identity/masters/culebreo-head-focused-v2.png": "5a383be5d5bdf334a349c6187ea3bf77559bdc45501ea56c95044acf90f8750d",
+    "design/identity/masters/culebreo-head-relaxed-v2.png": "46bce4801d5e28dd9a7df81cd82fb3fbf2a7c1f38a16a58679db612e6d6db070",
+    "design/identity/exports/culebreo-head-focused-v2.webp": "99d16e8aa688e4ced457490dea6b5d28702748d6b743fb6ebde2bdc0db104ad8",
+    "design/identity/exports/culebreo-head-relaxed-v2.webp": "54780ed252399429c5dceb818c261003d6c603e5ee982987e43c216285a52aff",
+    "design/identity/exports/culebreo-head-focused-v2-small.webp": "e64daf52aac5b9644570a751769b0e6b4e7d9eced4b425d256ab8701ff945e3f",
+    "design/identity/exports/culebreo-head-relaxed-v2-small.webp": "444cdd9e597560362b503dd024d55784016e9bd89efe2cb0c3d1da289d4deb1a",
+    "test/e2e/identity_culebreo85.spec.ts": "b80ee30a61c31c405c55b071da0475c2bf155fcb9b108d1aa37312bdd4f8df38",
+    "test/e2e/identity_render_lab.spec.ts": "e7017f6f550886d4029e1c7c26a01f836e8154deff7a907646e7ad8001af0074",
+    "test/benchmark/identity_culebreo_art.test.mjs": "5cd52967f818d381f09f7613b4d81f67c95a9798a94ec6af03892c6b1813b4a9"
+  },
+  "subsequentChanges": [
+    {
+      "path": "design/identity/culebreo-kit.css",
+      "sha256": "f606ac1c00e9db8267bfc23bd8f7227a3691f091a4d314ee897d0b8092ff9d59",
+      "verification": "Final own8-check replay after proof-only CSS correction"
+    },
+    {
+      "path": "test/e2e/identity_culebreo85.spec.ts",
+      "sha256": "e8e7b589423d2151315137456668a026e2acc2c3bb1cecf4d5345290e81d42c5",
+      "verification": "Final own8-check replay after proof-only CSS correction"
+    }
+  ],
+  "finalSource": {
+    "design/identity/practice-art.js": "e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631",
+    "design/identity/practice.js": "8eab7395fea23ad8043182353812465654c4674dc9911051ae6fe93dee89aef3",
+    "design/identity/practice.html": "3aa103bb337633484979269c2f32be3c4af480d0b534a65a9bfa4d914d30f0d3",
+    "design/identity/culebreo-art-model.mjs": "d9d2453ab28fe6903da88966d84d4ded83a748fd4d0706d221c87e76d865d22c",
+    "design/identity/culebreo-kit.html": "463a2447181872dd50bcc0bbf98c4033399da2ebb8ce5587c7cb1bfe7ce27cc0",
+    "design/identity/culebreo-kit.js": "c4b79919413965837c940bbf14cb1e7a36c5022cd42944949af9d8399d31264b",
+    "design/identity/culebreo-kit.css": "f606ac1c00e9db8267bfc23bd8f7227a3691f091a4d314ee897d0b8092ff9d59",
+    "design/identity/treatments/art.js": "a8072f5419130d3e9d90319240ee20556cecf1ca5f3fdd4f488309cd9ff3e0ab",
+    "design/identity/tools/measure-render-lab.mjs": "e66da4a6506ef5b6d1e58a6d55c2dd51227a9f53fa3dbd7787662aad247b7f47",
+    "design/identity/masters/culebreo-elements-v2.svg": "3febc3f160f391781eb66495617e2c6af87168811f2a544c3a124df75131e5b1",
+    "design/identity/exports/culebreo-elements-v2.svg": "3febc3f160f391781eb66495617e2c6af87168811f2a544c3a124df75131e5b1",
+    "design/identity/masters/culebreo-future-items-v1.svg": "25219d32b249f4f48384b185d62d6e6e16d9634742ef8c867357fe96237796d3",
+    "design/identity/exports/culebreo-future-items-v1.svg": "25219d32b249f4f48384b185d62d6e6e16d9634742ef8c867357fe96237796d3",
+    "design/identity/masters/culebreo-head-focused-v2.png": "5a383be5d5bdf334a349c6187ea3bf77559bdc45501ea56c95044acf90f8750d",
+    "design/identity/masters/culebreo-head-relaxed-v2.png": "46bce4801d5e28dd9a7df81cd82fb3fbf2a7c1f38a16a58679db612e6d6db070",
+    "design/identity/exports/culebreo-head-focused-v2.webp": "99d16e8aa688e4ced457490dea6b5d28702748d6b743fb6ebde2bdc0db104ad8",
+    "design/identity/exports/culebreo-head-relaxed-v2.webp": "54780ed252399429c5dceb818c261003d6c603e5ee982987e43c216285a52aff",
+    "design/identity/exports/culebreo-head-focused-v2-small.webp": "e64daf52aac5b9644570a751769b0e6b4e7d9eced4b425d256ab8701ff945e3f",
+    "design/identity/exports/culebreo-head-relaxed-v2-small.webp": "444cdd9e597560362b503dd024d55784016e9bd89efe2cb0c3d1da289d4deb1a",
+    "test/e2e/identity_culebreo85.spec.ts": "e8e7b589423d2151315137456668a026e2acc2c3bb1cecf4d5345290e81d42c5",
+    "test/e2e/identity_render_lab.spec.ts": "e7017f6f550886d4029e1c7c26a01f836e8154deff7a907646e7ad8001af0074",
+    "test/benchmark/identity_culebreo_art.test.mjs": "5cd52967f818d381f09f7613b4d81f67c95a9798a94ec6af03892c6b1813b4a9"
+  },
+  "broadReplayIntegration": "185bb084c3b5b4baec6e8b6b5b97257ece49b74f",
+  "mergedIntegration": "651372c7ebc120718ee98a85401663697ef691e2",
+  "mergeValidation": "651372c adds independently reviewed92 ranking/results and shared docs; all22 owned85 source/asset/test hashes match verified sources except the explicitly listed proofCSS/test correction covered by own8 replay. Shared append conflicts preserve85+92 sections; no85 runtime mutation."
+}
