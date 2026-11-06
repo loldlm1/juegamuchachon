@@ -168,7 +168,7 @@ For new raster art, first discover the host's installed supported tools and nati
 
 ## Design 0.2.0 selected direction
 
-The owner selected **A · Ilustración viva** at PR #96/head `7f1cc5b`, containing source `803aebe`. The [single selected shell/art seed](treatments/) and [source/integration notes](treatments/README.md) replace the temporary comparison. [Selection evidence](../../docs/work/spec83/selection-84.md) records the exact revision, requested #85 neck/halo refinement and historical source links. B's implementation/assets are retired; old B links explain the retirement and show A. The original two-candidate packet/images remain historical evidence. Existing 0.1.0 asset approvals, physical/art-performance gaps and final package acceptance retain their scope.
+The owner selected **A · Ilustración viva** at PR #96/head `7f1cc5b`, containing source `803aebe`. The [main catalog](index.html) now applies the selected shell and shared animated scene; the [old seed route](treatments/) redirects there. [Preview handoff](catalog-preview.md) and [historical seed notes](treatments/README.md) preserve exact source/evidence links. [Selection evidence](../../docs/work/spec83/selection-84.md) records the exact revision, requested #85 neck/halo refinement and historical source links. B's implementation/assets are retired; old B links explain the retirement and show A. The original two-candidate packet/images remain historical evidence. Existing 0.1.0 asset approvals, physical/art-performance gaps and final package acceptance retain their scope.
 
 ## #92 — complete ranking and reusable data/presentation seam
 
@@ -197,3 +197,10 @@ node --test --experimental-test-coverage --test-coverage-include='**/culebreo-ar
 ```
 
 This remains a bounded local design specimen, with no application/worker/dependency/game/financial/release change and no physical or art-performance acceptance. Native input roles/prompts/measurements/export recipes remain in [provenance](PROVENANCE.md#ticket-85-straight-neck-siblings-and-current-kit).
+
+
+## #86 — current catalog and shared local preview
+
+Open [index.html](index.html) or `#culebreo`. The selected A composition puts direct room/practice decisions first and moves one native SVG scene into expanded information. **Vista previa de juego** distinguishes the original local illustration from live players. Pause, static choice, reduced-motion default, hidden/offscreen suspension, preparation/draw failure fallback/retry and disposal are documented in [catalog-preview.md](catalog-preview.md), including APIs, exact workload, inspected application support/deltas and later frontend/measurement checks. No server/game/worker/audio/API integration or performance claim is introduced.
+
+Native model check: `node --test --experimental-test-coverage --test-coverage-include='**/catalog-preview-model.mjs' --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 test/benchmark/identity_catalog_preview.test.mjs`. Browser checks reuse `IDENTITY_REVIEW=1 BASE_URL=<loopback server> npm run test:e2e -- test/e2e/identity_catalog86.spec.ts test/e2e/identity_catalog.spec.ts test/e2e/identity_future_catalog.spec.ts test/e2e/identity_handoff.spec.ts test/e2e/identity_treatments.spec.ts --project=chromium --timeout=60000`; use `IDENTITY_PREVIEW_EVIDENCE_DIR` for temporary captures. Serialize all browser work with the project lock before starting an owned finite server; no dependency installation is needed. [Actual evidence](../../docs/work/spec83/issue-86.md) separates native coverage/browser checks and pending physical/measurement acceptance.

@@ -1,8 +1,12 @@
+import { createCatalogPreview } from './catalog-preview.js';
 const byId = id => document.getElementById(id);
 const accountChoice = byId('account-state');
 const catalogChoice = byId('catalog-state');
 const longChoice = byId('long-content');
 const dialog = byId('local-dialog');
+const preview = createCatalogPreview(byId('catalog-preview'));
+let dialogTrigger;
+
 
 function showDialog(title, copy, returnToGame = false) {
   byId('practice-sample')?.remove();
@@ -11,6 +15,7 @@ function showDialog(title, copy, returnToGame = false) {
   byId('dialog-title').textContent = title;
   byId('dialog-copy').textContent = copy;
   byId('dialog-close').textContent = returnToGame ? 'Volver al juego' : 'Cerrar';
+  dialogTrigger = document.activeElement;
   dialog.showModal();
   byId('dialog-title').focus();
 }
@@ -101,11 +106,11 @@ function renderAccount() {
   byId('account-button').setAttribute('aria-label', signedOut ? 'Entrar' : `Perfil de ${name}`);
   byId('account-notice').hidden = accountChoice.value !== 'unverified';
   byId('welcome-copy').textContent = longChoice.checked
-    ? 'Una partidita para estirar los reflejos, compartir con la gente y disfrutar el rato, aunque tu nombre de jugador sea larguísimo.'
-    : 'Una partidita, un buen reto y ganas de pasarla bien.';
+    ? 'Encuentra tu espacio en la arena, practica a tu ritmo y revisa las condiciones antes de elegir una sala para competir.'
+    : 'Entra a la arena. Encuentra tu espacio.';
   byId('game-description').textContent = longChoice.checked
-    ? 'Muévete con maña, recoge comida y encuentra tu espacio entre las serpientes de la arena. Si es tu primera vuelta, entra a Práctica y ve agarrándole el truco con calma.'
-    : 'Muévete con maña, recoge comida y encuentra tu espacio en la arena.';
+    ? 'Recoge comida, encuentra tu espacio entre cuerpos cada vez más largos y decide cuándo usar el impulso. Si es tu primera vuelta, practica a tu ritmo.'
+    : 'Recoge comida, encuentra tu espacio y decide cuándo usar el impulso.';
 }
 
 const messages = {
@@ -119,6 +124,7 @@ function renderCatalog() {
   const message = messages[state];
   byId('games-grid').hidden = Boolean(message);
   byId('catalog-message').hidden = !message;
+  syncPreview();
   if (message) {
     ['message-title', 'message-copy', 'catalog-recovery', 'message-icon'].forEach((id, index) => {
       byId(id).textContent = message[index];
@@ -126,7 +132,7 @@ function renderCatalog() {
   }
   const unavailable = state === 'unavailable';
   document.querySelectorAll('[data-action="practice"], [data-action="rooms"]').forEach(button => { button.disabled = unavailable; });
-  byId('availability-text').textContent = unavailable ? 'No disponible por ahora' : 'Para jugar';
+  byId('availability-text').textContent = unavailable ? 'No disponible por ahora' : 'Disponible';
   byId('detail-unavailable').hidden = !unavailable;
   byId('catalog-feedback').hidden = !['partial', 'success', 'unavailable'].includes(state);
   byId('catalog-feedback').textContent = state === 'partial'
@@ -169,12 +175,19 @@ function renderFutureConcept() {
   return concept;
 }
 
+function syncPreview() {
+  const detail = location.hash === '#culebreo';
+  const future = Object.hasOwn(futureConcepts, location.hash.slice(1));
+  preview.move(future || (!detail && messages[catalogChoice.value]) ? null : byId(detail ? 'detail-preview-slot' : 'catalog-preview-slot'));
+}
+
 function showView() {
   const detail = location.hash === '#culebreo';
   const future = renderFutureConcept();
   byId('catalog-view').hidden = detail || Boolean(future);
   byId('game-view').hidden = !detail;
   byId('future-view').hidden = !future;
+  syncPreview();
   document.title = detail ? 'Culebreo · Juegamuchachón' : future ? `${future.title} · Juegamuchachón` : 'Juegamuchachón · Juegos';
   (detail ? byId('detail-title') : future ? byId('future-detail-title') : byId('main')).focus({ preventScroll: !future });
 }
@@ -193,6 +206,7 @@ byId('catalog-recovery').addEventListener('click', () => {
   byId('view-game').focus();
 });
 byId('dialog-close').addEventListener('click', () => dialog.close());
+dialog.addEventListener('close', () => dialogTrigger?.focus());
 accountChoice.addEventListener('change', renderAccount);
 catalogChoice.addEventListener('change', renderCatalog);
 catalogChoice.addEventListener('change', renderFutureConcept);
@@ -209,6 +223,7 @@ document.querySelectorAll('[data-action]').forEach(button => {
     if (action === 'ranking') location.href = './ranking.html';
   });
 });
+byId('retired-treatment-notice').hidden = new URLSearchParams(location.search).get('treatment') !== 'clean';
 renderAccount();
 renderCatalog();
 // Keep the skip link first in the initial keyboard order.

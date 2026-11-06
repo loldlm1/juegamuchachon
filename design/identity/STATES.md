@@ -189,7 +189,7 @@ The reviewer index connects all six journeys and account/chapita/ranking masters
 
 ## Ticket #84 — selected treatment seed
 
-[treatments/](treatments/) now presents selected A · Ilustración viva with catalog/info navigation, signed-out/unverified/confirmed fixtures, normal/Impulso/protected-return art, long name and optional visual-anchor/head-size proof. Its existing gate destinations and natural/valued-collision-food meanings are preserved. Protection hides boost trails; selectors remain reviewer fixtures, never game controls. `treatment=clean` shows A with an explicit B-retirement notice. Unknown/missing treatment values show A without that notice. No storage, worker, game socket, account or financial operation occurs.
+The [historical selected seed](https://github.com/loldlm1/juegamuchachon/tree/cb4f2df57a242ba0d8d31c2623e8958b8cfd4779/design/identity/treatments) presented selected A with catalog/info navigation, access fixtures and art proofs. Its current route now opens the maintained main catalog; joined art/effect/anchor checks live in the kit and Práctica. Its existing gate destinations and natural/valued-collision-food meanings are preserved. Protection hides boost trails; those selectors were reviewer fixtures, never game controls. `treatment=clean` shows A with an explicit B-retirement notice. Unknown/missing treatment values show A without that notice. No storage, worker, game socket, account or financial operation occurs.
 
 The owner selected the actual direction at PR #96/head `7f1cc5b`, source `803aebe`; [selection evidence](../../docs/work/spec83/selection-84.md) and the [source record](treatments/README.md) preserve exact scope, original comparison and inherited physical/performance gaps. Requested neck/halo refinement belongs to #85; expanded families and the complete design 0.2.0 package retain their separate acceptance status.
 
@@ -231,3 +231,10 @@ Owned by #85; current source [kit contract](culebreo-kit.md), [practice](practic
 | Future concept sheet | Original SVG magnet/bolt/crown/possible cosmetic; explicitly unavailable and independent from current effects. |
 
 Agent review under delegated owner direction accepts the revised artwork direction. Physical target, real runtime geometry/input/authentication and matched-art performance remain separate unperformed evidence.
+
+
+## #86 — one local catalog/detail preview
+
+The maintained main catalog and expanded Culebreo view move the same figure; future or unavailable-content views suspend drawing. Current states are preparing (approved cover/actions), running, explicit paused, static choice/reduced motion, temporary suspended, drawing/preparation error with fallback/retry, and disposed. [The lifecycle table](catalog-preview.md#one-scene-and-lifecycle) is canonical. Pause survives navigation/visibility changes; reduced motion defaults static; error recovery preserves all room/practice/info actions and deliberate choices. No audio, workers, live feed, input, scores, funds or participation are created. Resize/orientation and repeated history entry release prior drawing/observation. Existing signed-out/unverified/confirmed and catalog state fixtures remain available; their selectors never establish authentication.
+
+Static future concepts, chapitas, account, results and ranking remain truthful existing local destinations. `#detail-ranking` supplies the selected-game ranking link for #95's completed #92 embedding. Existing account gates and conditions-before-reservation remain unchanged.

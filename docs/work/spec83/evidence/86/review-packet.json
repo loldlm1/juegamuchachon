@@ -1,0 +1,114 @@
+{
+  "ticket": 86,
+  "originalReviewBaseline": "7397594a8fcfbec40fad067218653678ead8c799",
+  "integrationBase": "cb4f2df57a242ba0d8d31c2623e8958b8cfd4779",
+  "reviewStatus": "agent-reviewed-under-owner-delegation",
+  "reviewScope": "Catalog/detail/cover fallback composition accepted by coordinator after actual desktop/portrait/detail/fallback inspection; final error label correction independently rechecked by worker. No direct owner approval, performance or physical target claim.",
+  "environment": {
+    "node": "24.16.0",
+    "npm": "11.13.0",
+    "playwright": "1.64.1",
+    "chromium": "156.0.8078.4",
+    "mode": "Chromium headless shell, local standalone HTTP4195, serialized lock; finite owned server stopped"
+  },
+  "sources": [
+    {
+      "path": "design/identity/index.html",
+      "bytes": 12175,
+      "sha256": "d542ca0ad4fbf0ddfdfe4c7de9caf9febcbf906f3b0691f4c69cc3bcabe5bbe2"
+    },
+    {
+      "path": "design/identity/catalog.js",
+      "bytes": 11827,
+      "sha256": "83a7e6aa1b3a138409d1a6c24b74dc92711688b183972feaf416831ef05af9fe"
+    },
+    {
+      "path": "design/identity/catalog-preview.js",
+      "bytes": 5886,
+      "sha256": "884041efe53a8d583bd530421582af0c99f0bcec57853529362bcf6657873ac3"
+    },
+    {
+      "path": "design/identity/catalog-preview-model.mjs",
+      "bytes": 599,
+      "sha256": "4a956fa0f419db9951bc418041f08a7c3209ec3e113ef9b3697fcee76872f7f9"
+    },
+    {
+      "path": "design/identity/styles.css",
+      "bytes": 16647,
+      "sha256": "95de3ad3fdb0b1dc372e80f91c1c2eab8850ea19f149b7a782ce9a1bed7031ad"
+    },
+    {
+      "path": "design/identity/practice-art.js",
+      "bytes": 5858,
+      "sha256": "e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631"
+    },
+    {
+      "path": "design/identity/culebreo-art-model.mjs",
+      "bytes": 1942,
+      "sha256": "d9d2453ab28fe6903da88966d84d4ded83a748fd4d0706d221c87e76d865d22c"
+    },
+    {
+      "path": "design/identity/assets.json",
+      "bytes": 49295,
+      "sha256": "8e1c37726c1f10037914893ee706df2fe853ca0648a394e7229eaacde94d0e70"
+    },
+    {
+      "path": "design/identity/catalog-preview.md",
+      "bytes": 11196,
+      "sha256": "c2babc5c7c09a771ea4ee4cf7ba82caaeb8c2ab0ae88486e5b68deb25fb83d11"
+    },
+    {
+      "path": "test/e2e/identity_catalog86.spec.ts",
+      "bytes": 13285,
+      "sha256": "0524b5ec5741ecf4537366075984f206032c9b83fb0c05c2a818081dc81443d2"
+    },
+    {
+      "path": "test/benchmark/identity_catalog_preview.test.mjs",
+      "bytes": 1535,
+      "sha256": "9150b0b18a9ef7b2b44c3b21f772da0489f9ba690192c66c17a481c380425660"
+    }
+  ],
+  "proofs": [
+    {
+      "path": "docs/work/spec83/evidence/86/catalog-390x844.png",
+      "bytes": 351545,
+      "sha256": "cd94ea4a87ab7579a0125f42a8b38f725897c7b5c69234f1d2f155742c002195"
+    },
+    {
+      "path": "docs/work/spec83/evidence/86/catalog-feature-1280.png",
+      "bytes": 73198,
+      "sha256": "b99f284a023bda1b0c3117caa344ee97c1db271d6cd51cac7c756a92e1386148"
+    },
+    {
+      "path": "docs/work/spec83/evidence/86/detail-390x844.png",
+      "bytes": 129327,
+      "sha256": "7fb83547a2164de0e5abfcc160705cb719010ce843d732702bb811bd43adb003"
+    },
+    {
+      "path": "docs/work/spec83/evidence/86/fallback-feature-1280.png",
+      "bytes": 263854,
+      "sha256": "15504c320baf9a354df49d35966c496a5db8882fd751dce801d60086b1385512"
+    }
+  ],
+  "rawEvidence": "/tmp/jm-spec83-86 (not packaged)",
+  "coverage": {
+    "nativePreviewPolicy": {
+      "tests": 3,
+      "lines": 100,
+      "branches": 100,
+      "functions": 100
+    },
+    "browserCatalogV8Ranges": {
+      "covered": 86,
+      "total": 99,
+      "percent": 86.86868686868688,
+      "notEquivalentTo": "line/byte coverage or new controller coverage"
+    }
+  },
+  "currentAssets": {
+    "count": 53,
+    "inheritedRecordsUnchanged": 52,
+    "retiredAdapter": "treatments/art.js; explicit exact-revision metadata retained",
+    "addedComposition": "catalog-preview.js"
+  }
+}
