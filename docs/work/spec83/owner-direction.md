@@ -1,0 +1,11 @@
+# Owner direction after the representative comparison
+
+The owner selected **A · Ilustración viva** after reviewing the actual candidate in PR #96 at presented head `7f1cc5b75bf555fc58d54cca52ac7f0bc4a564c3` (artwork/source checkpoint `803aebe0fe77572f950604b8a9a08fa4c522576e`). They said they “really liked this approach” and instructed selection of that design type.
+
+They also supplied [marked visual feedback](evidence/owner-feedback/head-body-seam.png): both snake heads look disconnected from their bodies and the glow makes the join feel like a separate pasted asset. Fix the head/neck/body transition, local materials and halo as part of the selected Culebreo art expansion, preserving the game's saved contact geometry, head/body anchors and state meaning. This is approval of the direction with a concrete refinement request, not acceptance of that visible defect.
+
+The owner additionally instructed: “feel free to choose your recommended design so you can continue to finish all story tickets without stop for me please”. This explicitly delegates subsequent routine design choices and artwork/family/package review decisions to the coordinator. The earlier mandatory human artwork-selection waits are superseded for this execution; use revision-linked agent visual review and actual verification, identifying it as review under owner delegation rather than claiming the owner viewed unseen images.
+
+Continue all approved tickets on the same integration branch and PR. Record the selected reusable seed and retire the rejected candidate safely under #84; improve the head/body join under #85 and propagate the selected art through later slices. Keep the originally accepted testing seam and preserved platform/game/financial boundaries. Physical/device/performance evidence must still be measured or marked pending; delegation is no substitute for evidence.
+
+Routine scoped commits, local integration, task pushes, issue progress and PR updates retain the existing hybrid authorization. Final target-branch merge, release, deployment, application integration and unrelated product/mechanic/payment changes remain outside that grant. Do not stop for routine design confirmations and do not infer permission for a separately restricted final action.
