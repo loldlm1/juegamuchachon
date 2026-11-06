@@ -1,0 +1,318 @@
+{
+  "schema": "jm-culebreo-resource-extension-budget-v1",
+  "status": "Coordinator reviewed and prospectively frozen before any candidate comparison; this is not ticket107 acceptance.",
+  "original_product": "e3fbde0dcb579cf3cadfff2155c006240542526c",
+  "helper_checkout": "68a2d3708beb3c810e5d93c6da80536b8a18254e",
+  "source_report": {
+    "sha256": "60179088e16293c53567f62b92434dec589924b913dae522d8a75c6e23550810",
+    "bytes": 963085,
+    "private_path": "/home/loldlm/.local/state/juegamuchachon/spec97-issue107/original-growth-07/report.json"
+  },
+  "profile": "resource-growth-v6; two admitted rendered ordinary mouse players; guarded progress-aware collector and ordinary unguarded coiling peer; no boost/state/time/food overrides",
+  "environment": {
+    "os": "7.2.15-76070215-generic",
+    "node": "v24.16.0",
+    "logical_cpus": 4,
+    "cpu_model": "AMD A8-3850 APU with Radeon(tm) HD Graphics",
+    "memory_bytes": 7263068160,
+    "erl_schedulers": "+S 4:4",
+    "endpoint": "http://127.0.0.1:4498",
+    "database": "juegamuchachon_e2e_spec97_i98_long107",
+    "headless": true,
+    "browser_display": {
+      "mode": "owned-browser-child-display-isolation-v1",
+      "parent_display_present": true,
+      "parent_wayland_display_present": false,
+      "child_display_present": false,
+      "child_wayland_display_present": false
+    },
+    "browser": "156.0.8078.4"
+  },
+  "measurement_helper_sha256": {
+    "culebreo-local.mjs": "e969262f07ec4f37a51a590b3c068c5063bef5d8298ee78c1b91dbce95f66235",
+    "culebreo-local.sh": "bc81ef31e2b26012b2114f175ac28e777f042d6edb810c731309a71870e3098e",
+    "culebreo-replay-policy.mjs": "11486c977f2d2b66f147fbb86246a939f7372e63cd12ec7ff5ace4ce64a438f5",
+    "culebreo-wallet-facts.mjs": "63a84e1ba29097a13e7e36f965df2df3265be4bb82d2cc53b679747387d7dce0",
+    "culebreo-growth.mjs": "afcbb107f57a90fe723a90672103c4320dcef8c7e70a51f58d4271b59e3713f5",
+    "culebreo-death-trace.mjs": "1c6d56bbe204a95bb56ee12d9cd9fb705e789d03541c4bc6edba6f542b9708f9",
+    "culebreo-growth-verify.exs": "e9126dc7e1c4cfc5e0ebae683695a533a70c43c472c7f780cff257f73c08babc",
+    "culebreo-local-scenes.mjs": "7bd905b69e120b4aa595135920f23dc5bdbad15f62392923f2761973080a7351",
+    "culebreo-local-observer.mjs": "9375366bbcd5b32baefc78dee7945fd603c3dcff73ecabb4066ebc2405c7b02f",
+    "snake-source.mjs": "b8de93353e4a177c51161fca77ae567a4e6023b0063210ce0f26c73fc3a9ec11",
+    "snake-observer.mjs": "7c2ad801e8787538d14787b49f25d7ba6ad962fe35fbe9d38b34b6f9aec293c5",
+    "snake-protocol.mjs": "0b809ed855c866a0d83ab5917ea16481fd070f7aead2cf26071db486e5aac159",
+    "snake-visible.mjs": "87c3279b0e9926c8372502de6e22982e784c20544d41052515687871ee398da8",
+    "snake-probe-plan.mjs": "5f5ad7d8d2bbb9dfc6a8f8c7f8924b72e6bc5477d38864ec0524e4909e7301e7",
+    "../acceptance/browser-failure-diagnostics.mjs": "99628f6a09946945674aa0314a2ac40337d2a29036ae446f59a0b75a8b072381",
+    "../acceptance/snake-attach-diagnostics.mjs": "d71eda4d220058079c85cb86945b7d8e34da41c535b1eb991211e634ec8f1b2f"
+  },
+  "actual_wall_s": 301.69,
+  "saved_duration_ms": 300000,
+  "collector": {
+    "active": true,
+    "server_process_age_upper_ms": 9945,
+    "remaining_lower_bound_ms": 590055,
+    "required_remaining_ms": 400000,
+    "provenance": "collector starts after the recorded owned server process; same-host wall timestamps supply a conservative remaining bound"
+  },
+  "active_after": true,
+  "coverage": [
+    {
+      "bands": {
+        "small": 0,
+        "medium": 34,
+        "long": 250
+      },
+      "food": {
+        "min": 37,
+        "max": 40
+      },
+      "body_points_per_player": {
+        "min": 12,
+        "max": 121
+      },
+      "total_body_points": {
+        "min": 24,
+        "max": 145
+      },
+      "arrival_age": {
+        "min": 1.8000000002793968,
+        "max": 166.89999999990687
+      },
+      "camera": {
+        "min": 0,
+        "max": 20.64144089948994
+      },
+      "long48_samples": 222,
+      "upper119_samples": 8,
+      "max_own_points": 121,
+      "max_own_arc": 536.0007230037642,
+      "sparse": 177,
+      "crowded": 0,
+      "strict_joint_48_coordinates_208_arc_samples": 220,
+      "strict_joint_119_coordinates_528_arc_samples": 6
+    },
+    {
+      "bands": {
+        "small": 0,
+        "medium": 284,
+        "long": 0
+      },
+      "food": {
+        "min": 37,
+        "max": 40
+      },
+      "body_points_per_player": {
+        "min": 12,
+        "max": 121
+      },
+      "total_body_points": {
+        "min": 24,
+        "max": 145
+      },
+      "arrival_age": {
+        "min": 1.8999999999068677,
+        "max": 201.6999999997206
+      },
+      "camera": {
+        "min": 0,
+        "max": 20.646325131888936
+      },
+      "long48_samples": 0,
+      "upper119_samples": 0,
+      "max_own_points": 24,
+      "max_own_arc": 100.00119400456421,
+      "sparse": 174,
+      "crowded": 0,
+      "strict_joint_48_coordinates_208_arc_samples": 0,
+      "strict_joint_119_coordinates_528_arc_samples": 0
+    }
+  ],
+  "peer_observed_region": {
+    "sample_basis": "one-second submitted public scenes; one observed life,0deaths/relocations; whole-run and per-life bounds identical",
+    "x_min": -76.213,
+    "x_max": 121.114,
+    "y_min": -183.087,
+    "y_max": 25.438,
+    "arena_radius_range": [
+      6.861800492582104,
+      187.55102384417953
+    ],
+    "observed_turn_radius_range": [
+      30,
+      36.5
+    ],
+    "body_coordinates_range": [
+      12,
+      24
+    ],
+    "sent_or_observed_boosts": 0,
+    "guard_not_evaluated_requests": 1192,
+    "safety_guarantee": false
+  },
+  "metric_policy": "same98formula:10%Canvas CPU/step/heartbeat/event-send/memory/age/camera; no mean cadence/ACK/full-update/handler regression; p95 may not rise bucket; queue mean may not regress under the coordinator-corrected98annotation. Worst renderer. Mean ceilings round upward≤0.001ms; max age/camera to next unit. All25runtimeintervals reconstruct differences of bins/count and count*mean; cumulative max never subtracted.",
+  "limits": {
+    "canvas_cpu": {
+      "mean_ms": 0.55,
+      "p95_upper_ms": 2,
+      "source": "clients[*].histograms.draw_cpu; worst renderer"
+    },
+    "draw_interval": {
+      "mean_ms": 30.044,
+      "p95_upper_ms": 100,
+      "source": "clients[*].histograms.draw_interval; worst renderer"
+    },
+    "event_to_send": {
+      "mean_ms": 3.108,
+      "source": "clients[*].histograms.event_to_send; worst renderer"
+    },
+    "ack_rtt": {
+      "mean_ms": 23.544,
+      "p95_upper_ms": 50,
+      "source": "clients[*].histograms.matched_ack_rtt; worst renderer"
+    },
+    "control_to_ack": {
+      "mean_ms": 26.256,
+      "p95_upper_ms": 100,
+      "source": "clients[*].histograms.control_event_to_matching_ack; worst renderer"
+    },
+    "heartbeat_rtt": {
+      "mean_ms": 22.205,
+      "p95_upper_ms": 50,
+      "source": "competition/secondary_measurements.histograms.heartbeat_rtt; worst renderer"
+    },
+    "arrival_to_draw_age": {
+      "max_ms": 222,
+      "source": "competition/secondary_measurements.scenes.draw_snapshot_arrival_age_ms.max"
+    },
+    "camera_offset": {
+      "max_world": 23,
+      "source": "competition/secondary_measurements.scenes.camera_offset_world.max"
+    },
+    "full_update": {
+      "mean_ms": 1.504,
+      "p95_upper_ms": 10.0,
+      "source": "interval metrics.histograms.update_running_us"
+    },
+    "step": {
+      "mean_ms": 0.328,
+      "p95_upper_ms": 1.0,
+      "source": "interval metrics.histograms.step_us"
+    },
+    "channel_handler": {
+      "mean_ms": 14.091,
+      "p95_upper_ms": 50.0,
+      "source": "interval metrics.histograms.channel_delivery_us; handler, not queue"
+    },
+    "channel_queue": {
+      "mean_ms": 1.274,
+      "p95_upper_ms": 10.0,
+      "source": "interval metrics.histograms.channel_queue_us"
+    },
+    "vm_memory": {
+      "max_bytes": 107567082,
+      "source": "metrics_after.histograms.vm_memory_bytes.max; whole collector max never subtracted"
+    },
+    "overruns": {
+      "max_per_300s": 1,
+      "source": "retain existing fixed98N2 ceiling; original07observed0"
+    },
+    "snapshot_skips": {
+      "max": 0
+    },
+    "invalid_timeouts_native_pg_page_console_http_errors": {
+      "max": 0
+    }
+  },
+  "all_fixed98_profiles_and_queue_caps": "unchanged issue-98.md; this additional profile cannot replace N12/300s,regionalN2/300s,Práctica60s or N12 two qualified visible boost samples",
+  "transport_rejections": {
+    "main": 1,
+    "peer": 0,
+    "main_sent": 1235,
+    "main_acked": 1234,
+    "last_successful_sequence": 1234,
+    "last_ack_browser_ms": 299575.99999999977,
+    "terminal_observed_browser_ms": 299852.69999999995,
+    "interpretation": "only final sequence unacknowledged/rejected; timing is consistent with finite-terminal race, but exact rejected reason was not retained. Counts are not suppressed or relabeled.",
+    "required_followup": "independent coordinator review of this attribution; future candidate rejections retained/explained"
+  },
+  "financial": {
+    "gross_minor": 20000,
+    "house_minor": 3000,
+    "pool_minor": 17000,
+    "commits": 2,
+    "settlements": 2,
+    "pot_minor": 0,
+    "reserved_minor": 0,
+    "incoming_minor": 0,
+    "players": [
+      {
+        "prize_minor": 12000,
+        "net_minor": 2000,
+        "available_minor": 12000
+      },
+      {
+        "prize_minor": 5000,
+        "net_minor": -5000,
+        "available_minor": 5000
+      }
+    ],
+    "outcome": {
+      "elapsed_ms": 300000,
+      "players": [
+        {
+          "score": 122,
+          "rank": 1
+        },
+        {
+          "score": 13,
+          "rank": 2
+        }
+      ]
+    }
+  },
+  "errors": {
+    "page": 0,
+    "console": 0,
+    "failed_requests": 10,
+    "http": 0
+  },
+  "browser_unexpected": {
+    "page_errors": 0,
+    "console_errors": 0,
+    "failed_requests": 0,
+    "http_errors": 0
+  },
+  "candidate_results": null,
+  "review_corrections": [
+    "Before any candidate: distinct queue cap tightened1.402→1.274ms to obey current root no-regression annotation; no prior metric ceiling is relaxed.",
+    "Coordinates-only counts222/8 are distinct from strictjoint coordinate/arc counts220/6."
+  ],
+  "observed_original_resource_bounds": {
+    "players": 2,
+    "food": 40,
+    "coordinates_per_player": 121,
+    "total_coordinates": 145,
+    "observed_own_arc_world": 536.0007230037642,
+    "required_meaningful_envelope": "48–119coordinates /208–528world arc reached; largest sampled body121/536.000723; no capacity extrapolation"
+  },
+  "comparison_method": {
+    "fixed_controlled_scope": "Same frozen adaptive controllers and roles; two admitted rendered players;300real gameplay seconds;1280x1000/DPR1; unchanged natural/collision-food rules and saved offer amounts. The saved turning profile is an explicit controller input.",
+    "required_common_coverage": "meaningful48–119coordinates/208–528world arc must be observed, alongside fixed98profile sample requirements",
+    "whole_candidate_interval": "every metric uses ALL observations over the complete candidate300seconds; retain actual input offers/ACKs/minima/maxima/tails and whole-collector maxima; never filter observations above original body/food counts",
+    "output_comparability": "original121coordinates/536arc/food40/total145 are OBSERVED outputs, not new game capacity limits or automatic exclusion thresholds. Mechanics-dependent output differences under the same controlled scope require explicit attribution/comparability assessment while all numerical budgets remain fixed. Larger controlled input scope needs a new original baseline.",
+    "no_waiver": "no extra headroom, threshold relaxation, sample filtering or capacity/optimality claim",
+    "transport_timing": "Driver offers nominally every200ms. Native transport has a100ms minimum flush plus RAF/inFlight scheduling. Collector prior-target250ms plus observed-arrival-age and600ms prediction are explicit model assumptions, not delivery guarantees; the ordinary coiling peer does not evaluate that guard.",
+    "observer_compatibility": "Preserve existing control timing, metric arithmetic, complete samples and source provenance. Bounded rejection-reason diagnostics may be added as an explicitly reviewed compatible observer revision; record both source hashes and test the original/current protocol paths. Never retroactively assign a reason to original07."
+  },
+  "coordinator_review": {
+    "proposal_commit": "fee756accaf90418777696c058ebf4e8520d61e1",
+    "original_product": "e3fbde0dcb579cf3cadfff2155c006240542526c",
+    "independent_audit_sha256": "7ea38e4345c2dc8c1a0586e6d719e68f898011365c8522a03865e679ab9c447a",
+    "verified": "Raw report hash/size, all16 frozen helper hashes, exact original product,25 interval histograms, source units, worst-renderer formulas, collector lifetime, viewport/backing/DPR, strict joint coverage, zero boosts/deaths and exact finances.",
+    "limits_sha256": "0d1f418ed9c2635c7a6bb1611fd444454a0d0e51aebcbfb37bbf27471f853c18",
+    "fixed98_preservation": "All original N12/regionalN2/Práctica/visible-response/overrun/skip/error ceilings and separately annotated actual-queue gates remain unchanged in current issue-98.md.",
+    "rejection_attribution": "Main has one retained rejected final sequence; its exact reason was not retained and remains unknown. Timing supports a possible terminal race only. Do not claim that explanation verified; future terminal classification requires bounded reason/sequence/timing evidence.",
+    "output_method": "Observed original maxima describe this reference run. Require meaningful common coverage, retain all candidate observations in whole-profile statistics and investigate differences without moving limits or filtering higher outputs. No unmeasured capacity or universal per-state performance claim."
+  }
+}
