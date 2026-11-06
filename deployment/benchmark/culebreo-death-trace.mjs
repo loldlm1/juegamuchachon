@@ -2,6 +2,7 @@
 // No actor IDs, food IDs, request bodies or authoritative cause attribution.
 export function createDeathTransitionTrace() {
   const ring = [], events = [];let lastElapsed = -1, lastDeaths = null, dropped = 0;
+  const requestCounts = {total: 0, safe: 0, safety_unavailable: 0, unspecified: 0};
   let requested = null, sent = null, acknowledged = null;
   const finite = value => Number.isFinite(value) ? value : null;
   const actor = player => Object.fromEntries(['x', 'y', 'angle', 'score', 'deaths', 'protected_ms',
@@ -16,6 +17,7 @@ export function createDeathTransitionTrace() {
       if (!Number.isFinite(value?.angle) || typeof value.boost !== 'boolean') return;
       requested = {angle: value.angle, boost: value.boost};
       const d = value.diagnostic;
+      requestCounts.total++;requestCounts[d?.command_safe === true ? 'safe' : d?.command_safe === false ? 'safety_unavailable' : 'unspecified']++;
       if (['food_path', 'safe_turn', 'outer_orbit'].includes(d?.mode)) {
         requested.diagnostic = {mode: d.mode};
         for (const key of ['food_x', 'food_y', 'turn_sign', 'turn_radius', 'command_clearance', 'rival_speed_bound'])
@@ -52,6 +54,6 @@ export function createDeathTransitionTrace() {
       lastElapsed = state.elapsed_ms;lastDeaths = own.deaths;
     },
     report: () => ({scope: 'bounded public snapshots; causes remain unknown without authoritative feedback',
-      before_limit: 8, after_limit: 2, event_limit: 16, dropped_events: dropped, events: structuredClone(events)})
+      before_limit: 8, after_limit: 2, event_limit: 16, dropped_events: dropped, request_counts: {...requestCounts}, events: structuredClone(events)})
   };
 }

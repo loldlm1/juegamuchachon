@@ -25,7 +25,15 @@ test('death trace retains exactly eight pre and two post public samples and asso
   assert.equal(first.geometry.turn_radius, 50);assert.deepEqual(first.geometry.turn_circle_extents, [200, 100]);
   assert.equal(first.own.score, 40);assert.equal(first.peers[0].score, 2);
   assert.equal(/forbidden|user_id|credentials|cookie|token|990|202|101/.test(JSON.stringify(result)), false);
+  assert.deepEqual(result.request_counts, {total: 1, safe: 0, safety_unavailable: 0, unspecified: 1});
   event.before.length = 0;assert.equal(trace.report().events[0].before.length, 8);
+});
+
+test('bounded diagnostic counts every requested command even after its event window ceiling', () => {
+  const trace = createDeathTransitionTrace();
+  for (let i = 0; i < 100; i++) trace.requested({angle: 0, boost: false, diagnostic: {mode: 'safe_turn', command_safe: i % 2 === 0}});
+  assert.deepEqual(trace.report().request_counts, {total: 100, safe: 50, safety_unavailable: 50, unspecified: 0});
+  assert.equal(trace.report().events.length, 0);
 });
 
 test('death trace has a fixed sixteen-event ceiling, rejects stale samples, and never changes observed game state', () => {
