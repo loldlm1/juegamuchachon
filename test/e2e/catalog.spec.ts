@@ -19,6 +19,7 @@ test('a visitor sees the Spanish catalog with unavailable modes and test-balance
     const culebreo = page.locator('#game-serpientes-preview');
     await expect(culebreo.getByRole('heading', {name: 'Culebreo', exact: true})).toBeVisible();
     await expect(culebreo).toContainText('Antes llamado Serpientes');
+    await expect(culebreo).toContainText('Candidata 0.5.0');
   }
   await expect(page.getByRole('heading', { name: 'Juego personalizado', exact: true })).toBeVisible();
   await expect(page.getByText('Competición: No disponible', { exact: true })).toBeVisible();

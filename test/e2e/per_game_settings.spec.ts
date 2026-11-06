@@ -74,7 +74,7 @@ test('owner selects snake conditions while player retains original quote and fix
     await page.getByRole('button',{name:'Guardar para nuevas ofertas'}).click();
     await expect(page.locator('#future-duration')).toHaveValue('60');
     await expect(page.locator('#flash-info')).toContainText('nuevas ofertas');
-    const output = operator('{:ok, room} = Juegamuchachon.Rooms.open_game_room("snake-primitive"); IO.puts("FUTURE_ROOM:" <> room.id)');
+    const output = operator('{:ok, room} = Juegamuchachon.Rooms.open_game_room("snake-primitive"); true = room.game_release == "0.5.0"; true = room.rules_version == "snake-configured-feedback-rules-v1"; IO.puts("FUTURE_ROOM:" <> room.id)');
     const id = output.match(/FUTURE_ROOM:([0-9a-f-]{36})/)?.[1];
     if (!id) throw new Error('The configured game offer was not created.'); roomIds.push(id);
     const player = await context.newPage(); emails.push(await registerAndConfirm(player,'future-player'));
@@ -130,7 +130,7 @@ test('owner selects snake conditions while player retains original quote and fix
     await page.getByRole('button',{name:'Guardar disponibilidad',exact:true}).click();
     await page.locator('#maximum-players').fill('2'); await page.locator('#future-entry').fill('25');
     await page.getByRole('button',{name:'Guardar para nuevas ofertas'}).click();
-    const playOutput = operator('{:ok, room} = Juegamuchachon.Rooms.open_game_room("snake-primitive"); IO.puts("FUTURE_ROOM:" <> room.id)');
+    const playOutput = operator('{:ok, room} = Juegamuchachon.Rooms.open_game_room("snake-primitive"); true = room.game_release == "0.5.0"; true = room.rules_version == "snake-configured-feedback-rules-v1"; IO.puts("FUTURE_ROOM:" <> room.id)');
     const playId = playOutput.match(/FUTURE_ROOM:([0-9a-f-]{36})/)?.[1];
     if (!playId) throw new Error('The configured playable offer was not created.'); roomIds.push(playId);
     const opponent = await opponentContext.newPage(); emails.push(await registerAndConfirm(opponent,'future-player'));
@@ -145,7 +145,8 @@ test('owner selects snake conditions while player retains original quote and fix
     for (const p of [player,opponent]) {
       await expect(p.locator('#open-game')).toBeVisible(); await p.locator('#open-game').click();
       await expect(p.locator('#authoritative-game')).toHaveAttribute('data-status','running');
-      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-adapter','snake-configured-contact-v1');
+      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-adapter','snake-configured-feedback-v1');
+      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-release','0.5.0');
       await expect(p.locator('#snake-contact-rules')).toContainText('ambas pierden una sola vez');
       await expect(p.locator('#game-time')).toHaveText(/^Tiempo restante: (?:[12]?\d|30),\d s$/);
       await expect(p.locator('#game-state')).toContainText('Masa ganada');

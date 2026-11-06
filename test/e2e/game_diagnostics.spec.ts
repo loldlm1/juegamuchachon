@@ -45,10 +45,11 @@ test('real browser reports bounded practice and competitive arrival/validation/d
     emails.push(await registerAndConfirm(page, 'incident'));
     emails.push(await registerAndConfirm(peer, 'incident'));
     await page.goto('/practica/serpientes');
+    await expect(page.locator('#snake-practice')).toHaveAttribute('data-game-release', '0.5.0');
     await page.locator('#practice-start').click();
     await expect(page.locator('#snake-practice')).toHaveAttribute('data-status', 'running');
     await expect.poll(() => phases.includes('first_draw')).toBe(true);
-    await expect(page.locator('#snake-performance')).toHaveText(/\d+ FPS · Local/);
+    await expect(page.locator('#snake-performance')).toHaveText(/\d+ dibujos\/s · Local/);
     await page.locator('#practice-exit').click();
     phases.length = 0;
     const output = execFileSync('bin/e2e-mix', ['run', '-e', '{:ok,r}=Juegamuchachon.Rooms.open_game_room("snake-primitive"); IO.puts("INCIDENT_ROOM:"<>r.id)'], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
@@ -67,6 +68,9 @@ test('real browser reports bounded practice and competitive arrival/validation/d
     await expect(page.locator('#open-game')).toBeVisible();
     await page.goto((await page.locator('#open-game').getAttribute('href'))!);
     await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status', 'running');
+    await expect(page.locator('#authoritative-game')).toHaveAttribute('data-game-release', '0.5.0');
+    await expect(page.locator('#authoritative-game')).toHaveAttribute('data-game-adapter', 'snake-configured-feedback-v1');
+    await expect(page.locator('#snake-performance')).toHaveText(/\d+ dibujos\/s · RTT \d+ ms/);
     await expect.poll(() => phases.includes('first_draw')).toBe(true);
     for (const phase of ['mount', 'join_start', 'reply_received', 'valid_state', 'first_draw']) expect(phases).toContain(phase);
     expect(statuses.every(status => status === 202)).toBe(true);

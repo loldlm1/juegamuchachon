@@ -6,7 +6,7 @@ Scope: [approved ticket108](../../tickets/backend-alignment/published-bodies/11-
 
 Existing accounts, consent, proof, recovery, admission, same-account rejoin, per-game operations, independent administrators/MFA and diagnostics are reused. The only selected production edits are current Spanish display names/legacy alias and a truthful closed-competition message. Stable game key `snake-primitive`, catalog slug `serpientes-preview`, legacy routes, immutable releases/rules and saved financial records retain their meanings. Full artwork/catalog preview integration and administrator redesign remain later work; the animated preview needs no backend feed.
 
-At the worker base, platform `mix.exs` is0.1.0, accepted game0.4.0 and design0.2.0. Candidate0.5.0 feedback is owned by106; final measured curve/cost and combined platform0.2.0 preparation belong107/109. Version labels are independent; current source and final integration evidence govern supported combinations. No new schema, dependency, API product, authentication exception, mail provider or financial subsystem is introduced.
+At the worker base, platform `mix.exs` is0.1.0, accepted game0.4.0 and design0.2.0. Initial174-case/normal-browser evidence below belongs to that0.4.0 source plus108's display changes. The worker then merged independently accepted [106feedback](merge-106.md) / game0.5.0 at `99028973e71c300b52102cea6e09e0087f06ced3`, preserving its profiles/physics/client/feedback, and latest publication `8f95ed1` in source merge `d0cdf935cb483fc239aac251d127a9946b586691`. Current-game verification below is separately attributed to0.5.0; final measured curve/cost and combined platform0.2.0 preparation belong107/109. Version labels are independent. No new schema, dependency, API product, authentication exception, mail provider or financial subsystem is introduced.
 
 ## Discovery, permissions and rejoin
 
@@ -151,9 +151,9 @@ Passing-only coverage imports `issue108-passing.coverdata` and `issue108-current
 | Diagnostics.Control |144/160|90%|
 | GameDiagnosticController |37/40|92.50%|
 
-The receipt gives exact source hashes/uncovered lines and private log/export attribution. UserAuth's partial coverage includes unrelated remembered-session/rotation/error branches; PageController retains missing-onboarding/fallback branches. These are focused source-line metrics, not overall, branch or function coverage. The preserved-support source is not rewritten to increase a number; the combined application/full-suite gate remains109.
+The receipt gives exact pre106source hashes/uncovered lines and private log/export attribution. UserAuth's partial coverage includes unrelated remembered-session/rotation/error branches; PageController retains missing-onboarding/fallback branches. These are focused source-line metrics, not overall, branch or function coverage. They are not unioned with coverage from changed0.5.0modules; the combined application/full-suite gate remains109.
 
-Test/dev `compile --warnings-as-errors` passed with0compiler warnings, `assets.build` passed, and global format passed after the described indentation correction. Changed five TypeScript files passed `node --check` under Node24.16.0; existing launchers passed `bash -n`. There is no separate configured TypeScript type/lint runner to invent. The owned `juegamuchachon_e2e_spec97_i108` database was created/migrated/seeded and dev/assets prewarmed for4508.
+Test/dev `compile --warnings-as-errors` passed with0compiler warnings, `assets.build` passed, and global format passed after the described indentation correction. Changed five TypeScript files passed `node --check` under Node24.16.0; existing launchers passed `bash -n`. Root scripts provide Playwright/esbuild checks; `assets/tsconfig.json` supplies editor paths, with no installed TypeScript or separate type/lint command. The owned `juegamuchachon_e2e_spec97_i108` database was created/migrated/seeded and dev/assets prewarmed for4508.
 
 The first approved Chrome window ran only two **normal-harness** journeys against application source `321615c` (platform0.1.0/game-source0.4.0; game integrations disabled, both `E2E_SNAKE_PREVIEW=0` and `E2E_INTERNAL_FIXTURE=0`). Actual result: **2/2passed,1.9m command**. `account.spec.ts` / “separate confirmed players see their own settings and recover a lost connection” passed25.8s; `admin_inspection.spec.ts` / “the MFA administrator searches a private account and follows its read-only movement sources” passed35.8s. These are real localhost Chrome/account/MFA/financial-read journeys with local fake mailbox delivery and generated test identities, not target/inbox acceptance. Stock dev server readiness took about one minute; no test failed or timeout was changed.
 
@@ -168,7 +168,45 @@ npm run test:e2e -- test/e2e/admin_inspection.spec.ts test/e2e/account.spec.ts \
   --output=/tmp/jm-spec97-108-private/browser-normal
 ```
 
-The command explicitly unset `BASE_URL`/the old snake clock before launch, used0700/0600private output and the existing suppression of token/MFA DOM artifacts, and left no server/browser running. An explicit `/proc` cwd scan found0owned beam/node/inotify/chrome processes;4508 had no listener. The receipt retains named results, source and private log hashes. The remaining four **snake-only** journeys (`catalog`, `email-verification`, `per_game_settings`, `game_diagnostics`) await independently accepted106/current integration and its coordinated Chrome lease. No final current-game/combined readiness is claimed yet.
+The command explicitly unset `BASE_URL`/the old snake clock before launch, used0700/0600private output and the existing suppression of token/MFA DOM artifacts, and left no server/browser running. An explicit `/proc` cwd scan found0owned beam/node/inotify/chrome processes;4508 had no listener. The receipt retains named results, source and private log hashes.
+
+## Accepted0.5.0 reconciliation and current-game checks
+
+Accepted106was merged at `0a2fcfd`; only Catalog/GameSettings/GameComponents had conflicts. Their incoming0.5.0implementation was retained and current display strings changed to Culebreo, including the new admin feedback-rule label. The game/profile/clientCSS/JS/migration/dependency files remain identical to accepted106/current integration. Current browser expectations now require exact0.5.0, `snake-configured-feedback-v1`, saved `snake-configured-feedback-rules-v1`, and the actual submitted-draws/RTT/Local labels; historical profile checks remain preserved. The settings driver reuses the existing native `steerButton` helper and checks its exact owned DB before any mutation.
+
+Focused postmerge smoke passed **17/17,11.2s,seed147086**:
+
+```bash
+ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=spec97_i108 bin/mix-local test \
+  --cover --export-coverage issue108-after106 \
+  test/juegamuchachon_web/snake_availability_rendering_test.exs \
+  test/juegamuchachon_web/snake_practice_journey_test.exs \
+  test/juegamuchachon_web/per_game_settings_test.exs
+```
+
+This export is analyzed alone: current Catalog16/17(**94.12%**), GameSettings28/32(**87.50%**), PageController21/46(**45.65%**, this current-game-only subset omits most fixture/fallback branches). It is separate from the broader pre106metrics above. Postmerge test/dev warning-error compiles had0warnings; global format, assets build, five changed TS syntax/diff checks passed. The owned browser DB migrated030000 successfully. The later8f95ed1receipt/shared-record merge was documentation-only; no runtime/source repeat was needed for it.
+
+The actual **four-case current-game Chrome attempt was3/4passed,3.2m**, retained without relabeling: catalog2.1s, unverified practice→explicit proof/no-extra-mail11.2s, and per-game controls/waiting and running rejoin/saved exact settlement1.4m passed. Diagnostics failed50.0s **only at its final existing no-start journal read**, which returned `{:error, :storage_unavailable}`. All preceding0.5.0/adapter/normal-CSRF202/draws-per-second/RTT/phase/count checks passed. The configured private incident subdirectory did not exist: the local test setup omitted required0700namespace provisioning. The reporter safely dropped observations while gameplay and the other three journeys continued; this is an observed setup failure, not an intended product RED or production defect.
+
+A no-start probe confirmed configured directory equals selected directory, that it was absent, and that the reader started no journal. The operator provisioned only `/tmp/jm-spec97-108-private/incidents-snake` with0700, and restored only the exact owned108database's master flags after the preceding per-game case intentionally closed them. No application/test source, timeout, financial/CSRF/privacy/phase assertion or storage guard changed between attempts; no writer was added to the reader.
+
+The **unchanged diagnostics-only replay passed1/1,52.7s,1.5m command**. Its real journal retained1segment0600 with20bounded safe observations (11server/9browser), game0.5.0plus pending socket context, required auth/subscribe/reply/valid-state/first-draw stages and0forbidden user/email/password/token/context/traffic/payload fields. These results remain separate from the initial3/4attempt; no consolidated4/4result is invented.
+
+```bash
+# Preprovision the selected incident namespace with current-user0700permissions.
+# Use the same private parent and exact owned database/port as the normal run.
+E2E_DATABASE=juegamuchachon_e2e_spec97_i108 E2E_PORT=4508 \
+E2E_OWNER_EMAIL=browser-spec97-i108@example.test MAIL_DELIVERY_MODE=fake \
+ERL_FLAGS='+S 4:4' E2E_SNAKE_PREVIEW=1 E2E_INTERNAL_FIXTURE=0 \
+E2E_SETTLEMENT_WORKER=1 E2E_RECOVERY=1 \
+GAME_INCIDENT_DIR=/tmp/jm-spec97-108-private/incidents-snake \
+GAME_INCIDENT_CONTROL_DIR=/tmp/jm-spec97-108-private/control-snake \
+npm run test:e2e -- test/e2e/catalog.spec.ts test/e2e/email-verification.spec.ts \
+  test/e2e/per_game_settings.spec.ts test/e2e/game_diagnostics.spec.ts \
+  --output=/tmp/jm-spec97-108-private/browser-snake
+```
+
+The narrow replay used exactly the same environment and `test/e2e/game_diagnostics.spec.ts --grep 'real browser reports bounded practice and competitive'`, with a separate private output/log path. Raw failed and passing evidence remain0700/0600outside Git; the portable receipt includes safe observations, source and log/export hashes. Both attempts left0owned beam/node/inotify/chrome processes and no4508listener. The worker's local slice is complete; independent108integration and107/109/final combined gates remain.
 
 Scoped security review found only display strings and an existing availability predicate added to production; authentication, token purposes, schema, input/role/money rules, dependencies, locked profiles and private diagnostic allowlists are unchanged. The browser harness adds only the exact owned108database to existing explicit allowlists, retains private artifact suppression/redaction and uses generated test administrators in the owned database. No real owner/credential action or external delivery occurred.
 

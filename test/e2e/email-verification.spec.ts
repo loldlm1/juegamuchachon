@@ -38,7 +38,10 @@ test('pending player practices locally, then explicitly verifies without an extr
   await page.goto('/');
   await expect(page.getByText('Puedes explorar y practicar.', {exact:false})).toBeVisible();
   await page.goto(snake ? '/practica/serpientes' : '/practica/integracion');
-  if (snake) await expect(page.getByRole('heading', {name:/Culebreo · Práctica local/})).toBeVisible();
+  if (snake) {
+    await expect(page.getByRole('heading', {name:'Culebreo · Práctica local · 0.5.0', exact:true})).toBeVisible();
+    await expect(page.locator('#snake-practice')).toHaveAttribute('data-game-release', '0.5.0');
+  }
   await page.locator('#practice-start').click();
   await expect(page.locator(snake ? '#snake-practice' : '#local-practice')).toHaveAttribute('data-status', 'running');
   if (!snake) {

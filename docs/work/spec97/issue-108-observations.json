@@ -119,7 +119,94 @@
           "package-lock.json": "0ec8e1fedf2e8601029bb3bf3abae4e365da7ab472dc9a573a15f03265ce8817"
         }
       },
-      "current_game_harness": "Pending accepted106/current integration and explicit Chrome window"
+      "current_game_harness": {
+        "platform": "0.1.0",
+        "game": "0.5.0",
+        "application_source_revision": "d0cdf935cb483fc239aac251d127a9946b586691",
+        "E2E_SNAKE_PREVIEW": "1",
+        "E2E_INTERNAL_FIXTURE": "0",
+        "MAIL_DELIVERY_MODE": "fake",
+        "database": "juegamuchachon_e2e_spec97_i108",
+        "port": 4508,
+        "group_attempt": {
+          "executed": 4,
+          "passed": 3,
+          "failed": 1,
+          "command_duration_display": "3.2m",
+          "cases": [
+            {
+              "file": "test/e2e/catalog.spec.ts",
+              "passed": true,
+              "seconds": 2.1
+            },
+            {
+              "file": "test/e2e/game_diagnostics.spec.ts",
+              "passed": false,
+              "seconds": 50.0,
+              "failed_gate": "Final existing no-start Journal.read returned storage_unavailable; incident namespace had not been provisioned"
+            },
+            {
+              "file": "test/e2e/email-verification.spec.ts",
+              "passed": true,
+              "seconds": 11.2
+            },
+            {
+              "file": "test/e2e/per_game_settings.spec.ts",
+              "passed": true,
+              "duration_display": "1.4m"
+            }
+          ]
+        },
+        "diagnostic_replay": {
+          "file": "test/e2e/game_diagnostics.spec.ts",
+          "executed": 1,
+          "passed": 1,
+          "seconds": 52.7,
+          "command_duration_display": "1.5m",
+          "same_test_sha256": "fc344b3ba62b82f547e4e3332d54f1c03a96b91db63fedc01f41299a1311659c",
+          "correction": "Only provision missing owned0700incident namespace and restore only exact owned108DBmaster flags after prior case intentionally closed them; no product/test source change, writer start, guard/timeout/assertion weakening",
+          "no_start_probe": {
+            "configured_equals_selected": true,
+            "directory_exists_before_provision": false,
+            "journal_process_running": false
+          }
+        },
+        "safe_journal": {
+          "owned_worker_processes_remaining": [],
+          "directory_mode": "0700",
+          "segment_count": 1,
+          "segment_mode": "0600",
+          "record_count": 20,
+          "phases": [
+            "auth_ok",
+            "auth_start",
+            "authorize_start",
+            "authorized",
+            "channel_closed",
+            "first_draw",
+            "join_start",
+            "mount",
+            "page_served",
+            "reply_queued",
+            "reply_received",
+            "runtime_started",
+            "subscribe_start",
+            "subscribed",
+            "valid_state"
+          ],
+          "game_releases": [
+            "0.5.0",
+            "pending"
+          ],
+          "source_counts": {
+            "server": 11,
+            "browser": 9
+          },
+          "forbidden_key_count": 0
+        },
+        "cleanup": "After each attempt:0ownedbeam/node/inotify/chrome cwdprocesses;4508noListener",
+        "attribution": "Initial3/4retained separately from unchangeddiagnostic1/1replay; no consolidated4/4claim"
+      }
     },
     "target_acceptance": "Not performed; combined staging/physical acceptance remains separately held"
   },
@@ -422,11 +509,88 @@
     "assets": "d25da275525eebf083185051f4957472f55f19c6f12cb645c2dfe0345aed87de",
     "e2e-db": "2492a287c15ce6490fecb8cfab3706868aad9e4ecbfb082e0c77e72cce8a9381",
     "coverage-analysis": "34c4ad162d075ec506335c9ab3f26e04cf336180b14ec5b0a649fad76733a6ef",
-    "browser-normal": "cb133379915069430e2db21a0bc3c6d1b7607ac61b676d4ae05ae5fddc024ce3"
+    "browser-normal": "cb133379915069430e2db21a0bc3c6d1b7607ac61b676d4ae05ae5fddc024ce3",
+    "after106": "933b92eb1f5fd62d4fe161eb4b2506dc7657006c9c7fd1b17043cf14284139d6",
+    "after106-compile-test": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "after106-format": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "after106-compile-dev": "70a8442bafba55c13a4bfe2654ae0f53f55d849a9e6c4ca1ac7fd37b024027f5",
+    "after106-assets": "c86c51cba8a83760df443c38600635b1cfd0a306efb9750007a9be2c38bdac18",
+    "after106-e2e-migrate": "b5604ba4e6da7fbcab11d259008501f7f1aff2d6a6d6a43f68aebf49ca37cc60",
+    "after106-coverage-analysis": "2793e12b3851f4377106fb89e82316f091db90782573aeb1c7f859edaf7cf629",
+    "browser-snake": "a075114b5f4b573a3d652e8883226682b2f59c00483c54c6d2fec51998790f28",
+    "diagnostic-path-check": "29789f79a3aebd88c37ba04540538579a654fb7f4c7e29b4e8c36e3e8daa9362",
+    "diagnostic-replay-setup": "5681135e67584144e347171ee66d2289713d05e6842b01682494c862f11be6bb",
+    "browser-diagnostics-replay": "871288208a6d9930b12c0bb5a27a137a8afa132bb38bd87342104132933c73bc"
   },
   "limits": [
-    "Focused source-line coverage, not overall/branch/function coverage; UserAuth remains73.33% in this set",
-    "No new real SMTP/inbox, N12/capacity, Opera, physical, production or combined-staging acceptance",
-    "Current integration/106 feedback reconciliation and browser evidence still pending"
-  ]
+    "Pre106174-case/normal2Chrome source and coverage remain attributed to0.4.0; post10617-case/currentgame browser evidence is separate and never coverage-unioned with changed modules",
+    "Focused post106coverage isCatalog94.12%,GameSettings87.50%,PageController45.65%; pre106UserAuth73.33% remains explicitlypartial; no overall/branch/function coverage claim",
+    "Actual initialcurrentChrome3/4failure preserved; unchangeddiagnostic-only1/1replay after ownednamespace provisioning is separate",
+    "No realSMTP/inbox,N12/capacity,Opera,physical,production orcombined-staging acceptance;107finalselection,109combinedverification andindependent108integration remain"
+  ],
+  "post106": {
+    "accepted_integration": "8f95ed1b3bf6a90a613309253a188263a1e0e9b7",
+    "application_source_revision": "d0cdf935cb483fc239aac251d127a9946b586691",
+    "platform": "0.1.0",
+    "game": "0.5.0",
+    "design": "0.2.0",
+    "source_sha256": {
+      "lib/juegamuchachon/catalog.ex": "a825c816ac3ad9678738d296dd86cc3d2152deadd1556afe90cfd5a8da61859d",
+      "lib/juegamuchachon/rooms/game_settings.ex": "c7a2e171ae15f013b8c1f60e41226a54fe16f77b94256a007bd4f28928cdfd32",
+      "lib/juegamuchachon_web/components/game_components.ex": "b7589960b68c589b41534edd7ebf26a783b124ded0c5273262f16ba0a63796b7",
+      "lib/juegamuchachon_web/controllers/admin_room_settings_html.ex": "f26144bd08d1f170dbc2ee2528982f73f3799641d389fb19abcad531aec7d09e",
+      "lib/juegamuchachon_web/controllers/game_html.ex": "d7175ad415bf7e5221faded411283bbaf99d340b39271535f1e0314bfd7fd1a8",
+      "lib/juegamuchachon_web/controllers/page_html/home.html.heex": "047d43c6249c869ed794c3c6ad9611c4a76c79525814aa04c934e05d32b5a625",
+      "lib/juegamuchachon_web/controllers/practice_html.ex": "9a9d17357a0d957ca014cc7c3f604c8b83fd6db7fa2753ef3d3bbb90fadd3de1",
+      "lib/juegamuchachon_web/live/rooms_live.ex": "86b738ae3f8fffcf61f208f3289a59f410431ae486b1285d6af9a5cc917e01f5",
+      "test/juegamuchachon_web/snake_availability_rendering_test.exs": "c193514ff6a4aab939344f989b70081d0e84d1b50d10de1d819d382b03b927da",
+      "test/e2e/catalog.spec.ts": "b6e161b28564a772dc23332c7b686763c687140ee4a2f91ef8f957578c1552c2",
+      "test/e2e/email-verification.spec.ts": "ca92e62eb387a72b84600391b99145e2cb9f49bf07d9f3b3cd3ed59eb43ea907",
+      "test/e2e/game_diagnostics.spec.ts": "fc344b3ba62b82f547e4e3332d54f1c03a96b91db63fedc01f41299a1311659c",
+      "test/e2e/per_game_settings.spec.ts": "667c65606e13efad0166c9a5aa189d168d67310c75f5086fe1a6a42b21433993"
+    },
+    "source_guard": "Games/profiles,assetsJS/CSS,migrations,mix/dependency manifests identical to accepted106/currentintegration; production differences are current display strings and existing availability guidance",
+    "overlap_smoke": {
+      "executed": 17,
+      "passed": 17,
+      "seconds": 11.2,
+      "seed": 147086,
+      "targets": [
+        "test/juegamuchachon_web/snake_availability_rendering_test.exs",
+        "test/juegamuchachon_web/snake_practice_journey_test.exs",
+        "test/juegamuchachon_web/per_game_settings_test.exs"
+      ]
+    },
+    "coverage": {
+      "modules": [
+        {
+          "module": "Juegamuchachon.Catalog",
+          "source": "lib/juegamuchachon/catalog.ex",
+          "covered": 16,
+          "sha256": "a825c816ac3ad9678738d296dd86cc3d2152deadd1556afe90cfd5a8da61859d",
+          "percent": 94.12,
+          "executable": 17
+        },
+        {
+          "module": "JuegamuchachonWeb.PageController",
+          "source": "lib/juegamuchachon_web/controllers/page_controller.ex",
+          "covered": 21,
+          "sha256": "c40fa427d7d73d4e9214f580ae992c79572d31ac90617430bc608095ccecebea",
+          "percent": 45.65,
+          "executable": 46
+        },
+        {
+          "module": "Juegamuchachon.Rooms.GameSettings",
+          "source": "lib/juegamuchachon/rooms/game_settings.ex",
+          "covered": 28,
+          "sha256": "c7a2e171ae15f013b8c1f60e41226a54fe16f77b94256a007bd4f28928cdfd32",
+          "percent": 87.5,
+          "executable": 32
+        }
+      ],
+      "basis": "issue108-after106.coverdata only; separate from pre106 passing exports",
+      "export_sha256": "8e7dc8859876a1002610ba5190f967d907a698fb844634a6fd2dc3d99a8f8162"
+    },
+    "checks": "Postmerge test/dev --warnings-as-errors(0warnings),globalformat,assetsbuild,5TSsyntax,diff passed; ownedE2E migrated030000; no source/runtime change after those checks"
+  }
 }
