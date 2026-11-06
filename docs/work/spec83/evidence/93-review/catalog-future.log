@@ -1,0 +1,38 @@
+
+> test:e2e
+> playwright test test/e2e/identity_catalog86.spec.ts test/e2e/identity_future_catalog.spec.ts --project=chromium --output=tmp/spec83-93-independent-results
+
+
+Running 27 tests using 1 worker
+
+(node:790455) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › test/e2e/identity_catalog86.spec.ts:12:5 › actual catalog uses selected A and one original shared moving scene (1.5s)
+  ✓   2 [chromium] › test/e2e/identity_catalog86.spec.ts:26:5 › deliberate keyboard pause survives navigation, offscreen and restored visibility (1.8s)
+  ✓   3 [chromium] › test/e2e/identity_catalog86.spec.ts:35:5 › offscreen and page hide release drawing and page restore resumes once (2.5s)
+  ✓   4 [chromium] › test/e2e/identity_catalog86.spec.ts:50:5 › reduced motion and explicit static choice keep useful artwork and actions (1.4s)
+  ✓   5 [chromium] › test/e2e/identity_catalog86.spec.ts:60:5 › preparation failure retains static cover and access actions then retries (1.6s)
+  ✓   6 [chromium] › test/e2e/identity_catalog86.spec.ts:70:5 › draw failure is caught without losing catalog navigation (811ms)
+  ✓   7 [chromium] › test/e2e/identity_catalog86.spec.ts:80:56 › animation scheduling failure on resume keeps fallback and retry usable (1.1s)
+  ✓   8 [chromium] › test/e2e/identity_catalog86.spec.ts:80:56 › animation scheduling failure on page restoration keeps fallback and retry usable (1.0s)
+  ✓   9 [chromium] › test/e2e/identity_catalog86.spec.ts:98:86 › selected catalog 1280x800 is readable and actions lead (2.2s)
+  ✓  10 [chromium] › test/e2e/identity_catalog86.spec.ts:98:86 › selected catalog 390x844 is readable and actions lead (2.1s)
+  ✓  11 [chromium] › test/e2e/identity_catalog86.spec.ts:98:86 › selected catalog 844x390 is readable and actions lead (1.9s)
+  ✓  12 [chromium] › test/e2e/identity_catalog86.spec.ts:98:86 › selected catalog 320x812 is readable and actions lead (3.1s)
+  ✓  13 [chromium] › test/e2e/identity_catalog86.spec.ts:98:86 › selected catalog 375x812 is readable and actions lead (1.8s)
+  ✓  14 [chromium] › test/e2e/identity_catalog86.spec.ts:118:5 › only one animation resource survives replacement and explicit disposal releases all drawing (1.0s)
+  ✓  15 [chromium] › test/e2e/identity_catalog86.spec.ts:147:5 › loading keeps fallback and actions useful and stale preparation cannot repaint disposal (1.1s)
+  ✓  16 [chromium] › test/e2e/identity_catalog86.spec.ts:165:7 › touch preview controls › pause, static choice and resume remain usable after orientation change (1.0s)
+  ✓  17 [chromium] › test/e2e/identity_catalog86.spec.ts:176:5 › shared-kit module failure can recover after its route is restored (687ms)
+  ✓  18 [chromium] › test/e2e/identity_future_catalog.spec.ts:47:5 › each finished cover opens an honest concept and returns through available Culebreo (1.4s)
+  ✓  19 [chromium] › test/e2e/identity_future_catalog.spec.ts:70:5 › failed concept artwork keeps readable names, honest status and the route to Culebreo (1.4s)
+  ✓  20 [chromium] › test/e2e/identity_future_catalog.spec.ts:89:5 › direct links, history, account and unavailable/empty demonstrations keep concept boundaries (2.5s)
+  ✓  21 [chromium] › test/e2e/identity_future_catalog.spec.ts:122:5 › new covers/titles/font are delivered locally without errors, requests or writes outside the bundle (2.1s)
+  ✓  22 [chromium] › test/e2e/identity_future_catalog.spec.ts:153:7 › future concepts render at 320x812: crops, long copy, focus, touch and contrast (3.9s)
+  ✓  23 [chromium] › test/e2e/identity_future_catalog.spec.ts:153:7 › future concepts render at 375x812: crops, long copy, focus, touch and contrast (3.9s)
+  ✓  24 [chromium] › test/e2e/identity_future_catalog.spec.ts:153:7 › future concepts render at 390x844: crops, long copy, focus, touch and contrast (4.1s)
+  ✓  25 [chromium] › test/e2e/identity_future_catalog.spec.ts:153:7 › future concepts render at 844x390: crops, long copy, focus, touch and contrast (4.4s)
+  ✓  26 [chromium] › test/e2e/identity_future_catalog.spec.ts:153:7 › future concepts render at 1280x800: crops, long copy, focus, touch and contrast (6.1s)
+  ✓  27 [chromium] › test/e2e/identity_future_catalog.spec.ts:201:5 › future-concept navigation has measured V8 function/block range coverage (2.6s)
+
+  27 passed (1.0m)
