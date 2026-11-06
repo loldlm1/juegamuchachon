@@ -146,7 +146,7 @@ function growthPaths(state, own, food, radius, sign) {
 // Distinct v2 workload: stable observed food/sign, full foreign connectors and
 // bounded heading-aware boundary paths. Actual saved curves are explicit inputs
 // to the SAME policy on both artifacts; they are never written into the game.
-export function createResourceGrowthController() {
+function resourceGrowthController(stableFallback = false) {
   let selected = null, heldSign = null, deaths = null;
   return (state, user) => {
     const own = state?.players?.find(player => String(player.user_id) === String(user));
@@ -167,7 +167,9 @@ export function createResourceGrowthController() {
         if (distance >= remaining) {goal = {x: a.x + (b.x - a.x) * remaining / distance, y: a.y + (b.y - a.y) * remaining / distance}; break;}
         remaining -= distance;
       }
-      return {angle: Math.atan2(goal.y - own.y, goal.x - own.x), boost: false};
+      const food = state.food.find(food => food.id === path.food);
+      return {angle: Math.atan2(goal.y - own.y, goal.x - own.x), boost: false,
+        diagnostic: {mode: 'food_path', food_x: food.x, food_y: food.y, turn_sign: path.sign, turn_radius: radius}};
     }
     selected = null;
     const turns = [-1, 1].map(sign => {
@@ -175,10 +177,11 @@ export function createResourceGrowthController() {
       const points = arcPoints(center, radius, own.angle - sign * Math.PI / 2, 1, sign);
       return {sign, safe: observedClearance(state, own, points), extent: Math.hypot(center.x, center.y) + radius};
     }).sort((a, b) => Number(b.safe) - Number(a.safe) || a.extent - b.extent);
-    heldSign = turns[0].sign;
-    return {angle: wrapped(own.angle + heldSign), boost: false};
+    heldSign = (stableFallback ? turns.find(turn => turn.safe && turn.sign === heldSign) : null)?.sign ?? turns[0].sign;
+    return {angle: wrapped(own.angle + heldSign), boost: false, diagnostic: {mode: 'safe_turn', turn_sign: heldSign, turn_radius: radius}};
   };
 }
+export function createResourceGrowthController() {return resourceGrowthController();}
 
 export function createOuterOrbitController() {
   return (state, user) => {
@@ -198,6 +201,54 @@ export function createOuterOrbitController() {
         angle = wrapped(own.angle + turns[0].sign);
       }
     }
-    return {angle, boost: false};
+    return {angle, boost: false, diagnostic: {mode: 'outer_orbit'}};
   };
 }
+
+// v3 measurement policy: inspect the discrete 50ms motion that an ordinary
+// command actually requests. Keep the frozen v2 controller available above.
+function commandClearance(state, own, angle, rivalSpeed) {
+  const radius = observedRadius(state, own), turn = Math.min(.15, 4.5 / radius), points = [{...own}];
+  let p = {...own}, physical = Infinity, head = Infinity;
+  for (let tick = 0; tick < 12; tick++) {
+    p = {...p, angle: wrapped(p.angle + Math.max(-turn, Math.min(turn, wrapped(angle - p.angle))))};
+    p.x += 4.5 * Math.cos(p.angle);p.y += 4.5 * Math.sin(p.angle);points.push(p);
+    physical = Math.min(physical, state.arena_radius - 12 - Math.hypot(p.x, p.y));
+    if (p.x * Math.cos(p.angle) + p.y * Math.sin(p.angle) > 0) {
+      const extent = Math.min(...[-1, 1].map(sign =>
+        Math.hypot(p.x - sign * radius * Math.sin(p.angle), p.y + sign * radius * Math.cos(p.angle)) + radius));
+      physical = Math.min(physical, state.arena_radius - 12 - extent);
+    }
+  }
+  for (let i = 1; i < points.length; i++) for (const other of state.players.filter(player => player !== own)) {
+    // Declared rival policy: contact16, relative travel during100ms sampled
+    // state age +50ms delivery, then the bounded peer travel along this path.
+    head = Math.min(head, segmentDistance(other, points[i - 1], points[i]) - (16 + (90 + rivalSpeed) * .15 + rivalSpeed * .05 * i));
+    for (let j = 1; j < other.body.length; j++)
+      physical = Math.min(physical, segmentGap(points[i - 1], points[i], other.body[j - 1], other.body[j]) - 24);
+  }
+  return {physical, head, clearance: Math.min(physical, head)};
+}
+function guardedController(create, rivalPolicy) {
+  const rivalSpeed = rivalPolicy === 'unboosted-90' ? 90 : rivalPolicy === 'practice-150' ? 150 : null;
+  if (rivalSpeed === null) throw new Error('exact_guarded_rival_policy_required');
+  const preferred = create();
+  return (state, user) => {
+    const own = state?.players?.find(player => String(player.user_id) === String(user));
+    if (!own) return null;
+    const intent = preferred(state, user), current = commandClearance(state, own, intent.angle, rivalSpeed);
+    if (current.clearance >= 0) return {...intent, diagnostic: {...intent.diagnostic, command_safe: true, command_clearance: current.clearance, rival_speed_bound: rivalSpeed}};
+    const angles = [-1, 1].map(sign => ({angle: wrapped(own.angle + sign), sign}));
+    angles.push({angle: Math.atan2(-own.y, -own.x), sign: 0}, {angle: own.angle, sign: 0}, {angle: intent.angle, sign: 0});
+    const options = angles.map(option => ({...option, ...commandClearance(state, own, option.angle, rivalSpeed)}))
+      .sort((a, b) => Number(b.physical >= 0) - Number(a.physical >= 0) ||
+        (a.physical < 0 && b.physical < 0 ? b.physical - a.physical : 0) ||
+        Number(b.clearance >= 0) - Number(a.clearance >= 0) ||
+        (a.clearance >= 0 && b.clearance >= 0 ? Math.abs(wrapped(a.angle - intent.angle)) - Math.abs(wrapped(b.angle - intent.angle)) : b.clearance - a.clearance));
+    const selected = options[0];
+    return {angle: selected.angle, boost: false, diagnostic: {mode: 'safe_turn', turn_sign: selected.sign, turn_radius: observedRadius(state, own),
+      command_safe: selected.clearance >= 0, command_clearance: selected.clearance, rival_speed_bound: rivalSpeed}};
+  };
+}
+export function createGuardedResourceGrowthController({rivalPolicy = 'unboosted-90'} = {}) {return guardedController(() => resourceGrowthController(true), rivalPolicy);}
+export function createGuardedOuterOrbitController({rivalPolicy = 'unboosted-90'} = {}) {return guardedController(createOuterOrbitController, rivalPolicy);}

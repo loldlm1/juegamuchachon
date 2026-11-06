@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createResourceGrowthController, createOuterOrbitController} from '../../deployment/benchmark/culebreo-growth.mjs';
+import {createResourceGrowthController, createOuterOrbitController, createGuardedOuterOrbitController, createGuardedResourceGrowthController} from '../../deployment/benchmark/culebreo-growth.mjs';
+import {segmentDistance, createPractice, snapshot, input, advance} from '../../assets/js/snake/practice_engine.ts';
+import {profile as base} from '../../assets/js/snake/practice_test_profile.ts';
 
 const own = change => ({user_id: 1, x: 140, y: 0, angle: 0, score: 0, deaths: 0, body: [{x: 140, y: 0}], ...change});
 test('resource collector retains reachable outer food while a long tangential head has a safe inward turn circle', () => {
@@ -29,4 +31,53 @@ test('outer orbit is an ordinary bounded yielding role and creates no food, mass
   player.x = 150;assert.ok(Math.cos(steer(state, 1).angle) > 0);
   assert.equal(tangent.boost, false);assert.deepEqual(before.food, state.food);
   assert.equal(steer(null, 1), null);assert.equal(createResourceGrowthController()(null, 1), null);
+});
+
+// Static PUBLIC geometry risk only, not an earned-mass engine or quality run.
+test('orbiter clearance covers its bounded turning motion before reaching the requested heading', () => {
+  const player = own({x: 330, angle: 0}), rival = {user_id: 2, x: 358, y: 115, angle: Math.PI / 2, score: 13,
+    protected_ms: 0, body: [{x: 358, y: 115}, {x: 358, y: 15}]};
+  const state = {arena_radius: 400, rules_version: 'snake-configured-steering-rules-v1', players: [player, rival], food: []};
+  const intent = createGuardedOuterOrbitController()(state, 1);
+  const p = {...player};let nearest = Infinity;
+  for (let tick = 0; tick < 10; tick++) {
+    const difference = Math.atan2(Math.sin(intent.angle - p.angle), Math.cos(intent.angle - p.angle));
+    p.angle += Math.max(-.15, Math.min(.15, difference));p.x += 4.5 * Math.cos(p.angle);p.y += 4.5 * Math.sin(p.angle);
+    for (let i = 1; i < rival.body.length; i++) nearest = Math.min(nearest, segmentDistance(p, rival.body[i - 1], rival.body[i]));
+  }
+  assert.ok(nearest >= 24, `requested ray is clear, actual first0.5s turn approaches foreign body to ${nearest}`);
+  assert.equal(intent.diagnostic.command_safe, true);
+});
+
+test('guarded workload reports a trapped public geometry without claiming a safe command', () => {
+  const player = own({x: 330, angle: 0}), rival = {user_id: 2, x: 380, y: 55, angle: 1.15, score: 14,
+    protected_ms: 0, body: [{x: 380, y: 55}, {x: 358, y: 15}, {x: 350, y: -40}]};
+  const state = {arena_radius: 400, rules_version: 'snake-configured-steering-rules-v1', players: [player, rival], food: []};
+  const intent = createGuardedOuterOrbitController()(state, 1);
+  assert.equal(intent.diagnostic.command_safe, false);assert.ok(intent.diagnostic.command_clearance < 0);
+});
+
+test('legacy-contract controller debug retains earned food through delayed sampled inputs and a moving practice rival', () => {
+  const profile = {...base, game_release: '0.2.0', rules_version: 'snake-configured-steering-rules-v1', max_players: 2,
+    camera: 'own-follow-520', movement_version: 'size-aware-radius-v1', turn_radius_base: 30, turn_radius_length_divisor: 8, turn_radius_arena_divisor: 4};
+  let calls = 0, rng = 107;
+  const s = createPractice(profile, () => {
+    if (calls++ < 80) return calls % 2 ? (145.5 / 397) ** 2 : .5;
+    rng = (Math.imul(rng, 1664525) + 1013904223) >>> 0;return rng / 2 ** 32;
+  });
+  const control = createGuardedResourceGrowthController({rivalPolicy: 'practice-150'}), history = [{at: 0, state: snapshot(s)}], queue = [];
+  assert.equal(control(snapshot(s), 1).diagnostic.rival_speed_bound, 150);
+  let rivalBoosts = 0;
+  assert.deepEqual(s.players.map(player => player.score), [0, 0]);
+  for (let at = 0; at < 30000; at += 50) {
+    if (at % 200 === 0) queue.push({due: at + 50, intent: control(history.findLast(row => row.at <= Math.max(0, at - 100)).state, 1)});
+    while (queue.length && queue[0].due <= at) {const {intent} = queue.shift();input(s, intent.angle, intent.boost);}
+    advance(s, at + 50, true);history.push({at: at + 50, state: snapshot(s)});if (history.length > 5) history.shift();
+    if (s.players[1].boosting) rivalBoosts++;
+    if (at === 0) assert.equal(s.players[0].score, 40, 'all mass must be earned by real first-tick food pickups');
+  }
+  assert.equal(s.players[0].deaths, 0, 'debug fixture must not lose earned mass to delayed controller reversals or moving heads');
+  assert.ok(s.players[0].score >= 40);
+  assert.ok(rivalBoosts > 0, 'existing practice bot really uses its separately bounded150-speed policy');
+  assert.throws(() => createGuardedResourceGrowthController({rivalPolicy: 'arbitrary'}), /exact_guarded_rival_policy/);
 });

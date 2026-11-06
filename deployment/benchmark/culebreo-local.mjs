@@ -14,15 +14,15 @@ import {createControlResponseProbe} from './snake-probe-plan.mjs';
 import {dispatchSnakeMouse} from '../acceptance/snake-workload.mjs';
 import {steeringIntent} from './snake-protocol.mjs';
 import {amountMatches} from './amounts.mjs';
-import {createGrowthController, createExtendedGrowthController, createResourceGrowthController, createOuterOrbitController} from './culebreo-growth.mjs';
+import {createGrowthController, createExtendedGrowthController, createResourceGrowthController, createOuterOrbitController, createGuardedResourceGrowthController, createGuardedOuterOrbitController} from './culebreo-growth.mjs';
 import {createBrowserFailureDiagnostics} from '../acceptance/browser-failure-diagnostics.mjs';
 
 const target = localReplayPolicy({selection: process.env.CULEBREO_LOCAL_PROFILE || 'original-0.2.0', database: process.env.E2E_DATABASE, port: process.env.E2E_PORT});
 const run = process.env.BENCHMARK_RUN_ID, output = process.argv[2];
 const serverStartedAt = process.env.CULEBREO_SERVER_STARTED_AT, serverStarted = Date.parse(serverStartedAt || '');
 if (!Number.isFinite(serverStarted)) throw new Error('recorded_fresh_owned_server_start_required');
-if (![undefined, 'growth', 'extended-growth', 'resource-growth-v2'].includes(process.argv[3])) throw new Error('exact_local_workload_required');
-const resource = process.argv[3] === 'resource-growth-v2', extended = process.argv[3] === 'extended-growth', growth = resource || extended || process.argv[3] === 'growth', activeCount = growth ? 2 : 12;
+if (![undefined, 'growth', 'extended-growth', 'resource-growth-v2', 'resource-growth-v3'].includes(process.argv[3])) throw new Error('exact_local_workload_required');
+const guardedResource = process.argv[3] === 'resource-growth-v3', resource = guardedResource || process.argv[3] === 'resource-growth-v2', extended = process.argv[3] === 'extended-growth', growth = resource || extended || process.argv[3] === 'growth', activeCount = growth ? 2 : 12;
 if (!/^[a-f0-9-]{36}$/.test(run || '') || !output || !output.startsWith('/') || existsSync(output)) throw new Error('local_run_and_new_absolute_output_required');
 const owned = `/tmp/jm-benchmark-${run}.json`, stat = lstatSync(owned);
 if (!stat.isFile() || stat.size > 65536 || stat.mode & 0o077) throw new Error('private_owned_manifest_required');
@@ -39,12 +39,12 @@ const sourceChanges = execFileSync('git', ['diff', baseline, '--name-only', '--'
 if (target.selection === 'original-0.2.0' && sourceChanges.length) throw new Error('original_application_source_required');
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const helperFiles = ['culebreo-local.mjs', 'culebreo-local.sh', 'culebreo-candidate.sh', 'culebreo-replay-policy.mjs', 'culebreo-wallet-facts.mjs',
-  'culebreo-growth.mjs', 'culebreo-growth-verify.exs', 'culebreo-local-scenes.mjs', 'culebreo-local-observer.mjs', 'snake-source.mjs', 'snake-observer.mjs', 'snake-protocol.mjs', 'snake-visible.mjs', 'snake-probe-plan.mjs',
+  'culebreo-growth.mjs', 'culebreo-death-trace.mjs', 'culebreo-growth-verify.exs', 'culebreo-local-scenes.mjs', 'culebreo-local-observer.mjs', 'snake-source.mjs', 'snake-observer.mjs', 'snake-protocol.mjs', 'snake-visible.mjs', 'snake-probe-plan.mjs',
   '../acceptance/browser-failure-diagnostics.mjs', '../acceptance/snake-attach-diagnostics.mjs'];
 const report = {schema: 'jm-culebreo-local-replay-v2', ok: false, collection_result_only: true, run_id: run, selection: target.selection,
   server_process_started_at: serverStartedAt,
   artifact_role: target.selection === 'original-0.2.0' ? 'original-source application baseline' : 'combined current application candidate',
-  workload_profile: resource ? 'two rendered ordinary admitted/Listo players; observed-food collector with declared saved-curve dispatch and full rival connectors; yielding A-minus70 orbit peer; no boost; 300 real seconds; resource-growth-v2' : extended ? 'two rendered ordinary admitted/Listo players; retained turn-aware food targets across arena; no boost; 300 real seconds' : growth ? 'two rendered ordinary admitted/Listo players; regional forward-reachable food; no boost; 300 real seconds' : 'N12 nearest-food/contact/boost; one rendered and eleven native browser clients; then Práctica60s',
+  workload_profile: guardedResource ? 'two rendered ordinary admitted/Listo players; v3 retained safe fallback turn, actual600ms discrete-command and moving-head clearance; unchanged collector chord follower; yielding orbit peer; no boost;300 real seconds;resource-growth-v3' : resource ? 'two rendered ordinary admitted/Listo players; observed-food collector with declared saved-curve dispatch and full rival connectors; yielding A-minus70 orbit peer; no boost; 300 real seconds; resource-growth-v2' : extended ? 'two rendered ordinary admitted/Listo players; retained turn-aware food targets across arena; no boost; 300 real seconds' : growth ? 'two rendered ordinary admitted/Listo players; regional forward-reachable food; no boost; 300 real seconds' : 'N12 nearest-food/contact/boost; one rendered and eleven native browser clients; then Práctica60s',
   started_at: new Date().toISOString(), original_application_source: baseline,
   checkout: execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim(),
   application_changes_from_original: sourceChanges,
@@ -104,7 +104,7 @@ try {
   for (let i = 0; i < activeCount; i++) {
     const context = await browser.newContext({baseURL: target.origin, viewport: {width: 1280, height: 1000}, locale: 'es-VE'});
     contexts.push(context); context.setDefaultTimeout(15000);
-    await context.addInitScript({content: snakeObserverSource({selection: target.selection}) + '\n' + localSceneObserverSource()});
+    await context.addInitScript({content: snakeObserverSource({selection: target.selection, deathTransitions: guardedResource}) + '\n' + localSceneObserverSource()});
     const page = await context.newPage(); pages.push(page); observe(page); failures.observe(page, i);
     const health = await page.goto('/health'), peer = await health.serverAddr();
     if (peer?.ipAddress !== '127.0.0.1' || peer.port !== target.port) throw new Error('owned_loopback_peer_required');
@@ -147,7 +147,7 @@ try {
   report.attached_at = new Date().toISOString();
   pages.forEach((_, i) => failures.stage(i, 'active_game'));
   report.competition_canvas = await canvasMetadata(pages[0], '#game-canvas');
-  const probe = createControlResponseProbe(), growthControls = pages.map((_, i) => resource ? i === 0 ? createResourceGrowthController() : createOuterOrbitController() : extended ? createExtendedGrowthController() : createGrowthController()); let boost = false, sampled = 0;
+  const probe = createControlResponseProbe(), growthControls = pages.map((_, i) => guardedResource ? i === 0 ? createGuardedResourceGrowthController() : createGuardedOuterOrbitController() : resource ? i === 0 ? createResourceGrowthController() : createOuterOrbitController() : extended ? createExtendedGrowthController() : createGrowthController()); let boost = false, sampled = 0;
   report.concurrency = [];
   const end = performance.now() + 325000;
   while (performance.now() < end) {
@@ -156,7 +156,11 @@ try {
     if (growth && state.status === 'running') {
       for (let i = 0; i < pages.length; i++) {
         const snapshot = await pages[i].evaluate(() => window.__snakeProbe.state());
-        if (snapshot?.status === 'running') await dispatchSnakeMouse(pages[i], await pages[i].locator('#game-canvas').boundingBox(), growthControls[i](snapshot, manifest.actors[i].id));
+        if (snapshot?.status === 'running') {
+          const intent = growthControls[i](snapshot, manifest.actors[i].id);
+          await pages[i].evaluate(value => window.__snakeProbe.requested(value), intent);
+          await dispatchSnakeMouse(pages[i], await pages[i].locator('#game-canvas').boundingBox(), intent);
+        }
       }
     } else if (state.status === 'running') {
       const intent = probe.intent(state, before);
@@ -198,6 +202,10 @@ try {
   if (!verified?.ok) throw new Error('exact_persisted_finances_required');
   const scores = rows => JSON.stringify(rows.map(p => [p.user_id, p.score, p.rank]).sort((a, b) => a[0] - b[0]));
   if (!report.clients.every(c => c.terminal_outcome && scores(c.terminal_outcome.players) === scores(verified.outcome.players))) throw new Error('saved_terminal_outcome_mismatch');
+  if (guardedResource) {
+    report.no_boost_policy = {rival_speed_bound: 90, actors: report.clients.map(c => ({sent_boost_commands: c.boost_commands, observed_boosting_snapshots: c.activity.prepaid_boost_observations}))};
+    if (!report.no_boost_policy.actors.every(c => c.sent_boost_commands === 0 && c.observed_boosting_snapshots === 0)) throw new Error('declared_no_boost_workload_required');
+  }
   report.saved_contract = verified.contract;
   report.finances = {gross_minor: verified.gross_minor, house_minor: verified.house_minor, pool_minor: verified.pool_minor, commits: verified.commits, settlements: verified.settlements, pot_minor: verified.pot_minor, reserved_minor: verified.reserved_minor, incoming_minor: verified.incoming_minor,
     players: verified.players.map(p => ({prize_minor: p.prize_minor, net_minor: p.net_minor, available_minor: p.available_minor})), outcome: {elapsed_ms: verified.outcome.elapsed_ms, players: verified.outcome.players.map(p => ({score: p.score, rank: p.rank}))}};
