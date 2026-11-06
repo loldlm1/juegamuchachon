@@ -1162,7 +1162,7 @@
     "evidence": "../../docs/work/spec64/issue-70.md"
   },
   "ticket71": {
-    "status": "local-design-0.1.0-owner-accepted",
+    "status": "historical-local-design-0.1.0-owner-accepted",
     "entry": "chapitas.html",
     "styles": [
       "tokens.css",
@@ -1196,7 +1196,9 @@
       }
     ],
     "artworkApproval": "Existing owner-accepted identity reused without alteration; utility composition accepted within local design 0.1.0",
-    "evidence": "../../docs/work/spec64/issue-71.md"
+    "evidence": "../../docs/work/spec64/issue-71.md",
+    "historicalSource": "https://github.com/loldlm1/juegamuchachon/tree/7397594a8fcfbec40fad067218653678ead8c799/design/identity",
+    "supersededBy": "candidatePackages ticket91; exact historical acceptance retained"
   },
   "candidatePackages": [
     {
@@ -1310,6 +1312,44 @@
       "limits": "Standalone fixed presentation only; physical devices, actual game transport/input/contact and revised-art performance remain pending.",
       "sourceRevision": "2d5f1181502309311960bb26e67eebcf9f107280",
       "sharedSourceMaintenance": "Ticket94exports the same material unchanged; current shared source bytes/hashes are in assets and94measurement raw evidence. This88sourceSha256 map remains the exact reviewed88snapshot."
+    },
+    {
+      "designVersion": "0.2.0",
+      "ticket": 91,
+      "entry": "chapitas.html",
+      "styles": [
+        "tokens.css",
+        "styles.css",
+        "chapitas.css"
+      ],
+      "behavior": "chapitas.js",
+      "sourceRecord": "chapitas-integration.md",
+      "provenance": "PROVENANCE.md#91--selected-a-chapitas-and-activity-composition",
+      "status": "agent-reviewed-under-owner-delegation",
+      "reviewBasis": "Owner selected A and delegated routine design choices. Coordinator reviewed long390 direction and exact refreshed unknown/stale390 proofs with corrected helper copy; accepted under delegation. Source/proof hashes are in issue91; independent integration review remains separate. No direct owner unseen-image approval.",
+      "reusedAssets": [
+        "exports/wordmark.svg",
+        "exports/compact-mark.svg",
+        "fonts/montserrat.woff2"
+      ],
+      "newRasterAssets": [],
+      "newVectorAssets": [],
+      "components": [
+        {
+          "source": "chapitas.html",
+          "role": "selected-A-utility-composition",
+          "purpose": "Compact exact balances/actions, explicit gratis test units, native fictitious amount forms, request status, scope/freshness/completeness activity and unavailable real-payment region"
+        },
+        {
+          "source": "chapitas.js",
+          "role": "bounded-synthetic-state",
+          "purpose": "BigInt hundredths and existing limits, pending/incoming capacity/withdrawal holds, distinct independent completed/failed outcomes, access and same-request read recovery without storage or requests"
+        }
+      ],
+      "evidence": "../../docs/work/spec83/issue-91.md",
+      "limits": "Standalone presentation; no real wallet/provider/mail/storage, application/API/schema/financial-rule changes, physical/performance/payment/target acceptance",
+      "reviewedControllerSha256": "ce19cea31029ef12880a53afcf9f090b16d8959f96bc48c41fc9e1b2b426b7e3",
+      "reviewPacket": "../../docs/work/spec83/evidence/91/verification.json"
     }
   ],
   "retiredSources": [

@@ -6,6 +6,7 @@ const accountChoice = byId('account-state');
 const activityChoice = byId('activity-state');
 const requestChoice = byId('request-state');
 const longChoice = byId('long-content');
+const unknownReads = ['loading', 'error', 'unavailable'];
 const requestedAccount = new URLSearchParams(location.search).get('account');
 if (requestedAccount !== null) accountChoice.value = ['signed-in', 'signed-out', 'unverified'].includes(requestedAccount) ? requestedAccount : 'signed-out';
 let request = null;
@@ -63,20 +64,30 @@ function resetRequest() {
 }
 function renderBalances() {
   const wallet = current();
-  byId('available-balance').textContent = format(wallet.available);
-  byId('reserved-balance').textContent = format(wallet.reserved);
+  const unknown = unknownReads.includes(activityChoice.value);
+  const retained = ['partial', 'stale'].includes(activityChoice.value);
+  byId('available-balance').textContent = unknown ? 'Sin confirmar' : format(wallet.available);
+  byId('reserved-balance').textContent = unknown ? 'Sin confirmar' : format(wallet.reserved);
+  byId('available-help').textContent = unknown ? 'Confirma el saldo antes de preparar otra solicitud.'
+    : activityChoice.value === 'stale' ? 'Este importe pertenece a la última consulta confirmada. Vuelve a consultar antes de otra solicitud.'
+    : 'Puedes usarlas en otra entrada u operación simulada.';
+  byId('balance-confirmation').textContent = unknown
+    ? 'No hay un saldo confirmado para esta consulta. Sin confirmar no significa cero.'
+    : `${retained ? 'Último saldo confirmado' : 'Saldo confirmado'} de esta muestra · 06/11/2026, 10:30 · Caracas${request ? ' · con el estado de solicitud local elegido' : ''}`;
   const entrada = base().reserved;
   byId('reserved-help').textContent = entrada === 0n ? 'Todavía no apartaste una entrada.'
     : `${format(entrada)} chapitas apartadas para una entrada. Todavía no están comprometidas al bote.`;
   if (request?.kind === 'withdrawal' && requestChoice.value === 'pending') {
     byId('reserved-help').textContent += ` Además, ${format(request.amount)} chapitas reservadas para el retiro simulado pendiente.`;
   }
+  if (unknown) byId('reserved-help').textContent = 'La consulta no confirma las reservas actuales. El estado de tu solicitud se revisa por separado.';
 }
 const activityMessages = {
   empty: 'ⓘ Todavía no hay movimientos. Tu cuenta nueva comienza con 0 chapitas disponibles y 0 reservadas. Puedes explorar una recarga simulada gratuita.',
   loading: '◷ Buscando tus movimientos… Esta es una muestra fija de carga; no hay una consulta en curso. Puedes volver a ver el ejemplo.',
   error: '! No pudimos mostrar los movimientos. El error de consulta no confirma ni repite una operación. Vuelve a consultar el ejemplo.',
   partial: 'ⓘ Solo se muestra parte del historial. Los importes de este resumen pertenecen a la muestra completa; no se recalculan sumando las filas visibles.',
+  stale: '◷ Los movimientos están desactualizados. Conservamos el último dato confirmado de esta misma cuenta, no una lectura actual. Volver a consultar no repite ni completa una solicitud.',
   unavailable: 'ⓘ El historial no está disponible por ahora. Esto no cambia ni confirma el estado de una operación. Puedes volver a consultar el ejemplo.',
   success: '✓ Ya puedes revisar los movimientos otra vez. Consulta cada estado antes de preparar otra solicitud.',
 };
@@ -103,13 +114,21 @@ function appendRow(row, index) {
   const dl = document.createElement('dl'); dl.className = 'activity-amount';
   const pair = document.createElement('div'); const dt = document.createElement('dt'); dt.textContent = label;
   const dd = document.createElement('dd'); const numeric = document.createElement('strong'); numeric.className = 'amount-number'; numeric.textContent = format(amount);
-  const unit = document.createElement('span'); unit.className = 'activity-unit'; unit.textContent = ' chapitas';
+  const unit = document.createElement('span'); unit.className = 'activity-unit'; unit.textContent = ' chapitas de prueba';
   dd.append(numeric, unit); pair.append(dt, dd); dl.append(pair);
   const p = document.createElement('p'); p.className = 'activity-detail'; p.textContent = detail;
   li.append(intro, dl, p); byId('activity-list').append(li);
 }
 function renderActivity() {
   const state = activityChoice.value;
+  const unknown = unknownReads.includes(state);
+  byId('activity-scope').textContent = `Solo tu cuenta · ${longChoice.checked ? 'ArepitaConQuesoYGuasacacaDelÁvila' : 'Arepita'} · chapitas de prueba`;
+  byId('activity-freshness').textContent = unknown ? 'Última consulta: sin confirmar · muestra fija, sin conexión'
+    : `${state === 'stale' ? 'Último dato confirmado' : 'Consulta de muestra confirmada'}: 06/11/2026, 10:30 · Caracas`;
+  byId('activity-completeness').textContent = unknown ? 'Sin confirmar: no conocemos la cantidad de movimientos.'
+    : state === 'empty' ? 'Cuenta nueva conocida · 0 movimientos en esta muestra completa.'
+    : state === 'partial' ? '3 de 6 movimientos de esta muestra · contenido parcial; faltan filas.'
+    : '6 movimientos de esta muestra · orden más reciente primero. El alcance de la cuenta completa no está confirmado.';
   byId('activity-message').hidden = !activityMessages[state];
   byId('activity-feedback').textContent = activityMessages[state] || '';
   byId('activity-recovery').textContent = state === 'empty' ? 'Ver ejemplo con movimientos' : 'Volver a ver movimientos';
@@ -121,7 +140,7 @@ function renderActivity() {
 function renderRequest() {
   byId('request-panel').hidden = !request;
   const eligible = accountChoice.value === 'signed-in';
-  document.querySelectorAll('form button').forEach(button => { button.disabled = Boolean(request) || !eligible; });
+  document.querySelectorAll('form button').forEach(button => { button.disabled = Boolean(request) || !eligible || unknownReads.includes(activityChoice.value) || activityChoice.value === 'stale'; });
   if (!request) return;
   const status = requestChoice.value;
   const recharge = request.kind === 'recharge';
@@ -129,6 +148,8 @@ function renderRequest() {
   byId('request-title').textContent = recharge ? 'Tu solicitud de recarga simulada' : 'Tu solicitud de retiro simulado';
   byId('request-status').textContent = { pending: '◷ Pendiente', completed: '✓ Completada', failed: '! Fallida' }[status];
   byId('request-amount').textContent = format(request.amount);
+  byId('incoming-capacity').hidden = !recharge || status !== 'pending';
+  byId('incoming-capacity').textContent = `${format(request.amount)} chapitas de capacidad apartada para esta recarga pendiente: no es saldo disponible ni una reserva de entrada. Cuenta para el límite total.`;
   byId('request-copy').textContent = recharge ? {
     pending: 'Solicitud recibida en esta muestra. Todavía no se acreditó saldo. Esperar no garantiza que se complete.',
     completed: 'Recarga simulada completada: se acreditó el importe de prueba. No hubo una compra ni un pago real.',
@@ -144,17 +165,18 @@ function render() {
   byId('wallet-content').hidden = !eligible;
   byId('access-panel').hidden = eligible;
   const signedOut = accountChoice.value === 'signed-out';
-  byId('wallet-account').textContent = signedOut ? 'Sin sesión' : `Arepita ${eligible ? '✓' : '· correo sin confirmar'}`;
+  byId('wallet-account').textContent = signedOut ? 'Sin sesión' : `${longChoice.checked ? 'ArepitaConQuesoYGuasacacaDelÁvila' : 'Arepita'} ${eligible ? '✓' : '· correo sin confirmar'}`;
   byId('access-title').textContent = signedOut ? 'Primero, entra a tu cuenta' : 'Un pasito más: confirma tu correo';
   byId('access-copy').textContent = signedOut ? 'Inicia sesión con correo confirmado para consultar y usar las chapitas de prueba. Puedes seguir explorando los juegos.' : 'Confirma tu correo para consultar el saldo y usar sus operaciones. Mientras tanto, puedes explorar y practicar desde los juegos.';
   byId('access-next').href = signedOut ? './account.html?view=login' : './account.html?view=verification&account=unverified';
   byId('access-next').textContent = signedOut ? 'Iniciar sesión' : 'Confirmar correo';
+  byId('access-practice').href = `./practice.html?account=${accountChoice.value}`;
   renderBalances(); renderActivity(); renderRequest();
 }
 ['recharge', 'withdrawal'].forEach(kind => {
   byId(`${kind}-form`).addEventListener('submit', event => {
     event.preventDefault();
-    if (request || accountChoice.value !== 'signed-in') return;
+    if (request || accountChoice.value !== 'signed-in' || unknownReads.includes(activityChoice.value) || activityChoice.value === 'stale') return;
     const input = byId(`${kind}-amount`);
     const error = errorFor(kind, input.value);
     fieldError(kind, error);
@@ -171,11 +193,23 @@ byId('request-reset').addEventListener('click', () => {
   const kind = request.kind;
   resetRequest(); render(); byId(`${kind}-amount`).focus();
 });
-byId('activity-recovery').addEventListener('click', () => {
-  if (activityChoice.value === 'empty') resetRequest();
-  activityChoice.value = 'success'; render(); byId('activity-title').focus();
+function recoverActivity(loadExample = false) {
+  if (activityChoice.value !== 'empty' || loadExample) {
+    if (activityChoice.value === 'empty') resetRequest();
+    activityChoice.value = 'success';
+    previousActivity = 'success';
+  }
+  render(); byId('activity-title').focus();
+}
+byId('activity-recovery').addEventListener('click', () => recoverActivity(true));
+byId('activity-refresh').addEventListener('click', () => recoverActivity());
+let previousActivity = activityChoice.value;
+activityChoice.addEventListener('change', () => {
+  if (activityChoice.value === 'empty' || previousActivity === 'empty') resetRequest();
+  previousActivity = activityChoice.value;
+  render();
 });
-[accountChoice, activityChoice, longChoice].forEach(choice => choice.addEventListener('change', () => { resetRequest(); render(); }));
+[accountChoice, longChoice].forEach(choice => choice.addEventListener('change', () => { resetRequest(); render(); }));
 requestChoice.addEventListener('change', () => { renderBalances(); renderRequest(); });
 document.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); byId('main').focus(); });
 render();

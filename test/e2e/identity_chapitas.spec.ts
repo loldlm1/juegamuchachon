@@ -192,6 +192,64 @@ test('activity empty/loading/error/unavailable/partial/recovered states have mea
   }
 });
 
+test('activity reads distinguish unknown balances, retained confirmed data and capped history without settling a request', async ({ page }) => {
+  await open(page);
+  await expect(page.locator('#activity-scope')).toContainText('Solo tu cuenta');
+  await expect(page.locator('#activity-completeness')).toContainText('6 movimientos de esta muestra');
+  await expect(page.locator('#activity-source-limit')).toContainText('últimos 100');
+  await send(page, 'withdrawal', '3,33');
+  await review(page);
+  for (const state of ['partial', 'stale']) {
+    await page.getByLabel('Actividad de muestra').selectOption(state);
+    await balances(page, '380', '103,33');
+    await expect(page.locator('#balance-confirmation')).toContainText('Último saldo confirmado');
+    await expect(page.locator('#activity-freshness')).toContainText('06/11/2026');
+    await expect(page.locator('#activity-completeness')).toContainText(state === 'partial' ? '3 de 6' : '6 movimientos');
+    await expect(page.locator('#request-status')).toHaveText('◷ Pendiente');
+    await page.locator('#activity-refresh').click();
+    await expect(page.locator('#activity-title')).toBeFocused();
+    await expect(page.locator('#activity-state')).toHaveValue('success');
+    await balances(page, '380', '103,33');
+  }
+  for (const state of ['loading', 'error', 'unavailable']) {
+    await page.getByLabel('Actividad de muestra').selectOption(state);
+    await balances(page, 'Sin confirmar', 'Sin confirmar');
+    await expect(page.locator('#balance-confirmation')).toContainText('No hay un saldo confirmado');
+    await expect(page.locator('#activity-completeness')).toContainText('Sin confirmar');
+    await expect(page.locator('#request-status')).toHaveText('◷ Pendiente');
+    await page.locator('#activity-recovery').click();
+    await balances(page, '380', '103,33');
+    await expect(page.locator('#request-status')).toHaveText('◷ Pendiente');
+  }
+});
+
+test('pending recharge capacity is separate from available and reserved, with useful local next steps', async ({ page }) => {
+  await open(page);
+  await send(page, 'recharge', '10');
+  await balances(page, '383,33', '100');
+  await expect(page.locator('#incoming-capacity')).toContainText('10 chapitas');
+  await expect(page.locator('#incoming-capacity')).toContainText('no es saldo disponible');
+  await expect(page.locator('#real-payments')).toContainText('no están disponibles');
+  await expect(page.getByRole('link', { name: 'Ver mi ranking', exact: true })).toHaveAttribute('href', './ranking.html');
+  for (const account of ['signed-out', 'unverified']) {
+    await open(page, `?account=${account}`);
+    await expect(page.locator('#access-practice')).toHaveAttribute('href', `./practice.html?account=${account}`);
+  }
+});
+
+test('refresh keeps a known new wallet empty and cannot manufacture funds or activity', async ({ page }) => {
+  await open(page);
+  await review(page);
+  await page.getByLabel('Actividad de muestra').selectOption('empty');
+  await page.locator('#activity-refresh').click();
+  await balances(page, '0', '0');
+  await expect(page.locator('#activity-completeness')).toContainText('0 movimientos');
+  await expect(page.locator('#activity-list')).toBeHidden();
+  await page.locator('#activity-recovery').click();
+  await balances(page, '383,33', '100');
+  await expect(page.locator('#activity-list > li')).toHaveCount(6);
+});
+
 for (const [width,height] of [[320,812],[375,812],[390,844],[844,390],[1280,800]]) {
   test(`long amounts, labels, statuses and touch controls remain readable at ${width}x${height}`, async ({ page }) => {
     test.setTimeout(60000);
@@ -199,6 +257,7 @@ for (const [width,height] of [[320,812],[375,812],[390,844],[844,390],[1280,800]
     await open(page);
     await review(page);
     await page.getByLabel('Importes y texto largos').check();
+    await expect(page.locator('#wallet-account')).toHaveText('ArepitaConQuesoYGuasacacaDelÁvila ✓');
     await page.getByLabel('Actividad de muestra').selectOption('partial');
     await send(page,'withdrawal','0,01');
     await expect(page.locator('#available-balance')).toHaveText('89.999.999.899,98');
@@ -269,12 +328,12 @@ test('all request outcomes stay local without storage, cookies, real requests or
   expect(errors).toEqual([]);
 });
 
-test('connected browser journeys measure the new controller with separate same-source coverage sessions', async ({ page }) => {
+test('connected browser journeys capture raw controller coverage in one navigation', async ({ page }) => {
   await page.coverage.startJSCoverage({resetOnNavigation:false});
   await open(page,'?account=invalid');
   await review(page);
   for (const account of ['signed-out','unverified','signed-in']) await page.getByLabel('Cuenta de muestra').selectOption(account);
-  for (const state of ['empty','loading','error','unavailable','partial','success','available']) {
+  for (const state of ['empty','loading','error','unavailable','partial','stale','success','available']) {
     await page.getByLabel('Actividad de muestra').selectOption(state); if (state !== 'available' && state !== 'success') await page.locator('#activity-recovery').click();
   }
   await page.getByLabel('Importes y texto largos').check(); await page.getByLabel('Importes y texto largos').uncheck();

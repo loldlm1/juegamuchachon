@@ -162,26 +162,27 @@ All states use unchanged local assets and are independently reviewable without c
 | Terms dialog | Open, heading focus, keyboard/Escape, touch close | Scrollable native modal in short landscape; focus returns to trigger. Existing terms paraphrased, no new policy. |
 
 Empty lists, live sessions, true mail/availability, real verification/reset tokens, MFA and request timing are outside this seam. Five sizes and touch contexts supply local layout evidence, not physical-device acceptance. No state depends on motion or color alone.
-## #71 — chapitas/activity extension
+## #91 — current chapitas/activity extension
 
-[chapitas.html](chapitas.html) implements a standalone confirmed-account sample; explicit signed-out/unverified queries and reviewer selections show the application access boundary. Unknown account values fall back to signed out. The six fixed history entries are synthetic and newest first; normal issuance 500 minus entry 100 plus premio83,33 minus reserved100 equals383,33 available/100 reserved. The separate long fixture issues 90.000.000.000, commits 100, returns premio 99,99 and reserves 100: 89.999.999.899,99 available/100 reserved. Its net is −0,01. A failed recarga of 10 contributes no balance. A new-account sample starts 0/0 with no history.
+[chapitas.html](chapitas.html) keeps exact #71 base383,33 available/100 reserved:500−100+83,33−100, gameplay net−16,67. Long fixture is90.000.000.000−100+99,99−100 =89.999.999.899,99 available/100 reserved, net−0,01. A failed10recarga contributes nothing. Unknown account query fails signed out. [Source/fields/read contract](chapitas-integration.md) separates existing support from future completeness binding; [historical #71 acceptance](../../docs/work/spec64/issue-71.md) remains identifiable.
 
-| State / trigger | Feedback and connected next action | Boundary |
+| State / trigger | Feedback and recovery | Boundary |
 | --- | --- | --- |
-| Confirmed/default | Available/reserved summary, exact labeled history, recarga/retiro forms; rooms and games links | Synthetic account only, no session. |
-| Signed out / unverified | Access heading/explanation plus actual login/verification destination; wallet content hidden | Same confirmed-account balance/operation gate as router; practice remains accessible through games. |
-| Invalid input / insufficient / capacity exceeded | Associated visible alert, rejected value retained, field focus; correct and submit | Whole positive recarga; exact 1–2 decimal withdrawal; source 90.000.000.000 total bound and available balance. |
-| Pending request | Pending symbol/text, amount and held/uncredited explanation; both submit actions disabled | Request never means credited balance, completed withdrawal, payment or collected premio. |
-| Completed request, reviewer switch | Explicit completed label and exact credit/removal of withdrawal hold | Independent fixed outcome; never a player-selected provider result. |
-| Failed request, reviewer switch | No recarga credit / withdrawal reserve released; explicit failed symbol/text | No full entrada refund or prize implied. |
-| Prepare another sample | Request fixture reset, original base restored, field focus and both values retained | Reviewer reset, not a real cancellation or repeated pending request. |
-| Empty/new | 0 available/0 reserved, no movement list, free recarga example; show populated example | No invented account grant. |
-| Loading / error / unavailable | Specific fixed-query/uncertainty message; local history recovery | No request, spinner loop or automatic retry; balances do not claim operation confirmation. |
-| Partial | First three rows with complete-summary qualification; recover full list | Does not sum partial rows or alter a pending operation. |
-| Recovered | Complete six-row example and success text; logical heading focus | Query recovery only, not financial completion. |
-| Long amounts/content | Exact large numeric tokens including final cent digits remain unbroken; labels/units stack | Layout stress uses a consistent alternate history, existing max, local assets and no new money policy. |
+| Confirmed/default | Separate available/reserved summary; rooms, recarga/activity/ranking links;6 newest-first synthetic rows | Owner/unit scope and fixed06/11/2026,10:30 Caracas timestamp; no current-server-read claim. |
+| Signed out / unverified | Hide wallet/forms; actual login/verification destination plus fixture-preserving practice and public ranking | Existing confirmation gate, no local authentication or bypass. |
+| Invalid/insufficient/capacity | Associated alert, retained text, invalid field focus and correction | Whole positive recharge; cents withdrawal; exact max and available/reserved/incoming capacity. |
+| Submitted/pending | Focus request heading; ◷ Pendiente; blocked second submit; no automatic transition | Recharge credits nothing, incoming capacity separate; withdrawal available→reserved. |
+| Completed / failed | ✓ Completada or ! Fallida, exact distinct credit/hold removal/release | Independent reviewer outcomes, not player/provider controls. No “Retiro pagado”, Bs delivery, prize or profit. |
+| Reset | Retain both values/focus source input, restore synthetic base | Explicit example reset, no real cancellation/retry. |
+| Empty/new wallet | Known0/0; no list; ordinary refresh stays empty; “Ver ejemplo con movimientos” selects populated sample | No initial credit/grant promise or zero inferred from failed read. |
+| Loading / error / unavailable | Balances “Sin confirmar”; unknown count; fixed message and local recovery | Unknown is not zero. No actual query/spinner/retry mutation; chosen request remains pending. |
+| Partial |3of6 rows; last-confirmed balance/time; missing rows explicit; recover same request | No account-wide history promise or recalculation from visible rows. |
+| Stale |6older rows; last-confirmed balance/time and explicit outdated message; consult sample | Retained same-owner fixture, no currentness/completeness claim or request completion. |
+| Recovered | Six-row sample/confirmed synthetic timestamp, request outcome preserved, activity heading focus | Read recovery is independent of financial finality. |
+| Long amounts/Spanish | Exact final cents stay unbroken; wrapping units/names, stacked rows/forms | Existing max and alternate consistent history, no new financial policy. |
+| Real payments unavailable | Plain unavailable region, no cash action or real balance | Provider/provenance/cost/privacy/launch deferred. |
 
-No new artwork, mail, backend, provider selection, wallet mutation, persistence or runtime remote resources. Layout/browser evidence remains local emulation; the owner-accepted design 0.1.0 baseline does not establish physical-target or art-performance acceptance. See [ticket evidence](../../docs/work/spec64/issue-71.md).
+Account/long/new-wallet population switches reset requests; activity read switches preserve them. Local static controls never store/transmit input or call a wallet/provider/mail/API. Current application's last100 cap is explicit; no cursor/complete-history contract is invented. [#91 evidence](../../docs/work/spec83/issue-91.md) records actual browser checks and remaining physical/target limits.
 
 ## Integrated account/chapita transitions
 
