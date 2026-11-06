@@ -117,9 +117,9 @@ For a finite actual measurement, run `BASE_URL=http://127.0.0.1:4193 node design
 
 ## #69 — results and rankings review
 
-Open [results.html](results.html) for the complete synthetic result receipt and [ranking.html](ranking.html) for the daily/weekly ranking and shared data/type master. Catalog “Ranking” now reaches this local master. Stable competition destination: `results.html?state=pending` for the end transition; completed/refund/review fixtures are separate `state=settled`, `partial`, `tied`, `zero`, `review`, `refund` examples. Opening or changing a fixture never authenticates, settles, refunds or alters a balance.
+Open [results.html](results.html) for the complete synthetic result receipt and [ranking.html](ranking.html) for the maintained Culebreo ranking (weekly default, Hoy and Histórico; see #92 below). Catalog “Ranking” now reaches this local master. Stable competition destination: `results.html?state=pending` for the end transition; completed/refund/review fixtures are separate `state=settled`, `partial`, `tied`, `zero`, `review`, `refund` examples. Opening or changing a fixture never authenticates, settles, refunds or alters a balance.
 
-“Revisar estados” selects receipt outcomes, data loading/error/unavailable/empty/partial/recovered examples and source-valid long financial/name content. “Volver a consultar” preserves pending/review. The two long-form disclosures explain existing meanings without creating another terms policy. All artwork and font files reuse accepted assets unchanged; no new graphic source/export was required. [Ticket evidence](../../docs/work/spec64/issue-69.md) records source arithmetic, actual checks, rendered observations and limits.
+The receipt’s “Revisar estados” selects receipt outcomes, data loading/error/unavailable/empty/partial/recovered examples and source-valid long financial/name content. “Volver a consultar” preserves pending/review. The two long-form disclosures explain existing meanings without creating another terms policy. All artwork and font files reuse accepted assets unchanged; no new graphic source/export was required. [Ticket evidence](../../docs/work/spec64/issue-69.md) records source arithmetic, actual checks, rendered observations and limits.
 
 ```sh
 IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_results.spec.ts --project=chromium --timeout=60000
@@ -169,3 +169,16 @@ For new raster art, first discover the host's installed supported tools and nati
 ## Design 0.2.0 selected direction
 
 The owner selected **A · Ilustración viva** at PR #96/head `7f1cc5b`, containing source `803aebe`. The [single selected shell/art seed](treatments/) and [source/integration notes](treatments/README.md) replace the temporary comparison. [Selection evidence](../../docs/work/spec83/selection-84.md) records the exact revision, requested #85 neck/halo refinement and historical source links. B's implementation/assets are retired; old B links explain the retirement and show A. The original two-candidate packet/images remain historical evidence. Existing 0.1.0 asset approvals, physical/art-performance gaps and final package acceptance retain their scope.
+
+## #92 — complete ranking and reusable data/presentation seam
+
+Open [ranking.html](ranking.html). It is a standalone Culebreo/test-chapita fixture: week by default, day and all available history, positive public leaders, complete account participation and a separate own result. The selected A shell uses existing tokens, local marks/font/mascot; no artwork or dependency changed. Reviewer controls choose constituent populations, own identities and next promise outcomes. Player controls change period or refresh. They never query the application.
+
+`ranking-model.mjs` exports `scopeFor`, `aggregateRanking`, `validateSnapshot`, `createRankingStore`, `scopeKey` and `formatAmount`. `ranking-view.mjs` exports `renderRanking(root, state, {ownId, longNames})` and exact Caracas range/time presentation. Embed the bounded `#ranking-component` markup/data attributes and consume `ranking.css`; its list/summary/own state comes from one snapshot. `ranking.mjs` only wires this page and its explicitly synthetic reviewer seam. T12 will reconcile embedding into T03’s Culebreo detail; current catalog/receipt navigation remains usable. This contract does not implement or authorize a backend reader.
+
+```sh
+node --test --experimental-test-coverage --test-coverage-include='**/ranking-model.mjs' --test-coverage-lines=80 --test-coverage-branches=80 test/benchmark/identity_ranking.test.mjs
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4189 npm run test:e2e -- test/e2e/identity_ranking.spec.ts test/e2e/identity_results.spec.ts --project=chromium --timeout=60000
+```
+
+`IDENTITY_RANKING_EVIDENCE_DIR` selects ranking screenshots/V8 ranges; `IDENTITY_RESULTS_EVIDENCE_DIR` selects receipt/shared responsive evidence. Use the existing static server and pinned npm dependencies; normal app-mode skips both suites, selected mode requires BASE_URL. Serialize browser work on shared hosts. Native model line/branch coverage and browser V8 executable ranges are separate metrics. [#92 evidence](../../docs/work/spec83/issue-92.md) records actual checks, reusable snapshot/reader semantics, exact backend source/deltas and future consistency/load scenarios. Read counts prove only local prototype behavior; real API/query/load, physical-device and target acceptance remain unmeasured.

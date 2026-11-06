@@ -129,11 +129,11 @@ Permission/account state is inapplicable: this review page has no account or ext
 | Zero net | Independent allowed2-person,0%-fee offer; tied first places each receive100 | Zero profit/loss; retained conditions distinguish this from the15% four-person offer. |
 | Pending / review | Separate labels, unconfirmed prize/net and no settled standings | Consult retains pending and announces it; no fake successful settlement. |
 | Full interruption refund | Refund100, no prize, zero net, no commission; no settled standings | Rooms or explanation; no participant annul action, partial match does not resume. |
-| Daily / weekly ranking | Fixed Caracas dates5Nov/2–8Nov2026;1,2,2,4 tied places; settled net totals | Native period buttons keep focus; ranking is not a balance or gross-prize list. |
-| Own position | Explicit synthetic player at12 outside top ten | Empty period instead says no settled matches; no invented place. |
-| Data loading / error / unavailable | Specific heading/status and bounded recovery | Reopens same synthetic state; no network request or financial result is claimed. |
-| Data empty | Empty-period explanation, no ranking rows; own empty position retained | Explore games or restore complete fixture. Empty receipt hides invented results. |
-| Data partial / success | Missing rows disclosed; recovery confirms only completed display | Restore complete sample with focus on its status; pending stays pending. |
+| Ranking | Superseded by the maintained #92 family below | Historical #69 evidence remains tied to its original revision. |
+| Own result | Complete current positive/zero/loss/no-result behavior is in #92 below | No nonpositive winners-list rank. |
+| Receipt loading / error / unavailable | Specific heading/status and bounded recovery | Reopens same synthetic state; no network request or financial result is claimed. |
+| Receipt empty | No invented receipt/result | Explore games or restore complete fixture. Ranking empty populations are in #92 below. |
+| Receipt partial / success | Missing rows disclosed; recovery confirms only completed display | Restore complete sample with focus on its status; pending stays pending. |
 | Long content / prose | Source-valid large financial example, wrapping names and explanatory paragraphs | Keyboard disclosure and vertical reading; no new terms/consent policy. |
 
 All states use local assets and are independently reviewable without competition, application, database, accounts or balance mutations. The [#69 record](../../docs/work/spec64/issue-69.md) distinguishes browser assertions, actual screenshot inspection and remaining target evidence.
@@ -192,3 +192,22 @@ The reviewer index connects all six journeys and account/chapita/ranking masters
 [treatments/](treatments/) now presents selected A · Ilustración viva with catalog/info navigation, signed-out/unverified/confirmed fixtures, normal/Impulso/protected-return art, long name and optional visual-anchor/head-size proof. Its existing gate destinations and natural/valued-collision-food meanings are preserved. Protection hides boost trails; selectors remain reviewer fixtures, never game controls. `treatment=clean` shows A with an explicit B-retirement notice. Unknown/missing treatment values show A without that notice. No storage, worker, game socket, account or financial operation occurs.
 
 The owner selected the actual direction at PR #96/head `7f1cc5b`, source `803aebe`; [selection evidence](../../docs/work/spec83/selection-84.md) and the [source record](treatments/README.md) preserve exact scope, original comparison and inherited physical/performance gaps. Requested neck/halo refinement belongs to #85; expanded families and the complete design 0.2.0 package retain their separate acceptance status.
+
+## #92 — ranking, complete participation and own result
+
+The selected A family is [ranking.html](ranking.html); reviewer scenario/response/own selectors are explicitly synthetic and separate from player controls. Changing a reviewer selector alone performs no read. Loading a scenario starts a fresh local population while retaining the selected period. No account or financial operation occurs.
+
+| Trigger/state | Visible result | Next action / contract |
+| --- | --- | --- |
+| Entry | Culebreo / Esta semana; complete12/14 population, ten positive leaders, own loss | Hoy / Esta semana / Histórico; each changes only the local selection. |
+| Complete A/B/C/D | B+50 then A+10;2 de4; C−10 or D0 preserved personally | Every positive and negative constituent result is aggregated first. |
+| Own positive / outside top / loss / zero / absent / signed-out | Exact signed amount, truthful position or explicit no-result/access text | Positive own A at12 remains visible outside ten. Nonpositive own has no public position. |
+| Empty population / nonpositive population |0 de0 versus0 de2, different explanatory text | No invented ranked rows or own zero. |
+| Loading | Current selection is busy; same-scope prior data labeled anterior if available | Refresh disabled until completion; period controls remain usable. Repeated selected-period action performs no extra read. |
+| Complete / recovered | One complete list/count/own/cutoff bundle with last-success time | Manual refresh only; idle time and name-only rendering do not poll. |
+| Error / partial / unknown / wrong cohort | Same-scope older complete data stays explicitly anterior; otherwise “Resumen no disponible” | Retry preserves chosen period. Partial current payload never supplies Y or a fabricated zero. |
+| Deferred A→B→A | Old A and B completions cannot replace latest A | Monotonic request token plus scope, controlled promises and local-only read counts. |
+| Late settlement/correction | Weekly four-account example becomes3 de4 while Hoy remains2 de4 | Finished Monday, settled Thursday: no read-driven settlement; explain possible historical changes. |
+| Ties / large / long names | Shared positions and exact1.650.000.000,00; names wrap at all five viewports | Local Montserrat/marks/mascot, keyboard/44px touch/focus, explicit units; no new artwork. |
+
+Actual RED/GREEN, native model coverage, browser/V8 observations and remaining backend/physical-device limits: [#92 evidence](../../docs/work/spec83/issue-92.md).

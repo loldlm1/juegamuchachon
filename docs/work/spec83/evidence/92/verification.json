@@ -1,0 +1,172 @@
+{
+  "captured_at_utc": "2026-11-06T01:59:32.662579+00:00",
+  "integration_base": "185bb084c3b5b4baec6e8b6b5b97257ece49b74f",
+  "application_inspection_revision": "502f77f86b8cb0c15fe458dcae323d66d721a0cf",
+  "node": "24.16.0",
+  "npm": "11.13.0",
+  "playwright": "1.64.1",
+  "chromium": "156.0.8078.4",
+  "scope": "Synthetic standalone prototype. No API/database/real money or physical-device acceptance.",
+  "native_model_store": {
+    "tests_passed": 12,
+    "lines_percent": 100,
+    "branches_percent": 97.73,
+    "functions_percent": 100,
+    "target": "design/identity/ranking-model.mjs",
+    "command": "node --test --experimental-test-coverage --test-coverage-include='**/ranking-model.mjs' --test-coverage-lines=80 --test-coverage-branches=80 test/benchmark/identity_ranking.test.mjs"
+  },
+  "browser": {
+    "final_ranking_passed": 9,
+    "final_responsive_passed": 5,
+    "preserved_earlier_receipt_navigation_resource_focus_v8_passed": 8,
+    "one_combined_22_test_run_claimed": false,
+    "viewports": [
+      [
+        320,
+        812
+      ],
+      [
+        375,
+        812
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        1280,
+        800
+      ]
+    ],
+    "metric_note": "V8 executable function/block ranges below are not line, branch or byte coverage."
+  },
+  "ranking_v8": [
+    {
+      "url": "http://127.0.0.1:4189/ranking.mjs",
+      "functions": 15,
+      "executedFunctions": 12,
+      "ranges": 22,
+      "executedRanges": 19
+    },
+    {
+      "url": "http://127.0.0.1:4189/ranking-model.mjs",
+      "functions": 28,
+      "executedFunctions": 28,
+      "ranges": 120,
+      "executedRanges": 106
+    },
+    {
+      "url": "http://127.0.0.1:4189/ranking-fixtures.mjs",
+      "functions": 15,
+      "executedFunctions": 13,
+      "ranges": 36,
+      "executedRanges": 34
+    },
+    {
+      "url": "http://127.0.0.1:4189/ranking-view.mjs",
+      "functions": 12,
+      "executedFunctions": 12,
+      "ranges": 70,
+      "executedRanges": 68
+    }
+  ],
+  "preserved_receipt_v8": {
+    "metric": "V8 nested function/block offsets for the receipt-only script; not line, branch or byte coverage",
+    "executedRanges": 118,
+    "totalRanges": 119,
+    "executedFunctions": 14,
+    "totalFunctions": 14
+  },
+  "rendered_text_contrast": {
+    "ranking-contrast-1280x800": {
+      "h1": 18.224873502629112,
+      ".specimen-label": 11.12798360994924,
+      "td small": 14.068107422643363,
+      "#long-form p": 18.224873502629112
+    },
+    "ranking-contrast-320x812": {
+      "h1": 18.224873502629112,
+      ".specimen-label": 11.12798360994924,
+      "td small": 14.068107422643363,
+      "#long-form p": 18.224873502629112
+    },
+    "ranking-contrast-375x812": {
+      "h1": 18.224873502629112,
+      ".specimen-label": 11.12798360994924,
+      "td small": 14.068107422643363,
+      "#long-form p": 18.224873502629112
+    },
+    "ranking-contrast-390x844": {
+      "h1": 18.224873502629112,
+      ".specimen-label": 11.12798360994924,
+      "td small": 14.068107422643363,
+      "#long-form p": 18.224873502629112
+    },
+    "ranking-contrast-844x390": {
+      "h1": 18.224873502629112,
+      ".specimen-label": 11.12798360994924,
+      "td small": 14.068107422643363,
+      "#long-form p": 18.224873502629112
+    },
+    "results-contrast-1280x800": {
+      "h1": 18.224873502629112,
+      ".specimen-label": 11.12798360994924,
+      "td small": 8.589890558065976,
+      "#long-form p": 18.224873502629112
+    },
+    "results-contrast-320x812": {
+      "h1": 18.224873502629112,
+      ".specimen-label": 11.12798360994924,
+      "td small": 8.589890558065976,
+      "#long-form p": 18.224873502629112
+    },
+    "results-contrast-375x812": {
+      "h1": 18.224873502629112,
+      ".specimen-label": 11.12798360994924,
+      "td small": 8.589890558065976,
+      "#long-form p": 18.224873502629112
+    },
+    "results-contrast-390x844": {
+      "h1": 18.224873502629112,
+      ".specimen-label": 11.12798360994924,
+      "td small": 8.589890558065976,
+      "#long-form p": 18.224873502629112
+    },
+    "results-contrast-844x390": {
+      "h1": 18.224873502629112,
+      ".specimen-label": 11.12798360994924,
+      "td small": 8.589890558065976,
+      "#long-form p": 18.224873502629112
+    }
+  },
+  "source_sha256": {
+    "design/identity/ranking.html": "59099b2aa753f71d8c0a078813e9a50c15507edaba3c7b8d5b05379f079343d8",
+    "design/identity/ranking.css": "f30ea9f5305a2580ffe3442175f9ac9afbc7058258aa06e2b5b0aba8c971d735",
+    "design/identity/ranking-model.mjs": "d52030e505841c0789293b30e24fd558014edd46f96e6cd0f0d3d0b35a7e7bbc",
+    "design/identity/ranking-fixtures.mjs": "d306316f42aa766a6d87987f1d3fc92026e436432e6387eedafe758454dc6ede",
+    "design/identity/ranking-view.mjs": "d95c23a0dfd41958c085f28793023c922847c7ff2f60bb9011da516b9f501938",
+    "design/identity/ranking.mjs": "3f55d40c536e000043d07b2bd4d9fe5dbed398fc582e1632f32f8e8026551522",
+    "design/identity/results.js": "1b73781a9eed28c82499fc837690b25248afd5674ece956c40d2ff5846d03e55",
+    "design/identity/results.css": "72862f0056da00495388e0d003481e174674965f9ec52f1da1e568b1d8cccb77",
+    "test/benchmark/identity_ranking.test.mjs": "435267477589d973154b8ce43361d6f74f751795f89241cd5faae00128e08502",
+    "test/e2e/identity_ranking.spec.ts": "ddb1f36dab5628fb791831fba30ca407d0bb2743d8e823f2ca192186b29990de",
+    "test/e2e/identity_results.spec.ts": "c6c3971c7e7e05c90d7d5490c26d23733cedd0ac41fa8b2f9bf399287d1d569b"
+  },
+  "proof_sha256": {
+    "ranking-default-1280.png": "1c109949c2cf9a4032bfdda84d821b0d58e57657a5b35f87e276d8e9f7eff592",
+    "ranking-four-own-loss.png": "cf92c87246fc10fd612c98977bb67af1fbebfc2699b3788b664f64909b454372",
+    "ranking-large-390.png": "05b74cfc90995b2d27d251c6c54259c4d1a43067ee29908165337ee056c9c7ad",
+    "ranking-long-320.png": "4bf531d45580b78d25c70f0129d195e4e2a74c01298cf149aac975ff13dc47be",
+    "ranking-stale.png": "98c9a710c7a7e9e35cb5f71a916d555db137340df03a74d83995803437770810",
+    "ranking-unavailable.png": "512611ad56bdaa680caf0faabe5bc4d7d992676301dfd5f39aada06e4ee48f22"
+  },
+  "gaps": [
+    "2.27% native model branches unexercised; no native controller/view line/branch percentage claimed.",
+    "Backend per-game/history/full-population/cutoff/completeness API/query correctness and concurrency/load/cost remain future work.",
+    "Physical SM-T725 Chrome, unspecified phone, actual-size touch and art-performance acceptance remain pending."
+  ]
+}
