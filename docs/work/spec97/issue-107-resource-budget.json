@@ -56,14 +56,6 @@
     "provenance": "collector starts after the recorded owned server process; same-host wall timestamps supply a conservative remaining bound"
   },
   "active_after": true,
-  "eligible_resource_maxima": {
-    "players": 2,
-    "food": 40,
-    "coordinates_per_player": 121,
-    "total_coordinates": 145,
-    "observed_own_arc_world": 536.0007230037642,
-    "required_meaningful_envelope": "48–119coordinates /208–528world arc reached; largest sampled body121/536.000723; no capacity extrapolation"
-  },
   "coverage": [
     {
       "bands": {
@@ -295,5 +287,20 @@
   "review_corrections": [
     "Before any candidate: distinct queue cap tightened1.402→1.274ms to obey current root no-regression annotation; no prior metric ceiling is relaxed.",
     "Coordinates-only counts222/8 are distinct from strictjoint coordinate/arc counts220/6."
-  ]
+  ],
+  "observed_original_resource_bounds": {
+    "players": 2,
+    "food": 40,
+    "coordinates_per_player": 121,
+    "total_coordinates": 145,
+    "observed_own_arc_world": 536.0007230037642,
+    "required_meaningful_envelope": "48–119coordinates /208–528world arc reached; largest sampled body121/536.000723; no capacity extrapolation"
+  },
+  "comparison_method": {
+    "fixed_controlled_scope": "same frozen adaptive controller code/roles,2admitted rendered players,300real game seconds,1280x1000/DPR1,offered200ms/native100ms transport model,unchanged natural/collision food rules and saved offer amounts; actual saved turning profile is an explicit controller input",
+    "required_common_coverage": "meaningful48–119coordinates/208–528world arc must be observed, alongside fixed98profile sample requirements",
+    "whole_candidate_interval": "every metric uses ALL observations over the complete candidate300seconds; retain actual input offers/ACKs/minima/maxima/tails and whole-collector maxima; never filter observations above original body/food counts",
+    "output_comparability": "original121coordinates/536arc/food40/total145 are OBSERVED outputs, not new game capacity limits or automatic exclusion thresholds. Mechanics-dependent output differences under the same controlled scope require explicit attribution/comparability assessment while all numerical budgets remain fixed. Larger controlled input scope needs a new original baseline.",
+    "no_waiver": "no extra headroom, threshold relaxation, sample filtering or capacity/optimality claim"
+  }
 }
