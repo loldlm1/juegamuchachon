@@ -94,23 +94,24 @@ Exact prize examples use the existing adaptive schedule at entrada100 and commis
 
 Exact titles/accents remain **Juegamuchachón**, **Corredera** and **Pinta la Zona**. These expressions do not rename runtime identifiers/releases or change either proposal's mechanics. The full exact copy is in the local HTML/JavaScript specimen; the table records meaning and editorial traceability.
 
-## #68 — competition, connection and end transition
+## #88 — selected A competition, connection and end transition
 
-Rendered in [competition.html](competition.html), using fixed synthetic moments. Existing source references preserve meaning only; no application change is made.
+Current [competition.html](competition.html) uses fixed synthetic moments and the ONE current kit. The original #68 [copy/source](https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/COPY.md#68--competition-connection-and-end-transition) and [evidence](../../docs/work/spec64/issue-68.md) retain their historical design0.1 scope. Exact inspected revisions, fields/units/freshness, support/deltas and later scenarios are in [the handoff](competition-integration.md).
 
-| Key | Existing source / current meaning | Proposed visible copy | Preserved meaning |
+| Key | Existing source / current meaning | Visible copy | Preserved meaning |
 | --- | --- | --- | --- |
-| competition.connecting | `assets/js/snake/index.ts` / `transport.ts`: join/rejoin of fixed participant | “Volviendo a tu partida” / “Tu plaza ya pertenece a esta partida.” | Returning does not collect another entry. The review button selects a fixed active moment, not actual admission. |
-| competition.active | `snake/index.ts`: server state supplies remaining time and points; ADR0001 | “TIEMPO RESTANTE” / “PUNTOS” / “En curso · muestra fija” | Browser draws; server owns clock/result. 02:14 and 248 are synthetic fixed data, not a timer or fresh snapshot. |
-| competition.reconnecting | `snake/transport.ts`, room connection terms | “Se perdió la conexión” / “Conservamos la última vista…” | State may have advanced. Time continues; no automatic refund, bot replacement or repeated entry. “Reintentar conexión” returns to the connecting fixture. |
-| competition.menu | Existing `snake-game-menu`, preferences and controls | “Tu partida sigue” / “El tiempo de la partida continúa mientras revisas el menú.” | No competitive pause. Existing joystick side and opposite-side boost height are visual settings only; no persistence. |
-| competition.points | Glossary puntuación, `games/snake.ex` | “Los puntos son masa ganada, no chapitas.” | Food and boost affect earned mass, never wallet credit or collectible chapitas. |
-| competition.effects | Existing prepaid boost/protected reappearance | “Impulso · gasta masa” / “Reaparición protegida” | Only existing mutually exclusive signals; protection suppresses boost. No future pickups, skins or newly available powers. |
-| competition.partial | Browser last-view uncertainty, no proposed authority | “Datos parciales · última vista” | Last pictured data is incomplete; no fake fresh-state assertion, rank, RTT or FPS. |
-| competition.error | Bounded unavailable-view fixture | “No pudimos recuperar la vista” / “Reintentar conexión” | Cannot confirm current match from this view. Error does not stop server time or guarantee refund; retry consults the same match. |
-| competition.ended | ADR0002 finite match, ADR0005 durable final result/settlement | “El tiempo llegó a cero” / “312 puntos” / “Ver estado del resultado” | End-of-clock is distinct from confirmed result/positions/prizes/settlement. No authoritative outcome, wallet credit or ranking write. |
-| competition.result-pending | Clock end does not confirm a saved result; #69 now supplies its destination | “Resultado por confirmar” / “Ver estado del resultado” | Native link opens the explicitly later synthetic saved-result/pending-settlement receipt. Clock closure and consultation do not establish or settle the result. |
-| competition.dismiss | Existing native panel close convention, prior #66 correction | Escape / “Volver a la escena” | Closes presentation only; does not erase terminal state, retry, reset last points/effect or pause competition. |
+| competition.connecting | `snake/index.ts` / `transport.ts`, authenticated fixed participant | “Volviendo a tu partida” / “Tu plaza ya pertenece a esta partida.” | Return to same match without another entrada; local active button never admits anyone. |
+| competition.active | Validated authoritative snapshot fields | “TIEMPO RESTANTE” / “MASA GANADA · PUNTOS” / “2 participantes” / “Muestra fija” |02:14/248 are one fixed sample; points are earned mass, never chapitas. No live clock/result claim. |
+| competition.reconnecting | Existing transport recovery | “Se perdió la conexión” / “Conservamos la última vista…” | Time continues; no automatic refund, bot replacement or repeated entry. Retry returns to connecting. |
+| competition.recovered | Newly accepted same-match state, represented by an explicit local action | “Conexión recuperada · muestra fija” / “misma partida, mismos 2 participantes y una sola entrada” |02:06/256 is another independent fixed instant, never elapsed local waiting or measured transport. |
+| competition.menu | Existing opposite-side preferences and menu | “Tu partida sigue” / “El tiempo de la partida continúa mientras revisas el menú.” | No pause. Placement is unsaved here; real pointer/left-right keys/held boost/touch help keeps its current meaning. |
+| competition.effects | Existing enabled/authoritative boosting/protected fields; shared presentation model | “Impulso · gasta masa” / “Reaparición protegida” / “Sin impulso disponible” | Paid/empty/disabled are explicit fixture facts. Holding alone never promises acceleration; protection suppresses trail. Exact preactivation credit reason remains a conditional read addition or wording choice. |
+| competition.freshness | Retained snapshot uncertainty | “Última vista” / “Última señal” / “Datos parciales” | Connecting/reconnecting/error/partial never call retained effects current. No synthetic RTT/FPS, fresh rank or result. |
+| competition.input | Bounded synthetic button hold/release | “Controles de muestra · escena fija” / “Prueba los controles…” | Hold/release/cancel/blur/menu/connection reset visible request; selected snapshot effect is independent. Joystick arrow feedback never moves the snake or changes real input policy. |
+| competition.error | Unavailable-view fixture | “No pudimos recuperar la vista” / “Reintentar conexión” | Last points/time/effect retained; no server pause or refund guarantee. Same match retry/rooms remain usable. |
+| competition.ended | Finite clock is distinct from saved outcome/settlement | “El tiempo llegó a cero” / “Resultado por confirmar” / “Ver estado del resultado” |00:00/312 has no confirmed rank/prize/save. Link opens independently later synthetic saved-result/pending receipt. |
+| competition.dismiss | Native dialog context | Escape / “Volver a la escena” | Dismiss only the panel, return menu focus and preserve state/last snapshot. No reset/retry/settlement through Escape. |
+| competition.crowded | Separate reviewer-only art plate | “REVISIÓN DE ARTE · FUERA DE LA PARTIDA” / “No modifica la partida de 2 participantes” |12 figures/70natural/10collision is composition stress only, no new capacity, roster member or admission. |
 
 ## #73 / #94 — reviewer-only rendering copy
 

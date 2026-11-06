@@ -1,0 +1,213 @@
+{
+  "inspectedRevision": "87692720fbaeb3fcf559899c090460baf99aa9fc",
+  "immutableBaseline": "7397594a8fcfbec40fad067218653678ead8c799",
+  "method": "read-only source inspection and exact byte comparison; no backend/runtime tests",
+  "sources": [
+    {
+      "path": "lib/juegamuchachon/games.ex",
+      "sha256": "966e7acfc95cc02e51f206508dab508c76920ef950b3ba54ba7058c547582223",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon/game_runtime/session.ex",
+      "sha256": "3bba5cbe1699931596c355b1b4c3d7cfc487b8e32b094ed62d26971fe703dbde",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon/games/snake_boost.ex",
+      "sha256": "281ac3a37985e0b1d14de180a07013b13810cae275ea3e31fd6e6b7860d46ede",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon/games/snake.ex",
+      "sha256": "8a6daaa80b5e69d4101d5b47bdad4c99d6d17b8e5f5400e4a1ed1d9784bd6c68",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon/rooms.ex",
+      "sha256": "8f424b23f2ae28d5d11bf4a5eef781700833f97168333d25511609bcc32cdf64",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon/game_runtime.ex",
+      "sha256": "a5fead74356ede7db564be55afeebe77f06a0bd465e6f46ede05f0079e2fc2e6",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon/settlements.ex",
+      "sha256": "78027d9d8f1f62a88f7b2d0226ba27b725a459fffb4f56ac3d786e5119827b96",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon/recovery.ex",
+      "sha256": "fc30517ce9e6cefcabd79e81110091007cd6c070552c8e703deeec77f9fa3695",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "lib/juegamuchachon_web/channels/game_channel.ex",
+      "sha256": "7ee88ade6976fd54f5d9e46e34057ced811634ba2f6d876a394176b755072ab0",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/transport.test.ts",
+      "sha256": "ef7a9cb279442c3cf3d8efd3da9ec8a64df9d5710fa67fd71e4633d5c49964d4",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/settings.test.ts",
+      "sha256": "3815d0c54ed9de7abe456fe96ed054a617e905b29471fd4c2b1f25a23619ddfa",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/adaptive.test.ts",
+      "sha256": "a42fea2183017a79967794524f9bae4395f59920fdbfa53a889b33d59350e277",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/practice.test.ts",
+      "sha256": "fe81b28d946f28fdbd175d62c312602680e2c81b0f18bd2765e6f720bd998eaa",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/lifecycle.test.ts",
+      "sha256": "ede8b6f22c88a95fb89db9a6b2fa0e78d5104bd7e9b5037d071fb245328ac844",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/practice_engine.test.ts",
+      "sha256": "9fa3b52c8e27241ef30fef0be2a05502800b789a2eabea64742850375dc6371e",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/preferences.test.ts",
+      "sha256": "f082d86b113de186d4204c031f542fd490907933d5aa21a2b8de5f8472144665",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/practice_test_profile.ts",
+      "sha256": "668a39b7b509f7051b0b6a4d80b676537709c302b841e813f13271c2c5495b0a",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/protocol.ts",
+      "sha256": "1cc45eb91e1930edb071d6ab2a42b3176ef36e1ca91ef37f6870b80d4c3546bb",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/practice_worker.ts",
+      "sha256": "ebe962893db69921899f8abbdc8e50e17bb5bfb0194f910e971ccb7956742b62",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/comeback.test.ts",
+      "sha256": "b349a5eb1fc1243f43204a4901236810dc29155cfae17a18f6ef38b5b3f3ddfc",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/practice_engine.ts",
+      "sha256": "43847678e9ad788ae986a8cebb992a2e4370c6769ec2aefcdde5aea90007720d",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/viewport.test.ts",
+      "sha256": "42734b0685f48d01d5bbac9f0534cf253b1e7160b1979b727edfb22a19e617ed",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/performance.test.ts",
+      "sha256": "c485f021b33b2c3d33dc5ecd5536dd88acc15e2e760173baaaa648d3c774146c",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/settings.ts",
+      "sha256": "446962d6ef94beba32bb8336db48cb173c1c33413a687d12a46bc2165523265e",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/practice.ts",
+      "sha256": "ba449737a0cb7710a13aa723dcc787fca5813aee3627c7aa511ccc5c3601a622",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/preferences.ts",
+      "sha256": "1678c27db2374f12750aac68b92e821c4fd8a77b1ebc1edc9dd4954077f526d1",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/steering_parity.test.ts",
+      "sha256": "1187ff309e5c43ec90c59b32ce2a7cd9dfab529f556b4b77bab5313f09a4eae0",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/steering_controls.test.ts",
+      "sha256": "d052728bcfcb60214fda2d2e6b001b1758f9133d9d1d65a81bce5c87a5157bb1",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/practice_protocol.test.ts",
+      "sha256": "aee74ec0b6cf3dcbbf50d646fea2ac748563e63946952bf990b004a1077c3aa1",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/configured.test.ts",
+      "sha256": "67dbd1364cd8106768ccd263b96b748d6114432781655e37d56d862cd91b5464",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/controls.test.ts",
+      "sha256": "30a8bde63f16a59a7cb65ed563026f137fed9b084be65fee7e18b9c286ccc360",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/index.ts",
+      "sha256": "c93f5eb0c6e1f6398f8fb710011286e73a20e5c1d0727435440fa75d53a9fe57",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/client.test.ts",
+      "sha256": "282068b1b99dc541ef0ec5a0807e58649133029bb427ac71304549a034816524",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/performance.ts",
+      "sha256": "329a392960f78ddfde02b0d0d0b666d3b4d4c4ee9fab3746d3231062ace90f03",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/practice_protocol.ts",
+      "sha256": "2c53b120aaad21ac4aa6ef75b5f999e5d121c27df7925d24173f8639b19ca12b",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/practice_worker.test.ts",
+      "sha256": "f259b956bdd7a7699f71d41ef303604076a5e278cafd12751da1e74166fbca81",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/render.ts",
+      "sha256": "aeb8b4f3e447fe5af3fbacf2245deb98a241aecb946ff412751053bbecb1eaad",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/controls.ts",
+      "sha256": "160ee754b8725a0389bc14068b74a24b107dba48495a72f116aa1ff910dd3783",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/transport.ts",
+      "sha256": "5e4656c2177b87cb062d737610fba5a7555ba9e0b440208675cd3b96ad36d56c",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/contact.test.ts",
+      "sha256": "83c99eecf872e8ed0ab611fb77a824f24a6b3ed677044b928d121a97ebb63f66",
+      "identicalToImmutableBaseline": true
+    },
+    {
+      "path": "assets/js/snake/steering.test.ts",
+      "sha256": "a92192375369f1ad00837fdb272bdbe1b09a382c16a3c32ea0cec4de0b798090",
+      "identicalToImmutableBaseline": true
+    }
+  ],
+  "recheckedAtIntegrationRevision": "08c80f4934a1c00fa451636ad465170c6cebdac7"
+}

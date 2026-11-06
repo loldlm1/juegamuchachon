@@ -1,0 +1,269 @@
+{
+  "scope": "Standalone selected-A #88; no application/runtime/device/performance acceptance",
+  "environment": {
+    "node": "24.16.0",
+    "npm": "11.13.0",
+    "playwright": "1.64.1",
+    "browser": "Chromium headless-shell1248",
+    "viewports": [
+      [
+        1280,
+        800
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        320,
+        812
+      ],
+      [
+        375,
+        812
+      ]
+    ],
+    "browserLock": "/tmp/jm-spec83-browser.lock",
+    "ownedServerPort": 4197
+  },
+  "finalBrowserReplay": {
+    "result": "PASS",
+    "passed": 33,
+    "failed": 0,
+    "skipped": 0,
+    "command": "IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4197 npm run test:e2e -- test/e2e/identity_competition.spec.ts test/e2e/identity_practice.spec.ts test/e2e/identity_culebreo85.spec.ts test/e2e/identity_rooms.spec.ts test/e2e/identity_results.spec.ts --project=chromium --timeout=60000 --grep 'identity_competition|identity_practice|identity_culebreo85|started/rejoin|competition end'"
+  },
+  "pureSharedModel": {
+    "testsPassed": 4,
+    "linePercent": 100,
+    "branchPercent": 100,
+    "functionPercent": 100,
+    "unchangedModel": true
+  },
+  "competitionV8ExecutableRanges": {
+    "metric": "executed V8 function/block ranges; nested ranges counted individually, not line/branch/byte coverage",
+    "covered": 88,
+    "total": 94,
+    "percent": 93.61702127659575,
+    "functionsCovered": 27,
+    "functionsTotal": 28,
+    "uncovered": [
+      {
+        "function": "showPanel",
+        "startOffset": 3837,
+        "endOffset": 3852,
+        "count": 0
+      },
+      {
+        "function": "showPanel",
+        "startOffset": 4054,
+        "endOffset": 4076,
+        "count": 0
+      },
+      {
+        "function": "setMoment",
+        "startOffset": 4934,
+        "endOffset": 4948,
+        "count": 0
+      },
+      {
+        "function": "",
+        "startOffset": 6542,
+        "endOffset": 6570,
+        "count": 0
+      },
+      {
+        "function": "",
+        "startOffset": 7660,
+        "endOffset": 7667,
+        "count": 0
+      },
+      {
+        "function": "",
+        "startOffset": 8373,
+        "endOffset": 8383,
+        "count": 0
+      }
+    ]
+  },
+  "coverageGap": "DOM glue line/branch coverage unmeasured; V8 nested executable ranges are not line/branch/byte coverage.",
+  "contrast": {
+    "1280x800": {
+      ".hud strong": 12.087052077785787,
+      ".hud small": 9.879440694479252,
+      "#effect-label": 16.18007028448813,
+      ".owner-label": 18.224873502629112,
+      "#competition-status": 11.322586426178102,
+      "#control-feedback": 16.18007028448813,
+      ".competition-note": 11.12798360994924,
+      ".legend": 18.224873502629112,
+      "focus": 12.815597826653123,
+      "controlBorder": 7.093297134728244
+    },
+    "390x844": {
+      ".hud strong": 12.087052077785787,
+      ".hud small": 9.879440694479252,
+      "#effect-label": 16.18007028448813,
+      ".owner-label": 18.224873502629112,
+      "#competition-status": 11.322586426178102,
+      "#control-feedback": 16.18007028448813,
+      ".competition-note": 11.12798360994924,
+      ".legend": 18.224873502629112,
+      "focus": 12.815597826653123,
+      "controlBorder": 7.093297134728244
+    },
+    "844x390": {
+      ".hud strong": 12.087052077785787,
+      ".hud small": 9.879440694479252,
+      "#effect-label": 16.18007028448813,
+      ".owner-label": 18.224873502629112,
+      "#competition-status": 11.322586426178102,
+      "#control-feedback": 16.18007028448813,
+      ".competition-note": 11.12798360994924,
+      ".legend": 18.224873502629112,
+      "focus": 12.815597826653123,
+      "controlBorder": 7.093297134728244
+    },
+    "320x812": {
+      ".hud strong": 12.087052077785787,
+      ".hud small": 9.879440694479252,
+      "#effect-label": 16.18007028448813,
+      ".owner-label": 18.224873502629112,
+      "#competition-status": 11.322586426178102,
+      "#control-feedback": 16.18007028448813,
+      ".competition-note": 11.12798360994924,
+      ".legend": 18.224873502629112,
+      "focus": 12.815597826653123,
+      "controlBorder": 7.093297134728244
+    },
+    "375x812": {
+      ".hud strong": 12.087052077785787,
+      ".hud small": 9.879440694479252,
+      "#effect-label": 16.18007028448813,
+      ".owner-label": 18.224873502629112,
+      "#competition-status": 11.322586426178102,
+      "#control-feedback": 16.18007028448813,
+      ".competition-note": 11.12798360994924,
+      ".legend": 18.224873502629112,
+      "focus": 12.815597826653123,
+      "controlBorder": 7.093297134728244
+    }
+  },
+  "sourceSha256": {
+    "design/identity/competition.html": "ee16995070b9cabb96833f2d1b99036bf055983cbfff92e9b8a3309487a78406",
+    "design/identity/competition.js": "e4a27620a86041803192173bad52be29e40a163c02034fe15ab5ccc01f6dd627",
+    "design/identity/competition.css": "d9cec0eb57a6a031bff69bcc1fced57a8fc5bdc9f2d7a26b5df474b8679a9ff0",
+    "design/identity/competition-integration.md": "0edfc9af97eb11cb2c18d9544aa0000085b1c62e2be8f2d13095056c510b9508",
+    "design/identity/practice.html": "b86d9e28929752755cb89a70a577b5f210182584629d746b1895ca668bd4b999",
+    "design/identity/practice-art.js": "e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631",
+    "design/identity/culebreo-art-model.mjs": "d9d2453ab28fe6903da88966d84d4ded83a748fd4d0706d221c87e76d865d22c",
+    "test/e2e/identity_competition.spec.ts": "81b4ce2c4930dd465f6431fad879ef2b5fa7df53dff1fce315109b53ee79d77c",
+    "test/e2e/identity_practice.spec.ts": "395d69528970a0e515842990c78b27946636abc087a5cab14c700ec601804a3e"
+  },
+  "proofs": {
+    "connecting-1280.png": {
+      "bytes": 90179,
+      "sha256": "265c95618c231ca5e7bd7ed373537a9b8d29c5c93e45fb5e0553b49444e2a610",
+      "width": 1280,
+      "height": 884
+    },
+    "crowded-390x844.png": {
+      "bytes": 133789,
+      "sha256": "c590bca4db74bd556a84bca157c5560814d4985c181744f17dfb11213cd6fc25",
+      "width": 366,
+      "height": 780
+    },
+    "crowded-844x390.png": {
+      "bytes": 161426,
+      "sha256": "bdf9d58edc22e5cb0cf815ef86e56078a176b4c14335861f5da9f586ce37593b",
+      "width": 844,
+      "height": 561
+    },
+    "menu-844x390.png": {
+      "bytes": 111989,
+      "sha256": "5e0fb7ac4c087664506601d8515584be7145d9ec0f1a2487490f1bfc3b668264",
+      "width": 844,
+      "height": 1058
+    },
+    "pending-receipt-1280.png": {
+      "bytes": 142455,
+      "sha256": "df0583b80d90da243eb7ffef7be7ebbc30716d1d5dd07a9c4f3db0243408e241",
+      "width": 1280,
+      "height": 1339
+    },
+    "practice-protected-390x844.png": {
+      "bytes": 331909,
+      "sha256": "be49b62e6c8547bd91ce93d5e4978a67e0dd4a51e4af16d184d2881358ab2e42",
+      "width": 390,
+      "height": 3572
+    },
+    "protected-long-1280x800.png": {
+      "bytes": 193467,
+      "sha256": "6c17c44ae2395af4547b8fb71046c27f2592b8359fe418199905411ef03d8c60",
+      "width": 1280,
+      "height": 1304
+    },
+    "protected-long-390x844.png": {
+      "bytes": 152933,
+      "sha256": "66ab73b01e19a3b26323cb4fcde8cf20140d01025de93874a3a83b454480a218",
+      "width": 390,
+      "height": 2089
+    },
+    "protected-long-844x390.png": {
+      "bytes": 143228,
+      "sha256": "cd9a1f55324bbd90d3d47d629203406bdb4a89e97ddc29987923f64b4767ad07",
+      "width": 844,
+      "height": 1058
+    },
+    "recovered-1280.png": {
+      "bytes": 181439,
+      "sha256": "f7d7fcd3c4c0bc7df4a839c543a0f9b584b9ece135e0273fff9cd8c1d0094981",
+      "width": 1280,
+      "height": 1224
+    }
+  },
+  "directAudit": {
+    "unchangedAssetRecords": 53,
+    "svgXmlParsed": 18,
+    "localLinks": 247,
+    "exactHistoricalGitLinks": 10,
+    "applicationSourceFilesIdenticalToImmutableBaseline": 41,
+    "newRasterAssets": 0,
+    "newVectorAssets": 0,
+    "newDependencies": 0,
+    "originalAssetRecordsUnchanged": 39,
+    "allUpstream868792MetadataRetained": true
+  },
+  "review": "Worker and coordinator inspected actual composition under owner delegation; current postintegration curated captures copied from executed25-case replay. No direct human approval is claimed.",
+  "pending": [
+    "physical SM-T725 Chrome",
+    "phone with unspecified model/browser",
+    "physical actual-size/touch",
+    "actual game auth/transport/input/contact/steering/recovery",
+    "matched revised-art performance"
+  ],
+  "priorVerificationSourceSha256": {
+    "design/identity/competition.html": "ee16995070b9cabb96833f2d1b99036bf055983cbfff92e9b8a3309487a78406",
+    "design/identity/competition.js": "e4a27620a86041803192173bad52be29e40a163c02034fe15ab5ccc01f6dd627",
+    "design/identity/competition.css": "d9cec0eb57a6a031bff69bcc1fced57a8fc5bdc9f2d7a26b5df474b8679a9ff0",
+    "design/identity/competition-integration.md": "0edfc9af97eb11cb2c18d9544aa0000085b1c62e2be8f2d13095056c510b9508",
+    "design/identity/practice.html": "b86d9e28929752755cb89a70a577b5f210182584629d746b1895ca668bd4b999",
+    "design/identity/practice-art.js": "e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631",
+    "design/identity/culebreo-art-model.mjs": "d9d2453ab28fe6903da88966d84d4ded83a748fd4d0706d221c87e76d865d22c",
+    "test/e2e/identity_competition.spec.ts": "81b4ce2c4930dd465f6431fad879ef2b5fa7df53dff1fce315109b53ee79d77c",
+    "test/e2e/identity_practice.spec.ts": "17756c6c2b2f43777be6a1a5e09a968d8f12f147de53ae743a59d18155b369f0"
+  },
+  "afterIntegrationReplay": {
+    "integrationRevision": "08c80f4934a1c00fa451636ad465170c6cebdac7",
+    "result": "PASS",
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "command": "IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4197 npm run test:e2e -- test/e2e/identity_competition.spec.ts test/e2e/identity_practice.spec.ts test/e2e/identity_rooms.spec.ts test/e2e/identity_results.spec.ts --project=chromium --timeout=60000 --grep 'identity_competition|identity_practice|started/rejoin|competition end'",
+    "scope": "Merged current86 catalog/source-retirement metadata; own competition/shared-kit/practice HTML bytes unchanged; upstream practice test uses current Practicar catalog action."
+  }
+}

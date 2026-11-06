@@ -88,24 +88,25 @@ Escape dismisses presentation panels without reset/retry. Completed/error labels
 
 #72 delivers these bounded catalog concepts, not either game. Dedicated future-game loading/error/success/registration states do not apply: opening a proposal is immediate in-document information, with no download operation, submission, queue or match. Existing catalog empty/error/fixed-loading/recovery states remain unchanged. Shared shell/account/game tests retain their own scope; full-game/device acceptance remains outstanding.
 
-## #68 — competitive family
+## #88 — selected A competitive family
 
-Implemented in [competition.html](competition.html); [evidence](../../docs/work/spec64/issue-68.md). Current #68 rows extend the original per-ticket inventory above.
+Current [competition](competition.html), [source-backed handoff](competition-integration.md) and [evidence](../../docs/work/spec83/issue-88.md) replace the owned presentation. The original #68 [state inventory](https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/STATES.md#68--competitive-family) and [checks](../../docs/work/spec64/issue-68.md) remain historical.
 
 | State / trigger | Feedback and supported next action | Boundary |
 | --- | --- | --- |
-| Connecting / page entry or retry | “Volviendo a tu partida”; last fixed view, sample controls disabled; select active moment or return to rooms. | A 2-person sample of an already-started fixed roster. No real account/admission/transport; no new entry. |
-| Active / deliberate review action | Compact 02:14 remaining, 248 points, owner-follow art, own bands/diamond, rival dots/number, food shapes/values and current effect legend. | Fixed instant; no timer, simulation, fresh server data or measured FPS/RTT/input response. |
-| Menu / menu button | Contextual native dialog, continuing-time copy and current control settings; return/Escape. | Menu never pauses. Left/right joystick and upper/lower opposite-side Impulso are sample-only, unsaved. |
-| Reconnecting / reviewer selection | “Se perdió la conexión”, last-view warning and explicit continuing-server/no-refund/no-replacement copy; retry same match. | Controls disabled; no invented auto retry, refund, bot or second entrada. |
-| Partial / reviewer selection | Persistent text “Datos parciales · última vista”; incomplete/possibly old view remains inspectable. | No partial rank/result claimed. A simple textual status is meaningful without creating arbitrary missing participants. |
-| Unavailable/error / reviewer selection | “No pudimos recuperar la vista”; explicit uncertainty, retained last points/effect, retry or return to rooms. | Not a post-start cancellation, refund or new match action. |
-| End transition / reviewer selection | 00:00 and 312 sample points; no confirmed prize. “Ver estado del resultado” opens `results.html?state=pending`. | Explicit later synthetic saved-result moment; the clock and consultation do not establish or settle it. Final #74 reviews assembled navigation. |
-| Escape / dismiss any panel | Return focus to menu; connection/end status and last points/effect persist. | Only deliberate retry or reviewer selection advances the fixture. No reset/retry through dismissal. |
-| Effects / reviewer or control action | Existing Impulso/earned-mass trail or reappearance ring with boost suppression; textual signal and shape supplement hue. | No pickups, future concepts or new skin mechanics in the competitive surface. |
-| Long content / five viewports | Long owner name wraps upward above head/protection; touch targets, menu heading, labels/focus and alternate layouts remain inspectable. | Synthetic content; real devices/performance remain separately reviewed. |
-| Empty/no participant | Not applicable to an already-started admitted participant's specimen. | Missing last-view data is represented through connecting/unavailable; no empty arena is invented as a live match. |
-| Account/financial operation | Not applicable; existing catalog/room gates and arithmetic retained. | No real session, mutation, reward, rank, storage or payment operation. |
+| Connecting / entry or retry | Native heading focus; last fixed view/last signal; input disabled; select active or rooms. | Started two-person roster, same match and single entrada. No actual transport or admission. |
+| Active / explicit review action |02:14/248, compact clock/mass HUD, own-follow ONE kit, own bands/diamond, rival dots/number and exact food shapes/values. | Fixed sample, no timer/simulation/live activity/RTT/FPS. |
+| Menu / button | Continuing-time copy, current unsaved opposite control placements and input help; return/Escape. | Menu resets local held request but never pauses competition or clears selected last-view art. |
+| Reconnecting / review selection | Uncertain last points/time/effect, continuing time and no automatic refund/replacement; retry connecting or choose recovered sample. | Controls reset/disabled; frozen roster/entry unchanged. |
+| Partial / review selection | “Datos parciales · última vista”, “Última señal” and explicit local-only input feedback. | Not a newly accepted partial protocol or fresh current snapshot; no invented missing participant. |
+| Error / review selection | Unavailable heading, retained last snapshot, same-match retry/recovered example or rooms. | No cancellation/refund/new-match operation. |
+| Recovered / explicit local action |02:06/256 and same match/two participants/one entrada; controls usable. | Independent chosen fixed moment, no measured reconnect or automatic progress. |
+| End / review selection |00:00/312 and unconfirmed-result context; later pending receipt link/rooms. | Clock does not prove save_outcome, positions, prize or settlement. Receipt is another explicitly later fixed example. |
+| Escape / any dialog | Return menu focus; connection/end state persists. | Only panel closes, no retry/reset/financial result. |
+| Effects / fixed selector plus held button | Shared paid/empty/disabled/protected mapping; no boost from empty/disabled or protection; release/cancel/lost capture/blur/hidden/resize/pagehide/menu/state clears held request. | Input request and selected synthetic snapshot effect differ. Last-known signals remain labeled under uncertainty. Exact own credit availability is not an existing snapshot field. |
+| Crowded / separate reviewer checkbox | Clearly separate art region,12figures/70natural/10collision from same kit. | Actual stage remains2; no late admission, practice roster or capacity claim. |
+| Long names / five sizes | Upward wrapping with≥4px clearance;44px controls, visible focus, native heading/Escape/return and opposing touch placements. | Emulation only; required physical devices/performance remain pending. |
+| Empty/account/funds | No empty arena for an already-started participant; existing gated upstream navigation retained. | No authentication, storage, workers, sockets, money/result/ranking operations. |
 
 ## #73 / #94 — rendering lab states
 
