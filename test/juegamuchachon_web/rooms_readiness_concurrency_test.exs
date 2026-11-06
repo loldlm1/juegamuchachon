@@ -102,6 +102,83 @@ defmodule JuegamuchachonWeb.RoomsReadinessConcurrencyTest do
     assert assert_started_once(room, actors) == roster
   end
 
+  test "coherent named reads race release and admission without reviving an old scope",
+       %{actors: [a, b, c | _], room: room} do
+    ca = join_and_connect(a, room)
+    _cb = join_and_connect(b, room)
+    pa = Repo.get!(Participation, ca.participation_id)
+
+    assert_handled(
+      race([
+        fn ->
+          assert {:ok, snapshot} = Rooms.snapshot(b.token, room.id)
+          assert_coherent_roster(snapshot)
+          {:ok, :observed}
+        end,
+        fn -> Rooms.leave(a.scope, room.id, %{"operation_id" => Ecto.UUID.generate()}) end,
+        fn -> admit(c, room) end
+      ])
+    )
+
+    assert {:ok, current} = Rooms.snapshot(b.token, room.id)
+    assert_coherent_roster(current)
+    assert Enum.map(current.roster.rows, & &1.name) == [b.user.username, c.user.username]
+
+    assert {:ok, %{roster: nil, roster_access: :obsolete}} =
+             Rooms.snapshot(a.token, room.id, pa.id)
+
+    assert operations(a, "room_release") == 1
+    assert operations(a, "room_commit") == 0
+    assert Repo.get!(Wallet, a.user.id).available_minor == 10_000
+
+    for actor <- [b, c] do
+      assert %{available_minor: 9000, reserved_minor: 1000, incoming_capacity_minor: 3000} =
+               Repo.get!(Wallet, actor.user.id)
+
+      assert operations(actor, "room_reservation") == 1
+      assert operations(actor, "room_commit") == 0
+      assert operations(actor, "room_release") == 0
+    end
+  end
+
+  test "named reads racing start observe one phase and frozen roster with one charge",
+       %{actors: [a, b | _] = actors, room: room} do
+    ca = join_and_connect(a, room)
+    cb = join_and_connect(b, room)
+    assert {:ok, _} = Rooms.ready(b.token, cb.id, %{"ready" => "true"})
+
+    assert_handled(
+      race([
+        fn ->
+          assert {:ok, snapshot} = Rooms.snapshot(a.token, room.id, ca.participation_id)
+          assert_coherent_roster(snapshot)
+          {:ok, :observed}
+        end,
+        fn -> Rooms.ready(a.token, ca.id, %{"ready" => "true"}) end,
+        fn -> Rooms.tick(room.id) end
+      ])
+    )
+
+    assert_started_once(room, actors)
+    assert {:ok, %{roster: %{phase: "running"}} = current} = Rooms.snapshot(a.token, room.id)
+    assert_coherent_roster(current)
+    assert {:ok, _} = Rooms.connect(a.token, room.id)
+    assert operations(a, "room_commit") == 1
+  end
+
+  defp assert_coherent_roster(%{roster: roster} = snapshot) do
+    assert roster.phase == snapshot.room.status
+    assert roster.deadline == snapshot.room.countdown_deadline
+    assert roster.terms.entry_minor == snapshot.room.entry_minor
+    assert roster.counts.occupied == length(roster.rows)
+    assert roster.counts.connected == Enum.count(roster.rows, & &1.connected)
+    assert roster.counts.ready == Enum.count(roster.rows, &(&1.ready == true))
+    assert Enum.count(roster.rows, & &1.is_self) == 1
+    assert snapshot.occupancy == roster.counts.occupied
+    assert snapshot.connected_count == roster.counts.connected
+    assert snapshot.ready_count == roster.counts.ready
+  end
+
   test "ready tick new admission and leave resolve to one whole frozen match", %{
     actors: [a, b, c, d] = actors,
     room: room

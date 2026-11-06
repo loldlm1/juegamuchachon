@@ -326,6 +326,10 @@ defmodule Juegamuchachon.Rooms do
     end
   end
 
+  @doc "Coherent, read-only room view authorized by a current session and pinned admission."
+  def snapshot(token, room_id, participation_id \\ :any),
+    do: Juegamuchachon.Rooms.Snapshot.read(token, room_id, participation_id)
+
   def join(scope, room_id, attrs) do
     command(scope, room_id, attrs, ~w(operation_id quote_id), fn wallet, room, operation_id ->
       cond do

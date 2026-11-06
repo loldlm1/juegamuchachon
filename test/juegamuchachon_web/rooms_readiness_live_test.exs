@@ -52,6 +52,8 @@ defmodule JuegamuchachonWeb.RoomsReadinessLiveTest do
   } do
     token = get_session(conn, :user_token)
     {:ok, view, _} = live(conn, "/salas/#{room.id}")
+    # Confirm the mount's queued room invalidation before revoking this session.
+    assert has_element?(view, "#room-roster", user.username)
     Accounts.delete_user_session_token(token)
     render_click(view, "ready", %{"ready" => "true"})
     assert_redirect(view, "/users/log-in")
