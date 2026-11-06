@@ -25,7 +25,7 @@ An issue being OPEN does not prevent using a prerequisite after its work is inte
 | [#101](https://github.com/loldlm1/juegamuchachon/issues/101) daily/Histórico ranking | #100 | Waiting for integrated prerequisite. |
 | [#102](https://github.com/loldlm1/juegamuchachon/issues/102) paginated wallet activity | None | Ready; queued. |
 | [#103](https://github.com/loldlm1/juegamuchachon/issues/103) participant financial standings | None | Ready; queued. |
-| [#104](https://github.com/loldlm1/juegamuchachon/issues/104) Impulso candidate/own availability | #98 | Ready after #98 integration and local acceptance; preserve its fixed budgets and measured resource envelope. |
+| [#104](https://github.com/loldlm1/juegamuchachon/issues/104) Impulso candidate/own availability | #98 | Active isolated worker `implement_104`, branch `worker/spec97-issue104` based5ce57ab, game0.3.0 first500ms candidate. Preserve accepted#98 budgets/envelope; final selection belongs#107. |
 | [#105](https://github.com/loldlm1/juegamuchachon/issues/105) controlled Enroscamiento | #98 | Ready after #98 integration and local acceptance; preserve its fixed budgets and measured resource envelope. |
 | [#106](https://github.com/loldlm1/juegamuchachon/issues/106) responsive gameplay feedback | #98 | Ready after #98 integration and local acceptance; preserve its fixed budgets and measured resource envelope. |
 | [#107](https://github.com/loldlm1/juegamuchachon/issues/107) final measured game/compatibility | #104,#105,#106 | Waiting for integrated prerequisites. |
