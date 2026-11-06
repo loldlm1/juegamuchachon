@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-06",
+  "runner": "Playwright1.64.1 Chromium headless shell / Node24.16.0 / npm11.13.0",
+  "seam": "standalone loopback bundle under shared browser flock, finite owned server and child cleanup",
+  "tdd": {
+    "intendedRed": {
+      "case": "failed concept artwork keeps readable names, honest status and the route to Culebreo",
+      "result": "FAIL",
+      "caseSeconds": 6.0,
+      "reason": "Missing explanatory image-failure content; runner and local fixture operated correctly"
+    },
+    "focusedGreen": {
+      "cases": 2,
+      "passed": 2,
+      "seconds": 5.6
+    },
+    "coverageInstrumentationCorrection": {
+      "firstFullRun": {
+        "passed": 9,
+        "total": 10,
+        "seconds": 38.2
+      },
+      "cause": "reload reset V8 collection and discarded earlier execution; not product RED",
+      "change": "exercise image failure and recovery in the same document",
+      "focusedCoverageGreen": {
+        "passed": 1,
+        "seconds": 6.0
+      }
+    }
+  },
+  "focusedFutureSuite": {
+    "passed": 10,
+    "total": 10,
+    "skipped": 0,
+    "seconds": 34.0
+  },
+  "finalAffectedCatalogAndFutureSuite": {
+    "files": [
+      "test/e2e/identity_catalog86.spec.ts",
+      "test/e2e/identity_future_catalog.spec.ts"
+    ],
+    "passed": 27,
+    "total": 27,
+    "skipped": 0,
+    "reportedDuration": "1.0m",
+    "command": "/usr/bin/flock -x /tmp/jm-spec83-browser.lock python3 design/identity/tools/run-render-review.py env IDENTITY_REVIEW=1 IDENTITY_FUTURE_EVIDENCE_DIR=docs/work/spec83/evidence/93 npm run test:e2e -- test/e2e/identity_catalog86.spec.ts test/e2e/identity_future_catalog.spec.ts --project=chromium --output=tmp/spec83-93-shared-results"
+  },
+  "coverage": {
+    "metric": "executed Chromium V8 function/block ranges, nested ranges counted separately; not Node line/byte/whole-controller coverage",
+    "covered": 27,
+    "total": 27,
+    "percent": 100,
+    "functionsCovered": 8,
+    "functionsTotal": 8,
+    "scope": [
+      "bindFutureArtwork",
+      "renderFutureConcept",
+      "showView",
+      "nested callbacks",
+      "returnFromFutureConcept"
+    ],
+    "evidence": "coverage.json"
+  },
+  "contrast": {
+    "measuredOrdinaryTextMin": 8.589890558065976,
+    "max": 14.068107422643363
+  },
+  "exports": "Default export recipe reproduced practical exports successfully; current bytes match inventory and preserves title masters",
+  "checks": [
+    "Node catalog.js syntax PASS",
+    "Python export recipe compilation PASS",
+    "git diff --check PASS",
+    "direct source/assets/links/security validation PASS"
+  ],
+  "notApplicable": [
+    "No standalone bundle build/type/lint script; no extra compiler/dependency installed",
+    "No unrelated Mix/database tests for static design scope"
+  ],
+  "limits": [
+    "Physical SM-T725/identified phone, actual-size/touch and art-performance acceptance pending",
+    "94 timings remain earlier-revision/resource observations; no current page-wide timing inferred",
+    "Delegated agent art review is not direct owner approval or application/release/deployment acceptance"
+  ]
+}

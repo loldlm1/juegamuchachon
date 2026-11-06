@@ -80,21 +80,21 @@ IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4188 npm run test:e2e -- test/e2e/id
 
 New head exports can be reproduced with existing ImageMagick: for each `focused`/`relaxed` master `masters/culebreo-head-<expression>-v1.png`, resize to 192×128, strip export metadata and encode WebP quality88 for `exports/culebreo-head-<expression>.webp`; resize to 96×64 for the `-small.webp` export. Preserve the masters and alpha; these are resize exports, not new variants. `masters/culebreo-elements.svg` copies byte-for-byte to its SVG export. The #65 exporter still rebuilds its original assets only; the exact #66 commands and prompts are in [PROVENANCE.md](PROVENANCE.md). No package installation or generation API key is needed to view/re-export the files; fresh raster generation requires separate hosted-tool availability.
 
-## Ticket #72 — future-game catalog proposals
+## #93 — current static future-game proposals
 
-Corredera and Pinta la Zona now have separate detailed, text-free covers and editable title sources in the local catalog. Open `#corredera` or `#pinta-la-zona`, or use each card's “Ver propuesta” link. Both remain visibly “En proyecto” / “Aún no disponible”; “Ver Culebreo” opens existing information. No game, map, movement, avatar, tools, capacity, payout or release is defined by the art. These covers and titles are owner accepted as part of the initial design 0.1.0 baseline; the exact earlier #65 approval remains unchanged.
+Open `#corredera` or `#pinta-la-zona` in the [main catalog](index.html), or use each card's “Ver propuesta”. Revised original text-free opaque covers/backgrounds and separate exact native title layers retain distinct warm coral/amber/cobalt and teal/color-plane identities. Both remain “En proyecto” / “Aún no disponible”; “Ver Culebreo” opens existing information. Art defines no playable game, character ownership, map, ability, tools, payout, date or release. Current per-asset review is **agent-reviewed-under-owner-delegation**; the original #72/design0.1 approval remains historical and does not preapprove new imagery.
 
-[Future-game proof](future-catalog-proof.html) shows large/small artwork and titles. [#72 evidence](../../docs/work/spec64/issue-72.md) records actual browser/TDD/coverage/exports and review limits. The canonical [guide](GUIDELINES.md), [copy](COPY.md), [states](STATES.md), [inventory](assets.json) and [provenance/prompts](PROVENANCE.md) contain clearly labeled #72 additions.
+[Future proof](future-catalog-proof.html) shows large/small art and title compositions. [#93 evidence](../../docs/work/spec83/issue-93.md) records native prompts, exact input/output/export hashes, delegated review and actual checks. [The handoff](future-concepts-integration.md) records current Catalog/home support, proposed presentation mapping and unknown future mechanics. Source roles, Spanish meanings and state limits are in the guide/copy/states/assets/provenance. Illustration failures preserve readable status and navigation; detail title failures reveal the native heading text.
 
-Rebuild only these assets with `python3 design/identity/tools/export-future-catalog.py`. It uses the existing host FontTools/ImageMagick and retained font, preserves raster masters and manual SVG source edits, and requires no new dependency or generation access. `--refresh-titles` deliberately rebuilds title sources from the recipe. Both titles have live text sources plus real per-glyph paths; neither is a bitmap wrapped in SVG. Review needs no hosted tool, API credential or CDN.
+Rebuild the two current cover sizes and copy outlined titles with `python3 design/identity/tools/export-future-catalog.py`. This uses existing ImageMagick/FontTools and the retained OFL font, not a generation API. `--refresh-titles` deliberately regenerates the current Montserrat850 text/path compositions. Default exports preserve manual vector edits. Exact spelling is editable in the text sources; outlined sources contain real per-glyph paths and separate accent paths. The superseded owned cover masters were retired after historical-link repair; there is no alternate permanent version directory.
 
-With a local static server running, the additional opt-in checks use the existing pinned dependencies:
+Run through a finite owned static server under the shared browser lock:
 
 ```sh
-IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_future_catalog.spec.ts --project=chromium --output=tmp/spec64-72-results
+/usr/bin/flock -x /tmp/jm-spec83-browser.lock python3 design/identity/tools/run-render-review.py env IDENTITY_REVIEW=1 IDENTITY_FUTURE_EVIDENCE_DIR=docs/work/spec83/evidence/93 npm run test:e2e -- test/e2e/identity_future_catalog.spec.ts --project=chromium --output=tmp/spec83-93-results
 ```
 
-Without `IDENTITY_REVIEW=1` these nine future-catalog checks skip; opted-in missing `BASE_URL` fails explicitly. Existing catalog checks remain applicable. No running Phoenix application or database is exercised.
+These ten opted-in cases cover actual touch/keyboard/history journeys, failed artwork, local resources and five established viewports with normal/long Spanish text,44px targets, contrast and separate native V8 range coverage. They skip without `IDENTITY_REVIEW=1`; opted-in missing `BASE_URL` fails explicitly. No Phoenix server or database is exercised. Physical SM-T725/phone and actual art-performance acceptance remain pending. #94 timings remain attributed to their measured earlier revision/resources; updated static cover/catalog bytes do not rewrite those raw records or prove current page-wide timing.
 
 ## #88 — selected A competitive presentation
 
