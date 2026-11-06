@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "designVersion": "0.1.0",
-  "ticket": 65,
-  "status": "design-0.1.0-owner-accepted-see-per-asset-and-target-status",
+  "designVersion": "0.2.0",
+  "ticket": 95,
+  "status": "selected-A-candidate-see-per-asset-review-and-current-package-evidence",
   "assetRoot": "design/identity",
   "generatedOn": "2026-11-05",
-  "sourcePolicy": "Detailed raster masters are distinct from optimized exports. SVG paths/shapes are editable vectors; live-text source requires bundled Montserrat installed. Runtime assets are all local.",
+  "sourcePolicy": "Detailed raster masters are distinct from optimized exports. SVG paths/shapes are editable vectors; live-text source requires bundled Montserrat installed. Runtime assets are all local. The assets array lists current local files only; retiredAssets and historicalSnapshots preserve original metadata/approval at immutable artifacts, not live fetch requirements.",
   "assets": [
     {
       "path": "references/platform-board.png",
@@ -263,148 +263,6 @@
       "source": null,
       "provenance": "Local factual provenance record",
       "approval": "reference-or-third-party-source-not-artwork-approval"
-    },
-    {
-      "ticket": 66,
-      "path": "masters/culebreo-head-focused-v1.png",
-      "role": "raster-master",
-      "purpose": "Focused expressive gameplay head, derived from accepted Culebreo cover",
-      "format": "PNG",
-      "bytes": 1217715,
-      "sha256": "9c5df3eaa1b768ac4f5cfe379e2f319e1766593dadf74b236d0977ce3af8dda5",
-      "source": "masters/culebreo-cover-master-v1.png",
-      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
-      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
-      "width": 1536,
-      "height": 1024,
-      "mode": "RGBA",
-      "alphaRange": [
-        0,
-        254
-      ]
-    },
-    {
-      "ticket": 66,
-      "path": "masters/culebreo-head-relaxed-v1.png",
-      "role": "raster-master",
-      "purpose": "Same gameplay head, relaxed facial expression",
-      "format": "PNG",
-      "bytes": 1211036,
-      "sha256": "d2669214a80b4500007f3bec23e1079fbef40b7cfd81e2bac41bfae9f4962852",
-      "source": "masters/culebreo-head-focused-v1.png",
-      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
-      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
-      "width": 1536,
-      "height": 1024,
-      "mode": "RGBA",
-      "alphaRange": [
-        0,
-        254
-      ]
-    },
-    {
-      "ticket": 66,
-      "path": "masters/culebreo-elements.svg",
-      "role": "editable-vector-master",
-      "purpose": "Original editable bodies, food and current-state signal geometry",
-      "format": "SVG",
-      "bytes": 2423,
-      "sha256": "605871f916ac63fef329229253ed3836d7c704e3dd739fd20f97a6358fc439f1",
-      "source": null,
-      "provenance": "Locally authored editable SVG geometry",
-      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
-      "viewBox": "0 0 440 180",
-      "hasEmbeddedRaster": false
-    },
-    {
-      "ticket": 66,
-      "path": "exports/culebreo-elements.svg",
-      "role": "display-export",
-      "purpose": "Self-contained SVG symbol sheet and actual-size proof",
-      "format": "SVG",
-      "bytes": 2423,
-      "sha256": "605871f916ac63fef329229253ed3836d7c704e3dd739fd20f97a6358fc439f1",
-      "source": "masters/culebreo-elements.svg",
-      "provenance": "Locally authored editable SVG geometry",
-      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
-      "viewBox": "0 0 440 180",
-      "hasEmbeddedRaster": false
-    },
-    {
-      "ticket": 66,
-      "path": "exports/culebreo-head-focused.webp",
-      "role": "display-export",
-      "purpose": "Focused head frame at 96\u00d764 CSSpx; 2\u00d7 source",
-      "format": "WEBP",
-      "bytes": 4592,
-      "sha256": "0259ab3ce50ee345a3e7aea54e46d55e4bca53e8618efe23381e9737308719e8",
-      "source": "masters/culebreo-head-focused-v1.png",
-      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
-      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
-      "width": 192,
-      "height": 128,
-      "mode": "RGBA",
-      "alphaRange": [
-        0,
-        255
-      ]
-    },
-    {
-      "ticket": 66,
-      "path": "exports/culebreo-head-focused-small.webp",
-      "role": "display-export",
-      "purpose": "Focused head frame at 48\u00d732 CSSpx; 2\u00d7 source",
-      "format": "WEBP",
-      "bytes": 2026,
-      "sha256": "dc14f85cc64eee52679b8bf0c3ace4572ff4d4cb53de79c5e0ca348cd8c1b8de",
-      "source": "masters/culebreo-head-focused-v1.png",
-      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
-      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
-      "width": 96,
-      "height": 64,
-      "mode": "RGBA",
-      "alphaRange": [
-        0,
-        255
-      ]
-    },
-    {
-      "ticket": 66,
-      "path": "exports/culebreo-head-relaxed.webp",
-      "role": "display-export",
-      "purpose": "Relaxed head frame at 96\u00d764 CSSpx; 2\u00d7 source",
-      "format": "WEBP",
-      "bytes": 4514,
-      "sha256": "6bd66c6e19cac00d499375efd83a08081b82f37b7b30e3969aa17cfca11d1140",
-      "source": "masters/culebreo-head-relaxed-v1.png",
-      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
-      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
-      "width": 192,
-      "height": 128,
-      "mode": "RGBA",
-      "alphaRange": [
-        0,
-        255
-      ]
-    },
-    {
-      "ticket": 66,
-      "path": "exports/culebreo-head-relaxed-small.webp",
-      "role": "display-export",
-      "purpose": "Relaxed head frame at 48\u00d732 CSSpx; 2\u00d7 source",
-      "format": "WEBP",
-      "bytes": 1922,
-      "sha256": "9b30808a2394931e4b79b0e8f479920171de5c52595e2d44fa54ba37a3b97021",
-      "source": "masters/culebreo-head-relaxed-v1.png",
-      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
-      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
-      "width": 96,
-      "height": 64,
-      "mode": "RGBA",
-      "alphaRange": [
-        0,
-        255
-      ]
     },
     {
       "path": "masters/corredera-cover-master-v2.png",
@@ -679,7 +537,7 @@
       "format": "PNG",
       "bytes": 1209952,
       "sha256": "5a383be5d5bdf334a349c6187ea3bf77559bdc45501ea56c95044acf90f8750d",
-      "source": "masters/culebreo-head-focused-v1.png",
+      "source": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/masters/culebreo-head-focused-v1.png",
       "provenance": "Native hosted image edit; exact inputs/prompts in PROVENANCE.md; practical export by ImageMagick only",
       "approval": "agent-reviewed-under-owner-delegation",
       "approvalHistory": [
@@ -703,7 +561,7 @@
       "format": "PNG",
       "bytes": 1181008,
       "sha256": "46bce4801d5e28dd9a7df81cd82fb3fbf2a7c1f38a16a58679db612e6d6db070",
-      "source": "masters/culebreo-head-relaxed-v1.png",
+      "source": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/masters/culebreo-head-relaxed-v1.png",
       "provenance": "Native hosted image edit; exact inputs/prompts in PROVENANCE.md; practical export by ImageMagick only",
       "approval": "agent-reviewed-under-owner-delegation",
       "approvalHistory": [
@@ -823,7 +681,7 @@
       "format": "SVG",
       "bytes": 2921,
       "sha256": "3febc3f160f391781eb66495617e2c6af87168811f2a544c3a124df75131e5b1",
-      "source": "masters/culebreo-elements.svg",
+      "source": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/masters/culebreo-elements.svg",
       "provenance": "Original locally authored/edited native vector; see ticket85 provenance",
       "approval": "agent-reviewed-under-owner-delegation",
       "approvalHistory": [
@@ -952,8 +810,8 @@
     }
   ],
   "deferredAssets": [],
-  "regeneration": "python3 design/identity/tools/export-assets.py; update this measured inventory after deliberate source/export changes; #66 head resize and SVG-copy commands in PROVENANCE.md; #93 current static concepts: python3 design/identity/tools/export-future-catalog.py",
-  "approvalEvidence": "../../docs/work/spec-64.md",
+  "regeneration": "Identity/font: python3 design/identity/tools/export-assets.py; current Culebreo heads/elements/concepts: culebreo-kit.md#editing-and-export; current future covers/titles: python3 design/identity/tools/export-future-catalog.py. Reconcile actual metadata and per-asset review after deliberate changes.",
+  "approvalEvidence": "../../docs/work/spec83/owner-direction.md",
   "ticket87": {
     "status": "selected-A-agent-review-under-owner-delegation",
     "entry": "rooms.html",
@@ -993,212 +851,8 @@
       }
     ],
     "artworkApproval": "Unchanged owner-accepted cover/mascot/marks; selected A revised composition reviewed by agent under owner delegation, not directly viewed by owner; physical review pending",
-    "evidence": "../../docs/work/spec83/issue-87.md"
-  },
-  "deliveredExtensions": [
-    {
-      "ticket": 66,
-      "status": "initial-practice-art-and-state-sample-owner-accepted",
-      "entry": "practice.html",
-      "reusablePresentation": "practice-art.js",
-      "evidence": "../../docs/work/spec64/issue-66.md",
-      "approvalCandidate": "7bd5c19e764f20cd776d961c61205f072c708513"
-    },
-    {
-      "ticket": 68,
-      "status": "competitive-presentation-design-0.1.0-owner-accepted",
-      "entry": "competition.html",
-      "evidence": "../../docs/work/spec64/issue-68.md",
-      "resultDestination": "results.html?state=pending; later synthetic saved-result moment, no clock-triggered confirmation or settlement"
-    },
-    {
-      "ticket": 73,
-      "status": "local-lab-verified-target-performance-pending",
-      "entry": "https://github.com/loldlm1/juegamuchachon/blob/32c9da4eaea04d0499a56c7715776341a55d9692/design/identity/render-lab.html",
-      "reusablePresentation": [
-        "render-model.mjs",
-        "render-lab.js"
-      ],
-      "reusedArt": [
-        "exports/culebreo-head-focused.webp",
-        "exports/culebreo-head-relaxed.webp",
-        "exports/culebreo-elements.svg"
-      ],
-      "evidence": "../../docs/work/spec64/issue-73.md",
-      "protocol": "../../docs/work/spec64/render-lab/protocol.md",
-      "boundary": "Historical73measurements only at recorded source/assets/browser/environment; current94guide owns revised-art evidence. No physical/normal-owner-profile/whole-game acceptance.",
-      "sourceRevision": "32c9da4eaea04d0499a56c7715776341a55d9692"
-    },
-    {
-      "ticket": 74,
-      "status": "assembled-local-design-0.1.0-owner-accepted-target-acceptance-pending",
-      "entry": "review.html",
-      "skill": "../../.agents/skills/juegamuchachon-identity/SKILL.md",
-      "evidence": "../../docs/work/spec64/issue-74.md",
-      "assetChanges": "None; all39 retained assets byte-identical. Per-asset approvals remain authoritative."
-    }
-  ],
-  "futureCatalog72": {
-    "status": "historical-initial-design-0.1.0-owner-accepted-concepts-only",
-    "scope": "Illustrative unavailable catalog proposals only; no mechanics, maps, avatars or availability/release claims",
-    "provenance": "https://github.com/loldlm1/juegamuchachon/blob/37b79f005547bb4852176cfb1f9a0a2ffeb03d07/design/identity/PROVENANCE.md#ticket-72--future-game-catalog-concepts",
-    "exportRecipe": "https://github.com/loldlm1/juegamuchachon/blob/37b79f005547bb4852176cfb1f9a0a2ffeb03d07/design/identity/tools/export-future-catalog.py",
-    "proof": "https://github.com/loldlm1/juegamuchachon/blob/37b79f005547bb4852176cfb1f9a0a2ffeb03d07/design/identity/future-catalog-proof.html",
-    "tickets": [
-      72
-    ],
-    "evidence": "../../docs/work/spec64/issue-72.md",
-    "supersededBy": "futureCatalog93"
-  },
-  "ticket68": {
-    "status": "local-design-0.1.0-owner-accepted",
-    "entry": "competition.html",
-    "styles": [
-      "tokens.css",
-      "practice.css",
-      "competition.css"
-    ],
-    "behavior": "competition.js",
-    "reusablePresentation": "practice-art.js",
-    "reusedAssets": [
-      "exports/compact-mark.svg",
-      "exports/culebreo-head-focused.webp",
-      "exports/culebreo-head-relaxed.webp",
-      "exports/culebreo-elements.svg",
-      "fonts/montserrat.woff2"
-    ],
-    "newRasterAssets": [],
-    "components": [
-      {
-        "source": "competition.html",
-        "role": "html-svg-css-composition",
-        "purpose": "Own-follow arena with existing sparse art, own diamond/bands, rival dots/number, food meanings, compact clock/points/effect indicators and safe-area touch controls"
-      },
-      {
-        "source": "competition.js",
-        "role": "bounded-presentation-state",
-        "purpose": "Fixed connecting/active/reconnecting/partial/unavailable/end states; context menu, unsaved existing control arrangements, preserved terminal Escape feedback and local pending-result transition"
-      },
-      {
-        "source": "rooms.js",
-        "role": "local-navigation",
-        "purpose": "Started participant rejoin now navigates to the actual local competition specimen; original provisional dialog retired"
-      }
-    ],
-    "artworkApproval": "Reuses owner-accepted #66 art without alteration; competitive composition accepted within local design 0.1.0; physical/art-performance acceptance pending",
-    "evidence": "../../docs/work/spec64/issue-68.md"
-  },
-  "ticket69": {
-    "status": "local-design-0.1.0-owner-accepted",
-    "entries": [
-      "results.html",
-      "ranking.html"
-    ],
-    "styles": [
-      "tokens.css",
-      "styles.css",
-      "results.css"
-    ],
-    "behavior": "results.js",
-    "reusedAssets": [
-      "exports/wordmark.svg",
-      "exports/compact-mark.svg",
-      "exports/mascot-small.webp",
-      "fonts/montserrat.woff2"
-    ],
-    "newRasterAssets": [],
-    "newVectorAssets": [],
-    "components": [
-      {
-        "source": "results.html",
-        "role": "html-css-component",
-        "purpose": "Entry/prize/net/refund receipt, full standings, pending/review feedback and long-form disclosure"
-      },
-      {
-        "source": "ranking.html",
-        "role": "html-css-component",
-        "purpose": "Period controls, ranking table, own position, empty/partial/recovered data feedback and prose"
-      }
-    ],
-    "artworkApproval": "Reuses accepted65 assets unchanged; data compositions accepted within local design 0.1.0",
-    "evidence": "../../docs/work/spec64/issue-69.md",
-    "currentReceipt": "ticket89",
-    "currentRanking": "ticket92"
-  },
-  "ticket70": {
-    "status": "local-design-0.1.0-owner-accepted",
-    "entry": "account.html",
-    "styles": [
-      "tokens.css",
-      "styles.css",
-      "account.css"
-    ],
-    "behavior": "account.js",
-    "reusedAssets": [
-      "exports/wordmark.svg",
-      "exports/compact-mark.svg",
-      "exports/mascot-small.webp",
-      "fonts/montserrat.woff2"
-    ],
-    "newRasterAssets": [],
-    "components": [
-      {
-        "source": "account.html",
-        "role": "html-css-form-family",
-        "purpose": "Registration, login, verification/resend, recovery/reset, account settings and incomplete username; one terms checkbox and distinct accepted/latest terms metadata"
-      },
-      {
-        "source": "account.js",
-        "role": "bounded-presentation-state",
-        "purpose": "Synthetic retained-input validation, fixed submitting, requested/expired/confirmation/error samples; no transmission, storage or authentication"
-      },
-      {
-        "source": "catalog.js",
-        "role": "local-navigation",
-        "purpose": "Preserved full-name information dialog now links to actual local access/account specimens"
-      }
-    ],
-    "artworkApproval": "Reuses accepted #65 assets unchanged; account composition accepted within local design 0.1.0",
-    "evidence": "../../docs/work/spec64/issue-70.md"
-  },
-  "ticket71": {
-    "status": "historical-local-design-0.1.0-owner-accepted",
-    "entry": "chapitas.html",
-    "styles": [
-      "tokens.css",
-      "styles.css",
-      "chapitas.css"
-    ],
-    "behavior": "chapitas.js",
-    "reusedAssets": [
-      "exports/wordmark.svg",
-      "exports/compact-mark.svg",
-      "exports/mascot-small.webp",
-      "fonts/montserrat.woff2"
-    ],
-    "newRasterAssets": [],
-    "newVectorAssets": [],
-    "components": [
-      {
-        "source": "chapitas.html",
-        "role": "semantic-html-css-composition",
-        "purpose": "Available/reserved cards with nonwrapping exact numeric tokens and wrapping units; labeled native amount forms; request status/heading feedback and stacked labeled history movements"
-      },
-      {
-        "source": "chapitas.js",
-        "role": "bounded-synthetic-state",
-        "purpose": "Exact BigInt hundredths, existing whole recarga/exact withdrawal and capacity policies, pending/completed/failed snapshots, retained input, access/history recovery fixtures; no storage or requests"
-      },
-      {
-        "source": "catalog.js",
-        "role": "local-navigation",
-        "purpose": "Confirmed-only chapitas navigation; signed-out and unverified access explanations; existing catalog/game/future/account/ranking routes preserved"
-      }
-    ],
-    "artworkApproval": "Existing owner-accepted identity reused without alteration; utility composition accepted within local design 0.1.0",
-    "evidence": "../../docs/work/spec64/issue-71.md",
-    "historicalSource": "https://github.com/loldlm1/juegamuchachon/tree/7397594a8fcfbec40fad067218653678ead8c799/design/identity",
-    "supersededBy": "candidatePackages ticket91; exact historical acceptance retained"
+    "evidence": "../../docs/work/spec83/issue-87.md",
+    "integrationReview": "../../docs/work/spec83/merge-87.md"
   },
   "candidatePackages": [
     {
@@ -1216,7 +870,7 @@
         "reviewedRevision": "7f1cc5b75bf555fc58d54cca52ac7f0bc4a564c3",
         "artSourceRevision": "803aebe0fe77572f950604b8a9a08fa4c522576e",
         "evidence": "../../docs/work/spec83/selection-84.md",
-        "scope": "Actual representative direction selected; requested neck/halo refinement and expanded package not yet accepted"
+        "scope": "Actual representative direction selected; refined connection and later families reviewed separately under explicit owner delegation."
       },
       "currentComposition": "catalog-preview.md"
     },
@@ -1292,7 +946,8 @@
       ],
       "assetChanges": "No new raster/SVG/font export; shared material export preserves authored SVG output. Current sources/hashes/bytes and historical exact sources are evidence-linked.",
       "evidence": "../../docs/work/spec83/issue-94.md",
-      "limits": "Actual current Chromium24complete; headlessOpera smoke failed, headedOpera24failed despite startup smoke; separate plain diagnostic succeeds. No GPU/FPS/cache-win/latency/power/capacity/full-game or physical acceptance."
+      "limits": "Frozen c553903 Chromium24complete; headlessOpera smoke failed, headedOpera24failed despite startup smoke; separate plain diagnostic succeeds. Subsequent93/95 catalog/resource changes do not inherit page-wide timing. No GPU/FPS/latency/power/capacity/full-game or physical acceptance.",
+      "measurementRevision": "c5539031a0f972b9cf6951138d0948ca06f5e3e6"
     },
     {
       "designVersion": "0.2.0",
@@ -1326,7 +981,7 @@
       "sourceRecord": "chapitas-integration.md",
       "provenance": "PROVENANCE.md#91--selected-a-chapitas-and-activity-composition",
       "status": "agent-reviewed-under-owner-delegation",
-      "reviewBasis": "Owner selected A and delegated routine design choices. Coordinator reviewed long390 direction and exact refreshed unknown/stale390 proofs with corrected helper copy; accepted under delegation. Source/proof hashes are in issue91; independent integration review remains separate. No direct owner unseen-image approval.",
+      "reviewBasis": "Owner delegated routine design choices; coordinator reviewed current composition and exact refreshed unknown/stale proofs. Independent integration review passed; no direct owner unseen-image approval.",
       "reusedAssets": [
         "exports/wordmark.svg",
         "exports/compact-mark.svg",
@@ -1349,7 +1004,8 @@
       "evidence": "../../docs/work/spec83/issue-91.md",
       "limits": "Standalone presentation; no real wallet/provider/mail/storage, application/API/schema/financial-rule changes, physical/performance/payment/target acceptance",
       "reviewedControllerSha256": "ce19cea31029ef12880a53afcf9f090b16d8959f96bc48c41fc9e1b2b426b7e3",
-      "reviewPacket": "../../docs/work/spec83/evidence/91/verification.json"
+      "reviewPacket": "../../docs/work/spec83/evidence/91/verification.json",
+      "integrationReview": "../../docs/work/spec83/merge-91.md"
     }
   ],
   "retiredSources": [
@@ -1412,10 +1068,11 @@
       "revision": "7397594a8fcfbec40fad067218653678ead8c799",
       "evidence": "../../docs/work/spec64/issue-68.md"
     },
-    "evidence": "../../docs/work/spec83/issue-88.md"
+    "evidence": "../../docs/work/spec83/issue-88.md",
+    "integrationReview": "../../docs/work/spec83/merge-88.md"
   },
   "ticket89": {
-    "status": "standalone-verified-agent-reviewed-under-owner-delegation-independent-integration-review-pending",
+    "status": "independently-integrated-agent-reviewed-under-owner-delegation",
     "entry": "results.html",
     "styles": [
       "tokens.css",
@@ -1491,7 +1148,8 @@
     "artworkApproval": "Unchanged accepted assets; composition agent-reviewed under owner delegation, no direct owner review of unseen images",
     "evidence": "../../docs/work/spec83/issue-89.md",
     "retirement": "Sole current receipt replaces69 in place; preserves original fixture arithmetic and exact immutable historical source/evidence. Ranking92 modules untouched.",
-    "limits": "Standalone only; application/full-roster financial projection/physical/touch/art-performance validation remains outside this local proof."
+    "limits": "Standalone only; application/full-roster financial projection/physical/touch/art-performance validation remains outside this local proof.",
+    "integrationReview": "../../docs/work/spec83/merge-89.md"
   },
   "futureCatalog93": {
     "status": "agent-reviewed-under-owner-delegation",
@@ -1525,5 +1183,299 @@
     "framing": "Full16:9 opaque composition,1120x630/640x360 practical WebP; separate exact title vectors; stable navy copy; no embedded generated lettering",
     "imageFailure": "Cover error explanation and native text detail-title fallback preserve names/unavailable/navigation; successful load restores artwork",
     "limits": "Delegated agent review only; original0.1 approval historical, physical SM-T725/phone and actual-size/touch/art-performance pending;94 timing remains attributed to earlier resources/revision"
+  },
+  "retiredAssets": [
+    {
+      "ticket": 66,
+      "path": "masters/culebreo-head-focused-v1.png",
+      "role": "raster-master",
+      "purpose": "Focused expressive gameplay head, derived from accepted Culebreo cover",
+      "format": "PNG",
+      "bytes": 1217715,
+      "sha256": "9c5df3eaa1b768ac4f5cfe379e2f319e1766593dadf74b236d0977ce3af8dda5",
+      "source": "masters/culebreo-cover-master-v1.png",
+      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/masters/culebreo-head-focused-v1.png",
+      "revision": "7bd5c19e764f20cd776d961c61205f072c708513",
+      "retiredBy": 95,
+      "reason": "Historical66 head/food family superseded by current85 straight-neck kit; exact original human approval remains historical."
+    },
+    {
+      "ticket": 66,
+      "path": "masters/culebreo-head-relaxed-v1.png",
+      "role": "raster-master",
+      "purpose": "Same gameplay head, relaxed facial expression",
+      "format": "PNG",
+      "bytes": 1211036,
+      "sha256": "d2669214a80b4500007f3bec23e1079fbef40b7cfd81e2bac41bfae9f4962852",
+      "source": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/masters/culebreo-head-focused-v1.png",
+      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        254
+      ],
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/masters/culebreo-head-relaxed-v1.png",
+      "revision": "7bd5c19e764f20cd776d961c61205f072c708513",
+      "retiredBy": 95,
+      "reason": "Historical66 head/food family superseded by current85 straight-neck kit; exact original human approval remains historical."
+    },
+    {
+      "ticket": 66,
+      "path": "masters/culebreo-elements.svg",
+      "role": "editable-vector-master",
+      "purpose": "Original editable bodies, food and current-state signal geometry",
+      "format": "SVG",
+      "bytes": 2423,
+      "sha256": "605871f916ac63fef329229253ed3836d7c704e3dd739fd20f97a6358fc439f1",
+      "source": null,
+      "provenance": "Locally authored editable SVG geometry",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
+      "viewBox": "0 0 440 180",
+      "hasEmbeddedRaster": false,
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/masters/culebreo-elements.svg",
+      "revision": "7bd5c19e764f20cd776d961c61205f072c708513",
+      "retiredBy": 95,
+      "reason": "Historical66 head/food family superseded by current85 straight-neck kit; exact original human approval remains historical."
+    },
+    {
+      "ticket": 66,
+      "path": "exports/culebreo-elements.svg",
+      "role": "display-export",
+      "purpose": "Self-contained SVG symbol sheet and actual-size proof",
+      "format": "SVG",
+      "bytes": 2423,
+      "sha256": "605871f916ac63fef329229253ed3836d7c704e3dd739fd20f97a6358fc439f1",
+      "source": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/masters/culebreo-elements.svg",
+      "provenance": "Locally authored editable SVG geometry",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
+      "viewBox": "0 0 440 180",
+      "hasEmbeddedRaster": false,
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/exports/culebreo-elements.svg",
+      "revision": "7bd5c19e764f20cd776d961c61205f072c708513",
+      "retiredBy": 95,
+      "reason": "Historical66 head/food family superseded by current85 straight-neck kit; exact original human approval remains historical."
+    },
+    {
+      "ticket": 66,
+      "path": "exports/culebreo-head-focused.webp",
+      "role": "display-export",
+      "purpose": "Focused head frame at 96\u00d764 CSSpx; 2\u00d7 source",
+      "format": "WEBP",
+      "bytes": 4592,
+      "sha256": "0259ab3ce50ee345a3e7aea54e46d55e4bca53e8618efe23381e9737308719e8",
+      "source": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/masters/culebreo-head-focused-v1.png",
+      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
+      "width": 192,
+      "height": 128,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/exports/culebreo-head-focused.webp",
+      "revision": "7bd5c19e764f20cd776d961c61205f072c708513",
+      "retiredBy": 95,
+      "reason": "Historical66 head/food family superseded by current85 straight-neck kit; exact original human approval remains historical."
+    },
+    {
+      "ticket": 66,
+      "path": "exports/culebreo-head-focused-small.webp",
+      "role": "display-export",
+      "purpose": "Focused head frame at 48\u00d732 CSSpx; 2\u00d7 source",
+      "format": "WEBP",
+      "bytes": 2026,
+      "sha256": "dc14f85cc64eee52679b8bf0c3ace4572ff4d4cb53de79c5e0ca348cd8c1b8de",
+      "source": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/masters/culebreo-head-focused-v1.png",
+      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
+      "width": 96,
+      "height": 64,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/exports/culebreo-head-focused-small.webp",
+      "revision": "7bd5c19e764f20cd776d961c61205f072c708513",
+      "retiredBy": 95,
+      "reason": "Historical66 head/food family superseded by current85 straight-neck kit; exact original human approval remains historical."
+    },
+    {
+      "ticket": 66,
+      "path": "exports/culebreo-head-relaxed.webp",
+      "role": "display-export",
+      "purpose": "Relaxed head frame at 96\u00d764 CSSpx; 2\u00d7 source",
+      "format": "WEBP",
+      "bytes": 4514,
+      "sha256": "6bd66c6e19cac00d499375efd83a08081b82f37b7b30e3969aa17cfca11d1140",
+      "source": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/masters/culebreo-head-relaxed-v1.png",
+      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
+      "width": 192,
+      "height": 128,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/exports/culebreo-head-relaxed.webp",
+      "revision": "7bd5c19e764f20cd776d961c61205f072c708513",
+      "retiredBy": 95,
+      "reason": "Historical66 head/food family superseded by current85 straight-neck kit; exact original human approval remains historical."
+    },
+    {
+      "ticket": 66,
+      "path": "exports/culebreo-head-relaxed-small.webp",
+      "role": "display-export",
+      "purpose": "Relaxed head frame at 48\u00d732 CSSpx; 2\u00d7 source",
+      "format": "WEBP",
+      "bytes": 1922,
+      "sha256": "9b30808a2394931e4b79b0e8f479920171de5c52595e2d44fa54ba37a3b97021",
+      "source": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/masters/culebreo-head-relaxed-v1.png",
+      "provenance": "Native hosted raster derivative; exact reference/edit roles and prompts in PROVENANCE.md",
+      "approval": "initial-culebreo-game-sample-owner-accepted-2026-11-05",
+      "width": 96,
+      "height": 64,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "artifact": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/exports/culebreo-head-relaxed-small.webp",
+      "revision": "7bd5c19e764f20cd776d961c61205f072c708513",
+      "retiredBy": 95,
+      "reason": "Historical66 head/food family superseded by current85 straight-neck kit; exact original human approval remains historical."
+    }
+  ],
+  "historicalSnapshots": {
+    "designVersion": "0.1.0",
+    "sourceRevision": "7397594a8fcfbec40fad067218653678ead8c799",
+    "inventory": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/assets.json",
+    "approvalEvidence": "../../docs/work/spec64/design-0.1.0-acceptance.md",
+    "scope": "Exact original per-asset approvals, prompts and measured count/hash/source records remain historical. Revised current families do not inherit unseen-art approval.",
+    "families": [
+      {
+        "ticket": 66,
+        "status": "historical-initial-game-art-sample-owner-accepted",
+        "sourceRevision": "7bd5c19e764f20cd776d961c61205f072c708513",
+        "inventory": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/assets.json",
+        "provenance": "https://github.com/loldlm1/juegamuchachon/blob/7bd5c19e764f20cd776d961c61205f072c708513/design/identity/PROVENANCE.md",
+        "evidence": "../../docs/work/spec64/issue-66.md",
+        "supersededBy": 85
+      },
+      {
+        "ticket": 68,
+        "status": "historical-local-design-0.1.0-owner-accepted",
+        "sourceRevision": "7397594a8fcfbec40fad067218653678ead8c799",
+        "entry": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/competition.html",
+        "inventory": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/assets.json",
+        "evidence": "../../docs/work/spec64/issue-68.md",
+        "supersededBy": 88
+      },
+      {
+        "ticket": 69,
+        "status": "historical-local-design-0.1.0-owner-accepted",
+        "sourceRevision": "7397594a8fcfbec40fad067218653678ead8c799",
+        "entry": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/results.html",
+        "inventory": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/assets.json",
+        "evidence": "../../docs/work/spec64/issue-69.md",
+        "supersededBy": [
+          89,
+          92
+        ]
+      },
+      {
+        "ticket": 70,
+        "status": "historical-local-design-0.1.0-owner-accepted",
+        "sourceRevision": "7397594a8fcfbec40fad067218653678ead8c799",
+        "entry": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/account.html",
+        "inventory": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/assets.json",
+        "evidence": "../../docs/work/spec64/issue-70.md",
+        "supersededBy": 90
+      },
+      {
+        "ticket": 71,
+        "status": "historical-local-design-0.1.0-owner-accepted",
+        "sourceRevision": "7397594a8fcfbec40fad067218653678ead8c799",
+        "entry": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/chapitas.html",
+        "inventory": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/assets.json",
+        "evidence": "../../docs/work/spec64/issue-71.md",
+        "supersededBy": 91
+      },
+      {
+        "ticket": 72,
+        "status": "historical-owner-accepted-unavailable-concepts",
+        "sourceRevision": "37b79f005547bb4852176cfb1f9a0a2ffeb03d07",
+        "inventory": "https://github.com/loldlm1/juegamuchachon/blob/37b79f005547bb4852176cfb1f9a0a2ffeb03d07/design/identity/assets.json",
+        "provenance": "https://github.com/loldlm1/juegamuchachon/blob/37b79f005547bb4852176cfb1f9a0a2ffeb03d07/design/identity/PROVENANCE.md",
+        "exportRecipe": "https://github.com/loldlm1/juegamuchachon/blob/37b79f005547bb4852176cfb1f9a0a2ffeb03d07/design/identity/tools/export-future-catalog.py",
+        "proof": "https://github.com/loldlm1/juegamuchachon/blob/37b79f005547bb4852176cfb1f9a0a2ffeb03d07/design/identity/future-catalog-proof.html",
+        "evidence": "../../docs/work/spec64/issue-72.md",
+        "supersededBy": 93
+      },
+      {
+        "ticket": 73,
+        "status": "historical-local-measurement-target-acceptance-pending",
+        "measuredSourceRevision": "32c9da4eaea04d0499a56c7715776341a55d9692",
+        "source": "https://github.com/loldlm1/juegamuchachon/blob/32c9da4eaea04d0499a56c7715776341a55d9692/design/identity/render-lab.js",
+        "evidenceStorageRevision": "7397594a8fcfbec40fad067218653678ead8c799",
+        "evidence": "../../docs/work/spec64/issue-73.md",
+        "protocol": "../../docs/work/spec64/render-lab/protocol.md",
+        "boundary": "Original measured renderer/assets/environment remain historical; current94 results have separate sources. No physical/full-game acceptance.",
+        "supersededBy": 94
+      },
+      {
+        "ticket": 74,
+        "status": "historical-assembled-local-design-0.1.0-owner-accepted-target-pending",
+        "sourceRevision": "7397594a8fcfbec40fad067218653678ead8c799",
+        "entry": "https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/review.html",
+        "evidence": "../../docs/work/spec64/issue-74.md",
+        "supersededBy": 95
+      }
+    ]
+  },
+  "ticket90": {
+    "status": "independently-integrated-agent-reviewed-under-owner-delegation",
+    "entry": "account.html",
+    "handoff": "account-integration.md",
+    "evidence": "../../docs/work/spec83/issue-90.md",
+    "integrationReview": "../../docs/work/spec83/merge-90.md",
+    "artwork": "Unchanged owner-accepted mascot-small, marks and Montserrat; calm revised form composition reviewed under delegation.",
+    "accessBoundary": "Eligible-account settings admission uses10-minute recent access; sensitive mutations20minutes. Unverified synthetic settings grants no exception."
+  },
+  "ticket92": {
+    "status": "independently-integrated-agent-reviewed-under-owner-delegation",
+    "entries": [
+      "ranking.html",
+      "index.html#culebreo"
+    ],
+    "handoff": "INTEGRATION.md",
+    "evidence": "../../docs/work/spec83/issue-92.md",
+    "integrationReview": "../../docs/work/spec83/merge-92.md",
+    "assemblyEvidence": "../../docs/work/spec83/issue-95.md",
+    "artwork": "No new artwork; shared local marks/font and quiet ranking/data composition.",
+    "boundary": "Synthetic selected Culebreo net ranking, complete matching participation and separate own result; no application read/API."
+  },
+  "ticket95": {
+    "status": "candidate-assembly-review-see-evidence",
+    "entry": "review.html",
+    "handoff": "INTEGRATION.md",
+    "evidence": "../../docs/work/spec83/issue-95.md",
+    "storyAcceptance": "../../docs/work/spec83/story-acceptance-95.md",
+    "cleanup": "../../docs/work/spec83/cleanup-95.md",
+    "scope": "Connected standalone package only. Agent review under owner delegation is distinct from direct owner artwork viewing and pending physical/Opera/performance judgment."
   }
 }

@@ -1,0 +1,38 @@
+{
+  "recipe": "culebreo-kit.md#editing-and-export",
+  "outputs": [
+    {
+      "path": "design/identity/exports/culebreo-head-focused-v2.webp",
+      "bytes": 4520,
+      "sha256": "99d16e8aa688e4ced457490dea6b5d28702748d6b743fb6ebde2bdc0db104ad8",
+      "result": "byte-identical recipe replay"
+    },
+    {
+      "path": "design/identity/exports/culebreo-head-focused-v2-small.webp",
+      "bytes": 1920,
+      "sha256": "e64daf52aac5b9644570a751769b0e6b4e7d9eced4b425d256ab8701ff945e3f",
+      "result": "byte-identical recipe replay"
+    },
+    {
+      "path": "design/identity/exports/culebreo-head-relaxed-v2.webp",
+      "bytes": 4464,
+      "sha256": "54780ed252399429c5dceb818c261003d6c603e5ee982987e43c216285a52aff",
+      "result": "byte-identical recipe replay"
+    },
+    {
+      "path": "design/identity/exports/culebreo-head-relaxed-v2-small.webp",
+      "bytes": 1816,
+      "sha256": "444cdd9e597560362b503dd024d55784016e9bd89efe2cb0c3d1da289d4deb1a",
+      "result": "byte-identical recipe replay"
+    },
+    {
+      "path": "design/identity/exports/culebreo-elements-v2.svg",
+      "result": "byte-identical native SVG copy"
+    },
+    {
+      "path": "design/identity/exports/culebreo-future-items-v1.svg",
+      "result": "byte-identical native SVG copy"
+    }
+  ],
+  "scope": "Temporary outputs removed after byte comparison; retained masters/exports unchanged"
+}
