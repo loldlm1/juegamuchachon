@@ -117,6 +117,19 @@ test('competition retains its target during the first second and through small c
   assert.equal(control(state, 1).diagnostic.food_x, 300, 'ten-unit improvements must not churn retained targets');
 });
 
+test('materially cheaper alternative food may use the opposite held sign without changing frozen v4', () => {
+  const control = createLatencyAwareResourceGrowthController({retainedTargetCompetition: true}), frozen = createLatencyAwareResourceGrowthController(), player = own({score: 54});
+  const state = {elapsed_ms: 0, arena_radius: 400, rules_version: 'snake-configured-steering-rules-v1', players: [player],
+    food: [{id: 1, x: 300, y: 0, value: 1}]};
+  assert.equal(control(state, 1).diagnostic.turn_sign, -1);frozen(state, 1);
+  Object.assign(player, {x: 200, angle: Math.PI / 2});state.elapsed_ms = 2000;
+  state.food.push({id: 2, x: 180, y: 80, value: 1});
+  const next = control(state, 1).diagnostic, previous = frozen(state, 1).diagnostic;
+  assert.equal(previous.food_x, 300);assert.equal(previous.turn_sign, -1);assert.equal(previous.guard_override, false);
+  assert.equal(next.food_x, 180);assert.equal(next.turn_sign, 1);assert.ok(next.preferred_path_cost < 83);
+  assert.equal(next.guard_override, false);assert.equal(next.command_safe, true);
+});
+
 test('legacy-contract controller debug retains earned food through delayed sampled inputs and a moving practice rival', () => {
   const profile = {...base, game_release: '0.2.0', rules_version: 'snake-configured-steering-rules-v1', max_players: 2,
     camera: 'own-follow-520', movement_version: 'size-aware-radius-v1', turn_radius_base: 30, turn_radius_length_divisor: 8, turn_radius_arena_divisor: 4};
