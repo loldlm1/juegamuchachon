@@ -39,7 +39,7 @@ async function funded(page: Page, prefix: string) {
 async function enter(page: Page, id: string) {
   await page.goto('/');
   const game = page.locator('#game-serpientes-preview');
-  await expect(game).toContainText('Candidata 0.3.0');
+  await expect(game).toContainText('Candidata 0.4.0');
   await game.getByRole('button', {name: 'Entrar a competición', exact: true}).click();
   await expect(page).toHaveURL(/\/salas$/);
   await page.locator(`#room-${id}`).getByRole('link', {name: 'Ver condiciones antes de entrar', exact: true}).click();

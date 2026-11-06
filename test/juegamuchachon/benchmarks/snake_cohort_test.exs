@@ -62,14 +62,16 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
   test "original-source baseline operator fails closed against the newly selected candidate policy" do
     settings = Repo.get!(Rooms.GameSettings, "snake-primitive")
 
-    settings
-    |> Ecto.Changeset.change(rules_version: "snake-configured-impulso-rules-v1")
-    |> Repo.update!()
+    for rules <- ["snake-configured-impulso-rules-v1", "snake-configured-coiling-rules-v1"] do
+      settings
+      |> Ecto.Changeset.change(rules_version: rules)
+      |> Repo.update!()
 
-    users = Repo.aggregate(Accounts.User, :count)
-    assert {:error, :policy_mismatch} = Operator.prepare(Ecto.UUID.generate(), "snake12")
-    assert Repo.aggregate(Accounts.User, :count) == users
-    assert Repo.aggregate(Rooms.Room, :count) == 0
+      users = Repo.aggregate(Accounts.User, :count)
+      assert {:error, :policy_mismatch} = Operator.prepare(Ecto.UUID.generate(), "snake12")
+      assert Repo.aggregate(Accounts.User, :count) == users
+      assert Repo.aggregate(Rooms.Room, :count) == 0
+    end
   end
 
   test "saved contact0.1 reader preserves exact legacy contract while rejecting a current-profile mismatch" do

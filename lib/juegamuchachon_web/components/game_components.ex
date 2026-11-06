@@ -42,7 +42,8 @@ defmodule JuegamuchachonWeb.GameComponents do
         Serpientes · candidata {@contract["game_release"]} · {if @contract["rules_version"] in [
                                                                    "snake-configured-contact-rules-v1",
                                                                    "snake-configured-steering-rules-v1",
-                                                                   "snake-configured-impulso-rules-v1"
+                                                                   "snake-configured-impulso-rules-v1",
+                                                                   "snake-configured-coiling-rules-v1"
                                                                  ],
                                                                  do: "juego completo",
                                                                  else:
@@ -58,6 +59,9 @@ defmodule JuegamuchachonWeb.GameComponents do
       </p>
       <p :if={@contract["movement_version"] == "size-aware-radius-v1"} id="snake-steering-rules">
         Al crecer, giras en arcos más amplios, con un límite que conserva el control cerca del borde. Puedes cruzar tu propio cuerpo y dar vueltas amplias. Una serpiente muy larga todavía puede seguir su cuerpo en una vuelta amplia.
+      </p>
+      <p :if={@contract["movement_version"] == "coil-radius-v1"} id="snake-coiling-rules">
+        Al crecer, el giro se amplía suavemente hasta un límite. Con suficiente cuerpo puedes mantener un Enroscamiento en ambos sentidos y cruzar tu propio cuerpo sin perder masa. Mantén una tecla de giro, apunta alrededor de tu cabeza o gira la palanca táctil; al soltar el giro conservas el rumbo. El Impulso consume masa y puede abrir la curva.
       </p>
       <p>
         La Arena conserva un área proporcional al plantel inicial. La cámara sigue tu cabeza y mantiene legibles la serpiente y la comida.
