@@ -1164,26 +1164,6 @@
       ],
       "reviewedProofCssSha256": "f606ac1c00e9db8267bfc23bd8f7227a3691f091a4d314ee897d0b8092ff9d59",
       "preSizeMaterialProofSha256": "f2f01511d3a5e35264d6ea53dd204830fc07f71b8890ad562c6b71b330b8be25",
-<<<<<<< HEAD
-      "preSizeMaterialProofScope": "Agent accepted join/material direction; not actual96/48CSS evidence because SVG plot scaled to column width. Final current proof fixes plot width and verifies screen matrices at all5 viewports."
-    },
-    {
-      "designVersion": "0.2.0",
-      "ticket": 88,
-      "entry": "competition.html",
-      "sourceRecord": "competition-integration.md",
-      "status": "agent-reviewed-under-owner-delegation",
-      "evidence": "../../docs/work/spec83/issue-88.md",
-      "sourceSha256": {
-        "competition.html": "ee16995070b9cabb96833f2d1b99036bf055983cbfff92e9b8a3309487a78406",
-        "competition.js": "e4a27620a86041803192173bad52be29e40a163c02034fe15ab5ccc01f6dd627",
-        "competition.css": "d9cec0eb57a6a031bff69bcc1fced57a8fc5bdc9f2d7a26b5df474b8679a9ff0",
-        "practice.html": "b86d9e28929752755cb89a70a577b5f210182584629d746b1895ca668bd4b999",
-        "practice-art.js": "e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631",
-        "culebreo-art-model.mjs": "d9d2453ab28fe6903da88966d84d4ded83a748fd4d0706d221c87e76d865d22c"
-      },
-      "limits": "Standalone fixed presentation only; physical devices, actual game transport/input/contact and revised-art performance remain pending."
-=======
       "preSizeMaterialProofScope": "Agent accepted join/material direction; not actual96/48CSS evidence because SVG plot scaled to column width. Final current proof fixes plot width and verifies screen matrices at all5 viewports.",
       "retiredCompatibilityAdapter": "https://github.com/loldlm1/juegamuchachon/blob/cb4f2df57a242ba0d8d31c2623e8958b8cfd4779/design/identity/treatments/art.js"
     },
@@ -1207,6 +1187,23 @@
       "workload": "Sparse2participants/12natural/2collision, SVG viewBox22075 600440, bounded12000ms local translations",
       "evidence": "../../docs/work/spec83/issue-86.md",
       "limits": "No live match/activity, application/backend/worker/audio/mechanics/financial change or measured efficiency; physical and94 measurement pending"
+    },
+    {
+      "designVersion": "0.2.0",
+      "ticket": 88,
+      "entry": "competition.html",
+      "sourceRecord": "competition-integration.md",
+      "status": "agent-reviewed-under-owner-delegation",
+      "evidence": "../../docs/work/spec83/issue-88.md",
+      "sourceSha256": {
+        "competition.html": "ee16995070b9cabb96833f2d1b99036bf055983cbfff92e9b8a3309487a78406",
+        "competition.js": "e4a27620a86041803192173bad52be29e40a163c02034fe15ab5ccc01f6dd627",
+        "competition.css": "d9cec0eb57a6a031bff69bcc1fced57a8fc5bdc9f2d7a26b5df474b8679a9ff0",
+        "practice.html": "b86d9e28929752755cb89a70a577b5f210182584629d746b1895ca668bd4b999",
+        "practice-art.js": "e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631",
+        "culebreo-art-model.mjs": "d9d2453ab28fe6903da88966d84d4ded83a748fd4d0706d221c87e76d865d22c"
+      },
+      "limits": "Standalone fixed presentation only; physical devices, actual game transport/input/contact and revised-art performance remain pending."
     }
   ],
   "retiredSources": [
@@ -1220,7 +1217,6 @@
       "reason": "Unused selected-seed adapter retired after main catalog consumed actual shared kit directly; old84/85 evidence remains historical.",
       "replacement": "catalog-preview.js",
       "evidence": "../../docs/work/spec83/issue-86.md"
->>>>>>> spec/83-visual-upgrade
     }
   ],
   "ticket88": {

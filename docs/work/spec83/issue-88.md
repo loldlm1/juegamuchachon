@@ -45,6 +45,18 @@ Curated captures: [desktop](evidence/88/protected-long-1280x800.png), [portrait]
 
 Raw logs and full proof sets remain locally at `/tmp/jm-spec83-88-final.log`, `/tmp/jm-spec83-88-proof` and `/tmp/jm-spec83-88-practice`; temporary availability is not a portability guarantee. The committed packet/record is the durable evidence. Owned4197 is stopped and the global browser lock released; root4174 remains separate.
 
+## Latest integration reconciliation
+
+Merged current integration`08c80f4934a1c00fa451636ad465170c6cebdac7` after scoped implementation commit`cc65f85`. All current86 catalog retirement/source metadata and87/92 properties are preserved. Competition HTML/JS/CSS, practice HTML crop and shared renderer/model bytes are identical to the33-case frozen-source run; the merged practice test uses the current “Practicar” catalog action. Required affected replay after this merge:
+
+```sh
+IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4197 npm run test:e2e -- test/e2e/identity_competition.spec.ts test/e2e/identity_practice.spec.ts test/e2e/identity_rooms.spec.ts test/e2e/identity_results.spec.ts --project=chromium --timeout=60000 --grep 'identity_competition|identity_practice|started/rejoin|competition end'
+```
+
+**PASS25/25**,0failed/skipped,1.2min. The current proof packet was refreshed from this executed replay; all10PNG bytes/hashes remain unchanged. The original33-case test-source hashes are retained separately from current merged test hashes in validation.json. Postmerge direct audit PASS:53 current byte/hash records,18SVG XML,247local links,10exact historical Git links; all original39 complete asset records unchanged and every upstream inventory property preserved except appended88 metadata. All41 inspected application files still match the immutable baseline. JSON parsing, conflict-marker scan and whitespace/scope/security checks pass. Owned4197 stopped, lock released, root4174 preserved.
+
+The local merge detour is explicit: an overly strict inventory-equality assertion rejected86's purposeful retirement of treatments/art.js in favor of catalog-preview.js. A shell sequence incorrectly continued and committed unresolved JSON markers in local merge`21401de`. The follow-up correction restores the parsed current08c80 inventory wholesale and appends only88 fields; no history is rewritten. This was a merge/check-sequencing mistake, not intended product RED. No application/art byte changed, and no erroneous merge state was pushed or integrated by the coordinator. Dependent checks/staging now stop on any failure.
+
 ## Visual judgment and remaining boundaries
 
 Inspected actual current sparse/protected/long-name1280×800,390×844,844×390 and320/375 layouts; short landscape menu; independent crowded390/844 compositions and current practice crop. Head/neck/body remain attached, native food values and non-color participant cues remain distinct, own head stays centered, long labels avoid own head/protection and controls use opposing safe positions. The cropped crowded plate is explicitly outside the two-person match. Agent review under owner delegation accepts this local composition; no physical or artwork-performance acceptance follows.

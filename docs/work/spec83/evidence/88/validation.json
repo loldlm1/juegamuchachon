@@ -162,7 +162,7 @@
     "design/identity/practice-art.js": "e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631",
     "design/identity/culebreo-art-model.mjs": "d9d2453ab28fe6903da88966d84d4ded83a748fd4d0706d221c87e76d865d22c",
     "test/e2e/identity_competition.spec.ts": "81b4ce2c4930dd465f6431fad879ef2b5fa7df53dff1fce315109b53ee79d77c",
-    "test/e2e/identity_practice.spec.ts": "17756c6c2b2f43777be6a1a5e09a968d8f12f147de53ae743a59d18155b369f0"
+    "test/e2e/identity_practice.spec.ts": "395d69528970a0e515842990c78b27946636abc087a5cab14c700ec601804a3e"
   },
   "proofs": {
     "connecting-1280.png": {
@@ -229,19 +229,41 @@
   "directAudit": {
     "unchangedAssetRecords": 53,
     "svgXmlParsed": 18,
-    "localLinks": 236,
-    "exactHistoricalGitLinks": 9,
+    "localLinks": 247,
+    "exactHistoricalGitLinks": 10,
     "applicationSourceFilesIdenticalToImmutableBaseline": 41,
     "newRasterAssets": 0,
     "newVectorAssets": 0,
-    "newDependencies": 0
+    "newDependencies": 0,
+    "originalAssetRecordsUnchanged": 39,
+    "allUpstream868792MetadataRetained": true
   },
-  "review": "Worker and coordinator inspected actual composition under owner delegation; no direct human approval is claimed.",
+  "review": "Worker and coordinator inspected actual composition under owner delegation; current postintegration curated captures copied from executed25-case replay. No direct human approval is claimed.",
   "pending": [
     "physical SM-T725 Chrome",
     "phone with unspecified model/browser",
     "physical actual-size/touch",
     "actual game auth/transport/input/contact/steering/recovery",
     "matched revised-art performance"
-  ]
+  ],
+  "priorVerificationSourceSha256": {
+    "design/identity/competition.html": "ee16995070b9cabb96833f2d1b99036bf055983cbfff92e9b8a3309487a78406",
+    "design/identity/competition.js": "e4a27620a86041803192173bad52be29e40a163c02034fe15ab5ccc01f6dd627",
+    "design/identity/competition.css": "d9cec0eb57a6a031bff69bcc1fced57a8fc5bdc9f2d7a26b5df474b8679a9ff0",
+    "design/identity/competition-integration.md": "0edfc9af97eb11cb2c18d9544aa0000085b1c62e2be8f2d13095056c510b9508",
+    "design/identity/practice.html": "b86d9e28929752755cb89a70a577b5f210182584629d746b1895ca668bd4b999",
+    "design/identity/practice-art.js": "e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631",
+    "design/identity/culebreo-art-model.mjs": "d9d2453ab28fe6903da88966d84d4ded83a748fd4d0706d221c87e76d865d22c",
+    "test/e2e/identity_competition.spec.ts": "81b4ce2c4930dd465f6431fad879ef2b5fa7df53dff1fce315109b53ee79d77c",
+    "test/e2e/identity_practice.spec.ts": "17756c6c2b2f43777be6a1a5e09a968d8f12f147de53ae743a59d18155b369f0"
+  },
+  "afterIntegrationReplay": {
+    "integrationRevision": "08c80f4934a1c00fa451636ad465170c6cebdac7",
+    "result": "PASS",
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "command": "IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4197 npm run test:e2e -- test/e2e/identity_competition.spec.ts test/e2e/identity_practice.spec.ts test/e2e/identity_rooms.spec.ts test/e2e/identity_results.spec.ts --project=chromium --timeout=60000 --grep 'identity_competition|identity_practice|started/rejoin|competition end'",
+    "scope": "Merged current86 catalog/source-retirement metadata; own competition/shared-kit/practice HTML bytes unchanged; upstream practice test uses current Practicar catalog action."
+  }
 }
