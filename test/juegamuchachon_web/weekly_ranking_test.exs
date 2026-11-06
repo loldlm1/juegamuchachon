@@ -106,6 +106,13 @@ defmodule JuegamuchachonWeb.WeeklyRankingTest do
     assert is_binary(result.snapshot)
     assert result.history_starts_at == ~U[2026-11-04 10:00:00.000000Z]
 
+    historical = Rankings.standings(:historical, Scope.for_user(own))
+    assert historical.positive_count == 13
+    assert historical.eligible_count == 17
+    assert length(historical.top) == 10
+    assert historical.own.net_minor == 2000
+    assert historical.own.outside_leaders
+
     assert Rankings.standings(:weekly, Scope.for_user(gain_loss)).own == %{
              user_id: gain_loss.id,
              username: gain_loss.username,
@@ -341,8 +348,275 @@ defmodule JuegamuchachonWeb.WeeklyRankingTest do
     assert has_element?(view, "#ranking-counts", "1 de 2")
   end
 
+  @tag :ticket101
+  test "Historico discloses only validated available history and reuses full signed own semantics",
+       %{conn: conn} do
+    [a, b, zero, other] =
+      for name <- ~w(History_Gain History_Loss History_Zero History_Other),
+          do: user_fixture(%{username: name})
+
+    earliest = ~U[2026-10-12 04:00:00.000000Z]
+    invalid = saved_result(conn, [a, b], finish: ~U[2026-10-05 04:00:00Z])
+    saved_result(conn, [a, b], finish: earliest, release: :legacy)
+    saved_result(conn, [b, a], finish: ~U[2026-11-04 10:00:00Z], release: :current)
+    saved_result(conn, [b, a], finish: ~U[2026-11-04 10:00:00Z])
+
+    saved_result(conn, [zero, other],
+      finish: ~U[2026-10-19 04:00:00Z],
+      release: :adaptive,
+      tie: true
+    )
+
+    saved_result(conn, [user_fixture(), user_fixture()],
+      finish: ~U[2026-09-01 10:00:00Z],
+      settle: false
+    )
+
+    saved_result(conn, [a, b], finish: ~U[2026-11-09 10:00:00Z])
+    Repo.update!(Ecto.Changeset.change(invalid, financial_receipt: %{"decision" => "settled"}))
+    Clock.set(~U[2026-11-04 12:00:00Z])
+
+    history = Rankings.standings(:historical, Scope.for_user(a))
+    assert history.period == :historical
+    assert history.starts_at == earliest
+    assert history.ends_at == history.cutoff
+    assert history.history_starts_at == earliest
+    assert history.history_ends_at == ~U[2026-11-04 10:00:00.000000Z]
+    assert history.first_day == ~D[2026-10-12]
+    assert history.last_day == ~D[2026-11-04]
+    assert history.positive_count == 0
+    assert history.eligible_count == 4
+    assert history.top == []
+    assert history.own.net_minor == -8000
+    assert history.own.state == :loss
+    assert history.own.position == nil
+    assert Rankings.standings(:historical, Scope.for_user(zero)).own.state == :zero
+    assert Rankings.standings(:historical, Scope.for_user(user_fixture())).own == nil
+
+    {:ok, view, html} = live(log_in_user(conn, a), "/ranking?period=historical&user_id=#{b.id}")
+    assert has_element?(view, "#ranking[data-period='historical']")
+    assert has_element?(view, "#ranking-historical[aria-current='page']")
+    assert has_element?(view, "#ranking-history", "12/10/2026")
+    assert has_element?(view, "#ranking-history", "04/11/2026")
+    assert has_element?(view, "#ranking-history", "No acredita una historia completa anterior")
+    assert has_element?(view, "#ranking-counts", "0 de 4")
+    assert has_element?(view, "#ranking-own", "History_Gain")
+    assert has_element?(view, "#ranking-own", "Pérdida neta acumulada")
+    refute html =~ a.email
+    refute html =~ b.email
+    {:ok, anonymous, _} = live(conn, "/ranking?period=historical&user_id=#{a.id}")
+    refute has_element?(anonymous, "#ranking-own")
+  end
+
+  @tag :ticket101
+  test "an earlier Caracas day and Monday week refresh after later settlement and valid saved correction",
+       %{conn: conn} do
+    Repo.query!("SET LOCAL TIME ZONE 'Asia/Tokyo'")
+
+    [before, monday, midnight, delayed, sink] =
+      for name <- ~w(Old_Sunday Exact_Monday Exact_Midnight Delayed_Old Loss_Sink),
+          do: user_fixture(%{username: name})
+
+    saved_result(conn, [before, sink], finish: ~U[2026-11-02 03:59:59Z])
+    saved_result(conn, [monday, sink], finish: ~U[2026-11-02 04:00:00Z])
+    saved_result(conn, [midnight, sink], finish: ~U[2026-11-04 04:00:00Z])
+    pending = saved_result(conn, [delayed, sink], finish: ~U[2026-11-01 12:00:00Z], settle: false)
+    Clock.set(~U[2026-11-04 12:00:00Z])
+    {:ok, view, _} = live(log_in_user(conn, delayed), "/ranking?period=daily&day=2026-11-01")
+    assert has_element?(view, "#ranking-period", "01/11/2026")
+    assert has_element?(view, "#ranking-counts", "1 de 2")
+    assert has_element?(view, "#ranking-own-empty")
+    Clock.set(~U[2026-11-09 04:00:00Z])
+    assert {:ok, _} = Settlements.settle(pending.id)
+    view |> element("#ranking-refresh") |> render_click()
+    assert has_element?(view, "#ranking-period", "01/11/2026")
+    assert has_element?(view, "#ranking-counts", "2 de 3")
+    assert has_element?(view, "#ranking-own", "Delayed_Old")
+    assert has_element?(view, "#ranking-own", "20 chapitas")
+    assert Rankings.standings(:daily, nil).eligible_count == 0
+    old_week = Rankings.standings(:weekly, Scope.for_user(delayed), ~D[2026-11-01])
+    assert old_week.first_day == ~D[2026-10-26]
+    assert old_week.last_day == ~D[2026-11-01]
+    assert old_week.starts_at == ~U[2026-10-26 04:00:00.000000Z]
+    assert old_week.ends_at == ~U[2026-11-02 04:00:00.000000Z]
+    assert old_week.own.net_minor == 2000
+    assert Enum.sort(Enum.map(old_week.top, & &1.username)) == ~w(Delayed_Old Old_Sunday)
+
+    assert Rankings.standings(:daily, nil, ~D[2026-11-02]).top |> Enum.map(& &1.username) == [
+             "Exact_Monday"
+           ]
+
+    assert Rankings.standings(:daily, nil, ~D[2026-11-04]).top |> Enum.map(& &1.username) == [
+             "Exact_Midnight"
+           ]
+
+    p = Repo.get_by!(Rooms.Participation, match_id: pending.id, user_id: delayed.id)
+    Repo.update!(Ecto.Changeset.change(p, net_minor: p.net_minor + 1))
+    view |> element("#ranking-refresh") |> render_click()
+    assert has_element?(view, "#ranking-counts", "1 de 2")
+    assert has_element?(view, "#ranking-own-empty")
+    # The controlled fixture repairs stored evidence; the reader never repairs money.
+    Repo.update!(Ecto.Changeset.change(Repo.reload!(p), net_minor: p.net_minor))
+    before_reads = financial_facts()
+    view |> element("#ranking-refresh") |> render_click()
+    assert has_element?(view, "#ranking-counts", "2 de 3")
+    assert has_element?(view, "#ranking-period", "01/11/2026")
+    assert financial_facts() == before_reads
+  end
+
+  @tag :ticket101
+  test "selection bounds are canonical and history is unknown when no qualifying record exists",
+       %{conn: conn} do
+    empty = Rankings.standings(:historical, nil)
+    assert empty.first_day == nil
+    assert empty.last_day == nil
+    assert empty.starts_at == nil
+    assert empty.history_starts_at == nil
+    assert empty.history_ends_at == nil
+    {:ok, empty_view, _} = live(conn, "/ranking?period=historical")
+    assert has_element?(empty_view, "#ranking-history", "No hay historial elegible disponible")
+    refute has_element?(empty_view, "#ranking-previous")
+    refute has_element?(empty_view, "#ranking-next")
+
+    saved_result(conn, [user_fixture(), user_fixture()], finish: ~U[2026-10-14 04:00:00Z])
+    Clock.set(~U[2026-11-04 12:00:00Z])
+    assert Rankings.anchor("nonsense") == nil
+    assert Rankings.anchor("2026-02-30") == nil
+    assert Rankings.anchor(%{"injected" => "day"}) == nil
+    assert Rankings.standings(:daily, nil, Rankings.anchor("invalid")).first_day == ~D[2026-11-04]
+    assert Rankings.standings(:daily, nil, ~D[2099-01-01]).first_day == ~D[2026-11-04]
+    assert Rankings.standings(:weekly, nil, ~D[2026-01-01]).first_day == ~D[2026-10-12]
+    assert Rankings.standings(:daily, nil, ~D[2026-01-01]).first_day == ~D[2026-10-14]
+    {:ok, oldest, _} = live(conn, "/ranking?period=weekly&day=2026-01-01")
+    assert has_element?(oldest, "#ranking-period", "12/10/2026")
+    refute has_element?(oldest, "#ranking-previous")
+    assert has_element?(oldest, "#ranking-next[href*='2026-10-19']")
+    oldest |> element("#ranking-next") |> render_click()
+    assert has_element?(oldest, "#ranking-period", "19/10/2026")
+    assert has_element?(oldest, "#ranking-counts", "0 de 0")
+
+    for selector <- ~w(historical daily weekly historical) do
+      oldest |> element("#ranking-#{selector}") |> render_click()
+      assert has_element?(oldest, "#ranking[data-period='#{selector}'][data-state='complete']")
+    end
+
+    assert has_element?(oldest, "#ranking-counts", "1 de 2")
+    assert has_element?(oldest, "#ranking-history", "14/10/2026")
+  end
+
+  @tag :ticket101
+  test "historical failure keeps only its exact selected complete data and scope changes discard it",
+       %{conn: conn} do
+    saved_result(conn, [user_fixture(%{username: "Old_Leader"}), user_fixture()],
+      finish: ~U[2026-10-14 04:00:00Z]
+    )
+
+    Clock.set(~U[2026-11-04 12:00:00Z])
+    {:ok, view, _} = live(conn, "/ranking?period=historical")
+    old_rows = view |> element("#ranking-top") |> render()
+    old_freshness = view |> element("#ranking-freshness") |> render()
+    Repo.query!("ALTER TABLE matches RENAME TO ranking_temporarily_unavailable")
+    view |> element("#ranking-refresh") |> render_click()
+    assert has_element?(view, "#ranking-stale")
+    assert view |> element("#ranking-top") |> render() == old_rows
+    assert view |> element("#ranking-freshness") |> render() == old_freshness
+    view |> element("#ranking-daily") |> render_click()
+    assert has_element?(view, "#ranking-unavailable")
+    refute has_element?(view, "#ranking-counts")
+    refute has_element?(view, "#ranking-history")
+    view |> element("#ranking-historical") |> render_click()
+    assert has_element?(view, "#ranking-unavailable")
+    refute has_element?(view, "#ranking-top")
+    Repo.query!("ALTER TABLE ranking_temporarily_unavailable RENAME TO matches")
+    view |> element("#ranking-refresh") |> render_click()
+    assert has_element?(view, "#ranking-recovered")
+    assert view |> element("#ranking-top") |> render() == old_rows
+    view |> element("#ranking-daily") |> render_click()
+    assert has_element?(view, "#ranking-empty", "No hay partidas elegibles")
+    assert has_element?(view, "#ranking[data-period='daily'][data-state='complete']")
+    refute has_element?(view, "#ranking-top")
+  end
+
+  @tag :ticket101
+  @tag timeout: 180_000
+  test "weekly and full-history query costs disclose the same single-query provenance workload",
+       %{conn: conn} do
+    sinks = for i <- 1..2, do: user_fixture(%{username: "Cost_Sink_#{i}"})
+    winners = for week <- 0..6, do: user_fixture(%{username: "Cost_Week_#{week}"})
+
+    for {winner, week} <- Enum.with_index(winners), repetition <- 1..4 do
+      sink = Enum.at(sinks, rem(repetition, 2))
+
+      saved_result(conn, [winner, sink],
+        finish: DateTime.add(~U[2026-11-04 10:00:00Z], -week * 7 * 86400, :second)
+      )
+    end
+
+    Clock.set(~U[2026-11-04 12:00:00Z])
+
+    for period <- [:weekly, :historical] do
+      handler = "ranking-101-cost-#{Ecto.UUID.generate()}"
+      owner = self()
+
+      :telemetry.attach(
+        handler,
+        [:juegamuchachon, :repo, :query],
+        fn _, measurements, meta, _ ->
+          if String.contains?(meta.query, "pg_current_snapshot"),
+            do: send(owner, {:ranking_101_query, meta.query, meta.params, measurements})
+        end,
+        nil
+      )
+
+      result =
+        try do
+          Rankings.standings(period, Scope.for_user(hd(winners)))
+        after
+          :telemetry.detach(handler)
+        end
+
+      assert_receive {:ranking_101_query, sql, params, measurements}
+      refute_receive {:ranking_101_query, _, _, _}
+      %{rows: [[[plan]]]} = Repo.query!("EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) " <> sql, params)
+
+      IO.puts(
+        "RANKING_101_QUERY_COST " <>
+          Jason.encode!(%{
+            period: period,
+            accounts: 9,
+            matches: 28,
+            weeks: 7,
+            evidence_rows: plan["Plan"]["Actual Rows"],
+            sql_ms:
+              System.convert_time_unit(measurements.total_time, :native, :microsecond) / 1000,
+            planning_ms: plan["Planning Time"],
+            execution_ms: plan["Execution Time"],
+            shared_hit_blocks: plan["Plan"]["Shared Hit Blocks"]
+          })
+      )
+
+      assert result.eligible_count == if(period == :weekly, do: 3, else: 9)
+      assert result.positive_count == if(period == :weekly, do: 1, else: 7)
+      assert result.own.net_minor == 8000
+    end
+  end
+
+  defp financial_facts do
+    for module <- [
+          Juegamuchachon.Wallets.Wallet,
+          Juegamuchachon.Wallets.Operation,
+          Juegamuchachon.Wallets.Entry,
+          Rooms.Participation,
+          Rooms.Match
+        ],
+        into: %{} do
+      keys = module.__schema__(:primary_key)
+      {module, Repo.all(from row in module, order_by: ^keys)}
+    end
+  end
+
   defp saved_result(conn, users, opts \\ []) do
-    finish = Keyword.get(opts, :finish, ~U[2026-11-04 10:00:00Z])
+    finish = Keyword.get(opts, :finish, ~U[2026-11-04 10:00:00Z]) |> DateTime.truncate(:second)
     Clock.set(DateTime.add(finish, -300, :second))
 
     {:ok, room} =
