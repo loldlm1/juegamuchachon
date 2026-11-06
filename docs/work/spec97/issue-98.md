@@ -87,3 +87,24 @@ deployment/benchmark/culebreo-local.sh snake_cleanup
 The original private raw receipts remain under `/home/loldlm/.local/state/juegamuchachon/spec97-issue98/` with hashes/byte lengths in the portable packet. Both measured terminal cohorts were subsequently cleaned with the existing ownership/terminal/no-hold guards (12 +12 accounts removed), and the owned 4498 server stopped. Cleanup never forced a result. Replay needs fresh UUIDs/cohorts; the original private credential manifests have been deleted by guarded cleanup. Other contributors can inspect the portable numbers with `python3 -m json.tool docs/work/spec97/issue-98-metrics.json` and replay through ordinary saved-offer admission, Listo, mouse/Space, result, wallet and Práctica inputs.
 
 TDD/verification evidence: package detector selected npm from package.json/lock; actual runners are Node native tests, existing Playwright/Chrome and `bin/e2e-mix`. New measurement exports first failed compile-time with `ERR_MODULE_NOT_FOUND` (the intended absent implementation). A separate executed regression failed because sent intent was absent rather than distinguished from authoritative heading/sequence/camera; adding only bounded fields made the same test GREEN. Practice's direct observer test exposed an absent parser binding, then passed after reusing the real parser. Growth policy tests first failed for its absent implementation and now guarantee reachable forward-food selection, initial-half preference, inward boundary steering, valid angle/boost=false and no state mutation. New focused tests 7/7 PASS; all three new JS measurement/policy modules 100%lines, branches 85.71/83.33/93.55%; imported unchanged parsers make the focused aggregate 91.12%lines/78.86%branches. Existing observer/parser/visible-response/probe regressions 15/15 PASS; final combined rerun 22/22 PASS (36.06 s), 95.65% lines /80.85% branches /92.59% functions. The CLI and read-only `.exs` reader are exercised by the actual replays and failure/recovery commands; they are not included in that Node coverage denominator, so no percentage is invented for them. Node syntax, shell syntax, formatted verifier syntax, owned app/assets build and actual browser/runtime/financial replay pass. No application code changed; no prose-assertion tests or new dependency/framework was added. Extra checkpoint commits were not opted in.
+
+Actual focused regression/coverage command (22/22 PASS):
+
+```sh
+node --experimental-test-coverage --test \
+  test/benchmark/culebreo_local.test.mjs \
+  test/benchmark/culebreo_local_observer.test.mjs \
+  test/benchmark/culebreo_growth.test.mjs \
+  test/benchmark/snake_protocol.test.mjs \
+  test/benchmark/snake_observer.test.mjs \
+  test/benchmark/snake_visible.test.mjs \
+  test/benchmark/snake_probe_plan.test.mjs
+ERL_FLAGS='+S 4:4' E2E_DATABASE=juegamuchachon_e2e_spec97_i98 E2E_PORT=4498 bin/e2e-mix compile --warnings-as-errors
+ERL_FLAGS='+S 4:4' bin/mix-local format --check-formatted deployment/benchmark/culebreo-growth-verify.exs
+bash -n deployment/benchmark/culebreo-local.sh
+node --check deployment/benchmark/culebreo-local.mjs
+python3 -m json.tool docs/work/spec97/issue-98-metrics.json >/dev/null
+git diff --check
+```
+
+After merging integration tip `e457a53`, the new seven focused tests, portable JSON, diff/format/syntax checks and the unchanged-application-source comparison were repeated successfully. The integration merge changes only the shared execution record; it does not supply a new application measurement.
