@@ -14,7 +14,8 @@ defmodule Juegamuchachon.Games.Integration do
     SnakeConfiguredProfile,
     SnakeComebackProfile,
     SnakeContactProfile,
-    SnakeSteeringProfile
+    SnakeSteeringProfile,
+    SnakeImpulsoProfile
   }
 
   def enabled?, do: enabled?("internal-integration") or enabled?("snake-primitive")
@@ -30,6 +31,9 @@ defmodule Juegamuchachon.Games.Integration do
   # Static readers remain available for supported saved contracts even when
   # execution is disabled. Callers separately enforce the game's environment.
   def profile(%{game_key: "internal-integration"}), do: {:ok, FixtureProfile}
+
+  def profile(%{game_key: "snake-primitive", rules_version: "snake-configured-impulso-rules-v1"}),
+    do: {:ok, SnakeImpulsoProfile}
 
   def profile(%{
         game_key: "snake-primitive",
@@ -61,6 +65,9 @@ defmodule Juegamuchachon.Games.Integration do
   def contract_profile(%{"adapter" => "snake-preview-v1"}), do: {:ok, SnakeProfile}
   def contract_profile(%{"adapter" => "snake-adaptive-boost-v1"}), do: {:ok, SnakeAdaptiveProfile}
 
+  def contract_profile(%{"adapter" => "snake-configured-impulso-v1"}),
+    do: {:ok, SnakeImpulsoProfile}
+
   def contract_profile(%{"adapter" => "snake-configured-steering-v1"}),
     do: {:ok, SnakeSteeringProfile}
 
@@ -84,6 +91,12 @@ defmodule Juegamuchachon.Games.Integration do
 
   def adapter(%{"adapter" => "snake-adaptive-boost-v1"} = contract) do
     if SnakeAdaptiveProfile.valid_contract?(contract),
+      do: {:ok, SnakeBoost},
+      else: {:error, :unsupported_contract}
+  end
+
+  def adapter(%{"adapter" => "snake-configured-impulso-v1"} = contract) do
+    if SnakeImpulsoProfile.valid_contract?(contract),
       do: {:ok, SnakeBoost},
       else: {:error, :unsupported_contract}
   end

@@ -436,6 +436,34 @@ defmodule Juegamuchachon.Games.Snake do
       else: snapshot
   end
 
+  @doc false
+  def own_impulso(
+        %{contract: %{"rules_version" => "snake-configured-impulso-rules-v1"}} = state,
+        user
+      ) do
+    p = Map.fetch!(state.players, user)
+
+    reason =
+      cond do
+        p.protected_until_ms > state.elapsed_ms -> "protected"
+        p.boost_credit_ms >= state.contract["tick_ms"] -> "prepaid"
+        p.score >= state.contract["boost_cost_mass"] -> "earned_mass"
+        true -> "no_resource"
+      end
+
+    %{
+      "impulso" => %{
+        "user_id" => user,
+        "available" => reason in ["prepaid", "earned_mass"],
+        "reason" => reason,
+        "credit_ms" => p.boost_credit_ms,
+        "boosting" => p.boosting
+      }
+    }
+  end
+
+  def own_impulso(_, _), do: %{}
+
   defp rounded(number), do: Float.round(number * 1.0, 3)
 
   @impl true

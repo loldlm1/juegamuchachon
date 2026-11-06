@@ -200,6 +200,7 @@
 .snake-hud { position: absolute; top: max(.5rem, env(safe-area-inset-top)); left: max(.75rem, env(safe-area-inset-left)); max-width: calc(100% - 8.5rem); padding: .4rem .55rem; border-radius: .5rem; background: #101e2bd9; pointer-events: none; font-size: .75rem; line-height: 1.4; }
 .snake-hud h1 { font-weight: 700; font-size: .875rem; }
 .snake-hud p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.snake-hud #snake-impulso { white-space: normal; overflow: visible; text-overflow: clip; }
 .snake-performance { position: absolute; top: max(.5rem, env(safe-area-inset-top)); right: max(.75rem, env(safe-area-inset-right)); padding: .35rem .45rem; border-radius: .4rem; background: #101e2bd9; font: .75rem/1.4 ui-monospace, monospace; pointer-events: none; }
 .snake-game-menu { position: absolute; z-index: 10; top: calc(max(.5rem, env(safe-area-inset-top)) + 2.3rem); right: max(.75rem, env(safe-area-inset-right)); max-width: calc(100% - 1.5rem); }
 .snake-game-menu > summary { margin-left: auto; width: fit-content; }

@@ -1,4 +1,4 @@
-// Browser-only counterpart of the saved 0.1.0 and 0.2.0 Snake readers.
+// Browser-only counterpart of the saved 0.1.0, 0.2.0 and 0.3.0 Snake readers.
 // Two fixed local actors; this module has no transport, storage or platform outcome.
 import type { Point, Running } from './protocol.ts'
 export type Profile = Record<string, any>
@@ -60,8 +60,8 @@ export function validProfile(c: unknown): c is Profile {
   if (!c || typeof c !== 'object' || Array.isArray(c)) return false
   const p = c as Profile
   const selected = p.game_release === '0.1.0' && p.rules_version === 'snake-configured-contact-rules-v1' && p.movement_version === undefined ||
-    p.game_release === '0.2.0' && p.rules_version === 'snake-configured-steering-rules-v1' && Object.entries(steering).every(([key,value])=>p[key]===value)
-  return selected && Number.isInteger(p.duration_ms) && p.duration_ms >= 30000 && p.duration_ms <= 300000 && p.duration_ms % 1000 === 0 && Number.isInteger(p.max_players) && p.max_players >= 2 && p.max_players <= 12 && Object.entries(fixed).every(([key, value]) => p[key] === value)
+    (p.game_release === '0.2.0' && p.rules_version === 'snake-configured-steering-rules-v1' || p.game_release === '0.3.0' && p.rules_version === 'snake-configured-impulso-rules-v1') && Object.entries(steering).every(([key,value])=>p[key]===value)
+  return selected && Number.isInteger(p.duration_ms) && p.duration_ms >= 30000 && p.duration_ms <= 300000 && p.duration_ms % 1000 === 0 && Number.isInteger(p.max_players) && p.max_players >= 2 && p.max_players <= 12 && Object.entries(fixed).every(([key, value]) => p[key] === (key === 'boost_quantum_ms' && p.game_release === '0.3.0' ? 500 : value))
 }
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 export function segmentDistance(p: Point, a: Point, b: Point) {
@@ -110,7 +110,8 @@ export function createPractice(profile: Profile, random: () => number = Math.ran
   if (!validProfile(profile)) throw Error('Unsupported practice profile')
   const c = {
     ...fixed,
-    ...(profile.game_release === '0.2.0' ? steering : {}),
+    ...(profile.movement_version === 'size-aware-radius-v1' ? steering : {}),
+    boost_quantum_ms: profile.boost_quantum_ms,
     game_release: profile.game_release,
     rules_version: profile.rules_version,
     duration_ms: profile.duration_ms,
@@ -532,6 +533,7 @@ export function snapshot(s: Practice): Running {
       2: 0
     },
     boost_enabled: true,
+    ...(s.c.game_release === '0.3.0' ? {impulso: ownImpulso(s)} : {}),
     players: s.players.map((p, id) => ({
       user_id: id + 1,
       x: round(p.x),
@@ -555,4 +557,10 @@ export function snapshot(s: Practice): Running {
       y: round(f.y)
     }))
   }
+}
+
+function ownImpulso(s: Practice) {
+  const p = s.players[0]
+  const reason = p.protected_until_ms > s.elapsed_ms ? 'protected' : p.boost_credit_ms >= s.c.tick_ms ? 'prepaid' : p.score >= s.c.boost_cost_mass ? 'earned_mass' : 'no_resource'
+  return {user_id: 1, available: reason === 'prepaid' || reason === 'earned_mass', reason, credit_ms: p.boost_credit_ms, boosting: p.boosting} as const
 }

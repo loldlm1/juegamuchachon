@@ -85,14 +85,15 @@ defmodule Juegamuchachon.GameRuntime.Session do
     end
   end
 
-  defp call(:snapshot, _from, state, _measured?), do: {:reply, {:ok, snapshot(state)}, state}
+  defp call({:snapshot, user}, _from, state, _measured?),
+    do: {:reply, {:ok, own_snapshot(state, user)}, state}
 
   defp call({:subscribe, user, pid}, _from, state, _measured?) do
     count = Enum.count(state.subscribers, fn {_, {owner, _}} -> owner == user end)
 
     cond do
       Map.has_key?(state.subscribers, pid) ->
-        {:reply, {:ok, snapshot(state)}, state}
+        {:reply, {:ok, own_snapshot(state, user)}, state}
 
       count >= 8 ->
         {:reply, {:error, :connection_limit}, state}
@@ -100,7 +101,7 @@ defmodule Juegamuchachon.GameRuntime.Session do
       true ->
         ref = Process.monitor(pid)
 
-        {:reply, {:ok, snapshot(state)},
+        {:reply, {:ok, own_snapshot(state, user)},
          %{state | subscribers: Map.put(state.subscribers, pid, {user, ref})}}
     end
   end
@@ -159,7 +160,7 @@ defmodule Juegamuchachon.GameRuntime.Session do
     {:reply, {:ok, snapshot(state)}, state}
   end
 
-  defp call_source(:snapshot), do: :snapshot
+  defp call_source({:snapshot, _}), do: :snapshot
   defp call_source({:subscribe, _, _}), do: :subscribe
   defp call_source({:input, _, _}), do: :input
   defp call_source(:advance), do: :advance
@@ -319,6 +320,14 @@ defmodule Juegamuchachon.GameRuntime.Session do
         "sequences" => Map.new(state.seq, fn {id, seq} -> {Integer.to_string(id), seq} end)
       })
 
+  defp own_snapshot(state, user), do: snapshot(state) |> personalize(state, user)
+  defp personalize(payload, state, user), do: Map.merge(payload, own_projection(state, user))
+
+  defp own_projection(%{terminal: nil, adapter: Juegamuchachon.Games.SnakeBoost} = state, user),
+    do: Juegamuchachon.Games.Snake.own_impulso(state.simulation, user)
+
+  defp own_projection(_, _), do: %{}
+
   defp broadcast(state) do
     Juegamuchachon.Diagnostics.trace(
       Juegamuchachon.Diagnostics.match_context(state.match),
@@ -329,30 +338,42 @@ defmodule Juegamuchachon.GameRuntime.Session do
     payload = snapshot(state)
     measured? = Juegamuchachon.Benchmarks.enabled?()
 
-    {sent, skipped, queue_max} =
-      Enum.reduce(state.subscribers, {0, 0, 0}, fn {pid, _}, {sent, skipped, maximum} ->
+    public_bytes = byte_size(Jason.encode!(payload))
+
+    {sent, skipped, queue_max, bytes} =
+      Enum.reduce(state.subscribers, {0, 0, 0, public_bytes}, fn {pid, {user, _}},
+                                                                 {sent, skipped, maximum, bytes} ->
         case Process.info(pid, :message_queue_len) do
           {:message_queue_len, size} when size < 4 ->
+            own = own_projection(state, user)
+            own_payload = Map.merge(payload, own)
+            # Disjoint root keys: retain the exact largest recipient size without
+            # repeatedly encoding the shared geometry for every subscriber.
+            own_bytes =
+              if map_size(own) == 0,
+                do: public_bytes,
+                else: public_bytes + byte_size(Jason.encode!(own)) - 1
+
             message =
               if measured?,
-                do: {:game_state, payload, System.monotonic_time()},
-                else: {:game_state, payload}
+                do: {:game_state, own_payload, System.monotonic_time()},
+                else: {:game_state, own_payload}
 
             send(pid, message)
-            {sent + 1, skipped, max(maximum, size)}
+            {sent + 1, skipped, max(maximum, size), max(bytes, own_bytes)}
 
           {:message_queue_len, size} ->
-            {sent, skipped + 1, max(maximum, size)}
+            {sent, skipped + 1, max(maximum, size), bytes}
 
           _ ->
-            {sent, skipped + 1, maximum}
+            {sent, skipped + 1, maximum, bytes}
         end
       end)
 
     metric(
       :snapshot,
       %{
-        bytes: byte_size(Jason.encode!(payload)),
+        bytes: bytes,
         recipients: map_size(state.subscribers),
         sent: sent,
         skipped: skipped,
