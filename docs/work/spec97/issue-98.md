@@ -38,8 +38,12 @@ Packet provenance: Canvas CPU, draw interval and control/ACK timing use `runs[].
 | Latest authoritative→interpolated camera distance max (+10%) | 82 world units | 35 world units |
 | Authoritative running full-update mean; p95 bucket | 92.321 ms; 200 ms | 2.137 ms; 10 ms |
 | Authoritative simulation step mean (+10%); p95 bucket | 6.804 ms; 50 ms | 0.432 ms; 1 ms |
-| Channel enqueue→handler mean; p95 bucket | 109.441 ms; 200 ms | 23.574 ms; 50 ms |
+| Channel handler duration mean; p95 bucket | 109.441 ms; 200 ms | 23.574 ms; 50 ms |
 | Whole-collector sampled VM memory maximum (+10%) | 247813360 bytes | 106393919 bytes |
+
+Metric-label correction during #107 preflight: this Channel row originally said “enqueue→handler”, but its recorded numerical ceilings and portable/raw provenance always used `channel_delivery_us`. `GameChannel` emits handler `duration` separately from enqueue-to-handler `queue_delay`; `Collector` maps them to `channel_delivery_us` and `channel_queue_us`, respectively. The handler ceilings above are unchanged. No raw packet, original measurement or historical source hash is rewritten, and the old label must not silently transfer those ceilings to another metric.
+
+Before any #107 candidate timed comparison, the coordinator additionally froze a distinct actual queue-delay gate from the same original packets: **N12 mean≤257.641ms/p95 bucket≤1000ms; N2 mean≤2.620ms/p95 bucket≤20ms**. Original `channel_queue_us` interval means are257640.80824583868µs over19525samples and2619.0720434131736µs over5344samples, with p95 bucket bounds1000000µs/20000µs. These extra no-regression gates preserve every original handler/resource/cadence ceiling; they do not relax or replace one. This correction and additional gate were recorded before any107 candidate timed run, not presented as an original98 claim.
 
 The two observed boost-visible samples supply an individual ceiling 884 ms and mean 808.450 ms, with at least two equally qualified samples required on later boost-enabled comparisons. They do not establish a p95 distribution or physical presentation deadline. Práctica ceilings are CPU mean 0.607 ms/p95 bucket 2 ms, draw interval mean 23.238 ms/p95 bucket 50 ms, parsed-arrival age max 132 ms; own wallet and competitive/financial request changes must remain zero.
 
