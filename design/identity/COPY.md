@@ -2,7 +2,9 @@
 
 Status: the initial catalog copy retains its exact #65 approval on 2026-11-05. The assembled local Spanish copy, artwork and mockups were subsequently owner accepted as the initial frontend design **0.1.0** on the same date; physical/full-target and art-performance acceptance remain pending. Agent documentation is English; all player-facing proposed text is Spanish. Source pointers below refer to the unchanged application at the original review baseline `5dd1a6a0cfeb3efeb1784bfbbf9417a3796f0d00`. This record proposes later integration wording; it does not change application labels or routes. [ADR 0008](../../docs/adr/0008-registration-verification-and-consent.md) remains authoritative for verification and one terms acceptance.
 
-| ID / context | Current source / current text | Proposed catalog wording | Preserved meaning |
+The following first table preserves the **historical0.1 catalog** editorial decisions; exact [initial source](https://github.com/loldlm1/juegamuchachon/blob/7397594a8fcfbec40fad067218653678ead8c799/design/identity/index.html) retains the accepted punctuation. Current0.2 catalog wording is below.
+
+| ID / context | Current source / current text | Historical0.1 catalog wording | Preserved meaning |
 | --- | --- | --- | --- |
 | catalog.title | `lib/juegamuchachon_web/controllers/page_html/home.html.heex:5`: “Catálogo de juegos” | “¿A qué jugamos?” | A catalog invitation, with games directly below it. |
 | catalog.welcome | Same file, line 6: “Descubre nuestros juegos y sus modalidades.” | “Una partidita, un buen reto y ganas de pasarla bien.” | A brief warm welcome, not a claim about supported modes or unlimited games. |
@@ -27,7 +29,7 @@ Status: the initial catalog copy retains its exact #65 approval on 2026-11-05. T
 | catalog.long | Existing long candidate description, lines 67–70 | “Una partidita para estirar los reflejos” plus extended synthetic descriptive text | Stress specimen, no gameplay parameter or reward promise. |
 | catalog.return | No separate current game-information navigation | “Volver a juegos” / “Volver al juego” | Stable return action from detail/dialog. |
 
-The final rendered catalog is the source for exact visible punctuation and microcopy in this candidate. This table records the traceable editorial decision; the family sections below record the delivered context/current/proposed/meaning decisions. Their actual local pages are linked from the reviewer index and included in the accepted design 0.1.0 baseline; physical-target and art-performance acceptance remain separate.
+The initial0.1 catalog at the exact link above is the source for that historical punctuation; the maintained main catalog now uses the0.2 wording below. This table records the traceable editorial decision; the family sections below record the delivered context/current/proposed/meaning decisions. Their actual local pages are linked from the reviewer index and included in the accepted design 0.1.0 baseline; physical-target and art-performance acceptance remain separate.
 
 ## #87 — rooms, conditions and named lobby
 
@@ -202,7 +204,7 @@ Financial pending/review states are real domain meanings illustrated with synthe
 
 ## Ticket #84 — selected seed copy
 
-The [selected A seed](treatments/) supplies the current 0.2.0 catalog copy. The owner chose Ilustración viva at PR #96/head `7f1cc5b` (source `803aebe`); see [selection evidence](../../docs/work/spec83/selection-84.md). The accepted 0.1.0 inventory above retains its scope.
+The [main selected-A catalog](index.html) supplies the current0.2.0 catalog copy; the former seed now routes there. The owner chose Ilustración viva at PR #96/head `7f1cc5b` (source `803aebe`); see [selection evidence](../../docs/work/spec83/selection-84.md). The accepted 0.1.0 inventory above retains its scope.
 
 | Meaning | Selected Spanish | Boundary |
 | --- | --- | --- |
@@ -243,3 +245,19 @@ Owned by #85. Current [practice](practice.html), [joined proof/concepts](culebre
 | Future sheet | “No están disponibles.” Original magnet/bolt/crown/possible stellar finish, no pickups, powers, ownership, buying or complete inventory. |
 
 New raster/vector candidates were reviewed by the coordinating agent under owner delegation; this wording does not claim direct owner approval or application/performance acceptance.
+
+
+## #86 — maintained selected catalog and expanded information
+
+| Context | Current proposed Spanish | Meaning / source |
+| --- | --- | --- |
+| Invitation | “Tu próxima jugada.” / “Entra a la arena. Encuentra tu espacio.” | Mature skill-focused discovery; game and direct actions lead. |
+| Main actions | “Ver salas para jugar” / “Practicar” / “Ver juego” | Inspect room conditions before reservation; signed-in solo practice permits unverified email; fuller information is separate. |
+| Game description | “Recoge comida, encuentra tu espacio y decide cuándo usar el impulso.” | Existing food/earned-mass boost; no reward/ability promise. |
+| Artwork | “Vista previa de juego” / “Escena local de muestra. No es una partida en directo.” | Synthetic noninteractive local scene, never observed players. |
+| Motion | “Pausar vista previa” / “Reanudar vista previa” / “Usar imagen fija” / “Animación desactivada” | Deliberate choice survives view and visibility changes. Reduced motion defaults static. |
+| Failure | “No pudimos mostrar la vista previa. La imagen fija y las acciones siguen disponibles.” / “Reintentar vista previa” | “Preparando vista previa” / “Vista previa no disponible” are disabled controls while loading/failed. Loading/drawing failure leaves truthful actions and fallback; no match or financial implication. |
+| Expanded information | “Práctica a tu ritmo” / “Competencia por salas” / “Cada impulso cuenta” | Current sign-in/confirmation, saved conditions, earned-mass cost and protection meanings; see the source-backed [handoff](catalog-preview.md). |
+| Ranking | “Ranking de Culebreo” / “Ver ranking de Culebreo” | Real local selected-game ranking destination; #95 embeds the completed #92 read/view into this section. No synthetic numbers are added here. |
+
+Historical0.1 labels are preserved as history, not guidance to reintroduce diminutives. The current welcome/description long fixture stresses natural wrapping without inventing parameters.

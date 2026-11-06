@@ -599,28 +599,6 @@
       "exactTitle": "Pinta la Zona"
     },
     {
-      "ticket": 84,
-      "path": "treatments/art.js",
-      "role": "editable-vector-geometry-source",
-      "purpose": "Selected-A compatibility adapter consuming the one current v2 Culebreo kit; no duplicate body/food/head renderer",
-      "format": "JavaScript",
-      "bytes": 1651,
-      "sha256": "a8072f5419130d3e9d90319240ee20556cecf1ca5f3fdd4f488309cd9ff3e0ab",
-      "source": null,
-      "provenance": "Native SVG adapter to ../practice-art.js; exact84 selection retained in historicalSelection",
-      "approval": "agent-reviewed-under-owner-delegation",
-      "approvalEvidence": "../../docs/work/spec83/issue-85.md",
-      "historicalSelection": {
-        "revision": "502f77f86b8cb0c15fe458dcae323d66d721a0cf",
-        "bytes": 5589,
-        "sha256": "1967700fc1857ff8bcc3c26069ab4048c86f370a96ca2ba54dbd333796ec1947",
-        "approval": "owner-selected-direction-refinement-pending",
-        "evidence": "../../docs/work/spec83/selection-84.md",
-        "source": "https://github.com/loldlm1/juegamuchachon/blob/502f77f86b8cb0c15fe458dcae323d66d721a0cf/design/identity/treatments/art.js"
-      },
-      "updatedByTicket": 85
-    },
-    {
       "path": "masters/culebreo-head-focused-v2.png",
       "role": "raster-master",
       "purpose": "Focused straight-neck sibling",
@@ -882,6 +860,19 @@
       "provenance": "Original locally authored bounded native geometry/model; see culebreo-kit.md",
       "approval": "agent-reviewed-under-owner-delegation",
       "approvalEvidence": "../../docs/work/spec83/issue-85.md"
+    },
+    {
+      "ticket": 86,
+      "path": "catalog-preview.js",
+      "role": "native-svg-presentation-composition",
+      "purpose": "One bounded original catalog/detail scene consumes shared kit with native translations and owned lifecycle; no duplicate game renderer",
+      "format": "JavaScript",
+      "bytes": 5886,
+      "sha256": "884041efe53a8d583bd530421582af0c99f0bcec57853529362bcf6657873ac3",
+      "source": "practice-art.js",
+      "provenance": "Original local native SVG composition/lifecycle; unchanged reviewed85 heads/body/food and original65 raster fallback",
+      "approval": "agent-reviewed-under-owner-delegation",
+      "approvalEvidence": "../../docs/work/spec83/issue-86.md"
     }
   ],
   "deferredAssets": [],
@@ -1130,12 +1121,12 @@
     {
       "designVersion": "0.2.0",
       "ticket": 84,
-      "entry": "treatments/index.html",
+      "entry": "index.html",
       "sourceRecord": "treatments/README.md",
       "status": "owner-selected-direction",
       "selectedTreatment": "illustrated",
       "reviewedRevision": "7f1cc5b75bf555fc58d54cca52ac7f0bc4a564c3",
-      "retirementPolicy": "Rejected B renderer/selector/assets retired; original comparison sources resolve at 803aebe0fe77572f950604b8a9a08fa4c522576e and original packet/images remain historical evidence.",
+      "retirementPolicy": "Rejected B renderer/selector/assets retired; original comparison sources resolve at 803aebe0fe77572f950604b8a9a08fa4c522576e and original packet/images remain historical evidence. Selected seed catalog/controller/CSS/adapter retired by86; exact final sources at cb4f2df57a242ba0d8d31c2623e8958b8cfd4779; treatments/index.html is a compatibility route only.",
       "ownerSelection": {
         "selectedTreatment": "illustrated",
         "label": "A · Ilustración viva",
@@ -1143,7 +1134,8 @@
         "artSourceRevision": "803aebe0fe77572f950604b8a9a08fa4c522576e",
         "evidence": "../../docs/work/spec83/selection-84.md",
         "scope": "Actual representative direction selected; requested neck/halo refinement and expanded package not yet accepted"
-      }
+      },
+      "currentComposition": "catalog-preview.md"
     },
     {
       "designVersion": "0.2.0",
@@ -1156,8 +1148,7 @@
       "reviewBasis": "Owner selected A and delegated subsequent recommended design choices; coordinating agent inspected joined navy/light32-case proof and accepted refined connection. No direct owner approval is invented.",
       "assetSources": [
         "practice-art.js",
-        "culebreo-art-model.mjs",
-        "treatments/art.js"
+        "culebreo-art-model.mjs"
       ],
       "evidence": "../../docs/work/spec83/issue-85.md",
       "limits": "Standalone presentation only; original v1 approvals unchanged, no application/game/release/physical/performance acceptance",
@@ -1173,7 +1164,42 @@
       ],
       "reviewedProofCssSha256": "f606ac1c00e9db8267bfc23bd8f7227a3691f091a4d314ee897d0b8092ff9d59",
       "preSizeMaterialProofSha256": "f2f01511d3a5e35264d6ea53dd204830fc07f71b8890ad562c6b71b330b8be25",
-      "preSizeMaterialProofScope": "Agent accepted join/material direction; not actual96/48CSS evidence because SVG plot scaled to column width. Final current proof fixes plot width and verifies screen matrices at all5 viewports."
+      "preSizeMaterialProofScope": "Agent accepted join/material direction; not actual96/48CSS evidence because SVG plot scaled to column width. Final current proof fixes plot width and verifies screen matrices at all5 viewports.",
+      "retiredCompatibilityAdapter": "https://github.com/loldlm1/juegamuchachon/blob/cb4f2df57a242ba0d8d31c2623e8958b8cfd4779/design/identity/treatments/art.js"
+    },
+    {
+      "designVersion": "0.2.0",
+      "ticket": 86,
+      "entry": "index.html",
+      "sourceRecord": "catalog-preview.md",
+      "status": "agent-reviewed-under-owner-delegation",
+      "assetSources": [
+        "catalog-preview.js",
+        "catalog-preview-model.mjs",
+        "practice-art.js",
+        "culebreo-art-model.mjs"
+      ],
+      "fallback": [
+        "exports/culebreo-cover.webp",
+        "exports/culebreo-cover-small.webp"
+      ],
+      "sharedImagery": "Unchanged mascot-small, wordmark, compact mark, Montserrat and palette; no raster edit/reexport",
+      "workload": "Sparse2participants/12natural/2collision, SVG viewBox22075 600440, bounded12000ms local translations",
+      "evidence": "../../docs/work/spec83/issue-86.md",
+      "limits": "No live match/activity, application/backend/worker/audio/mechanics/financial change or measured efficiency; physical and94 measurement pending"
+    }
+  ],
+  "retiredSources": [
+    {
+      "ticket": 86,
+      "path": "treatments/art.js",
+      "lastRevision": "cb4f2df57a242ba0d8d31c2623e8958b8cfd4779",
+      "source": "https://github.com/loldlm1/juegamuchachon/blob/cb4f2df57a242ba0d8d31c2623e8958b8cfd4779/design/identity/treatments/art.js",
+      "bytes": 1651,
+      "sha256": "a8072f5419130d3e9d90319240ee20556cecf1ca5f3fdd4f488309cd9ff3e0ab",
+      "reason": "Unused selected-seed adapter retired after main catalog consumed actual shared kit directly; old84/85 evidence remains historical.",
+      "replacement": "catalog-preview.js",
+      "evidence": "../../docs/work/spec83/issue-86.md"
     }
   ]
 }

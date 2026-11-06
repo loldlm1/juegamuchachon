@@ -25,17 +25,23 @@
   </header>
   <main id="main" class="page" tabindex="-1">
     <aside class="notice" id="account-notice" role="status" aria-label="Estado de la cuenta" hidden><span aria-hidden="true">ⓘ</span><p>Confirma tu correo para competir. Mientras tanto, puedes explorar y practicar.</p></aside>
+    <p id="retired-treatment-notice" class="notice" hidden>El tratamiento B · Formas claras se retiró tras la elección del propietario. Este catálogo muestra A · Ilustración viva.</p>
     <section id="catalog-view" aria-labelledby="catalog-title">
       <div class="welcome">
-        <div><p class="eyebrow">TU RATO DE JUEGO EMPIEZA AQUÍ</p><h1 id="catalog-title">¿A qué jugamos?</h1><p id="welcome-copy">Una partidita, un buen reto y ganas de pasarla bien.</p></div>
-        <img class="mascot" src="./exports/mascot.webp" width="160" height="160" alt="Nuestra mascota: un control sonriente con gorra tricolor venezolana">
+        <div><p class="eyebrow">ELIGE TU JUEGO</p><h1 id="catalog-title">Tu próxima jugada.</h1><p id="welcome-copy">Entra a la arena. Encuentra tu espacio.</p></div>
+        <img class="mascot" src="./exports/mascot-small.webp" width="112" height="75" alt="">
       </div>
       <div class="catalog-toolbar"><h2>Los juegos</h2><span class="quiet-label">A tu ritmo. A tu manera.</span></div>
       <p class="notice catalog-feedback" id="catalog-feedback" role="status" aria-label="Estado del catálogo" hidden></p>
       <div id="games-grid" class="games-grid">
         <article class="featured-game" aria-labelledby="game-title">
-          <div class="game-art"><img src="./exports/culebreo-cover.webp" width="960" height="640" alt="Una serpiente azul y violeta recorre una arena de neón"><span class="art-label">ARENA DE SERPIENTES</span></div>
-          <div class="game-info"><span class="availability"><span aria-hidden="true">●</span> <span id="availability-text">Para jugar</span></span><h3 id="game-title">Culebreo<span class="title-dot" aria-hidden="true">.</span></h3><p id="game-description">Muévete con maña, recoge comida y encuentra tu espacio en la arena.</p><ul class="game-tags" aria-label="Modalidades"><li>Práctica a solas</li><li>Competencia por salas</li></ul><div class="game-actions"><button class="button primary" id="view-game" type="button">Ver juego <span aria-hidden="true">→</span></button><button class="button secondary" type="button" data-action="practice">A practicar</button></div><p class="small-copy">Prueba tus reflejos antes de buscar sala.</p></div>
+          <div class="game-art" id="catalog-preview-slot">
+            <figure id="catalog-preview" class="catalog-preview" aria-label="Vista previa de Culebreo">
+              <div class="preview-stage"><picture class="preview-fallback"><source media="(max-width: 760px)" srcset="./exports/culebreo-cover-small.webp"><img src="./exports/culebreo-cover.webp" width="1120" height="630" alt="Serpiente azul y violeta en una arena de neón; imagen fija de Culebreo"></picture><svg viewBox="220 75 600 440" role="img" aria-label="Dos serpientes de muestra con bandas y puntos, entre comida natural y comida de colisión" xmlns="http://www.w3.org/2000/svg" hidden></svg><span class="art-label">Vista previa de juego</span></div>
+              <figcaption class="preview-controls"><div class="preview-buttons"><button type="button" class="button secondary" data-preview-pause disabled>Preparando vista previa</button><label class="static-choice"><input type="checkbox">Usar imagen fija</label><button type="button" class="button secondary" data-preview-retry hidden>Reintentar vista previa</button></div><p data-preview-status role="status">Preparando la vista previa. Puedes elegir cómo jugar.</p></figcaption>
+            </figure>
+          </div>
+          <div class="game-info"><span class="availability"><span aria-hidden="true">●</span> <span id="availability-text">Disponible</span></span><p class="eyebrow">ESPACIO · CONTROL · DECISIÓN</p><h3 id="game-title">Culebreo</h3><p id="game-description">Recoge comida, encuentra tu espacio y decide cuándo usar el impulso.</p><ul class="game-tags" aria-label="Modalidades"><li>Práctica a solas</li><li>Competencia por salas</li></ul><div class="game-actions"><button class="button primary" type="button" data-action="rooms">Ver salas para jugar <span aria-hidden="true">→</span></button><button class="button secondary" type="button" data-action="practice">Practicar</button></div><button class="view-game-link" id="view-game" type="button">Ver juego <span aria-hidden="true">↗</span></button><p class="small-copy">Revisa las condiciones antes de reservar. Práctica no tiene entrada ni premios.</p></div>
         </article>
         <article class="future-game future-corredera" aria-labelledby="corredera-title">
           <picture class="future-art"><source media="(max-width: 760px)" srcset="./exports/corredera-cover-small.webp"><img src="./exports/corredera-cover.webp" width="1120" height="630" alt="Un personaje coral y dorado avanza entre formas azules; ilustración conceptual de Corredera"></picture>
@@ -50,7 +56,12 @@
     </section>
     <section id="game-view" aria-labelledby="detail-title" hidden>
       <button class="back-button" id="back-to-games" type="button"><span aria-hidden="true">←</span> Volver a juegos</button>
-      <div class="detail-layout"><div class="detail-art"><img src="./exports/culebreo-cover.webp" width="960" height="640" alt="Serpiente de Culebreo en una arena de neón"></div><div class="detail-copy"><p class="eyebrow">ARENA DE SERPIENTES</p><h1 id="detail-title" tabindex="-1">Culebreo</h1><p>Un poquito de maña, otro de reflejos. Recoge comida, crece y cuida por dónde pasas.</p><div class="detail-modes"><h2>A tu ritmo</h2><p>Práctica es a solas, en tu navegador, con bots. Inicia sesión; no necesitas confirmar el correo. Sin entrada, premios ni cambios en tus chapitas o ranking.</p><button class="button secondary" type="button" data-action="practice">A practicar</button><h2>Con la gente</h2><p>Primero eliges una sala y revisas sus condiciones. Ver salas no reserva tu lugar ni una entrada.</p><button class="button primary" type="button" data-action="rooms">Ver salas para jugar <span aria-hidden="true">→</span></button></div><p id="detail-unavailable" class="notice" hidden>Por ahora Culebreo no está disponible. Puedes volver al catálogo.</p></div></div>
+      <div class="detail-layout">
+        <div class="detail-copy"><p class="eyebrow">ESPACIO · CONTROL · DECISIÓN</p><h1 id="detail-title" tabindex="-1">Culebreo</h1><p>Recoge comida y gana masa. Un cuerpo más largo necesita más espacio para girar: observa la arena y cuida por dónde pasas.</p><div class="detail-actions"><button class="button primary" type="button" data-action="rooms">Ver salas para jugar <span aria-hidden="true">→</span></button><button class="button secondary" type="button" data-action="practice">Practicar</button></div><p id="detail-unavailable" class="notice" hidden>Por ahora Culebreo no está disponible. Puedes volver al catálogo.</p></div>
+        <div class="detail-art" id="detail-preview-slot"></div>
+        <div class="detail-modes"><h2>Práctica a tu ritmo</h2><p>Juega a solas, en tu navegador, con bots. Inicia sesión; no necesitas confirmar el correo. Sin entrada, premios ni cambios en tus chapitas o ranking.</p><h2>Competencia por salas</h2><p>Primero eliges una sala y revisas sus condiciones. Ver salas no reserva tu lugar ni una entrada. Necesitas una cuenta con correo confirmado para competir.</p><h2>Cada impulso cuenta</h2><p>El impulso consume masa ganada, nunca chapitas. La reaparición protegida es temporal; durante la protección no hay impulso.</p></div>
+      </div>
+      <section id="detail-ranking" class="detail-ranking" aria-labelledby="detail-ranking-title"><h2 id="detail-ranking-title">Ranking de Culebreo</h2><p>Consulta las ganancias netas, la participación y tu posición para el período elegido.</p><a class="button secondary" href="./ranking.html?game=culebreo">Ver ranking de Culebreo</a></section>
     </section>
     <section id="future-view" aria-labelledby="future-detail-title" hidden>
       <button class="back-button" id="future-back" type="button"><span aria-hidden="true">←</span> Volver a juegos</button>

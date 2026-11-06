@@ -62,7 +62,7 @@ test('catalog utility dialogs clear previous actions and lead to actual access',
   await expect(profile).toBeFocused();
   await page.getByRole('button', { name: 'Ver juego', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Culebreo', level: 1, exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'A practicar', exact: true }).click();
+  await page.getByRole('button', { name: 'Practicar', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Explorar práctica', exact: true })).toBeVisible();
   await expect(page.locator('#account-sample, #chapitas-sample')).toHaveCount(0);
   await page.keyboard.press('Escape');

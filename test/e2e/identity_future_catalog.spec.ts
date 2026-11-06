@@ -92,7 +92,7 @@ test('direct links, history, account and unavailable/empty demonstrations keep c
   await expect(page.getByRole('link', { name: 'Ver propuesta de Pinta la Zona', exact: true })).toBeVisible();
   for (const hash of ['otra-cosa', '__proto__', 'constructor', '%3Cscript%3E', 'corredera/../../else']) {
     await page.goto(`/#${hash}`);
-    await expect(page.getByRole('heading', { name: '¿A qué jugamos?', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Tu próxima jugada.', exact: true })).toBeVisible();
     await expect(page.locator('#future-view')).toBeHidden();
   }
 });
