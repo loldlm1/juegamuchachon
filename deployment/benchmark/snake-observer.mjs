@@ -1,7 +1,7 @@
 // Off-host, opt-in observer injected by the private acceptance driver only.
 // No application route, telemetry flag, raw frame log or production hook.
 import {createVisibleBoostProbe} from './snake-visible.mjs';
-export function installSnakeObserver(){
+export function installSnakeObserver(selection='original-0.2.0'){
  const hist=()=>{const bounds=[.05,.1,.25,.5,1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,60000,Infinity];const bins=bounds.map(()=>0);let count=0,sum=0,max=0;return {add(n){if(!Number.isFinite(n)||n<0)return;const i=bounds.findIndex(b=>n<=b);bins[i<0?bins.length-1:i]++;count++;sum+=n;max=Math.max(max,n);},report(){const pct=p=>{let n=0;for(let i=0;i<bins.length;i++){n+=bins[i];if(n>=Math.ceil(count*p))return Number.isFinite(bounds[i])?bounds[i]:null;}return null;};return {count,mean_ms:count?sum/count:null,max_ms:count?max:null,p95_upper_ms:count?pct(.95):null,bucket_upper_ms:bounds.map(n=>Number.isFinite(n)?n:null),bucket_counts:[...bins]};}};};
  const h={draw_interval:hist(),draw_cpu:hist(),event_to_send:hist(),control_event_to_matching_ack:hist(),matched_ack_rtt:hist(),control_event_to_visible_response:hist()};
  const pending=new Map();let lastEvent=null,lastDraw=null,drawing=null,current=null,ownId=null,ownName='Jugador',ids=[],match=null,activityState=null,native=null,activeLifecycle=null;
@@ -9,7 +9,8 @@ export function installSnakeObserver(){
  const visible=createVisibleBoostProbe({state:()=>current,user:()=>ownId,record:n=>h.control_event_to_visible_response.add(n)});
  function configure(user,roster,matchId){ownId=String(user);ids=roster.map(String);match=matchId;activityState=activity();try{ownName=JSON.parse(document.querySelector('#authoritative-game')?.dataset.playerNames||'{}')[ownId]||'Jugador';}catch{ownName='Jugador';}}
  function fromDOM(){if(match)return;const root=document.querySelector('#authoritative-game');if(root){try{configure(root.dataset.userId,Object.keys(JSON.parse(root.dataset.playerNames)),root.dataset.matchId);}catch{stats.invalid++;}}}
- function receive(raw,lifecycle){fromDOM();if(!match||lifecycle!==activeLifecycle)return;const decoded=decodeSnakeFrame(raw,match,ids,lifecycle.leaveRef);if(!decoded){stats.invalid++;return;}
+ const policy=()=>selection==='feedback-0.5.0'?{selection,ownId}:undefined;
+ function receive(raw,lifecycle){fromDOM();if(!match||lifecycle!==activeLifecycle)return;const decoded=decodeSnakeFrame(raw,match,ids,lifecycle.leaveRef,policy());if(!decoded){stats.invalid++;return;}
  stats.received_bytes+=new TextEncoder().encode(raw).byteLength;
  if(['phx_close','phx_error'].includes(decoded.event))visible.interrupt();
  if(decoded.control_leave){lifecycle.leaveRef=null;stats.control_leave_acks++;return;}
@@ -96,7 +97,7 @@ export function installSnakeObserver(){
     ws.addEventListener('open',()=>{if(socket===ws)rpc('phx_join',{});});
     ws.addEventListener('message',e=>{
      if(socket!==ws||ended)return;
-     const d=decodeSnakeFrame(e.data,matchId,ids);if(!d){stats.native_errors++;return;}
+     const d=decodeSnakeFrame(e.data,matchId,ids,null,policy());if(!d){stats.native_errors++;return;}
      const candidate=d.ref?calls.get(d.ref):null;const call=candidate?.topic===d.topic?candidate:null;
      if(call){calls.delete(d.ref);clearTimeout(call.timer);if(call.event==='input')inflight=false;}
      if(d.state){

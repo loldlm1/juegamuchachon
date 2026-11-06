@@ -2,7 +2,10 @@ import {parseRunning, parseTerminal} from '../../assets/js/snake/protocol.ts';
 // #52/#53 reachable-state geometry bound includes the 16KiB player/envelope
 // allowance. This is an incoming complete-frame limit, never a write queue cap.
 export const MAX_SNAKE_FRAME_BYTES=400*1024;
-export function decodeSnakeFrame(bytes,match,ids,expectedLeaveRef=null){
+export function decodeSnakeFrame(bytes,match,ids,expectedLeaveRef=null,policy=undefined){
+ const candidate=policy?.selection==='feedback-0.5.0'&&Object.keys(policy).sort().join(',')==='ownId,selection'&&typeof policy.ownId==='string'&&ids.includes(policy.ownId);
+ if(policy!==undefined&&!candidate)return null;
+ const rules=candidate?['snake-configured-feedback-rules-v1']:['snake-configured-contact-rules-v1','snake-configured-steering-rules-v1'];
  if(typeof bytes!=='string'||new TextEncoder().encode(bytes).byteLength>MAX_SNAKE_FRAME_BYTES)return null;
  let f;try{f=JSON.parse(bytes);}catch{return null;}
  if(!Array.isArray(f)||f.length!==5||![f[0],f[1]].every(v=>v===null||(typeof v==='string'&&v.length<=32))||![`game:${match}`,'phoenix'].includes(f[2])||typeof f[3]!=='string')return null;
@@ -10,8 +13,8 @@ export function decodeSnakeFrame(bytes,match,ids,expectedLeaveRef=null){
  if(topic==='phoenix')return event==='phx_reply'&&p.status==='ok'&&p.response&&typeof p.response==='object'?{join,ref,topic,event,reply:p.response}:null;
  if(['phx_close','phx_error'].includes(event))return {join,ref,topic,event};
  const check=value=>{
-  const s=parseRunning(value,ids);if(s&&['snake-configured-contact-rules-v1','snake-configured-steering-rules-v1'].includes(s.rules_version)&&s.duration_ms===300000)return s;
-  const t=parseTerminal(value,ids);if(t&&['snake-configured-contact-rules-v1','snake-configured-steering-rules-v1'].includes(t.outcome.rules_version)&&t.outcome.elapsed_ms===300000)return t;
+  const s=parseRunning(value,ids,candidate?policy.ownId:undefined);if(s&&rules.includes(s.rules_version)&&s.duration_ms===300000)return s;
+  const t=parseTerminal(value,ids);if(t&&rules.includes(t.outcome.rules_version)&&t.outcome.elapsed_ms===300000)return t;
   if(value?.status==='interrupted'||value?.status==='refunded')return value;
   return null;
  };

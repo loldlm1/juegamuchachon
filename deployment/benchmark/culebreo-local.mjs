@@ -5,36 +5,49 @@ import {readFileSync, writeFileSync, lstatSync, existsSync} from 'node:fs';
 import {cpus, totalmem, release} from 'node:os';
 import {setTimeout as delay} from 'node:timers/promises';
 import {performance, monitorEventLoopDelay} from 'node:perf_hooks';
+import {createHash} from 'node:crypto';
 import {snakeObserverSource} from './snake-source.mjs';
 import {localSceneObserverSource} from './culebreo-local-observer.mjs';
-import {localBaselineTarget} from './culebreo-local-scenes.mjs';
+import {localReplayPolicy, validateReplayManifest} from './culebreo-replay-policy.mjs';
+import {walletFinancialFacts} from './culebreo-wallet-facts.mjs';
 import {createControlResponseProbe} from './snake-probe-plan.mjs';
 import {dispatchSnakeMouse} from '../acceptance/snake-workload.mjs';
 import {steeringIntent} from './snake-protocol.mjs';
 import {amountMatches} from './amounts.mjs';
-import {createGrowthController} from './culebreo-growth.mjs';
+import {createGrowthController, createExtendedGrowthController} from './culebreo-growth.mjs';
 import {createBrowserFailureDiagnostics} from '../acceptance/browser-failure-diagnostics.mjs';
 
-const target = localBaselineTarget({database: process.env.E2E_DATABASE, port: process.env.E2E_PORT});
+const target = localReplayPolicy({selection: process.env.CULEBREO_LOCAL_PROFILE || 'original-0.2.0', database: process.env.E2E_DATABASE, port: process.env.E2E_PORT});
 const run = process.env.BENCHMARK_RUN_ID, output = process.argv[2];
-const growth = process.argv[3] === 'growth', activeCount = growth ? 2 : 12;
+const serverStartedAt = process.env.CULEBREO_SERVER_STARTED_AT, serverStarted = Date.parse(serverStartedAt || '');
+if (!Number.isFinite(serverStarted)) throw new Error('recorded_fresh_owned_server_start_required');
+if (![undefined, 'growth', 'extended-growth'].includes(process.argv[3])) throw new Error('exact_local_workload_required');
+const extended = process.argv[3] === 'extended-growth', growth = extended || process.argv[3] === 'growth', activeCount = growth ? 2 : 12;
 if (!/^[a-f0-9-]{36}$/.test(run || '') || !output || !output.startsWith('/') || existsSync(output)) throw new Error('local_run_and_new_absolute_output_required');
 const owned = `/tmp/jm-benchmark-${run}.json`, stat = lstatSync(owned);
 if (!stat.isFile() || stat.size > 65536 || stat.mode & 0o077) throw new Error('private_owned_manifest_required');
 const manifest = JSON.parse(readFileSync(owned, 'utf8'));
-if (manifest.run_id !== run || manifest.profile.name !== 'snake12' || manifest.actors.length !== 12 || manifest.rooms.length !== 1) throw new Error('snake12_manifest_required');
+if (manifest.run_id !== run || !validateReplayManifest(manifest, target)) throw new Error('exact_owned_snake_manifest_required');
 const operator = command => {
-  const stdout = execFileSync('deployment/benchmark/culebreo-local.sh', [command], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 60000, maxBuffer: 262144});
+  const stdout = execFileSync(target.operator, [command], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 60000, maxBuffer: 262144});
   const result = JSON.parse(stdout.split('\n').find(s => s.startsWith('BENCHMARK_JSON:')).slice(15));
   if (!result.ok) throw new Error('owned_operator_failed');
   return result;
 };
 const baseline = 'e3fbde0dcb579cf3cadfff2155c006240542526c';
-const report = {schema: 'jm-culebreo-local-baseline-v1', ok: false, run_id: run,
-  workload_profile: growth ? 'two rendered ordinary admitted/Listo players; regional forward-reachable food; no boost; 300 real seconds' : 'N12 nearest-food/contact/boost; one rendered and eleven native browser clients; then Práctica60s',
+const sourceChanges = execFileSync('git', ['diff', baseline, '--name-only', '--', 'lib', 'assets', 'config', 'priv', 'mix.exs', 'mix.lock'], {encoding: 'utf8'}).trim().split('\n').filter(Boolean);
+if (target.selection === 'original-0.2.0' && sourceChanges.length) throw new Error('original_application_source_required');
+const sha256 = value => createHash('sha256').update(value).digest('hex');
+const helperFiles = ['culebreo-local.mjs', 'culebreo-local.sh', 'culebreo-candidate.sh', 'culebreo-replay-policy.mjs', 'culebreo-wallet-facts.mjs',
+  'culebreo-growth.mjs', 'culebreo-growth-verify.exs', 'culebreo-local-scenes.mjs', 'culebreo-local-observer.mjs', 'snake-source.mjs', 'snake-observer.mjs', 'snake-protocol.mjs', 'snake-visible.mjs', 'snake-probe-plan.mjs'];
+const report = {schema: 'jm-culebreo-local-replay-v2', ok: false, collection_result_only: true, run_id: run, selection: target.selection,
+  server_process_started_at: serverStartedAt,
+  artifact_role: target.selection === 'original-0.2.0' ? 'original-source application baseline' : 'combined current application candidate',
+  workload_profile: extended ? 'two rendered ordinary admitted/Listo players; retained turn-aware food targets across arena; no boost; 300 real seconds' : growth ? 'two rendered ordinary admitted/Listo players; regional forward-reachable food; no boost; 300 real seconds' : 'N12 nearest-food/contact/boost; one rendered and eleven native browser clients; then Práctica60s',
   started_at: new Date().toISOString(), original_application_source: baseline,
   checkout: execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim(),
-  application_changes_from_original: execFileSync('git', ['diff', baseline, '--name-only', '--', 'lib', 'assets', 'config', 'priv', 'mix.exs', 'mix.lock'], {encoding: 'utf8'}).trim().split('\n').filter(Boolean),
+  application_changes_from_original: sourceChanges,
+  measurement_helper_sha256: Object.fromEntries(helperFiles.filter(path => existsSync(`deployment/benchmark/${path}`)).map(path => [path, sha256(readFileSync(`deployment/benchmark/${path}`))])),
   environment: {os: release(), node: process.version, logical_cpus: cpus().length, cpu_model: cpus()[0].model, memory_bytes: totalmem(), erl_schedulers: process.env.ERL_FLAGS, endpoint: target.origin, database: target.database, headless: true},
   limits: ['Owned loopback development build; not staging, physical display, GPU FPS or one-way latency.',
     'Canvas wrappers and pixel readbacks add observer overhead. Renderer and generator share this host.',
@@ -63,12 +76,32 @@ async function login(page, actor) {
 async function canvasMetadata(page, selector) {
   return page.locator(selector).evaluate(c => {const r = c.getBoundingClientRect(); return {viewport: {width: innerWidth, height: innerHeight}, dpr: devicePixelRatio, width: c.width, height: c.height, backing_pixels: c.width * c.height, css_width: r.width, css_height: r.height, visibility: document.visibilityState, user_agent: navigator.userAgent};});
 }
+async function walletFacts(page, verified) {
+  await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
+  await expect(page.locator('#wallet-current-error, #wallet-history-error')).toHaveCount(0);
+  const legacy = target.selection === 'original-0.2.0';
+  const raw = await page.evaluate(legacy => {
+    const text = selector => document.querySelector(selector)?.textContent?.trim() ?? null;
+    const history = document.querySelector('#wallet-history');
+    const rows = [...document.querySelectorAll(legacy ? 'section[aria-label="Movimientos de saldo"] li' : '#wallet-movements [data-operation-id]')]
+      .map(row => ({id: legacy ? row.querySelector('small')?.textContent?.trim() : row.dataset.operationId, text: row.textContent.trim()}));
+    return {available: text('#available-balance'), reserved: text('#reserved-balance'), incoming: text('#incoming-capacity'),
+      total: history?.dataset.total ?? null, complete: history?.dataset.complete ?? null, rows};
+  }, legacy);
+  const actor = manifest.actors[0], own = verified.players.find(row => row.user_id === actor.id);
+  const operationIds = [actor.funding_operation_id, own?.join_operation_id, own?.commit_operation_id, own?.settlement_operation_id];
+  return walletFinancialFacts(raw, {legacy, operationIds});
+}
+const persistedFacts = value => ({contract: value.contract, outcome: value.outcome,
+  operation_ids: value.operation_ids, players: value.players, gross_minor: value.gross_minor,
+  house_minor: value.house_minor, pool_minor: value.pool_minor, commits: value.commits,
+  settlements: value.settlements, pot_minor: value.pot_minor, reserved_minor: value.reserved_minor, incoming_minor: value.incoming_minor});
 try {
   browser = await chromium.launch({headless: true}); report.environment.browser = await browser.version();
   for (let i = 0; i < activeCount; i++) {
     const context = await browser.newContext({baseURL: target.origin, viewport: {width: 1280, height: 1000}, locale: 'es-VE'});
     contexts.push(context); context.setDefaultTimeout(15000);
-    await context.addInitScript({content: snakeObserverSource() + '\n' + localSceneObserverSource()});
+    await context.addInitScript({content: snakeObserverSource({selection: target.selection}) + '\n' + localSceneObserverSource()});
     const page = await context.newPage(); pages.push(page); observe(page); failures.observe(page, i);
     const health = await page.goto('/health'), peer = await health.serverAddr();
     if (peer?.ipAddress !== '127.0.0.1' || peer.port !== target.port) throw new Error('owned_loopback_peer_required');
@@ -76,6 +109,12 @@ try {
   }
   const metrics = operator('metrics').metrics;
   if (metrics.run_id !== run || metrics.matches.length !== 0) throw new Error('fresh_owned_collector_required');
+  const collectorAgeUpper = Date.parse(metrics.captured_at) - serverStarted;
+  if (metrics.active !== true || metrics.window_ms !== 600000 || !Number.isFinite(collectorAgeUpper) ||
+      collectorAgeUpper < 0 || collectorAgeUpper > 200000) throw new Error('collector_full_remaining_window_required');
+  report.collector_preflight = {active: metrics.active, server_process_age_upper_ms: collectorAgeUpper,
+    remaining_lower_bound_ms: metrics.window_ms - collectorAgeUpper, required_remaining_ms: 400000,
+    provenance: 'collector starts after the recorded owned server process; same-host wall timestamps supply a conservative remaining bound'};
   report.metrics_before = metrics;
   report.measured_started_at = new Date().toISOString();
   for (let i = 0; i < activeCount; i++) {
@@ -99,7 +138,7 @@ try {
   report.attached_at = new Date().toISOString();
   pages.forEach((_, i) => failures.stage(i, 'active_game'));
   report.competition_canvas = await canvasMetadata(pages[0], '#game-canvas');
-  const probe = createControlResponseProbe(), growthControls = pages.map(() => createGrowthController()); let boost = false, sampled = 0;
+  const probe = createControlResponseProbe(), growthControls = pages.map(() => extended ? createExtendedGrowthController() : createGrowthController()); let boost = false, sampled = 0;
   report.concurrency = [];
   const end = performance.now() + 325000;
   while (performance.now() < end) {
@@ -116,9 +155,19 @@ try {
       await dispatchSnakeMouse(pages[0], await pages[0].locator('#game-canvas').boundingBox(), intent);
     }
     if (before >= sampled) {
-      const clients = await Promise.all(pages.map(page => page.evaluate(() => {const p = window.__snakeProbe.report(); return {acked: p.acked, ack_age_ms: p.last_ack_age_ms, elapsed_ms: p.last_state_elapsed_ms, terminal: p.terminal};})));
+      const clients = await Promise.all(pages.map((page, i) => page.evaluate(user => {
+        const p = window.__snakeProbe.report(), s = window.__snakeProbe.state(), own = s?.players?.find(row => row.user_id === user);
+        return {acked: p.acked, ack_age_ms: p.last_ack_age_ms, elapsed_ms: p.last_state_elapsed_ms, terminal: p.terminal,
+          score: own?.score ?? null, body_points: own?.body.length ?? null,
+          body_arc: own?.body.slice(1).reduce((n, row, index) => n + Math.hypot(row.x - own.body[index].x, row.y - own.body[index].y), 0) ?? null,
+          deaths: own?.deaths ?? null, boosting: own?.boosting ?? null, food: s?.food?.length ?? null,
+          invalid: p.invalid, timeouts: p.timeouts, native_errors: p.native_errors};
+      }, manifest.actors[i].id)));
       report.concurrency.push({at: new Date().toISOString(), clients}); sampled = before + 5000;
-      console.log(JSON.stringify({phase: 'competition', elapsed_ms: state.elapsed_ms, fresh: clients.filter(c => c.ack_age_ms !== null && c.ack_age_ms < 1000).length}));
+      console.log(JSON.stringify({phase: 'competition', elapsed_ms: state.elapsed_ms, fresh: clients.filter(c => c.ack_age_ms !== null && c.ack_age_ms < 1000).length,
+        score: clients.map(c => c.score), body_points: clients.map(c => c.body_points), body_arc: clients.map(c => c.body_arc),
+        deaths: clients.map(c => c.deaths), boosting: clients.filter(c => c.boosting).length,
+        invalid: clients.reduce((n, c) => n + c.invalid, 0), timeouts: clients.reduce((n, c) => n + c.timeouts, 0), native_errors: clients.reduce((n, c) => n + c.native_errors, 0)}));
     }
     await delay(Math.max(0, 200 - (performance.now() - before)));
   }
@@ -132,6 +181,7 @@ try {
   if (growth) report.secondary_measurements = await pages[1].evaluate(() => window.__localScenes.report());
   report.response_probe = probe.report();
   report.metrics_after = operator('metrics').metrics;
+  if (report.metrics_after.active !== true || report.metrics_after.run_id !== run) throw new Error('complete_active_collector_required');
   for (const page of pages) await page.evaluate(() => window.__snakeProbe.stop());
   if (!report.clients.every(c => ['pending_settlement', 'settled'].includes(c.terminal))) throw new Error('all_twelve_finite_outcomes_required');
   let verified;
@@ -150,7 +200,7 @@ try {
     failures.stage(i, 'wallet_readback'); await pages[i].goto('/saldo'); if (!amountMatches(await pages[i].content(), 'available-balance', actor.available_minor)) throw new Error('ordinary_wallet_readback_required');
   }
   if (!growth) {
-  const page = pages[0], wallet = await page.locator('section[aria-label="Movimientos de saldo"]').innerText();
+  const page = pages[0], wallet = await walletFacts(page, verified);
   const practiceTraffic = [];
   const requestListener = r => {const path = new URL(r.url()).pathname; if (/^\/(?:salas|saldo\/(?:recargas|retiros)|game|socket)(?:\/|$)/.test(path)) practiceTraffic.push(path);};
   const wsListener = ws => {if (new URL(ws.url()).pathname === '/game/websocket') practiceTraffic.push('game_websocket');};
@@ -171,9 +221,16 @@ try {
   if (practiceBoost) await page.keyboard.up('Space');
   report.practice = {canvas: await canvasMetadata(page, '#practice-canvas'), measurements: await page.evaluate(() => window.__localScenes.report()), finished_at: new Date().toISOString(), termination: 'ordinary user exit after 60 real seconds; saved natural duration remains 300 seconds', financial_or_competitive_requests: practiceTraffic.length};
   await page.locator('#practice-exit').click(); await expect(page.locator('#snake-practice')).toHaveAttribute('data-status', 'disposed');
+  report.practice.worker_exit_confirmed = true;
   page.off('request', requestListener); page.off('websocket', wsListener);
-  await page.goto('/saldo'); report.practice.wallet_unchanged = await page.locator('section[aria-label="Movimientos de saldo"]').innerText() === wallet;
-  if (practiceTraffic.length || !report.practice.wallet_unchanged) throw new Error('practice_financial_isolation_required');
+  await page.goto('/saldo'); const walletAfter = await walletFacts(page, verified);
+  report.practice.wallet_unchanged = JSON.stringify(walletAfter) === JSON.stringify(wallet);
+  report.practice.semantic_wallet_sha256 = {before: sha256(JSON.stringify(wallet)), after: sha256(JSON.stringify(walletAfter))};
+  // Both synchronous readbacks are outside the timed active-Práctica interval.
+  const practiceVerified = operator('snake_invariants');
+  report.practice.persisted_financial_invariants_unchanged = JSON.stringify(persistedFacts(practiceVerified)) === JSON.stringify(persistedFacts(verified));
+  report.practice.owned_complete_operation_count = practiceVerified.operation_ids.length;
+  if (practiceTraffic.length || !report.practice.wallet_unchanged || !report.practice.persisted_financial_invariants_unchanged) throw new Error('practice_financial_isolation_required');
   }
   report.clients.forEach(c => {delete c.terminal_outcome;});
   report.ok = true;
