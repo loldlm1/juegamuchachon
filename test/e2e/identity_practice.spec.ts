@@ -17,13 +17,13 @@ async function ready(page: Page) {
 
 test('catalog opens the practice sample only for signed-in fixtures, including unverified accounts', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'A practicar', exact: true }).click();
+  await page.getByRole('button', { name: 'Practicar', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Inicia sesión para practicar');
   await expect(page.getByRole('link', { name: 'Explorar práctica', exact: true })).toHaveCount(0);
   await page.keyboard.press('Escape');
   await page.getByText('Revisar estados', { exact: true }).click();
   await page.getByRole('combobox', { name: 'Cuenta de muestra', exact: true }).selectOption('unverified');
-  await page.getByRole('button', { name: 'A practicar', exact: true }).click();
+  await page.getByRole('button', { name: 'Practicar', exact: true }).click();
   await page.getByRole('link', { name: 'Explorar práctica', exact: true }).click({ timeout: 3000 });
   await expect(page).toHaveURL(/practice.html\?account=unverified$/);
   await expect(page.getByRole('heading', { name: 'Agárrale el truco', exact: true })).toBeVisible();

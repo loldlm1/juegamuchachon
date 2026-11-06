@@ -60,6 +60,8 @@ test('confirmed catalog visitor browses room conditions without reserving', asyn
   await review(page);
   await page.getByRole('combobox', { name: 'Cuenta de muestra', exact: true }).selectOption('signed-in');
   await page.getByRole('button', { name: 'Ver juego', exact: true }).click();
+  // Await the new view before resolving an action also present in the catalog.
+  await expect(page.getByRole('heading', { name: 'Culebreo', exact: true, level: 1 })).toBeVisible();
   await page.getByRole('button', { name: 'Ver salas para jugar', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Escoge tu sala', exact: true })).toBeVisible();
   await balance(page, '500', '0');

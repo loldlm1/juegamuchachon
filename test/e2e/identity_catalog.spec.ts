@@ -64,7 +64,7 @@ test('catalog navigation presents truthful room and practice choices and returns
   await expect(page).toHaveURL(/#culebreo$/);
   await expect(page.getByRole('heading', { name: 'Culebreo', exact: true })).toBeVisible();
   await expect(page.getByRole('main')).toBeFocused();
-  const practice = page.getByRole('button', { name: 'A practicar', exact: true });
+  const practice = page.getByRole('button', { name: 'Practicar', exact: true });
   await practice.click();
   await expect(page.getByRole('dialog')).toContainText('sin entrada, premios ni cambios en tus chapitas o ranking');
   await page.keyboard.press('Escape');
@@ -73,24 +73,27 @@ test('catalog navigation presents truthful room and practice choices and returns
   await expect(page.getByRole('dialog')).toContainText('correo confirmado');
   await page.getByRole('button', { name: 'Volver al juego', exact: true }).click();
   await page.getByRole('button', { name: 'Volver a juegos', exact: true }).click();
-  await expect(page.getByRole('heading', { name: '¿A qué jugamos?', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Tu próxima jugada.', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Ver juego', exact: true }).click();
   await page.getByRole('link', { name: 'Juegamuchachón, volver a juegos', exact: true }).click();
-  await expect(page.getByRole('heading', { name: '¿A qué jugamos?', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Tu próxima jugada.', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Ranking', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Ranking de ganancias', exact: true })).toBeVisible();
-  await expect(page.locator('#ranking-rules')).toContainText('Práctica no cuentan');
+  await expect(page).toHaveURL(/ranking.html$/);
+  await expect(page.getByRole('region', { name: 'Selección del ranking' })).toContainText('Culebreo');
+  await expect(page.getByRole('button', { name: 'Esta semana', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#ranking-rules')).toContainText(/Práctica,[\s\S]*no cuentan/);
 });
 
 
 test('practice requires sign-in but accepts an unverified account without financial effects', async ({ page }) => {
-  await page.getByRole('button', { name: 'A practicar', exact: true }).click();
+  await page.getByRole('button', { name: 'Practicar', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Inicia sesión para practicar');
   await expect(page.getByRole('dialog')).toContainText('sin entrada, premios ni cambios en tus chapitas o ranking');
   await page.keyboard.press('Escape');
   await review(page);
   await page.getByRole('combobox', { name: 'Cuenta de muestra', exact: true }).selectOption('unverified');
-  await page.getByRole('button', { name: 'A practicar', exact: true }).click();
+  await page.getByRole('button', { name: 'Practicar', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Puedes practicar aunque tu correo siga sin confirmar');
   await expect(page.getByRole('dialog')).toContainText('sin entrada, premios ni cambios en tus chapitas o ranking');
 });
@@ -107,7 +110,7 @@ test('synthetic account states preserve unverified browsing and practice', async
   await page.getByRole('button', { name: 'Ver salas para jugar', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Confirma tu correo para competir');
   await page.getByRole('button', { name: 'Volver al juego', exact: true }).click();
-  await page.getByRole('button', { name: 'A practicar', exact: true }).click();
+  await page.getByRole('button', { name: 'Practicar', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('sin entrada, premios ni cambios en tus chapitas o ranking');
   await page.keyboard.press('Escape');
   await page.getByRole('combobox', { name: 'Cuenta de muestra', exact: true }).selectOption('signed-out');
@@ -136,7 +139,7 @@ test('empty, loading, partial, unavailable and error states offer safe recovery'
   await expect(page.getByRole('button', { name: 'Aún no disponible', exact: true })).toHaveCount(2);
   await page.getByRole('button', { name: 'Ver juego', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Ver salas para jugar', exact: true })).toBeDisabled();
-  await expect(page.getByRole('button', { name: 'A practicar', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Practicar', exact: true })).toBeDisabled();
   await expect(page.getByText('Por ahora Culebreo no está disponible. Puedes volver al catálogo.')).toBeVisible();
   await page.getByRole('combobox', { name: 'Catálogo de muestra', exact: true }).selectOption('available');
   await page.getByLabel('Texto largo').check();
@@ -145,7 +148,7 @@ test('empty, loading, partial, unavailable and error states offer safe recovery'
   await expect(page.getByRole('dialog').getByRole('heading')).toHaveText('ArepitaConQuesoYGuasacacaDelÁvila');
   await page.getByRole('button', { name: 'Cerrar', exact: true }).click();
   await page.getByRole('button', { name: 'Volver a juegos', exact: true }).click();
-  await expect(page.getByText(/Una partidita para estirar los reflejos/)).toBeVisible();
+  await expect(page.getByText(/Encuentra tu espacio en la arena/)).toBeVisible();
 });
 
 test('local assets, font and browser effects stay inside the review bundle', async ({ page }) => {
@@ -165,7 +168,7 @@ test('local assets, font and browser effects stay inside the review bundle', asy
   await decoded(page);
   await page.getByRole('button', { name: 'Ver juego', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Culebreo', level: 1, exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'A practicar', exact: true }).click();
+  await page.getByRole('button', { name: 'Practicar', exact: true }).click();
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Ver salas para jugar', exact: true }).click();
   await page.keyboard.press('Escape');
@@ -250,7 +253,7 @@ test('catalog demonstrations have measured Chromium V8 function and block covera
     await expect(page.getByRole('heading', { name: 'Culebreo', exact: true, level: 1 })).toBeVisible();
     // Confirmed room navigation is exercised by identity_rooms; keep this
     // coverage session within the catalog document for truthful V8 accounting.
-    for (const action of account === 'signed-in' ? ['A practicar'] : ['Ver salas para jugar', 'A practicar']) {
+    for (const action of account === 'signed-in' ? ['Practicar'] : ['Ver salas para jugar', 'Practicar']) {
       await page.getByRole('button', { name: action, exact: true }).click();
       await page.getByRole('button', { name: 'Volver al juego', exact: true }).click();
     }
