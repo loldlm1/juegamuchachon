@@ -1,0 +1,132 @@
+{
+  "ticket": 87,
+  "baseline": "7397594a8fcfbec40fad067218653678ead8c799",
+  "integrationBase": "cb4f2df57a242ba0d8d31c2623e8958b8cfd4779",
+  "workerTip": "2a6fbb7bc26532ce59cc00c222db52fc86ff63d0",
+  "taskMerge": "eb518f7ba8c490691e1e821896092881038ec6ca",
+  "reviewCorrection": "cb148707e6ba92d4b2f699b5eb7d329c1d52f213",
+  "scope": "standalone selected-A design and review only; no application/backend/dependency/policy/credential/release/deployment changes",
+  "environment": {
+    "node": "24.16.0",
+    "npm": "11.13.0",
+    "playwright": "1.64.1",
+    "project": "chromium",
+    "baseUrl": "http://127.0.0.1:4196",
+    "lock": "/tmp/jm-spec83-browser.lock",
+    "lifecycle": "finite own server and exact test child after flock acquisition; owned groups finally cleanup"
+  },
+  "initialIndependentBrowser": {
+    "passed": 16,
+    "failed": 0,
+    "duration": "1.5m",
+    "source": "eb518f7ba8c490691e1e821896092881038ec6ca",
+    "log": "/tmp/jm87-independent-browser.log"
+  },
+  "reviewTdd": {
+    "red": {
+      "passed": 0,
+      "failed": 1,
+      "cause": "missing Ver condiciones guardadas disclosure; compiled test reached own hold/ready before timeout",
+      "log": "/tmp/jm87-review-red.log"
+    },
+    "green": {
+      "passed": 1,
+      "failed": 0,
+      "duration": "3.5s",
+      "log": "/tmp/jm87-review-green.log"
+    },
+    "focusedArgs": [
+      "--grep",
+      "reserved participants"
+    ],
+    "checkpointCommits": "not selected; ordinary scoped review correction commit only"
+  },
+  "finalBrowser": {
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "duration": "1.7m",
+    "log": "/tmp/jm87-review-final.log",
+    "raw": "/tmp/jm-spec83-87-review-final",
+    "command": "JM87_EVIDENCE=/tmp/jm-spec83-87-review-final /usr/bin/flock -x /tmp/jm-spec83-browser.lock python3 /tmp/jm87-independent-browser.py",
+    "child": "npm run test:e2e -- test/e2e/identity_rooms.spec.ts --project=chromium --timeout=20000 --output=/tmp/jm87-independent-test-results"
+  },
+  "native": {
+    "passed": 4,
+    "failed": 0,
+    "linesPercent": 100,
+    "branchesPercent": 100,
+    "functionsPercent": 100,
+    "scope": "rooms-model.mjs only",
+    "command": "node --test --experimental-test-coverage --test-coverage-include='**/rooms-model.mjs' --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 test/benchmark/identity_rooms.test.mjs",
+    "log": "/tmp/jm87-review-native.log"
+  },
+  "browserV8": {
+    "metric": "executed V8 function/block ranges; nested ranges counted individually, not line/branch/byte coverage",
+    "covered": 91,
+    "total": 93,
+    "percent": 97.84946236559139,
+    "functionsCovered": 29,
+    "functionsTotal": 30
+  },
+  "contrast": {
+    "samples": 320,
+    "minimum": [
+      "contrast-countdown-390x844.json",
+      ".participant-text span",
+      8.589890558065976
+    ]
+  },
+  "proof": {
+    "path": "docs/work/spec83/evidence/87-review/lobby-saved-terms-390.png",
+    "sha256": "3610d473fc0a393d402811a005df9d59081cb2ae26409ae65cdbf09fa56644ea",
+    "bytes": 268637,
+    "rawCapture": "/tmp/jm-spec83-87-review-final/countdown-390x844.png",
+    "origin": "byte-for-byte unchanged Chromium viewport screenshot; independent agent review under owner delegation"
+  },
+  "preservedWorkerPacket": "docs/work/spec83/evidence/87/verification.json",
+  "notExecuted": [
+    "standalone build/typecheck/lint scripts not configured",
+    "application/backend/DB tests",
+    "physical SM-T725/unspecified phone",
+    "actual touch/physical-size acceptance",
+    "art performance",
+    "real waiting-read query/privacy/race/recovery/load verification"
+  ],
+  "findings": "held-lobby full start/connection terms gap corrected and verified; no remaining blocking local design finding",
+  "independentAudit": {
+    "frozenSources": 6,
+    "inspectedBackendSha256": 8,
+    "backendMatchesBaseline": 8,
+    "proofHashesAndRawOrigins": 8,
+    "currentAssets": 53,
+    "originalRecordsUnchanged": 39,
+    "integrationInventoryRetainedExceptRoomSuccessor": true,
+    "scopedLocalReferences": 220,
+    "exactHistoricalObjects": 31,
+    "svgParsed": 18,
+    "scopedSecurityPatterns": "no matches; manual textContent/source-controlled templates review separate",
+    "scopedChangedFiles": 25,
+    "currentSources": {
+      "design/identity/rooms.html": "6382811d98a2f1f7a745ad68f0011548d7aa26bcc90dd2631b9e75bddeefb84f",
+      "design/identity/rooms.css": "7b495439b8bec7e1254eb4e1e4c9b4244b28c792fa7cea10775c834ca04aa37b",
+      "design/identity/rooms.js": "c9722aae916a91a6e743c050e022e567e006e9249936f838eb0b371ecb6d8831",
+      "design/identity/rooms-model.mjs": "2e06ed12ac37184515f2bc3594389f8c13d2920a0326752e900d3a2afad6f842",
+      "test/e2e/identity_rooms.spec.ts": "ae9723e5ab141bbff587e971092759e04a24af846cc50582178d6baeaaa3055b",
+      "test/benchmark/identity_rooms.test.mjs": "8e1ba9a8d8f9f040a5b6c280295ba1289084d8c8766a915d4934d7196aff676b"
+    },
+    "currentSharedDependencies": {
+      "design/identity/tokens.css": "4cd113b816c6ee26e80411cf7a343938e768b05db6907080bfd8b1fd19cc7c33",
+      "design/identity/styles.css": "cdbe67969124a08bfb7d160c69c0673284f05e1c30762eb5be75b45760836078",
+      "design/identity/index.html": "b2c0aa4d1850990f1c54343a86371cbb6ff5195d4442ffaff305a660558fe77e",
+      "design/identity/catalog.js": "e08fd08570631d59a39535c3ab56fb97d947d31508c7fe3978c6a6426b50f4b9",
+      "design/identity/competition.html": "fa38ea607686981ce5e370796477f20edc6c454f6ce962423aa96b1d913d6f6b",
+      "design/identity/competition.js": "9e4fe18f8e5530456ff40f0460bffa80afc68b80f647700c33301245272ca7c7",
+      "design/identity/practice-art.js": "e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631",
+      "design/identity/practice.css": "bd6bee74c69da365a4b9dca2972f76e5e2e407e00c79ebeffb5e23520d96aefb",
+      "design/identity/competition.css": "6c349d6f07a065a6fdc4ac6ebfaa56e0b62669004f9f7beeab125f60e3f829b0"
+    }
+  },
+  "integrationReconciled": "cb4f2df57a242ba0d8d31c2623e8958b8cfd4779",
+  "serverStopped": "4196 absent from ss -ltnp after finite launcher completion; other servers not signaled"
+}
