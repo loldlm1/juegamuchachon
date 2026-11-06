@@ -75,7 +75,8 @@ th, td { overflow-wrap: anywhere; padding: .625rem .375rem; border-bottom: 1px s
 .participant-text span { display: block; color: var(--color-muted); font-size: .75rem; }
 .lobby-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .lobby-aside img { width: 88px; height: auto; margin: -.25rem 0 1rem; }
-.lobby-aside > p, #lobby-saved-rules p + p { margin-top: .75rem; }
+.lobby-aside > p, #lobby-saved-rules p + p, #lobby-saved-terms p + p { margin-top: .75rem; }
+#lobby-saved-terms h3 { font-size: .9375rem; margin: 1rem 0 .5rem; }
 .saved-summary { display: grid; gap: .75rem; padding: 1rem 0; margin: 1rem 0; border-block: 1px solid var(--color-border); }
 .saved-summary div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; }
 .saved-summary dd { font-size: .875rem; }

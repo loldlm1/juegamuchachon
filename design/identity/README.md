@@ -51,6 +51,8 @@ The catalog uses the selected Culebreo display concept. The running application'
 
 [Rooms](rooms.html) is the current selected A family. The confirmed-account catalog leads to condition review before a distinct synthetic reservation. Available/full/unavailable/no-room offers, saved rules/prizes,500/0→400/100→400/0 or500/0, readiness, fixed deadline, started rejoin and before-start release retain the existing platform meaning. Public-name rows, Tú, connection/readiness labels and open/person/closed native seat geometry make occupancy legible without color. The restrained existing mascot and cover are unchanged exports.
 
+The lobby keeps “Ver condiciones guardadas” beside the separate saved gameplay disclosure. It reuses the offered start/connection text, including the 180-second deadline and 30-second/last-connection terms; opening it preserves the held entry and readiness. [Independent review](../../docs/work/spec83/merge-87.md) records the focused correction and its actual RED/GREEN evidence.
+
 “Revisar estados” provides independent fixed moments and list/reservation outcomes. “Lectura del lobby” supplies complete/loading/partial/stale/error views; uncertain reads label last confirmed names/counts/amounts and offer local recovery without another reservation. The last-connection-loss fixture before start releases the place; it does not promise a waiting reconnect entitlement. A started frozen roster allows return without another entry and without paused time/refund promises. No backend, request, clock, storage, admission or financial operation runs.
 
 Use the existing static server and pinned dependencies:

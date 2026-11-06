@@ -162,7 +162,8 @@ longChoice.addEventListener('change', render);
 readChoice.addEventListener('change', render);
 byId('lobby-recovery').addEventListener('click', () => { readChoice.value = 'fresh'; render(); byId('lobby-reading').focus(); });
 byId('list-recovery').addEventListener('click', () => { listChoice.value = 'success'; setView('list'); });
-// Reuse the offered saved-rule text; opening it does not navigate out of a hold.
+// Reuse saved offer terms and gameplay text; disclosures preserve the held moment.
+byId('lobby-saved-terms').replaceChildren(...[...byId('offer-terms').children].map(element => element.cloneNode(true)));
 byId('lobby-saved-rules').replaceChildren(...[...byId('game-rules').querySelectorAll('p')].map(paragraph => paragraph.cloneNode(true)));
 document.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); byId('main').focus(); });
 render();

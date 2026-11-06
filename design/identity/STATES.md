@@ -38,7 +38,7 @@ Current implementation: [rooms.html](rooms.html), [fixed presentation seam](room
 | --- | --- | --- |
 | Room list: available/full/unavailable | Three independent offers; textual occupancy/status plus seat diagram and condition action. | Read each offer; reserve only the available one. Full and unavailable offers explain why, with return to the list. |
 | Before reservation | “Ver condiciones” | Terms, readable saved gameplay rules and prize schedule precede the separate reservation action;500 available/0 reserved unchanged. Native rules disclosure creates no extra consent step. |
-| Reserved/waiting | Local reservation example succeeds |400 available/100 reserved; one connected participant; mark/unmark Listo or release. |
+| Reserved/waiting | Local reservation example succeeds |400 available/100 reserved; one connected participant; mark/unmark Listo or release. Native saved-conditions and gameplay disclosures reuse offered text without leaving the lobby or changing the hold/readiness. |
 | Ready/countdown | Reviewer picks fixed countdown moment |Two connected participants, 02:35 remaining, own Listo toggle; other participant remains not-ready, so own toggle alone does not start. No timer/server/runtime is invented. |
 | Started/rejoin | Reviewer picks independent started moment |400 available/0 reserved;100 committed once. No exit/release control; rejoin opens the #68 connecting specimen and explains continuing time. |
 | Cancelled/released | Reviewer picks pre-start cancellation, or participant exits before start |500/0 and explicit cause/success;release without commission, no prize/refund claim. Find another room. |
