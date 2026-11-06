@@ -120,37 +120,43 @@ defmodule Juegamuchachon.Games do
 
   @doc "Only the claimed server instance may freeze a terminal result. Replays return the saved result."
   def save_outcome(match_id, instance, outcome) do
-    Repo.transact(fn ->
-      match = Repo.one(from m in Match, where: m.id == ^match_id, lock: "FOR UPDATE")
+    result =
+      Repo.transact(fn ->
+        match = Repo.one(from m in Match, where: m.id == ^match_id, lock: "FOR UPDATE")
 
-      with %Match{runtime_instance_id: ^instance} <- match,
-           true <- not is_nil(instance),
-           room <- Repo.get!(Room, match.room_id),
-           true <- Integration.enabled?(room),
-           true <- Contracts.valid?(match.contract, room),
-           :ok <- Contracts.validate_outcome(outcome, match.contract, roster(match.id)) do
-        case match.status do
-          "running" ->
-            {:ok,
-             Repo.update!(
-               Ecto.Changeset.change(match,
-                 status: "pending_settlement",
-                 outcome: outcome,
-                 finished_at: finite_finish(match),
-                 outcome_saved_at: Clock.utc_now()
-               )
-             )}
+        with %Match{runtime_instance_id: ^instance} <- match,
+             true <- not is_nil(instance),
+             room <- Repo.get!(Room, match.room_id),
+             true <- Integration.enabled?(room),
+             true <- Contracts.valid?(match.contract, room),
+             :ok <- Contracts.validate_outcome(outcome, match.contract, roster(match.id)) do
+          case match.status do
+            "running" ->
+              {:ok,
+               Repo.update!(
+                 Ecto.Changeset.change(match,
+                   status: "pending_settlement",
+                   outcome: outcome,
+                   finished_at: finite_finish(match),
+                   outcome_saved_at: Clock.utc_now()
+                 )
+               )}
 
-          status when status in ["pending_settlement", "settled"] ->
-            if match.outcome == outcome, do: {:ok, match}, else: {:error, :outcome_conflict}
+            status when status in ["pending_settlement", "settled"] ->
+              if match.outcome == outcome, do: {:ok, match}, else: {:error, :outcome_conflict}
 
-          _ ->
-            {:error, :not_running}
+            _ ->
+              {:error, :not_running}
+          end
+        else
+          _ -> {:error, :invalid_outcome}
         end
-      else
-        _ -> {:error, :invalid_outcome}
-      end
-    end)
+      end)
+
+    if match?({:ok, %{status: "pending_settlement"}}, result),
+      do: Phoenix.PubSub.broadcast(Juegamuchachon.PubSub, "match:#{match_id}", :match_updated)
+
+    result
   end
 
   # This becomes a finish fact only alongside a validated terminal outcome.

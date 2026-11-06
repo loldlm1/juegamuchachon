@@ -113,7 +113,7 @@ defmodule JuegamuchachonWeb.GameIntegrationJourneyTest do
     assert [%{"user_id" => winner, "score" => 10}, %{"score" => 0}] = outcome["players"]
     assert winner == first.user.id
     {:ok, result, _} = live(first.conn, "/partidas/#{match.id}/resultado")
-    assert has_element?(result, "#match-prize", "Pendiente")
+    assert has_element?(result, "#match-prize", "Sin confirmar")
 
     assert {:ok, settled} = Settlements.settle(match.id)
     assert {:ok, ^settled} = Settlements.settle(match.id)

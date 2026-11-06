@@ -155,8 +155,9 @@ test('isolated Canvas steering and earned food reach the saved five-minute resul
       await expect(player.locator('#match-net')).toHaveText(net);
       await expect(player.locator('#match-fee')).toHaveText('15,00% · 30 chapitas');
       await expect(player.locator('#payout-rule')).toContainText('85');
-      const operation = await player.locator('#settlement-operation').textContent();
-      await player.reload(); await expect(player.locator('#settlement-operation')).toHaveText(operation!);
+      await expect(player.locator('#result-players [data-result-row]')).toHaveCount(2);
+      const standings = await player.locator('#result-players').textContent();
+      await player.reload(); await expect(player.locator('#result-players')).toHaveText(standings!);
       await player.getByRole('link', {name: 'Ver saldo y movimientos', exact: true}).click();
       await expect(player.locator('#available-balance')).toHaveText(balance);
       await expect(player.locator('#reserved-balance')).toHaveText('0 chapitas');

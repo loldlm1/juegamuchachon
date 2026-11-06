@@ -51,6 +51,7 @@ defmodule Juegamuchachon.Settlements do
           {:ok, match}
 
         {:ok, {:rejected, reason}} ->
+          Phoenix.PubSub.broadcast(Juegamuchachon.PubSub, "match:#{id}", :match_updated)
           {:error, reason}
 
         error ->

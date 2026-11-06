@@ -152,6 +152,23 @@ defmodule JuegamuchachonWeb.SnakeSteeringJourneyTest do
       assert Enum.all?(prizes, &(&1 > 0))
       assert length(SnakeSteeringProfile.schedule(match.contract, n)) == n
 
+      {:ok, standings} =
+        Juegamuchachon.Settlements.Standings.read(
+          get_session(hd(players).conn, :user_token),
+          match.id
+        )
+
+      assert standings.finality == :settled
+
+      for player <- players do
+        row = Enum.find(standings.players, &(&1.username == player.user.username))
+        receipt = Settlements.owner_receipt(settled, player.user.id)
+        saved = Enum.find(outcome["players"], &(&1["user_id"] == player.user.id))
+
+        assert {row.rank, row.score, row.prize_minor, row.net_minor} ==
+                 {saved["rank"], saved["score"], receipt["prize_minor"], receipt["net_minor"]}
+      end
+
       for player <- players do
         row = Enum.find(settled.financial_receipt["players"], &(&1["user_id"] == player.user.id))
         assert {:ok, %{wallet: wallet}} = Wallets.overview(Scope.for_user(player.user))
