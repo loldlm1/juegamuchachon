@@ -131,8 +131,8 @@ for (const [width, height] of [[1280,800],[390,844],[844,390],[320,812],[375,812
   await expect(root(page).locator('.ranking-amount')).toHaveText(['+1.650.000.000,00', '+1.650.000.000,00']);
   await expect(root(page).locator('[data-ranking="rows"] th')).toHaveText(['1 · empate', '1 · empate']);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.evaluate(() => (document.activeElement as HTMLElement)?.blur());
-  await root(page).screenshot({ path: resolve(evidence, `detail-ranking-large-${width}x${height}.png`) });
+  await page.evaluate(() => { (document.activeElement as HTMLElement)?.blur(); window.scrollTo({ top: 0, behavior: 'instant' }); });
+  await page.screenshot({ path: resolve(evidence, `detail-ranking-large-${width}x${height}.png`), fullPage: true });
   await page.keyboard.press('Tab');
   for (const control of await root(page).locator('button:visible:not(:disabled),a:visible,summary:visible').all()) {
     const box = (await control.boundingBox())!; expect(box.height).toBeGreaterThanOrEqual(44); expect(box.width).toBeGreaterThanOrEqual(44);

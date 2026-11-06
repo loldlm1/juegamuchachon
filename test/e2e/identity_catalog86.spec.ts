@@ -103,7 +103,7 @@ for(const [width,height] of [[1280,800],[390,844],[844,390],[320,812],[375,812]]
   const title=await page.locator('#game-title').boundingBox();expect(title!.height).toBeLessThan(60);
   const rooms=page.getByRole('button',{name:'Ver salas para jugar',exact:true});
   const r=await rooms.boundingBox(); if(height>=800)expect(r!.y+r!.height).toBeLessThan(height);
-  for(const control of await page.locator('button:visible:not(:disabled),header a,summary').all()){const b=await control.boundingBox();expect(b!.height).toBeGreaterThanOrEqual(44);expect(b!.width).toBeGreaterThanOrEqual(44);}
+  for(const control of await page.locator('button:visible:not(:disabled),header a:visible,summary:visible').all()){const b=await control.boundingBox();expect(b!.height).toBeGreaterThanOrEqual(44);expect(b!.width).toBeGreaterThanOrEqual(44);}
   await page.screenshot({path:`${proof}/catalog-${width}x${height}.png`,fullPage:true});
   if([1280,390].includes(width))await page.locator('.featured-game').screenshot({path:`${proof}/feature-${width}.png`});
   await page.getByText('Revisar estados',{exact:true}).click();await page.getByLabel('Texto largo').check(); await page.getByLabel('Cuenta de muestra').selectOption('signed-in');
