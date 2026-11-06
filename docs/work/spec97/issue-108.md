@@ -153,7 +153,22 @@ Passing-only coverage imports `issue108-passing.coverdata` and `issue108-current
 
 The receipt gives exact source hashes/uncovered lines and private log/export attribution. UserAuth's partial coverage includes unrelated remembered-session/rotation/error branches; PageController retains missing-onboarding/fallback branches. These are focused source-line metrics, not overall, branch or function coverage. The preserved-support source is not rewritten to increase a number; the combined application/full-suite gate remains109.
 
-Test/dev `compile --warnings-as-errors` passed with0compiler warnings, `assets.build` passed, and global format passed after the described indentation correction. Changed five TypeScript files passed `node --check` under Node24.16.0; existing launchers passed `bash -n`. There is no separate configured TypeScript type/lint runner to invent. The owned `juegamuchachon_e2e_spec97_i108` database was created/migrated/seeded and dev/assets prewarmed for4508. No Chrome/server is left running. Local browser execution and latest106/current integration reconciliation are still pending, so this is not final ticket delivery.
+Test/dev `compile --warnings-as-errors` passed with0compiler warnings, `assets.build` passed, and global format passed after the described indentation correction. Changed five TypeScript files passed `node --check` under Node24.16.0; existing launchers passed `bash -n`. There is no separate configured TypeScript type/lint runner to invent. The owned `juegamuchachon_e2e_spec97_i108` database was created/migrated/seeded and dev/assets prewarmed for4508.
+
+The first approved Chrome window ran only two **normal-harness** journeys against application source `321615c` (platform0.1.0/game-source0.4.0; game integrations disabled, both `E2E_SNAKE_PREVIEW=0` and `E2E_INTERNAL_FIXTURE=0`). Actual result: **2/2passed,1.9m command**. `account.spec.ts` / “separate confirmed players see their own settings and recover a lost connection” passed25.8s; `admin_inspection.spec.ts` / “the MFA administrator searches a private account and follows its read-only movement sources” passed35.8s. These are real localhost Chrome/account/MFA/financial-read journeys with local fake mailbox delivery and generated test identities, not target/inbox acceptance. Stock dev server readiness took about one minute; no test failed or timeout was changed.
+
+```bash
+E2E_DATABASE=juegamuchachon_e2e_spec97_i108 E2E_PORT=4508 \
+E2E_OWNER_EMAIL=browser-spec97-i108@example.test \
+ERL_FLAGS='+S 4:4' E2E_SNAKE_PREVIEW=0 E2E_INTERNAL_FIXTURE=0 \
+GAME_INCIDENT_DIR=/tmp/jm-spec97-108-private/incidents-normal \
+GAME_INCIDENT_CONTROL_DIR=/tmp/jm-spec97-108-private/control-normal \
+npm run test:e2e -- test/e2e/admin_inspection.spec.ts test/e2e/account.spec.ts \
+  --grep 'the MFA administrator searches|separate confirmed players' \
+  --output=/tmp/jm-spec97-108-private/browser-normal
+```
+
+The command explicitly unset `BASE_URL`/the old snake clock before launch, used0700/0600private output and the existing suppression of token/MFA DOM artifacts, and left no server/browser running. An explicit `/proc` cwd scan found0owned beam/node/inotify/chrome processes;4508 had no listener. The receipt retains named results, source and private log hashes. The remaining four **snake-only** journeys (`catalog`, `email-verification`, `per_game_settings`, `game_diagnostics`) await independently accepted106/current integration and its coordinated Chrome lease. No final current-game/combined readiness is claimed yet.
 
 Scoped security review found only display strings and an existing availability predicate added to production; authentication, token purposes, schema, input/role/money rules, dependencies, locked profiles and private diagnostic allowlists are unchanged. The browser harness adds only the exact owned108database to existing explicit allowlists, retains private artifact suppression/redaction and uses generated test administrators in the owned database. No real owner/credential action or external delivery occurred.
 

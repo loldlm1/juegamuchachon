@@ -40,4 +40,9 @@ test('a visitor sees the Spanish catalog with unavailable modes and test-balance
 
   expect(pageErrors).toEqual([]);
   expect(consoleErrors).toEqual([]);
+
+  if (process.env.E2E_SNAKE_PREVIEW === '1') {
+    await page.locator('#game-serpientes-preview').getByRole('button', {name: 'Iniciar práctica', exact: true}).click();
+    await expect(page).toHaveURL(/\/users\/log-in$/);
+  }
 });

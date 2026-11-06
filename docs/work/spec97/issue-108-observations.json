@@ -82,7 +82,45 @@
     },
     "build": "Test/dev --warnings-as-errors and assets.build passed, zero compiler warnings",
     "static": "Global format passed; changed five TS files passed Node24.16.0 syntax; existing launchers bash syntax and git diff --check passed",
-    "browser": "Pending coordinated current-artifact Chrome window",
+    "browser": {
+      "normal_harness": {
+        "artifact_revision": "321615c",
+        "platform": "0.1.0",
+        "game_source": "0.4.0, disabled in this normal harness",
+        "E2E_SNAKE_PREVIEW": "0",
+        "E2E_INTERNAL_FIXTURE": "0",
+        "database": "juegamuchachon_e2e_spec97_i108",
+        "port": 4508,
+        "executed": 2,
+        "passed": 2,
+        "command_duration_display": "1.9m",
+        "cases": [
+          {
+            "file": "test/e2e/account.spec.ts",
+            "name": "separate confirmed players see their own settings and recover a lost connection",
+            "seconds": 25.8
+          },
+          {
+            "file": "test/e2e/admin_inspection.spec.ts",
+            "name": "the MFA administrator searches a private account and follows its read-only movement sources",
+            "seconds": 35.8
+          }
+        ],
+        "cleanup": "Explicit proc cwd scan: zero owned beam/node/inotify/chrome;4508 no listener",
+        "source_sha256": {
+          "test/e2e/account.spec.ts": "c8277d50ad48ac5a9c118a22418ea361e2c1b96368da00c500ca6fa67c384fc7",
+          "test/e2e/admin_inspection.spec.ts": "00c97a83f190c1913902a11e461afe600e1e2ccccf9b82d5bbc528de0efb036a",
+          "test/e2e/support/private.ts": "eddd2a8eb3f0a4d5f11b2aedcbf4f0a5d2b3ed78f253f0fb211373da57dde54c",
+          "test/e2e/support/player.ts": "bb6bb9df1b05486d46e508db1f51bc6800f7ca05c0cf7b3fe23954e102280dd2",
+          "bin/e2e-mix": "b9cb606142d7780961a2ae740b27f9c351fcb6b00c134c76a6f1c15519f9e5ef",
+          "bin/e2e-server": "75f5a92b020c334c30bd736c3fa20463d60f2762735fcab44e63e77c9f968367",
+          "playwright.config.ts": "5ed89f61bcea2f9d5111947c3b7cfde21ea304b2dd184b7ecf71b1c51e7f916b",
+          "package.json": "b3960d8779a140497fe59abec84bd8d661aa1f6f90bc7d6f8aa4743f1c9cd4eb",
+          "package-lock.json": "0ec8e1fedf2e8601029bb3bf3abae4e365da7ab472dc9a573a15f03265ce8817"
+        }
+      },
+      "current_game_harness": "Pending accepted106/current integration and explicit Chrome window"
+    },
     "target_acceptance": "Not performed; combined staging/physical acceptance remains separately held"
   },
   "coverage": {
@@ -383,7 +421,8 @@
     "compile-dev": "7b6f042faadfcad06760a55f485ad9727993a1e3021db6e29093019c363dedb5",
     "assets": "d25da275525eebf083185051f4957472f55f19c6f12cb645c2dfe0345aed87de",
     "e2e-db": "2492a287c15ce6490fecb8cfab3706868aad9e4ecbfb082e0c77e72cce8a9381",
-    "coverage-analysis": "34c4ad162d075ec506335c9ab3f26e04cf336180b14ec5b0a649fad76733a6ef"
+    "coverage-analysis": "34c4ad162d075ec506335c9ab3f26e04cf336180b14ec5b0a649fad76733a6ef",
+    "browser-normal": "cb133379915069430e2db21a0bc3c6d1b7607ac61b676d4ae05ae5fddc024ce3"
   },
   "limits": [
     "Focused source-line coverage, not overall/branch/function coverage; UserAuth remains73.33% in this set",
