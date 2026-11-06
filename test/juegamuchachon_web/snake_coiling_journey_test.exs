@@ -36,24 +36,31 @@ defmodule JuegamuchachonWeb.SnakeCoilingJourneyTest do
     :ok
   end
 
-  for {direction, n, boosted, historical} <- [
-        {-1, 2, false, false},
-        {1, 2, false, false},
-        {-1, 6, true, false},
-        {1, 6, true, false},
-        {-1, 2, false, true},
-        {1, 2, false, true}
+  for {direction, n, boosted, historical, selected} <- [
+        {-1, 2, false, false, false},
+        {1, 2, false, false, false},
+        {-1, 6, true, false, false},
+        {1, 6, true, false, false},
+        {-1, 2, false, true, false},
+        {1, 2, false, true, false},
+        {-1, 2, false, false, true},
+        {1, 2, false, false, true},
+        {-1, 6, true, false, true},
+        {1, 6, true, false, true}
       ] do
     @direction direction
     @n n
     @boosted boosted
     @historical historical
+    @selected selected
     @tag boosted: boosted
-    test "earned long body sustains coiling direction #{@direction}, N#{@n}, boosted #{@boosted}, historical #{@historical} through authorized Channel inputs",
+    test "earned long body sustains coiling direction #{@direction}, N#{@n}, boosted #{@boosted}, historical #{@historical}, selected #{@selected} through authorized Channel inputs",
          %{conn: conn} do
       direction = @direction
-      {match, first, second, a, b, extras} = start(conn, @n, @historical)
-      assert match.contract["game_release"] == if(@historical, do: "0.3.0", else: "0.4.0")
+      {match, first, second, a, b, extras} = start(conn, @n, @historical, @selected)
+
+      assert match.contract["game_release"] ==
+               if(@selected, do: "0.5.0", else: if(@historical, do: "0.3.0", else: "0.4.0"))
 
       assert match.contract["movement_version"] ==
                if(@historical, do: "size-aware-radius-v1", else: "coil-radius-v1")
@@ -61,7 +68,11 @@ defmodule JuegamuchachonWeb.SnakeCoilingJourneyTest do
       assert match.contract["rules_version"] ==
                if(@historical,
                  do: "snake-configured-impulso-rules-v1",
-                 else: "snake-configured-coiling-rules-v1"
+                 else:
+                   if(@selected,
+                     do: "snake-configured-feedback-rules-v1",
+                     else: "snake-configured-coiling-rules-v1"
+                   )
                )
 
       assert match.contract["boost_quantum_ms"] == 500
@@ -257,7 +268,7 @@ defmodule JuegamuchachonWeb.SnakeCoilingJourneyTest do
     state
   end
 
-  defp start(conn, n, historical) do
+  defp start(conn, n, historical, selected \\ false) do
     {:ok, _} =
       Repo.transact(fn ->
         gate = Rooms.lock_gate!()
@@ -266,12 +277,17 @@ defmodule JuegamuchachonWeb.SnakeCoilingJourneyTest do
       end)
 
     {:ok, room} =
-      if historical do
-        {:ok, q} = Juegamuchachon.Games.SnakeImpulsoProfile.quote(%{max_players: n})
-        Repo.insert(struct(Rooms.Room, q))
-      else
-        {:ok, q} = Juegamuchachon.Games.SnakeCoilingProfile.quote(%{max_players: n})
-        Repo.insert(struct(Rooms.Room, q))
+      cond do
+        selected ->
+          Rooms.open_game_room("snake-primitive")
+
+        historical ->
+          {:ok, q} = Juegamuchachon.Games.SnakeImpulsoProfile.quote(%{max_players: n})
+          Repo.insert(struct(Rooms.Room, q))
+
+        true ->
+          {:ok, q} = Juegamuchachon.Games.SnakeCoilingProfile.quote(%{max_players: n})
+          Repo.insert(struct(Rooms.Room, q))
       end
 
     players =

@@ -35,3 +35,23 @@ export function headlessBrowserLaunch(policy, environment) {
     parent_display_present: Object.hasOwn(environment, 'DISPLAY'), parent_wayland_display_present: Object.hasOwn(environment, 'WAYLAND_DISPLAY'),
     child_display_present: false, child_wayland_display_present: false}};
 }
+
+// Keep the original active-play measurement snapshot. Only the bounded,
+// explicitly named post-play input observations come from a later read.
+export function withFinalInputObservations(measured, latest) {
+  if (!Array.isArray(measured) || !Array.isArray(latest) || measured.length !== latest.length)
+    throw new Error('matched_final_input_observations_required');
+  const pick = (value, keys) => {
+    if (!value || keys.some(key => !Object.hasOwn(value, key))) throw new Error('bounded_final_input_observations_required');
+    return Object.fromEntries(keys.map(key => [key, structuredClone(value[key])]));
+  };
+  return measured.map((client, i) => {
+    const accounting = pick(latest[i]?.input_accounting, ['sent', 'acked', 'late_acked', 'rejected', 'timeouts', 'interrupted', 'pending', 'unresolved']);
+    const source = latest[i]?.input_rejections;
+    if (!Array.isArray(source?.events) || source.events.length > 16) throw new Error('bounded_final_input_observations_required');
+    const rejections = pick(source, ['limit', 'terminal_pending_limit', 'terminal_pending_lifetime_ms', 'first_terminal_at_ms', 'dropped']);
+    rejections.reasons = pick(source.reasons, ['finished', 'sequence', 'invalid_input', 'rate_limited', 'unauthorized', 'unavailable', 'other']);
+    rejections.events = source.events.map(event => pick(event, ['reason', 'sequence', 'sent_at_ms', 'reply_at_ms', 'latest_public_status', 'after_terminal']));
+    return {...client, final_input_accounting: accounting, final_input_rejections: rejections};
+  });
+}

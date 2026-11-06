@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {localReplayPolicy, validateReplayManifest} from '../../deployment/benchmark/culebreo-replay-policy.mjs';
+import {localReplayPolicy, validateReplayManifest, withFinalInputObservations} from '../../deployment/benchmark/culebreo-replay-policy.mjs';
 
 const original = {selection: 'original-0.2.0', database: 'juegamuchachon_e2e_spec97_i98_extension', port: '4498'};
 const candidate = {selection: 'feedback-0.5.0', database: 'juegamuchachon_e2e_spec97_i107', port: '4507'};
@@ -33,4 +33,30 @@ test('an explicit candidate manifest cannot qualify as the original-source cohor
     {...after, rooms: []}, {...after, profile: {...after.profile, duration_ms: 30000}},
     {...after, profile: {...after.profile, input_hz: 10}}, {...after, profile: {...after.profile, rules: 'unreviewed'}}])
     assert.equal(validateReplayManifest(bad, next), false);
+});
+
+test('final input observations preserve every frozen active-play measurement and remain separate from histograms', () => {
+  const measured = [{sent: 10, acked: 9, draws: 100, rejected: 0, terminal: 'pending_settlement', terminal_outcome: {players: [{score: 40, rank: 1}]},
+    histograms: {draw_cpu: {count: 100, mean_ms: 1}, draw_interval: {mean_ms: 30}, matched_ack_rtt: {mean_ms: 20}},
+    input_to_visible_response: {samples: 2, max_ms: 300}, activity: {score_gain_observations: 40}}];
+  const latest = [{sent: 999, acked: 999, draws: 999, rejected: 99, terminal: 'settled', terminal_outcome: {players: [{score: 999, rank: 2}]},
+    histograms: {draw_cpu: {count: 999, mean_ms: 999}, draw_interval: {mean_ms: 999}, matched_ack_rtt: {mean_ms: 999}},
+    input_to_visible_response: {samples: 99, max_ms: 999}, activity: {score_gain_observations: 999}, raw_payload: 'must-never-copy',
+    input_accounting: {sent: 10, acked: 9, rejected: 1, timeouts: 0, interrupted: 0, pending: 0, late_acked: 0, unresolved: 0},
+    input_rejections: {limit: 16, terminal_pending_limit: 4, terminal_pending_lifetime_ms: 5000, first_terminal_at_ms: 100,
+      reasons: {finished: 1, sequence: 0, invalid_input: 0, rate_limited: 0, unauthorized: 0, unavailable: 0, other: 0},
+      events: [{reason: 'finished', sequence: 10, sent_at_ms: 90, reply_at_ms: 101, latest_public_status: 'pending_settlement', after_terminal: true}], dropped: 0}}];
+  const before = structuredClone(measured), expectedFinal = structuredClone(latest[0]);
+  latest[0].input_accounting.raw_payload = 'must-never-copy';latest[0].input_rejections.raw_payload = 'must-never-copy';
+  latest[0].input_rejections.events[0].raw_payload = 'must-never-copy';
+  const result = withFinalInputObservations(measured, latest);
+  const preserved = Object.fromEntries(Object.keys(before[0]).map(key => [key, result[0][key]]));
+  assert.deepEqual(preserved, before[0], 'off-play replies cannot replace Canvas, cadence, ACK, visible or activity measurements');
+  assert.deepEqual(result[0].final_input_accounting, expectedFinal.input_accounting);
+  assert.deepEqual(result[0].final_input_rejections, expectedFinal.input_rejections);
+  assert.equal(result[0].raw_payload, undefined);assert.deepEqual(measured, before);
+  latest[0].input_accounting.sent = 900;
+  assert.equal(result[0].final_input_accounting.sent, 10, 'final metadata is a snapshot rather than a mutable report reference');
+  assert.throws(() => withFinalInputObservations(measured, []), /matched_final_input/);
+  assert.throws(() => withFinalInputObservations(measured, [{}]), /bounded_final_input/);
 });
