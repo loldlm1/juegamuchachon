@@ -97,7 +97,7 @@ test('isolated Canvas steering and earned food reach the saved five-minute resul
     await expect(root).toHaveAttribute('data-game-release', '0.1.0');
     await expect(page.locator('#game-canvas')).toHaveAttribute('data-camera-span', '880');
     await expect(second.locator('#authoritative-game')).toHaveAttribute('data-status', 'running');
-    await expect(page.getByRole('heading', {name: 'Serpientes · candidata 0.1.0', exact: true})).toBeVisible();
+    await expect(page.getByRole('heading', {name: 'Culebreo · candidata 0.1.0', exact: true})).toBeVisible();
     await expect(page.locator('#game-time')).toContainText('Tiempo restante: 29');
     await steerButton(page, '#snake-east'); await steerButton(second, '#snake-south', true);
     await expect.poll(() => inputs.length).toBeGreaterThan(0);

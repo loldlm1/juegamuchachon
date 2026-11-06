@@ -8,7 +8,7 @@ defmodule JuegamuchachonWeb.GameComponents do
   def instructions(%{contract: %{"adapter" => "snake-preview-v1"}} = assigns) do
     ~H"""
     <div class="space-y-2" id="game-instructions" data-payout-version={@contract["payout_version"]}>
-      <p>Serpientes · condiciones guardadas de la vista previa 0.1.0.</p>
+      <p>Culebreo · condiciones guardadas de la vista previa 0.1.0.</p>
       <p>
         Duración: {div(@contract["duration_ms"], 1000)} segundos. Entrada: 100 chapitas. Comisión: 15%.
       </p>
@@ -39,16 +39,16 @@ defmodule JuegamuchachonWeb.GameComponents do
     ~H"""
     <div class="space-y-2" id="game-instructions" data-payout-version={@contract["payout_version"]}>
       <p>
-        Serpientes · candidata {@contract["game_release"]} · {if @contract["rules_version"] in [
-                                                                   "snake-configured-contact-rules-v1",
-                                                                   "snake-configured-steering-rules-v1",
-                                                                   "snake-configured-impulso-rules-v1",
-                                                                   "snake-configured-coiling-rules-v1",
-                                                                   "snake-configured-feedback-rules-v1"
-                                                                 ],
-                                                                 do: "juego completo",
-                                                                 else:
-                                                                   "condiciones guardadas de una versión anterior"}.
+        Culebreo · candidata {@contract["game_release"]} · {if @contract["rules_version"] in [
+                                                                 "snake-configured-contact-rules-v1",
+                                                                 "snake-configured-steering-rules-v1",
+                                                                 "snake-configured-impulso-rules-v1",
+                                                                 "snake-configured-coiling-rules-v1",
+                                                                 "snake-configured-feedback-rules-v1"
+                                                               ],
+                                                               do: "juego completo",
+                                                               else:
+                                                                 "condiciones guardadas de una versión anterior"}.
       </p>
       <p>
         Duración: {div(@contract["duration_ms"], 1000)} segundos. Entrada: {Juegamuchachon.Money.format(

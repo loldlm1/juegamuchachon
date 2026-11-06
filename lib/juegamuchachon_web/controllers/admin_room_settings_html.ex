@@ -358,29 +358,29 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
 
   defp rule_label("snake-configured-feedback-rules-v1"),
     do:
-      "Serpientes · retorno explicado · Enroscamiento controlado · Impulso 1 punto/500 ms · giro según tamaño · duración configurable"
+      "Culebreo · retorno explicado · Enroscamiento controlado · Impulso 1 punto/500 ms · giro según tamaño · duración configurable"
 
   defp rule_label("snake-configured-coiling-rules-v1"),
     do:
-      "Serpientes · Enroscamiento controlado · Impulso 1 punto/500 ms · giro según tamaño · duración configurable"
+      "Culebreo · Enroscamiento controlado · Impulso 1 punto/500 ms · giro según tamaño · duración configurable"
 
   defp rule_label("snake-configured-impulso-rules-v1"),
     do:
-      "Serpientes · experimento Impulso 1 punto/500 ms · giro según tamaño · duración configurable"
+      "Culebreo · experimento Impulso 1 punto/500 ms · giro según tamaño · duración configurable"
 
   defp rule_label("snake-configured-steering-rules-v1"),
     do:
-      "Serpientes · premios adaptativos, impulso, colisiones y reaparición · giro según tamaño · duración configurable"
+      "Culebreo · premios adaptativos, impulso, colisiones y reaparición · giro según tamaño · duración configurable"
 
   defp rule_label("snake-configured-contact-rules-v1"),
     do:
-      "Serpientes · premios adaptativos, impulso, colisiones y reaparición · duración configurable"
+      "Culebreo · premios adaptativos, impulso, colisiones y reaparición · duración configurable"
 
   defp rule_label("snake-configured-comeback-rules-v1"),
-    do: "Serpientes · premios adaptativos, impulso y reaparición · duración configurable"
+    do: "Culebreo · premios adaptativos, impulso y reaparición · duración configurable"
 
   defp rule_label("snake-configured-rules-v1"),
-    do: "Serpientes · premios adaptativos e impulso · duración configurable"
+    do: "Culebreo · premios adaptativos e impulso · duración configurable"
 
   defp rule_label("fixture-rules-v1"), do: "Partida estándar · 90 segundos"
   defp rule_label("fixture-rules-short-v1"), do: "Partida breve · 10 segundos"

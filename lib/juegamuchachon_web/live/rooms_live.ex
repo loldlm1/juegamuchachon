@@ -303,7 +303,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
       <section :if={@room_read_state != :unavailable} class="space-y-5">
         <h1 class="text-3xl font-bold">
           {if @snake_preview_view,
-            do: "Serpientes · candidata #{@display_release}",
+            do: "Culebreo · candidata #{@display_release}",
             else: "Salas del ejemplo de staging"}
         </h1>
         <p>

@@ -22,7 +22,7 @@ defmodule Juegamuchachon.Rooms.GameSettings do
   def keys, do: ["internal-integration", "snake-primitive"]
   def supported?(key), do: key in keys()
   def title("internal-integration"), do: "Ejemplo de staging"
-  def title("snake-primitive"), do: "Serpientes · candidata 0.5.0"
+  def title("snake-primitive"), do: "Culebreo · candidata 0.5.0"
   def rules("internal-integration"), do: Juegamuchachon.Games.InternalFixture.supported_rules()
   def rules("snake-primitive"), do: ["snake-configured-feedback-rules-v1"]
   def fee_version("internal-integration"), do: "fixture-fee-v1"

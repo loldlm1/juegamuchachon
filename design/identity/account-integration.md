@@ -1,5 +1,7 @@
 # Account access and recovery: integration contract
 
+For the later approved application's current fields, permissions, events, recovery and actual local evidence, use [ticket108's access/operations handoff](../../docs/work/spec97/issue-108.md). The standalone design inspection and synthetic checks below retain their original attribution; they do not establish current authentication or target acceptance.
+
 This is the selected A design 0.2.0 standalone handoff for #90, reviewed by an agent under the [owner's delegation](../../docs/work/spec83/owner-direction.md). [account.html](account.html) is synthetic: it sends no fields, creates no account/session/mail, consumes no token and persists nothing. Application sources were inspected at integration `966c0c3fd84d1f8315433682a08de060646c3ac6`; their exact hashes in [source evidence](../../docs/work/spec83/evidence/90/source-checks.json) are unchanged from immutable baseline `7397594a8fcfbec40fad067218653678ead8c799`. Static source inspection establishes support, not executed backend acceptance.
 
 ## Journeys, actions and data
