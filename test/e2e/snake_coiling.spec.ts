@@ -131,7 +131,7 @@ test('coiling competitive earned body uses configured keyboard and pointer in bo
     await page.locator('#room-ready').click();await second.locator('#room-ready').click();
     await expect(page.locator('#open-game')).toBeVisible();const href=(await page.locator('#open-game').getAttribute('href'))!;
     await Promise.all([mountTurning(page,href,'KeyD'),mountTurning(second,href,'KeyD')]);
-    const root=page.locator('#authoritative-game');await expect(root).toHaveAttribute('data-game-adapter','snake-configured-coiling-v1');
+    const root=page.locator('#authoritative-game');await expect(root).toHaveAttribute('data-game-adapter','snake-configured-feedback-v1');
     await expect(root).toHaveAttribute('data-status','running');
     const ownId=Number(await root.getAttribute('data-user-id')),own=(s:any)=>s.players.find((p:any)=>p.user_id===ownId);
     await expect.poll(()=>received.some(s=>own(s).score===40)).toBe(true);
@@ -141,7 +141,7 @@ test('coiling competitive earned body uses configured keyboard and pointer in bo
     let from=received.at(-1).elapsed_ms;
     await expect.poll(()=>received.at(-1).elapsed_ms-from,{timeout:18_000}).toBeGreaterThan(10_000);
     const clockwise=observation(received.filter(s=>s.elapsed_ms>=from+1000),1,own);
-    saveObservation('competitive_clockwise',{game_release:'0.4.0',movement_version:'coil-radius-v1',geometry,clockwise,completed:false});
+    saveObservation('competitive_clockwise',{game_release:'0.5.0',movement_version:'coil-radius-v1',geometry,clockwise,completed:false});
     await page.locator('#authoritative-game').screenshot({path:'/tmp/jm-spec97-105-competitive-coil.png'});
     await page.keyboard.up('KeyD');
     from=received.at(-1).elapsed_ms;
@@ -164,7 +164,7 @@ test('coiling competitive earned body uses configured keyboard and pointer in bo
     const returned=received.find(s=>own(s).deaths>0&&own(s).protected_ms>0),retained=own(returned);
     expect(retained.last_drop).toBe(Math.floor(retained.last_loss/2));expect(returned.impulso.reason).toBe('protected');expect(returned.impulso.available).toBe(false);
     expect(errors).toEqual([]);
-    saveObservation('competitive',{game_release:'0.4.0',movement_version:'coil-radius-v1',geometry,clockwise,counterclockwise});
+    saveObservation('competitive',{game_release:'0.5.0',movement_version:'coil-radius-v1',geometry,clockwise,counterclockwise});
     await expect(root).toHaveAttribute('data-status',/^(pending_settlement|settled)$/,{timeout:95_000});
     await expect(page.locator('#snake-boost')).toBeDisabled();
     await expect(page.locator('#snake-impulso')).toHaveText('Impulso no disponible. La partida no está en curso.');
@@ -203,7 +203,7 @@ test('coiling guarded practice worker earns long body with native touch in both 
   page.on('request',r=>{if(/^\/(?:salas(?:\/|$)|saldo\/(?:recargas|retiros)(?:\/|$)|game(?:\/|$)|socket(?:\/|$))/.test(new URL(r.url()).pathname))traffic.push(new URL(r.url()).pathname)});
   // Only owned RNG geometry changes: every earned point still comes from ordinary swept food pickup.
   await page.route('**/practica/serpientes/worker.js',async route=>{const response=await route.fetch();const source=await response.text();await route.fulfill({response,body:`let coilingRandomCall=0;Math.random=()=>{const i=coilingRandomCall++;return i<80?(i%2===0?((140+(i/2)/100)/397)**2:.5):.25};\n${source}`})});
-  await page.goto('/practica/serpientes');await expect(page.locator('#snake-practice')).toHaveAttribute('data-game-release','0.4.0');
+  await page.goto('/practica/serpientes');await expect(page.locator('#snake-practice')).toHaveAttribute('data-game-release','0.5.0');
   await page.locator('#practice-start').click();await expect(page.locator('#snake-practice')).toHaveAttribute('data-status','running');
   const all=()=>page.evaluate(()=>(window as any).__localStates.filter((m:any)=>m.type==='view_state').map((m:any)=>m.state));
   await expect.poll(async()=>(await all()).at(-1)?.players[0].score).toBe(40);
@@ -218,7 +218,7 @@ test('coiling guarded practice worker earns long body with native touch in both 
     while((await latest()).elapsed_ms-from<11_000){await aim('touchMove');await page.waitForTimeout(90)}
     values.push(observation((await all()).filter(s=>s.elapsed_ms>=from+1500),direction,(s:any)=>s.players[0]));
   }
-  saveObservation('practice_maneuvers',{game_release:'0.4.0',movement_version:'coil-radius-v1',geometry,native_touch:values,native_touch_commands:touches.length,completed:false});
+  saveObservation('practice_maneuvers',{game_release:'0.5.0',movement_version:'coil-radius-v1',geometry,native_touch:values,native_touch_commands:touches.length,completed:false});
   await page.locator('#snake-practice').screenshot({path:'/tmp/jm-spec97-105-practice-coil.png'});
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   const boost=(await page.locator('#snake-boost').boundingBox())!;
@@ -233,6 +233,6 @@ test('coiling guarded practice worker earns long body with native touch in both 
   await page.locator('#practice-reset').click();await expect(page.locator('#snake-practice')).toHaveAttribute('data-status','running');await page.locator('#practice-exit').click();
   await expect.poll(()=>page.evaluate(()=>(window as any).__localWorkers.filter((w:any)=>w.live).length)).toBe(0);
   expect(traffic).toEqual([]);await page.goto('/saldo');expect(await page.locator('section[aria-label="Movimientos de saldo"]').innerText()).toBe(wallet);
-  saveObservation('practice',{game_release:'0.4.0',movement_version:'coil-radius-v1',geometry,native_touch:values,native_touch_commands:touches.length,completed:true});
+  saveObservation('practice',{game_release:'0.5.0',movement_version:'coil-radius-v1',geometry,native_touch:values,native_touch_commands:touches.length,completed:true});
  }finally{const debug=await page.evaluate(()=>(window as any).__localStates?.filter((m:any)=>m.type==='view_state').map((m:any)=>({elapsed_ms:m.state.elapsed_ms,own:{angle:m.state.players[0].angle,score:m.state.players[0].score,deaths:m.state.players[0].deaths},sequence:m.state.sequences['1']}))).catch(()=>null);writeFileSync('/tmp/jm-spec97-105-private/practice-debug.json',JSON.stringify(debug),{mode:0o600});await context.close()}
 });

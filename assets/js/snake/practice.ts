@@ -1,3 +1,4 @@
+import {encounterText, renderEncounter} from './feedback.ts'
 import {impulsoText} from './impulso.ts'
 import {controls} from './controls.ts'
 import {mountSettings} from './settings.ts'
@@ -23,9 +24,10 @@ export function mountPractice(root: HTMLElement) {
     diagnostics.observe('missing_mount'); return () => diagnostics.dispose()
   }
   const settingsCleanup = mountSettings(settings)
-  const hud = createPerformanceHud(root.querySelector('#snake-performance') || null)
+  const hud = createPerformanceHud(root.querySelector('#snake-performance') || null, undefined, () => performance.now(), root.dataset.gameRelease === '0.5.0')
   const score = root.querySelector<HTMLElement>('#snake-score')
   const impulso = root.querySelector<HTMLElement>('#snake-impulso')
+  const encounter = root.querySelector<HTMLElement>('#snake-encounter')
   const names: Record<number, string> = {1: 'Tú', 2: 'Bot local'}
   const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-snake-angle],#snake-boost,#snake-joystick')]
   let worker: Worker | null = null, run: string | null = null, sourceUrl: string | null = null
@@ -38,6 +40,7 @@ export function mountPractice(root: HTMLElement) {
 
   function setStatus(value: string, text: string) {
     root.dataset.status = value
+    if (value !== 'running') renderEncounter(encounter, '')
     status.textContent = text
     if (impulso && value !== 'running') impulso.textContent = value === 'loading' ? 'Impulso sin confirmar.' : 'Impulso no disponible. La práctica no está en curso.'
     startButton.disabled = ['loading', 'running'].includes(value)
@@ -45,6 +48,7 @@ export function mountPractice(root: HTMLElement) {
   }
   function dispose() {
     run = null; hud.reset()
+    renderEncounter(encounter, '')
     if (deadline !== null) clearTimeout(deadline)
     if (lifetime !== null) clearTimeout(lifetime)
     deadline = lifetime = null
@@ -131,6 +135,7 @@ export function mountPractice(root: HTMLElement) {
         previous = current || message.state; current = message.state; received = performance.now()
         root.dataset.elapsed = String(current.elapsed_ms)
         const player = current.players[0]
+        renderEncounter(encounter, encounterText(current, player))
         if (score) score.textContent = `Masa ganada: ${player.score} puntos`
         if (impulso) impulso.textContent = impulsoText(current, player).slice(3)
         time.textContent = remainingTime(current.elapsed_ms, current.duration_ms)

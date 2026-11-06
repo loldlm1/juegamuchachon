@@ -270,7 +270,8 @@ defmodule JuegamuchachonWeb.SnakeCoilingJourneyTest do
         {:ok, q} = Juegamuchachon.Games.SnakeImpulsoProfile.quote(%{max_players: n})
         Repo.insert(struct(Rooms.Room, q))
       else
-        Rooms.open_game_room("snake-primitive")
+        {:ok, q} = Juegamuchachon.Games.SnakeCoilingProfile.quote(%{max_players: n})
+        Repo.insert(struct(Rooms.Room, q))
       end
 
     players =

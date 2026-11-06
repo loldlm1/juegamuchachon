@@ -6,14 +6,16 @@ alias Juegamuchachon.Games.{
   SnakeConfiguredProfile,
   SnakeSteeringProfile,
   SnakeImpulsoProfile,
-  SnakeCoilingProfile
+  SnakeCoilingProfile,
+  SnakeFeedbackProfile
 }
 
 for {profile, path, steering?} <- [
       {SnakeConfiguredProfile, "test/support/snake_practice_parity.json", false},
       {SnakeSteeringProfile, "test/support/snake_steering_practice_parity.json", true},
       {SnakeImpulsoProfile, "test/support/snake_impulso_practice_parity.json", true},
-      {SnakeCoilingProfile, "test/support/snake_coiling_practice_parity.json", true}
+      {SnakeCoilingProfile, "test/support/snake_coiling_practice_parity.json", true},
+      {SnakeFeedbackProfile, "test/support/snake_feedback_practice_parity.json", true}
     ] do
   {:ok, q} = profile.quote()
   {:ok, c} = profile.freeze(q)
@@ -70,7 +72,7 @@ for {profile, path, steering?} <- [
           frame = Map.merge(Snake.snapshot(s), Snake.own_impulso(s, 1))
 
           frame =
-            if profile == SnakeCoilingProfile,
+            if profile in [SnakeCoilingProfile, SnakeFeedbackProfile],
               do:
                 Map.put(frame, "raw_angles", Map.new(s.players, fn {id, p} -> {id, p.angle} end)),
               else: frame
