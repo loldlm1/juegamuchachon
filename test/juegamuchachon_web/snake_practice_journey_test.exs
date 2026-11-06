@@ -173,6 +173,8 @@ defmodule JuegamuchachonWeb.SnakePracticeJourneyTest do
           :daily,
           Scope.for_user(Repo.get!(Juegamuchachon.Accounts.User, id))
         )
+        # Freshness belongs to each read; compare the unchanged ranking facts.
+        |> Map.drop([:cutoff, :read_at, :snapshot])
     }
   end
 end

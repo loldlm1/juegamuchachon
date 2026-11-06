@@ -21,10 +21,19 @@ defmodule JuegamuchachonWeb.SnakeRecoveryJourneyTest do
     end
   end
 
+  defmodule RuntimeWallClock do
+    @behaviour Juegamuchachon.Clock
+    # Keep durable finish/cutoff time aligned with this journey's accelerated
+    # monotonic runtime; no future-dated result is public before its finish.
+    def utc_now do
+      DateTime.add(DateTime.utc_now(:second), div(GameFixtures.Clock.monotonic_ms(), 1000))
+    end
+  end
+
   setup do
     old =
       Map.new(
-        [:snake_preview_enabled, :snake_initializer, :game_recovery_enabled],
+        [:clock, :snake_preview_enabled, :snake_initializer, :game_recovery_enabled],
         &{&1, Application.fetch_env(:juegamuchachon, &1)}
       )
 
@@ -32,6 +41,7 @@ defmodule JuegamuchachonWeb.SnakeRecoveryJourneyTest do
     Application.put_env(:juegamuchachon, :snake_initializer, Layout)
     Application.put_env(:juegamuchachon, :game_recovery_enabled, false)
     GameFixtures.runtime_setup()
+    Application.put_env(:juegamuchachon, :clock, RuntimeWallClock)
 
     on_exit(fn ->
       Enum.each(old, fn
