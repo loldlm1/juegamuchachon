@@ -87,6 +87,36 @@ test('v4 reports finite preferred progress separately from final guard choice wi
   assert.equal(next.preferred_path_cost, 151);assert.equal(JSON.stringify(next).includes('9901'), false);
 });
 
+test('bounded competition leaves a held loop for a materially cheaper newly observed forward pickup', () => {
+  const control = createLatencyAwareResourceGrowthController({retainedTargetCompetition: true}), frozen = createLatencyAwareResourceGrowthController(), player = own({score: 54});
+  const state = {elapsed_ms: 0, arena_radius: 400, rules_version: 'snake-configured-steering-rules-v1', players: [player],
+    food: [{id: 1, x: 300, y: 0, value: 1}]};
+  assert.equal(control(state, 1).diagnostic.food_x, 300);frozen(state, 1);
+  // Two public poses exercise the retained-food seam, without inventing an
+  // authoritative trajectory or claiming that every cost rise is a wrap.
+  Object.assign(player, {x: 200, angle: Math.PI / 2});
+  state.food.push({id: 2, x: 200, y: 15, value: 1});state.elapsed_ms = 2000;
+  const before = structuredClone(state), next = control(state, 1);
+  const retained = frozen(state, 1).diagnostic;
+  assert.equal(retained.food_x, 300);assert.equal(retained.command_safe, true);assert.equal(retained.guard_override, false);
+  assert.ok(retained.preferred_path_cost > 500, 'the old held route remains feasible rather than entering fallback');
+  assert.equal(next.diagnostic.food_x, 200, 'a feasible held turn must not indefinitely exclude a fifteen-unit forward pickup');
+  assert.equal(next.diagnostic.food_y, 15);assert.equal(next.diagnostic.target_generation, 2);
+  assert.ok(next.diagnostic.preferred_path_cost < 16);assert.equal(next.diagnostic.guard_override, false);
+  assert.equal(next.boost, false);assert.deepEqual(state, before);
+});
+
+test('competition retains its target during the first second and through small cost improvements', () => {
+  const control = createLatencyAwareResourceGrowthController({retainedTargetCompetition: true}), player = own();
+  const state = {elapsed_ms: 0, arena_radius: 400, rules_version: 'snake-configured-steering-rules-v1', players: [player],
+    food: [{id: 1, x: 300, y: 0, value: 1}]};
+  control(state, 1);state.food.push({id: 2, x: 155, y: 0, value: 1});state.elapsed_ms = 500;
+  assert.equal(control(state, 1).diagnostic.food_x, 300, 'target acquisition starts the bounded comparison interval');
+  state.elapsed_ms = 1000;assert.equal(control(state, 1).diagnostic.food_x, 155);
+  state.food = [{id: 2, x: 300, y: 0, value: 1}, {id: 3, x: 290, y: 0, value: 1}];state.elapsed_ms = 2000;
+  assert.equal(control(state, 1).diagnostic.food_x, 300, 'ten-unit improvements must not churn retained targets');
+});
+
 test('legacy-contract controller debug retains earned food through delayed sampled inputs and a moving practice rival', () => {
   const profile = {...base, game_release: '0.2.0', rules_version: 'snake-configured-steering-rules-v1', max_players: 2,
     camera: 'own-follow-520', movement_version: 'size-aware-radius-v1', turn_radius_base: 30, turn_radius_length_divisor: 8, turn_radius_arena_divisor: 4};

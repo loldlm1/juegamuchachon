@@ -146,20 +146,35 @@ function growthPaths(state, own, food, radius, sign) {
 // Distinct v2 workload: stable observed food/sign, full foreign connectors and
 // bounded heading-aware boundary paths. Actual saved curves are explicit inputs
 // to the SAME policy on both artifacts; they are never written into the game.
-function resourceGrowthController(stableFallback = false, progress = false) {
+function resourceGrowthController(stableFallback = false, progress = false, competition = false) {
   let selected = null, heldSign = null, deaths = null;
-  let generation = 0, selectedAt = 0;
+  let generation = 0, selectedAt = 0, comparedAt = -Infinity;
   return (state, user) => {
     const own = state?.players?.find(player => String(player.user_id) === String(user));
     if (!own) return null;
-    if (own.deaths !== deaths) {selected = null; heldSign = null; deaths = own.deaths;}
+    if (own.deaths !== deaths) {selected = null; heldSign = null; comparedAt = -Infinity; deaths = own.deaths;}
     const radius = observedRadius(state, own);
     let choices = [];
     let held = null, nearest = Infinity;
     // One existing target-lookup pass also supplies bounded progress facts.
     for (const food of state.food) {if (food.id === selected) held = food;if (progress) nearest = Math.min(nearest, pointDistance(food, own));}
     if (held) choices = growthPaths(state, own, held, radius, heldSign);
-    if (!choices.length) choices = state.food.flatMap(food => [-1, 1].flatMap(sign => growthPaths(state, own, food, radius, sign)));
+    // v5 measurement policy only: a feasible retained turn can gain a whole
+    // circle when its tangent is passed. At most once per observed second,
+    // compare other food against the held route. The25%/30-unit hysteresis is
+    // a declared collection policy, not a game rule or optimality claim.
+    if (competition && choices.length && state.elapsed_ms - comparedAt >= 1000) {
+      comparedAt = state.elapsed_ms;
+      const heldCost = Math.min(...choices.map(path => path.cost));
+      const alternatives = state.food.filter(food => food.id !== selected)
+        .flatMap(food => [-1, 1].flatMap(sign => growthPaths(state, own, food, radius, sign)))
+        .filter(path => path.cost <= heldCost * .75 && heldCost - path.cost >= 30);
+      choices.push(...alternatives);
+    }
+    if (!choices.length) {
+      choices = state.food.flatMap(food => [-1, 1].flatMap(sign => growthPaths(state, own, food, radius, sign)));
+      if (competition) comparedAt = state.elapsed_ms;
+    }
     choices.sort((a, b) => a.cost - b.cost);
     const path = choices[0];
     if (path) {
@@ -277,5 +292,7 @@ function guardedController(create, rivalPolicy, latencyAware = false) {
 export function createGuardedResourceGrowthController({rivalPolicy = 'unboosted-90'} = {}) {return guardedController(() => resourceGrowthController(true), rivalPolicy);}
 export function createGuardedOuterOrbitController({rivalPolicy = 'unboosted-90'} = {}) {return guardedController(createOuterOrbitController, rivalPolicy);}
 
-export function createLatencyAwareResourceGrowthController({rivalPolicy = 'unboosted-90'} = {}) {return guardedController(() => resourceGrowthController(true, true), rivalPolicy, true);}
+export function createLatencyAwareResourceGrowthController({rivalPolicy = 'unboosted-90', retainedTargetCompetition = false} = {}) {
+  return guardedController(() => resourceGrowthController(true, true, retainedTargetCompetition), rivalPolicy, true);
+}
 export function createLatencyAwareOuterOrbitController({rivalPolicy = 'unboosted-90'} = {}) {return guardedController(createOuterOrbitController, rivalPolicy, true);}
