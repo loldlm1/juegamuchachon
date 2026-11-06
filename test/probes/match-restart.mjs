@@ -1,7 +1,7 @@
 import {chromium,expect} from '@playwright/test';
 import {spawn,execFileSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
-import {chmodSync,closeSync,mkdtempSync,openSync,writeFileSync} from 'node:fs';
+import {chmodSync,closeSync,mkdirSync,mkdtempSync,openSync,writeFileSync} from 'node:fs';
 import {createServer} from 'node:net';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -77,15 +77,35 @@ try{
   expect(snapshot().find(m=>m.id===failedId).status).toBe('running');
   await stop(true);phase='actual VM crash and automatic full refund';expect(await start()).not.toBe(firstPid);
   for(const p of pages.slice(0,2)){await p.goto(`/partidas/${failedId}/resultado`);await expect(p.locator('#match-result')).toHaveAttribute('data-status','refunded',{timeout:15000});await expect(p.locator('#match-refund')).toHaveText('10 chapitas');await expect(p.locator('#match-net')).toHaveText('0 chapitas');await expect(p.locator('#match-fee')).toHaveText('0,00% · 0 chapitas');}
-  for(const p of pages){await p.goto('/saldo');await expect(p.locator('#available-balance')).toHaveText('100 chapitas');await expect(p.locator('#reserved-balance')).toHaveText('0 chapitas');}
   const refunded=snapshot().find(m=>m.id===failedId);expect(refunded.outcome).toBeNull();expect(refunded.receipt.decision).toBe('refunded');
+  phase='refunded result excludes final standings and internal identities';
+  for(const p of pages.slice(0,2)){
+    await expect(p.locator('#result-players [data-result-row]')).toHaveCount(0);
+    await expect(p.locator('#result-points-status')).toContainText('Sin resultado final');
+    await expect(p.locator('#match-prize')).toHaveText('No corresponde');
+    for(const row of refunded.receipt.players)await expect(p.locator('#match-result')).not.toContainText(row.operation_id);
+    await p.locator('#result-refresh').click();
+    expect(snapshot().find(m=>m.id===failedId)).toEqual(refunded);
+  }
+  mkdirSync('docs/work/spec97/evidence/103',{recursive:true});
+  await pages[0].locator('#match-result').screenshot({path:'docs/work/spec97/evidence/103/result-refunded.png'});
+  phase='full-refund wallets and released waiting reservation';
+  for(const p of pages){await p.goto('/saldo');await expect(p.locator('#available-balance')).toHaveText('100 chapitas');await expect(p.locator('#reserved-balance')).toHaveText('0 chapitas');}
   await stop();phase='saved valid outcome without background settlement';await start({pending:true});
   const finite=openRoom(true);await enter(pages[0],finite);await enter(pages[1],finite);const savedId=await match(pages[0]);
   await pages[0].goto(`/partidas/${savedId}/resultado`);await expect.poll(async()=>{await pages[0].reload();return pages[0].locator('#match-result').getAttribute('data-status');},{timeout:20000,intervals:[1000]}).toBe('pending_settlement');
   const saved=snapshot().find(m=>m.id===savedId);expect(saved.receipt).toBeNull();expect(saved.outcome).not.toBeNull();
+  await expect(pages[0].locator('#result-players [data-result-row]')).toHaveCount(2);
+  for(const prize of await pages[0].locator('#result-players [data-prize]').all())await expect(prize).toHaveText('Sin confirmar');
   await stop(true);phase='saved outcome survives real VM crash and settles once';await start();
   for(const p of pages.slice(0,2)){await p.goto(`/partidas/${savedId}/resultado`);await expect(p.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:15000});await expect(p.locator('#match-prize')).toHaveText('8,50 chapitas');await expect(p.locator('#match-net')).toHaveText('-1,50 chapitas');}
   const settled=snapshot().find(m=>m.id===savedId);expect(settled.outcome).toEqual(saved.outcome);expect(settled.instance).toBe(saved.instance);expect(settled.receipt.decision).toBe('settled');
+  for(const p of pages.slice(0,2)){
+    await expect(p.locator('#result-players [data-result-row]')).toHaveCount(2);
+    for(const prize of await p.locator('#result-players [data-prize]').all())await expect(prize).toHaveText('8,50 chapitas');
+    for(const net of await p.locator('#result-players [data-net]').all())await expect(net).toHaveText('Pérdida neta: -1,50 chapitas');
+    for(const row of settled.receipt.players)await expect(p.locator('#match-result')).not.toContainText(row.operation_id);
+  }
   await stop(true);phase='repeated whole VM recovery preserves both terminal decisions';await start();expect(snapshot().find(m=>m.id===savedId)).toEqual(settled);expect(snapshot().find(m=>m.id===failedId)).toEqual(refunded);
   for(const p of pages.slice(0,2)){await p.goto('/saldo');await expect(p.locator('#available-balance')).toHaveText('98,50 chapitas');await expect(p.locator('#reserved-balance')).toHaveText('0 chapitas');await expect(p.locator('li').filter({hasText:'Reembolso de entrada'})).toHaveCount(1);await expect(p.locator('li').filter({hasText:'Liquidación de entrada'})).toHaveCount(1);}
   const result=operator(`import Ecto.Query; alias Juegamuchachon.{Repo,Wallets}; emails=Jason.decode!(System.fetch_env!("PROBE_EMAILS")); ids=Repo.all(from u in Juegamuchachon.Accounts.User,where: u.email in ^emails,select: u.id); ws=Repo.all(from w in Wallets.Wallet,where: w.user_id in ^ids); ops=Repo.all(from o in Wallets.Operation,where: o.user_id in ^ids); es=Repo.all(from e in Wallets.Entry,where: e.operation_id in ^Enum.map(ops,& &1.id)); true=Enum.all?(Enum.group_by(es,& &1.operation_id),fn {_,xs}->Enum.sum(Enum.map(xs,& &1.delta_minor))==0 end); true=Enum.all?(ws,&(&1.reserved_minor==0 and &1.incoming_capacity_minor==0)); house=Enum.sum(for e<-es,e.account=="system:test_house_fee",do: e.delta_minor); true=house==300; true=Enum.sum(Enum.map(ws,& &1.available_minor))+house==30000; true=Enum.count(ops,&(&1.kind=="match_refund"))==2; true=Enum.count(ops,&(&1.kind=="match_settlement"))==2; IO.puts("RECOVERY_JSON:"<>Jason.encode!(%{ok: true,refunded_entries: 2,settled_entries: 2,house_minor: house,pot_minor: Enum.sum(for e<-es,String.ends_with?(e.account,":pot"),do: e.delta_minor),reserved_minor: 0,incoming_minor: 0}))`);

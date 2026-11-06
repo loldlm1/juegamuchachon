@@ -150,6 +150,19 @@ defmodule JuegamuchachonWeb.SnakeImpulsoJourneyTest do
     assert Enum.map(settled.financial_receipt["players"], & &1["prize_minor"]) == [8500, 8500]
     assert settled.financial_receipt["fee_minor"] == 3000
 
+    {:ok, standings} =
+      Juegamuchachon.Settlements.Standings.read(get_session(first.conn, :user_token), match.id)
+
+    assert standings.finality == :settled
+
+    assert Enum.all?(
+             standings.players,
+             &(&1.rank == 1 && &1.score == 0 && &1.prize_minor == 8500 && &1.net_minor == -1500)
+           )
+
+    assert Enum.sort(Enum.map(standings.players, & &1.username)) ==
+             Enum.sort([first.user.username, second.user.username])
+
     for player <- [first, second] do
       wallet = Repo.get!(Wallets.Wallet, player.user.id)
       assert {wallet.available_minor, wallet.reserved_minor} == {18_500, 0}
@@ -165,6 +178,8 @@ defmodule JuegamuchachonWeb.SnakeImpulsoJourneyTest do
     for p <- [first, second] do
       {:ok, result, _} = live(p.conn, "/partidas/#{match.id}/resultado")
       assert has_element?(result, "#match-prize", "85 chapitas")
+      assert has_element?(result, "#result-players [data-result-row]", p.user.username)
+      assert has_element?(result, "#result-players", "puesto compartido")
     end
   end
 

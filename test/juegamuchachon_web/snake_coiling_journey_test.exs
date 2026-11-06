@@ -168,14 +168,39 @@ defmodule JuegamuchachonWeb.SnakeCoilingJourneyTest do
     assert {:ok, %{"outcome" => outcome}} = GameRuntime.advance(match.id)
     assert outcome["elapsed_ms"] == 300_000
     assert outcome["rules_version"] == "snake-configured-coiling-rules-v1"
+    assert match.contract["game_release"] == "0.4.0"
     assert {:ok, settled} = Settlements.settle(match.id)
     assert {:ok, ^settled} = Settlements.settle(match.id)
     assert settled.financial_receipt["gross_minor"] == 20000
     assert settled.financial_receipt["fee_minor"] == 3000
     assert Enum.sum(Enum.map(settled.financial_receipt["players"], & &1["prize_minor"])) == 17000
 
+    {:ok, standings} =
+      Juegamuchachon.Settlements.Standings.read(get_session(first.conn, :user_token), match.id)
+
+    assert standings.finality == :settled
+    assert length(standings.players) == 2
+
     for player <- [first, second] do
       row = Enum.find(settled.financial_receipt["players"], &(&1["user_id"] == player.user.id))
+      projected = Enum.find(standings.players, &(&1.username == player.user.username))
+      saved = Enum.find(outcome["players"], &(&1["user_id"] == player.user.id))
+
+      assert {projected.score, projected.rank, projected.prize_minor, projected.net_minor} ==
+               {saved["score"], saved["rank"], row["prize_minor"], row["net_minor"]}
+
+      assert projected.net_minor == projected.prize_minor - row["entry_minor"]
+
+      assert projected.prize_minor ==
+               Repo.one(
+                 from e in Wallets.Entry,
+                   where:
+                     e.operation_id == ^row["operation_id"] and
+                       e.account == ^"user:#{player.user.id}:available",
+                   select: fragment("COALESCE(SUM(?),0)::bigint", e.delta_minor)
+               )
+
+      refute inspect(standings) =~ row["operation_id"]
       wallet = Repo.get!(Wallets.Wallet, player.user.id)
       assert wallet.available_minor == 10000 + row["prize_minor"]
       assert wallet.reserved_minor == 0
@@ -189,6 +214,7 @@ defmodule JuegamuchachonWeb.SnakeCoilingJourneyTest do
 
       assert {:ok, result, _} = live(player.conn, "/partidas/#{match.id}/resultado")
       assert has_element?(result, "#match-prize", Juegamuchachon.Money.format(row["prize_minor"]))
+      assert has_element?(result, "#result-players [data-result-row]", player.user.username)
     end
   end
 

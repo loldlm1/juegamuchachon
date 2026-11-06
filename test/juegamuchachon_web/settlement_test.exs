@@ -48,7 +48,7 @@ defmodule JuegamuchachonWeb.SettlementTest do
     conn = log_in_user(conn, actor.user)
     {:ok, view, _} = live(conn, "/partidas/#{match.id}/resultado")
     assert has_element?(view, "#match-entry", "10 chapitas")
-    assert has_element?(view, "#match-prize", "Pendiente")
+    assert has_element?(view, "#match-prize", "Sin confirmar")
     assert Repo.get!(Rooms.Match, match.id).status == "pending_settlement"
     {:ok, settled} = Settlements.settle(match.id)
     assert has_element?(view, "#match-prize", "8,50 chapitas")

@@ -33,11 +33,12 @@ defmodule Juegamuchachon.Settlements do
                   {:ok, {:done, apply_plan(match, plan)}}
 
                 {:error, reason} ->
-                  Repo.update!(
-                    Ecto.Changeset.change(match, settlement_error: Atom.to_string(reason))
-                  )
+                  error = Atom.to_string(reason)
+                  changed? = match.settlement_error != error
 
-                  {:ok, {:rejected, reason}}
+                  Repo.update!(Ecto.Changeset.change(match, settlement_error: error))
+
+                  {:ok, {:rejected, reason, changed?}}
               end
 
             _ ->
@@ -50,7 +51,10 @@ defmodule Juegamuchachon.Settlements do
           notify(match)
           {:ok, match}
 
-        {:ok, {:rejected, reason}} ->
+        {:ok, {:rejected, reason, changed?}} ->
+          if changed?,
+            do: Phoenix.PubSub.broadcast(Juegamuchachon.PubSub, "match:#{id}", :match_updated)
+
           {:error, reason}
 
         error ->

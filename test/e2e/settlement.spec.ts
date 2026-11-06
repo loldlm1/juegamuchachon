@@ -1,4 +1,5 @@
 import {execFileSync} from 'node:child_process';
+import {mkdirSync} from 'node:fs';
 import {expect, test, type Page} from './support/private';
 import {registerAndConfirm} from './support/player';
 
@@ -45,7 +46,52 @@ async function enter(page:Page,id:string) {
   await page.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();
   await expect(page.locator('#room-ready')).toBeVisible();
 }
+function ownedRoomFacts(mode:'capture'|'fail-capacity'|'restore-capacity'='capture') {
+  const output=execFileSync('bin/e2e-mix',['run','-e',`
+    import Ecto.Query
+    alias Juegamuchachon.{Repo,Rooms,Wallets}
+    room_id=System.fetch_env!("SETTLEMENT_ROOM_ID")
+    {:ok,^room_id}=Ecto.UUID.cast(room_id)
+    room=Repo.get!(Rooms.Room,room_id)
+    match=Repo.get_by!(Rooms.Match,room_id: room_id)
+    ps=Repo.all(from p in Rooms.Participation,where: p.match_id==^match.id,order_by: p.user_id)
+    ids=Enum.map(ps,& &1.user_id)
+    expected=room.entry_minor*room.max_players
+    case System.fetch_env!("SETTLEMENT_CAPACITY_MODE") do
+      "fail-capacity" ->
+        true=match.status=="running"
+        true=Repo.all(from w in Wallets.Wallet,where: w.user_id in ^ids,select: w.incoming_capacity_minor)==List.duplicate(expected,length(ids))
+        {2,_}=Repo.update_all(from(w in Wallets.Wallet,where: w.user_id in ^ids),set: [incoming_capacity_minor: 0])
+      "restore-capacity" ->
+        true=match.status=="pending_settlement"
+        true=match.settlement_error=="invalid_capacity"
+        {2,_}=Repo.update_all(from(w in Wallets.Wallet,where: w.user_id in ^ids and w.incoming_capacity_minor==0),set: [incoming_capacity_minor: expected])
+      "capture" -> :ok
+    end
+    users=Repo.all(from u in Juegamuchachon.Accounts.User,where: u.id in ^ids,select: {u.id,u.username}) |> Map.new()
+    ops=Repo.all(from o in Wallets.Operation,where: o.user_id in ^ids,order_by: o.id)
+    entries=Repo.all(from e in Wallets.Entry,where: e.operation_id in ^Enum.map(ops,& &1.id),order_by: e.id)
+    true=Enum.all?(Enum.group_by(entries,& &1.operation_id),fn {_,es}->Enum.sum(Enum.map(es,& &1.delta_minor))==0 end)
+    ws=Repo.all(from w in Wallets.Wallet,where: w.user_id in ^ids,order_by: w.user_id)
+    rows=for p<-ps,do: %{username: users[p.user_id],prize: p.prize_minor,net: p.net_minor}
+    signature=:crypto.hash(:sha256,:erlang.term_to_binary({ws,ops,entries,ps,match.financial_receipt})) |> Base.encode16()
+    IO.puts("SETTLEMENT_FACTS:"<>Jason.encode!(%{rows: rows,signature: signature,status: match.status,receipt: match.financial_receipt,capacity: Enum.map(ws,& &1.incoming_capacity_minor),settlements: Enum.count(ops,&(&1.kind=="match_settlement")),refunds: Enum.count(ops,&(&1.kind=="match_refund")),pot: Enum.sum(for e<-entries,e.account=="match:#{match.id}:pot",do: e.delta_minor)}))
+  `],{encoding:'utf8',stdio:['ignore','pipe','pipe'],env:{...process.env,SETTLEMENT_ROOM_ID:roomId!,SETTLEMENT_CAPACITY_MODE:mode}});
+  const line=output.split('\n').find(row=>row.startsWith('SETTLEMENT_FACTS:'));
+  if(!line)throw new Error('Owned settlement facts missing');
+  return JSON.parse(line.slice('SETTLEMENT_FACTS:'.length));
+}
+function amount(minor:number){return `${(minor/100).toLocaleString('es-VE',{minimumFractionDigits:minor%100===0?0:2,maximumFractionDigits:2})} ${Math.abs(minor)===100?'chapita':'chapitas'}`;}
+async function assertRows(page:Page,facts:ReturnType<typeof ownedRoomFacts>){
+  await expect(page.locator('#result-players [data-result-row]')).toHaveCount(2);
+  for(const row of facts.rows){
+    const visible=page.locator('#result-players [data-result-row]').filter({hasText:row.username});
+    await expect(visible.locator('[data-prize]')).toHaveText(amount(row.prize));
+    await expect(visible.locator('[data-net]')).toContainText(amount(row.net));
+  }
+}
 test('normal finite play settles automatically once and shows owner Premio Entrada net and history',async({page,browser,baseURL})=>{
+  console.log(`SETTLEMENT_BROWSER:${browser.version()}`);
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.name));
   const output=execFileSync('bin/e2e-mix',['run','-e','{:ok,_}=Juegamuchachon.Rooms.configure_fixture(%{"max_players"=>3,"entry_minor"=>1000,"fee_basis_points"=>1500,"rules_version"=>"fixture-rules-short-v1"}); {:ok,r}=Juegamuchachon.Rooms.open_fixture_room(); IO.puts("SETTLEMENT_ROOM:"<>r.id)'],{encoding:'utf8',stdio:['ignore','pipe','pipe']});
   roomId=output.match(/SETTLEMENT_ROOM:([a-f0-9-]{36})/)?.[1];
@@ -62,6 +108,8 @@ test('normal finite play settles automatically once and shows owner Premio Entra
     await second.locator('#open-game').click();
     await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','running');
     await expect(second.locator('#authoritative-game')).toHaveAttribute('data-status','running');
+    const interrupted=ownedRoomFacts('fail-capacity');
+    expect(interrupted.capacity).toEqual([0,0]);
     for (const email of emails) await expect(page.locator('#game-roster')).not.toContainText(email);
     await page.locator('#game-right').click();await expect(page.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
     await expect(page.locator('#game-state')).toContainText(/Puntos: [1-9]\d*/);
@@ -69,21 +117,36 @@ test('normal finite play settles automatically once and shows owner Premio Entra
     await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','running');
     await expect(page.locator('#authoritative-game')).toHaveAttribute('data-sequence','1');
     await page.locator('#view-match-result').click();
+    await expect(page.locator('#match-result')).toHaveAttribute('data-finality','review',{timeout:20000});
+    await expect(page.locator('#result-players [data-result-row]')).toHaveCount(2);
+    for(const prize of await page.locator('#result-players [data-prize]').all())await expect(prize).toHaveText('Sin confirmar');
+    const pending=ownedRoomFacts();expect(pending.status).toBe('pending_settlement');expect(pending.receipt).toBeNull();
+    await page.locator('#result-refresh').click();expect(ownedRoomFacts().signature).toBe(pending.signature);
+    mkdirSync('docs/work/spec97/evidence/103',{recursive:true});
+    await page.locator('#match-result').screenshot({path:'docs/work/spec97/evidence/103/result-review.png'});
+    ownedRoomFacts('restore-capacity');
     await expect(page.locator('#match-result')).toHaveAttribute('data-status','settled',{timeout:20000});
+    const settledFacts=ownedRoomFacts();expect(settledFacts.capacity).toEqual([0,0]);expect(settledFacts.settlements).toBe(2);expect(settledFacts.refunds).toBe(0);expect(settledFacts.pot).toBe(0);
+    await assertRows(page,settledFacts);
     await expect(page.locator('#match-entry')).toHaveText('10 chapitas');
     await expect(page.locator('#match-prize')).toHaveText('17 chapitas');
     await expect(page.locator('#match-net')).toHaveText('7 chapitas');
     await expect(page.locator('#match-pot')).toHaveText('20 chapitas');
     await expect(page.locator('#match-fee')).toHaveText('15,00% · 3 chapitas');
     await expect(page.locator('#payout-rule')).toContainText('mayor puntuación');
-    const resultURL=page.url();const ownOperation=await page.locator('#settlement-operation').textContent();
+    const resultURL=page.url();const savedRows=await page.locator('#result-players').textContent();
+    await page.setViewportSize({width:390,height:844});
+    await page.locator('#match-result').screenshot({path:'docs/work/spec97/evidence/103/result-settled-mobile.png'});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     await page.reload();await expect(page.locator('#match-result')).toHaveAttribute('data-status','settled');
-    await expect(page.locator('#settlement-operation')).toHaveText(ownOperation!);
+    await expect(page.locator('#result-players')).toHaveText(savedRows!);
+    expect(ownedRoomFacts().signature).toBe(settledFacts.signature);
     await second.locator('#view-match-result').click();
     await expect(second.locator('#match-result')).toHaveAttribute('data-status','settled');
     await expect(second.locator('#match-prize')).toHaveText('0 chapitas');
     await expect(second.locator('#match-net')).toHaveText('-10 chapitas');
-    await expect(second.locator('#settlement-operation')).not.toHaveText(ownOperation!);
+    await assertRows(second,settledFacts);
+    for(const player of [page,second])for(const receipt of settledFacts.receipt.players)await expect(player.locator('#match-result')).not.toContainText(receipt.operation_id);
     for(const [player, balance, prize, net] of [[page, '107 chapitas', '17 chapitas', '7 chapitas'], [second, '90 chapitas', '0 chapitas', '-10 chapitas']] as const) {
       await player.getByRole('link',{name:'Ver saldo y movimientos',exact:true}).click();
       await expect(player.locator('#available-balance')).toHaveText(balance);
@@ -96,14 +159,17 @@ test('normal finite play settles automatically once and shows owner Premio Entra
       await player.reload();await expect(player.locator('#available-balance')).toHaveText(balance);
       await expect(player.locator('li').filter({hasText:'Liquidación de entrada'})).toHaveCount(1);
       await player.getByRole('link',{name:'Ranking de ganancias',exact:true}).click();
-      await expect(player.locator('#ranking')).toHaveAttribute('data-period','daily');
-      await expect(player.locator('#ranking-own p')).toHaveText(new RegExp(` · ${net}$`));
+      await expect(player.locator('#ranking')).toHaveAttribute('data-period','weekly');
+      await expect(player.locator('#ranking-own-empty')).toBeVisible();
+      await expect(player.locator('#ranking-own')).toHaveCount(0);
       for (const email of emails) await expect(player.locator('#ranking')).not.toContainText(email);
       await player.getByRole('link',{name:'Esta semana',exact:true}).click();
       await expect(player.locator('#ranking')).toHaveAttribute('data-period','weekly');
-      await expect(player.locator('#ranking-own p')).toHaveText(new RegExp(` · ${net}$`));
+      await expect(player.locator('#ranking-own-empty')).toBeVisible();
+      await expect(player.locator('#ranking-own')).toHaveCount(0);
     }
-    await page.goto(resultURL);await expect(page.locator('#settlement-operation')).toHaveText(ownOperation!);
+    await page.goto(resultURL);await expect(page.locator('#result-players')).toHaveText(savedRows!);
+    expect(ownedRoomFacts().signature).toBe(settledFacts.signature);
     expect(errors).toEqual([]);
   } finally {await context.close();}
 });
@@ -129,8 +195,8 @@ test('an idle tie shares the exact post-fee prize once through the public exampl
       await expect(player.locator('#match-pot')).toHaveText('20,02 chapitas');
       await expect(player.locator('#match-fee')).toHaveText('15,00% · 3 chapitas');
       await expect(player.locator('#result-players')).toContainText('puntos 0');
-      const receipt=await player.locator('#settlement-operation').innerText();
-      await player.reload();await expect(player.locator('#settlement-operation')).toHaveText(receipt);
+      const facts=ownedRoomFacts();await assertRows(player,facts);
+      await player.reload();await assertRows(player,facts);expect(ownedRoomFacts().signature).toBe(facts.signature);
       await player.getByRole('link',{name:'Ver saldo y movimientos',exact:true}).click();
       await expect(player.locator('#available-balance')).toHaveText('98,50 chapitas');
       await expect(player.locator('#reserved-balance')).toHaveText('0 chapitas');
