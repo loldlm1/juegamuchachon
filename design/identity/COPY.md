@@ -113,15 +113,16 @@ Current [competition.html](competition.html) uses fixed synthetic moments and th
 | competition.dismiss | Native dialog context | Escape / “Volver a la escena” | Dismiss only the panel, return menu focus and preserve state/last snapshot. No reset/retry/settlement through Escape. |
 | competition.crowded | Separate reviewer-only art plate | “REVISIÓN DE ARTE · FUERA DE LA PARTIDA” / “No modifica la partida de 2 participantes” |12 figures/70natural/10collision is composition stress only, no new capacity, roster member or admission. |
 
-## #73 — reviewer-only rendering copy
+## #73 / #94 — reviewer-only rendering copy
 
 | Context | Wording | Preserved boundary |
 | --- | --- | --- |
 | Entry | “Abrir laboratorio de dibujo” / “REVISIÓN LOCAL · SOLO ARTE” | Reviewer tool outside player controls; no playable game. |
 | Baseline | “Geometría actual aproximada · detalle reducido” | Approximation with lower detail, never unchanged whole-game or quality-equivalent baseline. |
-| Matched pair | “Arte propuesto · trazos repetidos” / “Arte propuesto · detalle en caché” | Same visual source/detail; cache filtering can differ at edges. |
+| Matched pair | “Arte actual · trazos repetidos” / “Arte actual · detalle en caché” | Same visual source/detail; cache filtering can differ at edges. |
 | Actions | “Ejecutar comparación” / “Detener y conservar” / “Guardar resultados JSON” | Explicit local sampling, bounded buffer and intentional export. No automatic gameplay or telemetry. |
 | Metrics | “CPU”, “Intervalo rAF”, “Dibujos/s” with on-page definitions | CPU call duration and callback cadence, not finished GPU presentation or network/input latency. |
+| Current sources | “Protocolo actual, vista previa y evidencia” / “Revisar vista previa real en catálogo y detalle” | Current measurement guide and actual movable SVG; separate Canvas submission versus preview callback/GPU costs. |
 | Targets | “Dispositivos pendientes” | Physical SM-T725 Chrome and unidentified phone require their own observations. |
 
 ## #69 — results, ranking and long-form reading

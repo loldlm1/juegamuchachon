@@ -25,7 +25,7 @@ Current local family/state inventory for specification64. All six journeys and t
 | Account | Registration, single terms, login, verification/resend, recovery/settings/name | [account.html](account.html), detailed #70 states below. | Local checks pass; ADR0008 and actual local gate links retained. |
 | Chapitas/activity | Balances/history/recharge/withdrawal | [chapitas.html](chapitas.html), detailed #71 states below. | Local checks pass; exact synthetic amounts/outcomes, no operations. |
 | Future games | Corredera/Pinta la Zona proposed identities | [future-catalog-proof.html](future-catalog-proof.html), detailed #72 states below. | Local checks pass; artwork accepted within design 0.1.0, both games unavailable. |
-| Render lab | Matched workloads/cost measurements | [render-lab.html](render-lab.html), detailed #73 states below. | Chromium/Opera local observations retained; art-performance/physical acceptance pending. |
+| Render lab | Matched workloads/cost measurements | [render-lab.html](render-lab.html), current [protocol](render-measurements.md) and detailed states below. | Chromium/Opera local observations retained; art-performance/physical acceptance pending. |
 | Handoff/identity skill | Assembled navigation and portable routing | [review.html](review.html), [repository skill](../../.agents/skills/juegamuchachon-identity/SKILL.md), [#74 evidence](../../docs/work/spec64/issue-74.md). | Local assembly/relocation/routing evidence; design 0.1.0 owner accepted, original physical/full-target and art-performance acceptance remain open. |
 
 No deployment, mail delivery, real account verification, chapita mutation, playable arena or new mechanics are executed by the review controls. No expiry or repeated terms prompts are invented. The same single terms decision remains in force; a separate adult declaration is absent by design.
@@ -108,7 +108,7 @@ Current [competition](competition.html), [source-backed handoff](competition-int
 | Long names / five sizes | Upward wrapping with≥4px clearance;44px controls, visible focus, native heading/Escape/return and opposing touch placements. | Emulation only; required physical devices/performance remain pending. |
 | Empty/account/funds | No empty arena for an already-started participant; existing gated upstream navigation retained. | No authentication, storage, workers, sockets, money/result/ranking operations. |
 
-## #73 — rendering lab states
+## #73 / #94 — rendering lab states
 
 | Trigger/state | Visible feedback and next action | Boundary |
 | --- | --- | --- |
@@ -242,3 +242,5 @@ Agent review under delegated owner direction accepts the revised artwork directi
 The maintained main catalog and expanded Culebreo view move the same figure; future or unavailable-content views suspend drawing. Current states are preparing (approved cover/actions), running, explicit paused, static choice/reduced motion, temporary suspended, drawing/preparation error with fallback/retry, and disposed. [The lifecycle table](catalog-preview.md#one-scene-and-lifecycle) is canonical. Pause survives navigation/visibility changes; reduced motion defaults static; error recovery preserves all room/practice/info actions and deliberate choices. No audio, workers, live feed, input, scores, funds or participation are created. Resize/orientation and repeated history entry release prior drawing/observation. Existing signed-out/unverified/confirmed and catalog state fixtures remain available; their selectors never establish authentication.
 
 Static future concepts, chapitas, account, results and ranking remain truthful existing local destinations. `#detail-ranking` supplies the selected-game ranking link for #95's completed #92 embedding. Existing account gates and conditions-before-reservation remain unchanged.
+
+Ticket94 uses the same lab lifecycle with current shared cylindrical art; real catalog/detail preview lifecycle remains owned by86. The finite current collector retains complete Chromium attempts, failed headless scheduling smoke and failed headed-art attempts, plus a separate successful plain diagnostic. Failure is never relabeled as zero-cost success. Actual result/source/physical-target limits: [evidence](../../docs/work/spec83/issue-94.md).

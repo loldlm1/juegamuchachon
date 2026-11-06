@@ -1,5 +1,5 @@
 // One bounded, deterministic selected-A art kit. No game, transport or timing imports.
-import { artMapping, headingFromTrail, ribbonPath, sampleCurve } from './culebreo-art-model.mjs';
+import { artMapping, bodyMaterial, headingFromTrail, ribbonPath, sampleCurve } from './culebreo-art-model.mjs';
 export { artMapping } from './culebreo-art-model.mjs';
 export const artSources = Object.freeze({
   focused: new URL('./exports/culebreo-head-focused-v2.webp', import.meta.url).href,
@@ -21,7 +21,7 @@ const curves = [
   [[520,555],[560,570],[595,555],[610,535]], [[410,270],[430,245],[455,240],[470,255]],
 ];
 // Cross-section strips follow the local tube normal, rather than a whole-path gradient.
-const material = ['#a6dfff','#06d7ff','#00c8ff','#008dfb','#0752f8','#1535df','#4120eb','#8424ef','#df37fc'];
+const material = bodyMaterial;
 export function renderParticipant(parent, { curve, own = true, number = 1, relaxed = false }) {
   const points = curve.map(([x,y]) => ({x,y})), [center, next] = points;
   const angle = headingFromTrail(center, next), degrees = angle * 180 / Math.PI;
