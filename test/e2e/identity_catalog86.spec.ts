@@ -77,6 +77,24 @@ test('draw failure is caught without losing catalog navigation',async({page})=>{
   await expect(page.getByRole('button',{name:'Ver salas para jugar',exact:true})).toBeEnabled();
   await page.getByRole('button',{name:'Reintentar vista previa',exact:true}).click(); await running(page);
 });
+for(const trigger of ['resume','page restoration'])test(`animation scheduling failure on ${trigger} keeps fallback and retry usable`,async({page})=>{
+  await page.goto('/'); await running(page);
+  if(trigger==='resume')await page.getByRole('button',{name:'Pausar vista previa',exact:true}).click();
+  else await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pagehide')));
+  await page.evaluate(()=>{
+    const request=window.requestAnimationFrame.bind(window);
+    let refused=false;
+    window.requestAnimationFrame=callback=>{if(!refused){refused=true;throw new Error('injected animation scheduling failure');}return request(callback);};
+  });
+  if(trigger==='resume')await page.getByRole('button',{name:'Reanudar vista previa',exact:true}).click();
+  else await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow')));
+  await expect(scene(page)).toHaveAttribute('data-mode','error');
+  await expect(scene(page).locator('.preview-fallback')).toBeVisible();
+  await expect(scene(page).getByRole('button',{name:'Vista previa no disponible',exact:true})).toBeDisabled();
+  await page.getByRole('button',{name:'Ver salas para jugar',exact:true}).click();
+  await expect(page.getByRole('dialog')).toContainText('Inicia sesión'); await page.keyboard.press('Escape');
+  await page.getByRole('button',{name:'Reintentar vista previa',exact:true}).click(); await running(page);
+});
 for(const [width,height] of [[1280,800],[390,844],[844,390],[320,812],[375,812]])test(`selected catalog ${width}x${height} is readable and actions lead`,async({page})=>{
   await page.setViewportSize({width,height}); await page.emulateMedia({reducedMotion:'reduce'}); await page.goto('/');
   await expect(scene(page)).toHaveAttribute('data-mode','static');

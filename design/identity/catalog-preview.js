@@ -36,7 +36,9 @@ export function createCatalogPreview(root) {
     pause.textContent = ({ loading:'Preparando vista previa', error:'Vista previa no disponible', static:'Animación desactivada', paused:'Reanudar vista previa' })[mode] || 'Pausar vista previa';
     pause.setAttribute('aria-pressed', String(state.paused));
     if (mode !== 'running') stop();
-    else if (!frame) frame = requestAnimationFrame(tick);
+    else if (!frame) {
+      try { frame = requestAnimationFrame(tick); } catch { fail(); }
+    }
   }
   function observe() {
     observer?.disconnect();
