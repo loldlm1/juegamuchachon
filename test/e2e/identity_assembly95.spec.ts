@@ -93,7 +93,8 @@ test('detail entry, selection and manual reads coalesce without polling or ident
 });
 
 test('ranking inspection suspends the one preview and navigation preserves deliberate pause', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/'); await controls(page); await account(page);
+  await page.locator('#catalog-preview').scrollIntoViewIfNeeded();
   await expect(page.locator('#catalog-preview')).toHaveAttribute('data-mode', 'running');
   await page.getByRole('button', { name: 'Pausar vista previa', exact: true }).click();
   await page.getByRole('button', { name: 'Ver juego', exact: true }).click();
@@ -104,7 +105,8 @@ test('ranking inspection suspends the one preview and navigation preserves delib
   await root(page).locator('[data-ranking="summary"]').scrollIntoViewIfNeeded();
   await expect(page.locator('#catalog-preview')).toHaveAttribute('data-mode', 'suspended');
   const count = await reads(page);
-  await page.getByRole('button', { name: 'Volver a juegos', exact: true }).click();
+  await root(page).getByRole('link', { name: 'Explorar juegos', exact: true }).click();
+  await expect(page.locator('#account-button')).toHaveText('Arepita');
   await page.locator('#catalog-preview').scrollIntoViewIfNeeded();
   await expect(page.locator('#catalog-preview-slot #catalog-preview')).toHaveCount(1);
   await expect(page.locator('#catalog-preview')).toHaveAttribute('data-mode', 'running');

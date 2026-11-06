@@ -109,7 +109,7 @@
     {
       "path": "exports/mascot.webp",
       "role": "display-export",
-      "purpose": "Welcome artwork at up to 320 CSS px, 640 px source for 2\u00d7 display",
+      "purpose": "Welcome artwork at up to 320 CSS px, 640 px source for 2× display",
       "format": "WEBP",
       "bytes": 33142,
       "sha256": "97e612386e0fcd7c40d8bd08c7036dd3cf7cff8fb585dc1e6b17cf5e0bfc79c0",
@@ -127,7 +127,7 @@
     {
       "path": "exports/mascot-small.webp",
       "role": "display-export",
-      "purpose": "Small illustration proof/export at 80\u2013160 CSS px",
+      "purpose": "Small illustration proof/export at 80–160 CSS px",
       "format": "WEBP",
       "bytes": 5886,
       "sha256": "13f1200a9af54863ee1aa4a5cc2f297c243d1e93a992d3fed0c75f2af1241178",
@@ -145,7 +145,7 @@
     {
       "path": "exports/culebreo-cover.webp",
       "role": "display-export",
-      "purpose": "Wide desktop catalog cover at up to 560 CSS px for 2\u00d7 display",
+      "purpose": "Wide desktop catalog cover at up to 560 CSS px for 2× display",
       "format": "WEBP",
       "bytes": 57298,
       "sha256": "82ecd0bf0cc1fc28c5c43549c10897a0709e4098b3cc8f55de44206a135a2c6c",
@@ -159,7 +159,7 @@
     {
       "path": "exports/culebreo-cover-small.webp",
       "role": "display-export",
-      "purpose": "Mobile catalog cover at up to 320 CSS px for 2\u00d7 display",
+      "purpose": "Mobile catalog cover at up to 320 CSS px for 2× display",
       "format": "WEBP",
       "bytes": 26386,
       "sha256": "0f9c7e069e91d15f5323b8accc1250ce966d291cbc1d6e5cf761cc335e796b5c",
@@ -212,7 +212,7 @@
     {
       "path": "fonts/Montserrat-wght.ttf",
       "role": "font-master",
-      "purpose": "Full original upstream upright variable font, weights 100\u2013900",
+      "purpose": "Full original upstream upright variable font, weights 100–900",
       "format": "TTF",
       "bytes": 744936,
       "sha256": "0f7b311b2f3279e4eef9b2f968bcdbab6e28f4daeb1f049f4f278a902bcd82f7",
@@ -223,7 +223,7 @@
     {
       "path": "fonts/montserrat.woff2",
       "role": "font-display-export",
-      "purpose": "Local upright variable Latin/Latin-ext subset, weights 100\u2013900",
+      "purpose": "Local upright variable Latin/Latin-ext subset, weights 100–900",
       "format": "WOFF2",
       "bytes": 61764,
       "sha256": "5992fdacdd745edc93d48a89bdeb5de0e68100fc85f5b0da73563e0dbcf5c87d",
@@ -292,7 +292,7 @@
       "path": "exports/corredera-cover.webp",
       "ticket": 93,
       "role": "display-export",
-      "purpose": "Corredera: Large1120px cover for approximately560\u2013600CSSpx cards/details (roughly2\u00d7)",
+      "purpose": "Corredera: Large1120px cover for approximately560–600CSSpx cards/details (roughly2×)",
       "format": "WEBP",
       "bytes": 38024,
       "sha256": "c1312c9e59c5865014b171b2b21394080fb86c468be5f9768d26e6e2d0ed1f56",
@@ -315,7 +315,7 @@
       "path": "exports/corredera-cover-small.webp",
       "ticket": 93,
       "role": "display-export",
-      "purpose": "Corredera: Small cover at up to320CSSpx/2\u00d7",
+      "purpose": "Corredera: Small cover at up to320CSSpx/2×",
       "format": "WEBP",
       "bytes": 15604,
       "sha256": "1e22bb0c509d0087f357212e5be0f7a01f43853764eb5800bd46161be8616dbd",
@@ -425,7 +425,7 @@
       "path": "exports/pinta-la-zona-cover.webp",
       "ticket": 93,
       "role": "display-export",
-      "purpose": "Pinta la Zona: Large1120px cover for approximately560\u2013600CSSpx cards/details (roughly2\u00d7)",
+      "purpose": "Pinta la Zona: Large1120px cover for approximately560–600CSSpx cards/details (roughly2×)",
       "format": "WEBP",
       "bytes": 50898,
       "sha256": "69d12542ed284b6c251d60264feded24d0fcd19d2f8b39c0d125d63ff54ab5bc",
@@ -448,7 +448,7 @@
       "path": "exports/pinta-la-zona-cover-small.webp",
       "ticket": 93,
       "role": "display-export",
-      "purpose": "Pinta la Zona: Small cover at up to320CSSpx/2\u00d7",
+      "purpose": "Pinta la Zona: Small cover at up to320CSSpx/2×",
       "format": "WEBP",
       "bytes": 19816,
       "sha256": "bdde8c78c507aece45952c766ee08e9811c00e1eed62d35be1563cdd80967d54",
@@ -842,7 +842,7 @@
       {
         "source": "rooms.js",
         "role": "html-css-component",
-        "purpose": "44x44 initial badge with shaped outline; public name/T\u00fa, explicit connection/readiness and supplemental seat ordinal"
+        "purpose": "44x44 initial badge with shaped outline; public name/Tú, explicit connection/readiness and supplemental seat ordinal"
       },
       {
         "source": "rooms.html",
@@ -866,7 +866,7 @@
       "retirementPolicy": "Rejected B renderer/selector/assets retired; original comparison sources resolve at 803aebe0fe77572f950604b8a9a08fa4c522576e and original packet/images remain historical evidence. Selected seed catalog/controller/CSS/adapter retired by86; exact final sources at cb4f2df57a242ba0d8d31c2623e8958b8cfd4779; treatments/index.html is a compatibility route only.",
       "ownerSelection": {
         "selectedTreatment": "illustrated",
-        "label": "A \u00b7 Ilustraci\u00f3n viva",
+        "label": "A · Ilustración viva",
         "reviewedRevision": "7f1cc5b75bf555fc58d54cca52ac7f0bc4a564c3",
         "artSourceRevision": "803aebe0fe77572f950604b8a9a08fa4c522576e",
         "evidence": "../../docs/work/spec83/selection-84.md",
@@ -1271,7 +1271,7 @@
       "ticket": 66,
       "path": "exports/culebreo-head-focused.webp",
       "role": "display-export",
-      "purpose": "Focused head frame at 96\u00d764 CSSpx; 2\u00d7 source",
+      "purpose": "Focused head frame at 96×64 CSSpx; 2× source",
       "format": "WEBP",
       "bytes": 4592,
       "sha256": "0259ab3ce50ee345a3e7aea54e46d55e4bca53e8618efe23381e9737308719e8",
@@ -1294,7 +1294,7 @@
       "ticket": 66,
       "path": "exports/culebreo-head-focused-small.webp",
       "role": "display-export",
-      "purpose": "Focused head frame at 48\u00d732 CSSpx; 2\u00d7 source",
+      "purpose": "Focused head frame at 48×32 CSSpx; 2× source",
       "format": "WEBP",
       "bytes": 2026,
       "sha256": "dc14f85cc64eee52679b8bf0c3ace4572ff4d4cb53de79c5e0ca348cd8c1b8de",
@@ -1317,7 +1317,7 @@
       "ticket": 66,
       "path": "exports/culebreo-head-relaxed.webp",
       "role": "display-export",
-      "purpose": "Relaxed head frame at 96\u00d764 CSSpx; 2\u00d7 source",
+      "purpose": "Relaxed head frame at 96×64 CSSpx; 2× source",
       "format": "WEBP",
       "bytes": 4514,
       "sha256": "6bd66c6e19cac00d499375efd83a08081b82f37b7b30e3969aa17cfca11d1140",
@@ -1340,7 +1340,7 @@
       "ticket": 66,
       "path": "exports/culebreo-head-relaxed-small.webp",
       "role": "display-export",
-      "purpose": "Relaxed head frame at 48\u00d732 CSSpx; 2\u00d7 source",
+      "purpose": "Relaxed head frame at 48×32 CSSpx; 2× source",
       "format": "WEBP",
       "bytes": 1922,
       "sha256": "9b30808a2394931e4b79b0e8f479920171de5c52595e2d44fa54ba37a3b97021",
@@ -1470,12 +1470,14 @@
     "boundary": "Synthetic selected Culebreo net ranking, complete matching participation and separate own result; no application read/API."
   },
   "ticket95": {
-    "status": "candidate-assembly-review-see-evidence",
+    "status": "agent-accepted-local-package-under-owner-delegation",
     "entry": "review.html",
     "handoff": "INTEGRATION.md",
     "evidence": "../../docs/work/spec83/issue-95.md",
     "storyAcceptance": "../../docs/work/spec83/story-acceptance-95.md",
     "cleanup": "../../docs/work/spec83/cleanup-95.md",
-    "scope": "Connected standalone package only. Agent review under owner delegation is distinct from direct owner artwork viewing and pending physical/Opera/performance judgment."
+    "scope": "Root agent viewed five exact current-package captures under owner delegation; original proof hashes/source retained. Later nonvisual fixes have separate functional evidence. Local design acceptance is separate from pending physical/Opera/performance judgment and final main merge/release/deployment.",
+    "captureSourceRevision": "d453d5ddca1ac02453e0dd952a98d44bf386b4ed",
+    "acceptanceEvidence": "../../docs/work/spec83/issue-95.md#actual-delegated-visual-acceptance"
   }
 }

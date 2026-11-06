@@ -1,0 +1,22 @@
+{
+  "sourceSnapshot": "cfe7274611f76c604230f7bb654482cdb8a663c3",
+  "immutableReviewBaseline": "7397594a8fcfbec40fad067218653678ead8c799",
+  "result": "PASS",
+  "checks": 2100,
+  "passed": 2100,
+  "currentAssets": 45,
+  "rasterDimensions": 20,
+  "nativeSvgFiles": 16,
+  "sourceChains": 31,
+  "retainedEvidenceFilesByteIdentical": 314,
+  "retiredFiles": 211,
+  "retiredBytes": 43212953,
+  "parsedJsonFiles": 183,
+  "htmlLocalReferences": 203,
+  "markdownLocalReferences": 778,
+  "exactCommittedMarkdownLinks": 148,
+  "assemblyOwnedPendingLinks": [],
+  "failedChecks": [],
+  "scope": "Combined final asset/source/export/license/historical/reference check after cleanup and assembly; no backend/device/timing claim.",
+  "assembledRevision": "3112843f4b51aa8c6dce5281c77d67583faedbad"
+}

@@ -1,0 +1,63 @@
+{
+  "sourceRevision": "d453d5ddca1ac02453e0dd952a98d44bf386b4ed",
+  "immutableReviewBaseline": "7397594a8fcfbec40fad067218653678ead8c799",
+  "protectedApplicationConfigDependencyChanges": [],
+  "previewSpecificUnchangedSince": "c5539031a0f972b9cf6951138d0948ca06f5e3e6",
+  "previewSpecificSources": [
+    {
+      "path": "design/identity/catalog-preview.js",
+      "sha256": "304117bdfdaed485e604f4c6cf25652eacb8deb6f87945cb09143295c18f7917",
+      "matchesMeasuredSource": true
+    },
+    {
+      "path": "design/identity/catalog-preview-model.mjs",
+      "sha256": "4a956fa0f419db9951bc418041f08a7c3209ec3e113ef9b3697fcee76872f7f9",
+      "matchesMeasuredSource": true
+    },
+    {
+      "path": "design/identity/practice-art.js",
+      "sha256": "8a35e87aabc069641e9e6d8b716b5db6bf4002979b8682f1bc8f0bf76a949cf0",
+      "matchesMeasuredSource": true
+    },
+    {
+      "path": "design/identity/culebreo-art-model.mjs",
+      "sha256": "d152ab2f750798bb8fe8e7486b8d604ef0cac572d3bd6cdb6257bfce3efbe3dc",
+      "matchesMeasuredSource": true
+    },
+    {
+      "path": "design/identity/exports/culebreo-head-focused-v2.webp",
+      "sha256": "99d16e8aa688e4ced457490dea6b5d28702748d6b743fb6ebde2bdc0db104ad8",
+      "matchesMeasuredSource": true
+    },
+    {
+      "path": "design/identity/exports/culebreo-head-relaxed-v2.webp",
+      "sha256": "54780ed252399429c5dceb818c261003d6c603e5ee982987e43c216285a52aff",
+      "matchesMeasuredSource": true
+    },
+    {
+      "path": "design/identity/exports/culebreo-elements-v2.svg",
+      "sha256": "3febc3f160f391781eb66495617e2c6af87168811f2a544c3a124df75131e5b1",
+      "matchesMeasuredSource": true
+    },
+    {
+      "path": "design/identity/exports/culebreo-cover.webp",
+      "sha256": "82ecd0bf0cc1fc28c5c43549c10897a0709e4098b3cc8f55de44206a135a2c6c",
+      "matchesMeasuredSource": true
+    },
+    {
+      "path": "design/identity/exports/culebreo-cover-small.webp",
+      "sha256": "0f9c7e069e91d15f5323b8accc1250ce966d291cbc1d6e5cf761cc335e796b5c",
+      "matchesMeasuredSource": true
+    }
+  ],
+  "currentWholePageMeasured": false,
+  "attribution": "These nine current preview-specific source/assets are byte-identical to measuredc553903. Later93 changed six page resources and95 embeds ranking; earlier page-load/decode/preparation timing does not measure this assembled page. No new timing run.",
+  "launcherIncident": {
+    "broadRunExit": 143,
+    "browserSummary": "66PASS/5 inherited test-query failures across71cases",
+    "cleanupOutcome": "Own4199serverPID860479 remained; exact cmdline/path/PGID verified, group terminated. Root4174 untouched. Cause of parent termination unresolved; command not reported PASS."
+  },
+  "remainingJobsLauncher": "Finite temporary Python supervisor takes shared flock before own server, handlesTERM/INT, start_new_session children, finally kills exact owned groups and wait/reaps them. Affected10case and relocated-browser jobs exit0 and no4199listener remains. No persistent new runner/framework.",
+  "remainingOwnListener": false,
+  "buildTypesLint": "No standalone build/tsc/lint script; actual JS/MJS syntax and Playwright parsing/transpilation, tests/direct/security/diff checks apply."
+}
