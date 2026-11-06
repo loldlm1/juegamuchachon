@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "ticket": 84,
+  "parent": 83,
+  "capturedAt": "2026-11-06T01:01:17.212652+00:00",
+  "status": "candidate-pending-actual-owner-selection",
+  "ownerSelection": {
+    "selectedTreatment": null,
+    "reviewedRevision": null,
+    "feedback": "No actual owner treatment choice received."
+  },
+  "immutableReviewBaseline": "7397594a8fcfbec40fad067218653678ead8c799",
+  "integrationMerged": "0666732ae7e2f3d80af8d4144e4e96127c88724b",
+  "workerBranch": "worker/spec83-84-treatments",
+  "entry": "design/identity/treatments/index.html",
+  "sources": [
+    {
+      "path": "design/identity/treatments/index.html",
+      "bytes": 7375,
+      "sha256": "34840f4c224efb1e8624e6bcbb532335c792ea5576e7a72ec4a2d48b78435898"
+    },
+    {
+      "path": "design/identity/treatments/treatments.css",
+      "bytes": 10391,
+      "sha256": "b82959d86f9ac02ba8793da7c0f4e1d5ae2badf6ca2c461c1d4f906e63f05461"
+    },
+    {
+      "path": "design/identity/treatments/treatments.js",
+      "bytes": 5466,
+      "sha256": "fe92aedf8dffd2935a4cb94e860d0344f76d204f32b4fde9a65e08bfcd6de920"
+    },
+    {
+      "path": "design/identity/treatments/art.js",
+      "bytes": 5949,
+      "sha256": "fac8d74b49f8028b0a4d1a665dd3f503bded730ea3eebf5f5ff798c7e505be11"
+    },
+    {
+      "path": "design/identity/treatments/masters/clean-art.svg",
+      "bytes": 2712,
+      "sha256": "18df6e1588cd85af2d86eafd09280b75090aa4b98387bc4c8e5f671fea8effa2"
+    },
+    {
+      "path": "design/identity/treatments/exports/clean-art.svg",
+      "bytes": 2712,
+      "sha256": "18df6e1588cd85af2d86eafd09280b75090aa4b98387bc4c8e5f671fea8effa2"
+    },
+    {
+      "path": "design/identity/treatments/README.md",
+      "bytes": 7927,
+      "sha256": "78b997205d379f519c7bf4e721734df71663f754bd048ede0e03870f2caeb836"
+    },
+    {
+      "path": "test/e2e/identity_treatments.spec.ts",
+      "bytes": 16603,
+      "sha256": "de9e116d1c274385065a53dc27123424d1630c1d585175ac5b4b764c1b95f5c5"
+    },
+    {
+      "path": "design/identity/tokens.css",
+      "bytes": 1000,
+      "sha256": "4cd113b816c6ee26e80411cf7a343938e768b05db6907080bfd8b1fd19cc7c33"
+    },
+    {
+      "path": "design/identity/exports/wordmark.svg",
+      "bytes": 7438,
+      "sha256": "adf86417bd6df3d75cadd776a889402b7450d97b6a090255afd17e4e39cdd1af"
+    },
+    {
+      "path": "design/identity/exports/mascot-small.webp",
+      "bytes": 5886,
+      "sha256": "13f1200a9af54863ee1aa4a5cc2f297c243d1e93a992d3fed0c75f2af1241178"
+    },
+    {
+      "path": "design/identity/exports/culebreo-cover.webp",
+      "bytes": 57298,
+      "sha256": "82ecd0bf0cc1fc28c5c43549c10897a0709e4098b3cc8f55de44206a135a2c6c"
+    },
+    {
+      "path": "design/identity/exports/culebreo-head-focused.webp",
+      "bytes": 4592,
+      "sha256": "0259ab3ce50ee345a3e7aea54e46d55e4bca53e8618efe23381e9737308719e8"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/work/spec83/evidence/84/catalog-illustrated-1280.png",
+      "bytes": 502371,
+      "sha256": "953300d05f1bdfe51810058278119033d572a4bc41ba21dc405bc51e4d51360d"
+    },
+    {
+      "path": "docs/work/spec83/evidence/84/catalog-clean-1280.png",
+      "bytes": 252209,
+      "sha256": "e795ffcec9452269df2a4b85a1058506eabbbf84bc1c7a33eec1b8c751e39e09"
+    },
+    {
+      "path": "docs/work/spec83/evidence/84/default-illustrated-390x844.png",
+      "bytes": 240954,
+      "sha256": "b2c357868b207ef5978cfb5e6aad5f17d4446b454940bed1b779874d1d2655bb"
+    },
+    {
+      "path": "docs/work/spec83/evidence/84/default-clean-390x844.png",
+      "bytes": 164225,
+      "sha256": "81a2da27b8e0b1e1ee05c9ef78b8af5fbc0b9cb122ceb4dfca410e4d132283a5"
+    },
+    {
+      "path": "docs/work/spec83/evidence/84/art-illustrated.png",
+      "bytes": 143323,
+      "sha256": "e6774e49718059c0659a708805de820696df71a62bd225ca89b5624fa7175aae"
+    },
+    {
+      "path": "docs/work/spec83/evidence/84/art-clean.png",
+      "bytes": 136057,
+      "sha256": "ec6d1cebe1e65939b7e40dbabcb0f4244de1fd0068c21be5186b25d341fecc6f"
+    },
+    {
+      "path": "docs/work/spec83/evidence/84/illustrated-390x844.png",
+      "bytes": 265496,
+      "sha256": "3165c6997fa92515d78cc8bb6cf717b338bd60036e153a8b25e2ef8d61b778bd"
+    },
+    {
+      "path": "docs/work/spec83/evidence/84/clean-390x844.png",
+      "bytes": 190391,
+      "sha256": "e886625b9dba1c9e926206de4365bb47cc42cbc94bb5db14b3fc4600b5f8ff16"
+    }
+  ],
+  "localVerification": {
+    "browser": "156.0.8078.4",
+    "node": "v24.16.0",
+    "npm": "11.13.0",
+    "focused": {
+      "file": "test/e2e/identity_treatments.spec.ts",
+      "startTime": "2026-11-06T00:57:52.510Z",
+      "duration": 55689.272,
+      "expected": 14,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "regression": {
+      "file": "test/e2e/identity_handoff.spec.ts",
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "sourceCombinedRun": {
+        "startTime": "2026-11-06T00:52:53.490Z",
+        "duration": 78387.789,
+        "expected": 23,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    },
+    "coverage": {
+      "metric": "V8 function/block ranges, nested ranges counted separately; not line/byte coverage",
+      "covered": 110,
+      "total": 111,
+      "percent": 99.09909909909909,
+      "functionsCovered": 29,
+      "functionsTotal": 30,
+      "uncoveredObservation": "The skip-link event handler is unexecuted in this coverage-only session; the five responsive tests exercise it separately.",
+      "gaps": "Line, branch and byte coverage are unmeasured. No application, physical-device or game/performance coverage is claimed."
+    },
+    "contrast": "contrast.json",
+    "displayGeometry": "display-checks.json",
+    "directValidation": [
+      "Node syntax checks for both new JavaScript modules",
+      "Native SVG source/export byte identity and XML parsing; no embedded raster/filter",
+      "Original per-asset metadata/approval entries unchanged",
+      "New per-asset bytes and SHA256 values match files",
+      "Candidate HTML local references resolve",
+      "Scoped secret/unsafe HTML/eval/storage/fetch/worker/socket inspection: no findings",
+      "git diff --check"
+    ]
+  },
+  "notApplicable": [
+    "No separate standalone build/type/lint scripts exist; browser transpilation/runtime and syntax/direct validation use the established seam.",
+    "Unchanged Phoenix/application suites not run for this isolated design candidate."
+  ],
+  "acceptance": {
+    "local": "PASS; reviewable candidate checkpoint",
+    "independentFinalReview": "Pending coordinator review",
+    "ownerTreatmentSelection": "Pending; ticket84 stays open and downstream treatment expansion blocked",
+    "physicalTargets": "Not performed: physical SM-T725 Chrome, identified phone and actual-size/touch",
+    "artAndGamePerformance": "Not performed; later matched measurements/full-target acceptance remain separate",
+    "familyAndPackageArtworkApproval": "Pending separate later review"
+  },
+  "screenshotFixtures": {
+    "catalog-*": "Default account/name/effect, reviewer fixtures closed; full page at1280×800.",
+    "default-*": "Default account/name/effect, reviewer fixtures closed; full page at390×844.",
+    "art-*": "Normal effect, expanded96×64/48×32 proof.",
+    "illustrated-390x844.png / clean-390x844.png": "Stress: unverified, long name/copy, protected-return art and open reviewer fixtures."
+  }
+}

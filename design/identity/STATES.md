@@ -186,3 +186,9 @@ Verified settings (including the older-terms metadata fixture) reach the confirm
 Signed-out catalog practice/room dialogs offer the actual local login specimen. The unverified room dialog offers the actual unverified confirmation view. Switching contexts clears the previous action, preserving one relevant next step; signed-in/unverified practice still leads to its own scene. The direct signed-out practice gate offers login while its scene remains hidden. These fixture links never grant permission.
 
 The reviewer index connects all six journeys and account/chapita/ranking masters, proofs and lab. Conditions/lobby retain their explicit local offer/reservation steps. Real pending-settlement or pending-request semantics remain separate from implementation status; neither consultation nor navigation advances a financial outcome. See the #74 evidence for actual browser/relocation checks and retained human/target limits.
+
+## Ticket #84 — temporary treatment candidates
+
+[treatments/](treatments/) demonstrates illustrated A and actual native-vector B with matching catalog/info navigation, signed-out/unverified/confirmed fixtures, normal/Impulso/protected-return art, full long name and optional visual-anchor/head-size proof. Both preserve the same gate destinations and natural/valued-collision-food meanings. The protected state hides boost trails; selectors are reviewer fixtures, not game controls. Invalid treatment query values fall back to A. No storage, worker, game socket, account or financial operation occurs.
+
+The comparison remains **candidate pending actual owner selection**. Its [source record](treatments/README.md) and [ticket evidence](../../docs/work/spec83/issue-84.md) distinguish local checks, old per-asset approvals, new candidate artwork and inherited physical/performance gaps. This section does not accept a treatment, the expanded families or the complete design 0.2.0 package.

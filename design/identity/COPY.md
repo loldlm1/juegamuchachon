@@ -195,3 +195,14 @@ Integrated account/settings actions: **Explorar mis chapitas** opens the confirm
 | Review status | Separate ticket acceptance records | “Qué está aprobado y qué falta revisar” | Preserves exact #65/#66 approvals and records assembled design 0.1.0 acceptance, including #72 and later local compositions; art-performance and unavailable/unspecified physical-target acceptance remain pending. |
 
 Financial pending/review states are real domain meanings illustrated with synthetic data, not unfinished implementation destinations. Consultation never confirms settlement or repeats an operation. Exact reviewer paragraphs live in [review.html](review.html); current source meanings and earlier editorial evidence above remain applicable.
+
+## Ticket #84 — representative candidate copy
+
+The [treatment comparison](treatments/) adds candidate copy only; the accepted 0.1.0 inventory above retains its scope. Actual owner selection is pending.
+
+| Meaning | Candidate Spanish | Boundary |
+| --- | --- | --- |
+| Returning-player hierarchy | “Tu próxima jugada.” / “Entra a la arena. Lee el espacio. Juega con intención.” | Catalog/game choice; no instant-play or profit promise. |
+| Direct actions | “Ver salas” / “Practicar” / secondary “Ver juego” | Existing sign-in/confirmation gates and real local specimen destinations; conditions before reservation. |
+| Current effects/food | “Impulso: consume masa ganada, nunca chapitas.” / “Reaparición protegida: no hay impulso durante la protección.” / exact collision-food 12/5 | Presentation fixture, no pickups, score mutation or gameplay simulation. |
+| Reviewer status | “Pendiente de elección del propietario. Cambiar la vista no aprueba ningún tratamiento.” | UI selection never becomes owner approval. |

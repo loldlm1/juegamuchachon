@@ -1,0 +1,10 @@
+{
+  "metric": "V8 function/block ranges, nested ranges counted separately; not line/byte coverage",
+  "covered": 110,
+  "total": 111,
+  "percent": 99.09909909909909,
+  "functionsCovered": 29,
+  "functionsTotal": 30,
+  "uncoveredObservation": "The skip-link event handler is unexecuted in this coverage-only session; the five responsive tests exercise it separately.",
+  "gaps": "Line, branch and byte coverage are unmeasured. No application, physical-device or game/performance coverage is claimed."
+}
