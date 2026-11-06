@@ -1,0 +1,20 @@
+## Parent
+
+[Specification #97 — Complete backend support for design 0.2.0 and refine Culebreo gameplay](https://github.com/loldlm1/juegamuchachon/issues/97). Primary stories: 103, 110, 157–160.
+
+## What to build
+
+A reviewer can play and compare the combined local Culebreo candidate, see why its final Impulso/turning values were selected, and verify the new release through offer/admission, competition/Práctica, finite result and exact persisted recovery/settlement. Existing waiting/running conditions and historical receipts remain interpretable under their original rules.
+
+Combine the three independently evidenced gameplay slices without silently rewriting saved experimental contracts. Choose the final immutable game release/profile from actual changes, and prepare its compatibility relationship to the combined platform 0.2.0 target and independent design version. This prepares a release; it does not publish or deploy one.
+
+## Acceptance criteria
+
+- [ ] #104's 500 ms first-cost experiment, #105's coiling behavior and #106's encounter/control evidence are combined and compared against #98's matched baseline/workloads and explicit budgets.
+- [ ] Actual playtests assess score drain, tactical chase/escape, leader advantage, ordinary/boosted coiling, contact and runtime/body/food costs. Document final selected values, alternatives and results; do not present the first candidate as inherently optimal.
+- [ ] The combined candidate meets recorded local quality budgets. An unresolved required budget failure remains a local acceptance blocker; accurately reported limitations are not automatically a pass or permission to weaken budgets.
+- [ ] New local offers use the selected immutable release/rules while existing waiting/running offers keep saved mechanics and amounts. Historical readers/receipts retain their interpretation; no old game version is renumbered or mutated.
+- [ ] Persisted journeys prove compatibility, incompatible-runtime refusal, ordinary admission draining and preserved settings. Saved valid results settle exactly once; unfinished interruptions refund the full Entrada without house fee or a fabricated result.
+- [ ] Competitive and browser-local Práctica agree on the combined mechanics, and actual finite outcomes/financial invariants are exercised through existing highest seams. Accelerated clocks and historical target measurements retain their true meanings.
+- [ ] Representative actual-runtime workload evidence covers changed costs within supported limits, with actual duration/inputs/scoring/contact/Impulso, environment and failures recorded. It does not claim an unmeasured capacity increase or physical acceptance.
+- [ ] Deliver a working combined game contract, baseline/candidate evidence, final tuning/release identities and compatibility/recovery examples for #109. Record actual RED/GREEN, applicable security/build/test checks and measured coverage/gaps; keep staging, external release publication and final physical acceptance deferred.

@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "verified_at": "2026-11-06T13:26:26.195660+00:00",
+  "auditor": "independent Codex publication_audit agent",
+  "repository": "loldlm1/juegamuchachon",
+  "method": "Read-only batched GitHub GraphQL titles/bodies/labels/state/native parent/subIssues/blockedBy/reciprocal blocking readback; exact comparison against independently preserved approved draft identities.",
+  "body_transformation": "Only omit the textual Blocked by section on native-blocked children (retain final newline) and replace local T01–T12 references with mapped #98–#109.",
+  "parent": {
+    "before": {
+      "number": 97,
+      "title": "Complete backend support for design 0.2.0 and refine Culebreo gameplay",
+      "body_sha256": "e589673c782f59b8156e99fe6c0ef4b1fe29c07fd908f49e68d0373a4079c2f6",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "comments_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "comment_count": 0
+    },
+    "actual": {
+      "number": 97,
+      "title": "Complete backend support for design 0.2.0 and refine Culebreo gameplay",
+      "body_sha256": "e589673c782f59b8156e99fe6c0ef4b1fe29c07fd908f49e68d0373a4079c2f6",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "comments_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "comment_count": 0
+    },
+    "native_children": [
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "checks": {
+      "matches_parent_before_exactly": true,
+      "body_exactly_matches_independently_preserved_approved_text": true,
+      "parent_hash_matches_independently_preserved_source": true,
+      "parent_mirror_hash_matches": true,
+      "native_children_exact": true,
+      "pagination_complete": true
+    },
+    "body_hash_provenance": "Actual full GitHub body was byte-for-byte equal to the independently preserved and previously SHA-256-checked approved source."
+  },
+  "tickets": [
+    {
+      "id": "T01",
+      "number": 98,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/98",
+      "title": "Measure current Culebreo and establish local quality budgets",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "approved_draft_sha256": "3c545ff65438caf0c694a7374a8a1cae2f066a54d1958eaa481b754ef0a32784",
+      "expected_body_sha256": "3c545ff65438caf0c694a7374a8a1cae2f066a54d1958eaa481b754ef0a32784",
+      "actual_body_sha256": "3c545ff65438caf0c694a7374a8a1cae2f066a54d1958eaa481b754ef0a32784",
+      "parent": 97,
+      "blocked_by": [],
+      "blocking": [
+        104,
+        105,
+        106
+      ],
+      "checks": {
+        "approved_draft_hash": true,
+        "exact_approved_title": true,
+        "only_authorized_body_transformation": true,
+        "published_file_exact": true,
+        "published_hash_exact": true,
+        "open": true,
+        "ready_for_agent_only": true,
+        "native_parent_97": true,
+        "blocked_by_exact": true,
+        "blocking_exact": true,
+        "dependencies_same_repository": true,
+        "pagination_complete": true
+      }
+    },
+    {
+      "id": "T02",
+      "number": 99,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/99",
+      "title": "Show the admitted named waiting roster",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "approved_draft_sha256": "ca56e03e28d44f3affec9aaf1ea7fcb86f90c679d269f75562a8d09b85467e68",
+      "expected_body_sha256": "ca56e03e28d44f3affec9aaf1ea7fcb86f90c679d269f75562a8d09b85467e68",
+      "actual_body_sha256": "ca56e03e28d44f3affec9aaf1ea7fcb86f90c679d269f75562a8d09b85467e68",
+      "parent": 97,
+      "blocked_by": [],
+      "blocking": [
+        109
+      ],
+      "checks": {
+        "approved_draft_hash": true,
+        "exact_approved_title": true,
+        "only_authorized_body_transformation": true,
+        "published_file_exact": true,
+        "published_hash_exact": true,
+        "open": true,
+        "ready_for_agent_only": true,
+        "native_parent_97": true,
+        "blocked_by_exact": true,
+        "blocking_exact": true,
+        "dependencies_same_repository": true,
+        "pagination_complete": true
+      }
+    },
+    {
+      "id": "T03",
+      "number": 100,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/100",
+      "title": "Deliver the coherent weekly Culebreo ranking",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "approved_draft_sha256": "73354895cd15f932ca3e8eac5606ae4666051ff7dd8993b9fa1f74cd22ae2a90",
+      "expected_body_sha256": "73354895cd15f932ca3e8eac5606ae4666051ff7dd8993b9fa1f74cd22ae2a90",
+      "actual_body_sha256": "73354895cd15f932ca3e8eac5606ae4666051ff7dd8993b9fa1f74cd22ae2a90",
+      "parent": 97,
+      "blocked_by": [],
+      "blocking": [
+        101
+      ],
+      "checks": {
+        "approved_draft_hash": true,
+        "exact_approved_title": true,
+        "only_authorized_body_transformation": true,
+        "published_file_exact": true,
+        "published_hash_exact": true,
+        "open": true,
+        "ready_for_agent_only": true,
+        "native_parent_97": true,
+        "blocked_by_exact": true,
+        "blocking_exact": true,
+        "dependencies_same_repository": true,
+        "pagination_complete": true
+      }
+    },
+    {
+      "id": "T04",
+      "number": 101,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/101",
+      "title": "Add daily and Histórico Culebreo rankings",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "approved_draft_sha256": "5b0152d5bcb740daa133d83c9678a3edc03c917c673c97c911863dfe99703f2d",
+      "expected_body_sha256": "579e7fb87da4a57ebef1d071cd6fe9514b1a8218e44860cae58b8bc828e94554",
+      "actual_body_sha256": "579e7fb87da4a57ebef1d071cd6fe9514b1a8218e44860cae58b8bc828e94554",
+      "parent": 97,
+      "blocked_by": [
+        100
+      ],
+      "blocking": [
+        109
+      ],
+      "checks": {
+        "approved_draft_hash": true,
+        "exact_approved_title": true,
+        "only_authorized_body_transformation": true,
+        "published_file_exact": true,
+        "published_hash_exact": true,
+        "open": true,
+        "ready_for_agent_only": true,
+        "native_parent_97": true,
+        "blocked_by_exact": true,
+        "blocking_exact": true,
+        "dependencies_same_repository": true,
+        "pagination_complete": true
+      }
+    },
+    {
+      "id": "T05",
+      "number": 102,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/102",
+      "title": "Browse older wallet activity without losing position",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "approved_draft_sha256": "654148482c2bd71940e03380b731a16df347a90b11cbc1fefd506dda06b625d0",
+      "expected_body_sha256": "654148482c2bd71940e03380b731a16df347a90b11cbc1fefd506dda06b625d0",
+      "actual_body_sha256": "654148482c2bd71940e03380b731a16df347a90b11cbc1fefd506dda06b625d0",
+      "parent": 97,
+      "blocked_by": [],
+      "blocking": [
+        109
+      ],
+      "checks": {
+        "approved_draft_hash": true,
+        "exact_approved_title": true,
+        "only_authorized_body_transformation": true,
+        "published_file_exact": true,
+        "published_hash_exact": true,
+        "open": true,
+        "ready_for_agent_only": true,
+        "native_parent_97": true,
+        "blocked_by_exact": true,
+        "blocking_exact": true,
+        "dependencies_same_repository": true,
+        "pagination_complete": true
+      }
+    },
+    {
+      "id": "T06",
+      "number": 103,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/103",
+      "title": "Show participant-only match financial standings",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "approved_draft_sha256": "8a42e5aa43d06c83b1ef2b841e904af7549c4c12a7452772b0c6729ec75d3bb8",
+      "expected_body_sha256": "8a42e5aa43d06c83b1ef2b841e904af7549c4c12a7452772b0c6729ec75d3bb8",
+      "actual_body_sha256": "8a42e5aa43d06c83b1ef2b841e904af7549c4c12a7452772b0c6729ec75d3bb8",
+      "parent": 97,
+      "blocked_by": [],
+      "blocking": [
+        109
+      ],
+      "checks": {
+        "approved_draft_hash": true,
+        "exact_approved_title": true,
+        "only_authorized_body_transformation": true,
+        "published_file_exact": true,
+        "published_hash_exact": true,
+        "open": true,
+        "ready_for_agent_only": true,
+        "native_parent_97": true,
+        "blocked_by_exact": true,
+        "blocking_exact": true,
+        "dependencies_same_repository": true,
+        "pagination_complete": true
+      }
+    },
+    {
+      "id": "T07",
+      "number": 104,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/104",
+      "title": "Exercise precise own Impulso availability and the 500 ms candidate",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "approved_draft_sha256": "9a73b160819cb341586d36887f35ef1f926dc22578eeddc6db5a4550f74611d9",
+      "expected_body_sha256": "25f7c7f7e78176b2378f9620ec582b1371ead5291c6817d56b7ccdb619776ae3",
+      "actual_body_sha256": "25f7c7f7e78176b2378f9620ec582b1371ead5291c6817d56b7ccdb619776ae3",
+      "parent": 97,
+      "blocked_by": [
+        98
+      ],
+      "blocking": [
+        107
+      ],
+      "checks": {
+        "approved_draft_hash": true,
+        "exact_approved_title": true,
+        "only_authorized_body_transformation": true,
+        "published_file_exact": true,
+        "published_hash_exact": true,
+        "open": true,
+        "ready_for_agent_only": true,
+        "native_parent_97": true,
+        "blocked_by_exact": true,
+        "blocking_exact": true,
+        "dependencies_same_repository": true,
+        "pagination_complete": true
+      }
+    },
+    {
+      "id": "T08",
+      "number": 105,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/105",
+      "title": "Support controlled sustained Enroscamiento",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "approved_draft_sha256": "49da837526428e8492524dd21939d6412979af00c27a79704e4096480e9f5dad",
+      "expected_body_sha256": "7f2ea72f0dfb78cd4545d5f8dbafc5fafdda216715ecec01c45cec1568f9eb56",
+      "actual_body_sha256": "7f2ea72f0dfb78cd4545d5f8dbafc5fafdda216715ecec01c45cec1568f9eb56",
+      "parent": 97,
+      "blocked_by": [
+        98
+      ],
+      "blocking": [
+        107
+      ],
+      "checks": {
+        "approved_draft_hash": true,
+        "exact_approved_title": true,
+        "only_authorized_body_transformation": true,
+        "published_file_exact": true,
+        "published_hash_exact": true,
+        "open": true,
+        "ready_for_agent_only": true,
+        "native_parent_97": true,
+        "blocked_by_exact": true,
+        "blocking_exact": true,
+        "dependencies_same_repository": true,
+        "pagination_complete": true
+      }
+    },
+    {
+      "id": "T09",
+      "number": 106,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/106",
+      "title": "Make actual movement and contact feedback responsive and understandable",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "approved_draft_sha256": "876aedc10330f841a954b1e54c837d828196eec53a3c6bb46895041fb2eabe39",
+      "expected_body_sha256": "7975732133ff1c04a0f9841f6e5b5262402ef9a9bffc73e611064fba479197cf",
+      "actual_body_sha256": "7975732133ff1c04a0f9841f6e5b5262402ef9a9bffc73e611064fba479197cf",
+      "parent": 97,
+      "blocked_by": [
+        98
+      ],
+      "blocking": [
+        107
+      ],
+      "checks": {
+        "approved_draft_hash": true,
+        "exact_approved_title": true,
+        "only_authorized_body_transformation": true,
+        "published_file_exact": true,
+        "published_hash_exact": true,
+        "open": true,
+        "ready_for_agent_only": true,
+        "native_parent_97": true,
+        "blocked_by_exact": true,
+        "blocking_exact": true,
+        "dependencies_same_repository": true,
+        "pagination_complete": true
+      }
+    },
+    {
+      "id": "T10",
+      "number": 107,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/107",
+      "title": "Select the measured game rules and prove local compatibility",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "approved_draft_sha256": "c5364beb405a2609382bf28a0af43f6f2fd401d087a9c90fc5db37770afb0d84",
+      "expected_body_sha256": "0da93ea934ec306986ed924d573d7592a618901bb82f74ae2b1d02b0631c7497",
+      "actual_body_sha256": "0da93ea934ec306986ed924d573d7592a618901bb82f74ae2b1d02b0631c7497",
+      "parent": 97,
+      "blocked_by": [
+        104,
+        105,
+        106
+      ],
+      "blocking": [
+        109
+      ],
+      "checks": {
+        "approved_draft_hash": true,
+        "exact_approved_title": true,
+        "only_authorized_body_transformation": true,
+        "published_file_exact": true,
+        "published_hash_exact": true,
+        "open": true,
+        "ready_for_agent_only": true,
+        "native_parent_97": true,
+        "blocked_by_exact": true,
+        "blocking_exact": true,
+        "dependencies_same_repository": true,
+        "pagination_complete": true
+      }
+    },
+    {
+      "id": "T11",
+      "number": 108,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/108",
+      "title": "Preserve current-product access and operation journeys",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "approved_draft_sha256": "8d7a7d0daeed52c32ccf87d9a3dfc2bbd4946103043a15f8e8c21f1932f85f7c",
+      "expected_body_sha256": "2d8a9ad20e2087403e7c84c9f047f070b0644679f65c579ebddd11a8a7eeda30",
+      "actual_body_sha256": "2d8a9ad20e2087403e7c84c9f047f070b0644679f65c579ebddd11a8a7eeda30",
+      "parent": 97,
+      "blocked_by": [],
+      "blocking": [
+        109
+      ],
+      "checks": {
+        "approved_draft_hash": true,
+        "exact_approved_title": true,
+        "only_authorized_body_transformation": true,
+        "published_file_exact": true,
+        "published_hash_exact": true,
+        "open": true,
+        "ready_for_agent_only": true,
+        "native_parent_97": true,
+        "blocked_by_exact": true,
+        "blocking_exact": true,
+        "dependencies_same_repository": true,
+        "pagination_complete": true
+      }
+    },
+    {
+      "id": "T12",
+      "number": 109,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/109",
+      "title": "Verify the integrated product and deliver the working frontend handoff",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "approved_draft_sha256": "7ee540bdeec2f96bf48742fcd6539d180cc5f9e1d4b5a86a1c12c5a9e58421f8",
+      "expected_body_sha256": "3cc903b6330dc3e3d743cd8c472797f760f4ea7d58b424978801f0a8498a8c9c",
+      "actual_body_sha256": "3cc903b6330dc3e3d743cd8c472797f760f4ea7d58b424978801f0a8498a8c9c",
+      "parent": 97,
+      "blocked_by": [
+        99,
+        101,
+        102,
+        103,
+        107,
+        108
+      ],
+      "blocking": [],
+      "checks": {
+        "approved_draft_hash": true,
+        "exact_approved_title": true,
+        "only_authorized_body_transformation": true,
+        "published_file_exact": true,
+        "published_hash_exact": true,
+        "open": true,
+        "ready_for_agent_only": true,
+        "native_parent_97": true,
+        "blocked_by_exact": true,
+        "blocking_exact": true,
+        "dependencies_same_repository": true,
+        "pagination_complete": true
+      }
+    }
+  ],
+  "summary": {
+    "ticket_count": 12,
+    "native_child_count": 12,
+    "native_blocking_edge_count": 13,
+    "startable_frontier": [
+      98,
+      99,
+      100,
+      102,
+      103,
+      108
+    ],
+    "redundant_edges": [],
+    "checks": {
+      "twelve_tickets": true,
+      "thirteen_edges": true,
+      "no_redundant_edges": true,
+      "frontier_exact": true
+    }
+  },
+  "local_document_audit": {
+    "result": "pass before publication",
+    "approved_body_hashes": 12,
+    "unique_primary_stories": 170,
+    "capability_dispositions": 30,
+    "DAG_nodes": 12,
+    "nonredundant_edges": 13,
+    "initial_frontier": [
+      "T01",
+      "T02",
+      "T03",
+      "T05",
+      "T06",
+      "T11"
+    ]
+  },
+  "findings": [],
+  "scope": "Only this evidence file written by the auditor; no tracker mutations, application changes/tests, deployments or target operations."
+}
