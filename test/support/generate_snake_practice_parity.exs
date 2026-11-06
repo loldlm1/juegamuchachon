@@ -1,11 +1,17 @@
 # Regenerate supplementary numerical frames from the accepted Elixir implementation.
 # Run locally with: bin/mix-local run --no-start test/support/generate_snake_practice_parity.exs
 # These internal state fixtures are never loaded by a player request or release.
-alias Juegamuchachon.Games.{Snake, SnakeConfiguredProfile, SnakeSteeringProfile}
+alias Juegamuchachon.Games.{
+  Snake,
+  SnakeConfiguredProfile,
+  SnakeSteeringProfile,
+  SnakeImpulsoProfile
+}
 
 for {profile, path, steering?} <- [
       {SnakeConfiguredProfile, "test/support/snake_practice_parity.json", false},
-      {SnakeSteeringProfile, "test/support/snake_steering_practice_parity.json", true}
+      {SnakeSteeringProfile, "test/support/snake_steering_practice_parity.json", true},
+      {SnakeImpulsoProfile, "test/support/snake_impulso_practice_parity.json", true}
     ] do
   {:ok, q} = profile.quote()
   {:ok, c} = profile.freeze(q)
@@ -59,7 +65,7 @@ for {profile, path, steering?} <- [
       {frames, _} =
         Enum.map_reduce(1..10, state, fn i, s ->
           s = Snake.tick(s, (tick + i) * 50)
-          {Snake.snapshot(s), s}
+          {Map.merge(Snake.snapshot(s), Snake.own_impulso(s, 1)), s}
         end)
 
       patches =

@@ -91,9 +91,9 @@ test('current 0.2 desktop, portrait and landscape fill the real playing viewport
       await p.locator('#snake-boost-position').selectOption('upper');
       await p.locator('#practice-start').click();
       await expect(p.locator('#snake-practice')).toHaveAttribute('data-status', 'running');
-      await expect(p.locator('#snake-practice')).toHaveAttribute('data-game-release', '0.2.0');
+      await expect(p.locator('#snake-practice')).toHaveAttribute('data-game-release', '0.3.0');
       const profile = await p.locator('#snake-practice').evaluate(element => JSON.parse((element as HTMLElement).dataset.profile!));
-      expect(profile.rules_version).toBe('snake-configured-steering-rules-v1');
+      expect(profile.rules_version).toBe('snake-configured-impulso-rules-v1');
       await fullView(p, '#practice-canvas');
       await expect(p.locator('#snake-performance')).toHaveText(/\d+ FPS · Local/);
       await expect(p.locator('#snake-game-menu')).not.toHaveAttribute('open', '');
@@ -110,8 +110,8 @@ test('current 0.2 desktop, portrait and landscape fill the real playing viewport
     await page.goto(href); await phone.goto(href);
     for (const p of [page, phone]) {
       await expect(p.locator('#authoritative-game')).toHaveAttribute('data-status', 'running');
-      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-release', '0.2.0');
-      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-adapter', 'snake-configured-steering-v1');
+      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-release', '0.3.0');
+      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-adapter', 'snake-configured-impulso-v1');
       await expect(p.locator('#snake-performance')).toHaveText(/\d+ FPS · \d+ ms/);
       await fullView(p, '#game-canvas');
     }

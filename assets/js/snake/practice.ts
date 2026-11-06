@@ -1,3 +1,4 @@
+import {impulsoText} from './impulso.ts'
 import {controls} from './controls.ts'
 import {mountSettings} from './settings.ts'
 import {draw, interpolate, remainingTime} from './render.ts'
@@ -132,7 +133,7 @@ export function mountPractice(root: HTMLElement) {
         stateText.textContent = `Masa ganada: ${player.score} puntos · Bot local: ${current.players[1].score} puntos` +
           (player.deaths ? ` · Reaparición ${player.deaths}: perdiste ${player.last_loss}; comida de colisión ${player.last_drop}` : '') +
           (player.protected_ms ? ` · Protección: ${(player.protected_ms / 1000).toFixed(1).replace('.', ',')} s · Puedes dirigir; sin recoger, dañar ni bloquear` : '') +
-          (player.boosting ? ' · Impulso activo: gasta masa ganada' : ' · Impulso detenido')
+          impulsoText(current, player)
       }
       worker.onerror = event => {event.preventDefault(); fail()}
       worker.onmessageerror = () => fail()

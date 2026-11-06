@@ -21,7 +21,7 @@ defmodule JuegamuchachonWeb.PracticeHTML do
           height="880"
           data-viewport="immersive"
           data-camera-mode="own"
-          data-camera-span={if @profile["game_release"] == "0.2.0", do: "520", else: "880"}
+          data-camera-span={if @profile["camera"] == "own-follow-520", do: "520", else: "880"}
           aria-label="Arena de práctica con tu serpiente, un bot y comida"
           aria-describedby="snake-controls-help practice-state"
         />

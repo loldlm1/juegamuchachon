@@ -29,7 +29,7 @@ export function parsePractice(data: unknown, run: string, profile: {
       state: null
     } : null
     if (m.type === 'view_state') {
-      const state = parseRunning(m.state, ['1', '2'])
+      const state = parseRunning(m.state, ['1', '2'], '1')
       return state && state.duration_ms === profile.duration_ms && state.rules_version === profile.rules_version && state.elapsed_ms >= previous ? {
         type: 'view_state',
         state

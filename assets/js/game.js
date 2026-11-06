@@ -5,7 +5,7 @@ import {mountSnake} from './snake/index.ts'
 function mountGame() {
   const root = document.getElementById('authoritative-game')
   if (!root || root.gameCleanup) return
-  if (['snake-preview-v1', 'snake-adaptive-boost-v1', 'snake-configured-v1', 'snake-configured-comeback-v1', 'snake-configured-contact-v1', 'snake-configured-steering-v1', 'snake-comeback-v1', 'snake-contact-v1'].includes(root.dataset.gameAdapter)) {mountSnake(root, Socket); return}
+  if (['snake-preview-v1', 'snake-adaptive-boost-v1', 'snake-configured-v1', 'snake-configured-comeback-v1', 'snake-configured-contact-v1', 'snake-configured-steering-v1', 'snake-configured-impulso-v1', 'snake-comeback-v1', 'snake-contact-v1'].includes(root.dataset.gameAdapter)) {mountSnake(root, Socket); return}
   const csrf = document.querySelector('meta[name="csrf-token"]')?.content
   const match = root.dataset.matchId
   const user = root.dataset.userId

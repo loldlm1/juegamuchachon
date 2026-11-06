@@ -2,10 +2,10 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {controls, normalizeAngle} from './controls.ts'
 
-for (const direction of [-1, 1]) test(`grown0.2 keyboard steering stays in held direction ${direction} and clears the queued lead on release`, () => {
+for (const release of ['0.2.0', '0.3.0']) for (const direction of [-1, 1]) test(`grown${release} keyboard steering stays in held direction ${direction} and clears the queued lead on release`, () => {
   class Element extends EventTarget {dataset: Record<string, string> = {}; closest() {return null}}
   const document = new Element(), window = new Element(), canvas = new Element()
-  const root = {dataset: {gameRelease: '0.2.0'}, querySelectorAll: () => []}
+  const root = {dataset: {gameRelease: release}, querySelectorAll: () => []}
   const keys = ['document', 'window', 'HTMLElement'], originals = keys.map(key => Object.getOwnPropertyDescriptor(globalThis, key))
   Object.assign(globalThis, {document, window, HTMLElement: Element})
   const head: any = {x: 0, y: 0, angle: direction * 2.9}, sent: number[] = []

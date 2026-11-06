@@ -1,3 +1,4 @@
+import {impulsoText} from './impulso.ts'
 import {controls} from './controls.ts'
 import {draw, interpolate, remainingTime} from './render.ts'
 import {createTransport} from './transport.ts'
@@ -36,6 +37,7 @@ export function mountSnake(root: Root, Socket: any) {
     connection(value) {
       steering.reset(); hud.reset()
       active = false; disable(true); root.dataset.status = value
+      stateText.textContent = 'Impulso sin confirmar. Espera la reconexión para conocer tu disponibilidad.'
       status.textContent = value === 'denied' ? 'Acceso no disponible. Confirma tu sesión y tu participación.' : 'Conexión interrumpida. Recuperando tu partida…'
     },
     running(state) {
@@ -45,7 +47,7 @@ export function mountSnake(root: Root, Socket: any) {
       status.textContent = 'Partida en curso. Conectado al servidor.'; time.textContent = remainingTime(state.elapsed_ms, state.duration_ms)
       const own = state.players.find(player => String(player.user_id) === userId)!
       if (score) score.textContent = `Masa ganada: ${own.score} puntos`
-      stateText.textContent = `${name(own.user_id)} · Masa ganada: ${own.score} puntos · Jugadores: ${state.players.length}${own.deaths ? ` · Reaparición ${own.deaths}: perdiste ${own.last_loss} puntos; comida de colisión ${own.last_drop}` : ''}${own.protected_ms ? ` · Protección: ${(own.protected_ms / 1000).toFixed(1).replace('.', ',')} s · Puedes dirigir; sin recoger, dañar ni bloquear` : ''}${state.boost_enabled ? own.boosting ? ' · Impulso activo: gasta masa ganada' : ' · Impulso detenido' : ''}`
+      stateText.textContent = `${name(own.user_id)} · Masa ganada: ${own.score} puntos · Jugadores: ${state.players.length}${own.deaths ? ` · Reaparición ${own.deaths}: perdiste ${own.last_loss} puntos; comida de colisión ${own.last_drop}` : ''}${own.protected_ms ? ` · Protección: ${(own.protected_ms / 1000).toFixed(1).replace('.', ',')} s · Puedes dirigir; sin recoger, dañar ni bloquear` : ''}${impulsoText(state, own)}`
       roster.replaceChildren(...state.players.map(player => {
         const row = document.createElement('li')
         row.textContent = `${name(player.user_id)}: ${player.score} puntos${String(player.user_id) === userId ? ' (tú)' : ''}`

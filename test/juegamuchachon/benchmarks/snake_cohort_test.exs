@@ -24,6 +24,17 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
       end)
     end)
 
+    # This suite replays the immutable original-source baseline reader, not the new candidate launcher.
+    {:ok, _} =
+      Repo.transact(fn ->
+        gate = Rooms.lock_gate!()
+        settings = Rooms.GameSettings.ensure!("snake-primitive", gate)
+
+        settings
+        |> Ecto.Changeset.change(rules_version: "snake-configured-steering-rules-v1")
+        |> Repo.update()
+      end)
+
     :ok
   end
 
@@ -38,6 +49,19 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
       user = Accounts.get_user_by_email_and_password(actor.email, actor.password)
       assert user.role == :player and Accounts.User.email_verified?(user)
     end
+  end
+
+  test "original-source baseline operator fails closed against the newly selected candidate policy" do
+    settings = Repo.get!(Rooms.GameSettings, "snake-primitive")
+
+    settings
+    |> Ecto.Changeset.change(rules_version: "snake-configured-impulso-rules-v1")
+    |> Repo.update!()
+
+    users = Repo.aggregate(Accounts.User, :count)
+    assert {:error, :policy_mismatch} = Operator.prepare(Ecto.UUID.generate(), "snake12")
+    assert Repo.aggregate(Accounts.User, :count) == users
+    assert Repo.aggregate(Rooms.Room, :count) == 0
   end
 
   test "saved contact0.1 reader preserves exact legacy contract while rejecting a current-profile mismatch" do
@@ -109,7 +133,8 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
   test "saved real N12 outcome verifies exact ledger, owner amounts and original identities; altered award is rejected" do
     alias Juegamuchachon.{GameRuntime, Games, Settlements}
     {:ok, m} = Operator.prepare(Ecto.UUID.generate(), "snake12")
-    {:ok, room} = Rooms.open_game_room("snake-primitive")
+    {:ok, quote} = Juegamuchachon.Games.SnakeSteeringProfile.quote()
+    {:ok, room} = Repo.insert(struct(Rooms.Room, quote))
 
     identities =
       for actor <- m.actors do
@@ -228,7 +253,8 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
     import Juegamuchachon.AccountsFixtures
     alias Juegamuchachon.Wallets
     {:ok, m} = Operator.prepare(Ecto.UUID.generate(), "snake12")
-    {:ok, room} = Rooms.open_game_room("snake-primitive")
+    {:ok, quote} = Juegamuchachon.Games.SnakeSteeringProfile.quote()
+    {:ok, room} = Repo.insert(struct(Rooms.Room, quote))
     foreign = user_fixture()
 
     {:ok, _} =
