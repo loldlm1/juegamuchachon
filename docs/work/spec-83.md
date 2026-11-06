@@ -32,7 +32,7 @@
 
 ## Actual #84 review checkpoint
 
-- Local [comparison](http://127.0.0.1:4174/treatments/): [A · Ilustración viva](http://127.0.0.1:4174/treatments/?treatment=illustrated), [B · Formas claras](http://127.0.0.1:4174/treatments/?treatment=clean). Root4174 serves the maintained bundle; the worker4184 preview is preserved.
+- Current local [selected A seed](http://127.0.0.1:4174/treatments/). The [original two-candidate source](https://github.com/loldlm1/juegamuchachon/tree/803aebe0fe77572f950604b8a9a08fa4c522576e/design/identity/treatments) and captures below preserve the actual comparison; rejected B is no longer a current local choice. Root4174 serves the maintained bundle; the historical worker4184 preview is temporarily preserved.
 - Committed [A desktop](spec83/evidence/84/catalog-illustrated-1280.png) / [B desktop](spec83/evidence/84/catalog-clean-1280.png), [A portrait](spec83/evidence/84/default-illustrated-390x844.png) / [B portrait](spec83/evidence/84/default-clean-390x844.png), plus [A arena/size proof](spec83/evidence/84/art-illustrated.png) / [B arena/size proof](spec83/evidence/84/art-clean.png). Both retain the brand/palette/font and actual game meaning; the body/character materials differ.
 - Existing approved raster bytes are reused by A; B and new body/food/effect treatments are genuine native vectors. No hosted generation, paid API fallback, service/model install or dependency change was needed.
 - The owner subsequently selected A at presented PR head7f1cc5b/source803aebe, supplied the [seam/glow feedback](spec83/owner-direction.md), and delegated subsequent recommended design choices. Historical two-candidate captures retain their original review status; current selection is separate evidence, not a rewrite of the earlier packet.
