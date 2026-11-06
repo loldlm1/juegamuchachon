@@ -196,13 +196,14 @@ Integrated account/settings actions: **Explorar mis chapitas** opens the confirm
 
 Financial pending/review states are real domain meanings illustrated with synthetic data, not unfinished implementation destinations. Consultation never confirms settlement or repeats an operation. Exact reviewer paragraphs live in [review.html](review.html); current source meanings and earlier editorial evidence above remain applicable.
 
-## Ticket #84 — representative candidate copy
+## Ticket #84 — selected seed copy
 
-The [treatment comparison](treatments/) adds candidate copy only; the accepted 0.1.0 inventory above retains its scope. Actual owner selection is pending.
+The [selected A seed](treatments/) supplies the current 0.2.0 catalog copy. The owner chose Ilustración viva at PR #96/head `7f1cc5b` (source `803aebe`); see [selection evidence](../../docs/work/spec83/selection-84.md). The accepted 0.1.0 inventory above retains its scope.
 
-| Meaning | Candidate Spanish | Boundary |
+| Meaning | Selected Spanish | Boundary |
 | --- | --- | --- |
 | Returning-player hierarchy | “Tu próxima jugada.” / “Entra a la arena. Lee el espacio. Juega con intención.” | Catalog/game choice; no instant-play or profit promise. |
 | Direct actions | “Ver salas” / “Practicar” / secondary “Ver juego” | Existing sign-in/confirmation gates and real local specimen destinations; conditions before reservation. |
 | Current effects/food | “Impulso: consume masa ganada, nunca chapitas.” / “Reaparición protegida: no hay impulso durante la protección.” / exact collision-food 12/5 | Presentation fixture, no pickups, score mutation or gameplay simulation. |
-| Reviewer status | “Pendiente de elección del propietario. Cambiar la vista no aprueba ningún tratamiento.” | UI selection never becomes owner approval. |
+| Reviewer status | “A · Ilustración viva elegida por el propietario.” / reviewed source identifiers / expanded work still in review | Records the actual choice; no unseen refinement or final package acceptance. |
+| Old B link | “El tratamiento B · Formas claras se retiró tras la elección del propietario. Este enlace muestra A · Ilustración viva.” | Presentation fallback only; no rejected renderer or new account permission. |

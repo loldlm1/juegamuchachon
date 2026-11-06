@@ -2,21 +2,19 @@
 <html lang="es-VE">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dos tratamientos · Juegamuchachón</title>
+  <title>Ilustración viva · Juegamuchachón</title>
   <link rel="icon" href="../exports/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="./treatments.css">
   <script type="module" src="./treatments.js"></script>
 </head>
 <body data-treatment="illustrated">
   <a class="skip" href="#main">Saltar al catálogo</a>
-  <aside class="review-bar" aria-label="Revisión de tratamientos">
-    <div class="review-top"><a href="../review.html">← Índice de revisión</a><span>DISEÑO 0.2.0 · CANDIDATOS</span></div>
-    <div class="candidate-buttons" aria-label="Tratamiento mostrado">
-      <button type="button" data-treatment="illustrated" aria-pressed="true">A · Ilustración viva</button>
-      <button type="button" data-treatment="clean" aria-pressed="false">B · Formas claras</button>
-    </div>
+  <aside class="review-bar" aria-label="Revisión de la dirección elegida">
+    <div class="review-top"><a href="../review.html">← Índice de revisión</a><span>DISEÑO 0.2.0 · DIRECCIÓN ELEGIDA</span></div>
+    <p id="selected-treatment"><strong>A · Ilustración viva</strong></p>
     <p id="candidate-copy">Ilustración expresiva, cuerpo con volumen y luz contenida.</p>
-    <p class="review-status" role="status" aria-label="Estado de revisión">Pendiente de elección del propietario. Cambiar la vista no aprueba ningún tratamiento.</p>
+    <p class="review-status" role="status" aria-label="Estado de revisión">A · Ilustración viva elegida por el propietario. Revisión 7f1cc5b; fuente 803aebe. Las mejoras y el paquete ampliado siguen en revisión.</p>
+    <p id="retired-treatment-notice" class="review-status" hidden>El tratamiento B · Formas claras se retiró tras la elección del propietario. Este enlace muestra A · Ilustración viva.</p>
     <details><summary>Revisar la muestra</summary><div class="fixtures">
       <label>Cuenta de muestra <select id="account" aria-label="Cuenta de muestra"><option value="signed-out">Sin sesión</option><option value="unverified">Correo sin confirmar</option><option value="signed-in">Correo confirmado</option></select></label>
       <label class="check"><input id="long" type="checkbox"> Texto largo</label>
@@ -40,13 +38,13 @@
     </section>
     <section id="detail" hidden aria-labelledby="detail-title"><button id="back" type="button" class="text-button">Volver a juegos</button><p class="eyebrow">CULEBREO</p><h1 id="detail-title" tabindex="-1">Una vuelta con intención</h1><p>Crece al recoger comida y evita el contacto que te hace perder masa. Un cuerpo más largo necesita más espacio para girar.</p><p>Impulso consume masa ganada. La reaparición protegida es temporal y no permite impulso mientras dura.</p><a class="secondary link-button" href="#art-sample">Ver la muestra de arena</a></section>
     <section id="art-sample" class="art-section" aria-labelledby="art-title">
-      <div class="section-heading"><div><p class="eyebrow">MISMA ESCENA · DOS TRATAMIENTOS</p><h2 id="art-title">La lectura de la arena</h2></div><span class="sample-label">Lámina fija de arte</span></div>
+      <div class="section-heading"><div><p class="eyebrow">DIRECCIÓN ELEGIDA · MUESTRA DE ARENA</p><h2 id="art-title">La lectura de la arena</h2></div><span class="sample-label">Lámina fija de arte</span></div>
       <p class="quiet">Tú y un rival de muestra. La escena sirve para revisar el dibujo; no responde como una partida.</p>
       <div class="arena-wrap"><svg id="arena" viewBox="0 0 1000 650" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tú: bandas y rombo blanco; rival 1: puntos y número. Comida natural: círculo, más 1; comida de colisión: rombo con X y valor 12." xmlns="http://www.w3.org/2000/svg"></svg><div id="owner-name">Tú · Arepita</div></div>
       <div class="effect-controls" role="group" aria-label="Efecto de muestra"><button type="button" data-effect="normal" aria-pressed="true">Sin efecto</button><button type="button" data-effect="boost" aria-pressed="false">Impulso</button><button type="button" data-effect="protected" aria-pressed="false">Reaparición protegida</button></div>
       <p id="effect-copy" role="status">Sin efecto activo. Las bandas y el rombo identifican tu cuerpo.</p>
       <dl class="legend"><div><dt>◇ Tú</dt><dd>Bandas y rombo blanco.</dd></div><div><dt>① Rival</dt><dd>Puntos y número visible.</dd></div><div><dt>● Comida natural</dt><dd>+1 de masa ganada.</dd></div><div><dt>◇ Comida de colisión</dt><dd>X y valor exacto. Es masa, no chapitas.</dd></div></dl>
-      <details class="proof"><summary>Cabeza, cuerpo y tamaños de revisión</summary><div class="head-proofs"><figure><svg class="head-large head-frame" viewBox="0 0 96 64" role="img" aria-label="Cabeza a 96 por 64"><use class="head-use" width="96" height="64"></use></svg><figcaption>96 × 64</figcaption></figure><figure class="light-proof"><svg class="head-small head-frame" viewBox="0 0 96 64" role="img" aria-label="Cabeza a 48 por 32 sobre fondo claro"><use class="head-use" width="96" height="64"></use></svg><figcaption>48 × 32 · fondo claro</figcaption></figure></div><p>Ambos dibujos conservan el mismo marco y ancla visual. El borde del arte, la luz y el anillo de protección no definen el contacto del juego. La integración debe respetar la geometría guardada.</p></details>
+      <details class="proof"><summary>Cabeza, cuerpo y tamaños de revisión</summary><div class="head-proofs"><figure><svg class="head-large head-frame" viewBox="0 0 96 64" role="img" aria-label="Cabeza a 96 por 64"><use class="head-use" width="96" height="64"></use></svg><figcaption>96 × 64</figcaption></figure><figure class="light-proof"><svg class="head-small head-frame" viewBox="0 0 96 64" role="img" aria-label="Cabeza a 48 por 32 sobre fondo claro"><use class="head-use" width="96" height="64"></use></svg><figcaption>48 × 32 · fondo claro</figcaption></figure></div><p>Las dos escalas conservan el mismo marco y ancla visual. El borde del arte, la luz y el anillo de protección no definen el contacto del juego. La integración debe respetar la geometría guardada.</p></details>
     </section>
   </main>
   <footer><span>Juegamuchachón · muestra local</span><a href="./README.md">Fuentes, estado y revisión</a></footer>

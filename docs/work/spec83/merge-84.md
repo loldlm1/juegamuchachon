@@ -1,5 +1,7 @@
 # Ticket 84 — independent candidate checkpoint review
 
+Historical checkpoint at source [`803aebe`](https://github.com/loldlm1/juegamuchachon/blob/803aebe0fe77572f950604b8a9a08fa4c522576e/design/identity/treatments/README.md). Its pending-choice statements and measurements describe that capture; current selection/retirement is recorded separately in [selection-84.md](selection-84.md). Historical source paths and packet hashes resolve against that exact committed snapshot.
+
 **Result: PASS for the reviewable candidate checkpoint; actual owner treatment selection remains pending.** This review does not complete #84 or specification #83, unlock dependent expansion, approve new artwork or establish final package/target acceptance.
 
 ## Revision and review scope
