@@ -21,22 +21,19 @@ defmodule Juegamuchachon.Games.SnakeComeback do
     previous = at - c["tick_ms"]
     radius = c["arena_radius"] - c["head_radius"]
 
-    collisions =
+    boundary =
       for {id, p} <- moved,
           not protected?(state.players[id], previous),
           p.x * p.x + p.y * p.y > radius * radius,
           into: MapSet.new(),
           do: id
 
-    collisions =
-      if c["contact_version"] do
-        MapSet.union(
-          collisions,
-          Juegamuchachon.Games.SnakeContact.collisions(state.players, moved, c, previous)
-        )
-      else
-        collisions
-      end
+    contacts =
+      if c["contact_version"],
+        do: Juegamuchachon.Games.SnakeContact.collisions(state.players, moved, c, previous),
+        else: MapSet.new()
+
+    collisions = MapSet.union(boundary, contacts)
 
     # Resolve every loss from the same authoritative moved state before food.
     {moved, state} =
@@ -57,6 +54,20 @@ defmodule Juegamuchachon.Games.SnakeComeback do
             boost: false,
             boosting: false
         }
+
+        p =
+          if c["feedback_version"] == "encounter-v1" do
+            cause =
+              case {MapSet.member?(boundary, id), MapSet.member?(contacts, id)} do
+                {true, true} -> "boundary_and_opponent"
+                {true, false} -> "boundary"
+                {false, true} -> "opponent"
+              end
+
+            %{p | last_cause: cause, last_retained: score}
+          else
+            p
+          end
 
         state =
           if drop > 0 do

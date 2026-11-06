@@ -91,17 +91,17 @@ test('current 0.2 desktop, portrait and landscape fill the real playing viewport
       await p.locator('#snake-boost-position').selectOption('upper');
       await p.locator('#practice-start').click();
       await expect(p.locator('#snake-practice')).toHaveAttribute('data-status', 'running');
-      await expect(p.locator('#snake-practice')).toHaveAttribute('data-game-release', '0.4.0');
+      await expect(p.locator('#snake-practice')).toHaveAttribute('data-game-release', '0.5.0');
       const profile = await p.locator('#snake-practice').evaluate(element => JSON.parse((element as HTMLElement).dataset.profile!));
-      expect(profile.rules_version).toBe('snake-configured-coiling-rules-v1');
+      expect(profile.rules_version).toBe('snake-configured-feedback-rules-v1');
       await fullView(p, '#practice-canvas');
-      await expect(p.locator('#snake-performance')).toHaveText(/\d+ FPS · Local/);
+      await expect(p.locator('#snake-performance')).toHaveText(/\d+ dibujos\/s · Local/);
       await expect(p.locator('#snake-game-menu')).not.toHaveAttribute('open', '');
     }
     await phone.setViewportSize({width: 844, height: 390});
     await expect.poll(async () => phone.locator('#practice-canvas').evaluate((c: HTMLCanvasElement) => c.width / c.height)).toBeGreaterThan(2);
     await fullView(phone, '#practice-canvas');
-    for (const p of [page, phone]) {await p.locator('#practice-exit').click(); await expect(p.locator('#snake-practice')).toHaveAttribute('data-status', 'disposed'); await expect(p.locator('#snake-performance')).toHaveText('— FPS · Local');}
+    for (const p of [page, phone]) {await p.locator('#practice-exit').click(); await expect(p.locator('#snake-practice')).toHaveAttribute('data-status', 'disposed'); await expect(p.locator('#snake-performance')).toHaveText('— dibujos/s · Local');}
     const output = execFileSync('bin/e2e-mix', ['run', '-e', '{:ok,r}=Juegamuchachon.Rooms.open_game_room("snake-primitive"); IO.puts("VIEWPORT_ROOM:"<>r.id)'], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
     roomId = output.match(/VIEWPORT_ROOM:([a-f0-9-]{36})/)?.[1]; if (!roomId) throw new Error('Owned room unavailable');
     await fundAndEnter(page, roomId); await fundAndEnter(phone, roomId);
@@ -110,9 +110,9 @@ test('current 0.2 desktop, portrait and landscape fill the real playing viewport
     await page.goto(href); await phone.goto(href);
     for (const p of [page, phone]) {
       await expect(p.locator('#authoritative-game')).toHaveAttribute('data-status', 'running');
-      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-release', '0.4.0');
-      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-adapter', 'snake-configured-coiling-v1');
-      await expect(p.locator('#snake-performance')).toHaveText(/\d+ FPS · \d+ ms/);
+      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-release', '0.5.0');
+      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-adapter', 'snake-configured-feedback-v1');
+      await expect(p.locator('#snake-performance')).toHaveText(/\d+ dibujos\/s · RTT \d+ ms/);
       await fullView(p, '#game-canvas');
     }
     // Keep the real heartbeat reply pending across deterministic DOM visibility
@@ -132,8 +132,8 @@ test('current 0.2 desktop, portrait and landscape fill the real playing viewport
       }
     });
     releaseProbe!();
-    await expect(page.locator('#snake-performance')).toHaveText(/\d+ FPS · — ms/);
-    await expect(page.locator('#snake-performance')).toHaveText(/\d+ FPS · \d+ ms/, {timeout: 10_000});
+    await expect(page.locator('#snake-performance')).toHaveText(/\d+ dibujos\/s · RTT — ms/);
+    await expect(page.locator('#snake-performance')).toHaveText(/\d+ dibujos\/s · RTT \d+ ms/, {timeout: 10_000});
     await phone.setViewportSize({width: 390, height: 844});
     await expect.poll(async () => phone.locator('#game-canvas').evaluate((c: HTMLCanvasElement) => c.width / c.height)).toBeLessThan(.5);
     await fullView(phone, '#game-canvas');

@@ -45,7 +45,8 @@ defmodule JuegamuchachonWeb.GameHTML do
           :if={
             @contract["rules_version"] in [
               "snake-configured-impulso-rules-v1",
-              "snake-configured-coiling-rules-v1"
+              "snake-configured-coiling-rules-v1",
+              "snake-configured-feedback-rules-v1"
             ]
           }
           id="snake-impulso"
@@ -53,13 +54,28 @@ defmodule JuegamuchachonWeb.GameHTML do
         >
           Impulso sin confirmar.
         </p>
+        <p
+          :if={@contract["feedback_version"] == "encounter-v1"}
+          id="snake-encounter"
+          aria-live="polite"
+        >
+        </p>
       </header>
       <output
         id="snake-performance"
-        class="snake-performance"
-        aria-label="Rendimiento del juego"
+        class={[
+          "snake-performance",
+          @contract["feedback_version"] == "encounter-v1" && "snake-performance-precise"
+        ]}
+        aria-label={
+          if @contract["feedback_version"] == "encounter-v1",
+            do: "Dibujos enviados por segundo y tiempo de ida y vuelta al servidor",
+            else: "Rendimiento del juego"
+        }
         aria-live="off"
-      >— FPS · — ms</output>
+      >{if @contract["feedback_version"] == "encounter-v1",
+        do: "— dibujos/s · RTT — ms",
+        else: "— FPS · — ms"}</output>
       <details id="snake-game-menu" class="snake-game-menu">
         <summary class="btn btn-sm">Menú</summary>
         <div class="snake-game-panel">

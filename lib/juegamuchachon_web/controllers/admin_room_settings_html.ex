@@ -356,6 +356,10 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
     """
   end
 
+  defp rule_label("snake-configured-feedback-rules-v1"),
+    do:
+      "Culebreo · retorno explicado · Enroscamiento controlado · Impulso 1 punto/500 ms · giro según tamaño · duración configurable"
+
   defp rule_label("snake-configured-coiling-rules-v1"),
     do:
       "Culebreo · Enroscamiento controlado · Impulso 1 punto/500 ms · giro según tamaño · duración configurable"

@@ -17,10 +17,11 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
   let preferences = validatePreferences(initial) || defaults()
   let desired: number | null = null, target: Point | null = null, disposed = false
   let keyBoost = false, mouseBoost = false, boostPointer: number | null = null, stickPointer: number | null = null
-  const boundedTurning = ['0.2.0', '0.3.0', '0.4.0'].includes(root.dataset?.gameRelease || '')
+  const boundedTurning = ['0.2.0', '0.3.0', '0.4.0', '0.5.0'].includes(root.dataset?.gameRelease || '')
   // The coiling candidate needs enough finite lead to bridge ordinary snapshot/send delay.
   // Saved earlier controls retain their exact half-radian bound.
-  const headingLead = root.dataset?.gameRelease === '0.4.0' ? 1 : .5
+  const headingLead = ['0.4.0', '0.5.0'].includes(root.dataset?.gameRelease || '') ? 1 : .5
+  const menu = root.dataset?.gameRelease === '0.5.0' ? root.querySelector?.<HTMLDetailsElement>('#snake-game-menu') : null
   const keys = new Set<string>(), nativeBoostKeys = new Set<string>(), listeners: (() => void)[] = []
   const boost = root.querySelector?.<HTMLButtonElement>('#snake-boost')
   const joystick = root.querySelector?.<HTMLButtonElement>('#snake-joystick')
@@ -115,9 +116,10 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
       if (Object.hasOwn(angles, event.key)) {event.preventDefault(); event.stopPropagation(); target = null; desired = angles[event.key]; emit()}
     }) as EventListener)
   }
+  if (menu) listen(menu, 'toggle', reset)
   listen(document, 'keydown', ((event: KeyboardEvent) => {
     const binding = code(event)
-    if (editable(event) || nativeActivation(event) || event.altKey || event.ctrlKey || event.metaKey || ![preferences.left, preferences.right, preferences.boost].includes(binding)) return
+    if (menu?.open || editable(event) || nativeActivation(event) || event.altKey || event.ctrlKey || event.metaKey || ![preferences.left, preferences.right, preferences.boost].includes(binding)) return
     event.preventDefault()
     if (binding === preferences.boost) {if (!event.repeat) {keyBoost = true; emit()}}
     else {target = null; keys.add(binding)}
