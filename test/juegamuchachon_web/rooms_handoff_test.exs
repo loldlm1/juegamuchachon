@@ -97,7 +97,9 @@ defmodule JuegamuchachonWeb.RoomsHandoffTest do
     preview = room_view(conn, room)
     p = reserve(conn, room)
     _ = render(preview)
-    assert has_element?(preview, "#room-ready[disabled]")
+    # Its original outside scope cannot inherit the new admission's named view.
+    refute has_element?(preview, "#room-ready")
+    refute has_element?(preview, "#room-roster")
     assert connection_count(p) == 0
     refute Repo.get!(Participation, p.id).connected_once
     GenServer.stop(preview.pid, :normal)

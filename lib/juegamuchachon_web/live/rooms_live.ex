@@ -27,7 +27,8 @@ defmodule JuegamuchachonWeb.RoomsLive do
      |> assign(:operation_id, Ecto.UUID.generate())
      |> assign(:clock_ticks, 0)
      |> assign(:room_connected, false)
-     |> load()}
+     |> assign(:room_read_state, :loading)
+     |> load(true)}
   end
 
   def handle_info(:rooms_updated, socket), do: {:noreply, load(socket)}
@@ -45,7 +46,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
             redirect_for_account(socket)
 
           _ ->
-            clear_connection(socket) |> load()
+            clear_connection(socket) |> load(true)
         end
       else
         socket
@@ -53,6 +54,13 @@ defmodule JuegamuchachonWeb.RoomsLive do
 
     Process.send_after(self(), :room_clock, 1000)
     {:noreply, socket |> assign(:clock_ticks, ticks) |> update_clock()}
+  end
+
+  def handle_event("refresh_roster", params, socket)
+      when params == %{} or params == %{"value" => ""} do
+    if Juegamuchachon.RateLimit.allow?({:room_read, socket.assigns.current_scope.user.id}, 60),
+      do: {:noreply, load(socket)},
+      else: {:noreply, put_flash(socket, :error, "Demasiados intentos. Intenta más tarde.")}
   end
 
   def handle_event("ready", params, socket) do
@@ -106,10 +114,18 @@ defmodule JuegamuchachonWeb.RoomsLive do
     |> assign(:room_connected, false)
   end
 
-  defp load(socket) do
+  defp load(socket, connect? \\ false) do
     result =
       if socket.assigns.room_id,
-        do: Rooms.quote(socket.assigns.current_scope, socket.assigns.room_id),
+        do:
+          Rooms.snapshot(
+            socket.private.room_session_token,
+            socket.assigns.room_id,
+            if(socket.private.room_mount_participation_id == :unloaded,
+              do: :any,
+              else: socket.private.room_mount_participation_id
+            )
+          ),
         else: Rooms.lobby(socket.assigns.current_scope)
 
     case result do
@@ -144,10 +160,27 @@ defmodule JuegamuchachonWeb.RoomsLive do
 
         socket
         |> assign(data)
+        |> assign(
+          :room_read_state,
+          if(socket.assigns.room_read_state in [:stale, :unavailable],
+            do: :recovered,
+            else: :fresh
+          )
+        )
         |> assign(:snake_preview_view, preview_view)
-        |> attach_connection()
+        |> then(fn current -> if connect?, do: attach_connection(current), else: current end)
         |> assign_contract()
         |> update_clock()
+
+      {:error, :ineligible} ->
+        redirect_for_account(socket)
+
+      {:error, reason} when reason in [:temporarily_unavailable, :invalid_state] ->
+        assign(
+          socket,
+          :room_read_state,
+          if(Map.has_key?(socket.assigns, :room), do: :stale, else: :unavailable)
+        )
 
       {:error, _} ->
         socket |> put_flash(:error, "Sala no disponible.") |> redirect(to: ~p"/")
@@ -203,11 +236,13 @@ defmodule JuegamuchachonWeb.RoomsLive do
                   })
             }
 
-            {:ok, data} = Rooms.quote(socket.assigns.current_scope, socket.assigns.room_id)
-            socket |> assign(data) |> assign(:room_connected, true)
+            socket |> assign(:room_connected, true) |> load()
 
           {:error, :ineligible} ->
             redirect_for_account(socket)
+
+          {:error, :not_participant} ->
+            clear_connection(socket) |> load()
 
           _ ->
             clear_connection(socket)
@@ -230,7 +265,8 @@ defmodule JuegamuchachonWeb.RoomsLive do
   end
 
   defp update_clock(socket) do
-    deadline = socket.assigns.room_id && socket.assigns.room.countdown_deadline
+    deadline =
+      socket.assigns.room_id && socket.assigns[:room] && socket.assigns.room.countdown_deadline
 
     assign(
       socket,
@@ -256,7 +292,15 @@ defmodule JuegamuchachonWeb.RoomsLive do
 
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <section class="space-y-5">
+      <section :if={@room_read_state == :unavailable} class="space-y-4">
+        <h1 class="text-3xl font-bold">Sala sin confirmar</h1>
+        <p role="status">
+          No pudimos consultar la sala. No podemos confirmar nombres, plazas ni importes. El error no libera ni compromete una entrada.
+        </p>
+        <button class="btn min-h-11" phx-click="refresh_roster">Reintentar consulta</button>
+        <.link navigate={~p"/salas"}>Volver a las salas</.link>
+      </section>
+      <section :if={@room_read_state != :unavailable} class="space-y-5">
         <h1 class="text-3xl font-bold">
           {if @snake_preview_view,
             do: "Serpientes · candidata #{@display_release}",
@@ -327,6 +371,42 @@ defmodule JuegamuchachonWeb.RoomsLive do
           </article>
         </div>
         <div :if={@room_id} class="space-y-4">
+          <p id="room-roster-read" role="status">
+            {cond do
+              @room_read_state == :stale ->
+                "No pudimos actualizar tu sala. Última vista confirmada; nombres y conteos pueden haber cambiado. El error no libera ni compromete una entrada."
+
+              @roster_access == :obsolete ->
+                "Tu participación cambió. Esta vista no confirma una plaza; vuelve a abrir tu participación actual."
+
+              @roster_access == :expired ->
+                "La reserva ya no tiene una conexión vigente. Consulta tu participación antes de continuar."
+
+              @room_read_state == :recovered ->
+                "Sala actualizada. Consulta recuperada."
+
+              true ->
+                "Sala actualizada."
+            end}
+          </p>
+          <p
+            id="room-roster-offline"
+            role="status"
+            hidden
+            phx-disconnected={
+              JS.show(to: "#room-roster-offline")
+              |> JS.remove_attribute("hidden", to: "#room-roster-offline")
+              |> JS.hide(to: "#room-roster-read")
+            }
+            phx-connected={
+              JS.hide(to: "#room-roster-offline")
+              |> JS.set_attribute({"hidden", ""}, to: "#room-roster-offline")
+              |> JS.show(to: "#room-roster-read")
+            }
+          >
+            Conexión interrumpida. Última vista confirmada; nombres y conteos pueden haber cambiado. Intentando reconectar.
+          </p>
+          <button id="room-refresh" class="btn min-h-11" phx-click="refresh_roster">Actualizar sala</button>
           <div id="room-conditions" class="space-y-3">
             <h2 class="text-xl font-bold">Condiciones de la sala</h2>
             <p>Ocupación: {@occupancy}/{@room.max_players} · {phase(@room.status)}</p>
@@ -361,7 +441,41 @@ defmodule JuegamuchachonWeb.RoomsLive do
               Reservar autoriza el cobro de la entrada al comenzar bajo estas condiciones. Se cobran chapitas de prueba una sola vez; recibir un premio no significa obtener beneficio neto.
             </p>
           </div>
-          <p>Participantes conectados: {@connected_count}. Listos: {@ready_count}.</p>
+          <section
+            :if={@roster}
+            id="room-roster"
+            data-phase={@roster.phase}
+            data-scope={@roster.scope}
+            data-revision={@roster.revision}
+            class="space-y-3"
+          >
+            <h2 class="text-xl font-bold">
+              {if @roster.phase == "waiting",
+                do: "Quiénes están en la sala",
+                else: "Plantel cerrado de la partida"}
+            </h2>
+            <p :if={@room_read_state == :stale}>Nombres de la última vista confirmada.</p>
+            <ul class="space-y-2">
+              <li :for={row <- @roster.rows} id={"room-member-#{row.row_key}"} class="break-words">
+                {row.name}{if row.is_self, do: " · Tú"} · {if row.connected,
+                  do: "Conectado",
+                  else: if(@roster.phase == "waiting", do: "Esperando conexión", else: "Desconectado")}{if @roster.phase ==
+                                                                                                             "waiting",
+                                                                                                           do:
+                                                                                                             if(
+                                                                                                               row.ready,
+                                                                                                               do:
+                                                                                                                 " · Listo",
+                                                                                                               else:
+                                                                                                                 " · Sin marcar Listo"
+                                                                                                             )}
+              </li>
+            </ul>
+          </section>
+          <p>
+            Participantes conectados: {@connected_count}.
+            <span :if={@room.status == "waiting"}>Listos: {@ready_count}.</span>
+          </p>
           <p
             :if={@room.status == "waiting" and @room.countdown_deadline}
             id="room-countdown"
@@ -372,17 +486,24 @@ defmodule JuegamuchachonWeb.RoomsLive do
           <p :if={@room.status == "waiting" and !@room.countdown_deadline}>
             Esperando al menos dos participantes conectados.
           </p>
-          <div :if={@participation && @participation.status == "waiting"}>
+          <div :if={
+            @participation && @participation.status == "waiting" && @roster_access == :admitted
+          }>
             <p id="room-ready-status">
               {if @participation.ready, do: "Listo", else: "Sin marcar Listo"}
             </p>
             <button
               id="room-ready"
-              class="btn"
+              class="btn min-h-11"
               phx-click="ready"
               phx-value-ready={if @participation.ready, do: "false", else: "true"}
-              disabled={!@room_connected}
+              disabled={!@room_connected or @room_read_state == :stale}
             >{if @participation.ready, do: "Quitar Listo", else: "Marcar Listo"}</button>
+            <.link
+              :if={!@room_connected}
+              class="inline-flex min-h-11 items-center underline"
+              href={~p"/salas/#{@room.id}"}
+            >Conectar mi participación</.link>
           </div>
           <div :if={@room.status == "running"} id="match-started" role="status">
             <h3 class="font-bold">Partida iniciada</h3>
@@ -420,6 +541,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
               class="btn btn-primary"
               disabled={
                 is_nil(@game_contract) or
+                  @room_read_state == :stale or
                   (@snake_preview_view && is_nil(Juegamuchachon.GameRuntime.boot_id())) or
                   @room.status != "waiting" or @occupancy >= @room.max_players or
                   @current_participation != nil
@@ -434,7 +556,10 @@ defmodule JuegamuchachonWeb.RoomsLive do
             id="room-leave-form"
           >
             <input type="hidden" name="leave[operation_id]" value={@operation_id} />
-            <button class="btn">Salir y liberar reserva</button>
+            <button
+              class="btn min-h-11"
+              disabled={@room_read_state == :stale or @roster_access != :admitted}
+            >Salir y liberar reserva</button>
           </.form>
           <.link navigate={~p"/salas"}>Volver a las salas</.link>
         </div>

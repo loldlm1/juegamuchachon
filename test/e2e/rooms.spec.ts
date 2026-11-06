@@ -44,12 +44,14 @@ function roomFixture() {
 }
 async function fundedPlayer(page: Page, prefix: string) {
   ownedEmails.push(await registerAndConfirm(page, prefix));
+  const name = (await page.locator('#public-username').innerText()).trim();
   const close = page.locator('#flash-info').getByRole('button', { name: 'Cerrar', exact: true });
   if (await close.isVisible()) await close.click();
   await page.goto('/saldo');
   await page.locator('#recharge-amount').fill('100,00');
   await page.getByRole('button', { name: 'Recarga simulada gratuita', exact: true }).click();
   await expect(page.locator('#available-balance')).toHaveText('100 chapitas');
+  return name;
 }
 async function enter(page: Page, id: string) {
   await page.goto(`/salas/${id}`);
@@ -117,4 +119,60 @@ test('real room sockets honor tab ownership, abandoned admission leases and read
     await expect(reconnect.locator('#room-ready')).toHaveCount(0);
     expect(errors).toEqual([]);
   } finally { await secondContext.close(); }
+});
+
+test('admitted names, distinct Listo and last-confirmed connection recovery use the same room', async ({ page, browser, baseURL }) => {
+  const id = roomFixture();
+  const firstName = await fundedPlayer(page, 'rooms-first');
+  await enter(page, id);
+  await expect(page.locator('#room-roster li')).toHaveCount(1);
+  await expect(page.locator('#room-roster li')).toContainText(`${firstName} · Tú`);
+  await expect(page.locator('#room-roster li')).toContainText('Conectado · Sin marcar Listo');
+  const context = await browser.newContext({ baseURL, locale: 'es-VE' });
+  try {
+    const second = await context.newPage();
+    const secondName = await fundedPlayer(second, 'rooms-second');
+    await second.goto(`/salas/${id}`);
+    await expect(second.locator('#room-roster')).toHaveCount(0);
+    expect(await second.locator('main').innerText()).not.toContain(firstName);
+    await enter(second, id);
+    await expect(page.locator('#room-roster li')).toHaveCount(2);
+    await expect(page.locator('#room-roster')).toContainText(secondName);
+    await page.locator('#room-ready').click();
+    await expect(second.locator('#room-roster')).toContainText(`${firstName} · Conectado · Listo`);
+    await expect(second.locator('#match-started')).toHaveCount(0);
+    // Only the allowlisted public roster; never capture session-bearing markup.
+    await page.locator('#room-roster').screenshot({ path: test.info().outputPath('waiting-roster.png') });
+
+    // A second owned tab keeps the reservation while this transport reconnects.
+    const keeper = await page.context().newPage();
+    await keeper.goto(`/salas/${id}`);
+    await expect(keeper.locator('#room-roster li')).toHaveCount(2);
+    await page.evaluate(() => (window as any).liveSocket.disconnect());
+    await expect(page.locator('#room-roster-offline')).toBeVisible();
+    await expect(page.locator('#room-roster-offline')).toContainText('Última vista confirmada');
+    await expect(page.locator('#room-roster')).toContainText(secondName);
+    await page.evaluate(() => (window as any).liveSocket.connect());
+    await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
+    await expect(page.locator('#room-roster-offline')).toBeHidden();
+    await expect(page.locator('#room-roster-read')).toContainText('Sala actualizada');
+    await expect(page.locator('#room-roster li')).toHaveCount(2);
+    await expect(page.locator('#room-reserved')).toHaveText('10 chapitas');
+
+    await second.locator('#room-ready').click();
+    await expect(page.locator('#match-started')).toBeVisible();
+    await expect(page.locator('#room-roster')).toHaveAttribute('data-phase', 'running');
+    await expect(page.locator('#room-roster li')).toHaveCount(2);
+    await expect(page.locator('#room-roster')).toContainText(firstName);
+    await expect(page.locator('#room-roster')).toContainText(secondName);
+    await expect(page.locator('#room-roster li').first()).toBeVisible();
+    await expect(page.locator('#room-roster li').last()).toBeVisible();
+    await expect(page.locator('#room-roster')).not.toContainText('Sin marcar Listo');
+    await expect(page.locator('#room-available')).toHaveText('90 chapitas');
+    await page.locator('#room-roster li').last().scrollIntoViewIfNeeded();
+    await expect(page.locator('#room-roster li').first()).toBeInViewport();
+    await expect(page.locator('#room-roster li').last()).toBeInViewport();
+    await page.locator('#room-roster').screenshot({ path: test.info().outputPath('started-roster.png') });
+    await keeper.close();
+  } finally { await context.close(); }
 });

@@ -1,0 +1,138 @@
+{
+  "provenance": "Actual isolated PostgreSQL sandbox; synthetic verified accounts; saved internal-integration conditions, not a ranking/game-performance fixture.",
+  "pending_first_connection": {
+    "scope": "z_yT3MPnizlWdrXfN6suH-J1XtyH7E-Mp9SbaooJyC8",
+    "version": 1,
+    "deadline": null,
+    "rows": [
+      {
+        "connected": false,
+        "name": "Arepita",
+        "ready": false,
+        "is_self": true,
+        "row_key": "P28DVRJ2EsvSCg5bJwp5_-YcipHSmzna0_XfZKqCLbI"
+      },
+      {
+        "connected": false,
+        "name": "Guayoyo",
+        "ready": false,
+        "is_self": false,
+        "row_key": "77HvyRAkQb8p8bA-r5eCtc4hJBwmX4Pc3DHgGDwcXVY"
+      }
+    ],
+    "revision": "Zhv3nvLWiMiAITT1EQETDfkDSbPJOOYYen4wZF-xf0U",
+    "phase": "waiting",
+    "terms": {
+      "game_release": null,
+      "rules_version": "fixture-rules-v1",
+      "game_key": "internal-integration",
+      "start_after_seconds": 180,
+      "max_players": 4,
+      "entry_minor": 1000,
+      "duration_seconds": null,
+      "fee_basis_points": 1500,
+      "fee_version": "fixture-fee-v1",
+      "min_players": 2
+    },
+    "connect_by": "2026-11-06T14:11:46Z",
+    "completeness": "complete",
+    "counts": {
+      "connected": 0,
+      "ready": 0,
+      "occupied": 2
+    },
+    "own_state": "waiting",
+    "cutoff_at": "2026-11-06T14:11:16Z",
+    "read_at": "2026-11-06T14:11:16Z"
+  },
+  "waiting_own_ready": {
+    "scope": "z_yT3MPnizlWdrXfN6suH-J1XtyH7E-Mp9SbaooJyC8",
+    "version": 1,
+    "deadline": null,
+    "rows": [
+      {
+        "connected": true,
+        "name": "Arepita",
+        "ready": true,
+        "is_self": true,
+        "row_key": "P28DVRJ2EsvSCg5bJwp5_-YcipHSmzna0_XfZKqCLbI"
+      },
+      {
+        "connected": false,
+        "name": "Guayoyo",
+        "ready": false,
+        "is_self": false,
+        "row_key": "77HvyRAkQb8p8bA-r5eCtc4hJBwmX4Pc3DHgGDwcXVY"
+      }
+    ],
+    "revision": "VjXoF7CsjPKWS7p3GUP713yA5Ye4xYzUvlm_yBxrNZQ",
+    "phase": "waiting",
+    "terms": {
+      "game_release": null,
+      "rules_version": "fixture-rules-v1",
+      "game_key": "internal-integration",
+      "start_after_seconds": 180,
+      "max_players": 4,
+      "entry_minor": 1000,
+      "duration_seconds": null,
+      "fee_basis_points": 1500,
+      "fee_version": "fixture-fee-v1",
+      "min_players": 2
+    },
+    "connect_by": null,
+    "completeness": "complete",
+    "counts": {
+      "connected": 1,
+      "ready": 1,
+      "occupied": 2
+    },
+    "own_state": "waiting",
+    "cutoff_at": "2026-11-06T14:11:17Z",
+    "read_at": "2026-11-06T14:11:17Z"
+  },
+  "frozen_started": {
+    "scope": "z_yT3MPnizlWdrXfN6suH-J1XtyH7E-Mp9SbaooJyC8",
+    "version": 1,
+    "deadline": null,
+    "rows": [
+      {
+        "connected": true,
+        "name": "Arepita",
+        "ready": null,
+        "is_self": true,
+        "row_key": "P28DVRJ2EsvSCg5bJwp5_-YcipHSmzna0_XfZKqCLbI"
+      },
+      {
+        "connected": true,
+        "name": "Guayoyo",
+        "ready": null,
+        "is_self": false,
+        "row_key": "77HvyRAkQb8p8bA-r5eCtc4hJBwmX4Pc3DHgGDwcXVY"
+      }
+    ],
+    "revision": "xJP-28kS28k_HxXP0z8SfriLh9FAARlgZpIR2HYcbtU",
+    "phase": "running",
+    "terms": {
+      "game_release": null,
+      "rules_version": "fixture-rules-v1",
+      "game_key": "internal-integration",
+      "start_after_seconds": 180,
+      "max_players": 4,
+      "entry_minor": 1000,
+      "duration_seconds": null,
+      "fee_basis_points": 1500,
+      "fee_version": "fixture-fee-v1",
+      "min_players": 2
+    },
+    "connect_by": null,
+    "completeness": "complete",
+    "counts": {
+      "connected": 2,
+      "ready": 0,
+      "occupied": 2
+    },
+    "own_state": "running",
+    "cutoff_at": "2026-11-06T14:11:17Z",
+    "read_at": "2026-11-06T14:11:17Z"
+  }
+}
