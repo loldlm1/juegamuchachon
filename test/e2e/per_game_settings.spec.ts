@@ -60,7 +60,7 @@ test('owner selects snake conditions while player retains original quote and fix
     await page.setViewportSize({width:390,height:844});
     await page.getByLabel('Juego a configurar').selectOption('snake-primitive');
     await page.getByRole('button',{name:'Seleccionar juego',exact:true}).click();
-    await expect(page.locator('#selected-game-title')).toContainText('Serpientes');
+    await expect(page.locator('#selected-game-title')).toContainText('Culebreo');
     await expect(page.locator('#future-entry')).toHaveValue('100,00');
     await expect(page.locator('#future-duration')).toHaveValue('300');
     await expect(page.getByRole('heading',{name:'Puerta de acceso de la plataforma',exact:true})).toBeVisible();
@@ -83,6 +83,15 @@ test('owner selects snake conditions while player retains original quote and fix
     await expect(player.locator('#prize-schedule-6')).toBeVisible();
     await player.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();
     await expect(player.locator('#room-reserved')).toHaveText('25 chapitas');
+    // Keep the original room connection: leaving its last waiting connection
+    // intentionally releases the reservation under the existing lifecycle.
+    const discovery = await context.newPage();
+    try {
+      await discovery.goto('/');
+      await expect(discovery.getByRole('link',{name:'Volver a mi sala',exact:true})).toHaveAttribute('href',`/salas/${id}`);
+      await discovery.getByRole('link',{name:'Volver a mi sala',exact:true}).click();
+      await expect(discovery.locator('#room-reserved')).toHaveText('25 chapitas');
+    } finally { await discovery.close(); }
     await page.locator('#future-entry').fill('1'); await page.locator('#future-fee').fill('100');
     await page.getByRole('button',{name:'Guardar para nuevas ofertas'}).click();
     await expect(page.getByRole('group',{name:'Entrada y comisión',exact:true})).toContainText('todos los planteles');
@@ -141,8 +150,12 @@ test('owner selects snake conditions while player retains original quote and fix
     await page.locator('#platform-competition-enabled').uncheck(); await page.locator('#platform-practice-enabled').uncheck();
     await page.getByRole('button',{name:'Guardar puerta de la plataforma',exact:true}).click();
     await expect(player.locator('#authoritative-game')).toHaveAttribute('data-status','running');
+    await player.goto('/');
+    await player.getByRole('link',{name:'Volver a mi sala',exact:true}).click();
+    await player.locator('#open-game').click();
+    await expect(player.locator('#authoritative-game')).toHaveAttribute('data-status','running');
     const database = process.env.E2E_DATABASE!;
-    if (!['juegamuchachon_e2e_spec46_57','juegamuchachon_e2e_spec46_53'].includes(database)) throw new Error('Expected the isolated settings browser database');
+    if (!['juegamuchachon_e2e_spec46_57','juegamuchachon_e2e_spec46_53','juegamuchachon_e2e_spec97_i108'].includes(database)) throw new Error('Expected the isolated settings browser database');
     const clock = `/tmp/${database}_snake_clock`, next = `${clock}.next-${process.pid}`;
     writeFileSync(next,'30000',{mode:0o600,flag:'wx'}); renameSync(next,clock);
     await expect(player.locator('#authoritative-game')).toHaveAttribute('data-status',/^(pending_settlement|settled)$/,{timeout:20000});

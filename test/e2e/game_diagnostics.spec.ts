@@ -29,7 +29,7 @@ test.afterEach(() => {
 });
 
 test('real browser reports bounded practice and competitive arrival/validation/drawing observations with normal CSRF', async ({page, browser, baseURL}) => {
-  if (process.env.E2E_DATABASE !== 'juegamuchachon_e2e_stab_diagnostics') throw new Error('Expected owned diagnostics database');
+  if (!['juegamuchachon_e2e_stab_diagnostics', 'juegamuchachon_e2e_spec97_i108'].includes(process.env.E2E_DATABASE || '')) throw new Error('Expected owned diagnostics database');
   const phases: string[] = [], statuses: number[] = [], errors: string[] = [];
   page.on('pageerror', error => errors.push(error.name));
   page.on('response', response => {

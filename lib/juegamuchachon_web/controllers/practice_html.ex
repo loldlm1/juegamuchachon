@@ -26,7 +26,7 @@ defmodule JuegamuchachonWeb.PracticeHTML do
           aria-describedby="snake-controls-help practice-state"
         />
         <header class="snake-hud">
-          <h1>Serpientes · Práctica local · {@profile["game_release"]}</h1>
+          <h1>Culebreo · Práctica local · {@profile["game_release"]}</h1>
           <p id="practice-status" role="status" aria-live="polite">Práctica detenida.</p>
           <p id="practice-time">Tiempo de práctica: {div(@profile["duration_ms"], 1000)} segundos.</p>
           <p id="snake-score">Masa ganada: 0 puntos</p>
@@ -59,7 +59,7 @@ defmodule JuegamuchachonWeb.PracticeHTML do
               Recoge comida para ganar masa; el impulso consume masa ganada. El borde y las otras serpientes provocan pérdida y reaparición protegida durante dos segundos. Tu propio cuerpo puede cruzarse.
             </p>
             <p>
-              Usa la duración y las reglas actuales de Serpientes. La práctica funciona en tu dispositivo, sin reservar plazas competitivas.
+              Usa la duración y las reglas actuales de Culebreo. La práctica funciona en tu dispositivo, sin reservar plazas competitivas.
             </p>
             <p id="practice-state" aria-live="off">Masa ganada: 0 puntos · Bot local: 0 puntos</p>
             <p id="snake-controls-help">

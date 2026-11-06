@@ -37,7 +37,7 @@ defmodule JuegamuchachonWeb.GameHTML do
         aria-describedby="game-instructions game-roster"
       />
       <header class="snake-hud">
-        <h1>Serpientes · candidata {@contract["game_release"]}</h1>
+        <h1>Culebreo · candidata {@contract["game_release"]}</h1>
         <p id="game-status" role="status" aria-live="polite">Conectando con la partida…</p>
         <p id="game-time"></p>
         <p id="snake-score">Masa ganada: 0 puntos</p>

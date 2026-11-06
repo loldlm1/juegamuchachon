@@ -1,0 +1,393 @@
+{
+  "ticket": 108,
+  "original_review_baseline": "e3fbde0dcb579cf3cadfff2155c006240542526c",
+  "worker_start": "24baee046fa823f8edb792b60ab80075a2d90bce",
+  "inherited_integration_at_checks": "0eba5aabc9dc121750a1de8592320d36a212d554",
+  "scope": "Current access/operations preserved contracts plus display-only Culebreo name/old-name alias/closed-new-admission guidance; no auth/schema/physics/financial changes",
+  "artifact_at_checks": {
+    "platform": "0.1.0",
+    "game": "0.4.0",
+    "design": "0.2.0",
+    "source_sha256": {
+      "lib/juegamuchachon/catalog.ex": "2ffd1340b7cdbe3e006dc3b45345c7a952c8ed2774f005c40a17f8c7db19e343",
+      "lib/juegamuchachon/rooms/game_settings.ex": "3acf364c47f238fe83906601d498216c09ef7f39d0ea910f2d6897d75d68761b",
+      "lib/juegamuchachon_web/components/game_components.ex": "30e917832cc551f9d8c3e021d9c3d26a13d6c563c59a511a67579e98a5533a54",
+      "lib/juegamuchachon_web/controllers/admin_room_settings_html.ex": "18b60c693b2345b1b777424e824e962343de246876ae9d8f7cef3c5cda772d86",
+      "lib/juegamuchachon_web/controllers/game_html.ex": "f12326066eda43c89e4ac77c6e88dcc98ce1902b07b8b40f0d728bee48c6a244",
+      "lib/juegamuchachon_web/controllers/page_html/home.html.heex": "047d43c6249c869ed794c3c6ad9611c4a76c79525814aa04c934e05d32b5a625",
+      "lib/juegamuchachon_web/controllers/practice_html.ex": "0125b5f0cbb9cfe66d1291bd93b618df47345d17f5fae089c00ffbd664b85780",
+      "lib/juegamuchachon_web/live/rooms_live.ex": "86b738ae3f8fffcf61f208f3289a59f410431ae486b1285d6af9a5cc917e01f5",
+      "test/juegamuchachon_web/snake_availability_rendering_test.exs": "c193514ff6a4aab939344f989b70081d0e84d1b50d10de1d819d382b03b927da",
+      "test/e2e/catalog.spec.ts": "c4837dd62bb5fa3625815efaa50a2dfe0cb32567f5402c0fa2fe384b3f2d61e7",
+      "test/e2e/email-verification.spec.ts": "3b231c8ff2e1e18fa9904256e51c068863669ac6c9491307da8467463a99d740",
+      "test/e2e/game_diagnostics.spec.ts": "9c6eff74cab66472ecd9b861d91db6a46a4cd1e4ee7017eb57ccf92b80e4f5e1",
+      "test/e2e/per_game_settings.spec.ts": "84eb8493d7237b8bde6a5cce99720a9fc949edca1adb2ee143d92d318d20ed39"
+    }
+  },
+  "checks": {
+    "initial_setup_failure": {
+      "passed": 3,
+      "executed": 4,
+      "seconds": 5.4,
+      "intended_red": false,
+      "reason": "Unavailable Floki helper; replaced with installed LazyHTML, no dependency"
+    },
+    "intended_red": {
+      "passed": 3,
+      "executed": 4,
+      "seconds": 4.7,
+      "seed": 226846,
+      "reason": "Actual public heading Serpientes differs from required Culebreo"
+    },
+    "green": {
+      "passed": 4,
+      "executed": 4,
+      "seconds": 4.6,
+      "seed": 625800
+    },
+    "persisted": {
+      "passed": 174,
+      "executed": 174,
+      "seconds": 68.5,
+      "seed": 107867,
+      "targets": "Exact twenty-file command in issue-108.md"
+    },
+    "current_launch_extension": {
+      "passed": 4,
+      "executed": 4,
+      "seconds": 4.6,
+      "seed": 229308,
+      "note": "Same focused file with explicit preserved Culebreo actor/name gates; not four additional distinct tests"
+    },
+    "settings_admission": {
+      "passed": 2,
+      "excluded": 26,
+      "seconds": 1.9,
+      "seed": 595157,
+      "target": "test/juegamuchachon_web/user_auth_test.exs:296"
+    },
+    "mutation_recency": {
+      "passed": 1,
+      "excluded": 32,
+      "seconds": 1.4,
+      "seed": 911978,
+      "target": "test/juegamuchachon/accounts_test.exs:90"
+    },
+    "independent_admins": {
+      "passed": 1,
+      "excluded": 11,
+      "seconds": 1.6,
+      "seed": 128959,
+      "target": "test/juegamuchachon_web/admin_mfa_test.exs:33"
+    },
+    "build": "Test/dev --warnings-as-errors and assets.build passed, zero compiler warnings",
+    "static": "Global format passed; changed five TS files passed Node24.16.0 syntax; existing launchers bash syntax and git diff --check passed",
+    "browser": "Pending coordinated current-artifact Chrome window",
+    "target_acceptance": "Not performed; combined staging/physical acceptance remains separately held"
+  },
+  "coverage": {
+    "modules": [
+      {
+        "module": "Juegamuchachon.Catalog",
+        "source": "lib/juegamuchachon/catalog.ex",
+        "covered": 17,
+        "sha256": "2ffd1340b7cdbe3e006dc3b45345c7a952c8ed2774f005c40a17f8c7db19e343",
+        "percent": 100.0,
+        "executable": 17,
+        "uncovered_lines": []
+      },
+      {
+        "module": "JuegamuchachonWeb.PageController",
+        "source": "lib/juegamuchachon_web/controllers/page_controller.ex",
+        "covered": 42,
+        "sha256": "c40fa427d7d73d4e9214f580ae992c79572d31ac90617430bc608095ccecebea",
+        "percent": 91.3,
+        "executable": 46,
+        "uncovered_lines": [
+          33,
+          49,
+          70,
+          85
+        ]
+      },
+      {
+        "module": "JuegamuchachonWeb.UserAuth",
+        "source": "lib/juegamuchachon_web/user_auth.ex",
+        "covered": 66,
+        "sha256": "223a0bbcf433fd1b550adecd41b380308de0f12744096a37bad62cc2a3a917e2",
+        "percent": 73.33,
+        "executable": 90,
+        "uncovered_lines": [
+          1,
+          25,
+          31,
+          41,
+          62,
+          63,
+          64,
+          66,
+          67,
+          70,
+          118,
+          120,
+          123,
+          124,
+          125,
+          126,
+          137,
+          154,
+          211,
+          285,
+          314,
+          360,
+          386,
+          395
+        ]
+      },
+      {
+        "module": "Juegamuchachon.Accounts",
+        "source": "lib/juegamuchachon/accounts.ex",
+        "covered": 128,
+        "sha256": "70a95e2d0959a1ae5f80d00a27600e102aca8b7e1ce7c820e871ef8f2913154c",
+        "percent": 80.0,
+        "executable": 160,
+        "uncovered_lines": [
+          63,
+          104,
+          105,
+          106,
+          107,
+          113,
+          114,
+          121,
+          139,
+          146,
+          153,
+          169,
+          223,
+          291,
+          297,
+          298,
+          299,
+          300,
+          306,
+          308,
+          312,
+          313,
+          315,
+          316,
+          320,
+          321,
+          325,
+          328,
+          329,
+          382,
+          412,
+          463
+        ]
+      },
+      {
+        "module": "Juegamuchachon.Accounts.UserToken",
+        "source": "lib/juegamuchachon/accounts/user_token.ex",
+        "covered": 40,
+        "sha256": "b16a5499a54aabfaa667ca71fb66383ada0cdaa45cc0360c0ecc2b1709475ae0",
+        "percent": 93.02,
+        "executable": 43,
+        "uncovered_lines": [
+          146,
+          166,
+          187
+        ]
+      },
+      {
+        "module": "Juegamuchachon.Mail.AccountDelivery",
+        "source": "lib/juegamuchachon/mail/account_delivery.ex",
+        "covered": 28,
+        "sha256": "9362ae83e135ffbc8aaec3e743cac34f169f170180f9ac78dedbf4ed32d7a386",
+        "percent": 100.0,
+        "executable": 28,
+        "uncovered_lines": []
+      },
+      {
+        "module": "JuegamuchachonWeb.UserLive.Settings",
+        "source": "lib/juegamuchachon_web/live/user_live/settings.ex",
+        "covered": 68,
+        "sha256": "f49c66fc7de2209024565469cea0ab6b22721d0b0db9fd452d5257bdc0a6da52",
+        "percent": 94.44,
+        "executable": 72,
+        "uncovered_lines": [
+          133,
+          137,
+          160,
+          213
+        ]
+      },
+      {
+        "module": "Juegamuchachon.Admin.RoomSettings",
+        "source": "lib/juegamuchachon/admin/room_settings.ex",
+        "covered": 64,
+        "sha256": "ca36a90f55a288ad16bc70c56bff8b918b15c68ddeede6cc4dd675ddac93551b",
+        "percent": 86.49,
+        "executable": 74,
+        "uncovered_lines": [
+          9,
+          10,
+          15,
+          19,
+          22,
+          51,
+          111,
+          137,
+          145,
+          196
+        ]
+      },
+      {
+        "module": "Juegamuchachon.Admin.Inspection",
+        "source": "lib/juegamuchachon/admin/inspection.ex",
+        "covered": 42,
+        "sha256": "eb46ee408d3fffc2e565bb07cccbccdd75c53f258d0857fc5905e866233cb03b",
+        "percent": 97.67,
+        "executable": 43,
+        "uncovered_lines": [
+          181
+        ]
+      },
+      {
+        "module": "Juegamuchachon.Admin.Movements",
+        "source": "lib/juegamuchachon/admin/movements.ex",
+        "covered": 85,
+        "sha256": "862e5f09645af2e81ae5898f23b46e832a62b56de4d42fd1b885f8dc084f3252",
+        "percent": 98.84,
+        "executable": 86,
+        "uncovered_lines": [
+          199
+        ]
+      },
+      {
+        "module": "Juegamuchachon.Diagnostics",
+        "source": "lib/juegamuchachon/diagnostics.ex",
+        "covered": 30,
+        "sha256": "f9afeb8f6c1f4441f111dee7c41636e23cc2e02d6f49b356ae7af4a3e6edaa8d",
+        "percent": 88.24,
+        "executable": 34,
+        "uncovered_lines": [
+          23,
+          25,
+          71,
+          87
+        ]
+      },
+      {
+        "module": "Juegamuchachon.Diagnostics.Envelope",
+        "source": "lib/juegamuchachon/diagnostics/envelope.ex",
+        "covered": 59,
+        "sha256": "c2bfb3cde522754d785e3cafe41fc71318d0d96979120ad8f576bed2f03c115c",
+        "percent": 98.33,
+        "executable": 60,
+        "uncovered_lines": [
+          102
+        ]
+      },
+      {
+        "module": "Juegamuchachon.Diagnostics.Journal",
+        "source": "lib/juegamuchachon/diagnostics/journal.ex",
+        "covered": 92,
+        "sha256": "08c1714818f8f7f546b174c01a72910b1875b9ad37db803b2d2279943b6084a6",
+        "percent": 92.93,
+        "executable": 99,
+        "uncovered_lines": [
+          15,
+          43,
+          54,
+          79,
+          127,
+          204,
+          215
+        ]
+      },
+      {
+        "module": "Juegamuchachon.Diagnostics.Store",
+        "source": "lib/juegamuchachon/diagnostics/store.ex",
+        "covered": 107,
+        "sha256": "eb66a9e3ee8003219d94d7bf4083e6b9f1d32e35c8d67d17900d120816f5aaff",
+        "percent": 93.04,
+        "executable": 115,
+        "uncovered_lines": [
+          50,
+          79,
+          135,
+          137,
+          226,
+          248,
+          254,
+          261
+        ]
+      },
+      {
+        "module": "Juegamuchachon.Diagnostics.Control",
+        "source": "lib/juegamuchachon/diagnostics/control.ex",
+        "covered": 144,
+        "sha256": "58c71fd61d3df8a63dfa72b9c1849ce3e061baac6aac0615780fafb675d659ac",
+        "percent": 90.0,
+        "executable": 160,
+        "uncovered_lines": [
+          45,
+          52,
+          93,
+          121,
+          146,
+          196,
+          216,
+          224,
+          241,
+          246,
+          252,
+          292,
+          339,
+          346,
+          357,
+          385
+        ]
+      },
+      {
+        "module": "JuegamuchachonWeb.GameDiagnosticController",
+        "source": "lib/juegamuchachon_web/controllers/game_diagnostic_controller.ex",
+        "covered": 37,
+        "sha256": "666352679d8d212cbc93a5988601b9a7db33086f27c2f713836a9f80421a9319",
+        "percent": 92.5,
+        "executable": 40,
+        "uncovered_lines": [
+          20,
+          28,
+          63
+        ]
+      }
+    ],
+    "basis": "passing-only issue108-passing.coverdata + issue108-current-launch.coverdata; unique executable source lines >0; any positive call counts as covered; not overall or branch coverage",
+    "export_sha256": {
+      "issue108-passing.coverdata": "2136f8618550155bf83b0e6c309ce4ee73bb295744ea143e98a2311d0a12d005",
+      "issue108-current-launch.coverdata": "ed56f31ee6e7092baa60736b4099908d0a624051c890ecb0bdac0d9e8706be20"
+    }
+  },
+  "private_evidence_sha256": {
+    "red": "11affde47ac86370e405fb442c8e707e3eb61595e1f85151b2c082407fe88d19",
+    "red-intended": "b1dcfca26d3b653d6992f5f6115c1ff759640596b22e8b773596dff0a12fcb37",
+    "green": "cf4cd460629d2b91b3bc184d5732742e2461348764a3d32775ef9189a01ac6d0",
+    "persisted": "7da95389a5b0ad7e0ecd184197bed6b3b3e4376257ba7aaed286499498881dce",
+    "settings-admission": "1c1cff42707370e2d6c695d859448a8982a66826499f092f5adccc5f6c822d5a",
+    "mutation-recency": "de28bedc46cee96c0c9ea963186ecfe0ba00037bf8e91ffe8f6abe94f74d0fbe",
+    "independent-admins": "2b0a9752ee358dd76e47c3399f334e985d885e6c444849b4016ad077890bd226",
+    "current-launch": "f2c24ba3bbab76dfab87818d16a1f5fd6e770544faf57f84ef3b20edfaa2b5d0",
+    "compile-test": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-dev": "7b6f042faadfcad06760a55f485ad9727993a1e3021db6e29093019c363dedb5",
+    "assets": "d25da275525eebf083185051f4957472f55f19c6f12cb645c2dfe0345aed87de",
+    "e2e-db": "2492a287c15ce6490fecb8cfab3706868aad9e4ecbfb082e0c77e72cce8a9381",
+    "coverage-analysis": "34c4ad162d075ec506335c9ab3f26e04cf336180b14ec5b0a649fad76733a6ef"
+  },
+  "limits": [
+    "Focused source-line coverage, not overall/branch/function coverage; UserAuth remains73.33% in this set",
+    "No new real SMTP/inbox, N12/capacity, Opera, physical, production or combined-staging acceptance",
+    "Current integration/106 feedback reconciliation and browser evidence still pending"
+  ]
+}

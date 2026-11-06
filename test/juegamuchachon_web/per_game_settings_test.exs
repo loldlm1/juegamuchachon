@@ -62,7 +62,7 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
     assert {:ok, _} = Juegamuchachon.Games.Contracts.freeze(old)
     body = get(owner, @path <> "?game=snake-primitive") |> html_response(200)
     assert body =~ "Actividad de este juego"
-    assert body =~ "Serpientes"
+    assert body =~ "Culebreo"
     assert body =~ "60"
     fixture_body = get(owner, @path <> "?game=internal-integration") |> html_response(200)
     assert fixture_body =~ ~s(value="10,00")

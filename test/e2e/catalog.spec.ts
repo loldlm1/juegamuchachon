@@ -15,6 +15,11 @@ test('a visitor sees the Spanish catalog with unavailable modes and test-balance
   expect(response?.status()).toBe(200);
   await expect(page.locator('html')).toHaveAttribute('lang', 'es-VE');
   await expect(page.getByRole('heading', { name: 'Catálogo de juegos', exact: true })).toBeVisible();
+  if (process.env.E2E_SNAKE_PREVIEW === '1') {
+    const culebreo = page.locator('#game-serpientes-preview');
+    await expect(culebreo.getByRole('heading', {name: 'Culebreo', exact: true})).toBeVisible();
+    await expect(culebreo).toContainText('Antes llamado Serpientes');
+  }
   await expect(page.getByRole('heading', { name: 'Juego personalizado', exact: true })).toBeVisible();
   await expect(page.getByText('Competición: No disponible', { exact: true })).toBeVisible();
   await expect(page.getByText('Práctica: No disponible', { exact: true })).toBeVisible();
