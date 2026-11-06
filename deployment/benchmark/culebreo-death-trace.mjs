@@ -11,12 +11,12 @@ export function boundedControllerDiagnostic(value) {
     'target_generation', 'target_age_ms', 'target_distance', 'preferred_path_cost', 'nearest_food_distance',
     'modelled_prior_hold_ms', 'observed_arrival_age_ms', 'transport_epoch', 'prior_sent_seq', 'prior_acknowledged_seq', 'decision_compute_ms'])
     if (Number.isFinite(value[key])) result[key] = value[key];
-  for (const key of ['command_safe', 'guard_override', 'previous_target_known']) if (typeof value[key] === 'boolean') result[key] = value[key];
+  for (const key of ['command_safe', 'guard_evaluated', 'guard_override', 'previous_target_known']) if (typeof value[key] === 'boolean') result[key] = value[key];
   return result;
 }
 export function createDeathTransitionTrace() {
   const ring = [], events = [];let lastElapsed = -1, lastDeaths = null, dropped = 0;
-  const requestCounts = {total: 0, safe: 0, safety_unavailable: 0, unspecified: 0};
+  const requestCounts = {total: 0, safe: 0, safety_unavailable: 0, guard_not_evaluated: 0, unspecified: 0};
   const modeCounts = () => ({food_path: 0, safe_turn: 0, outer_orbit: 0, unspecified: 0});
   const controllerCounts = {preferred: modeCounts(), final: modeCounts(), overrides: 0, previous_target_unknown: 0,
     preferred_rejections: {none: 0, boundary_or_body: 0, future_head: 0, unspecified: 0}};
@@ -36,7 +36,7 @@ export function createDeathTransitionTrace() {
       if (!Number.isFinite(value?.angle) || typeof value.boost !== 'boolean') return;
       requested = {angle: value.angle, boost: value.boost};
       const d = boundedControllerDiagnostic(value.diagnostic);
-      requestCounts.total++;requestCounts[d?.command_safe === true ? 'safe' : d?.command_safe === false ? 'safety_unavailable' : 'unspecified']++;
+      requestCounts.total++;requestCounts[d?.guard_evaluated === false ? 'guard_not_evaluated' : d?.command_safe === true ? 'safe' : d?.command_safe === false ? 'safety_unavailable' : 'unspecified']++;
       controllerCounts.preferred[d?.preferred_mode ?? 'unspecified']++;controllerCounts.final[d?.mode ?? 'unspecified']++;
       controllerCounts.preferred_rejections[d?.preferred_rejection ?? 'unspecified']++;
       if (d?.guard_override) controllerCounts.overrides++;if (d?.previous_target_known === false) controllerCounts.previous_target_unknown++;

@@ -25,7 +25,7 @@ test('death trace retains exactly eight pre and two post public samples and asso
   assert.equal(first.geometry.turn_radius, 50);assert.deepEqual(first.geometry.turn_circle_extents, [200, 100]);
   assert.equal(first.own.score, 40);assert.equal(first.peers[0].score, 2);
   assert.equal(/forbidden|user_id|credentials|cookie|token|990|202|101/.test(JSON.stringify(result)), false);
-  assert.deepEqual(result.request_counts, {total: 1, safe: 0, safety_unavailable: 0, unspecified: 1});
+  assert.deepEqual(result.request_counts, {total: 1, safe: 0, safety_unavailable: 0, guard_not_evaluated: 0, unspecified: 1});
   event.before.length = 0;assert.equal(trace.report().events[0].before.length, 8);
 });
 
@@ -33,7 +33,7 @@ test('bounded diagnostic counts every requested command even after its event win
   const trace = createDeathTransitionTrace();
   for (let i = 0; i < 100; i++) trace.requested({angle: 0, boost: false, diagnostic: {mode: 'safe_turn', preferred_mode: 'food_path',
     command_safe: i % 2 === 0, guard_override: true, preferred_rejection: 'future_head', previous_target_known: false}});
-  assert.deepEqual(trace.report().request_counts, {total: 100, safe: 50, safety_unavailable: 50, unspecified: 0});
+  assert.deepEqual(trace.report().request_counts, {total: 100, safe: 50, safety_unavailable: 50, guard_not_evaluated: 0, unspecified: 0});
   assert.equal(trace.report().events.length, 0);
   assert.deepEqual(trace.report().controller_counts, {preferred: {food_path: 100, safe_turn: 0, outer_orbit: 0, unspecified: 0},
     final: {food_path: 0, safe_turn: 100, outer_orbit: 0, unspecified: 0}, overrides: 100, previous_target_unknown: 100,
@@ -46,6 +46,13 @@ test('derived path cost statistics distinguish same-target increases without ret
     trace.requested({angle: 0, boost: false, diagnostic: {mode: 'food_path', target_generation: generation, preferred_path_cost: cost}});
   assert.deepEqual(trace.report().path_cost_statistics, {samples: 5, min: 100, max: 1000, same_target_increases: 3,
     same_target_large_increases: 2, large_increase_threshold: 100});
+});
+
+test('ordinary coiling peer guard-not-evaluated is distinct from safe, unsafe and unspecified commands', () => {
+  const trace = createDeathTransitionTrace();
+  trace.requested({angle: 1, boost: false, diagnostic: {mode: 'safe_turn', guard_evaluated: false}});
+  assert.deepEqual(trace.report().request_counts, {total: 1, safe: 0, safety_unavailable: 0, guard_not_evaluated: 1, unspecified: 0});
+  assert.equal(trace.latest().guard_evaluated, false);assert.equal(trace.latest().command_safe, undefined);
 });
 
 test('death trace has a fixed sixteen-event ceiling, rejects stale samples, and never changes observed game state', () => {

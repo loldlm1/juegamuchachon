@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createResourceGrowthController, createOuterOrbitController, createGuardedOuterOrbitController, createGuardedResourceGrowthController, createLatencyAwareOuterOrbitController, createLatencyAwareResourceGrowthController} from '../../deployment/benchmark/culebreo-growth.mjs';
+import {createResourceGrowthController, createOuterOrbitController, createGuardedOuterOrbitController, createGuardedResourceGrowthController, createLatencyAwareOuterOrbitController, createLatencyAwareResourceGrowthController, createCoilingPeerController} from '../../deployment/benchmark/culebreo-growth.mjs';
 import {segmentDistance, createPractice, snapshot, input, advance} from '../../assets/js/snake/practice_engine.ts';
 import {profile as base} from '../../assets/js/snake/practice_test_profile.ts';
 
@@ -128,6 +128,82 @@ test('materially cheaper alternative food may use the opposite held sign without
   assert.equal(previous.food_x, 300);assert.equal(previous.turn_sign, -1);assert.equal(previous.guard_override, false);
   assert.equal(next.food_x, 180);assert.equal(next.turn_sign, 1);assert.ok(next.preferred_path_cost < 83);
   assert.equal(next.guard_override, false);assert.equal(next.command_safe, true);
+});
+
+test('distinct unimpeded coiling peer remains in a small ordinary turning region without food, boost or state writes', () => {
+  const control = createCoilingPeerController(), player = own(), center = {x: player.x, y: player.y + 30};
+  const state = {elapsed_ms: 0, arena_radius: 400, rules_version: 'snake-configured-steering-rules-v1', players: [player], food: []};
+  let extent = 0;
+  // Narrow unimpeded original90-speed/30-radius discrete motion model. This
+  // isolates the role's spatial request; it is not an engine or quality run.
+  for (let at = 0; at < 30000; at += 200) {
+    const before = structuredClone(state), intent = control(state, 1);
+    assert.deepEqual(state, before);assert.equal(intent.boost, false);assert.equal(intent.diagnostic.command_safe, undefined);
+    for (let tick = 0; tick < 4; tick++) {
+      const delta = Math.atan2(Math.sin(intent.angle - player.angle), Math.cos(intent.angle - player.angle));
+      player.angle += Math.max(-.15, Math.min(.15, delta));
+      player.x += 4.5 * Math.cos(player.angle);player.y += 4.5 * Math.sin(player.angle);
+      extent = Math.max(extent, Math.hypot(player.x - center.x, player.y - center.y));
+    }
+    state.elapsed_ms += 200;
+  }
+  assert.ok(extent < 34, `unimpeded coiling must not sweep the collector's outer food region: ${extent}`);
+  assert.equal(control(null, 1), null);
+  state.players.push({user_id: 2, x: player.x + 15, y: player.y, body: [{x: player.x + 15, y: player.y}]});
+  const nearby = control(state, 1);
+  assert.ok(Math.abs(Math.atan2(Math.sin(nearby.angle - player.angle), Math.cos(nearby.angle - player.angle)) - 1) < 1e-10,
+    'this ordinary peer keeps coiling when another head is near; the real engine may still collide/return it');
+  assert.equal(nearby.diagnostic.command_safe, undefined, 'ordinary role makes no safety guarantee');
+});
+
+test('bounded no-progress retirement releases a cheap weighted held loop and prevents immediate reselection', () => {
+  const control = createLatencyAwareResourceGrowthController({retainedTargetCompetition: true, retainedTargetProgress: true}), player = own({score: 54});
+  const state = {elapsed_ms: 0, arena_radius: 400, rules_version: 'snake-configured-steering-rules-v1', players: [player],
+    food: [{id: 1, x: 300, y: 0, value: 10}]};
+  assert.equal(control(state, 1).diagnostic.food_x, 300);
+  state.food.push({id: 2, x: 140, y: 100, value: 1});state.elapsed_ms = 1000;
+  assert.equal(control(state, 1).diagnostic.food_x, 300, 'normal bounded competition still preserves the cheaper held target');
+  state.elapsed_ms = 2500;assert.equal(control(state, 1).diagnostic.food_x, 300, 'a short legitimate turn is not an age-only timeout');
+  state.elapsed_ms = 3500;const before = structuredClone(state), alternative = control(state, 1).diagnostic;
+  assert.equal(alternative.food_x, 140, 'indefinitely feasible weighted cost must not override absent observed pickup progress');
+  assert.equal(alternative.food_y, 100);assert.equal(alternative.guard_override, false);
+  state.elapsed_ms = 4500;assert.equal(control(state, 1).diagnostic.food_x, 140, 'retired target cannot win back the next comparison');
+  assert.deepEqual(before.food, state.food);assert.equal(player.score, 54);
+  state.elapsed_ms = 14500;assert.equal(control(state, 1).diagnostic.food_x, 300, 'cooldown expires on public game elapsed time');
+});
+
+test('steady observed pickup progress keeps a valuable target and a death clears old-position retirement', () => {
+  const control = createLatencyAwareResourceGrowthController({retainedTargetCompetition: true, retainedTargetProgress: true}), player = own({score: 54});
+  const state = {elapsed_ms: 0, arena_radius: 400, rules_version: 'snake-configured-steering-rules-v1', players: [player],
+    food: [{id: 1, x: 300, y: 0, value: 10}, {id: 2, x: 140, y: 100, value: 1}]};
+  control(state, 1);
+  for (let step = 1; step <= 3; step++) {
+    state.elapsed_ms = step * 2500;player.x += 9;
+    assert.equal(control(state, 1).diagnostic.food_x, 300, 'five-unit progress resets the stall window despite a long total target age');
+  }
+  state.elapsed_ms = 11000;assert.equal(control(state, 1).diagnostic.food_x, 140);
+  state.elapsed_ms = 11200;player.deaths = 1;
+  assert.equal(control(state, 1).diagnostic.food_x, 300, 'a return chooses afresh rather than retaining exclusions from its old location');
+});
+
+test('replanning the same food with the other sign is not observed pickup progress', () => {
+  const control = createLatencyAwareResourceGrowthController({retainedTargetCompetition: true, retainedTargetProgress: true}), player = own({x: 350, angle: -Math.PI / 2, score: 54});
+  const state = {elapsed_ms: 0, arena_radius: 400, rules_version: 'snake-configured-steering-rules-v1', players: [player],
+    food: [{id: 1, x: 300, y: 0, value: 10}, {id: 2, x: 140, y: 100, value: 1}]};
+  assert.equal(control(state, 1).diagnostic.turn_sign, -1);
+  state.elapsed_ms = 2500;player.angle = Math.PI / 2;
+  const replanned = control(state, 1).diagnostic;
+  assert.equal(replanned.food_x, 300);assert.equal(replanned.turn_sign, 1);
+  state.elapsed_ms = 3500;
+  assert.equal(control(state, 1).diagnostic.food_x, 140, 'route generation changes do not restart the physical-distance stall window');
+});
+
+test('a lone retired food receives a fresh progress window after its cooldown expires', () => {
+  const control = createLatencyAwareResourceGrowthController({retainedTargetCompetition: true, retainedTargetProgress: true}), player = own();
+  const state = {elapsed_ms: 0, arena_radius: 400, rules_version: 'snake-configured-steering-rules-v1', players: [player], food: [{id: 1, x: 300, y: 0, value: 1}]};
+  control(state, 1);state.elapsed_ms = 3500;assert.equal(control(state, 1).diagnostic.mode, 'safe_turn');
+  state.elapsed_ms = 14000;assert.equal(control(state, 1).diagnostic.food_x, 300);
+  state.elapsed_ms = 14200;assert.equal(control(state, 1).diagnostic.food_x, 300, 'expired retirement may retry instead of inheriting the old stall age');
 });
 
 test('legacy-contract controller debug retains earned food through delayed sampled inputs and a moving practice rival', () => {

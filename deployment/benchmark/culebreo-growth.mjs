@@ -146,18 +146,36 @@ function growthPaths(state, own, food, radius, sign) {
 // Distinct v2 workload: stable observed food/sign, full foreign connectors and
 // bounded heading-aware boundary paths. Actual saved curves are explicit inputs
 // to the SAME policy on both artifacts; they are never written into the game.
-function resourceGrowthController(stableFallback = false, progress = false, competition = false) {
+function resourceGrowthController(stableFallback = false, progress = false, competition = false, requireProgress = false) {
   let selected = null, heldSign = null, deaths = null;
   let generation = 0, selectedAt = 0, comparedAt = -Infinity;
+  let bestDistance = Infinity, progressedAt = 0, progressFood = null;
+  const retired = new Map();
   return (state, user) => {
     const own = state?.players?.find(player => String(player.user_id) === String(user));
     if (!own) return null;
-    if (own.deaths !== deaths) {selected = null; heldSign = null; comparedAt = -Infinity; deaths = own.deaths;}
+    if (own.deaths !== deaths) {selected = null; heldSign = null; progressFood = null; comparedAt = -Infinity; retired.clear(); deaths = own.deaths;}
     const radius = observedRadius(state, own);
     let choices = [];
     let held = null, nearest = Infinity;
     // One existing target-lookup pass also supplies bounded progress facts.
     for (const food of state.food) {if (food.id === selected) held = food;if (progress) nearest = Math.min(nearest, pointDistance(food, own));}
+    if (requireProgress) {
+      for (const [food, until] of retired) if (until <= state.elapsed_ms) retired.delete(food);
+      if (held) {
+        const distance = pointDistance(held, own);
+        if (distance <= bestDistance - 5) {bestDistance = distance;progressedAt = state.elapsed_ms;}
+        // A low value-weighted cost can otherwise retain a non-progressing
+        // outer-food circuit forever. Retire only that observed target, using
+        // a small bounded cooldown set rather than changing any route math.
+        if (state.elapsed_ms - progressedAt >= 3000) {
+          retired.set(held.id, state.elapsed_ms + 10000);
+          if (retired.size > 8) retired.delete(retired.keys().next().value);
+          held = null;progressFood = null;
+        }
+      }
+    }
+    const eligible = food => !requireProgress || !retired.has(food.id);
     if (held) choices = growthPaths(state, own, held, radius, heldSign);
     // v5 measurement policy only: a feasible retained turn can gain a whole
     // circle when its tangent is passed. At most once per observed second,
@@ -166,18 +184,21 @@ function resourceGrowthController(stableFallback = false, progress = false, comp
     if (competition && choices.length && state.elapsed_ms - comparedAt >= 1000) {
       comparedAt = state.elapsed_ms;
       const heldCost = Math.min(...choices.map(path => path.cost));
-      const alternatives = state.food.filter(food => food.id !== selected)
+      const alternatives = state.food.filter(food => food.id !== selected && eligible(food))
         .flatMap(food => [-1, 1].flatMap(sign => growthPaths(state, own, food, radius, sign)))
         .filter(path => path.cost <= heldCost * .75 && heldCost - path.cost >= 30);
       choices.push(...alternatives);
     }
     if (!choices.length) {
-      choices = state.food.flatMap(food => [-1, 1].flatMap(sign => growthPaths(state, own, food, radius, sign)));
+      choices = state.food.filter(eligible).flatMap(food => [-1, 1].flatMap(sign => growthPaths(state, own, food, radius, sign)));
       if (competition) comparedAt = state.elapsed_ms;
     }
     choices.sort((a, b) => a.cost - b.cost);
     const path = choices[0];
     if (path) {
+      if (requireProgress && progressFood !== path.food) {
+        bestDistance = pointDistance(state.food.find(food => food.id === path.food), own);progressedAt = state.elapsed_ms;progressFood = path.food;
+      }
       if (progress && (selected !== path.food || heldSign !== path.sign)) {generation++;selectedAt = state.elapsed_ms;}
       selected = path.food; heldSign = path.sign;
       let remaining = 60, goal = path.points.at(-1);
@@ -269,9 +290,9 @@ function guardedController(create, rivalPolicy, latencyAware = false) {
     // Actual rendered flush minimum is100ms, additionally gated by RAF/inFlight.
     const model = latencyAware ? {hold_ticks: Math.min(30, Math.ceil((250 + Math.min(observedAge ?? 100, 1000)) / 50)),
       previous_angle: known ? latest.angle : own.angle} : {hold_ticks: 0, previous_angle: own.angle};
-    const modelDiagnostic = latencyAware ? {...intent.diagnostic, preferred_mode: intent.diagnostic.mode, previous_target_known: known, modelled_prior_hold_ms: model.hold_ticks * 50,
+    const modelDiagnostic = latencyAware ? {...intent.diagnostic, guard_evaluated: true, preferred_mode: intent.diagnostic.mode, previous_target_known: known, modelled_prior_hold_ms: model.hold_ticks * 50,
       observed_arrival_age_ms: observedAge, transport_epoch: transport?.epoch ?? null,
-      prior_sent_seq: latest?.seq ?? null, prior_acknowledged_seq: transport?.acknowledged_seq ?? null} : {};
+      prior_sent_seq: latest?.seq ?? null, prior_acknowledged_seq: transport?.acknowledged_seq ?? null} : {guard_evaluated: true};
     const current = commandClearance(state, own, intent.angle, rivalSpeed, model);
     if (current.clearance >= 0) return {...intent, diagnostic: {...intent.diagnostic, command_safe: true, command_clearance: current.clearance, rival_speed_bound: rivalSpeed,
       ...modelDiagnostic, ...(latencyAware ? {guard_override: false, preferred_rejection: 'none'} : {})}};
@@ -292,7 +313,22 @@ function guardedController(create, rivalPolicy, latencyAware = false) {
 export function createGuardedResourceGrowthController({rivalPolicy = 'unboosted-90'} = {}) {return guardedController(() => resourceGrowthController(true), rivalPolicy);}
 export function createGuardedOuterOrbitController({rivalPolicy = 'unboosted-90'} = {}) {return guardedController(createOuterOrbitController, rivalPolicy);}
 
-export function createLatencyAwareResourceGrowthController({rivalPolicy = 'unboosted-90', retainedTargetCompetition = false} = {}) {
-  return guardedController(() => resourceGrowthController(true, true, retainedTargetCompetition), rivalPolicy, true);
+export function createLatencyAwareResourceGrowthController({rivalPolicy = 'unboosted-90', retainedTargetCompetition = false, retainedTargetProgress = false} = {}) {
+  return guardedController(() => resourceGrowthController(true, true, retainedTargetCompetition, retainedTargetProgress), rivalPolicy, true);
 }
 export function createLatencyAwareOuterOrbitController({rivalPolicy = 'unboosted-90'} = {}) {return guardedController(createOuterOrbitController, rivalPolicy, true);}
+
+// Distinct ordinary peer role after the orbit repeatedly crossed the food
+// collector. The ordinary role holds its heading lead even near a rival;
+// engine collisions/returns remain active and no command safety is claimed.
+export function createCoilingPeerController() {
+  return (state, user) => {
+    const own = state?.players?.find(player => String(player.user_id) === String(user));
+    if (!own) return null;
+    return {angle: wrapped(own.angle + 1), boost: false,
+      diagnostic: {mode: 'safe_turn', turn_sign: 1, turn_radius: observedRadius(state, own), guard_evaluated: false}};
+  };
+}
+export function createLatencyAwareCoilingPeerController({rivalPolicy = 'unboosted-90'} = {}) {
+  return guardedController(createCoilingPeerController, rivalPolicy, true);
+}
