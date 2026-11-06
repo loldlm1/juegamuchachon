@@ -122,3 +122,7 @@ Each title is an original local Montserrat Black900 composition with a dark cont
 ## #74 — portable assembly
 
 No image was generated, edited or re-exported for the handoff. All39 inventory asset bytes, source relationships, font files/notices and per-asset approvals are preserved. The reviewer index/skill route to these originals and existing recipes. The [README](README.md#portable-setup-editing-and-export) distinguishes viewing, lettering edits, export prerequisites, host capability discovery and hosted allowance/API billing boundaries. Earlier prompts and approval history above remain unchanged.
+
+## Design 0.2.0 treatment checkpoint — ticket 84
+
+The temporary [two-treatment comparison](treatments/) is candidate pending actual owner selection. Its [source/export/capability record](treatments/README.md) distinguishes unchanged accepted raster reuse in A from new editable native-vector artwork in B and revised arena geometry. No raster was generated or edited for this checkpoint; therefore there is no new hosted prompt or generation approval. Native hosted image capability was discovered, while existing raster prompts, source roles, Montserrat/OFL and all existing 0.1 approvals remain unchanged. The comparison UI does not record owner approval; later family/package reviews remain separate.

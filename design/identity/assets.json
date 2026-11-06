@@ -597,6 +597,46 @@
       "approvalEvidence": "../../docs/work/spec-64.md",
       "viewBox": "0 0 627 132",
       "exactTitle": "Pinta la Zona"
+    },
+    {
+      "ticket": 84,
+      "path": "treatments/masters/clean-art.svg",
+      "role": "editable-vector-master",
+      "purpose": "Cleaner native vector cover, expressive head and food symbols; no raster or filter",
+      "format": "SVG",
+      "bytes": 2712,
+      "sha256": "18df6e1588cd85af2d86eafd09280b75090aa4b98387bc4c8e5f671fea8effa2",
+      "source": null,
+      "provenance": "Original locally authored native SVG geometry; see treatments/README.md",
+      "approval": "candidate-pending-actual-owner-selection",
+      "viewBox": "0 0 1120 630",
+      "hasEmbeddedRaster": false
+    },
+    {
+      "ticket": 84,
+      "path": "treatments/exports/clean-art.svg",
+      "role": "display-export",
+      "purpose": "Identical self-contained SVG cover and reusable head symbols",
+      "format": "SVG",
+      "bytes": 2712,
+      "sha256": "18df6e1588cd85af2d86eafd09280b75090aa4b98387bc4c8e5f671fea8effa2",
+      "source": "treatments/masters/clean-art.svg",
+      "provenance": "Original locally authored native SVG geometry; see treatments/README.md",
+      "approval": "candidate-pending-actual-owner-selection",
+      "viewBox": "0 0 1120 630",
+      "hasEmbeddedRaster": false
+    },
+    {
+      "ticket": 84,
+      "path": "treatments/art.js",
+      "role": "editable-vector-geometry-source",
+      "purpose": "Matched arena/body/food/effect geometry; material A versus flat B; unchanged approved raster head used by A",
+      "format": "JavaScript",
+      "bytes": 5949,
+      "sha256": "fac8d74b49f8028b0a4d1a665dd3f503bded730ea3eebf5f5ff798c7e505be11",
+      "source": null,
+      "provenance": "Original locally authored native SVG geometry; see treatments/README.md",
+      "approval": "candidate-pending-actual-owner-selection"
     }
   ],
   "deferredAssets": [],
@@ -838,5 +878,17 @@
     ],
     "artworkApproval": "Existing owner-accepted identity reused without alteration; utility composition accepted within local design 0.1.0",
     "evidence": "../../docs/work/spec64/issue-71.md"
-  }
+  },
+  "candidatePackages": [
+    {
+      "designVersion": "0.2.0",
+      "ticket": 84,
+      "entry": "treatments/index.html",
+      "sourceRecord": "treatments/README.md",
+      "status": "candidate-pending-actual-owner-selection",
+      "selectedTreatment": null,
+      "reviewedRevision": null,
+      "retirementPolicy": "Retire rejected candidate implementation and unused assets after actual selection and reference review; retain purposeful historical evidence."
+    }
+  ]
 }
