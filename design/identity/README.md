@@ -118,11 +118,11 @@ Open [render-lab.html](render-lab.html) for current shared cylindrical art, dete
 
 Use `node --test --experimental-test-coverage --test-coverage-include='**/render-model.mjs' test/benchmark/identity_render_lab.test.mjs` for meaningful model/statistics checks. Use the finite lock-owned launcher in the guide for browser checks and measurements. No app/database/install or normal user profile is required. Physical tablet/phone art-performance acceptance remains pending.
 
-## #69 — results and rankings review
+## #89 — current result receipt review
 
 Open [results.html](results.html) for the complete synthetic result receipt and [ranking.html](ranking.html) for the maintained Culebreo ranking (weekly default, Hoy and Histórico; see #92 below). Catalog “Ranking” now reaches this local master. Stable competition destination: `results.html?state=pending` for the end transition; completed/refund/review fixtures are separate `state=settled`, `partial`, `tied`, `zero`, `review`, `refund` examples. Opening or changing a fixture never authenticates, settles, refunds or alters a balance.
 
-The receipt’s “Revisar estados” selects receipt outcomes, data loading/error/unavailable/empty/partial/recovered examples and source-valid long financial/name content. “Volver a consultar” preserves pending/review. The two long-form disclosures explain existing meanings without creating another terms policy. All artwork and font files reuse accepted assets unchanged; no new graphic source/export was required. [Ticket evidence](../../docs/work/spec64/issue-69.md) records source arithmetic, actual checks, rendered observations and limits.
+The receipt’s “Revisar estados” selects independent outcomes, data loading/error/unavailable/empty/partial/recovered examples and source-valid long financial/name content. “Tus puntos”/position come from the valid saved game result, independently of pending money; an unfinished refund has no final points. “Volver a consultar” and display recovery preserve pending/review. Culebreo details, rooms and ranking are real local links. The calm selected-A composition reuses artwork and font bytes unchanged; no new graphic/export is required. [Current #89 evidence](../../docs/work/spec83/issue-89.md) and [integration contract](results-integration.md) record actual checks and existing backend support/later binding. [Historical #69 evidence](../../docs/work/spec64/issue-69.md) retains the original exact fixture arithmetic; it is not a second maintained receipt version.
 
 ```sh
 IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4173 npm run test:e2e -- test/e2e/identity_results.spec.ts --project=chromium --timeout=60000
