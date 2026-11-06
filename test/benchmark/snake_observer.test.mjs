@@ -55,3 +55,60 @@ test('native rejected snapshots and terminal-before-ACK are bounded and release 
  assert.equal(terminal.interrupted_inputs,1);assert.equal(terminal.timeouts,0);assert.equal(terminal.native_errors,0);assert.equal(terminal.terminal_rejoins,0);assert.equal(terminal.terminal,'pending_settlement');
  }finally{await browser.close();}
 });
+
+test('bounded rejection provenance correlates both terminal orders without retaining payloads or changing ACK histograms',async()=>{
+ const browser=await chromium.launch({headless:true});try{
+  for(const selection of ['original-0.2.0'])for(const terminalFirst of [false,true]){
+   const page=await browser.newPage();await page.goto('about:blank');
+   await page.evaluate(()=>{window.WebSocket=class extends EventTarget{send(){};};});
+   await page.evaluate(snakeObserverSource({selection}));
+   const result=await page.evaluate(({selection,terminalFirst})=>{
+    window.__snakeProbe.configure(1,['1','2'],'m');const socket=new WebSocket('https://example.test/game/websocket');
+    const rules=selection==='feedback-0.5.0'?'snake-configured-feedback-rules-v1':'snake-configured-steering-rules-v1';
+    const state={status:'running',rules_version:rules,elapsed_ms:299900,duration_ms:300000,arena_radius:400,natural_introduced:40,boost_enabled:true,sequences:{1:0,2:0},players:[1,2].map(user_id=>({user_id,x:0,y:0,angle:0,score:0,body:[{x:0,y:0}],boosting:false,protected_ms:0,deaths:0,last_loss:0,last_drop:0,last_collision_ms:0})),food:[],...(selection==='feedback-0.5.0'?{impulso:{user_id:1,available:false,reason:'no_resource',credit_ms:0,boosting:false},encounter:{user_id:1,cause:null,retained_mass:0}}:{})};
+    const receive=(ref,payload,event='phx_reply')=>socket.dispatchEvent(new MessageEvent('message',{data:JSON.stringify(['1',ref,'game:m',event,payload])}));
+    receive(null,state,'state');socket.send(JSON.stringify(['1','2','game:m','input',{seq:1,angle:0,boost:false}]));
+    const terminal={status:'pending_settlement',outcome:{version:1,elapsed_ms:300000,rules_version:rules,payout_version:'snake-adaptive-v1',players:[{user_id:1,score:0,rank:1},{user_id:2,score:0,rank:1}]}};
+    if(terminalFirst)receive(null,terminal,'state');
+    receive('2',{status:'error',response:{reason:'finished',password:'must-never-survive'}});
+    if(!terminalFirst)receive(null,terminal,'state');
+    const first=window.__snakeProbe.report();
+    // Duplicate and foreign replies cannot manufacture another correlated
+    // rejection; the saved terminal timestamp remains the first observation.
+    receive('2',{status:'error',response:{reason:'finished'}});
+    receive('foreign',{status:'error',response:{reason:'private-untrusted-secret'}});
+    receive(null,terminal,'state');const after=window.__snakeProbe.report();
+    socket.send(JSON.stringify(['1','3','game:m','input',{seq:2,angle:0,boost:false}]));receive(null,terminal,'state');receive('3',{status:'ok',response:{seq:2}});const lateAck=window.__snakeProbe.report();
+    for(let seq=3;seq<=22;seq++){socket.send(JSON.stringify(['1',String(seq+1),'game:m','input',{seq,angle:0,boost:false}]));receive(String(seq+1),{status:'error',response:{reason:'private-untrusted-secret'}});}
+    const bounded=window.__snakeProbe.report();
+    socket.send(JSON.stringify(['1','24','game:m','input',{seq:23,angle:0,boost:false}]));const newer=new WebSocket('https://example.test/game/websocket');receive('24',{status:'error',response:{reason:'finished'}});const staleEpoch=window.__snakeProbe.report();
+    // Only this fake-socket unit advances an observer clock; it never drives a
+    // game, native RAF or any quality workload.
+    let fakeNow=performance.now()+100;Object.defineProperty(performance,'now',{value:()=>fakeNow});
+    newer.send(JSON.stringify(['1','25','game:m','input',{seq:24,angle:0,boost:false}]));
+    const nextReceive=(ref,payload,event='phx_reply')=>newer.dispatchEvent(new MessageEvent('message',{data:JSON.stringify(['1',ref,'game:m',event,payload])}));
+    nextReceive(null,terminal,'state');fakeNow+=5001;nextReceive('25',{status:'error',response:{reason:'finished'}});const expired=window.__snakeProbe.report();
+    window.__snakeProbe.stop();return {first,after,lateAck,bounded,staleEpoch,expired};
+   },{selection,terminalFirst});
+   const data=result.first.input_rejections;
+   assert.equal(data.events.length,1);assert.equal(data.reasons.finished,1);
+   assert.equal(data.events[0].sequence,1);assert.equal(data.events[0].reason,'finished');
+   assert.ok(data.events[0].sent_at_ms<=data.events[0].reply_at_ms);
+   assert.equal(data.events[0].latest_public_status,terminalFirst?'pending_settlement':'running');
+   assert.equal(data.events[0].after_terminal,terminalFirst);
+   assert.ok(Number.isFinite(data.first_terminal_at_ms));
+   assert.equal(result.after.input_rejections.first_terminal_at_ms,data.first_terminal_at_ms);
+   assert.equal(result.after.input_rejections.events.length,1);
+   assert.equal(JSON.stringify(data).includes('must-never-survive'),false);
+   assert.equal(result.after.histograms.matched_ack_rtt.count,0);
+   assert.equal(result.after.timeouts,0);
+   assert.equal(result.lateAck.late_acked,1);assert.equal(result.lateAck.interrupted_inputs,0);assert.equal(result.lateAck.histograms.matched_ack_rtt.count,0);
+   assert.equal(result.bounded.input_rejections.events.length,16);assert.equal(result.bounded.input_rejections.dropped,5);assert.equal(result.bounded.input_rejections.reasons.other,20);
+   assert.equal(JSON.stringify(result.bounded.input_rejections).includes('private-untrusted-secret'),false);
+   assert.equal(result.staleEpoch.rejected,21);assert.equal(result.staleEpoch.interrupted_inputs,1);
+   assert.equal(result.expired.rejected,21);assert.equal(result.expired.interrupted_inputs,2);
+   for(const report of [result.first,result.after,result.lateAck,result.bounded,result.staleEpoch,result.expired])assert.equal(report.input_accounting.unresolved,0);
+   await page.close();
+  }
+ }finally{await browser.close();}
+});

@@ -60,7 +60,7 @@ export function installLocalSceneObserver() {
     if (['game-canvas', 'practice-canvas'].includes(this.canvas?.id) && started !== null) {
       const completed = performance.now(); h.draw_cpu.add(completed - started); started = null; draws++;
       const own = this.canvas.id === 'practice-canvas' ? 1 : document.querySelector('#authoritative-game')?.dataset.userId;
-      scenes.draw(this.canvas, completed, own, intent, window.__snakeProbe?.controllerDiagnostic());
+      scenes.draw(this.canvas, completed, own, intent, window.__snakeProbe?.controllerDiagnostic?.());
     }
     return value;
   };

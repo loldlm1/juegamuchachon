@@ -51,3 +51,18 @@ test('contact and steering join replies retain optional safe correlation without
   response.players.pop();assert.equal(decodeSnakeFrame(JSON.stringify(['1','1','game:'+match,'phx_reply',{status:'ok',response}]),match,ids),null);
  }
 });
+
+test('rejected input replies expose only a fixed safe reason enum for original and selected profiles',()=>{
+ for(const policy of [undefined,{selection:'feedback-0.5.0',ownId:'1'}]){
+  for(const reason of ['finished','sequence','invalid_input','rate_limited','unauthorized','unavailable']){
+   const raw=JSON.stringify(['1','2','game:'+match,'phx_reply',{status:'error',response:{reason,password:'must-never-survive'}}]);
+   const decoded=decodeSnakeFrame(raw,match,ids,null,policy);
+   assert.equal(decoded?.rejected_reason,reason);assert.equal(decoded.rejected,true);
+   assert.equal(JSON.stringify(decoded).includes('must-never-survive'),false);
+  }
+  for(const reason of ['private-untrusted-secret',{password:'must-never-survive'},null]){
+   const raw=JSON.stringify(['1','2','game:'+match,'phx_reply',{status:'error',response:{reason}}]);
+   assert.equal(decodeSnakeFrame(raw,match,ids,null,policy)?.rejected_reason,'other');
+  }
+ }
+});

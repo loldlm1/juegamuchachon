@@ -198,6 +198,10 @@ try {
   report.response_probe = probe.report();
   report.metrics_after = operator('metrics').metrics;
   if (report.metrics_after.active !== true || report.metrics_after.run_id !== run) throw new Error('complete_active_collector_required');
+  // The existing off-play metrics read gives final replies time to arrive.
+  // Refresh only bounded input accounting before disposing the observers;
+  // active-play histograms and control policy are unchanged.
+  report.clients = await Promise.all(pages.map(page => page.evaluate(() => window.__snakeProbe.report())));
   for (const page of pages) await page.evaluate(() => window.__snakeProbe.stop());
   if (!report.clients.every(c => ['pending_settlement', 'settled'].includes(c.terminal))) throw new Error('all_twelve_finite_outcomes_required');
   let verified;
