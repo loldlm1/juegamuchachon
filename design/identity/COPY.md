@@ -130,10 +130,10 @@ Rendered sources: [results.html](results.html), [ranking.html](ranking.html) and
 | Pending | `MatchResultLive.status/1`, `pending_settlement` | “Liquidación pendiente” / “Por confirmar” | No credited prize, net or settlement time is invented; consulting does not initiate settlement. |
 | Review | Existing settlement/recovery error status | “Resultado en revisión” / “No hay una liquidación confirmada” | No promise of award/refund, no participant resolution control. |
 | Full interruption refund | ADR0005 / `Recovery.refund/1`, `refund_minor=entry`, `net_minor=0`, fee0 | “Entrada devuelta completa” / “Sin ganancia por la devolución” | Full entry restored without commission, no prize, partial match not resumed. Distinct refund line; neutral zero net. |
-| Ranking | `Rankings.standings/2`, `RankingLive.render/1` | “Ranking de ganancias” / “Aquí cuenta la diferencia” / “Tu posición” | Settled accumulated net, not wallet balance or gross prizes; excludes recargas/retiros/practice. Top ten plus own position. |
-| Period | `Rankings` IANA SQL bounds | “Hoy” / “Esta semana” / “Hora de Caracas (America/Caracas)” | Fixed synthetic dates5Nov2026 and2–8Nov2026; Monday start; finished-at period once settled. |
-| Empty / loading / error / unavailable | Bounded data specimens | “Todavía no hay partidas liquidadas” / “Cargando la muestra…” / “No pudimos mostrar los datos” / “Estos datos no están disponibles” | Fixed loading, no unseen request or outcome. Show/recover action returns the same synthetic state. |
-| Partial / recovered | Bounded data specimens | “Vista parcial” / “Muestra completa recuperada” | Missing rows are explicitly disclosed; a recovered view is not a completed financial operation. |
+| Ranking | Current global backend prior art; selected standalone contract now in #92 below | “Ranking de ganancias” / “Aquí cuenta la diferencia” | Complete signed aggregation, positive public list, full-population participation and separate own result. |
+| Period | Selected #92 contract below; backend retains global daily/weekly bounds | “Hoy” / “Esta semana” / “Histórico” | Culebreo / week default, Caracas/Monday and finish-date attribution; exact range and available history start/cutoff. |
+| Receipt empty / loading / error / unavailable | Bounded receipt specimens | “Todavía no hay partidas liquidadas” / “Cargando la muestra…” / “No pudimos mostrar los datos” / “Estos datos no están disponibles” | Fixed loading, no unseen request or outcome. Show/recover action returns the same synthetic state. |
+| Receipt partial / recovered | Bounded receipt specimens | “Vista parcial” / “Muestra completa recuperada” | Missing rows are explicitly disclosed; a recovered view is not a completed financial operation. |
 | Long-form | Shared data/type pattern; explanatory source/glossary text | “Leer las cuentas con calma” / “Leer el ranking con calma” | Readable explanations, no new terms policy or acceptance checkbox. ADR0008 single registration consent retained. |
 
 Exact punctuation and paragraphs live in the rendered sources. The financial fixtures and actual source invocations are recorded in [#69 evidence](../../docs/work/spec64/issue-69.md).
@@ -207,3 +207,17 @@ The [selected A seed](treatments/) supplies the current 0.2.0 catalog copy. The 
 | Current effects/food | “Impulso: consume masa ganada, nunca chapitas.” / “Reaparición protegida: no hay impulso durante la protección.” / exact collision-food 12/5 | Presentation fixture, no pickups, score mutation or gameplay simulation. |
 | Reviewer status | “A · Ilustración viva elegida por el propietario.” / reviewed source identifiers / expanded work still in review | Records the actual choice; no unseen refinement or final package acceptance. |
 | Old B link | “El tratamiento B · Formas claras se retiró tras la elección del propietario. Este enlace muestra A · Ilustración viva.” | Presentation fallback only; no rejected renderer or new account permission. |
+
+## #92 — complete Culebreo ranking and read lifecycle
+
+[ranking.html](ranking.html) consumes [ranking-model.mjs](ranking-model.mjs), [ranking-view.mjs](ranking-view.mjs) and the explicit [local fixture reader](ranking-fixtures.mjs). [Ticket evidence and backend delta](../../docs/work/spec83/issue-92.md) distinguish executed prototype behavior from source observations and proposed integration.
+
+| Context | Spanish meaning/action | Preserved boundary |
+| --- | --- | --- |
+| Scope/default | “Culebreo”, “Esta semana”; “Hoy”, “Histórico” | Every list/count/own result uses the same game, period, test cohort, eligibility and cutoff. Available history begins12Oct2026 in the fixture, not an invented lifetime. |
+| Participation | “X de Y” / “Cuentas con beneficio positivo” | X counts strictly positive account totals; Y counts all eligible accounts once, including losses/zero, independent of ten visible rows. Neither people nor odds. |
+| Own result | “Pérdida neta acumulada”, “Sin beneficio ni pérdida”, “Fuera de los diez primeros” | Negative/zero have no positive-list position. No result and signed-out are separate from zero. |
+| Loading/refresh | “Actualizar ranking”, “Última lectura completa” | Entry, changed period or deliberate refresh only; no polling. Review-only read counts describe local promises, never backend cost. |
+| Failed/incomplete read | “Resumen no disponible” / “Volver a intentar” | Unknown is not zero. Only an older complete snapshot of this same selection may remain, labeled with its original time. |
+| Correction | “Una partida liquidada más tarde o una corrección puede cambiar un período anterior” | Finish date remains authoritative; reading cannot settle, refund or award money. |
+| Units | “Chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje. No son Bs reales.” | Exact signed hundredths; premio already reflects commission. No conversion or new financial policy. |
