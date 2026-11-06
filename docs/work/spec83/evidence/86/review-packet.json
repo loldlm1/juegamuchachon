@@ -49,8 +49,8 @@
     },
     {
       "path": "design/identity/assets.json",
-      "bytes": 49295,
-      "sha256": "8e1c37726c1f10037914893ee706df2fe853ca0648a394e7229eaacde94d0e70"
+      "bytes": 49617,
+      "sha256": "fdfbbae806fdab0d83058266df2962868aa956cdb14f318ffecc68c823a8c4e5"
     },
     {
       "path": "design/identity/catalog-preview.md",
@@ -66,6 +66,11 @@
       "path": "test/benchmark/identity_catalog_preview.test.mjs",
       "bytes": 1535,
       "sha256": "9150b0b18a9ef7b2b44c3b21f772da0489f9ba690192c66c17a481c380425660"
+    },
+    {
+      "path": "test/e2e/identity_rooms.spec.ts",
+      "bytes": 23420,
+      "sha256": "4f38fe1b44edaf8724b52ac9d32d447130ca756081d7f4af9318eb66305df005"
     }
   ],
   "proofs": [
@@ -110,5 +115,25 @@
     "inheritedRecordsUnchanged": 52,
     "retiredAdapter": "treatments/art.js; explicit exact-revision metadata retained",
     "addedComposition": "catalog-preview.js"
+  },
+  "integratedLatest": "87692720fbaeb3fcf559899c090460baf99aa9fc",
+  "joinedMerge": "91c4392",
+  "finalAffectedChecks": {
+    "beforeFinalLabelCorrection": {
+      "catalogPreviewCompatibility": 26,
+      "expandedLifecycleAndGates": 19
+    },
+    "afterFinalLabelCorrection": {
+      "affectedGreen": 11,
+      "native": 3
+    },
+    "afterLatest87Merge": {
+      "joinedPass": 21,
+      "joinedTotal": 22,
+      "finding": "Harness synchronization; awaited visible Culebreo heading before resolving action present in both catalog/detail",
+      "focusedCorrectedPass": 1,
+      "focusedCorrectedTotal": 1
+    },
+    "combinedAfterFixClaimed": false
   }
 }
