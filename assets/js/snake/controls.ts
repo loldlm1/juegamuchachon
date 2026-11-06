@@ -17,7 +17,7 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
   let preferences = validatePreferences(initial) || defaults()
   let desired: number | null = null, target: Point | null = null, disposed = false
   let keyBoost = false, mouseBoost = false, boostPointer: number | null = null, stickPointer: number | null = null
-  const boundedTurning = root.dataset?.gameRelease === '0.2.0'
+  const boundedTurning = ['0.2.0', '0.3.0'].includes(root.dataset?.gameRelease || '')
   const keys = new Set<string>(), nativeBoostKeys = new Set<string>(), listeners: (() => void)[] = []
   const boost = root.querySelector?.<HTMLButtonElement>('#snake-boost')
   const joystick = root.querySelector?.<HTMLButtonElement>('#snake-joystick')

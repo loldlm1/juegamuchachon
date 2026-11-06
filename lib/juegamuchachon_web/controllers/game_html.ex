@@ -41,6 +41,13 @@ defmodule JuegamuchachonWeb.GameHTML do
         <p id="game-status" role="status" aria-live="polite">Conectando con la partida…</p>
         <p id="game-time"></p>
         <p id="snake-score">Masa ganada: 0 puntos</p>
+        <p
+          :if={@contract["rules_version"] == "snake-configured-impulso-rules-v1"}
+          id="snake-impulso"
+          aria-live="off"
+        >
+          Impulso sin confirmar.
+        </p>
       </header>
       <output
         id="snake-performance"

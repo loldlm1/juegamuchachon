@@ -41,7 +41,8 @@ defmodule JuegamuchachonWeb.GameComponents do
       <p>
         Serpientes · candidata {@contract["game_release"]} · {if @contract["rules_version"] in [
                                                                    "snake-configured-contact-rules-v1",
-                                                                   "snake-configured-steering-rules-v1"
+                                                                   "snake-configured-steering-rules-v1",
+                                                                   "snake-configured-impulso-rules-v1"
                                                                  ],
                                                                  do: "juego completo",
                                                                  else:
@@ -66,7 +67,7 @@ defmodule JuegamuchachonWeb.GameComponents do
           "boost_speed_per_second"
         ]} unidades por segundo. Cada {@contract["boost_quantum_ms"]} ms de impulso cuestan {@contract[
           "boost_cost_mass"
-        ]} punto de masa ganada, pagado antes de acelerar. El tiempo pagado se conserva al soltar; los toques cortos no evitan el coste. Sin masa ni tiempo pagado, vuelves a la velocidad normal. La masa gastada desaparece y acorta el cuerpo.
+        ]} punto de masa ganada, pagado antes de acelerar. El tiempo pagado se conserva al soltar; un primer toque corto también paga un punto entero. Nunca gasta chapitas. Sin masa ni tiempo pagado, vuelves a la velocidad normal. La masa gastada desaparece y acorta el cuerpo.
       </p>
       <p :if={@contract["collision_version"]} id="snake-comeback-rules">
         Cruzar el borde causa pérdida de masa y Reaparición sin otra Entrada. Conservas 0% hasta el primer 20% del tiempo; después aumenta de forma lineal hasta 20%, 40%, 60% y 70% al 40%, 60%, 80% y 100% del tiempo. Se redondea hacia abajo sobre tu masa actual. La mitad entera de la pérdida queda como comida de colisión con su valor visible; el resto desaparece.

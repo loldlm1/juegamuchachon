@@ -10,10 +10,18 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
     Rooms
   }
 
+  defmodule RuntimeWallClock do
+    @behaviour Juegamuchachon.Clock
+    def utc_now do
+      DateTime.add(DateTime.utc_now(:second), div(GameFixtures.Clock.monotonic_ms(), 1000))
+    end
+  end
+
   setup do
     GameFixtures.runtime_setup()
-    keys = [:benchmark_fixture_enabled, :snake_preview_enabled]
+    keys = [:benchmark_fixture_enabled, :snake_preview_enabled, :clock]
     old = Map.new(keys, &{&1, Application.fetch_env(:juegamuchachon, &1)})
+    Application.put_env(:juegamuchachon, :clock, RuntimeWallClock)
     Application.put_env(:juegamuchachon, :benchmark_fixture_enabled, true)
     Application.put_env(:juegamuchachon, :snake_preview_enabled, true)
 
@@ -23,6 +31,17 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
         {key, :error} -> Application.delete_env(:juegamuchachon, key)
       end)
     end)
+
+    # This suite replays the immutable original-source baseline reader, not the new candidate launcher.
+    {:ok, _} =
+      Repo.transact(fn ->
+        gate = Rooms.lock_gate!()
+        settings = Rooms.GameSettings.ensure!("snake-primitive", gate)
+
+        settings
+        |> Ecto.Changeset.change(rules_version: "snake-configured-steering-rules-v1")
+        |> Repo.update()
+      end)
 
     :ok
   end
@@ -38,6 +57,19 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
       user = Accounts.get_user_by_email_and_password(actor.email, actor.password)
       assert user.role == :player and Accounts.User.email_verified?(user)
     end
+  end
+
+  test "original-source baseline operator fails closed against the newly selected candidate policy" do
+    settings = Repo.get!(Rooms.GameSettings, "snake-primitive")
+
+    settings
+    |> Ecto.Changeset.change(rules_version: "snake-configured-impulso-rules-v1")
+    |> Repo.update!()
+
+    users = Repo.aggregate(Accounts.User, :count)
+    assert {:error, :policy_mismatch} = Operator.prepare(Ecto.UUID.generate(), "snake12")
+    assert Repo.aggregate(Accounts.User, :count) == users
+    assert Repo.aggregate(Rooms.Room, :count) == 0
   end
 
   test "saved contact0.1 reader preserves exact legacy contract while rejecting a current-profile mismatch" do
@@ -109,7 +141,8 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
   test "saved real N12 outcome verifies exact ledger, owner amounts and original identities; altered award is rejected" do
     alias Juegamuchachon.{GameRuntime, Games, Settlements}
     {:ok, m} = Operator.prepare(Ecto.UUID.generate(), "snake12")
-    {:ok, room} = Rooms.open_game_room("snake-primitive")
+    {:ok, quote} = Juegamuchachon.Games.SnakeSteeringProfile.quote()
+    {:ok, room} = Repo.insert(struct(Rooms.Room, quote))
 
     identities =
       for actor <- m.actors do
@@ -184,7 +217,8 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
 
     assert SnakeCohort.verify(saved).operation_ids == result.operation_ids
     Repo.update!(Ecto.Changeset.change(p, prize_minor: p.prize_minor + 1))
-    assert_raise MatchError, fn -> SnakeCohort.verify(saved) end
+    # The ranking reader excludes an invalid saved award before this verifier's own amount check.
+    assert_raise BadMapError, fn -> SnakeCohort.verify(saved) end
   end
 
   test "cleanup retains private ownership while pending transfers or held balances exist, then deletes only the twelve actors" do
@@ -228,7 +262,8 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
     import Juegamuchachon.AccountsFixtures
     alias Juegamuchachon.Wallets
     {:ok, m} = Operator.prepare(Ecto.UUID.generate(), "snake12")
-    {:ok, room} = Rooms.open_game_room("snake-primitive")
+    {:ok, quote} = Juegamuchachon.Games.SnakeSteeringProfile.quote()
+    {:ok, room} = Repo.insert(struct(Rooms.Room, quote))
     foreign = user_fixture()
 
     {:ok, _} =

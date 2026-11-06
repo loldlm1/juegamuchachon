@@ -1,3 +1,4 @@
+import {impulsoText} from './impulso.ts'
 import {controls} from './controls.ts'
 import {mountSettings} from './settings.ts'
 import {draw, interpolate, remainingTime} from './render.ts'
@@ -24,6 +25,7 @@ export function mountPractice(root: HTMLElement) {
   const settingsCleanup = mountSettings(settings)
   const hud = createPerformanceHud(root.querySelector('#snake-performance') || null)
   const score = root.querySelector<HTMLElement>('#snake-score')
+  const impulso = root.querySelector<HTMLElement>('#snake-impulso')
   const names: Record<number, string> = {1: 'Tú', 2: 'Bot local'}
   const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-snake-angle],#snake-boost,#snake-joystick')]
   let worker: Worker | null = null, run: string | null = null, sourceUrl: string | null = null
@@ -37,6 +39,7 @@ export function mountPractice(root: HTMLElement) {
   function setStatus(value: string, text: string) {
     root.dataset.status = value
     status.textContent = text
+    if (impulso && value !== 'running') impulso.textContent = value === 'loading' ? 'Impulso sin confirmar.' : 'Impulso no disponible. La práctica no está en curso.'
     startButton.disabled = ['loading', 'running'].includes(value)
     buttons.forEach(button => {button.disabled = value !== 'running'})
   }
@@ -54,6 +57,7 @@ export function mountPractice(root: HTMLElement) {
     }
     if (sourceUrl) URL.revokeObjectURL(sourceUrl)
     sourceUrl = null; current = previous = null; queued = null
+    if (impulso) impulso.textContent = 'Impulso sin confirmar.'
   }
   function fail(phase: IncidentPhase = 'worker_failed') {
     diagnostics.observe(phase)
@@ -128,11 +132,12 @@ export function mountPractice(root: HTMLElement) {
         root.dataset.elapsed = String(current.elapsed_ms)
         const player = current.players[0]
         if (score) score.textContent = `Masa ganada: ${player.score} puntos`
+        if (impulso) impulso.textContent = impulsoText(current, player).slice(3)
         time.textContent = remainingTime(current.elapsed_ms, current.duration_ms)
         stateText.textContent = `Masa ganada: ${player.score} puntos · Bot local: ${current.players[1].score} puntos` +
           (player.deaths ? ` · Reaparición ${player.deaths}: perdiste ${player.last_loss}; comida de colisión ${player.last_drop}` : '') +
           (player.protected_ms ? ` · Protección: ${(player.protected_ms / 1000).toFixed(1).replace('.', ',')} s · Puedes dirigir; sin recoger, dañar ni bloquear` : '') +
-          (player.boosting ? ' · Impulso activo: gasta masa ganada' : ' · Impulso detenido')
+          impulsoText(current, player)
       }
       worker.onerror = event => {event.preventDefault(); fail()}
       worker.onmessageerror = () => fail()

@@ -356,6 +356,10 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
     """
   end
 
+  defp rule_label("snake-configured-impulso-rules-v1"),
+    do:
+      "Serpientes · experimento Impulso 1 punto/500 ms · giro según tamaño · duración configurable"
+
   defp rule_label("snake-configured-steering-rules-v1"),
     do:
       "Serpientes · premios adaptativos, impulso, colisiones y reaparición · giro según tamaño · duración configurable"

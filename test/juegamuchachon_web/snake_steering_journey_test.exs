@@ -51,9 +51,9 @@ defmodule JuegamuchachonWeb.SnakeSteeringJourneyTest do
   } do
     %{conn: owner} = Juegamuchachon.AdminFixtures.mfa_owner(conn)
     body = get(owner, "/admin/salas/configuracion?game=snake-primitive") |> html_response(200)
-    assert body =~ "snake-configured-steering-rules-v1"
+    assert body =~ "snake-configured-impulso-rules-v1"
     assert body =~ "giro según tamaño"
-    assert body =~ "Candidata 0.2.0"
+    assert body =~ "Candidata 0.3.0"
     assert body =~ "future-room-settings"
   end
 
@@ -70,7 +70,8 @@ defmodule JuegamuchachonWeb.SnakeSteeringJourneyTest do
           settings |> Ecto.Changeset.change(max_players: n) |> Repo.update()
         end)
 
-      {:ok, room} = Rooms.open_game_room("snake-primitive")
+      {:ok, quote} = SnakeSteeringProfile.quote(%{max_players: n})
+      {:ok, room} = Repo.insert(struct(Rooms.Room, quote))
       assert room.game_release == "0.2.0"
       assert room.rules_version == "snake-configured-steering-rules-v1"
 

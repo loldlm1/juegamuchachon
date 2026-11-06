@@ -21,7 +21,7 @@ defmodule JuegamuchachonWeb.PracticeHTML do
           height="880"
           data-viewport="immersive"
           data-camera-mode="own"
-          data-camera-span={if @profile["game_release"] == "0.2.0", do: "520", else: "880"}
+          data-camera-span={if @profile["camera"] == "own-follow-520", do: "520", else: "880"}
           aria-label="Arena de práctica con tu serpiente, un bot y comida"
           aria-describedby="snake-controls-help practice-state"
         />
@@ -30,6 +30,13 @@ defmodule JuegamuchachonWeb.PracticeHTML do
           <p id="practice-status" role="status" aria-live="polite">Práctica detenida.</p>
           <p id="practice-time">Tiempo de práctica: {div(@profile["duration_ms"], 1000)} segundos.</p>
           <p id="snake-score">Masa ganada: 0 puntos</p>
+          <p
+            :if={@profile["rules_version"] == "snake-configured-impulso-rules-v1"}
+            id="snake-impulso"
+            aria-live="off"
+          >
+            Impulso sin confirmar.
+          </p>
         </header>
         <output
           id="snake-performance"
