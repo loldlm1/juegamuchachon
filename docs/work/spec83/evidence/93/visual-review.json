@@ -1,0 +1,28 @@
+{
+  "reviewer": "coordinating Codex agent",
+  "basis": "explicit owner delegation in docs/work/spec83/owner-direction.md",
+  "status": "agent-reviewed-under-owner-delegation",
+  "masterReview": "Viewed both exact native outputs in generation.json; accepted revised master directions: cohesive character/material, clear silhouettes, quiet framing, distinct warm Corredera and teal/color-plane Pinta.",
+  "composedReview": "Viewed exact large proof, Corredera320 card and Pinta390 detail; accepted separate titles, small/expanded silhouettes, navy shell, honest unavailable state and Culebreo return. No visual revision or generation retry.",
+  "reviewedArtifacts": [
+    {
+      "path": "future-catalog-proof-1280x800.png",
+      "sha256": "4448aff1b42e8d450dc31783fd48b4df3a09d740e3a8b6b82d4c7130fc38d636"
+    },
+    {
+      "path": "corredera-card-320x812.png",
+      "sha256": "8235c8865d33f5d42ffd14572f8defe1ce911782e52b80606d3fee724fbc081f"
+    },
+    {
+      "path": "pinta-la-zona-detail-390x844.png",
+      "sha256": "0f5fcfa8c941024a8c3a49fa11c4780c8af13edac03958b00d6869b0eef53fd4"
+    }
+  ],
+  "limits": "No direct owner review of unseen revisions; no physical-device, actual game or art-performance acceptance.",
+  "finalReview": "Coordinating agent re-viewed current corrected-intrinsic-dimensions Corredera320 card and accepted final current framing under delegation; prior accepted1280 proof/Pinta390 detail hashes remain unchanged.",
+  "supersededCardReviewHash": {
+    "path": "corredera-card-320x812.png",
+    "sha256": "45a2bf056ffc70b570d3d7280ba863ad28cc966d274bb6f1a1e9d878b67508a2",
+    "reason": "Earlier accepted card framing before HTML intrinsic dimensions matched actual revised title source; current capture is the maintained evidence."
+  }
+}

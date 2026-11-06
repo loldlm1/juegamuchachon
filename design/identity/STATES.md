@@ -74,7 +74,9 @@ The browser suite checks actual navigation/state feedback, labels/focus, rendere
 
 Escape dismisses presentation panels without reset/retry. Completed/error labels and the displayed score/effect remain until a deliberate reset/retry (or explicit reviewer state selection); the menu and catalog exit stay usable. The keyboard check also follows the skip link to the actual main element.
 
-## Ticket #72 — future-game catalog destinations
+## #93 — current future-game catalog destinations
+
+Current artwork and title composition replace the #72 presentation in place. The [original state inventory](https://github.com/loldlm1/juegamuchachon/blob/37b79f005547bb4852176cfb1f9a0a2ffeb03d07/design/identity/STATES.md#ticket-72--future-game-catalog-destinations) remains historical; no future game becomes playable. See [#93 evidence](../../docs/work/spec83/issue-93.md) and [source-backed handoff](future-concepts-integration.md).
 
 | Family | State / trigger | Visible feedback and safe next action | #72 evidence |
 | --- | --- | --- | --- |
@@ -86,7 +88,7 @@ Escape dismisses presentation panels without reset/retry. Completed/error labels
 | Future concept/long | Reviewer text checkbox | Longer genre-specific proposals wrap within the same card/detail hierarchy. | Five target viewport captures; no horizontal overflow. |
 | Future concept/assets | Large1120px and small640px exports, title vectors | Text-free opaque masters/export crops with visible faces, separate exact title layers. | Local decode/network checks, proof sheet, actual rendered review. |
 
-#72 delivers these bounded catalog concepts, not either game. Dedicated future-game loading/error/success/registration states do not apply: opening a proposal is immediate in-document information, with no download operation, submission, queue or match. Existing catalog empty/error/fixed-loading/recovery states remain unchanged. Shared shell/account/game tests retain their own scope; full-game/device acceptance remains outstanding.
+#93 delivers bounded static catalog concepts, not either game. Image delivery failure shows “No pudimos cargar esta ilustración. La propuesta sigue en proyecto.” and hides the failed cover; failed detail title art reveals its native text heading. Successful delivery restores artwork. Names, unavailable state and navigation remain usable. Dedicated future-game loading/error/success/registration states do not apply: opening a proposal is immediate in-document information, with no download operation, submission, queue or match. Existing catalog empty/error/fixed-loading/recovery states remain unchanged. Shared shell/account/game tests retain their own scope; full-game/device acceptance remains outstanding.
 
 ## #88 — selected A competitive family
 

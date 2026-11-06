@@ -145,15 +145,40 @@ const futureConcepts = {
     title: 'Corredera', genre: 'Carreras de obstáculos',
     short: 'Una propuesta con ganas de carrera. Todavía estamos dándole forma.',
     long: 'Una propuesta de carreras de obstáculos con energía para compartir. La estamos pensando con calma; por ahora puedes conocer su ilustración y volver a los juegos disponibles.',
-    alt: 'Personaje coral y dorado entre formas azules: ilustración conceptual de Corredera',
+    alt: 'Personaje coral y ámbar de gesto confiado entre formas escultóricas azules: ilustración conceptual de Corredera',
   },
   'pinta-la-zona': {
     title: 'Pinta la Zona', genre: 'Captura de territorio',
     short: 'Una propuesta para darle color al encuentro. Por ahora, sigue en proyecto.',
     long: 'Una propuesta de captura de territorio para darle color al encuentro. La estamos pensando con calma; por ahora puedes conocer su ilustración y volver a los juegos disponibles.',
-    alt: 'Personaje turquesa entre regiones abstractas de colores: ilustración conceptual de Pinta la Zona',
+    alt: 'Personaje turquesa facetado de gesto sereno sobre planos abstractos de color: ilustración conceptual de Pinta la Zona',
   },
 };
+
+// A missing illustration never removes the proposal's name, status or next action.
+function bindFutureArtwork() {
+  document.querySelectorAll('.future-art, .future-detail-art').forEach(picture => {
+    const image = picture.querySelector('img');
+    const fallback = picture.nextElementSibling;
+    const update = () => {
+      const failed = image.complete && image.naturalWidth === 0;
+      picture.hidden = failed;
+      fallback.hidden = !failed;
+    };
+    image.addEventListener('load', update);
+    image.addEventListener('error', update);
+    if (image.complete) update();
+  });
+  const title = byId('future-title-art');
+  const updateTitle = () => {
+    const failed = title.complete && title.naturalWidth === 0;
+    title.hidden = failed;
+    byId('future-title-text').classList.toggle('visually-hidden', !failed);
+  };
+  title.addEventListener('load', updateTitle);
+  title.addEventListener('error', updateTitle);
+  if (title.complete) updateTitle();
+}
 
 function renderFutureConcept() {
   document.querySelectorAll('[data-future-description]').forEach(element => {
@@ -163,7 +188,8 @@ function renderFutureConcept() {
   const key = location.hash.slice(1);
   const concept = Object.hasOwn(futureConcepts, key) ? futureConcepts[key] : null;
   if (!concept) return false;
-  byId('future-detail-title').textContent = concept.title;
+  byId('future-title-text').textContent = concept.title;
+  byId('future-title-art').src = `./exports/${key}-title.svg`;
   byId('future-genre').textContent = concept.genre;
   byId('future-description').textContent = longChoice.checked ? concept.long : concept.short;
   byId('future-cover').src = `./exports/${key}-cover.webp`;
@@ -224,6 +250,7 @@ document.querySelectorAll('[data-action]').forEach(button => {
   });
 });
 byId('retired-treatment-notice').hidden = new URLSearchParams(location.search).get('treatment') !== 'clean';
+bindFutureArtwork();
 renderAccount();
 renderCatalog();
 // Keep the skip link first in the initial keyboard order.

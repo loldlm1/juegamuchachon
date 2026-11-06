@@ -70,7 +70,9 @@ cp design/identity/masters/culebreo-elements.svg design/identity/exports/culebre
 
 The owner explicitly approved this initial gameplay-art/practice sample on 2026-11-05: “Approve this initial Culebreo sample”, against corrected code/art candidate `7bd5c19` (independent integration `ef09b807`,35/35 browser checks). See the [current execution record](../../docs/work/spec-64.md) for approval scope and [ticket66 evidence](../../docs/work/spec64/issue-66.md) for the original delivery history. This satisfies #74’s representative game-sample gate and preserves that exact initial approval. Later local compositions are included in the design 0.1.0 acceptance summarized above; physical/full-target and art-performance acceptance remain separate.
 
-## Ticket #72 — future-game catalog concepts
+## Ticket #72 — historical0.1 future-game catalog concepts
+
+This section preserves original prompts, input roles and approval. #93 supersedes the two current cover/title families; exact original [masters/exports/title sources/recipe](https://github.com/loldlm1/juegamuchachon/tree/37b79f005547bb4852176cfb1f9a0a2ffeb03d07/design/identity) remain in Git. Raw captured hash/count packets are historical, not current inventory requirements.
 
 Generated on 2026-11-05 with the native `image_gen__imagegen` tool, one opaque cover per proposal; no CLI/API fallback, API key, paid design service, model install or dependency was used. Both strongest bundled owner PNG boards were first inspected with `view_image`. **They were visually consulted by the agent, not attached as image inputs to these two calls.** Prompts below carry the observed style constraints. Native output dimensions were1672×941 RGB for each master. These are detailed raster illustrations, not editable vector game art. Exact names remain separate HTML/SVG layers. Their covers and title treatments are now owner accepted as initial design 0.1.0 catalog concepts; neither game becomes playable or defined by this approval. #65's exact original approval and all original asset bytes remain unchanged.
 
@@ -78,7 +80,7 @@ The tool completed in about20seconds per call. It exposed no per-call price, mod
 
 ### Corredera — exact native prompt
 
-`transparent_background: false`; neither `referenced_image_paths` nor `num_last_images_to_include` was supplied. Master: `masters/corredera-cover-master-v1.png`.
+`transparent_background: false`; neither `referenced_image_paths` nor `num_last_images_to_include` was supplied. Original master: [`masters/corredera-cover-master-v1.png`](https://github.com/loldlm1/juegamuchachon/blob/37b79f005547bb4852176cfb1f9a0a2ffeb03d07/design/identity/masters/corredera-cover-master-v1.png).
 
 ```text
 Use case: stylized-concept.
@@ -95,7 +97,7 @@ Constraints: no snake, controller, cap, flag, crown, trophy, collectible, power-
 
 ### Pinta la Zona — exact native prompt
 
-`transparent_background: false`; neither image-reference parameter was supplied. Master: `masters/pinta-la-zona-cover-master-v1.png`.
+`transparent_background: false`; neither image-reference parameter was supplied. Original master: [`masters/pinta-la-zona-cover-master-v1.png`](https://github.com/loldlm1/juegamuchachon/blob/37b79f005547bb4852176cfb1f9a0a2ffeb03d07/design/identity/masters/pinta-la-zona-cover-master-v1.png).
 
 ```text
 Use case: stylized-concept.
@@ -117,7 +119,7 @@ Both masters are intentionally opaque: no alpha/cutout is needed for full-bleed1
 
 Each title is an original local Montserrat Black900 composition with a dark contour and a separate simple path underline: forward-slanted/golden for Corredera; upright/cyan with a stepped accent for Pinta la Zona. `masters/*-title-text.svg` retains actual live text; install the retained font before editing. `masters/*-title-outlined.svg` has one editable SVG path per glyph plus an independently editable accent. `exports/*-title.svg` copies that outlined source and is self-contained. No SVG embeds a raster, depends on remote fonts or claims raster editability. Existing FontTools reads the unchanged retained licensed font; no font source/license/export is replaced.
 
-`python3 design/identity/tools/export-future-catalog.py` rebuilds exports while preserving manual SVG masters. `--refresh-titles` deliberately reconstructs both title source kinds from the editable recipe. The initial accepted `export-assets.py` remains unchanged. [The future proof sheet](future-catalog-proof.html) and [ticket evidence](../../docs/work/spec64/issue-72.md) retain the actual small/large render and export observations. These catalog samples are included in the accepted design 0.1.0 baseline. Full-game art/mechanics remain separate work; physical-target and art-performance acceptance remain pending.
+The [original #72 export recipe](https://github.com/loldlm1/juegamuchachon/blob/37b79f005547bb4852176cfb1f9a0a2ffeb03d07/design/identity/tools/export-future-catalog.py) rebuilt those historical exports/title compositions. The maintained recipe now exports #93, whose current roles and exact generation record are below. The initial accepted `export-assets.py` remains unchanged. [The future proof sheet](future-catalog-proof.html) and [ticket evidence](../../docs/work/spec64/issue-72.md) retain the actual small/large render and export observations. These catalog samples are included in the accepted design 0.1.0 baseline. Full-game art/mechanics remain separate work; physical-target and art-performance acceptance remain pending.
 
 ## #74 — portable assembly
 
@@ -215,3 +217,17 @@ The owner's selected A direction and delegated subsequent design choices authori
 ## #89 — calm result receipt composition
 
 [results.html](results.html), [results.css](results.css) and [results.js](results.js) are the sole maintained receipt component, replacing the original #69 composition in place. Reused wordmark, compact mark, mascot-small and local Montserrat bytes, masters, licenses and their per-asset approvals are unchanged. No raster/vector asset was generated, edited, recolored, resized or exported; the revision is HTML/CSS layout, exact existing fixtures and per-field saved-result/financial-finality presentation. [The #89 record](../../docs/work/spec83/issue-89.md) identifies source fingerprints, actual browser captures/checks and agent review under owner delegation. Original #69 source remains available at [immutable baseline7397594](https://github.com/loldlm1/juegamuchachon/tree/7397594a8fcfbec40fad067218653678ead8c799/design/identity), with its purposeful arithmetic/evidence retained. No direct owner review of these unseen captures or physical/performance acceptance is inferred.
+
+## #93 — revised static future-game families
+
+On2026-11-06 the native built-in `image_gen__imagegen` completed two independent edit calls in one42.2-second batch. The identity/imagegen skills and both old local masters were read/viewed first. Each corresponding old cover was the **sole attached edit target**; no other image or owner board was attached to these calls. Both used `transparent_background:false` and local `referenced_image_paths`. There was no CLI/API fallback, key, paid-service request, model installation, manual raster painting/filtering or new dependency. The tool did not expose model, per-call pricing, quota or receipt; none is inferred.
+
+[Exact prompts](../../docs/work/spec83/evidence/93/prompts.json) and [generation record](../../docs/work/spec83/evidence/93/generation.json) retain every actual input/output hash, role, default native path and byte-identical selected repository copy. Both outputs are genuine1672×941 opaque RGB PNGs. Current masters are `masters/corredera-cover-master-v2.png` and `masters/pinta-la-zona-cover-master-v2.png`. The originals remain at their native generated-image paths outside the package; selected copies are fully portable. Hosted prompts preserve process intent, not deterministic regeneration. Existing reference rights remain unverified; neither original generation nor this revision establishes legal/trademark clearance.
+
+Corredera's revised full coral/amber character has coherent attached limbs, a friendly confident expression, three cobalt edge forms and quiet navy space. Pinta's revised teal faceted character has a calm integrated face, a clear silhouette and broad magenta/coral/teal/amber abstract planes. Controlled local material highlights/contact shadows replace crowded bloom. These are static identity/background compositions, with no maps, paths, pickups, tools, abilities, ownership or playable status. No preview/controller/kit asset changed to animate them.
+
+Exact title lettering is **separately authored native vector/text**, never generated into the PNG. The current recipe uses retained OFL Montserrat850,76-unit text, no kerning and−.6-unit tracking,4-unit dark contour; Corredera has a4-degree slant and amber/coral accents, Pinta upright type and three color accents. Live `masters/*-title-text.svg` permits spelling changes with the retained font; `masters/*-title-outlined.svg` has real per-glyph paths plus editable accents; `exports/*-title.svg` is its self-contained copy. These sources replace the old900-weight title composition in place, preserving its exact predecessor in Git rather than retaining dead alternate local sources.
+
+Existing ImageMagick exports the full master framing to1120×630 quality86 and640×360 quality84 WebP, metadata stripped, method6; resizing and practical encoding only. The default recipe preserves manual title master edits; `--refresh-titles` deliberately rebuilds the current title composition. No bitmap is wrapped as SVG. Both covers remain opaque. Current inventory hashes/bytes/dimensions/source chains are in [assets.json](assets.json).
+
+The coordinating agent viewed both exact new native masters and accepted the direction, then reviewed the [composed proof and actual card/detail captures](../../docs/work/spec83/evidence/93/visual-review.json). Status is **agent-reviewed-under-owner-delegation**, never direct owner approval or inherited0.1 approval. [#93 evidence](../../docs/work/spec83/issue-93.md) preserves actual checks and review hashes. The original two owned raster inputs were retired only after reference/inventory/recipe/historical approval repair; old titles/exports were replaced in place. No old-version folder remains. Raw #72/#94 history packets keep their original file/hash/count strings. #94 timing remains tied to its earlier inspected revision/resources; #93 static catalog-resource changes do not retime or validate current page-wide load. Physical SM-T725/phone, actual-size/touch and art-performance acceptance remain pending.
