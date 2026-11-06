@@ -112,15 +112,16 @@ Rendered in [competition.html](competition.html), using fixed synthetic moments.
 | competition.result-pending | Clock end does not confirm a saved result; #69 now supplies its destination | “Resultado por confirmar” / “Ver estado del resultado” | Native link opens the explicitly later synthetic saved-result/pending-settlement receipt. Clock closure and consultation do not establish or settle the result. |
 | competition.dismiss | Existing native panel close convention, prior #66 correction | Escape / “Volver a la escena” | Closes presentation only; does not erase terminal state, retry, reset last points/effect or pause competition. |
 
-## #73 — reviewer-only rendering copy
+## #73 / #94 — reviewer-only rendering copy
 
 | Context | Wording | Preserved boundary |
 | --- | --- | --- |
 | Entry | “Abrir laboratorio de dibujo” / “REVISIÓN LOCAL · SOLO ARTE” | Reviewer tool outside player controls; no playable game. |
 | Baseline | “Geometría actual aproximada · detalle reducido” | Approximation with lower detail, never unchanged whole-game or quality-equivalent baseline. |
-| Matched pair | “Arte propuesto · trazos repetidos” / “Arte propuesto · detalle en caché” | Same visual source/detail; cache filtering can differ at edges. |
+| Matched pair | “Arte actual · trazos repetidos” / “Arte actual · detalle en caché” | Same visual source/detail; cache filtering can differ at edges. |
 | Actions | “Ejecutar comparación” / “Detener y conservar” / “Guardar resultados JSON” | Explicit local sampling, bounded buffer and intentional export. No automatic gameplay or telemetry. |
 | Metrics | “CPU”, “Intervalo rAF”, “Dibujos/s” with on-page definitions | CPU call duration and callback cadence, not finished GPU presentation or network/input latency. |
+| Current sources | “Protocolo actual, vista previa y evidencia” / “Revisar vista previa real en catálogo y detalle” | Current measurement guide and actual movable SVG; separate Canvas submission versus preview callback/GPU costs. |
 | Targets | “Dispositivos pendientes” | Physical SM-T725 Chrome and unidentified phone require their own observations. |
 
 ## #69 — results, ranking and long-form reading

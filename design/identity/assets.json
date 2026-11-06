@@ -828,12 +828,13 @@
       "role": "editable-vector-geometry-source",
       "purpose": "Shared native SVG participant/food/arena kit",
       "format": "JavaScript",
-      "bytes": 5858,
-      "sha256": "e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631",
+      "bytes": 5793,
+      "sha256": "8a35e87aabc069641e9e6d8b716b5db6bf4002979b8682f1bc8f0bf76a949cf0",
       "source": null,
-      "provenance": "Original locally authored bounded native geometry/model; see culebreo-kit.md",
+      "provenance": "Original locally authored bounded native geometry/model; shared material exported unchanged for actual Canvas/SVG consumers under94; see culebreo-kit.md",
       "approval": "agent-reviewed-under-owner-delegation",
-      "approvalEvidence": "../../docs/work/spec83/issue-85.md"
+      "approvalEvidence": "../../docs/work/spec83/issue-85.md",
+      "maintenanceEvidence": "../../docs/work/spec83/issue-94.md"
     },
     {
       "ticket": 85,
@@ -841,12 +842,13 @@
       "role": "editable-vector-geometry-source",
       "purpose": "Pure art-local mapping, heading, tube ribbons and paid-boost presentation",
       "format": "JavaScript",
-      "bytes": 1942,
-      "sha256": "d9d2453ab28fe6903da88966d84d4ded83a748fd4d0706d221c87e76d865d22c",
+      "bytes": 2144,
+      "sha256": "d152ab2f750798bb8fe8e7486b8d604ef0cac572d3bd6cdb6257bfce3efbe3dc",
       "source": null,
-      "provenance": "Original locally authored bounded native geometry/model; see culebreo-kit.md",
+      "provenance": "Original locally authored bounded native geometry/model; shared material exported unchanged for actual Canvas/SVG consumers under94; see culebreo-kit.md",
       "approval": "agent-reviewed-under-owner-delegation",
-      "approvalEvidence": "../../docs/work/spec83/issue-85.md"
+      "approvalEvidence": "../../docs/work/spec83/issue-85.md",
+      "maintenanceEvidence": "../../docs/work/spec83/issue-94.md"
     },
     {
       "ticket": 85,
@@ -938,7 +940,7 @@
     {
       "ticket": 73,
       "status": "local-lab-verified-target-performance-pending",
-      "entry": "render-lab.html",
+      "entry": "https://github.com/loldlm1/juegamuchachon/blob/32c9da4eaea04d0499a56c7715776341a55d9692/design/identity/render-lab.html",
       "reusablePresentation": [
         "render-model.mjs",
         "render-lab.js"
@@ -950,7 +952,8 @@
       ],
       "evidence": "../../docs/work/spec64/issue-73.md",
       "protocol": "../../docs/work/spec64/render-lab/protocol.md",
-      "boundary": "Actual isolated headed Opera locally measured; physical SM-T725 Chrome and unspecified phone remain pending. Normal owner profile and whole game not tested; no app/release changes."
+      "boundary": "Historical73measurements only at recorded source/assets/browser/environment; current94guide owns revised-art evidence. No physical/normal-owner-profile/whole-game acceptance.",
+      "sourceRevision": "32c9da4eaea04d0499a56c7715776341a55d9692"
     },
     {
       "ticket": 74,
@@ -1186,7 +1189,30 @@
       "sharedImagery": "Unchanged mascot-small, wordmark, compact mark, Montserrat and palette; no raster edit/reexport",
       "workload": "Sparse2participants/12natural/2collision, SVG viewBox22075 600440, bounded12000ms local translations",
       "evidence": "../../docs/work/spec83/issue-86.md",
-      "limits": "No live match/activity, application/backend/worker/audio/mechanics/financial change or measured efficiency; physical and94 measurement pending"
+      "limits": "No live match/application/backend/worker/audio/mechanics/finance change; current94instrumented callback measurements separate from pending physical/GPU acceptance"
+    },
+    {
+      "designVersion": "0.2.0",
+      "ticket": 94,
+      "entry": "render-lab.html",
+      "sourceRecord": "render-measurements.md",
+      "status": "locally-verified-revised-art-Chromium-Opera-target-performance-pending",
+      "assetSources": [
+        "practice-art.js",
+        "culebreo-art-model.mjs",
+        "render-model.mjs",
+        "render-lab.js",
+        "catalog-preview.js",
+        "catalog-preview-model.mjs"
+      ],
+      "reusedArt": [
+        "exports/culebreo-head-focused-v2.webp",
+        "exports/culebreo-head-relaxed-v2.webp",
+        "exports/culebreo-elements-v2.svg"
+      ],
+      "assetChanges": "No new raster/SVG/font export; shared material export preserves authored SVG output. Current sources/hashes/bytes and historical exact sources are evidence-linked.",
+      "evidence": "../../docs/work/spec83/issue-94.md",
+      "limits": "Actual current Chromium24complete; headlessOpera smoke failed, headedOpera24failed despite startup smoke; separate plain diagnostic succeeds. No GPU/FPS/cache-win/latency/power/capacity/full-game or physical acceptance."
     }
   ],
   "retiredSources": [
