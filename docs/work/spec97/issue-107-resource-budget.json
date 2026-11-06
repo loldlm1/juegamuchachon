@@ -1,6 +1,6 @@
 {
   "schema": "jm-culebreo-resource-extension-budget-v1",
-  "status": "prospective frozen before any candidate comparison; independent coordinator review required",
+  "status": "Coordinator reviewed and prospectively frozen before any candidate comparison; this is not ticket107 acceptance.",
   "original_product": "e3fbde0dcb579cf3cadfff2155c006240542526c",
   "helper_checkout": "68a2d3708beb3c810e5d93c6da80536b8a18254e",
   "source_report": {
@@ -297,10 +297,22 @@
     "required_meaningful_envelope": "48–119coordinates /208–528world arc reached; largest sampled body121/536.000723; no capacity extrapolation"
   },
   "comparison_method": {
-    "fixed_controlled_scope": "same frozen adaptive controller code/roles,2admitted rendered players,300real game seconds,1280x1000/DPR1,offered200ms/native100ms transport model,unchanged natural/collision food rules and saved offer amounts; actual saved turning profile is an explicit controller input",
+    "fixed_controlled_scope": "Same frozen adaptive controllers and roles; two admitted rendered players;300real gameplay seconds;1280x1000/DPR1; unchanged natural/collision-food rules and saved offer amounts. The saved turning profile is an explicit controller input.",
     "required_common_coverage": "meaningful48–119coordinates/208–528world arc must be observed, alongside fixed98profile sample requirements",
     "whole_candidate_interval": "every metric uses ALL observations over the complete candidate300seconds; retain actual input offers/ACKs/minima/maxima/tails and whole-collector maxima; never filter observations above original body/food counts",
     "output_comparability": "original121coordinates/536arc/food40/total145 are OBSERVED outputs, not new game capacity limits or automatic exclusion thresholds. Mechanics-dependent output differences under the same controlled scope require explicit attribution/comparability assessment while all numerical budgets remain fixed. Larger controlled input scope needs a new original baseline.",
-    "no_waiver": "no extra headroom, threshold relaxation, sample filtering or capacity/optimality claim"
+    "no_waiver": "no extra headroom, threshold relaxation, sample filtering or capacity/optimality claim",
+    "transport_timing": "Driver offers nominally every200ms. Native transport has a100ms minimum flush plus RAF/inFlight scheduling. Collector prior-target250ms plus observed-arrival-age and600ms prediction are explicit model assumptions, not delivery guarantees; the ordinary coiling peer does not evaluate that guard.",
+    "observer_compatibility": "Preserve existing control timing, metric arithmetic, complete samples and source provenance. Bounded rejection-reason diagnostics may be added as an explicitly reviewed compatible observer revision; record both source hashes and test the original/current protocol paths. Never retroactively assign a reason to original07."
+  },
+  "coordinator_review": {
+    "proposal_commit": "fee756accaf90418777696c058ebf4e8520d61e1",
+    "original_product": "e3fbde0dcb579cf3cadfff2155c006240542526c",
+    "independent_audit_sha256": "7ea38e4345c2dc8c1a0586e6d719e68f898011365c8522a03865e679ab9c447a",
+    "verified": "Raw report hash/size, all16 frozen helper hashes, exact original product,25 interval histograms, source units, worst-renderer formulas, collector lifetime, viewport/backing/DPR, strict joint coverage, zero boosts/deaths and exact finances.",
+    "limits_sha256": "0d1f418ed9c2635c7a6bb1611fd444454a0d0e51aebcbfb37bbf27471f853c18",
+    "fixed98_preservation": "All original N12/regionalN2/Práctica/visible-response/overrun/skip/error ceilings and separately annotated actual-queue gates remain unchanged in current issue-98.md.",
+    "rejection_attribution": "Main has one retained rejected final sequence; its exact reason was not retained and remains unknown. Timing supports a possible terminal race only. Do not claim that explanation verified; future terminal classification requires bounded reason/sequence/timing evidence.",
+    "output_method": "Observed original maxima describe this reference run. Require meaningful common coverage, retain all candidate observations in whole-profile statistics and investigate differences without moving limits or filtering higher outputs. No unmeasured capacity or universal per-state performance claim."
   }
 }
