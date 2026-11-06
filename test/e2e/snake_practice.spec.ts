@@ -59,7 +59,7 @@ test('candidate worker earns and prepays a whole point, retains unused time at z
  // Only the owned worker's random initial layout is selected; simulation, clock and resource code run unchanged.
  await page.route('**/practica/serpientes/worker.js',async route=>{const response=await route.fetch();const source=await response.text();await route.fulfill({response,body:`const originalRandom=Math.random;let randomCall=0;Math.random=()=>{const i=randomCall++;return i<80?(i===0?(140/397)**2:i===1?.5:i%2===0?(300/397)**2:.75):originalRandom()};\n${source}`})});
  await page.goto('/practica/serpientes');await running(page);
- await expect(page.locator('#snake-practice')).toHaveAttribute('data-game-release','0.4.0');
+ await expect(page.locator('#snake-practice')).toHaveAttribute('data-game-release','0.5.0');
  await expect(page.locator('#snake-impulso')).toBeVisible();
  await expect(page.locator('#practice-state')).toContainText('Masa ganada: 1 puntos');
  await expect(page.locator('#snake-impulso')).toContainText('el primer toque paga 1 punto entero por 500 ms');

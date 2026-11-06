@@ -43,7 +43,8 @@ defmodule JuegamuchachonWeb.GameComponents do
                                                                    "snake-configured-contact-rules-v1",
                                                                    "snake-configured-steering-rules-v1",
                                                                    "snake-configured-impulso-rules-v1",
-                                                                   "snake-configured-coiling-rules-v1"
+                                                                   "snake-configured-coiling-rules-v1",
+                                                                   "snake-configured-feedback-rules-v1"
                                                                  ],
                                                                  do: "juego completo",
                                                                  else:

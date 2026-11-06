@@ -51,9 +51,9 @@ defmodule JuegamuchachonWeb.SnakeSteeringJourneyTest do
   } do
     %{conn: owner} = Juegamuchachon.AdminFixtures.mfa_owner(conn)
     body = get(owner, "/admin/salas/configuracion?game=snake-primitive") |> html_response(200)
-    assert body =~ "snake-configured-coiling-rules-v1"
+    assert body =~ "snake-configured-feedback-rules-v1"
     assert body =~ "giro según tamaño"
-    assert body =~ "Candidata 0.4.0"
+    assert body =~ "Candidata 0.5.0"
     assert body =~ "future-room-settings"
   end
 

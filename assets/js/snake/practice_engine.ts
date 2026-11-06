@@ -1,6 +1,6 @@
-// Browser-only counterpart of the saved 0.1.0, 0.2.0, 0.3.0 and 0.4.0 Snake readers.
+// Browser-only counterpart of the saved 0.1.0, 0.2.0, 0.3.0 0.4.0 and 0.5.0 Snake readers.
 // Two fixed local actors; this module has no transport, storage or platform outcome.
-import type { Point, Running } from './protocol.ts'
+import type { Point, Running, Encounter } from './protocol.ts'
 export type Profile = Record<string, any>
 type Actor = Point & {
   angle: number
@@ -16,6 +16,8 @@ type Actor = Point & {
   last_loss: number
   last_drop: number
   last_collision_ms: number
+  last_cause: Encounter['cause']
+  last_retained: number
 }
 type Food = Point & {
   id: number
@@ -60,9 +62,9 @@ const coiling = {...steering, movement_version: 'coil-radius-v1', turn_radius_le
 export function validProfile(c: unknown): c is Profile {
   if (!c || typeof c !== 'object' || Array.isArray(c)) return false
   const p = c as Profile
-  const selected = p.game_release === '0.4.0' && p.rules_version === 'snake-configured-coiling-rules-v1' && Object.entries(coiling).every(([key,value])=>p[key]===value) || p.game_release === '0.1.0' && p.rules_version === 'snake-configured-contact-rules-v1' && p.movement_version === undefined ||
+  const selected = p.game_release === '0.5.0' && p.rules_version === 'snake-configured-feedback-rules-v1' && p.feedback_version === 'encounter-v1' && Object.entries(coiling).every(([key,value])=>p[key]===value) || p.game_release === '0.4.0' && p.rules_version === 'snake-configured-coiling-rules-v1' && Object.entries(coiling).every(([key,value])=>p[key]===value) || p.game_release === '0.1.0' && p.rules_version === 'snake-configured-contact-rules-v1' && p.movement_version === undefined ||
     (p.game_release === '0.2.0' && p.rules_version === 'snake-configured-steering-rules-v1' || p.game_release === '0.3.0' && p.rules_version === 'snake-configured-impulso-rules-v1') && Object.entries(steering).every(([key,value])=>p[key]===value)
-  return selected && Number.isInteger(p.duration_ms) && p.duration_ms >= 30000 && p.duration_ms <= 300000 && p.duration_ms % 1000 === 0 && Number.isInteger(p.max_players) && p.max_players >= 2 && p.max_players <= 12 && Object.entries(fixed).every(([key, value]) => p[key] === (key === 'boost_quantum_ms' && ['0.3.0','0.4.0'].includes(p.game_release) ? 500 : value))
+  return selected && Number.isInteger(p.duration_ms) && p.duration_ms >= 30000 && p.duration_ms <= 300000 && p.duration_ms % 1000 === 0 && Number.isInteger(p.max_players) && p.max_players >= 2 && p.max_players <= 12 && Object.entries(fixed).every(([key, value]) => p[key] === (key === 'boost_quantum_ms' && ['0.3.0','0.4.0','0.5.0'].includes(p.game_release) ? 500 : value))
 }
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 export function segmentDistance(p: Point, a: Point, b: Point) {
@@ -113,6 +115,7 @@ export function createPractice(profile: Profile, random: () => number = Math.ran
     ...fixed,
     ...(profile.movement_version === 'coil-radius-v1' ? coiling : profile.movement_version === 'size-aware-radius-v1' ? steering : {}),
     boost_quantum_ms: profile.boost_quantum_ms,
+    ...(profile.game_release === '0.5.0' ? {feedback_version: profile.feedback_version} : {}),
     game_release: profile.game_release,
     rules_version: profile.rules_version,
     duration_ms: profile.duration_ms,
@@ -143,7 +146,9 @@ export function createPractice(profile: Profile, random: () => number = Math.ran
       deaths: 0,
       last_loss: 0,
       last_drop: 0,
-      last_collision_ms: 0
+      last_collision_ms: 0,
+      last_cause: null,
+      last_retained: 0
     }
   })
   const s: Practice = {
@@ -449,10 +454,11 @@ function step(s: Practice, tick: number, bots: boolean) {
       y: p.y
     }, ...p.body]
   }
-  const hits = contacts(before, s.players, c, previous),
+  const opponent = contacts(before, s.players, c, previous),
+    hits = new Set(opponent), boundary = new Set<number>(),
     radius = c.arena_radius - c.head_radius
   s.players.forEach((p, id) => {
-    if (!protectedAt(before[id], previous) && Math.hypot(p.x, p.y) > radius) hits.add(id)
+    if (!protectedAt(before[id], previous) && Math.hypot(p.x, p.y) > radius) {hits.add(id); boundary.add(id)}
   })
   for (const id of [...hits].sort()) {
     const p = s.players[id],
@@ -469,6 +475,10 @@ function step(s: Practice, tick: number, bots: boolean) {
       boost: false,
       boosting: false
     })
+    if (c.feedback_version === 'encounter-v1') {
+      p.last_cause = boundary.has(id) ? opponent.has(id) ? 'boundary_and_opponent' : 'boundary' : 'opponent'
+      p.last_retained = score
+    }
     if (drop) {
       const scale = Math.min(1, (c.arena_radius - c.food_radius - 0.01) / Math.hypot(p.x, p.y))
       s.food.push({
@@ -534,7 +544,8 @@ export function snapshot(s: Practice): Running {
       2: 0
     },
     boost_enabled: true,
-    ...(['0.3.0','0.4.0'].includes(s.c.game_release) ? {impulso: ownImpulso(s)} : {}),
+    ...(['0.3.0','0.4.0','0.5.0'].includes(s.c.game_release) ? {impulso: ownImpulso(s)} : {}),
+    ...(s.c.feedback_version === 'encounter-v1' ? {encounter: {user_id: 1, cause: s.players[0].last_cause, retained_mass: s.players[0].last_retained}} : {}),
     players: s.players.map((p, id) => ({
       user_id: id + 1,
       x: round(p.x),

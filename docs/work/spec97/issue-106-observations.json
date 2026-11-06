@@ -1,0 +1,375 @@
+{
+  "schema": "jm-encounter-local-functional-v1",
+  "status": "locally_verified_pending_independent_review",
+  "original_review_baseline": "e3fbde0dcb579cf3cadfff2155c006240542526c",
+  "initial_accepted_integration": "ab05ac85f297315a82cd4725fd44fc675667e0f9",
+  "reconciled_integration": "0eba5aa",
+  "game_release": "0.5.0",
+  "rules_version": "snake-configured-feedback-rules-v1",
+  "adapter": "snake-configured-feedback-v1",
+  "feedback_version": "encounter-v1",
+  "source_sha256": {
+    "assets/css/app.css": "07a131d42cfc871dacca1e5dc4baa7df386fbb695be4dc5a38b70f1af32ad7a6",
+    "assets/js/game.js": "e588cef76f8681e302eb9d42702eccae686688b5844f1128169a68e26d71c5e9",
+    "assets/js/snake/controls.ts": "99fd3b19268a1be826577180ee58a97241c4e7e01a62cb508c3a5beb494cf78b",
+    "assets/js/snake/feedback.ts": "7b27b1553190a8f221372797403e1b6bdb9158e1575ce2a8c28bb09207538911",
+    "assets/js/snake/index.ts": "4f1e3f1ac1a80c2dae1525b728c41f8301ea47e99552ef3c6037e3bb643a8539",
+    "assets/js/snake/performance.ts": "0949df3af381711fd13078fb59655b11dd0529632861ffec2ff9e6c55a40a854",
+    "assets/js/snake/practice.ts": "7a324561ea73390a506e51645afa0bbb6ac018fa1c5bb1d8b916438d111f7159",
+    "assets/js/snake/practice_engine.ts": "0f5c0344325e3f060345412e756082b0dc524a0947c2b625a312ba0935226fa8",
+    "assets/js/snake/protocol.ts": "48b539b07070dd4f81dc259b9d4264a634fde26dfaeeb30104b652643a0f8f0e",
+    "lib/juegamuchachon/games/snake_feedback_profile.ex": "4053da91b9c8c57cbfeb911f2167b3d35348e42c742ea1c79ff8c0f7a1fe4e59",
+    "lib/juegamuchachon/games/snake.ex": "8e1dd621b4f17add89c5664d0e584de1c02ed1f02b8cce2807488567e519cc76",
+    "lib/juegamuchachon/games/snake_comeback.ex": "4747c4eeedd2c6bac431573284d3f55178ba039b16a85dfd92e2bb18d0a150d9",
+    "lib/juegamuchachon/games/integration.ex": "371e03c7b61a5c1361b618ab7a1623dc821f967cadf07075cf2b17059ff42fe1",
+    "lib/juegamuchachon/rooms/game_settings.ex": "8c7d9427bd2289f4943a4d46b6d046b429598f2ff63f1abc33964b48ca4ddb5e",
+    "lib/juegamuchachon/rooms.ex": "99eebe8287ddf94c5187ceef27f8439c9efaf9e67d9d958499cd3a536ab91379",
+    "lib/juegamuchachon/practice.ex": "b79f39bcc644bb92ebce87f8a24fe751627ce1af6c4823528ee5a9cbc0c93675",
+    "lib/juegamuchachon/catalog.ex": "b3d14b29397fc4c5a538fdb306f6356482036dce87a8ef9f30c2500281c6dab0",
+    "lib/juegamuchachon_web/controllers/game_html.ex": "709fa4b7f8cd1b2022333d9e9bd1ab15b499ac5db05e832a69513bcf8300d32d",
+    "lib/juegamuchachon_web/controllers/practice_html.ex": "090c4ba0b5e980116fac186f44715246492154bc75cd9a81ed5a024d69719c97",
+    "priv/repo/migrations/20261106030000_allow_snake_feedback_offers.exs": "519e3ab3af80351849ebd811be46284616401e4c83d3ff5cfdf6e9252df1d6e7",
+    "test/e2e/snake_feedback.spec.ts": "75f41cf1d86dde452ee938d381d9945ae547aeeae13bdcf2f98e76d904158977",
+    "assets/js/snake/lifecycle.test.ts": "bb56aa90823761d41b12473107b08674bd92b8654a6d79d8b484a5815d53f0be",
+    "assets/js/snake/feedback.test.ts": "7b57c47ee8e7b86ff7c8e1c4ec82320ac57d692da3b3d311dd1cf069ca35c747",
+    "assets/js/snake/feedback_parity.test.ts": "f227bf97fcaf3a5af2d6beab93c44be3e41ecb6f51d0b3e93119c00d467c31d4",
+    "test/juegamuchachon_web/snake_feedback_journey_test.exs": "f41527897689e2e000298abc3599919204a95d206728dc392265e1cd11399bce",
+    "test/juegamuchachon/games/snake_feedback_profile_test.exs": "96c30a1e29d324f91c82256e53d63ad0564b8c2eb24947a86aa2379839656a7d",
+    "test/support/snake_feedback_practice_parity.json": "47e7a04fde5bdcbb97bc070e89f3ee4d8b8584c8efe665b60370cafebc2447fa"
+  },
+  "authoritative_checks": {
+    "affected": {
+      "passed": 31,
+      "excluded_unchanged_coils": 6,
+      "seed": 446588,
+      "seconds": 36.7
+    },
+    "return_geometry": {
+      "passed": 9,
+      "seed": 638786,
+      "seconds": 2.0
+    },
+    "after_result_integration": {
+      "passed": 3,
+      "seed": 122957,
+      "seconds": 10.7
+    }
+  },
+  "source_coverage_passing_export_union": [
+    {
+      "module": "Juegamuchachon.Games.SnakeFeedbackProfile",
+      "total": 18,
+      "covered": 17,
+      "percent": 94.44
+    },
+    {
+      "module": "Juegamuchachon.Games.Snake",
+      "total": 216,
+      "covered": 206,
+      "percent": 95.37
+    },
+    {
+      "module": "Juegamuchachon.Games.SnakeComeback",
+      "total": 149,
+      "covered": 146,
+      "percent": 97.99
+    },
+    {
+      "module": "Juegamuchachon.GameRuntime.Session",
+      "total": 171,
+      "covered": 121,
+      "percent": 70.76
+    },
+    {
+      "module": "Juegamuchachon.Games.Integration",
+      "total": 41,
+      "covered": 25,
+      "percent": 60.98
+    },
+    {
+      "module": "Juegamuchachon.Practice",
+      "total": 10,
+      "covered": 5,
+      "percent": 50.0
+    },
+    {
+      "module": "Juegamuchachon.Rooms.GameSettings",
+      "total": 32,
+      "covered": 28,
+      "percent": 87.5
+    },
+    {
+      "module": "JuegamuchachonWeb.GameHTML",
+      "total": 44,
+      "covered": 31,
+      "percent": 70.45
+    },
+    {
+      "module": "JuegamuchachonWeb.PracticeHTML",
+      "total": 24,
+      "covered": 19,
+      "percent": 79.17
+    }
+  ],
+  "client": {
+    "before_live_region_refinement": {
+      "passed": 133,
+      "seconds": 43.521543094,
+      "lines": 95.52,
+      "branches": 88.99,
+      "functions": 89.84
+    },
+    "final_focused_live_region": {
+      "passed": 14,
+      "seconds": 2.427902129,
+      "feedback_lines": 100,
+      "feedback_branches": 100,
+      "feedback_functions": 100
+    },
+    "final_full_pending": false,
+    "final_full": {
+      "passed": 134,
+      "seconds": 26.155129518,
+      "lines": 95.53,
+      "branches": 90.1,
+      "functions": 89.88,
+      "feedback_lines": 100,
+      "feedback_branches": 100,
+      "feedback_functions": 100
+    }
+  },
+  "practice": {
+    "passed": 1,
+    "test_seconds": 25.5,
+    "command_minutes": 1.1,
+    "whole_action_geometry": {
+      "portrait": {
+        "width": 390,
+        "height": 844,
+        "dpr": 3,
+        "panel": {
+          "x": 12,
+          "y": 115.984375,
+          "right": 378,
+          "bottom": 783.984375
+        },
+        "actions": {
+          "x": 35.640625,
+          "y": 792,
+          "right": 354.359375,
+          "bottom": 836
+        },
+        "gap": 8.015625
+      },
+      "landscape": {
+        "width": 844,
+        "height": 390,
+        "dpr": 3,
+        "panel": {
+          "x": 320,
+          "y": 115.984375,
+          "right": 832,
+          "bottom": 329.984375
+        },
+        "actions": {
+          "x": 262.640625,
+          "y": 338,
+          "right": 581.359375,
+          "bottom": 382
+        },
+        "gap": 8.015625
+      }
+    },
+    "native_touch_boundary_return": true,
+    "reset_error_recovery_exit": true,
+    "remaining_workers": 0,
+    "competitive_financial_requests": 0,
+    "stable_own_financial_projection_unchanged": true,
+    "physical_device_acceptance": false
+  },
+  "supplementary_parity": {
+    "frames": 70,
+    "maximum_raw_angle_difference": 4.440892098500626e-16,
+    "maximum_existing_wire_geometry_difference": 0.0009999999999998899,
+    "historical_020_030_040_fixtures_unchanged": true
+  },
+  "private_log_sha256": {
+    "node-red.log": {
+      "bytes": 5987,
+      "sha256": "c3bacb0cb27230ebcb7eb8fff135741013ddc1db2ae4134cf70b6f92e11b2439"
+    },
+    "channel-red.log": {
+      "bytes": 1442,
+      "sha256": "118f3eb18b79d85d4520d597a902355873bf3b6ae1a8f7d298bd74662ebf9325"
+    },
+    "browser-red.log": {
+      "bytes": 3561,
+      "sha256": "a3356dc0ff5b3f328bd87512971ca290b0dfc95e6fec749feeb9a966a4566961"
+    },
+    "channel-focused-green.log": {
+      "bytes": 237,
+      "sha256": "7ea0f017555a667d776f0a23fb4d4bc73a04d31baf76f952aa69e36a317ea17e"
+    },
+    "backend-covered.log": {
+      "bytes": 6515,
+      "sha256": "635327cbbc47bb598f7c5c69707a13d663c94b34ad42dcbf858db73a5b74c685"
+    },
+    "backend-covered2.log": {
+      "bytes": 1029,
+      "sha256": "fdc2fb6b7fa80a4865048dc6f59cec2c45b97bbb9b4b4ec4e5c320f730e4bf1b"
+    },
+    "comeback-covered.log": {
+      "bytes": 295,
+      "sha256": "151d8359f036ead6c9369aae9a1f50c054da3290266aea5d14822f38f0a068ee"
+    },
+    "after-integration.log": {
+      "bytes": 236,
+      "sha256": "2e86d270cb68f34e85fba462d9110499b0b16248f52d0c974e1374a3fb0c5016"
+    },
+    "node-full.log": {
+      "bytes": 29360,
+      "sha256": "b21c649a4ffd47182f7d35e7445fb236014c87e185ed4ce72753ac2a0af4e957"
+    },
+    "live-region-red.log": {
+      "bytes": 2106,
+      "sha256": "78bc6b140d7390fa6dd126cb70be06291ddda2edda55a52d298dfd9f145e0628"
+    },
+    "live-region-repeat-red.log": {
+      "bytes": 2083,
+      "sha256": "d39f9e22183eecb0b37437ae90ee40f5a606e5d1976361bb901d0717b06a2efa"
+    },
+    "live-region-green2.log": {
+      "bytes": 5616,
+      "sha256": "c11a6fcf48c70a9847e428d2918803233815427bf4178b37f118ea0fef3b4603"
+    },
+    "browser-green.log": {
+      "bytes": 4965,
+      "sha256": "19e1af9211c3858838de55847883e0ee1ca493b0e02ce527133da87d7c977210"
+    },
+    "browser-practice-diagnostic.log": {
+      "bytes": 5619,
+      "sha256": "fb91711ce735c93e3bcf1e02a342d8a5a607b42c4783e4fead09a984a830336d"
+    },
+    "browser-practice-green.log": {
+      "bytes": 3462,
+      "sha256": "0733d8774f887a86d3c13cebf6c15de04591c75e06d7cd0417ac1eb9d10a4a73"
+    },
+    "browser-practice-green2.log": {
+      "bytes": 4366,
+      "sha256": "1817ec4ac05002efd5c505043fc4f77cf2f47d120a928d3a67a0d25caf89723a"
+    },
+    "browser-practice-final.log": {
+      "bytes": 1686,
+      "sha256": "ce54b07f3a6db5003c68c1a6d9a5c017fb642fec68dec7338648933b8797e1a9"
+    },
+    "browser-competitive-diagnostic.log": {
+      "bytes": 3312,
+      "sha256": "9c660faa2a63ea994de0e2fad2134df3b33727b336de799818daa0365dc75eae"
+    },
+    "browser-competitive-green.log": {
+      "bytes": 3299,
+      "sha256": "75cd33d302d231217bad0266df15e135b2f6d9b0f049119499e88da82d8d9394"
+    },
+    "node-current-final.log": {
+      "bytes": 29444,
+      "sha256": "760abfc51d98f276c2f1dee1c5ff6825fe13a5ea3cc6d1584d13ef33f450305b"
+    },
+    "browser-competitive-serial.log": {
+      "bytes": 1738,
+      "sha256": "eaefde2c08dc123340e062e7dafea789d5cbc277005ec21b0424ca39f815b1d8"
+    },
+    "format-final.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "assets-panel2.log": {
+      "bytes": 190,
+      "sha256": "65d92f870a38074e946ff082dd2351a35d7c4c65eaa9730afc0dedafa5a1c8df"
+    },
+    "assets-live-region.log": {
+      "bytes": 190,
+      "sha256": "638cbc6787b98956db25ee357a97f04550d137c60cf076481e3822d5ea387956"
+    },
+    "compile-dev-after-merge.log": {
+      "bytes": 53,
+      "sha256": "8ff6d23c441455d6dc3d7cd0053cb8095b1df86b1e16ba7d8e5f1c676a119a7f"
+    },
+    "compile-test-after-merge.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "public_capture_sha256": {
+    "docs/work/spec97/evidence/106/practice-controls.png": "bfcd5bb8002aa2472878cc1e43a87c3f5b8e6357ece7ea42c519163bec8ec921",
+    "docs/work/spec97/evidence/106/competitive-boundary.png": "671b4a780394c5a452964d349deb39be42426e2d69a5a754b7afed798c06f8e0",
+    "docs/work/spec97/evidence/106/competitive-opponent.png": "c6e24cc33e65b4f18e16e0f17b9e408fd960eb2c6630502461ede7c468b1f287",
+    "docs/work/spec97/evidence/106/practice-return.png": "d56acf3a5e3d9e6dea0ce56f407d73003c64f45ea075ee9c365f1e7c18dcf2a9"
+  },
+  "acceptance_boundaries": {
+    "final_balance_and_quality": "ticket107",
+    "combined_application_coverage": "ticket109/final",
+    "staging": "held",
+    "physical_devices": "not_performed",
+    "gpu_completed_fps": "not_measured",
+    "one_way_latency": "not_measured",
+    "new_capacity": "not_claimed",
+    "deployment": "not_authorized"
+  },
+  "competitive": {
+    "browser_version": "156.0.8078.4",
+    "node_version": "v24.16.0",
+    "desktop": {
+      "width": 1280,
+      "height": 720,
+      "backing_width": 1280,
+      "backing_height": 720,
+      "dpr": 1,
+      "scale": 1.3846153846153846,
+      "span": "520"
+    },
+    "landscape": {
+      "width": 844,
+      "height": 390,
+      "backing_width": 1688,
+      "backing_height": 780,
+      "dpr": 2,
+      "scale": 0.75,
+      "span": "520"
+    },
+    "commands": 40,
+    "acknowledgments": 40,
+    "states": 107,
+    "opponent_context": {
+      "cause": "opponent",
+      "retained_mass": 0
+    },
+    "boundary_context": {
+      "cause": "boundary",
+      "retained_mass": 0
+    },
+    "reconnect_elapsed": 14989,
+    "protected_before_ms": 877,
+    "protected_after_ms": 0,
+    "passed": 1,
+    "test_seconds": 52.3,
+    "command_minutes": 1.5,
+    "serialized_native_mount": true,
+    "earned_mass_before_cold_second_page": 40,
+    "accepted_heading_before_second_page_minimum_radians": 0.7,
+    "unprotected_menu_release_credit_and_clock": true,
+    "native_control_blur": "focused boost-button Space then Tab",
+    "native_touch_cancel": true,
+    "same_match_reconnect": true,
+    "saved_settled_http_result": true,
+    "clock_accelerated_terminal_functional_only": true
+  },
+  "current_menu_observation": {
+    "game_release": "0.5.0",
+    "elapsed_before_ms": 3186,
+    "elapsed_after_ms": 4157,
+    "last_sent_boost": false,
+    "ack_count": 22,
+    "own_boosting": false,
+    "cause_projected": true
+  }
+}

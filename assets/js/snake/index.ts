@@ -1,3 +1,4 @@
+import {encounterText, renderEncounter} from './feedback.ts'
 import {impulsoText} from './impulso.ts'
 import {controls} from './controls.ts'
 import {draw, interpolate, remainingTime} from './render.ts'
@@ -27,9 +28,10 @@ export function mountSnake(root: Root, Socket: any) {
   const name = (id: number) => names[id] || 'Jugador'
   const socket = new Socket('/game', {params: {_csrf_token: csrf}, reconnectAfterMs: (tries: number) => Math.min(tries * 1000, 5000)})
   const channel = socket.channel(`game:${matchId}`, () => diagnostics.joinParams())
-  const hud = createPerformanceHud(root.querySelector('#snake-performance') || null, socket)
+  const hud = createPerformanceHud(root.querySelector('#snake-performance') || null, socket, () => performance.now(), root.dataset.gameRelease === '0.5.0')
   const score = root.querySelector<HTMLElement>('#snake-score')
   const impulso = root.querySelector<HTMLElement>('#snake-impulso')
+  const encounter = root.querySelector<HTMLElement>('#snake-encounter')
   let previous: Running | null = null, current: Running | null = null, receivedAt = 0
   let frame = 0, lastFrame = performance.now(), disposed = false, active = false
   const transport = createTransport(channel, socket, Object.keys(names), userId, {
@@ -40,6 +42,7 @@ export function mountSnake(root: Root, Socket: any) {
       active = false; disable(true); root.dataset.status = value
       stateText.textContent = 'Impulso sin confirmar. Espera la reconexión para conocer tu disponibilidad.'
       if (impulso) impulso.textContent = 'Impulso sin confirmar. Espera la reconexión.'
+      renderEncounter(encounter, 'Retorno sin confirmar. Espera la reconexión.')
       status.textContent = value === 'denied' ? 'Acceso no disponible. Confirma tu sesión y tu participación.' : 'Conexión interrumpida. Recuperando tu partida…'
     },
     running(state) {
@@ -48,6 +51,7 @@ export function mountSnake(root: Root, Socket: any) {
       root.dataset.status = 'running'; root.dataset.elapsed = String(state.elapsed_ms)
       status.textContent = 'Partida en curso. Conectado al servidor.'; time.textContent = remainingTime(state.elapsed_ms, state.duration_ms)
       const own = state.players.find(player => String(player.user_id) === userId)!
+      renderEncounter(encounter, encounterText(state, own))
       if (score) score.textContent = `Masa ganada: ${own.score} puntos`
       if (impulso) impulso.textContent = impulsoText(state, own).slice(3)
       stateText.textContent = `${name(own.user_id)} · Masa ganada: ${own.score} puntos · Jugadores: ${state.players.length}${own.deaths ? ` · Reaparición ${own.deaths}: perdiste ${own.last_loss} puntos; comida de colisión ${own.last_drop}` : ''}${own.protected_ms ? ` · Protección: ${(own.protected_ms / 1000).toFixed(1).replace('.', ',')} s · Puedes dirigir; sin recoger, dañar ni bloquear` : ''}${impulsoText(state, own)}`
@@ -59,6 +63,7 @@ export function mountSnake(root: Root, Socket: any) {
       disable(false)
     },
     terminal(state) {
+      renderEncounter(encounter, '')
       if (impulso) impulso.textContent = 'Impulso no disponible. La partida no está en curso.'
       active = false; disable(true); cancelAnimationFrame(frame); steering.dispose(); hud.dispose(); root.dataset.status = state.status
       const menu = root.querySelector<HTMLDetailsElement>('#snake-game-menu'); if (menu) menu.open = true
@@ -88,6 +93,7 @@ export function mountSnake(root: Root, Socket: any) {
   frame = requestAnimationFrame(animate)
   root.gameCleanup = () => {
     if (disposed) return
+    renderEncounter(encounter, '')
     disposed = true; active = false; disable(true); cancelAnimationFrame(frame)
     if (impulso) impulso.textContent = 'Impulso no disponible. La partida no está en curso.'
     steering.dispose(); hud.dispose(); transport.dispose(); diagnostics.dispose(); delete root.gameCleanup
