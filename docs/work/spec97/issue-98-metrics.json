@@ -1,0 +1,4132 @@
+{
+  "schema": "jm-culebreo-baseline-portable-v1",
+  "original_source": "e3fbde0dcb579cf3cadfff2155c006240542526c",
+  "runs": [
+    {
+      "profile": "N12 ordinary pursuit/boost/contact",
+      "run_id": "4e8d9aad-d732-4b8d-9ecf-b10178622bfd",
+      "raw_sha256": "d7842fa14c6f77090a76e2138c35d7c5c98dc3388b13ded8b35a27e0f3fcac0b",
+      "raw_bytes": 533936,
+      "collection_ok": true,
+      "application_changes_from_original": [],
+      "checkout": "f4e5ed3c3b1e89b6e126287e9ec908ec87e27f27",
+      "environment": {
+        "os": "7.2.15-76070215-generic",
+        "node": "v24.16.0",
+        "logical_cpus": 4,
+        "cpu_model": "AMD A8-3850 APU with Radeon(tm) HD Graphics",
+        "memory_bytes": 7263068160,
+        "erl_schedulers": "+S 4:4",
+        "endpoint": "http://127.0.0.1:4498",
+        "database": "juegamuchachon_e2e_spec97_i98",
+        "headless": true,
+        "browser": "156.0.8078.4"
+      },
+      "saved_contract": {
+        "game_release": "0.2.0",
+        "spawn_radius": 150,
+        "natural_per_player": 20,
+        "speed_per_second": 90,
+        "starter_length": 48,
+        "rules_version": "snake-configured-steering-rules-v1",
+        "turn_radius_length_divisor": 8,
+        "camera": "own-follow-520",
+        "duration_ms": 300000,
+        "contact_version": "swept-head-body-v1",
+        "length_per_point": 4,
+        "fee_version": "snake-adaptive-fee-v1",
+        "entry_minor": 10000,
+        "collision_version": "boundary-retention-v1",
+        "payout_version": "snake-adaptive-v1",
+        "boost_speed_per_second": 150,
+        "boost_cost_mass": 1,
+        "turn_radius_base": 30,
+        "adapter": "snake-configured-steering-v1",
+        "arena_scale": "area-per-starting-player-v1",
+        "turn_radius_arena_divisor": 4,
+        "max_players": 12,
+        "precision_minor": 100,
+        "movement_version": "size-aware-radius-v1",
+        "min_players": 2,
+        "fee_basis_points": 1500,
+        "return_grid_step": 18,
+        "food_radius": 3,
+        "natural_per_player_second": 1,
+        "protection_ms": 2000,
+        "contact_radius": 14,
+        "game_key": "snake-primitive",
+        "tie_order": "saved-user-id-ascending-v1",
+        "head_contact_radius": 16,
+        "snapshot_ms": 100,
+        "head_radius": 8,
+        "arena_radius": 400,
+        "turn_milliradians_per_second": 3000,
+        "return_sample_step": 4.5,
+        "boost_quantum_ms": 250,
+        "tick_ms": 50
+      },
+      "times": {
+        "started_at": "2026-11-06T13:45:06.709Z",
+        "measured_started_at": "2026-11-06T13:45:41.076Z",
+        "attached_at": "2026-11-06T13:46:08.400Z",
+        "measured_finished_at": "2026-11-06T13:50:59.269Z",
+        "finished_at": "2026-11-06T13:52:23.252Z"
+      },
+      "canvas": {
+        "viewport": {
+          "width": 1280,
+          "height": 1000
+        },
+        "dpr": 1,
+        "width": 1280,
+        "height": 1000,
+        "backing_pixels": 1280000,
+        "css_width": 1280,
+        "css_height": 1000,
+        "visibility": "visible",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36"
+      },
+      "scenes": {
+        "snapshots": 1717,
+        "dropped_samples": 0,
+        "bands": {
+          "small": 2,
+          "medium": 263,
+          "long": 0
+        },
+        "participants": {
+          "min": 12,
+          "max": 12
+        },
+        "food": {
+          "min": 236,
+          "max": 277
+        },
+        "body_points_per_player": {
+          "min": 8,
+          "max": 20
+        },
+        "total_body_points": {
+          "min": 144,
+          "max": 182
+        },
+        "snapshot_arrival_gap_ms": {
+          "min": 3,
+          "max": 790.3000000007451
+        },
+        "draw_snapshot_arrival_age_ms": {
+          "min": 4.299999998882413,
+          "max": 674.8000000007451
+        },
+        "camera_offset_world": {
+          "min": 0,
+          "max": 74.5279468722975
+        },
+        "sample_count": 265,
+        "sparse_samples": 99,
+        "crowded_3_or_more_opponents_samples": 89,
+        "body_arc_world": {
+          "min": 47.99901303728911,
+          "max": 60.00084145388128
+        },
+        "representative_samples": [
+          {
+            "elapsed_ms": 2348,
+            "own_score": 0,
+            "own_body_points": 12,
+            "own_x": -160.423,
+            "own_y": 0,
+            "own_angle": 0,
+            "authoritative_seq": 0,
+            "camera_x": -160.423,
+            "camera_y": 0,
+            "intent": null,
+            "own_body_arc": 48,
+            "participants": 12,
+            "total_body_points": 152,
+            "food": 240,
+            "nearby_opponents": 6,
+            "visible_heads": 12,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 3543,
+            "own_score": 0,
+            "own_body_points": 12,
+            "own_x": -52.423,
+            "own_y": 0,
+            "own_angle": 0,
+            "authoritative_seq": 0,
+            "camera_x": -56.662000000033515,
+            "camera_y": 0,
+            "intent": null,
+            "own_body_arc": 48,
+            "participants": 12,
+            "total_body_points": 152,
+            "food": 240,
+            "nearby_opponents": 11,
+            "visible_heads": 12,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 4571,
+            "own_score": 0,
+            "own_body_points": 12,
+            "own_x": 72,
+            "own_y": 0,
+            "own_angle": 0,
+            "authoritative_seq": 0,
+            "camera_x": 58.5,
+            "camera_y": 0,
+            "intent": null,
+            "own_body_arc": 48,
+            "participants": 12,
+            "total_body_points": 144,
+            "food": 243,
+            "nearby_opponents": 11,
+            "visible_heads": 12,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 9549,
+            "own_score": 0,
+            "own_body_points": 12,
+            "own_x": 517.5,
+            "own_y": 0,
+            "own_angle": 0,
+            "authoritative_seq": 0,
+            "camera_x": 510.0839999999329,
+            "camera_y": 0,
+            "intent": null,
+            "own_body_arc": 48,
+            "participants": 12,
+            "total_body_points": 150,
+            "food": 242,
+            "nearby_opponents": 0,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 10612,
+            "own_score": 0,
+            "own_body_points": 12,
+            "own_x": 599.278,
+            "own_y": -30.07,
+            "own_angle": -1.5,
+            "authoritative_seq": 1,
+            "camera_x": 595.2112359999616,
+            "camera_y": -16.726077999873635,
+            "intent": {
+              "angle": 0.32821892001788733,
+              "boost": false,
+              "seq": 2
+            },
+            "own_body_arc": 48.00001044877697,
+            "participants": 12,
+            "total_body_points": 156,
+            "food": 237,
+            "nearby_opponents": 0,
+            "visible_heads": 1,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 15104,
+            "own_score": 3,
+            "own_body_points": 15,
+            "own_x": 566.75,
+            "own_y": -66.028,
+            "own_angle": -1.129,
+            "authoritative_seq": 7,
+            "camera_x": 564.7031020000076,
+            "camera_y": -39.98319400009703,
+            "intent": {
+              "angle": -0.724197026464461,
+              "boost": false,
+              "seq": 9
+            },
+            "own_body_arc": 60.000004285993,
+            "participants": 12,
+            "total_body_points": 166,
+            "food": 242,
+            "nearby_opponents": 0,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 18456,
+            "own_score": 0,
+            "own_body_points": 10,
+            "own_x": 554.329,
+            "own_y": -202.756,
+            "own_angle": 2.823,
+            "authoritative_seq": 13,
+            "camera_x": 577.121,
+            "camera_y": -210.275,
+            "intent": {
+              "angle": -0.8844212604127453,
+              "boost": false,
+              "seq": 15
+            },
+            "own_body_arc": 47.99980650135861,
+            "participants": 12,
+            "total_body_points": 164,
+            "food": 243,
+            "nearby_opponents": 2,
+            "visible_heads": 3,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "small"
+          },
+          {
+            "elapsed_ms": 26276,
+            "own_score": 0,
+            "own_body_points": 12,
+            "own_x": 312.708,
+            "own_y": -559.036,
+            "own_angle": -1.676,
+            "authoritative_seq": 23,
+            "camera_x": 310.594,
+            "camera_y": -541.414,
+            "intent": {
+              "angle": 2.7234892044548324,
+              "boost": false,
+              "seq": 24
+            },
+            "own_body_arc": 48.00010963439922,
+            "participants": 12,
+            "total_body_points": 180,
+            "food": 242,
+            "nearby_opponents": 3,
+            "visible_heads": 4,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 73995,
+            "own_score": 3,
+            "own_body_points": 15,
+            "own_x": -768.13,
+            "own_y": -236.043,
+            "own_angle": -2.236,
+            "authoritative_seq": 104,
+            "camera_x": -763.109,
+            "camera_y": -228.601,
+            "intent": {
+              "angle": 2.398351620406885,
+              "boost": false,
+              "seq": 104
+            },
+            "own_body_arc": 60.00084145388128,
+            "participants": 12,
+            "total_body_points": 165,
+            "food": 244,
+            "nearby_opponents": 0,
+            "visible_heads": 1,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 201259,
+            "own_score": 0,
+            "own_body_points": 12,
+            "own_x": -461.786,
+            "own_y": 446.928,
+            "own_angle": 0.896,
+            "authoritative_seq": 294,
+            "camera_x": -470.219,
+            "camera_y": 436.387,
+            "intent": {
+              "angle": 0.8960346863190747,
+              "boost": false,
+              "seq": 294
+            },
+            "own_body_arc": 47.99901303728911,
+            "participants": 12,
+            "total_body_points": 152,
+            "food": 268,
+            "nearby_opponents": 0,
+            "visible_heads": 1,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 267149,
+            "own_score": 0,
+            "own_body_points": 8,
+            "own_x": 665.365,
+            "own_y": -354.643,
+            "own_angle": -0.905,
+            "authoritative_seq": 397,
+            "camera_x": 652.196,
+            "camera_y": -340.343,
+            "intent": {
+              "angle": 1.885893222618959,
+              "boost": false,
+              "seq": 399
+            },
+            "own_body_arc": 48.00022126441196,
+            "participants": 12,
+            "total_body_points": 153,
+            "food": 271,
+            "nearby_opponents": 0,
+            "visible_heads": 1,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "small"
+          },
+          {
+            "elapsed_ms": 287345,
+            "own_score": 0,
+            "own_body_points": 12,
+            "own_x": 211.833,
+            "own_y": 426.805,
+            "own_angle": 1.924,
+            "authoritative_seq": 426,
+            "camera_x": 217.596424000071,
+            "camera_y": 411.16485999980733,
+            "intent": {
+              "angle": 0.9197560140237009,
+              "boost": false,
+              "seq": 428
+            },
+            "own_body_arc": 48.00022536562016,
+            "participants": 12,
+            "total_body_points": 163,
+            "food": 277,
+            "nearby_opponents": 0,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 296793,
+            "own_score": 0,
+            "own_body_points": 12,
+            "own_x": 152.286,
+            "own_y": 311.241,
+            "own_angle": 1.115,
+            "authoritative_seq": 438,
+            "camera_x": 146.344,
+            "camera_y": 299.119,
+            "intent": {
+              "angle": 1.1156401388649506,
+              "boost": false,
+              "seq": 440
+            },
+            "own_body_arc": 47.99960260122217,
+            "participants": 12,
+            "total_body_points": 168,
+            "food": 276,
+            "nearby_opponents": 0,
+            "visible_heads": 3,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 297840,
+            "own_score": 1,
+            "own_body_points": 13,
+            "own_x": 193.832,
+            "own_y": 396.119,
+            "own_angle": 1.116,
+            "authoritative_seq": 441,
+            "camera_x": 187.9,
+            "camera_y": 383.992,
+            "intent": {
+              "angle": 1.1158446295654034,
+              "boost": false,
+              "seq": 441
+            },
+            "own_body_arc": 52.00032722662558,
+            "participants": 12,
+            "total_body_points": 172,
+            "food": 273,
+            "nearby_opponents": 0,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 298848,
+            "own_score": 1,
+            "own_body_points": 13,
+            "own_x": 240.964,
+            "own_y": 472.125,
+            "own_angle": 0.884,
+            "authoritative_seq": 442,
+            "camera_x": 237.2913310000329,
+            "camera_y": 467.6470980000401,
+            "intent": {
+              "angle": 0.883816992549324,
+              "boost": false,
+              "seq": 443
+            },
+            "own_body_arc": 51.99971731876419,
+            "participants": 12,
+            "total_body_points": 169,
+            "food": 275,
+            "nearby_opponents": 0,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          }
+        ]
+      },
+      "local_histograms": {
+        "draw_interval": {
+          "count": 3069,
+          "mean_ms": 97.0173998044961,
+          "max_ms": 1065.2999999988824,
+          "p95_upper_ms": 500
+        },
+        "draw_cpu": {
+          "count": 3070,
+          "mean_ms": 6.015863192179134,
+          "max_ms": 58.80000000074506,
+          "p95_upper_ms": 20
+        },
+        "heartbeat_rtt": {
+          "count": 68,
+          "mean_ms": 100.50735294125865,
+          "max_ms": 333.5,
+          "p95_upper_ms": 500
+        }
+      },
+      "clients": [
+        {
+          "sent": 445,
+          "acked": 444,
+          "rejected": 1,
+          "invalid": 0,
+          "timeouts": 0,
+          "native_errors": 0,
+          "first_state_elapsed_ms": 2348,
+          "last_state_elapsed_ms": 299673,
+          "max_ack_gap_ms": 1628.699999999255,
+          "activity": {
+            "score_gain_observations": 22,
+            "observed_net_score_gain": 22,
+            "prepaid_boost_observations": 10,
+            "boost_spend_observations": 6,
+            "observed_boost_score_decrease": 6,
+            "max_collision_loss": 3,
+            "max_collision_drop": 1,
+            "death_increments": 21,
+            "protection_observations": 252,
+            "collision_loss_observations": 12,
+            "collision_food_observations": 1705,
+            "max_score": 3,
+            "first_elapsed_ms": 2348,
+            "last_elapsed_ms": 299673
+          },
+          "native_offers": 0,
+          "native_coalesced": 0,
+          "first_acked_sequence": 1,
+          "last_acked_sequence": 444,
+          "active_input_span_ms": 289331.80000000075
+        },
+        {
+          "sent": 592,
+          "acked": 590,
+          "rejected": 1,
+          "invalid": 0,
+          "timeouts": 0,
+          "native_errors": 0,
+          "first_state_elapsed_ms": 7567,
+          "last_state_elapsed_ms": 299673,
+          "max_ack_gap_ms": 1444.5999999996275,
+          "activity": {
+            "score_gain_observations": 32,
+            "observed_net_score_gain": 33,
+            "prepaid_boost_observations": 35,
+            "boost_spend_observations": 20,
+            "observed_boost_score_decrease": 20,
+            "max_collision_loss": 4,
+            "max_collision_drop": 2,
+            "death_increments": 13,
+            "protection_observations": 149,
+            "collision_loss_observations": 9,
+            "collision_food_observations": 1620,
+            "max_score": 8,
+            "first_elapsed_ms": 7567,
+            "last_elapsed_ms": 299673
+          },
+          "native_offers": 1463,
+          "native_coalesced": 871,
+          "first_acked_sequence": 1,
+          "last_acked_sequence": 590,
+          "active_input_span_ms": 291763.9000000004
+        },
+        {
+          "sent": 572,
+          "acked": 570,
+          "rejected": 1,
+          "invalid": 0,
+          "timeouts": 0,
+          "native_errors": 0,
+          "first_state_elapsed_ms": 9643,
+          "last_state_elapsed_ms": 299673,
+          "max_ack_gap_ms": 1619,
+          "activity": {
+            "score_gain_observations": 28,
+            "observed_net_score_gain": 29,
+            "prepaid_boost_observations": 24,
+            "boost_spend_observations": 13,
+            "observed_boost_score_decrease": 13,
+            "max_collision_loss": 5,
+            "max_collision_drop": 2,
+            "death_increments": 19,
+            "protection_observations": 218,
+            "collision_loss_observations": 8,
+            "collision_food_observations": 1623,
+            "max_score": 7,
+            "first_elapsed_ms": 9643,
+            "last_elapsed_ms": 299673
+          },
+          "native_offers": 1453,
+          "native_coalesced": 881,
+          "first_acked_sequence": 1,
+          "last_acked_sequence": 570,
+          "active_input_span_ms": 289695.5999999996
+        },
+        {
+          "sent": 589,
+          "acked": 587,
+          "rejected": 1,
+          "invalid": 0,
+          "timeouts": 0,
+          "native_errors": 0,
+          "first_state_elapsed_ms": 9549,
+          "last_state_elapsed_ms": 299465,
+          "max_ack_gap_ms": 1207.4000000003725,
+          "activity": {
+            "score_gain_observations": 32,
+            "observed_net_score_gain": 32,
+            "prepaid_boost_observations": 13,
+            "boost_spend_observations": 10,
+            "observed_boost_score_decrease": 10,
+            "max_collision_loss": 2,
+            "max_collision_drop": 1,
+            "death_increments": 20,
+            "protection_observations": 231,
+            "collision_loss_observations": 11,
+            "collision_food_observations": 1624,
+            "max_score": 6,
+            "first_elapsed_ms": 9549,
+            "last_elapsed_ms": 299465
+          },
+          "native_offers": 1453,
+          "native_coalesced": 864,
+          "first_acked_sequence": 1,
+          "last_acked_sequence": 587,
+          "active_input_span_ms": 289585.69999999925
+        },
+        {
+          "sent": 587,
+          "acked": 585,
+          "rejected": 1,
+          "invalid": 0,
+          "timeouts": 0,
+          "native_errors": 0,
+          "first_state_elapsed_ms": 9632,
+          "last_state_elapsed_ms": 299465,
+          "max_ack_gap_ms": 1314.1000000014901,
+          "activity": {
+            "score_gain_observations": 36,
+            "observed_net_score_gain": 37,
+            "prepaid_boost_observations": 24,
+            "boost_spend_observations": 15,
+            "observed_boost_score_decrease": 15,
+            "max_collision_loss": 6,
+            "max_collision_drop": 3,
+            "death_increments": 12,
+            "protection_observations": 141,
+            "collision_loss_observations": 10,
+            "collision_food_observations": 1618,
+            "max_score": 8,
+            "first_elapsed_ms": 9632,
+            "last_elapsed_ms": 299465
+          },
+          "native_offers": 1453,
+          "native_coalesced": 866,
+          "first_acked_sequence": 1,
+          "last_acked_sequence": 585,
+          "active_input_span_ms": 289465.0
+        },
+        {
+          "sent": 590,
+          "acked": 589,
+          "rejected": 0,
+          "invalid": 0,
+          "timeouts": 0,
+          "native_errors": 0,
+          "first_state_elapsed_ms": 9643,
+          "last_state_elapsed_ms": 299906,
+          "max_ack_gap_ms": 1311,
+          "activity": {
+            "score_gain_observations": 29,
+            "observed_net_score_gain": 30,
+            "prepaid_boost_observations": 8,
+            "boost_spend_observations": 5,
+            "observed_boost_score_decrease": 5,
+            "max_collision_loss": 4,
+            "max_collision_drop": 2,
+            "death_increments": 16,
+            "protection_observations": 189,
+            "collision_loss_observations": 11,
+            "collision_food_observations": 1630,
+            "max_score": 6,
+            "first_elapsed_ms": 9643,
+            "last_elapsed_ms": 299906
+          },
+          "native_offers": 1453,
+          "native_coalesced": 863,
+          "first_acked_sequence": 1,
+          "last_acked_sequence": 589,
+          "active_input_span_ms": 289918.5
+        },
+        {
+          "sent": 587,
+          "acked": 585,
+          "rejected": 1,
+          "invalid": 0,
+          "timeouts": 0,
+          "native_errors": 0,
+          "first_state_elapsed_ms": 9549,
+          "last_state_elapsed_ms": 299465,
+          "max_ack_gap_ms": 1505.5999999996275,
+          "activity": {
+            "score_gain_observations": 34,
+            "observed_net_score_gain": 35,
+            "prepaid_boost_observations": 29,
+            "boost_spend_observations": 19,
+            "observed_boost_score_decrease": 19,
+            "max_collision_loss": 4,
+            "max_collision_drop": 2,
+            "death_increments": 15,
+            "protection_observations": 166,
+            "collision_loss_observations": 9,
+            "collision_food_observations": 1619,
+            "max_score": 8,
+            "first_elapsed_ms": 9549,
+            "last_elapsed_ms": 299465
+          },
+          "native_offers": 1453,
+          "native_coalesced": 866,
+          "first_acked_sequence": 1,
+          "last_acked_sequence": 585,
+          "active_input_span_ms": 289557.80000000075
+        },
+        {
+          "sent": 564,
+          "acked": 563,
+          "rejected": 0,
+          "invalid": 0,
+          "timeouts": 0,
+          "native_errors": 0,
+          "first_state_elapsed_ms": 9632,
+          "last_state_elapsed_ms": 299673,
+          "max_ack_gap_ms": 1215.2000000011176,
+          "activity": {
+            "score_gain_observations": 25,
+            "observed_net_score_gain": 26,
+            "prepaid_boost_observations": 16,
+            "boost_spend_observations": 9,
+            "observed_boost_score_decrease": 9,
+            "max_collision_loss": 2,
+            "max_collision_drop": 1,
+            "death_increments": 20,
+            "protection_observations": 217,
+            "collision_loss_observations": 10,
+            "collision_food_observations": 1608,
+            "max_score": 4,
+            "first_elapsed_ms": 9632,
+            "last_elapsed_ms": 299673
+          },
+          "native_offers": 1453,
+          "native_coalesced": 889,
+          "first_acked_sequence": 1,
+          "last_acked_sequence": 563,
+          "active_input_span_ms": 289876.5
+        },
+        {
+          "sent": 568,
+          "acked": 566,
+          "rejected": 1,
+          "invalid": 0,
+          "timeouts": 0,
+          "native_errors": 0,
+          "first_state_elapsed_ms": 9643,
+          "last_state_elapsed_ms": 299906,
+          "max_ack_gap_ms": 1212.5,
+          "activity": {
+            "score_gain_observations": 29,
+            "observed_net_score_gain": 29,
+            "prepaid_boost_observations": 11,
+            "boost_spend_observations": 7,
+            "observed_boost_score_decrease": 7,
+            "max_collision_loss": 6,
+            "max_collision_drop": 3,
+            "death_increments": 16,
+            "protection_observations": 176,
+            "collision_loss_observations": 10,
+            "collision_food_observations": 1613,
+            "max_score": 5,
+            "first_elapsed_ms": 9643,
+            "last_elapsed_ms": 299906
+          },
+          "native_offers": 1453,
+          "native_coalesced": 885,
+          "first_acked_sequence": 1,
+          "last_acked_sequence": 566,
+          "active_input_span_ms": 290047.5
+        },
+        {
+          "sent": 575,
+          "acked": 573,
+          "rejected": 1,
+          "invalid": 0,
+          "timeouts": 0,
+          "native_errors": 0,
+          "first_state_elapsed_ms": 9643,
+          "last_state_elapsed_ms": 299465,
+          "max_ack_gap_ms": 1323.699999999255,
+          "activity": {
+            "score_gain_observations": 20,
+            "observed_net_score_gain": 20,
+            "prepaid_boost_observations": 7,
+            "boost_spend_observations": 4,
+            "observed_boost_score_decrease": 4,
+            "max_collision_loss": 6,
+            "max_collision_drop": 3,
+            "death_increments": 14,
+            "protection_observations": 162,
+            "collision_loss_observations": 10,
+            "collision_food_observations": 1624,
+            "max_score": 6,
+            "first_elapsed_ms": 9643,
+            "last_elapsed_ms": 299465
+          },
+          "native_offers": 1453,
+          "native_coalesced": 878,
+          "first_acked_sequence": 1,
+          "last_acked_sequence": 573,
+          "active_input_span_ms": 289602.8999999985
+        },
+        {
+          "sent": 594,
+          "acked": 592,
+          "rejected": 1,
+          "invalid": 0,
+          "timeouts": 0,
+          "native_errors": 0,
+          "first_state_elapsed_ms": 9549,
+          "last_state_elapsed_ms": 299465,
+          "max_ack_gap_ms": 1523.800000000745,
+          "activity": {
+            "score_gain_observations": 42,
+            "observed_net_score_gain": 44,
+            "prepaid_boost_observations": 24,
+            "boost_spend_observations": 18,
+            "observed_boost_score_decrease": 18,
+            "max_collision_loss": 6,
+            "max_collision_drop": 3,
+            "death_increments": 21,
+            "protection_observations": 227,
+            "collision_loss_observations": 12,
+            "collision_food_observations": 1616,
+            "max_score": 9,
+            "first_elapsed_ms": 9549,
+            "last_elapsed_ms": 299465
+          },
+          "native_offers": 1453,
+          "native_coalesced": 859,
+          "first_acked_sequence": 1,
+          "last_acked_sequence": 592,
+          "active_input_span_ms": 289584.80000000075
+        },
+        {
+          "sent": 592,
+          "acked": 590,
+          "rejected": 1,
+          "invalid": 0,
+          "timeouts": 0,
+          "native_errors": 0,
+          "first_state_elapsed_ms": 9549,
+          "last_state_elapsed_ms": 299673,
+          "max_ack_gap_ms": 1135.5,
+          "activity": {
+            "score_gain_observations": 31,
+            "observed_net_score_gain": 33,
+            "prepaid_boost_observations": 15,
+            "boost_spend_observations": 10,
+            "observed_boost_score_decrease": 10,
+            "max_collision_loss": 4,
+            "max_collision_drop": 2,
+            "death_increments": 18,
+            "protection_observations": 204,
+            "collision_loss_observations": 11,
+            "collision_food_observations": 1615,
+            "max_score": 5,
+            "first_elapsed_ms": 9549,
+            "last_elapsed_ms": 299673
+          },
+          "native_offers": 1453,
+          "native_coalesced": 861,
+          "first_acked_sequence": 1,
+          "last_acked_sequence": 590,
+          "active_input_span_ms": 289806.19999999925
+        }
+      ],
+      "renderer_input_histograms": {
+        "draw_interval": {
+          "count": 3069,
+          "mean_ms": 97.0173998044967,
+          "max_ms": 1050.9000000003725,
+          "p95_upper_ms": 500
+        },
+        "draw_cpu": {
+          "count": 3070,
+          "mean_ms": 5.804755700331072,
+          "max_ms": 58.80000000074506,
+          "p95_upper_ms": 20
+        },
+        "event_to_send": {
+          "count": 394,
+          "mean_ms": 39.843401015324865,
+          "max_ms": 296.59999999962747,
+          "p95_upper_ms": 500
+        },
+        "control_event_to_matching_ack": {
+          "count": 393,
+          "mean_ms": 471.2277353689899,
+          "max_ms": 1378.699999999255,
+          "p95_upper_ms": 1000
+        },
+        "matched_ack_rtt": {
+          "count": 444,
+          "mean_ms": 441.7894144143515,
+          "max_ms": 1368.5999999996275,
+          "p95_upper_ms": 1000
+        },
+        "control_event_to_visible_response": {
+          "count": 2,
+          "mean_ms": 808.4499999992549,
+          "max_ms": 883.2999999988824,
+          "p95_upper_ms": 1000
+        }
+      },
+      "visible_response": {
+        "unavailable": false,
+        "attempts": 2,
+        "samples": 2,
+        "expired": 0,
+        "cancelled": 0,
+        "readbacks": 4,
+        "readback_errors": 0,
+        "readback_cpu_ms": 50.40000000037253,
+        "readback_max_ms": 37.40000000037253,
+        "denied": {
+          "bounded_or_pending": 0,
+          "not_unboosted": 0,
+          "not_accepted_false": 0,
+          "no_draw": 0,
+          "draw_not_caught_up": 0,
+          "not_visible": 0,
+          "baseline_pixels": 0
+        },
+        "readiness_reasons": {
+          "bounded_or_pending": 1,
+          "not_unboosted": 0,
+          "not_accepted_false": 0,
+          "no_draw": 0,
+          "draw_not_caught_up": 1,
+          "not_visible": 0,
+          "baseline_pixels": 0,
+          "not_eligible_mass_or_protection": 9,
+          "already_measured": 430,
+          "ready": 1
+        },
+        "pending": 0,
+        "caps": {
+          "events": 64,
+          "samples": 16,
+          "readbacks": 256,
+          "lifetime_ms": 5000
+        },
+        "qualification": "ordinary boost-on event; prior accepted and actually drawn false; matching topic/ref/sequence ACK; later own paid boost state without death/protection; actual own halo stroke and >=3 changed halo-color pixels on visible unobscured canvas; same browser clock; first observed JavaScript draw completion stamped before validation readback, not physical presentation; observer baseline readback and small Canvas classification wrappers can delay ordinary input/draw, and readback work is reported separately"
+      },
+      "runtime": {
+        "captured_before": "2026-11-06T13:45:39.951392Z",
+        "captured_after": "2026-11-06T13:51:04.033785Z",
+        "counter_deltas": {
+          "accepted_inputs": 6834,
+          "cohort_overflow": 0,
+          "invalid_measurements": 0,
+          "overruns": 1590,
+          "pg_errors": 0,
+          "rejected_inputs": 6,
+          "scheduled_updates": 1905,
+          "snapshot_recipients": 20745,
+          "snapshots_sent": 19541,
+          "snapshots_skipped": 1204
+        },
+        "histograms": {
+          "advance_step_us": {
+            "count_delta": 0,
+            "mean_delta": null,
+            "p95_upper_delta": null,
+            "whole_collector_max": null,
+            "before_count": 0
+          },
+          "channel_delivery_us": {
+            "count_delta": 19525,
+            "mean_delta": 109440.71539052497,
+            "p95_upper_delta": 200000,
+            "whole_collector_max": 516552,
+            "before_count": 0
+          },
+          "channel_queue_us": {
+            "count_delta": 19525,
+            "mean_delta": 257640.80824583868,
+            "p95_upper_delta": 1000000,
+            "whole_collector_max": 1190007,
+            "before_count": 0
+          },
+          "collector_queue": {
+            "count_delta": 281,
+            "mean_delta": 0.0,
+            "p95_upper_delta": 50,
+            "whole_collector_max": 0,
+            "before_count": 109
+          },
+          "input_step_us": {
+            "count_delta": 6840,
+            "mean_delta": 4816.5896198830405,
+            "p95_upper_delta": 50000,
+            "whole_collector_max": 146137,
+            "before_count": 0
+          },
+          "interval_us": {
+            "count_delta": 1905,
+            "mean_delta": 157542.25721784777,
+            "p95_upper_delta": 500000,
+            "whole_collector_max": 496000,
+            "before_count": 0
+          },
+          "outcome_save_us": {
+            "count_delta": 1,
+            "mean_delta": 58465.0,
+            "p95_upper_delta": 100000,
+            "whole_collector_max": 58465,
+            "before_count": 0
+          },
+          "pg_decode_us": {
+            "count_delta": 133354,
+            "mean_delta": 24.74096015117657,
+            "p95_upper_delta": 50,
+            "whole_collector_max": 23131,
+            "before_count": 2128
+          },
+          "pg_query_us": {
+            "count_delta": 133856,
+            "mean_delta": 9639.98611194119,
+            "p95_upper_delta": 50000,
+            "whole_collector_max": 557730,
+            "before_count": 2276
+          },
+          "pg_queue_us": {
+            "count_delta": 120787,
+            "mean_delta": 7113.393668192769,
+            "p95_upper_delta": 50000,
+            "whole_collector_max": 429944,
+            "before_count": 833
+          },
+          "pg_total_us": {
+            "count_delta": 133856,
+            "mean_delta": 16084.463572794644,
+            "p95_upper_delta": 50000,
+            "whole_collector_max": 557739,
+            "before_count": 2276
+          },
+          "runtime_queue": {
+            "count_delta": 1905,
+            "mean_delta": 3.1359580052493436,
+            "p95_upper_delta": 50,
+            "whole_collector_max": 11,
+            "before_count": 0
+          },
+          "scheduled_lateness_us": {
+            "count_delta": 1905,
+            "mean_delta": 15286.614173228347,
+            "p95_upper_delta": 100000,
+            "whole_collector_max": 227000,
+            "before_count": 0
+          },
+          "session_advance_us": {
+            "count_delta": 0,
+            "mean_delta": null,
+            "p95_upper_delta": null,
+            "whole_collector_max": null,
+            "before_count": 0
+          },
+          "session_input_us": {
+            "count_delta": 6840,
+            "mean_delta": 5050.929093567252,
+            "p95_upper_delta": 50000,
+            "whole_collector_max": 146177,
+            "before_count": 0
+          },
+          "session_snapshot_us": {
+            "count_delta": 2460,
+            "mean_delta": 9748.628861788618,
+            "p95_upper_delta": 50000,
+            "whole_collector_max": 98006,
+            "before_count": 0
+          },
+          "session_subscribe_us": {
+            "count_delta": 12,
+            "mean_delta": 4848.75,
+            "p95_upper_delta": 20000,
+            "whole_collector_max": 15264,
+            "before_count": 0
+          },
+          "snapshot_bytes": {
+            "count_delta": 1793,
+            "mean_delta": 22629.35861684328,
+            "p95_upper_delta": 50000,
+            "whole_collector_max": 24207,
+            "before_count": 0
+          },
+          "snapshot_queue": {
+            "count_delta": 1793,
+            "mean_delta": 3.197434467373118,
+            "p95_upper_delta": 50,
+            "whole_collector_max": 5,
+            "before_count": 0
+          },
+          "step_us": {
+            "count_delta": 1905,
+            "mean_delta": 6184.920209973753,
+            "p95_upper_delta": 50000,
+            "whole_collector_max": 242898,
+            "before_count": 0
+          },
+          "update_running_us": {
+            "count_delta": 1904,
+            "mean_delta": 92320.8056722689,
+            "p95_upper_delta": 200000,
+            "whole_collector_max": 287339,
+            "before_count": 0
+          },
+          "update_terminal_us": {
+            "count_delta": 1,
+            "mean_delta": 30993.0,
+            "p95_upper_delta": 50000,
+            "whole_collector_max": 30993,
+            "before_count": 0
+          },
+          "vm_memory_bytes": {
+            "count_delta": 281,
+            "mean_delta": 170293691.0747331,
+            "p95_upper_delta": 1000000000,
+            "whole_collector_max": 225284872,
+            "before_count": 109
+          },
+          "vm_processes": {
+            "count_delta": 281,
+            "mean_delta": 616.2597864768683,
+            "p95_upper_delta": 1000,
+            "whole_collector_max": 663,
+            "before_count": 109
+          },
+          "vm_run_queue": {
+            "count_delta": 281,
+            "mean_delta": 9.188612099644129,
+            "p95_upper_delta": 50,
+            "whole_collector_max": 17,
+            "before_count": 109
+          }
+        },
+        "units": "*_us microseconds; *_bytes bytes; queues counts. Percentiles are bucket upper bounds; maxima remain whole-collector maxima, never subtracted."
+      },
+      "finances": {
+        "gross_minor": 120000,
+        "house_minor": 18000,
+        "pool_minor": 102000,
+        "commits": 12,
+        "settlements": 12,
+        "pot_minor": 0,
+        "reserved_minor": 0,
+        "incoming_minor": 0,
+        "players": [
+          {
+            "prize_minor": 4375,
+            "net_minor": -5625,
+            "available_minor": 4375
+          },
+          {
+            "prize_minor": 9850,
+            "net_minor": -150,
+            "available_minor": 9850
+          },
+          {
+            "prize_minor": 9850,
+            "net_minor": -150,
+            "available_minor": 9850
+          },
+          {
+            "prize_minor": 13000,
+            "net_minor": 3000,
+            "available_minor": 13000
+          },
+          {
+            "prize_minor": 9850,
+            "net_minor": -150,
+            "available_minor": 9850
+          },
+          {
+            "prize_minor": 12400,
+            "net_minor": 2400,
+            "available_minor": 12400
+          },
+          {
+            "prize_minor": 4375,
+            "net_minor": -5625,
+            "available_minor": 4375
+          },
+          {
+            "prize_minor": 9850,
+            "net_minor": -150,
+            "available_minor": 9850
+          },
+          {
+            "prize_minor": 4375,
+            "net_minor": -5625,
+            "available_minor": 4375
+          },
+          {
+            "prize_minor": 9850,
+            "net_minor": -150,
+            "available_minor": 9850
+          },
+          {
+            "prize_minor": 9850,
+            "net_minor": -150,
+            "available_minor": 9850
+          },
+          {
+            "prize_minor": 4375,
+            "net_minor": -5625,
+            "available_minor": 4375
+          }
+        ],
+        "outcome": {
+          "elapsed_ms": 300000,
+          "players": [
+            {
+              "score": 7,
+              "rank": 1
+            },
+            {
+              "score": 4,
+              "rank": 2
+            },
+            {
+              "score": 2,
+              "rank": 3
+            },
+            {
+              "score": 2,
+              "rank": 3
+            },
+            {
+              "score": 2,
+              "rank": 3
+            },
+            {
+              "score": 2,
+              "rank": 3
+            },
+            {
+              "score": 2,
+              "rank": 3
+            },
+            {
+              "score": 2,
+              "rank": 3
+            },
+            {
+              "score": 1,
+              "rank": 9
+            },
+            {
+              "score": 1,
+              "rank": 9
+            },
+            {
+              "score": 1,
+              "rank": 9
+            },
+            {
+              "score": 1,
+              "rank": 9
+            }
+          ]
+        }
+      },
+      "errors": {
+        "page": 0,
+        "console": 0,
+        "failed_requests": 5,
+        "http": 0
+      },
+      "generator_whole_run": {
+        "cpu_microseconds": {
+          "user": 38351707,
+          "system": 3328647
+        },
+        "event_loop_p95_ms": 33.849343,
+        "event_loop_max_ms": 5528.092671,
+        "rss_bytes": 229466112
+      },
+      "concurrency": [
+        {
+          "at": "2026-11-06T13:46:09.178Z",
+          "fresh_under_1s": 11,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:46:14.914Z",
+          "fresh_under_1s": 10,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:46:20.360Z",
+          "fresh_under_1s": 11,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:46:25.230Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:46:31.100Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:46:37.159Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:46:42.328Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:46:47.720Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:46:52.958Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:46:58.461Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:47:05.259Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:47:09.701Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:47:14.700Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:47:21.369Z",
+          "fresh_under_1s": 11,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:47:27.106Z",
+          "fresh_under_1s": 11,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:47:31.420Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:47:36.750Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:47:41.912Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:47:46.896Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:47:51.750Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:47:57.206Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:48:03.009Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:48:07.710Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:48:13.615Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:48:18.325Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:48:23.721Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:48:28.967Z",
+          "fresh_under_1s": 11,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:48:34.646Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:48:40.114Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:48:45.498Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:48:50.963Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:48:55.945Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:49:01.160Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:49:06.351Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:49:12.075Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:49:17.282Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:49:22.257Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:49:27.937Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:49:33.222Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:49:38.009Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:49:43.686Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:49:48.767Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:49:54.348Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:49:59.978Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:50:05.322Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:50:10.857Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:50:15.768Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:50:20.606Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:50:25.517Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:50:30.874Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:50:37.177Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:50:41.912Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:50:47.374Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:50:54.025Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        },
+        {
+          "at": "2026-11-06T13:50:58.281Z",
+          "fresh_under_1s": 12,
+          "running": 12
+        }
+      ],
+      "practice": {
+        "canvas": {
+          "viewport": {
+            "width": 1280,
+            "height": 1000
+          },
+          "dpr": 1,
+          "width": 1280,
+          "height": 1000,
+          "backing_pixels": 1280000,
+          "css_width": 1280,
+          "css_height": 1000,
+          "visibility": "visible",
+          "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36"
+        },
+        "finished_at": "2026-11-06T13:52:21.955Z",
+        "termination": "ordinary user exit after 60 real seconds; saved natural duration remains 300 seconds",
+        "financial_or_competitive_requests": 0,
+        "wallet_unchanged": true,
+        "scenes": {
+          "snapshots": 605,
+          "dropped_samples": 0,
+          "bands": {
+            "small": 0,
+            "medium": 59,
+            "long": 0
+          },
+          "participants": {
+            "min": 2,
+            "max": 2
+          },
+          "food": {
+            "min": 37,
+            "max": 42
+          },
+          "body_points_per_player": {
+            "min": 8,
+            "max": 18
+          },
+          "total_body_points": {
+            "min": 23,
+            "max": 33
+          },
+          "snapshot_arrival_gap_ms": {
+            "min": 42,
+            "max": 149.90000000037253
+          },
+          "draw_snapshot_arrival_age_ms": {
+            "min": 2.099999999627471,
+            "max": 119.19999999925494
+          },
+          "camera_offset_world": {
+            "min": 0,
+            "max": 15.000638153092023
+          },
+          "sample_count": 59,
+          "sparse_samples": 35,
+          "crowded_3_or_more_opponents_samples": 0,
+          "body_arc_world": {
+            "min": 47.9989073847237,
+            "max": 64.00054376434208
+          },
+          "representative_samples": [
+            {
+              "elapsed_ms": 0,
+              "own_score": 0,
+              "own_body_points": 12,
+              "own_x": -150,
+              "own_y": 0,
+              "own_angle": 0,
+              "authoritative_seq": 0,
+              "camera_x": -150,
+              "camera_y": 0,
+              "intent": null,
+              "own_body_arc": 48,
+              "participants": 2,
+              "total_body_points": 24,
+              "food": 40,
+              "nearby_opponents": 0,
+              "visible_heads": 2,
+              "backing_width": 1280,
+              "backing_height": 1000,
+              "backing_pixels": 1280000,
+              "css_width": 1280,
+              "css_height": 1000,
+              "band": "medium"
+            },
+            {
+              "elapsed_ms": 1001,
+              "own_score": 0,
+              "own_body_points": 12,
+              "own_x": -73.49,
+              "own_y": 28.619,
+              "own_angle": 0.9,
+              "authoritative_seq": 0,
+              "camera_x": -78.526,
+              "camera_y": 21.19,
+              "intent": {
+                "angle": -0.2744770456404755,
+                "boost": false,
+                "seq": 5
+              },
+              "own_body_arc": 47.99977144101264,
+              "participants": 2,
+              "total_body_points": 24,
+              "food": 40,
+              "nearby_opponents": 1,
+              "visible_heads": 2,
+              "backing_width": 1280,
+              "backing_height": 1000,
+              "backing_pixels": 1280000,
+              "css_width": 1280,
+              "css_height": 1000,
+              "band": "medium"
+            },
+            {
+              "elapsed_ms": 2001,
+              "own_score": 0,
+              "own_body_points": 12,
+              "own_x": -23.237,
+              "own_y": -8.508,
+              "own_angle": -1.936,
+              "authoritative_seq": 0,
+              "camera_x": -20.356,
+              "camera_y": 0.011,
+              "intent": {
+                "angle": -1.9362037132402001,
+                "boost": false,
+                "seq": 14
+              },
+              "own_body_arc": 48.00067277154904,
+              "participants": 2,
+              "total_body_points": 25,
+              "food": 40,
+              "nearby_opponents": 1,
+              "visible_heads": 2,
+              "backing_width": 1280,
+              "backing_height": 1000,
+              "backing_pixels": 1280000,
+              "css_width": 1280,
+              "css_height": 1000,
+              "band": "medium"
+            },
+            {
+              "elapsed_ms": 6101,
+              "own_score": 0,
+              "own_body_points": 12,
+              "own_x": -15.811,
+              "own_y": 10.423,
+              "own_angle": -1.167,
+              "authoritative_seq": 0,
+              "camera_x": -19.943,
+              "camera_y": 18.389,
+              "intent": {
+                "angle": -1.9235986926282722,
+                "boost": false,
+                "seq": 52
+              },
+              "own_body_arc": 47.99920694794868,
+              "participants": 2,
+              "total_body_points": 27,
+              "food": 39,
+              "nearby_opponents": 1,
+              "visible_heads": 2,
+              "backing_width": 1280,
+              "backing_height": 1000,
+              "backing_pixels": 1280000,
+              "css_width": 1280,
+              "css_height": 1000,
+              "band": "medium"
+            },
+            {
+              "elapsed_ms": 9201,
+              "own_score": 0,
+              "own_body_points": 12,
+              "own_x": -63.422,
+              "own_y": -36.426,
+              "own_angle": 2.61,
+              "authoritative_seq": 0,
+              "camera_x": -55.368,
+              "camera_y": -40.384,
+              "intent": {
+                "angle": 2.5869807534214235,
+                "boost": false,
+                "seq": 80
+              },
+              "own_body_arc": 47.9989073847237,
+              "participants": 2,
+              "total_body_points": 24,
+              "food": 40,
+              "nearby_opponents": 0,
+              "visible_heads": 1,
+              "backing_width": 1280,
+              "backing_height": 1000,
+              "backing_pixels": 1280000,
+              "css_width": 1280,
+              "css_height": 1000,
+              "band": "medium"
+            },
+            {
+              "elapsed_ms": 19401,
+              "own_score": 3,
+              "own_body_points": 15,
+              "own_x": -132.066,
+              "own_y": -180.789,
+              "own_angle": -1.126,
+              "authoritative_seq": 0,
+              "camera_x": -135.32291999999995,
+              "camera_y": -172.46244000000013,
+              "intent": {
+                "angle": -0.17907745810109077,
+                "boost": false,
+                "seq": 175
+              },
+              "own_body_arc": 59.999817111025386,
+              "participants": 2,
+              "total_body_points": 32,
+              "food": 40,
+              "nearby_opponents": 0,
+              "visible_heads": 1,
+              "backing_width": 1280,
+              "backing_height": 1000,
+              "backing_pixels": 1280000,
+              "css_width": 1280,
+              "css_height": 1000,
+              "band": "medium"
+            },
+            {
+              "elapsed_ms": 25601,
+              "own_score": 4,
+              "own_body_points": 16,
+              "own_x": -160.388,
+              "own_y": -304.612,
+              "own_angle": -0.685,
+              "authoritative_seq": 0,
+              "camera_x": -167.049,
+              "camera_y": -298.578,
+              "intent": {
+                "angle": -0.6850709433323114,
+                "boost": false,
+                "seq": 231
+              },
+              "own_body_arc": 63.999917402576536,
+              "participants": 2,
+              "total_body_points": 31,
+              "food": 39,
+              "nearby_opponents": 0,
+              "visible_heads": 1,
+              "backing_width": 1280,
+              "backing_height": 1000,
+              "backing_pixels": 1280000,
+              "css_width": 1280,
+              "css_height": 1000,
+              "band": "medium"
+            },
+            {
+              "elapsed_ms": 26601,
+              "own_score": 4,
+              "own_body_points": 16,
+              "own_x": -115.98,
+              "own_y": -259.66,
+              "own_angle": 2.127,
+              "authoritative_seq": 0,
+              "camera_x": -111.784,
+              "camera_y": -267.597,
+              "intent": {
+                "angle": 2.460206978997169,
+                "boost": false,
+                "seq": 240
+              },
+              "own_body_arc": 64.00054376434208,
+              "participants": 2,
+              "total_body_points": 32,
+              "food": 40,
+              "nearby_opponents": 0,
+              "visible_heads": 1,
+              "backing_width": 1280,
+              "backing_height": 1000,
+              "backing_pixels": 1280000,
+              "css_width": 1280,
+              "css_height": 1000,
+              "band": "medium"
+            },
+            {
+              "elapsed_ms": 52402,
+              "own_score": 0,
+              "own_body_points": 12,
+              "own_x": 33.659,
+              "own_y": -28.516,
+              "own_angle": -1.453,
+              "authoritative_seq": 0,
+              "camera_x": 31.938,
+              "camera_y": -19.708,
+              "intent": {
+                "angle": -2.127194190954045,
+                "boost": false,
+                "seq": 475
+              },
+              "own_body_arc": 48.000558588562015,
+              "participants": 2,
+              "total_body_points": 24,
+              "food": 42,
+              "nearby_opponents": 1,
+              "visible_heads": 2,
+              "backing_width": 1280,
+              "backing_height": 1000,
+              "backing_pixels": 1280000,
+              "css_width": 1280,
+              "css_height": 1000,
+              "band": "medium"
+            },
+            {
+              "elapsed_ms": 57701,
+              "own_score": 0,
+              "own_body_points": 12,
+              "own_x": -80.611,
+              "own_y": -99.3,
+              "own_angle": -2.128,
+              "authoritative_seq": 0,
+              "camera_x": -75.85,
+              "camera_y": -91.663,
+              "intent": {
+                "angle": -2.128285249591549,
+                "boost": false,
+                "seq": 524
+              },
+              "own_body_arc": 47.999768378515334,
+              "participants": 2,
+              "total_body_points": 28,
+              "food": 40,
+              "nearby_opponents": 1,
+              "visible_heads": 2,
+              "backing_width": 1280,
+              "backing_height": 1000,
+              "backing_pixels": 1280000,
+              "css_width": 1280,
+              "css_height": 1000,
+              "band": "medium"
+            },
+            {
+              "elapsed_ms": 58701,
+              "own_score": 0,
+              "own_body_points": 12,
+              "own_x": -93.399,
+              "own_y": -176.99,
+              "own_angle": -0.625,
+              "authoritative_seq": 0,
+              "camera_x": -100.26,
+              "camera_y": -171.205,
+              "intent": {
+                "angle": 0.21629238937354067,
+                "boost": false,
+                "seq": 533
+              },
+              "own_body_arc": 47.99971775158338,
+              "participants": 2,
+              "total_body_points": 27,
+              "food": 41,
+              "nearby_opponents": 1,
+              "visible_heads": 2,
+              "backing_width": 1280,
+              "backing_height": 1000,
+              "backing_pixels": 1280000,
+              "css_width": 1280,
+              "css_height": 1000,
+              "band": "medium"
+            },
+            {
+              "elapsed_ms": 59702,
+              "own_score": 0,
+              "own_body_points": 12,
+              "own_x": -54.681,
+              "own_y": -127.451,
+              "own_angle": 2.181,
+              "authoritative_seq": 0,
+              "camera_x": -49.715,
+              "camera_y": -134.954,
+              "intent": {
+                "angle": 2.180708702176968,
+                "boost": false,
+                "seq": 542
+              },
+              "own_body_arc": 48.000114050337324,
+              "participants": 2,
+              "total_body_points": 24,
+              "food": 41,
+              "nearby_opponents": 1,
+              "visible_heads": 2,
+              "backing_width": 1280,
+              "backing_height": 1000,
+              "backing_pixels": 1280000,
+              "css_width": 1280,
+              "css_height": 1000,
+              "band": "medium"
+            }
+          ]
+        },
+        "histograms": {
+          "draw_interval": {
+            "count": 2599,
+            "mean_ms": 23.23774528664814,
+            "max_ms": 105.79999999888241,
+            "p95_upper_ms": 50
+          },
+          "draw_cpu": {
+            "count": 2600,
+            "mean_ms": 0.5509230769196382,
+            "max_ms": 18.40000000037253,
+            "p95_upper_ms": 2
+          },
+          "heartbeat_rtt": {
+            "count": 0,
+            "mean_ms": null,
+            "max_ms": null,
+            "p95_upper_ms": null
+          }
+        }
+      }
+    },
+    {
+      "profile": "N2 regional growth, two renderers, no boost",
+      "run_id": "e8b98596-56f1-4e63-aac0-6b4ad6d0c3f3",
+      "raw_sha256": "836c71d56ec7ba385506462478c786464fbba6a73f55e32e14035c4e4c340b93",
+      "raw_bytes": 558222,
+      "collection_ok": true,
+      "application_changes_from_original": [],
+      "checkout": "f4e5ed3c3b1e89b6e126287e9ec908ec87e27f27",
+      "environment": {
+        "os": "7.2.15-76070215-generic",
+        "node": "v24.16.0",
+        "logical_cpus": 4,
+        "cpu_model": "AMD A8-3850 APU with Radeon(tm) HD Graphics",
+        "memory_bytes": 7263068160,
+        "erl_schedulers": "+S 4:4",
+        "endpoint": "http://127.0.0.1:4498",
+        "database": "juegamuchachon_e2e_spec97_i98",
+        "headless": true,
+        "browser": "156.0.8078.4"
+      },
+      "saved_contract": {
+        "game_release": "0.2.0",
+        "spawn_radius": 150,
+        "natural_per_player": 20,
+        "speed_per_second": 90,
+        "starter_length": 48,
+        "rules_version": "snake-configured-steering-rules-v1",
+        "turn_radius_length_divisor": 8,
+        "camera": "own-follow-520",
+        "duration_ms": 300000,
+        "contact_version": "swept-head-body-v1",
+        "length_per_point": 4,
+        "fee_version": "snake-adaptive-fee-v1",
+        "entry_minor": 10000,
+        "collision_version": "boundary-retention-v1",
+        "payout_version": "snake-adaptive-v1",
+        "boost_speed_per_second": 150,
+        "boost_cost_mass": 1,
+        "turn_radius_base": 30,
+        "adapter": "snake-configured-steering-v1",
+        "arena_scale": "area-per-starting-player-v1",
+        "turn_radius_arena_divisor": 4,
+        "max_players": 12,
+        "precision_minor": 100,
+        "movement_version": "size-aware-radius-v1",
+        "min_players": 2,
+        "fee_basis_points": 1500,
+        "return_grid_step": 18,
+        "food_radius": 3,
+        "natural_per_player_second": 1,
+        "protection_ms": 2000,
+        "contact_radius": 14,
+        "game_key": "snake-primitive",
+        "tie_order": "saved-user-id-ascending-v1",
+        "head_contact_radius": 16,
+        "snapshot_ms": 100,
+        "head_radius": 8,
+        "arena_radius": 400,
+        "turn_milliradians_per_second": 3000,
+        "return_sample_step": 4.5,
+        "boost_quantum_ms": 250,
+        "tick_ms": 50
+      },
+      "times": {
+        "started_at": "2026-11-06T14:00:51.997Z",
+        "measured_started_at": "2026-11-06T14:01:02.628Z",
+        "attached_at": "2026-11-06T14:01:09.036Z",
+        "measured_finished_at": "2026-11-06T14:06:07.104Z",
+        "finished_at": "2026-11-06T14:08:16.132Z"
+      },
+      "canvas": {
+        "viewport": {
+          "width": 1280,
+          "height": 1000
+        },
+        "dpr": 1,
+        "width": 1280,
+        "height": 1000,
+        "backing_pixels": 1280000,
+        "css_width": 1280,
+        "css_height": 1000,
+        "visibility": "visible",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36"
+      },
+      "scenes": {
+        "snapshots": 2673,
+        "dropped_samples": 0,
+        "bands": {
+          "small": 0,
+          "medium": 246,
+          "long": 34
+        },
+        "participants": {
+          "min": 2,
+          "max": 2
+        },
+        "food": {
+          "min": 37,
+          "max": 58
+        },
+        "body_points_per_player": {
+          "min": 12,
+          "max": 37
+        },
+        "total_body_points": {
+          "min": 24,
+          "max": 70
+        },
+        "snapshot_arrival_gap_ms": {
+          "min": 1.5,
+          "max": 509.30000000074506
+        },
+        "draw_snapshot_arrival_age_ms": {
+          "min": 2.599999999627471,
+          "max": 423
+        },
+        "camera_offset_world": {
+          "min": 0,
+          "max": 31.500143396499
+        },
+        "sample_count": 280,
+        "sparse_samples": 237,
+        "crowded_3_or_more_opponents_samples": 0,
+        "body_arc_world": {
+          "min": 47.99928943730694,
+          "max": 151.9997442146407
+        },
+        "representative_samples": [
+          {
+            "elapsed_ms": 804,
+            "own_score": 0,
+            "own_body_points": 12,
+            "own_x": -78,
+            "own_y": 0,
+            "own_angle": 0,
+            "authoritative_seq": 0,
+            "camera_x": -78,
+            "camera_y": 0,
+            "intent": null,
+            "own_body_arc": 48,
+            "participants": 2,
+            "total_body_points": 24,
+            "food": 40,
+            "nearby_opponents": 1,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 1881,
+            "own_score": 0,
+            "own_body_points": 12,
+            "own_x": 22.5,
+            "own_y": 0,
+            "own_angle": 0,
+            "authoritative_seq": 0,
+            "camera_x": 13.643999999899414,
+            "camera_y": 0,
+            "intent": null,
+            "own_body_arc": 48,
+            "participants": 2,
+            "total_body_points": 24,
+            "food": 40,
+            "nearby_opponents": 1,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 2896,
+            "own_score": 0,
+            "own_body_points": 12,
+            "own_x": 112.216,
+            "own_y": 2.709,
+            "own_angle": 0.228,
+            "authoritative_seq": 1,
+            "camera_x": 103.449,
+            "camera_y": 0.672,
+            "intent": {
+              "angle": 0.22822129092794974,
+              "boost": false,
+              "seq": 1
+            },
+            "own_body_arc": 48.00000153881548,
+            "participants": 2,
+            "total_body_points": 24,
+            "food": 40,
+            "nearby_opponents": 1,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 3955,
+            "own_score": 0,
+            "own_body_points": 12,
+            "own_x": 207.246,
+            "own_y": 3.032,
+            "own_angle": -0.682,
+            "authoritative_seq": 3,
+            "camera_x": 201.1124959999176,
+            "camera_y": 7.291008000057209,
+            "intent": {
+              "angle": -1.3834433035069473,
+              "boost": false,
+              "seq": 3
+            },
+            "own_body_arc": 47.999823371143385,
+            "participants": 2,
+            "total_body_points": 24,
+            "food": 40,
+            "nearby_opponents": 0,
+            "visible_heads": 1,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 18953,
+            "own_score": 7,
+            "own_body_points": 18,
+            "own_x": -1.241,
+            "own_y": -92.446,
+            "own_angle": -2.863,
+            "authoritative_seq": 42,
+            "camera_x": 10.804440000144874,
+            "camera_y": -89.00219199995858,
+            "intent": {
+              "angle": -2.863185310355359,
+              "boost": false,
+              "seq": 42
+            },
+            "own_body_arc": 75.99982768202551,
+            "participants": 2,
+            "total_body_points": 41,
+            "food": 38,
+            "nearby_opponents": 0,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 38172,
+            "own_score": 0,
+            "own_body_points": 12,
+            "own_x": 25.967,
+            "own_y": -43.317,
+            "own_angle": -1.15,
+            "authoritative_seq": 97,
+            "camera_x": 23.05980399997725,
+            "camera_y": -35.24549199993685,
+            "intent": {
+              "angle": 0.18160325197808902,
+              "boost": false,
+              "seq": 97
+            },
+            "own_body_arc": 47.99928943730694,
+            "participants": 2,
+            "total_body_points": 41,
+            "food": 42,
+            "nearby_opponents": 0,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 93578,
+            "own_score": 21,
+            "own_body_points": 31,
+            "own_x": 353.211,
+            "own_y": -135.378,
+            "own_angle": 0.314,
+            "authoritative_seq": 243,
+            "camera_x": 346.26928799990316,
+            "camera_y": -137.21170500002557,
+            "intent": {
+              "angle": 2.470509645226455,
+              "boost": false,
+              "seq": 243
+            },
+            "own_body_arc": 132.00015654417837,
+            "participants": 2,
+            "total_body_points": 51,
+            "food": 44,
+            "nearby_opponents": 0,
+            "visible_heads": 1,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "long"
+          },
+          {
+            "elapsed_ms": 143977,
+            "own_score": 23,
+            "own_body_points": 33,
+            "own_x": 322.535,
+            "own_y": -194.26,
+            "own_angle": 1.801,
+            "authoritative_seq": 378,
+            "camera_x": 324.02022000001153,
+            "camera_y": -202.6311540000649,
+            "intent": {
+              "angle": 2.284686111001008,
+              "boost": false,
+              "seq": 379
+            },
+            "own_body_arc": 140.00101743347332,
+            "participants": 2,
+            "total_body_points": 50,
+            "food": 49,
+            "nearby_opponents": 0,
+            "visible_heads": 1,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "long"
+          },
+          {
+            "elapsed_ms": 145065,
+            "own_score": 23,
+            "own_body_points": 33,
+            "own_x": 258.278,
+            "own_y": -119.812,
+            "own_angle": 2.238,
+            "authoritative_seq": 382,
+            "camera_x": 265.6657310001021,
+            "camera_y": -127.90948000011188,
+            "intent": {
+              "angle": 1.7247098244055472,
+              "boost": false,
+              "seq": 382
+            },
+            "own_body_arc": 139.99951211996873,
+            "participants": 2,
+            "total_body_points": 51,
+            "food": 50,
+            "nearby_opponents": 0,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "long"
+          },
+          {
+            "elapsed_ms": 273561,
+            "own_score": 26,
+            "own_body_points": 35,
+            "own_x": 309.883,
+            "own_y": -109.596,
+            "own_angle": -0.353,
+            "authoritative_seq": 743,
+            "camera_x": 301.439,
+            "camera_y": -106.482,
+            "intent": {
+              "angle": -0.3533671250687469,
+              "boost": false,
+              "seq": 744
+            },
+            "own_body_arc": 151.9997442146407,
+            "participants": 2,
+            "total_body_points": 67,
+            "food": 54,
+            "nearby_opponents": 0,
+            "visible_heads": 1,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "long"
+          },
+          {
+            "elapsed_ms": 283020,
+            "own_score": 19,
+            "own_body_points": 29,
+            "own_x": 171.63,
+            "own_y": -153.297,
+            "own_angle": -1.864,
+            "authoritative_seq": 772,
+            "camera_x": 175.43640000005811,
+            "camera_y": -140.6821999998074,
+            "intent": {
+              "angle": -1.863820020731631,
+              "boost": false,
+              "seq": 772
+            },
+            "own_body_arc": 124.00074169293829,
+            "participants": 2,
+            "total_body_points": 63,
+            "food": 57,
+            "nearby_opponents": 0,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 284097,
+            "own_score": 19,
+            "own_body_points": 29,
+            "own_x": 157.834,
+            "own_y": -246.442,
+            "own_angle": -1.649,
+            "authoritative_seq": 775,
+            "camera_x": 158.50415600000798,
+            "camera_y": -237.86476799989765,
+            "intent": {
+              "angle": -1.6386824069741293,
+              "boost": false,
+              "seq": 775
+            },
+            "own_body_arc": 123.999611719395,
+            "participants": 2,
+            "total_body_points": 63,
+            "food": 57,
+            "nearby_opponents": 0,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 285200,
+            "own_score": 20,
+            "own_body_points": 30,
+            "own_x": 141.136,
+            "own_y": -346.557,
+            "own_angle": -2.31,
+            "authoritative_seq": 777,
+            "camera_x": 148.81900000008713,
+            "camera_y": -335.9382749998795,
+            "intent": {
+              "angle": 1.6200003983271642,
+              "boost": false,
+              "seq": 777
+            },
+            "own_body_arc": 127.99986447893511,
+            "participants": 2,
+            "total_body_points": 64,
+            "food": 57,
+            "nearby_opponents": 0,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 296940,
+            "own_score": 23,
+            "own_body_points": 33,
+            "own_x": 185.134,
+            "own_y": 75.341,
+            "own_angle": -2.03,
+            "authoritative_seq": 812,
+            "camera_x": 188.87998900001534,
+            "camera_y": 82.6130000000298,
+            "intent": {
+              "angle": -2.029574412872293,
+              "boost": false,
+              "seq": 812
+            },
+            "own_body_arc": 140.00060667164558,
+            "participants": 2,
+            "total_body_points": 70,
+            "food": 56,
+            "nearby_opponents": 0,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "long"
+          },
+          {
+            "elapsed_ms": 298032,
+            "own_score": 24,
+            "own_body_points": 34,
+            "own_x": 147.735,
+            "own_y": -16.149,
+            "own_angle": -1.806,
+            "authoritative_seq": 815,
+            "camera_x": 150.294,
+            "camera_y": -7.534,
+            "intent": {
+              "angle": -0.730248709574493,
+              "boost": false,
+              "seq": 815
+            },
+            "own_body_arc": 143.99982614092215,
+            "participants": 2,
+            "total_body_points": 63,
+            "food": 58,
+            "nearby_opponents": 1,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "long"
+          },
+          {
+            "elapsed_ms": 299106,
+            "own_score": 24,
+            "own_body_points": 34,
+            "own_x": 213.978,
+            "own_y": -68.968,
+            "own_angle": 0.021,
+            "authoritative_seq": 818,
+            "camera_x": 205.645851999934,
+            "camera_y": -69.14208800000138,
+            "intent": {
+              "angle": 0.02093126771655207,
+              "boost": false,
+              "seq": 818
+            },
+            "own_body_arc": 143.9995127413419,
+            "participants": 2,
+            "total_body_points": 63,
+            "food": 58,
+            "nearby_opponents": 0,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "long"
+          }
+        ]
+      },
+      "local_histograms": {
+        "draw_interval": {
+          "count": 5874,
+          "mean_ms": 50.92560435818863,
+          "max_ms": 270.30000000074506,
+          "p95_upper_ms": 100
+        },
+        "draw_cpu": {
+          "count": 5875,
+          "mean_ms": 1.142280851075941,
+          "max_ms": 75.59999999962747,
+          "p95_upper_ms": 5
+        },
+        "heartbeat_rtt": {
+          "count": 69,
+          "mean_ms": 29.90434782606536,
+          "max_ms": 128.10000000149012,
+          "p95_upper_ms": 100
+        }
+      },
+      "clients": [
+        {
+          "sent": 822,
+          "acked": 821,
+          "rejected": 1,
+          "invalid": 0,
+          "timeouts": 0,
+          "native_errors": 0,
+          "first_state_elapsed_ms": 804,
+          "last_state_elapsed_ms": 299957,
+          "max_ack_gap_ms": 1414,
+          "activity": {
+            "score_gain_observations": 121,
+            "observed_net_score_gain": 134,
+            "prepaid_boost_observations": 0,
+            "boost_spend_observations": 0,
+            "observed_boost_score_decrease": 0,
+            "max_collision_loss": 19,
+            "max_collision_drop": 9,
+            "death_increments": 13,
+            "protection_observations": 229,
+            "collision_loss_observations": 12,
+            "collision_food_observations": 2460,
+            "max_score": 26,
+            "first_elapsed_ms": 804,
+            "last_elapsed_ms": 299957
+          },
+          "native_offers": 0,
+          "native_coalesced": 0,
+          "first_acked_sequence": 1,
+          "last_acked_sequence": 821,
+          "active_input_span_ms": 296994.1000000015
+        },
+        {
+          "sent": 834,
+          "acked": 834,
+          "rejected": 0,
+          "invalid": 0,
+          "timeouts": 0,
+          "native_errors": 0,
+          "first_state_elapsed_ms": 1016,
+          "last_state_elapsed_ms": 299957,
+          "max_ack_gap_ms": 1122.9000000003725,
+          "activity": {
+            "score_gain_observations": 124,
+            "observed_net_score_gain": 143,
+            "prepaid_boost_observations": 0,
+            "boost_spend_observations": 0,
+            "observed_boost_score_decrease": 0,
+            "max_collision_loss": 20,
+            "max_collision_drop": 10,
+            "death_increments": 15,
+            "protection_observations": 248,
+            "collision_loss_observations": 14,
+            "collision_food_observations": 2460,
+            "max_score": 28,
+            "first_elapsed_ms": 1016,
+            "last_elapsed_ms": 299957
+          },
+          "native_offers": 0,
+          "native_coalesced": 0,
+          "first_acked_sequence": 1,
+          "last_acked_sequence": 834,
+          "active_input_span_ms": 296741.30000000075
+        }
+      ],
+      "renderer_input_histograms": {
+        "draw_interval": {
+          "count": 5874,
+          "mean_ms": 50.92511065713307,
+          "max_ms": 270.30000000074506,
+          "p95_upper_ms": 100
+        },
+        "draw_cpu": {
+          "count": 5875,
+          "mean_ms": 1.0778382978889536,
+          "max_ms": 71.5,
+          "p95_upper_ms": 5
+        },
+        "event_to_send": {
+          "count": 796,
+          "mean_ms": 2.9609296482837943,
+          "max_ms": 91.59999999962747,
+          "p95_upper_ms": 10
+        },
+        "control_event_to_matching_ack": {
+          "count": 795,
+          "mean_ms": 43.99459119500276,
+          "max_ms": 237.5,
+          "p95_upper_ms": 100
+        },
+        "matched_ack_rtt": {
+          "count": 821,
+          "mean_ms": 41.10414129109933,
+          "max_ms": 221.30000000074506,
+          "p95_upper_ms": 100
+        },
+        "control_event_to_visible_response": {
+          "count": 0,
+          "mean_ms": null,
+          "max_ms": null,
+          "p95_upper_ms": null
+        }
+      },
+      "visible_response": {
+        "unavailable": true,
+        "attempts": 0,
+        "samples": 0,
+        "expired": 0,
+        "cancelled": 0,
+        "readbacks": 0,
+        "readback_errors": 0,
+        "readback_cpu_ms": 0,
+        "readback_max_ms": 0,
+        "denied": {
+          "bounded_or_pending": 0,
+          "not_unboosted": 0,
+          "not_accepted_false": 0,
+          "no_draw": 0,
+          "draw_not_caught_up": 0,
+          "not_visible": 0,
+          "baseline_pixels": 0
+        },
+        "readiness_reasons": {
+          "bounded_or_pending": 0,
+          "not_unboosted": 0,
+          "not_accepted_false": 0,
+          "no_draw": 0,
+          "draw_not_caught_up": 173,
+          "not_visible": 0,
+          "baseline_pixels": 0,
+          "not_eligible_mass_or_protection": 141,
+          "already_measured": 0,
+          "ready": 482
+        },
+        "pending": 0,
+        "caps": {
+          "events": 64,
+          "samples": 16,
+          "readbacks": 256,
+          "lifetime_ms": 5000
+        },
+        "qualification": "ordinary boost-on event; prior accepted and actually drawn false; matching topic/ref/sequence ACK; later own paid boost state without death/protection; actual own halo stroke and >=3 changed halo-color pixels on visible unobscured canvas; same browser clock; first observed JavaScript draw completion stamped before validation readback, not physical presentation; observer baseline readback and small Canvas classification wrappers can delay ordinary input/draw, and readback work is reported separately"
+      },
+      "runtime": {
+        "captured_before": "2026-11-06T14:01:01.650353Z",
+        "captured_after": "2026-11-06T14:06:11.835930Z",
+        "counter_deltas": {
+          "accepted_inputs": 1655,
+          "cohort_overflow": 0,
+          "invalid_measurements": 0,
+          "overruns": 1,
+          "pg_errors": 0,
+          "rejected_inputs": 0,
+          "scheduled_updates": 5330,
+          "snapshot_recipients": 5344,
+          "snapshots_sent": 5344,
+          "snapshots_skipped": 0
+        },
+        "histograms": {
+          "advance_step_us": {
+            "count_delta": 0,
+            "mean_delta": null,
+            "p95_upper_delta": null,
+            "whole_collector_max": null,
+            "before_count": 0
+          },
+          "channel_delivery_us": {
+            "count_delta": 5344,
+            "mean_delta": 23573.999251497007,
+            "p95_upper_delta": 50000,
+            "whole_collector_max": 112161,
+            "before_count": 0
+          },
+          "channel_queue_us": {
+            "count_delta": 5344,
+            "mean_delta": 2619.0720434131736,
+            "p95_upper_delta": 20000,
+            "whole_collector_max": 86905,
+            "before_count": 0
+          },
+          "collector_queue": {
+            "count_delta": 301,
+            "mean_delta": 0.0,
+            "p95_upper_delta": 50,
+            "whole_collector_max": 0,
+            "before_count": 71
+          },
+          "input_step_us": {
+            "count_delta": 1655,
+            "mean_delta": 282.34441087613294,
+            "p95_upper_delta": 1000,
+            "whole_collector_max": 19511,
+            "before_count": 0
+          },
+          "interval_us": {
+            "count_delta": 5330,
+            "mean_delta": 56287.242026266416,
+            "p95_upper_delta": 100000,
+            "whole_collector_max": 504000,
+            "before_count": 0
+          },
+          "outcome_save_us": {
+            "count_delta": 1,
+            "mean_delta": 29727.0,
+            "p95_upper_delta": 50000,
+            "whole_collector_max": 29727,
+            "before_count": 0
+          },
+          "pg_decode_us": {
+            "count_delta": 37888,
+            "mean_delta": 14.56957347972973,
+            "p95_upper_delta": 50,
+            "whole_collector_max": 14122,
+            "before_count": 1787
+          },
+          "pg_query_us": {
+            "count_delta": 38468,
+            "mean_delta": 3810.831886243111,
+            "p95_upper_delta": 10000,
+            "whole_collector_max": 134191,
+            "before_count": 1925
+          },
+          "pg_queue_us": {
+            "count_delta": 32261,
+            "mean_delta": 577.3826291807445,
+            "p95_upper_delta": 5000,
+            "whole_collector_max": 177442,
+            "before_count": 397
+          },
+          "pg_total_us": {
+            "count_delta": 38468,
+            "mean_delta": 4310.307606322138,
+            "p95_upper_delta": 20000,
+            "whole_collector_max": 192591,
+            "before_count": 1925
+          },
+          "runtime_queue": {
+            "count_delta": 5330,
+            "mean_delta": 0.013133208255159476,
+            "p95_upper_delta": 50,
+            "whole_collector_max": 2,
+            "before_count": 0
+          },
+          "scheduled_lateness_us": {
+            "count_delta": 5330,
+            "mean_delta": 4276.360225140713,
+            "p95_upper_delta": 20000,
+            "whole_collector_max": 453000,
+            "before_count": 0
+          },
+          "session_advance_us": {
+            "count_delta": 0,
+            "mean_delta": null,
+            "p95_upper_delta": null,
+            "whole_collector_max": null,
+            "before_count": 0
+          },
+          "session_input_us": {
+            "count_delta": 1655,
+            "mean_delta": 385.7129909365559,
+            "p95_upper_delta": 2000,
+            "whole_collector_max": 19589,
+            "before_count": 0
+          },
+          "session_snapshot_us": {
+            "count_delta": 578,
+            "mean_delta": 714.4982698961937,
+            "p95_upper_delta": 5000,
+            "whole_collector_max": 15151,
+            "before_count": 0
+          },
+          "session_subscribe_us": {
+            "count_delta": 2,
+            "mean_delta": 2553.5,
+            "p95_upper_delta": 5000,
+            "whole_collector_max": 4910,
+            "before_count": 0
+          },
+          "snapshot_bytes": {
+            "count_delta": 2680,
+            "mean_delta": 4743.000373134329,
+            "p95_upper_delta": 10000,
+            "whole_collector_max": 5961,
+            "before_count": 0
+          },
+          "snapshot_queue": {
+            "count_delta": 2680,
+            "mean_delta": 0.045149253731343285,
+            "p95_upper_delta": 50,
+            "whole_collector_max": 2,
+            "before_count": 0
+          },
+          "step_us": {
+            "count_delta": 5330,
+            "mean_delta": 392.5969981238274,
+            "p95_upper_delta": 1000,
+            "whole_collector_max": 62424,
+            "before_count": 0
+          },
+          "update_running_us": {
+            "count_delta": 5329,
+            "mean_delta": 2136.2842934884593,
+            "p95_upper_delta": 10000,
+            "whole_collector_max": 63047,
+            "before_count": 0
+          },
+          "update_terminal_us": {
+            "count_delta": 1,
+            "mean_delta": 30206.0,
+            "p95_upper_delta": 50000,
+            "whole_collector_max": 30206,
+            "before_count": 0
+          },
+          "vm_memory_bytes": {
+            "count_delta": 301,
+            "mean_delta": 87798431.4950166,
+            "p95_upper_delta": 1000000000,
+            "whole_collector_max": 96721744,
+            "before_count": 71
+          },
+          "vm_processes": {
+            "count_delta": 301,
+            "mean_delta": 591.7176079734219,
+            "p95_upper_delta": 1000,
+            "whole_collector_max": 597,
+            "before_count": 71
+          },
+          "vm_run_queue": {
+            "count_delta": 301,
+            "mean_delta": 0.4850498338870432,
+            "p95_upper_delta": 50,
+            "whole_collector_max": 4,
+            "before_count": 71
+          }
+        },
+        "units": "*_us microseconds; *_bytes bytes; queues counts. Percentiles are bucket upper bounds; maxima remain whole-collector maxima, never subtracted."
+      },
+      "finances": {
+        "gross_minor": 20000,
+        "house_minor": 3000,
+        "pool_minor": 17000,
+        "commits": 2,
+        "settlements": 2,
+        "pot_minor": 0,
+        "reserved_minor": 0,
+        "incoming_minor": 0,
+        "players": [
+          {
+            "prize_minor": 12000,
+            "net_minor": 2000,
+            "available_minor": 12000
+          },
+          {
+            "prize_minor": 5000,
+            "net_minor": -5000,
+            "available_minor": 5000
+          }
+        ],
+        "outcome": {
+          "elapsed_ms": 300000,
+          "players": [
+            {
+              "score": 25,
+              "rank": 1
+            },
+            {
+              "score": 19,
+              "rank": 2
+            }
+          ]
+        }
+      },
+      "errors": {
+        "page": 0,
+        "console": 0,
+        "failed_requests": 10,
+        "http": 0
+      },
+      "generator_whole_run": {
+        "cpu_microseconds": {
+          "user": 54935290,
+          "system": 3279185
+        },
+        "event_loop_p95_ms": 30.867455,
+        "event_loop_max_ms": 6115.295231,
+        "rss_bytes": 150515712
+      },
+      "concurrency": [
+        {
+          "at": "2026-11-06T14:01:09.966Z",
+          "fresh_under_1s": 1,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:01:14.814Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:01:20.004Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:01:25.251Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:01:30.339Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:01:35.595Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:01:40.978Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:01:46.234Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:01:51.532Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:01:56.316Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:02:01.677Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:02:07.004Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:02:12.478Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:02:17.683Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:02:22.818Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:02:28.622Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:02:33.397Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:02:38.729Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:02:43.806Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:02:48.779Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:02:54.318Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:02:59.811Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:03:04.809Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:03:09.635Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:03:15.104Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:03:20.048Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:03:25.214Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:03:30.625Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:03:35.409Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:03:40.598Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:03:45.689Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:03:51.708Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:03:56.362Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:04:02.382Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:04:08.514Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:04:13.215Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:04:18.104Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:04:23.459Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:04:28.546Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:04:34.013Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:04:39.099Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:04:44.178Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:04:49.531Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:04:54.608Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:04:59.689Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:05:04.825Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:05:10.697Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:05:15.224Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:05:20.498Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:05:25.651Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:05:30.966Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:05:36.019Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:05:41.080Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:05:46.303Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:05:51.544Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:05:56.579Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:06:01.572Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        },
+        {
+          "at": "2026-11-06T14:06:06.732Z",
+          "fresh_under_1s": 2,
+          "running": 2
+        }
+      ],
+      "secondary_scenes": {
+        "snapshots": 2671,
+        "dropped_samples": 0,
+        "bands": {
+          "small": 0,
+          "medium": 254,
+          "long": 26
+        },
+        "participants": {
+          "min": 2,
+          "max": 2
+        },
+        "food": {
+          "min": 37,
+          "max": 58
+        },
+        "body_points_per_player": {
+          "min": 12,
+          "max": 37
+        },
+        "total_body_points": {
+          "min": 24,
+          "max": 70
+        },
+        "snapshot_arrival_gap_ms": {
+          "min": 1.800000000745058,
+          "max": 565.5
+        },
+        "draw_snapshot_arrival_age_ms": {
+          "min": 2.599999999627471,
+          "max": 495
+        },
+        "camera_offset_world": {
+          "min": 0,
+          "max": 31.499633918507676
+        },
+        "sample_count": 280,
+        "sparse_samples": 237,
+        "crowded_3_or_more_opponents_samples": 0,
+        "body_arc_world": {
+          "min": 47.99908324504252,
+          "max": 159.99987606750946
+        },
+        "representative_samples": [
+          {
+            "elapsed_ms": 1016,
+            "own_score": 0,
+            "own_body_points": 12,
+            "own_x": 60,
+            "own_y": 0,
+            "own_angle": 3.142,
+            "authoritative_seq": 0,
+            "camera_x": 60,
+            "camera_y": 0,
+            "intent": null,
+            "own_body_arc": 48,
+            "participants": 2,
+            "total_body_points": 24,
+            "food": 40,
+            "nearby_opponents": 1,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 2096,
+            "own_score": 0,
+            "own_body_points": 12,
+            "own_x": -40.5,
+            "own_y": 0,
+            "own_angle": 3.142,
+            "authoritative_seq": 0,
+            "camera_x": -31.94099999993295,
+            "camera_y": 0,
+            "intent": null,
+            "own_body_arc": 48,
+            "participants": 2,
+            "total_body_points": 24,
+            "food": 40,
+            "nearby_opponents": 1,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 3107,
+            "own_score": 0,
+            "own_body_points": 12,
+            "own_x": -134.967,
+            "own_y": 0.547,
+            "own_angle": 3.02,
+            "authoritative_seq": 1,
+            "camera_x": -121.5,
+            "camera_y": 0,
+            "intent": {
+              "angle": 3.0198362722125225,
+              "boost": false,
+              "seq": 1
+            },
+            "own_body_arc": 48.0003664295255,
+            "participants": 2,
+            "total_body_points": 24,
+            "food": 40,
+            "nearby_opponents": 0,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 8528,
+            "own_score": 3,
+            "own_body_points": 15,
+            "own_x": -180.542,
+            "own_y": -15.377,
+            "own_angle": 0.818,
+            "authoritative_seq": 16,
+            "camera_x": -186.695,
+            "camera_y": -21.945,
+            "intent": {
+              "angle": 0.8179797409079157,
+              "boost": false,
+              "seq": 16
+            },
+            "own_body_arc": 59.99965026504505,
+            "participants": 2,
+            "total_body_points": 29,
+            "food": 38,
+            "nearby_opponents": 0,
+            "visible_heads": 1,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 43892,
+            "own_score": 0,
+            "own_body_points": 12,
+            "own_x": -31.867,
+            "own_y": -12.439,
+            "own_angle": -2.262,
+            "authoritative_seq": 107,
+            "camera_x": -25.643,
+            "camera_y": -5.974,
+            "intent": {
+              "angle": -0.9347902744856622,
+              "boost": false,
+              "seq": 107
+            },
+            "own_body_arc": 47.99908324504252,
+            "participants": 2,
+            "total_body_points": 24,
+            "food": 44,
+            "nearby_opponents": 1,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 269092,
+            "own_score": 19,
+            "own_body_points": 29,
+            "own_x": -270.769,
+            "own_y": -205.559,
+            "own_angle": -2.643,
+            "authoritative_seq": 747,
+            "camera_x": -262.862,
+            "camera_y": -201.258,
+            "intent": {
+              "angle": -2.6434366395544124,
+              "boost": false,
+              "seq": 747
+            },
+            "own_body_arc": 124.00084370899302,
+            "participants": 2,
+            "total_body_points": 62,
+            "food": 56,
+            "nearby_opponents": 0,
+            "visible_heads": 1,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 270165,
+            "own_score": 21,
+            "own_body_points": 31,
+            "own_x": -328.771,
+            "own_y": -157.341,
+            "own_angle": 1.266,
+            "authoritative_seq": 751,
+            "camera_x": -330.989,
+            "camera_y": -166.049,
+            "intent": {
+              "angle": 0.7554522609406931,
+              "boost": false,
+              "seq": 751
+            },
+            "own_body_arc": 132.0003874550531,
+            "participants": 2,
+            "total_body_points": 65,
+            "food": 55,
+            "nearby_opponents": 0,
+            "visible_heads": 1,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "long"
+          },
+          {
+            "elapsed_ms": 271260,
+            "own_score": 21,
+            "own_body_points": 31,
+            "own_x": -252.842,
+            "own_y": -97.603,
+            "own_angle": 0.2,
+            "authoritative_seq": 754,
+            "camera_x": -265.44636799999694,
+            "camera_y": -100.86035199999921,
+            "intent": {
+              "angle": 0.19963767566270185,
+              "boost": false,
+              "seq": 754
+            },
+            "own_body_arc": 131.99948197533203,
+            "participants": 2,
+            "total_body_points": 65,
+            "food": 56,
+            "nearby_opponents": 0,
+            "visible_heads": 1,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "long"
+          },
+          {
+            "elapsed_ms": 272350,
+            "own_score": 21,
+            "own_body_points": 31,
+            "own_x": -155.157,
+            "own_y": -81.597,
+            "own_angle": 0.151,
+            "authoritative_seq": 757,
+            "camera_x": -165.4200740000497,
+            "camera_y": -83.15807000000756,
+            "intent": {
+              "angle": 0.1509503250906814,
+              "boost": false,
+              "seq": 757
+            },
+            "own_body_arc": 131.9993632875763,
+            "participants": 2,
+            "total_body_points": 65,
+            "food": 56,
+            "nearby_opponents": 0,
+            "visible_heads": 1,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "long"
+          },
+          {
+            "elapsed_ms": 294784,
+            "own_score": 27,
+            "own_body_points": 36,
+            "own_x": -50.164,
+            "own_y": 139.034,
+            "own_angle": 1.827,
+            "authoritative_seq": 822,
+            "camera_x": -47.728,
+            "camera_y": 130.372,
+            "intent": {
+              "angle": 1.826845852923146,
+              "boost": false,
+              "seq": 822
+            },
+            "own_body_arc": 155.99946406280162,
+            "participants": 2,
+            "total_body_points": 69,
+            "food": 56,
+            "nearby_opponents": 0,
+            "visible_heads": 1,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "long"
+          },
+          {
+            "elapsed_ms": 295891,
+            "own_score": 27,
+            "own_body_points": 36,
+            "own_x": -74.169,
+            "own_y": 235.077,
+            "own_angle": 1.81,
+            "authoritative_seq": 824,
+            "camera_x": -72.034,
+            "camera_y": 226.334,
+            "intent": {
+              "angle": 1.8102786183524948,
+              "boost": false,
+              "seq": 824
+            },
+            "own_body_arc": 155.9991874517496,
+            "participants": 2,
+            "total_body_points": 69,
+            "food": 57,
+            "nearby_opponents": 0,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "long"
+          },
+          {
+            "elapsed_ms": 296940,
+            "own_score": 28,
+            "own_body_points": 37,
+            "own_x": -96.555,
+            "own_y": 326.888,
+            "own_angle": 1.81,
+            "authoritative_seq": 825,
+            "camera_x": -94.44416999996825,
+            "camera_y": 318.22170499986964,
+            "intent": {
+              "angle": 1.8097148184603018,
+              "boost": false,
+              "seq": 825
+            },
+            "own_body_arc": 159.99987606750946,
+            "participants": 2,
+            "total_body_points": 70,
+            "food": 56,
+            "nearby_opponents": 0,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "long"
+          },
+          {
+            "elapsed_ms": 298032,
+            "own_score": 19,
+            "own_body_points": 29,
+            "own_x": -31.93,
+            "own_y": -13.804,
+            "own_angle": -2.335,
+            "authoritative_seq": 828,
+            "camera_x": -25.354,
+            "camera_y": -7.68,
+            "intent": {
+              "angle": -1.5870637853875547,
+              "boost": false,
+              "seq": 828
+            },
+            "own_body_arc": 124.00043005878544,
+            "participants": 2,
+            "total_body_points": 63,
+            "food": 58,
+            "nearby_opponents": 1,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          },
+          {
+            "elapsed_ms": 299106,
+            "own_score": 19,
+            "own_body_points": 29,
+            "own_x": -103.946,
+            "own_y": -80.015,
+            "own_angle": -2.496,
+            "authoritative_seq": 831,
+            "camera_x": -98.21796099991968,
+            "camera_y": -75.69765099993946,
+            "intent": {
+              "angle": -2.4957405904607146,
+              "boost": false,
+              "seq": 831
+            },
+            "own_body_arc": 123.99955221120881,
+            "participants": 2,
+            "total_body_points": 63,
+            "food": 58,
+            "nearby_opponents": 0,
+            "visible_heads": 2,
+            "backing_width": 1280,
+            "backing_height": 1000,
+            "backing_pixels": 1280000,
+            "css_width": 1280,
+            "css_height": 1000,
+            "band": "medium"
+          }
+        ]
+      },
+      "secondary_histograms": {
+        "draw_interval": {
+          "count": 5873,
+          "mean_ms": 50.90134513877058,
+          "max_ms": 348.7999999988824,
+          "p95_upper_ms": 100
+        },
+        "draw_cpu": {
+          "count": 5874,
+          "mean_ms": 1.131256384071715,
+          "max_ms": 35.19999999925494,
+          "p95_upper_ms": 5
+        },
+        "heartbeat_rtt": {
+          "count": 69,
+          "mean_ms": 27.871014492748223,
+          "max_ms": 179.09999999962747,
+          "p95_upper_ms": 100
+        }
+      },
+      "browser_failure_diagnostics": {
+        "schema": "jm-browser-failures-v1",
+        "freeze_reason": "gate",
+        "counts": {
+          "page_errors": 0,
+          "console_errors": 0,
+          "failed_requests": 10,
+          "http_errors": 0
+        },
+        "unexpected_counts": {
+          "page_errors": 0,
+          "console_errors": 0,
+          "failed_requests": 10,
+          "http_errors": 0
+        },
+        "expected_cancellations": 0,
+        "pages": [
+          {
+            "index": 0,
+            "events": [
+              {
+                "index": 0,
+                "phase": "rendered_navigation",
+                "elapsed_ms": 15991,
+                "event": "request_failed",
+                "resource": "fetch",
+                "path": "invalid_url",
+                "method": "POST",
+                "navigation": false,
+                "same_origin_https": false,
+                "status": 202,
+                "status_source": "prior_playwright_response",
+                "body_finished": false,
+                "request_phase": "rendered_navigation",
+                "request_start_elapsed_ms": 15411,
+                "failure": "net::ERR_ABORTED",
+                "canceled": true,
+                "provenance": "playwright_requestfailed",
+                "classification": "unexpected"
+              },
+              {
+                "index": 0,
+                "phase": "rendered_navigation",
+                "elapsed_ms": 16343,
+                "event": "request_failed",
+                "resource": "fetch",
+                "path": "invalid_url",
+                "method": "POST",
+                "navigation": false,
+                "same_origin_https": false,
+                "status": 202,
+                "status_source": "prior_playwright_response",
+                "body_finished": false,
+                "request_phase": "rendered_navigation",
+                "request_start_elapsed_ms": 15893,
+                "failure": "net::ERR_ABORTED",
+                "canceled": true,
+                "provenance": "playwright_requestfailed",
+                "classification": "unexpected"
+              },
+              {
+                "index": 0,
+                "phase": "rendered_navigation",
+                "elapsed_ms": 16981,
+                "event": "request_failed",
+                "resource": "fetch",
+                "path": "invalid_url",
+                "method": "POST",
+                "navigation": false,
+                "same_origin_https": false,
+                "status": 202,
+                "status_source": "prior_playwright_response",
+                "body_finished": false,
+                "request_phase": "rendered_navigation",
+                "request_start_elapsed_ms": 16343,
+                "failure": "net::ERR_ABORTED",
+                "canceled": true,
+                "provenance": "playwright_requestfailed",
+                "classification": "unexpected"
+              },
+              {
+                "index": 0,
+                "phase": "active_game",
+                "elapsed_ms": 17589,
+                "event": "request_failed",
+                "resource": "fetch",
+                "path": "invalid_url",
+                "method": "POST",
+                "navigation": false,
+                "same_origin_https": false,
+                "status": 202,
+                "status_source": "prior_playwright_response",
+                "body_finished": false,
+                "request_phase": "rendered_navigation",
+                "request_start_elapsed_ms": 16979,
+                "failure": "net::ERR_ABORTED",
+                "canceled": true,
+                "provenance": "playwright_requestfailed",
+                "classification": "unexpected"
+              },
+              {
+                "index": 0,
+                "phase": "active_game",
+                "elapsed_ms": 17921,
+                "event": "request_failed",
+                "resource": "fetch",
+                "path": "invalid_url",
+                "method": "POST",
+                "navigation": false,
+                "same_origin_https": false,
+                "status": 202,
+                "status_source": "prior_playwright_response",
+                "body_finished": false,
+                "request_phase": "active_game",
+                "request_start_elapsed_ms": 17589,
+                "failure": "net::ERR_ABORTED",
+                "canceled": true,
+                "provenance": "playwright_requestfailed",
+                "classification": "unexpected"
+              }
+            ],
+            "events_seen": 5,
+            "events_dropped": 0
+          },
+          {
+            "index": 1,
+            "events": [
+              {
+                "index": 1,
+                "phase": "rendered_navigation",
+                "elapsed_ms": 16147,
+                "event": "request_failed",
+                "resource": "fetch",
+                "path": "invalid_url",
+                "method": "POST",
+                "navigation": false,
+                "same_origin_https": false,
+                "status": 202,
+                "status_source": "prior_playwright_response",
+                "body_finished": false,
+                "request_phase": "rendered_navigation",
+                "request_start_elapsed_ms": 15820,
+                "failure": "net::ERR_ABORTED",
+                "canceled": true,
+                "provenance": "playwright_requestfailed",
+                "classification": "unexpected"
+              },
+              {
+                "index": 1,
+                "phase": "rendered_navigation",
+                "elapsed_ms": 16818,
+                "event": "request_failed",
+                "resource": "fetch",
+                "path": "invalid_url",
+                "method": "POST",
+                "navigation": false,
+                "same_origin_https": false,
+                "status": 202,
+                "status_source": "prior_playwright_response",
+                "body_finished": false,
+                "request_phase": "rendered_navigation",
+                "request_start_elapsed_ms": 16111,
+                "failure": "net::ERR_ABORTED",
+                "canceled": true,
+                "provenance": "playwright_requestfailed",
+                "classification": "unexpected"
+              },
+              {
+                "index": 1,
+                "phase": "active_game",
+                "elapsed_ms": 17280,
+                "event": "request_failed",
+                "resource": "fetch",
+                "path": "invalid_url",
+                "method": "POST",
+                "navigation": false,
+                "same_origin_https": false,
+                "status": 202,
+                "status_source": "prior_playwright_response",
+                "body_finished": false,
+                "request_phase": "rendered_navigation",
+                "request_start_elapsed_ms": 16770,
+                "failure": "net::ERR_ABORTED",
+                "canceled": true,
+                "provenance": "playwright_requestfailed",
+                "classification": "unexpected"
+              },
+              {
+                "index": 1,
+                "phase": "active_game",
+                "elapsed_ms": 17783,
+                "event": "request_failed",
+                "resource": "fetch",
+                "path": "invalid_url",
+                "method": "POST",
+                "navigation": false,
+                "same_origin_https": false,
+                "status": 202,
+                "status_source": "prior_playwright_response",
+                "body_finished": false,
+                "request_phase": "active_game",
+                "request_start_elapsed_ms": 17272,
+                "failure": "net::ERR_ABORTED",
+                "canceled": true,
+                "provenance": "playwright_requestfailed",
+                "classification": "unexpected"
+              },
+              {
+                "index": 1,
+                "phase": "active_game",
+                "elapsed_ms": 18212,
+                "event": "request_failed",
+                "resource": "fetch",
+                "path": "invalid_url",
+                "method": "POST",
+                "navigation": false,
+                "same_origin_https": false,
+                "status": 202,
+                "status_source": "prior_playwright_response",
+                "body_finished": false,
+                "request_phase": "active_game",
+                "request_start_elapsed_ms": 17781,
+                "failure": "net::ERR_ABORTED",
+                "canceled": true,
+                "provenance": "playwright_requestfailed",
+                "classification": "unexpected"
+              }
+            ],
+            "events_seen": 5,
+            "events_dropped": 0
+          }
+        ],
+        "events_dropped": 0,
+        "observation_errors": 0,
+        "detach_errors": 0,
+        "limits": {
+          "pages": 12,
+          "events_per_page": 64,
+          "records": 768,
+          "retention": "latest64 error observations per page; all errors still counted",
+          "cleanup": "listeners detached at freeze; cleanup observations unobserved",
+          "expected_cancellation": "only same-request prior HTTP202, same-origin HTTPS incident_report POST/fetch, non-navigation, unfinished body, exact net::ERR_ABORTED; no durability claim"
+        }
+      },
+      "secondary_renderer_input_histograms": {
+        "draw_interval": {
+          "count": 5873,
+          "mean_ms": 50.9013451387709,
+          "max_ms": 348.7999999988824,
+          "p95_upper_ms": 100
+        },
+        "draw_cpu": {
+          "count": 5874,
+          "mean_ms": 1.0570139598271342,
+          "max_ms": 35.19999999925494,
+          "p95_upper_ms": 5
+        },
+        "event_to_send": {
+          "count": 794,
+          "mean_ms": 2.9651133501151534,
+          "max_ms": 74,
+          "p95_upper_ms": 10
+        },
+        "control_event_to_matching_ack": {
+          "count": 794,
+          "mean_ms": 42.90352644833739,
+          "max_ms": 361,
+          "p95_upper_ms": 100
+        },
+        "matched_ack_rtt": {
+          "count": 834,
+          "mean_ms": 39.98429256592089,
+          "max_ms": 336,
+          "p95_upper_ms": 100
+        },
+        "control_event_to_visible_response": {
+          "count": 0,
+          "mean_ms": null,
+          "max_ms": null,
+          "p95_upper_ms": null
+        }
+      }
+    }
+  ],
+  "failed_attempts": [
+    {
+      "kind": "cohort preparation",
+      "failure": "15s checkout expired during normal bcrypt register/verify inside atomic ownership transaction; rolled back before admission",
+      "fix": "offline snake_prepare timeout120s only; subsequent same-run preparation passed"
+    },
+    {
+      "kind": "growth startup",
+      "raw_sha256": "039e2ec213bf63d7fe1715217b536cdc8105e6109439a652970a0c786ce6266a",
+      "raw_bytes": 3724,
+      "failure": {
+        "schema": "jm-browser-failures-v1",
+        "freeze_reason": "catch",
+        "counts": {
+          "page_errors": 0,
+          "console_errors": 0,
+          "failed_requests": 1,
+          "http_errors": 0
+        },
+        "unexpected_counts": {
+          "page_errors": 0,
+          "console_errors": 0,
+          "failed_requests": 1,
+          "http_errors": 0
+        },
+        "expected_cancellations": 0,
+        "pages": [
+          {
+            "index": 0,
+            "events": [
+              {
+                "index": 0,
+                "phase": "login_health_navigation",
+                "elapsed_ms": 644,
+                "event": "request_failed",
+                "resource": "document",
+                "path": "invalid_url",
+                "method": "GET",
+                "navigation": true,
+                "same_origin_https": false,
+                "status": null,
+                "status_source": "unavailable",
+                "body_finished": false,
+                "request_phase": "login_health_navigation",
+                "request_start_elapsed_ms": 639,
+                "failure": "net::ERR_CONNECTION_REFUSED",
+                "canceled": false,
+                "provenance": "playwright_requestfailed",
+                "classification": "unexpected"
+              }
+            ],
+            "events_seen": 1,
+            "events_dropped": 0
+          }
+        ],
+        "events_dropped": 0,
+        "observation_errors": 0,
+        "detach_errors": 0,
+        "limits": {
+          "pages": 12,
+          "events_per_page": 64,
+          "records": 768,
+          "retention": "latest64 error observations per page; all errors still counted",
+          "cleanup": "listeners detached at freeze; cleanup observations unobserved",
+          "expected_cancellation": "only same-request prior HTTP202, same-origin HTTPS incident_report POST/fetch, non-navigation, unfinished body, exact net::ERR_ABORTED; no durability claim"
+        }
+      },
+      "fix": "wait for owned /health before launch; no participant admitted in failed attempt"
+    },
+    {
+      "kind": "N2 readonly readback",
+      "failure": "MatchError at growth verifier pot SUM comparison: SQL bigint SUM returns Decimal, compared to integer0",
+      "fix": "sum typed ledger legs with Enum.sum; same persisted match then passed. Retry count not retained; no game or financial state change."
+    }
+  ]
+}
