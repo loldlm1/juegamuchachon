@@ -96,7 +96,9 @@
       "max_own_points": 121,
       "max_own_arc": 536.0007230037642,
       "sparse": 177,
-      "crowded": 0
+      "crowded": 0,
+      "strict_joint_48_coordinates_208_arc_samples": 220,
+      "strict_joint_119_coordinates_528_arc_samples": 6
     },
     {
       "bands": {
@@ -129,7 +131,9 @@
       "max_own_points": 24,
       "max_own_arc": 100.00119400456421,
       "sparse": 174,
-      "crowded": 0
+      "crowded": 0,
+      "strict_joint_48_coordinates_208_arc_samples": 0,
+      "strict_joint_119_coordinates_528_arc_samples": 0
     }
   ],
   "peer_observed_region": {
@@ -154,7 +158,7 @@
     "guard_not_evaluated_requests": 1192,
     "safety_guarantee": false
   },
-  "metric_policy": "same98formula:10%Canvas CPU/step/heartbeat/event-send/memory/age/camera; no mean cadence/ACK/full-update/handler regression; p95 may not rise bucket; queue10%mean. Worst renderer. Mean ceilings round upward≤0.001ms; max age/camera to next unit. All25runtimeintervals reconstruct differences of bins/count and count*mean; cumulative max never subtracted.",
+  "metric_policy": "same98formula:10%Canvas CPU/step/heartbeat/event-send/memory/age/camera; no mean cadence/ACK/full-update/handler regression; p95 may not rise bucket; queue mean may not regress under the coordinator-corrected98annotation. Worst renderer. Mean ceilings round upward≤0.001ms; max age/camera to next unit. All25runtimeintervals reconstruct differences of bins/count and count*mean; cumulative max never subtracted.",
   "limits": {
     "canvas_cpu": {
       "mean_ms": 0.55,
@@ -209,7 +213,7 @@
       "source": "interval metrics.histograms.channel_delivery_us; handler, not queue"
     },
     "channel_queue": {
-      "mean_ms": 1.402,
+      "mean_ms": 1.274,
       "p95_upper_ms": 10.0,
       "source": "interval metrics.histograms.channel_queue_us"
     },
@@ -287,5 +291,9 @@
     "failed_requests": 0,
     "http_errors": 0
   },
-  "candidate_results": null
+  "candidate_results": null,
+  "review_corrections": [
+    "Before any candidate: distinct queue cap tightened1.402→1.274ms to obey current root no-regression annotation; no prior metric ceiling is relaxed.",
+    "Coordinates-only counts222/8 are distinct from strictjoint coordinate/arc counts220/6."
+  ]
 }
