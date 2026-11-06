@@ -1,3 +1,4 @@
+import { installPreviewProbe } from '../../design/identity/tools/preview-probe.mjs';
 import { expect, test } from '@playwright/test';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -147,4 +148,33 @@ test('a recurring drawing exception retains failed attempts and restores export 
   await expect(page.locator('#results')).toContainText('Fallido');
   expect(await page.evaluate(() => window.renderLabReport.attempts.at(-1).status)).toBe('failed');
   await expect(page.locator('#status')).toContainText('Error de dibujo');
+});
+
+test('actual preview probe observes shared SVG preparation, callback work and one moved scene without scheduling work', async ({ page }) => {
+  await page.addInitScript(installPreviewProbe);
+  await page.goto('/index.html');
+  await page.locator('#catalog-preview').scrollIntoViewIfNeeded();
+  await expect(page.locator('#catalog-preview')).toHaveAttribute('data-mode','running');
+  const initial = await page.evaluate(()=>({preparation:window.previewProbe.preparation,decoded:window.previewProbe.decoded,canvas:document.querySelectorAll('canvas').length,participants:document.querySelectorAll('.preview-participants > g').length}));
+  expect(initial.preparation).toHaveLength(1); expect(initial.decoded).toHaveLength(3); expect(initial.canvas).toBe(0); expect(initial.participants).toBe(2);
+  expect(initial.preparation[0].svgBuildAndFirstDrawMs).toBeGreaterThanOrEqual(0);
+  await page.evaluate(()=>{window.previewProbe.active=true;});
+  await page.waitForTimeout(200);
+  const collected=await page.evaluate(()=>{window.previewProbe.active=false;return window.previewProbe.cpu.length;});
+  expect(collected).toBeGreaterThan(0);
+  await page.locator('[data-preview-pause]').click();
+  await page.waitForTimeout(50);
+  const stopped=await page.evaluate(()=>window.previewProbe.callbacks);
+  await page.waitForTimeout(150);
+  expect(await page.evaluate(()=>window.previewProbe.callbacks)).toBe(stopped);
+  await page.locator('[data-preview-pause]').click();
+  await page.locator('#view-game').click();
+  await page.locator('#catalog-preview').scrollIntoViewIfNeeded();
+  await expect(page.locator('#detail-preview-slot #catalog-preview')).toHaveCount(1);
+  expect(await page.evaluate(()=>window.previewProbe.preparation.length)).toBe(1);
+  await page.locator('[data-preview-pause]').click();
+  await page.locator('#catalog-preview').screenshot({path:`${evidence}/preview-detail.png`});
+  await page.locator('#back-to-games').click();
+  await page.locator('#catalog-preview').screenshot({path:`${evidence}/preview-catalog.png`});
+  writeFileSync(`${evidence}/preview-probe.json`,JSON.stringify(initial,null,2));
 });

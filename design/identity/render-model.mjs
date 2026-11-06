@@ -1,4 +1,5 @@
-// Bounded visual-lab model; no application imports. Counts come from the #66 kit.
+// Bounded visual-lab model; no application imports. Counts use the current shared kit.
+import { artMapping, bodyMaterial, ribbonPath } from './culebreo-art-model.mjs';
 import { sceneSpecimens } from './practice-art.js';
 export const protocol = Object.freeze({ warmupFrames: 30, sampleFrames: 90, repeats: 3, seed: 64 });
 export function backingSize(width, height, requested) {
@@ -38,4 +39,26 @@ export function summarize(cpu, intervals) {
   const elapsedMs = intervals.reduce((a, b) => a + b, 0);
   return { cpuMs: distribution(cpu), rafMs: distribution(intervals), intervalsOver50ms: intervals.filter(n => n > 50).length,
     draws: cpu.length, elapsedMs, drawsPerSecond: cpu.length * 1000 / elapsedMs };
+}
+
+// Equivalent Canvas adapter: actual shared ribbon algorithm/material on the fixed long-body workload.
+// This is authored presentation geometry, never a contact boundary or simulation.
+export function bodyLayers(player) {
+  const own = player.id === 0, points = player.body;
+  const d = points.map((point,i) => `${i ? 'L' : 'M'}${point.x} ${point.y}`).join('');
+  return [{d, stroke:'#080726', width:artMapping.outerWidth},
+    ...bodyMaterial.map((fill,i) => ({d:ribbonPath(points, artMapping.skinWidth/2-i*artMapping.skinWidth/bodyMaterial.length, artMapping.skinWidth/2-(i+1)*artMapping.skinWidth/bodyMaterial.length-.08), fill})),
+    {d, stroke:own?'#46dce9':'#edb7ff', width:own?12:4, dash:own?[6,24]:[1,14], offset:13, cap:own?'butt':'round', opacity:own?.5:.9}];
+}
+export function bodyBounds(player) {
+  const margin = artMapping.outerWidth/2 + 2;
+  const xs = player.body.map(p=>p.x), ys = player.body.map(p=>p.y);
+  const x = Math.min(...xs)-margin, y = Math.min(...ys)-margin;
+  return {x,y,width:Math.max(...xs)+margin-x,height:Math.max(...ys)+margin-y};
+}
+export function previewSamples(raw) {
+  const cpuMsRaw = raw.cpu.slice(protocol.warmupFrames, protocol.warmupFrames + protocol.sampleFrames);
+  const rafMsRaw = raw.intervals.slice(protocol.warmupFrames, protocol.warmupFrames + protocol.sampleFrames);
+  const valid = cpuMsRaw.length > 0 && cpuMsRaw.length === rafMsRaw.length && rafMsRaw.every(n => Number.isFinite(n) && n > 0);
+  return {cpuMsRaw, rafMsRaw, framesIncludingWarmup:raw.frames, stats:valid ? summarize(cpuMsRaw,rafMsRaw) : null};
 }

@@ -89,5 +89,7 @@
   "noAssetChangesRequired": true,
   "mascotExport": "design/identity/exports/mascot-small.webp",
   "mascotSha256": "13f1200a9af54863ee1aa4a5cc2f297c243d1e93a992d3fed0c75f2af1241178",
-  "fontAndNoticesRetained": true
+  "fontAndNoticesRetained": true,
+  "postmergeIntegrationTip": "9a30191d1038d56de65506c364e3b4481fe73e15",
+  "postmergeSourcesUnchanged": true
 }

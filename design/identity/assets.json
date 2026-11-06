@@ -828,12 +828,13 @@
       "role": "editable-vector-geometry-source",
       "purpose": "Shared native SVG participant/food/arena kit",
       "format": "JavaScript",
-      "bytes": 5858,
-      "sha256": "e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631",
+      "bytes": 5793,
+      "sha256": "8a35e87aabc069641e9e6d8b716b5db6bf4002979b8682f1bc8f0bf76a949cf0",
       "source": null,
-      "provenance": "Original locally authored bounded native geometry/model; see culebreo-kit.md",
+      "provenance": "Original locally authored bounded native geometry/model; shared material exported unchanged for actual Canvas/SVG consumers under94; see culebreo-kit.md",
       "approval": "agent-reviewed-under-owner-delegation",
-      "approvalEvidence": "../../docs/work/spec83/issue-85.md"
+      "approvalEvidence": "../../docs/work/spec83/issue-85.md",
+      "maintenanceEvidence": "../../docs/work/spec83/issue-94.md"
     },
     {
       "ticket": 85,
@@ -841,12 +842,13 @@
       "role": "editable-vector-geometry-source",
       "purpose": "Pure art-local mapping, heading, tube ribbons and paid-boost presentation",
       "format": "JavaScript",
-      "bytes": 1942,
-      "sha256": "d9d2453ab28fe6903da88966d84d4ded83a748fd4d0706d221c87e76d865d22c",
+      "bytes": 2144,
+      "sha256": "d152ab2f750798bb8fe8e7486b8d604ef0cac572d3bd6cdb6257bfce3efbe3dc",
       "source": null,
-      "provenance": "Original locally authored bounded native geometry/model; see culebreo-kit.md",
+      "provenance": "Original locally authored bounded native geometry/model; shared material exported unchanged for actual Canvas/SVG consumers under94; see culebreo-kit.md",
       "approval": "agent-reviewed-under-owner-delegation",
-      "approvalEvidence": "../../docs/work/spec83/issue-85.md"
+      "approvalEvidence": "../../docs/work/spec83/issue-85.md",
+      "maintenanceEvidence": "../../docs/work/spec83/issue-94.md"
     },
     {
       "ticket": 85,
@@ -938,7 +940,7 @@
     {
       "ticket": 73,
       "status": "local-lab-verified-target-performance-pending",
-      "entry": "render-lab.html",
+      "entry": "https://github.com/loldlm1/juegamuchachon/blob/32c9da4eaea04d0499a56c7715776341a55d9692/design/identity/render-lab.html",
       "reusablePresentation": [
         "render-model.mjs",
         "render-lab.js"
@@ -950,7 +952,8 @@
       ],
       "evidence": "../../docs/work/spec64/issue-73.md",
       "protocol": "../../docs/work/spec64/render-lab/protocol.md",
-      "boundary": "Actual isolated headed Opera locally measured; physical SM-T725 Chrome and unspecified phone remain pending. Normal owner profile and whole game not tested; no app/release changes."
+      "boundary": "Historical73measurements only at recorded source/assets/browser/environment; current94guide owns revised-art evidence. No physical/normal-owner-profile/whole-game acceptance.",
+      "sourceRevision": "32c9da4eaea04d0499a56c7715776341a55d9692"
     },
     {
       "ticket": 74,
@@ -1042,7 +1045,9 @@
       }
     ],
     "artworkApproval": "Reuses accepted65 assets unchanged; data compositions accepted within local design 0.1.0",
-    "evidence": "../../docs/work/spec64/issue-69.md"
+    "evidence": "../../docs/work/spec64/issue-69.md",
+    "currentReceipt": "ticket89",
+    "currentRanking": "ticket92"
   },
   "ticket70": {
     "status": "local-design-0.1.0-owner-accepted",
@@ -1186,7 +1191,30 @@
       "sharedImagery": "Unchanged mascot-small, wordmark, compact mark, Montserrat and palette; no raster edit/reexport",
       "workload": "Sparse2participants/12natural/2collision, SVG viewBox22075 600440, bounded12000ms local translations",
       "evidence": "../../docs/work/spec83/issue-86.md",
-      "limits": "No live match/activity, application/backend/worker/audio/mechanics/financial change or measured efficiency; physical and94 measurement pending"
+      "limits": "No live match/application/backend/worker/audio/mechanics/finance change; current94instrumented callback measurements separate from pending physical/GPU acceptance"
+    },
+    {
+      "designVersion": "0.2.0",
+      "ticket": 94,
+      "entry": "render-lab.html",
+      "sourceRecord": "render-measurements.md",
+      "status": "locally-verified-revised-art-Chromium-Opera-target-performance-pending",
+      "assetSources": [
+        "practice-art.js",
+        "culebreo-art-model.mjs",
+        "render-model.mjs",
+        "render-lab.js",
+        "catalog-preview.js",
+        "catalog-preview-model.mjs"
+      ],
+      "reusedArt": [
+        "exports/culebreo-head-focused-v2.webp",
+        "exports/culebreo-head-relaxed-v2.webp",
+        "exports/culebreo-elements-v2.svg"
+      ],
+      "assetChanges": "No new raster/SVG/font export; shared material export preserves authored SVG output. Current sources/hashes/bytes and historical exact sources are evidence-linked.",
+      "evidence": "../../docs/work/spec83/issue-94.md",
+      "limits": "Actual current Chromium24complete; headlessOpera smoke failed, headedOpera24failed despite startup smoke; separate plain diagnostic succeeds. No GPU/FPS/cache-win/latency/power/capacity/full-game or physical acceptance."
     },
     {
       "designVersion": "0.2.0",
@@ -1203,7 +1231,9 @@
         "practice-art.js": "e401722adcc66174e6f07e48a4af61398c4b28025c205a01cd369e7358f8a631",
         "culebreo-art-model.mjs": "d9d2453ab28fe6903da88966d84d4ded83a748fd4d0706d221c87e76d865d22c"
       },
-      "limits": "Standalone fixed presentation only; physical devices, actual game transport/input/contact and revised-art performance remain pending."
+      "limits": "Standalone fixed presentation only; physical devices, actual game transport/input/contact and revised-art performance remain pending.",
+      "sourceRevision": "2d5f1181502309311960bb26e67eebcf9f107280",
+      "sharedSourceMaintenance": "Ticket94exports the same material unchanged; current shared source bytes/hashes are in assets and94measurement raw evidence. This88sourceSha256 map remains the exact reviewed88snapshot."
     }
   ],
   "retiredSources": [
@@ -1267,5 +1297,84 @@
       "evidence": "../../docs/work/spec64/issue-68.md"
     },
     "evidence": "../../docs/work/spec83/issue-88.md"
+  },
+  "ticket89": {
+    "status": "standalone-verified-agent-reviewed-under-owner-delegation-independent-integration-review-pending",
+    "entry": "results.html",
+    "styles": [
+      "tokens.css",
+      "styles.css",
+      "results.css"
+    ],
+    "behavior": "results.js",
+    "handoff": "results-integration.md",
+    "components": [
+      {
+        "source": "results.html",
+        "role": "own-saved-result-and-financial-receipt",
+        "purpose": "Separate own points/position, entry/prize/net/refund; complete source-valid outcomes, bounded read-only data/recovery and current Culebreo/rooms/ranking navigation"
+      },
+      {
+        "source": "results.js",
+        "role": "bounded-local-receipt-renderer",
+        "purpose": "Exact BigInt hundredths; per-field game validity versus monetary finality; reviewer outcomes independent of player read-only consultation"
+      }
+    ],
+    "reusedAssets": [
+      "exports/wordmark.svg",
+      "exports/compact-mark.svg",
+      "exports/mascot-small.webp",
+      "fonts/montserrat.woff2"
+    ],
+    "newRasterAssets": [],
+    "newVectorAssets": [],
+    "sourceFingerprints": {
+      "results.html": {
+        "bytes": 9042,
+        "sha256": "712bf940ec3e8bc5a5d0dd6ef49a1f42a6ae8014f5a63117e28445ece316b11d"
+      },
+      "results.css": {
+        "bytes": 8145,
+        "sha256": "549d691203cd560bd09b084cd4054358613b07ab78c4776f617ee03c8a06293d"
+      },
+      "results.js": {
+        "bytes": 10201,
+        "sha256": "34303f2226df4937caaf30330145a19cc20983cef45568818f477c54502b7a46"
+      },
+      "results-integration.md": {
+        "bytes": 9904,
+        "sha256": "707dd314c081e70f35e271be827d58524fadc0d805936e2af25367899a29326f"
+      }
+    },
+    "reviewedProofs": {
+      "receipt-settled-1280.png": {
+        "bytes": 200022,
+        "sha256": "29406cd221cb256e26c487d53351bdb22fd8082ee3343c517b5596cb3e247895"
+      },
+      "receipt-partial-390.png": {
+        "bytes": 202626,
+        "sha256": "97a6854b1b00d208cc52033e5527da892972f3ff700131e88abefcb9a4714b91"
+      },
+      "receipt-tied-390.png": {
+        "bytes": 207170,
+        "sha256": "46061c09227501c423e36c4b240e61cfe98c071f1ce7f97401ccce7b001a728b"
+      },
+      "receipt-pending-390.png": {
+        "bytes": 161996,
+        "sha256": "f841e1273cc55002cae5a5d584402ada8906b6dfa2d0484158e50da347cc4307"
+      },
+      "receipt-refund-390.png": {
+        "bytes": 162614,
+        "sha256": "348f570031b37e2dc0ba65ccf2bdfb79c675c7bf21e3144d87b97ae414b0aea6"
+      },
+      "receipt-long-320.png": {
+        "bytes": 276143,
+        "sha256": "c3764c399b1374d512d8bbfed0b93200e5b612bd540c62836e214530b391bea5"
+      }
+    },
+    "artworkApproval": "Unchanged accepted assets; composition agent-reviewed under owner delegation, no direct owner review of unseen images",
+    "evidence": "../../docs/work/spec83/issue-89.md",
+    "retirement": "Sole current receipt replaces69 in place; preserves original fixture arithmetic and exact immutable historical source/evidence. Ranking92 modules untouched.",
+    "limits": "Standalone only; application/full-roster financial projection/physical/touch/art-performance validation remains outside this local proof."
   }
 }

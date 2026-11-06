@@ -27,3 +27,6 @@ export function boostPresentation(state) {
   const effect = state.protected ? 'protected' : !state.held ? 'normal' : state.enabled && state.paid ? 'boost' : 'unavailable';
   return { effect, held: state.held };
 }
+
+// Shared authored cylindrical material, in cross-section order.
+export const bodyMaterial = Object.freeze(['#a6dfff','#06d7ff','#00c8ff','#008dfb','#0752f8','#1535df','#4120eb','#8424ef','#df37fc']);

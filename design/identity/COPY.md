@@ -113,29 +113,30 @@ Current [competition.html](competition.html) uses fixed synthetic moments and th
 | competition.dismiss | Native dialog context | Escape / “Volver a la escena” | Dismiss only the panel, return menu focus and preserve state/last snapshot. No reset/retry/settlement through Escape. |
 | competition.crowded | Separate reviewer-only art plate | “REVISIÓN DE ARTE · FUERA DE LA PARTIDA” / “No modifica la partida de 2 participantes” |12 figures/70natural/10collision is composition stress only, no new capacity, roster member or admission. |
 
-## #73 — reviewer-only rendering copy
+## #73 / #94 — reviewer-only rendering copy
 
 | Context | Wording | Preserved boundary |
 | --- | --- | --- |
 | Entry | “Abrir laboratorio de dibujo” / “REVISIÓN LOCAL · SOLO ARTE” | Reviewer tool outside player controls; no playable game. |
 | Baseline | “Geometría actual aproximada · detalle reducido” | Approximation with lower detail, never unchanged whole-game or quality-equivalent baseline. |
-| Matched pair | “Arte propuesto · trazos repetidos” / “Arte propuesto · detalle en caché” | Same visual source/detail; cache filtering can differ at edges. |
+| Matched pair | “Arte actual · trazos repetidos” / “Arte actual · detalle en caché” | Same visual source/detail; cache filtering can differ at edges. |
 | Actions | “Ejecutar comparación” / “Detener y conservar” / “Guardar resultados JSON” | Explicit local sampling, bounded buffer and intentional export. No automatic gameplay or telemetry. |
 | Metrics | “CPU”, “Intervalo rAF”, “Dibujos/s” with on-page definitions | CPU call duration and callback cadence, not finished GPU presentation or network/input latency. |
+| Current sources | “Protocolo actual, vista previa y evidencia” / “Revisar vista previa real en catálogo y detalle” | Current measurement guide and actual movable SVG; separate Canvas submission versus preview callback/GPU costs. |
 | Targets | “Dispositivos pendientes” | Physical SM-T725 Chrome and unidentified phone require their own observations. |
 
-## #69 — results, ranking and long-form reading
+## #89 — current result receipt and long-form reading
 
 Rendered sources: [results.html](results.html), [ranking.html](ranking.html) and [results.js](results.js). These are synthetic specimens; the running application and its terms are unchanged.
 
 | Context | Current source / meaning | Proposed Spanish | Preserved boundary |
 | --- | --- | --- | --- |
-| Own result | `match_result_live.ex`, entrada/premio/net receipt; `Settlements.apply` records prize minus entry | “Cada chapita, clara” / “Entrada comprometida” / “Premio” / “Beneficio neto” | A positive prize is not necessarily profit. The entry is not charged again while reading. |
+| Own result | `match_result_live.ex`, saved outcome and entrada/premio/net receipt | “Cada chapita, clara” / “Tus puntos” / “Tu puesto” / “Entrada comprometida” / “Premio” / “Beneficio neto” | Own points and chapitas are separate values. Per-value test units; a positive prize is not necessarily profit. Entry is not charged again while reading. |
 | Positive / zero / negative | Glossary, `net_minor = prize - entry_minor` | “Beneficio neto positivo” / “Sin beneficio ni pérdida” / “Pérdida neta” | Signed exact hundredths plus explicit words; no profit styling for a positive prize below the entry. |
 | Partial recovery | Glossary “Recuperación parcial de la entrada” | “Recuperaste parte de lo aportado” | A loss reduced by a prize is distinct from a full interruption refund. |
 | Tie | `SnakeAdaptiveProfile.distribution/7` / `SnakeProfile.ranked/1` | “empate” / “Los empates comparten solo los premios de los puestos ocupados” | 1,2,2,4; only occupied awards split. Remainder hundredths follow saved participant order. |
 | Pending | `MatchResultLive.status/1`, `pending_settlement` | “Liquidación pendiente” / “Por confirmar” | No credited prize, net or settlement time is invented; consulting does not initiate settlement. |
-| Review | Existing settlement/recovery error status | “Resultado en revisión” / “No hay una liquidación confirmada” | No promise of award/refund, no participant resolution control. |
+| Review | This fixture is a valid saved outcome with settlement requiring review | “Resultado en revisión” / “No hay una liquidación confirmada” | Saved points remain known; prize/net unconfirmed. A recovery error without valid saved result must not invent final points. |
 | Full interruption refund | ADR0005 / `Recovery.refund/1`, `refund_minor=entry`, `net_minor=0`, fee0 | “Entrada devuelta completa” / “Sin ganancia por la devolución” | Full entry restored without commission, no prize, partial match not resumed. Distinct refund line; neutral zero net. |
 | Ranking | Current global backend prior art; selected standalone contract now in #92 below | “Ranking de ganancias” / “Aquí cuenta la diferencia” | Complete signed aggregation, positive public list, full-population participation and separate own result. |
 | Period | Selected #92 contract below; backend retains global daily/weekly bounds | “Hoy” / “Esta semana” / “Histórico” | Culebreo / week default, Caracas/Monday and finish-date attribution; exact range and available history start/cutoff. |
@@ -143,7 +144,7 @@ Rendered sources: [results.html](results.html), [ranking.html](ranking.html) and
 | Receipt partial / recovered | Bounded receipt specimens | “Vista parcial” / “Muestra completa recuperada” | Missing rows are explicitly disclosed; a recovered view is not a completed financial operation. |
 | Long-form | Shared data/type pattern; explanatory source/glossary text | “Leer las cuentas con calma” / “Leer el ranking con calma” | Readable explanations, no new terms policy or acceptance checkbox. ADR0008 single registration consent retained. |
 
-Exact punctuation and paragraphs live in the rendered sources. The financial fixtures and actual source invocations are recorded in [#69 evidence](../../docs/work/spec64/issue-69.md).
+Exact punctuation lives in the maintained sources. [#89 evidence](../../docs/work/spec83/issue-89.md) and [source handoff](results-integration.md) supersede the receipt presentation; [#69 evidence](../../docs/work/spec64/issue-69.md) retains original exact fixture arithmetic/history. “Ver Culebreo”, rooms and the Culebreo ranking are real local destinations. No new asset, financial policy or direct owner approval is claimed.
 ## #90 — selected A account access, confirmation and recovery
 
 Current [account.html](account.html) is the calm selected A revision under [owner delegation](../../docs/work/spec83/owner-direction.md). [ADR 0008](../../docs/adr/0008-registration-verification-and-consent.md) and the unchanged source govern policy; the [source-backed handoff](account-integration.md) distinguishes support, required bindings and later validation. [#90 evidence](../../docs/work/spec83/issue-90.md) records current checks. [#70 evidence](../../docs/work/spec64/issue-70.md) remains historical. All outcomes identify the local sample; no account or mail event occurs.
