@@ -182,3 +182,18 @@ IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4189 npm run test:e2e -- test/e2e/id
 ```
 
 `IDENTITY_RANKING_EVIDENCE_DIR` selects ranking screenshots/V8 ranges; `IDENTITY_RESULTS_EVIDENCE_DIR` selects receipt/shared responsive evidence. Use the existing static server and pinned npm dependencies; normal app-mode skips both suites, selected mode requires BASE_URL. Serialize browser work on shared hosts. Native model line/branch coverage and browser V8 executable ranges are separate metrics. [#92 evidence](../../docs/work/spec83/issue-92.md) records actual checks, reusable snapshot/reader semantics, exact backend source/deltas and future consistency/load scenarios. Read counts prove only local prototype behavior; real API/query/load, physical-device and target acceptance remain unmeasured.
+
+## Ticket 85 · current Culebreo kit and complete practice
+
+The [current joined-art proof and separate concept sheet](culebreo-kit.html), [practice](practice.html?account=unverified), [reusable API/source mapping](culebreo-kit.md) and [ticket evidence](../../docs/work/spec83/issue-85.md) expand selected A. The coordinating agent reviewed the actual navy/light joined output under the owner's delegated design choices; new assets are agent-reviewed-under-owner-delegation, not directly owner approved. Original v1 bytes/human approvals and historical proofs remain unchanged.
+
+One maintained practice-art.js renderer supplies the selected shell and Práctica. Versioned straight-neck focused/relaxed masters/exports, shared heading/origin, tube-normal material, shape/value food, HUD/control states and explicit paid-boost/protection availability replace duplicated artwork. The future native SVG item/cosmetic plate is separate and unavailable. The source guide explains unchanged saved contact/steering geometry and #86/#88/#94 reuse; historical render-lab timings do not cover this revised body.
+
+Serve this directory with the existing Python static server. Focused commands from the repository root (use a free selected port; browser/timing runs are serialized in this execution):
+
+```sh
+node --test --experimental-test-coverage --test-coverage-include='**/culebreo-art-model.mjs' test/benchmark/identity_culebreo_art.test.mjs
+/usr/bin/flock -x /tmp/jm-spec83-browser.lock env IDENTITY_REVIEW=1 BASE_URL=http://127.0.0.1:4188 npm run test:e2e -- test/e2e/identity_culebreo85.spec.ts test/e2e/identity_practice.spec.ts test/e2e/identity_treatments.spec.ts --project=chromium
+```
+
+This remains a bounded local design specimen, with no application/worker/dependency/game/financial/release change and no physical or art-performance acceptance. Native input roles/prompts/measurements/export recipes remain in [provenance](PROVENANCE.md#ticket-85-straight-neck-siblings-and-current-kit).

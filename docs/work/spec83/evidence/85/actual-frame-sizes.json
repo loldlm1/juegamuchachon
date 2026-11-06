@@ -1,0 +1,672 @@
+[
+  {
+    "width": 1280,
+    "height": 800,
+    "sizes": [
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "sizes": [
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "sizes": [
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      }
+    ]
+  },
+  {
+    "width": 320,
+    "height": 812,
+    "sizes": [
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      }
+    ]
+  },
+  {
+    "width": 375,
+    "height": 812,
+    "sizes": [
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 96,
+        "observed": 96.00000000000003
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      },
+      {
+        "expected": 48,
+        "observed": 48
+      }
+    ]
+  }
+]
