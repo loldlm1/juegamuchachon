@@ -1,4 +1,4 @@
-// Browser-only counterpart of the saved 0.1.0, 0.2.0 and 0.3.0 Snake readers.
+// Browser-only counterpart of the saved 0.1.0, 0.2.0, 0.3.0 and 0.4.0 Snake readers.
 // Two fixed local actors; this module has no transport, storage or platform outcome.
 import type { Point, Running } from './protocol.ts'
 export type Profile = Record<string, any>
@@ -56,12 +56,13 @@ const fixed = {
 }
 const steering = {camera: 'own-follow-520', movement_version: 'size-aware-radius-v1', turn_radius_base: 30,
   turn_radius_length_divisor: 8, turn_radius_arena_divisor: 4}
+const coiling = {...steering, movement_version: 'coil-radius-v1', turn_radius_length_divisor: 64, turn_radius_arena_divisor: 10}
 export function validProfile(c: unknown): c is Profile {
   if (!c || typeof c !== 'object' || Array.isArray(c)) return false
   const p = c as Profile
-  const selected = p.game_release === '0.1.0' && p.rules_version === 'snake-configured-contact-rules-v1' && p.movement_version === undefined ||
+  const selected = p.game_release === '0.4.0' && p.rules_version === 'snake-configured-coiling-rules-v1' && Object.entries(coiling).every(([key,value])=>p[key]===value) || p.game_release === '0.1.0' && p.rules_version === 'snake-configured-contact-rules-v1' && p.movement_version === undefined ||
     (p.game_release === '0.2.0' && p.rules_version === 'snake-configured-steering-rules-v1' || p.game_release === '0.3.0' && p.rules_version === 'snake-configured-impulso-rules-v1') && Object.entries(steering).every(([key,value])=>p[key]===value)
-  return selected && Number.isInteger(p.duration_ms) && p.duration_ms >= 30000 && p.duration_ms <= 300000 && p.duration_ms % 1000 === 0 && Number.isInteger(p.max_players) && p.max_players >= 2 && p.max_players <= 12 && Object.entries(fixed).every(([key, value]) => p[key] === (key === 'boost_quantum_ms' && p.game_release === '0.3.0' ? 500 : value))
+  return selected && Number.isInteger(p.duration_ms) && p.duration_ms >= 30000 && p.duration_ms <= 300000 && p.duration_ms % 1000 === 0 && Number.isInteger(p.max_players) && p.max_players >= 2 && p.max_players <= 12 && Object.entries(fixed).every(([key, value]) => p[key] === (key === 'boost_quantum_ms' && ['0.3.0','0.4.0'].includes(p.game_release) ? 500 : value))
 }
 const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 export function segmentDistance(p: Point, a: Point, b: Point) {
@@ -110,7 +111,7 @@ export function createPractice(profile: Profile, random: () => number = Math.ran
   if (!validProfile(profile)) throw Error('Unsupported practice profile')
   const c = {
     ...fixed,
-    ...(profile.movement_version === 'size-aware-radius-v1' ? steering : {}),
+    ...(profile.movement_version === 'coil-radius-v1' ? coiling : profile.movement_version === 'size-aware-radius-v1' ? steering : {}),
     boost_quantum_ms: profile.boost_quantum_ms,
     game_release: profile.game_release,
     rules_version: profile.rules_version,
@@ -533,7 +534,7 @@ export function snapshot(s: Practice): Running {
       2: 0
     },
     boost_enabled: true,
-    ...(s.c.game_release === '0.3.0' ? {impulso: ownImpulso(s)} : {}),
+    ...(['0.3.0','0.4.0'].includes(s.c.game_release) ? {impulso: ownImpulso(s)} : {}),
     players: s.players.map((p, id) => ({
       user_id: id + 1,
       x: round(p.x),

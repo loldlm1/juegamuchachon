@@ -438,9 +438,10 @@ defmodule Juegamuchachon.Games.Snake do
 
   @doc false
   def own_impulso(
-        %{contract: %{"rules_version" => "snake-configured-impulso-rules-v1"}} = state,
+        %{contract: %{"rules_version" => rules}} = state,
         user
-      ) do
+      )
+      when rules in ["snake-configured-impulso-rules-v1", "snake-configured-coiling-rules-v1"] do
     p = Map.fetch!(state.players, user)
 
     reason =

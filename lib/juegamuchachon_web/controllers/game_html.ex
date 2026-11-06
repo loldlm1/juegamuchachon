@@ -42,7 +42,12 @@ defmodule JuegamuchachonWeb.GameHTML do
         <p id="game-time"></p>
         <p id="snake-score">Masa ganada: 0 puntos</p>
         <p
-          :if={@contract["rules_version"] == "snake-configured-impulso-rules-v1"}
+          :if={
+            @contract["rules_version"] in [
+              "snake-configured-impulso-rules-v1",
+              "snake-configured-coiling-rules-v1"
+            ]
+          }
           id="snake-impulso"
           aria-live="off"
         >

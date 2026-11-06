@@ -68,7 +68,8 @@ test('candidate desktop taps/reconnect and held touch expose only precise own av
       gate=Rooms.lock_gate!(); s=Rooms.GameSettings.ensure!("snake-primitive",gate)
       s |> Ecto.Changeset.change(max_players: 3,duration_seconds: 30) |> Repo.update()
     end)
-    {:ok,r}=Rooms.open_game_room("snake-primitive"); IO.puts("SNAKE_ROOM:"<>r.id)
+    {:ok,q}=Juegamuchachon.Games.SnakeImpulsoProfile.quote(%{max_players: 3,duration_seconds: 30})
+    {:ok,r}=Repo.insert(struct(Rooms.Room,q)); IO.puts("SNAKE_ROOM:"<>r.id)
   `], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
   roomId = output.match(/SNAKE_ROOM:([a-f0-9-]{36})/)?.[1];
   if (!roomId) throw new Error('Isolated candidate room unavailable');

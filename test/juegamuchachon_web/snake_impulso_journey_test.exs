@@ -252,7 +252,8 @@ defmodule JuegamuchachonWeb.SnakeImpulsoJourneyTest do
         settings |> Ecto.Changeset.change(max_players: 2) |> Repo.update()
       end)
 
-    {:ok, room} = Rooms.open_game_room("snake-primitive")
+    {:ok, q} = Juegamuchachon.Games.SnakeImpulsoProfile.quote(%{max_players: 2})
+    {:ok, room} = Repo.insert(struct(Rooms.Room, q))
 
     players =
       for _ <- 1..2 do
