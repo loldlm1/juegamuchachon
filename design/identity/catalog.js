@@ -1,4 +1,6 @@
 import { createCatalogPreview } from './catalog-preview.js';
+import { createRankingController } from './ranking-controller.mjs';
+import { createFixtureReader } from './ranking-fixtures.mjs';
 const byId = id => document.getElementById(id);
 const accountChoice = byId('account-state');
 const catalogChoice = byId('catalog-state');
@@ -6,6 +8,15 @@ const longChoice = byId('long-content');
 const dialog = byId('local-dialog');
 const preview = createCatalogPreview(byId('catalog-preview'));
 let dialogTrigger;
+let ranking;
+const rankingReader = createFixtureReader({ scenario: () => byId('ranking-scenario').value, outcome: () => byId('data-state').value });
+const ownIdentity = () => accountChoice.value === 'signed-out' ? null : 'A';
+function ensureRanking() {
+  if (!ranking) ranking = createRankingController({
+    root: byId('ranking-component'), reader: rankingReader, ownId: ownIdentity(), longNames: () => longChoice.checked,
+    onRender: () => { byId('read-count').textContent = `${rankingReader.count} lecturas locales · ${rankingReader.pending} retenidas · sin consultas al servidor`; },
+  });
+}
 
 
 function showDialog(title, copy, returnToGame = false) {
@@ -213,6 +224,7 @@ function showView() {
   byId('catalog-view').hidden = detail || Boolean(future);
   byId('game-view').hidden = !detail;
   byId('future-view').hidden = !future;
+  if (detail) ensureRanking();
   syncPreview();
   document.title = detail ? 'Culebreo · Juegamuchachón' : future ? `${future.title} · Juegamuchachón` : 'Juegamuchachón · Juegos';
   (detail ? byId('detail-title') : future ? byId('future-detail-title') : byId('main')).focus({ preventScroll: !future });
@@ -233,12 +245,16 @@ byId('catalog-recovery').addEventListener('click', () => {
 });
 byId('dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => dialogTrigger?.focus());
-accountChoice.addEventListener('change', renderAccount);
+accountChoice.addEventListener('change', () => { renderAccount(); ranking?.reset(ownIdentity()); });
 catalogChoice.addEventListener('change', renderCatalog);
 catalogChoice.addEventListener('change', renderFutureConcept);
 longChoice.addEventListener('change', renderAccount);
+longChoice.addEventListener('change', () => ranking?.render());
 longChoice.addEventListener('change', renderFutureConcept);
 window.addEventListener('hashchange', showView);
+byId('apply-ranking-scenario').addEventListener('click', () => { if (location.hash === '#culebreo') { ensureRanking(); ranking.reset(ownIdentity()); } });
+byId('release-ranking-read').addEventListener('click', () => { rankingReader.release(); ranking?.render(); });
+window.catalogRankingReview = Object.freeze({ release: (index = 0) => { rankingReader.release(index); ranking?.render(); }, get reads() { return rankingReader.count; }, get pending() { return rankingReader.pending; } });
 document.querySelectorAll('[data-action]').forEach(button => {
   button.addEventListener('click', () => {
     const action = button.dataset.action;

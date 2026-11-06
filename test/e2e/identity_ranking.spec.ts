@@ -91,10 +91,13 @@ test('owned ranking scripts report V8 executable ranges without claiming native 
  for(const period of ['Hoy','Histórico','Esta semana']) await page.getByRole('button',{name:period,exact:true}).click();
  await outcome(page,'error');await page.getByRole('button',{name:'Hoy',exact:true}).click(); // cached own scope remains stale
  await outcome(page,'deferred');await page.getByRole('button',{name:'Actualizar ranking',exact:true}).click();await page.getByRole('button',{name:'Completar lectura retenida',exact:true}).click();await expect(feedback(page)).toContainText('Lectura completa');
+ const reads=await readCount(page);await page.getByRole('button',{name:'Actualizar ranking',exact:true}).click();
+ expect(await page.evaluate(()=>(window as any).rankingReview.pending)).toBe(1);expect(await readCount(page)).toBe(reads+1);
+ await release(page);await expect(feedback(page)).toContainText('Lectura completa');
  await page.keyboard.press('Home');await page.locator('.skip-link').evaluate((node:HTMLElement)=>node.click());
- const scripts=(await page.coverage.stopJSCoverage()).filter(s=>/\/ranking(?:-model|-fixtures|-view)?\.mjs$/.test(s.url));
+ const scripts=(await page.coverage.stopJSCoverage()).filter(s=>/\/ranking(?:-model|-fixtures|-view|-controller)?\.mjs$/.test(s.url));
  const report=scripts.map(script=>({url:script.url,functions:script.functions.length,executedFunctions:script.functions.filter(f=>f.ranges[0].count>0).length,ranges:script.functions.flatMap(f=>f.ranges).length,executedRanges:script.functions.flatMap(f=>f.ranges).filter(r=>r.count>0).length}));
- writeFileSync(resolve(evidence,'coverage.json'),JSON.stringify({metric:'V8 function/block ranges, not line/branch coverage',browserVersion:page.context().browser()!.version(),report,scripts},null,2));expect(scripts).toHaveLength(4);
+ writeFileSync(resolve(evidence,'coverage.json'),JSON.stringify({metric:'V8 function/block ranges, not line/branch coverage',browserVersion:page.context().browser()!.version(),report,scripts},null,2));expect(scripts).toHaveLength(5);
  for(const entry of report){expect(entry.executedFunctions/entry.functions,entry.url).toBeGreaterThanOrEqual(.8);expect(entry.executedRanges/entry.ranges,entry.url).toBeGreaterThanOrEqual(.8);}
 });
 test('the same account keeps one public name across list and own result during long-name review',async({page})=>{
