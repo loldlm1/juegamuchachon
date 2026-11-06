@@ -15,7 +15,7 @@ Current **design 0.2.0 candidate**, A · Ilustración viva. Player/reviewer text
 | Motion | “Pausar vista previa” / “Reanudar vista previa” / “Usar imagen fija” / “Animación desactivada” | Deliberate choice survives view and visibility changes. Reduced motion defaults static. |
 | Failure | “No pudimos mostrar la vista previa. La imagen fija y las acciones siguen disponibles.” / “Reintentar vista previa” | “Preparando vista previa” / “Vista previa no disponible” are disabled controls while loading/failed. Loading/drawing failure leaves truthful actions and fallback; no match or financial implication. |
 | Expanded information | “Práctica a tu ritmo” / “Competencia por salas” / “Cada impulso cuenta” | Current sign-in/confirmation, saved conditions, earned-mass cost and protection meanings; see the source-backed [handoff](catalog-preview.md). |
-| Ranking | “Ranking de Culebreo” / “Ver ranking de Culebreo” | The actual #92 ranking/read lifecycle is shared with expanded Culebreo information by #95, with complete counts and the same synthetic account own result. No backend query is introduced. |
+| Ranking | “Ranking de Culebreo” / “Hoy” / “Esta semana” / “Histórico” / “Actualizar ranking” | The actual #92 ranking/read lifecycle is embedded in expanded Culebreo information by #95, with complete counts and the same synthetic account own result. Period and refresh controls read locally; no backend query is introduced. |
 
 Historical 0.1 labels are preserved as history, not guidance to reintroduce diminutives. The current welcome/description long fixture stresses natural wrapping without inventing parameters.
 

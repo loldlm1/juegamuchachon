@@ -43,14 +43,14 @@ To eliminate this warning, add "type": "module" to /home/loldlm/elixir_projects/
 ℹ ----------------------------------------------------------------------------
 ℹ file                        | line % | branch % | funcs % | uncovered lines
 ℹ ----------------------------------------------------------------------------
-ℹ design                      |        |          |         | 
-ℹ  identity                   |        |          |         | 
-ℹ   catalog-preview-model.mjs | 100.00 |   100.00 |  100.00 | 
-ℹ   culebreo-art-model.mjs    | 100.00 |   100.00 |  100.00 | 
-ℹ   ranking-model.mjs         | 100.00 |    97.73 |  100.00 | 
-ℹ   render-model.mjs          | 100.00 |   100.00 |  100.00 | 
-ℹ   rooms-model.mjs           | 100.00 |   100.00 |  100.00 | 
+ℹ design                      |        |          |         |
+ℹ  identity                   |        |          |         |
+ℹ   catalog-preview-model.mjs | 100.00 |   100.00 |  100.00 |
+ℹ   culebreo-art-model.mjs    | 100.00 |   100.00 |  100.00 |
+ℹ   ranking-model.mjs         | 100.00 |    97.73 |  100.00 |
+ℹ   render-model.mjs          | 100.00 |   100.00 |  100.00 |
+ℹ   rooms-model.mjs           | 100.00 |   100.00 |  100.00 |
 ℹ ----------------------------------------------------------------------------
-ℹ all files                   | 100.00 |    98.81 |  100.00 | 
+ℹ all files                   | 100.00 |    98.81 |  100.00 |
 ℹ ----------------------------------------------------------------------------
 ℹ end of coverage report
