@@ -5,6 +5,7 @@ defmodule Juegamuchachon.Wallets.Activity do
   alias Juegamuchachon.Wallets.{Operation, Wallet}
   @page_size 25
   @status_limit 25
+  @watch_limit 2 * @status_limit
   @salt "wallet-activity-v1"
   @max_age 86_400
 
@@ -55,7 +56,7 @@ defmodule Juegamuchachon.Wallets.Activity do
             page_watch =
               for o <- page, o.kind in ["recharge", "withdrawal"], o.status == "pending", do: o.id
 
-            watch = Enum.take(Enum.uniq(page_watch ++ watch), @status_limit)
+            watch = Enum.take(Enum.uniq(page_watch ++ watch), @watch_limit)
             context = sign(%{position | offset: 0, after: nil})
 
             next =
@@ -113,9 +114,11 @@ defmodule Juegamuchachon.Wallets.Activity do
       owner_id: id,
       wallet: %Wallet{user_id: id},
       statuses: [],
+      recent_pending_ids: [],
       pending_count: 0,
       pending_has_more: false,
       status_limit: @status_limit,
+      watch_limit: @watch_limit,
       new_count: 0,
       read_at: DateTime.utc_now()
     }
@@ -139,13 +142,17 @@ defmodule Juegamuchachon.Wallets.Activity do
         opts()
       )
 
+    statuses = Enum.uniq_by(newest_pending ++ watched, & &1.id)
+
     %{
       owner_id: id,
       wallet: wallet,
-      statuses: Enum.uniq_by(newest_pending ++ watched, & &1.id),
+      statuses: statuses,
+      recent_pending_ids: Enum.map(newest_pending, & &1.id),
       pending_count: pending_count,
-      pending_has_more: pending_count > @status_limit,
+      pending_has_more: pending_count > Enum.count(statuses, &(&1.status == "pending")),
       status_limit: @status_limit,
+      watch_limit: @watch_limit,
       new_count:
         Repo.aggregate(
           from(o in Operation, where: o.user_id == ^id and o.history_sequence > ^bound),
@@ -206,7 +213,7 @@ defmodule Juegamuchachon.Wallets.Activity do
   defp after_key(query, {time, id}),
     do: from(o in query, where: o.inserted_at < ^time or (o.inserted_at == ^time and o.id < ^id))
 
-  defp watch_ids(ids) when is_list(ids) and length(ids) <= @status_limit do
+  defp watch_ids(ids) when is_list(ids) and length(ids) <= @watch_limit do
     if Enum.all?(ids, &match?({:ok, _}, Ecto.UUID.cast(&1))),
       do: {:ok, ids},
       else: {:error, :invalid_cursor}

@@ -243,13 +243,18 @@ defmodule JuegamuchachonWeb.WalletActivityTest do
     {:ok, %{history: history, current: current}} = Wallets.activity(token)
     assert current.pending_count == 27
     assert current.pending_has_more
+    assert current.watch_limit == 50
     assert length(current.statuses) == 25
     {:ok, checked} = Wallets.current_activity(token, history.context, [foreign])
     refute Enum.any?(checked.statuses, &(&1.id == foreign))
     assert {:error, :invalid_cursor} = Wallets.current_activity(token, nil, [])
 
     assert {:error, :invalid_cursor} =
-             Wallets.current_activity(token, history.context, List.duplicate(foreign, 26))
+             Wallets.current_activity(
+               token,
+               history.context,
+               List.duplicate(foreign, current.watch_limit + 1)
+             )
 
     assert {:error, :invalid_cursor} = Wallets.current_activity(token, history.context, ["bad"])
     {:ok, view, _} = live(c.conn, "/saldo?user_id=#{other.id}")
@@ -275,6 +280,7 @@ defmodule JuegamuchachonWeb.WalletActivityTest do
       )
 
     assert has_element?(view, "#wallet-current [data-status-id='#{old_pending.id}']", "Pendiente")
+    refute has_element?(view, "#wallet-current", "hay más pendientes")
     {:ok, _} = Payments.process(old_pending.id)
     send(view.pid, :wallet_updated)
 
@@ -283,6 +289,114 @@ defmodule JuegamuchachonWeb.WalletActivityTest do
              "#wallet-current [data-status-id='#{old_pending.id}']",
              "Completada"
            )
+  end
+
+  for outcome <- ["completed", "failed"] do
+    @outcome outcome
+    test "a newly observed request stays visible after #{@outcome} with 25 pending older rows",
+         c do
+      previous = Application.fetch_env(:juegamuchachon, :rooms_fixture_enabled)
+      Application.put_env(:juegamuchachon, :rooms_fixture_enabled, true)
+
+      on_exit(fn ->
+        case previous do
+          {:ok, value} -> Application.put_env(:juegamuchachon, :rooms_fixture_enabled, value)
+          :error -> Application.delete_env(:juegamuchachon, :rooms_fixture_enabled)
+        end
+      end)
+
+      recharges(c.scope, 30)
+
+      for _ <- 1..75 do
+        {:ok, _} =
+          Payments.request_withdrawal(c.scope, %{
+            "amount" => "0,01",
+            "operation_id" => Ecto.UUID.generate()
+          })
+      end
+
+      Repo.update_all(
+        from(o in Operation, where: o.user_id == ^c.user.id and o.status == "pending"),
+        set: [inserted_at: ~U[2026-11-02 10:00:00Z]]
+      )
+
+      {:ok, view, _} = live(c.conn, "/saldo")
+      shared_observation = hd(row_ids(view))
+
+      assert has_element?(
+               view,
+               "#wallet-current [data-status-id='#{shared_observation}']",
+               "Pendiente"
+             )
+
+      {:ok, _} = Payments.process(shared_observation)
+      view |> element("#wallet-current-refresh") |> render_click()
+
+      assert has_element?(
+               view,
+               "#wallet-current [data-status-id='#{shared_observation}']",
+               "Completada"
+             )
+
+      view |> element("#wallet-older") |> render_click()
+
+      assert has_element?(
+               view,
+               "#wallet-current [data-status-id='#{shared_observation}']",
+               "Completada"
+             )
+
+      rows = row_ids(view)
+      history_at = attribute(view, "#wallet-history", "data-read-at")
+      assert length(rows) == 25
+
+      assert Repo.aggregate(
+               from(o in Operation, where: o.id in ^rows and o.status == "pending"),
+               :count
+             ) == 25
+
+      observed = Ecto.UUID.generate()
+
+      {:ok, _} =
+        Payments.MockControl.configure(observed, %{
+          user_id: c.user.id,
+          kind: "withdrawal",
+          amount_minor: 1,
+          outcome: "pending"
+        })
+
+      {:ok, _} =
+        Payments.request_withdrawal(c.scope, %{"amount" => "0,01", "operation_id" => observed})
+
+      view |> element("#wallet-current-refresh") |> render_click()
+      assert has_element?(view, "#wallet-current [data-status-id='#{observed}']", "Pendiente")
+      assert has_element?(view, "#reserved-balance", "0,75 chapitas")
+
+      {:ok, _} = Payments.MockControl.set_outcome(observed, @outcome)
+      {:ok, _} = Payments.process(observed)
+      before = financial_facts(c.user.id)
+      view |> element("#wallet-current-refresh") |> render_click()
+      label = if @outcome == "completed", do: "Completada", else: "Fallida"
+      assert has_element?(view, "#wallet-current [data-status-id='#{observed}']", label)
+      assert has_element?(view, "#reserved-balance", "0,74 chapitas")
+      assert has_element?(view, "#wallet-current", "hay más pendientes")
+      view |> element("#wallet-current-refresh") |> render_click()
+      assert has_element?(view, "#wallet-current [data-status-id='#{observed}']", label)
+      assert row_ids(view) == rows
+      assert attribute(view, "#wallet-history", "data-read-at") == history_at
+      assert financial_facts(c.user.id) == before
+      view |> element("#wallet-older") |> render_click()
+      assert has_element?(view, "#wallet-history[data-first='51'][data-last='75']")
+      assert has_element?(view, "#wallet-current [data-status-id='#{observed}']", label)
+
+      assert has_element?(
+               view,
+               "#wallet-current [data-status-id='#{shared_observation}']",
+               "Completada"
+             )
+
+      assert financial_facts(c.user.id) == before
+    end
   end
 
   defp recharges(scope, n) do

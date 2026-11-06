@@ -20,6 +20,7 @@ defmodule JuegamuchachonWeb.WalletLive do
             wallet_token: session["user_token"],
             wallet_owner: socket.assigns.current_scope.user.id,
             wallet_watch: [],
+            wallet_recent_watch: [],
             wallet_retry: nil
           })
     }
@@ -124,7 +125,7 @@ defmodule JuegamuchachonWeb.WalletLive do
   defp load_history(socket, cursor) do
     socket = %{socket | private: Map.put(socket.private, :wallet_retry, cursor)}
 
-    case Wallets.activity(socket.private.wallet_token, cursor, socket.private.wallet_watch) do
+    case Wallets.activity(socket.private.wallet_token, cursor, socket.private.wallet_recent_watch) do
       {:ok, %{history: %{owner_id: owner} = history, current: current}}
       when owner == socket.private.wallet_owner ->
         socket
@@ -178,12 +179,21 @@ defmodule JuegamuchachonWeb.WalletLive do
           o.status == "pending",
           do: o.id
 
-    ids =
-      (page_ids ++ Enum.map(current.statuses, & &1.id))
-      |> Enum.uniq()
-      |> Enum.take(current.status_limit)
+    recent_sources = current.recent_pending_ids ++ socket.private.wallet_recent_watch
 
-    %{socket | private: Map.put(socket.private, :wallet_watch, ids)}
+    recent_ids =
+      current.statuses
+      |> Enum.filter(&(&1.id in recent_sources))
+      |> Enum.sort_by(&{DateTime.to_unix(&1.inserted_at), &1.id}, :desc)
+      |> Enum.take(current.status_limit)
+      |> Enum.map(& &1.id)
+
+    ids = Enum.uniq(page_ids ++ recent_ids)
+
+    %{
+      socket
+      | private: Map.merge(socket.private, %{wallet_watch: ids, wallet_recent_watch: recent_ids})
+    }
   end
 
   defp deny(socket) do
@@ -237,10 +247,13 @@ defmodule JuegamuchachonWeb.WalletLive do
             </p>
             <p>{@current.pending_count} solicitudes simuladas pendientes.</p>
             <p class="text-sm">
-              Estados de hasta {@current.status_limit} pendientes recientes y {@current.status_limit} solicitudes observadas, con prioridad a las pendientes de tu página.
+              Estados de hasta {@current.status_limit} pendientes recientes. Seguimos hasta {@current.status_limit} solicitudes de esta página y {@current.status_limit} solicitudes recientes observadas, con un máximo de {@current.watch_limit} en seguimiento.
+            </p>
+            <p class="text-sm">
+              El seguimiento reciente conserva las solicitudes más nuevas; las anteriores siguen en tus movimientos.
             </p>
             <p :if={@current.pending_has_more}>
-              Se muestran hasta {@current.status_limit} pendientes recientes y solicitudes antes observadas; hay más pendientes.
+              Además de los estados mostrados, hay más pendientes.
             </p>
             <div
               :for={operation <- @current.statuses}
