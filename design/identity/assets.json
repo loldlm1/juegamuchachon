@@ -1042,7 +1042,9 @@
       }
     ],
     "artworkApproval": "Reuses accepted65 assets unchanged; data compositions accepted within local design 0.1.0",
-    "evidence": "../../docs/work/spec64/issue-69.md"
+    "evidence": "../../docs/work/spec64/issue-69.md",
+    "currentReceipt": "ticket89",
+    "currentRanking": "ticket92"
   },
   "ticket70": {
     "status": "local-design-0.1.0-owner-accepted",
@@ -1267,5 +1269,84 @@
       "evidence": "../../docs/work/spec64/issue-68.md"
     },
     "evidence": "../../docs/work/spec83/issue-88.md"
+  },
+  "ticket89": {
+    "status": "standalone-verified-agent-reviewed-under-owner-delegation-independent-integration-review-pending",
+    "entry": "results.html",
+    "styles": [
+      "tokens.css",
+      "styles.css",
+      "results.css"
+    ],
+    "behavior": "results.js",
+    "handoff": "results-integration.md",
+    "components": [
+      {
+        "source": "results.html",
+        "role": "own-saved-result-and-financial-receipt",
+        "purpose": "Separate own points/position, entry/prize/net/refund; complete source-valid outcomes, bounded read-only data/recovery and current Culebreo/rooms/ranking navigation"
+      },
+      {
+        "source": "results.js",
+        "role": "bounded-local-receipt-renderer",
+        "purpose": "Exact BigInt hundredths; per-field game validity versus monetary finality; reviewer outcomes independent of player read-only consultation"
+      }
+    ],
+    "reusedAssets": [
+      "exports/wordmark.svg",
+      "exports/compact-mark.svg",
+      "exports/mascot-small.webp",
+      "fonts/montserrat.woff2"
+    ],
+    "newRasterAssets": [],
+    "newVectorAssets": [],
+    "sourceFingerprints": {
+      "results.html": {
+        "bytes": 9042,
+        "sha256": "712bf940ec3e8bc5a5d0dd6ef49a1f42a6ae8014f5a63117e28445ece316b11d"
+      },
+      "results.css": {
+        "bytes": 8145,
+        "sha256": "549d691203cd560bd09b084cd4054358613b07ab78c4776f617ee03c8a06293d"
+      },
+      "results.js": {
+        "bytes": 10201,
+        "sha256": "34303f2226df4937caaf30330145a19cc20983cef45568818f477c54502b7a46"
+      },
+      "results-integration.md": {
+        "bytes": 9904,
+        "sha256": "707dd314c081e70f35e271be827d58524fadc0d805936e2af25367899a29326f"
+      }
+    },
+    "reviewedProofs": {
+      "receipt-settled-1280.png": {
+        "bytes": 200022,
+        "sha256": "29406cd221cb256e26c487d53351bdb22fd8082ee3343c517b5596cb3e247895"
+      },
+      "receipt-partial-390.png": {
+        "bytes": 202626,
+        "sha256": "97a6854b1b00d208cc52033e5527da892972f3ff700131e88abefcb9a4714b91"
+      },
+      "receipt-tied-390.png": {
+        "bytes": 207170,
+        "sha256": "46061c09227501c423e36c4b240e61cfe98c071f1ce7f97401ccce7b001a728b"
+      },
+      "receipt-pending-390.png": {
+        "bytes": 161996,
+        "sha256": "f841e1273cc55002cae5a5d584402ada8906b6dfa2d0484158e50da347cc4307"
+      },
+      "receipt-refund-390.png": {
+        "bytes": 162614,
+        "sha256": "348f570031b37e2dc0ba65ccf2bdfb79c675c7bf21e3144d87b97ae414b0aea6"
+      },
+      "receipt-long-320.png": {
+        "bytes": 276143,
+        "sha256": "c3764c399b1374d512d8bbfed0b93200e5b612bd540c62836e214530b391bea5"
+      }
+    },
+    "artworkApproval": "Unchanged accepted assets; composition agent-reviewed under owner delegation, no direct owner review of unseen images",
+    "evidence": "../../docs/work/spec83/issue-89.md",
+    "retirement": "Sole current receipt replaces69 in place; preserves original fixture arithmetic and exact immutable historical source/evidence. Ranking92 modules untouched.",
+    "limits": "Standalone only; application/full-roster financial projection/physical/touch/art-performance validation remains outside this local proof."
   }
 }

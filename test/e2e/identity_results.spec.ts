@@ -48,6 +48,7 @@ test('competition end opens the later pending receipt without confirming settlem
 });
 
 test('receipt reconciles entry prize net and the complete source payout', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/results.html');
   const summary = page.getByRole('region', { name: 'Tu resultado' });
   await expect(summary).toContainText('Beneficio neto positivo');
@@ -58,6 +59,8 @@ test('receipt reconciles entry prize net and the complete source payout', async 
   await expect(page.getByTestId('pot')).toHaveText('400,00');
   await expect(page.getByTestId('fee')).toHaveText('60,00');
   await expect(page.getByTestId('pool')).toHaveText('340,00');
+  await decoded(page);
+  await page.screenshot({ path: resolve(evidence, 'receipt-settled-1280x800.png'), fullPage: true });
   await review(page);
   await result(page, 'partial');
   await expect(summary).toContainText('Recuperación parcial de la entrada');
@@ -65,6 +68,36 @@ test('receipt reconciles entry prize net and the complete source payout', async 
   await expect(page.getByTestId('net')).toHaveText('−2,00');
   await expect(summary).toContainText('Pérdida neta');
   await expect(summary).not.toContainText(/¡Ganaste|Beneficio neto positivo/);
+  await page.getByLabel('Texto y cifras largas', { exact: true }).check();
+  await expect(page.getByTestId('entry')).toHaveText('7.500.000.000,00');
+  await expect(page.getByTestId('prize')).toHaveText('7.345.679.012,00');
+  await expect(page.getByTestId('net')).toHaveText('−154.320.988,00');
+});
+
+test('own saved points stay distinct from pending money and an unfinished refund', async ({ page }) => {
+  await page.goto('/results.html?state=pending');
+  await expect(page.getByTestId('own-points')).toHaveText('60');
+  await expect(page.locator('#points-meaning')).toHaveText('Puntos de masa ganada · resultado final guardado');
+  await expect(page.getByTestId('prize')).toHaveText('Por confirmar');
+  await page.getByRole('button', { name: 'Volver a consultar', exact: true }).click();
+  await expect(page.getByTestId('own-points')).toHaveText('60');
+  await expect(page.getByTestId('net')).toHaveText('Por confirmar');
+  await review(page);
+  await result(page, 'review');
+  await expect(page.getByTestId('own-points')).toHaveText('60');
+  await expect(page.getByTestId('prize')).toHaveText('Por confirmar');
+  await result(page, 'tied');
+  await expect(page.getByTestId('own-points')).toHaveText('40');
+  await expect(page.getByTestId('prize')).toHaveText('86,50');
+  await result(page, 'refund');
+  await expect(page.getByTestId('own-points')).toHaveText('No aplica');
+  await expect(page.locator('#points-meaning')).toHaveText('No hubo un resultado final válido guardado');
+  await expect(page.getByTestId('refund')).toHaveText('100,00');
+  await expect(page.getByRole('link', { name: 'Volver a las salas', exact: true })).toHaveAttribute('href', './rooms.html');
+  await expect(page.getByRole('link', { name: 'Ver ranking de ganancias', exact: true })).toHaveAttribute('href', './ranking.html?game=culebreo');
+  await page.getByRole('link', { name: 'Ver Culebreo', exact: true }).click();
+  await expect(page).toHaveURL(/index\.html#culebreo/);
+  await expect(page.getByRole('heading', { name: 'Culebreo', exact: true })).toBeVisible();
 });
 
 test('occupied tie prizes and a valid zero-fee tie keep exact hundredths', async ({ page }) => {
@@ -75,6 +108,10 @@ test('occupied tie prizes and a valid zero-fee tie keep exact hundredths', async
   await expect(page.getByTestId('net')).toHaveText('−13,50');
   await expect(page.getByText('98,00 + 75,00 = 173,00; entre 2: 86,50 por persona.', { exact: true })).toBeVisible();
   await review(page);
+  await page.getByLabel('Texto y cifras largas', { exact: true }).check();
+  await expect(page.getByTestId('prize')).toHaveText('6.487.500.000,00');
+  await expect(page.getByTestId('net')).toHaveText('−1.012.500.000,00');
+  await page.getByLabel('Texto y cifras largas', { exact: true }).uncheck();
   await result(page, 'zero');
   await expect(page.getByRole('region', { name: 'Tu resultado' })).toContainText('Sin beneficio ni pérdida');
   await expect(page.getByTestId('prize')).toHaveText('100,00');
@@ -99,6 +136,7 @@ test('pending review and interruption refund never impersonate a settled prize',
   await expect(summary).toContainText('No hay una liquidación confirmada');
   await result(page, 'refund');
   await expect(summary).toContainText('Entrada devuelta completa');
+  await expect(summary).not.toContainText('premio menos entrada');
   await expect(page.getByTestId('refund')).toHaveText('100,00');
   await expect(page.getByTestId('prize')).toHaveText('No aplica');
   await expect(page.getByTestId('net')).toHaveText('0,00');
@@ -189,7 +227,7 @@ test('keyboard touch status contrasts and local GET-only behavior are observable
   await page.setViewportSize({ width: 390, height: 844 });
   await review(page);
   const colors = [];
-  for (const state of ['settled', 'partial', 'zero', 'pending', 'review', 'refund']) {
+  for (const state of ['settled', 'partial', 'tied', 'zero', 'pending', 'review', 'refund']) {
     await result(page, state);
     const sample = await page.locator('#result-status').evaluate(node => ({ state: node.textContent, fg: getComputedStyle(node).color, bg: getComputedStyle(node).backgroundColor }));
     const contrast = await readable(page.locator('#result-status')); expect(contrast).toBeGreaterThanOrEqual(4.5);
@@ -208,9 +246,11 @@ test('keyboard touch status contrasts and local GET-only behavior are observable
   expect(errors).toEqual([]); expect(requests).toEqual([]);
   const touch = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
   const touchPage = await touch.newPage();
-  await touchPage.goto(`${process.env.BASE_URL}/ranking.html`);
-  await touchPage.getByRole('button', { name: 'Esta semana', exact: true }).tap();
-  await expect(touchPage.getByRole('button', { name: 'Esta semana', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await touchPage.goto(`${process.env.BASE_URL}/results.html?state=pending`);
+  await touchPage.getByRole('button', { name: 'Volver a consultar', exact: true }).tap();
+  await expect(touchPage.getByTestId('own-points')).toHaveText('60');
+  await expect(touchPage.getByTestId('prize')).toHaveText('Por confirmar');
+  expect(await page.evaluate(() => ({ local: localStorage.length, session: sessionStorage.length }))).toEqual({ local: 0, session: 0 });
   await touch.close();
 });
 

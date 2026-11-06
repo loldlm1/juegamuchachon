@@ -123,16 +123,16 @@ Current [competition](competition.html), [source-backed handoff](competition-int
 
 Permission/account state is inapplicable: this review page has no account or external operation. Actual hardware/browser targets and new-game mechanics remain outside this scene.
 
-## #69 — receipt, ranking and shared data family
+## #89 — current receipt and shared data family
 
 | Family/state | Visible feedback | Next action / boundary |
 | --- | --- | --- |
-| Settled positive | Entry100, prize122, net+22; complete400/60/340 pot/fee/pool; full standings | Rooms, ranking, explanatory prose. Source schedule; no real settlement. |
+| Settled positive | Own60 mass points/position1 distinct from entry100, prize122, net+22;400/60/340 pot/fee/pool; full standings | Culebreo details, rooms, ranking, prose. Source schedule; no real settlement. |
 | Settled partial recovery | Entry100, prize98, net−2; “Pérdida neta” | Same paths; prize below entry is not profit or interruption refund. |
 | Tied match places | 1,2,2,4 and86.50 prizes for occupied second/third places | Explains173/2, exact hundredths and saved remainder order. |
 | Zero net | Independent allowed2-person,0%-fee offer; tied first places each receive100 | Zero profit/loss; retained conditions distinguish this from the15% four-person offer. |
-| Pending / review | Separate labels, unconfirmed prize/net and no settled standings | Consult retains pending and announces it; no fake successful settlement. |
-| Full interruption refund | Refund100, no prize, zero net, no commission; no settled standings | Rooms or explanation; no participant annul action, partial match does not resume. |
+| Pending / settlement review | Valid saved60 points/position1; separate labels, unconfirmed prize/net/fee/pool and no settled standings | Consult retains the same fixture and announces it. Later recovery-review without valid outcome keeps points unknown instead. |
+| Full interruption refund | No final points/rank; refund100, no prize, zero net, no commission; no settled standings | Rooms or explanation; no participant annul action, partial match does not resume. |
 | Ranking | Superseded by the maintained #92 family below | Historical #69 evidence remains tied to its original revision. |
 | Own result | Complete current positive/zero/loss/no-result behavior is in #92 below | No nonpositive winners-list rank. |
 | Receipt loading / error / unavailable | Specific heading/status and bounded recovery | Reopens same synthetic state; no network request or financial result is claimed. |
@@ -140,7 +140,7 @@ Permission/account state is inapplicable: this review page has no account or ext
 | Receipt partial / success | Missing rows disclosed; recovery confirms only completed display | Restore complete sample with focus on its status; pending stays pending. |
 | Long content / prose | Source-valid large financial example, wrapping names and explanatory paragraphs | Keyboard disclosure and vertical reading; no new terms/consent policy. |
 
-All states use local assets and are independently reviewable without competition, application, database, accounts or balance mutations. The [#69 record](../../docs/work/spec64/issue-69.md) distinguishes browser assertions, actual screenshot inspection and remaining target evidence.
+All states use unchanged local assets and are independently reviewable without competition, application, database, accounts or balance mutations. [#89 evidence](../../docs/work/spec83/issue-89.md) records the current presentation/finality checks and remaining target gaps; [#69](../../docs/work/spec64/issue-69.md) preserves original arithmetic evidence. The competition's pending URL opens an explicitly later independent saved-result sample, never a clock-triggered award.
 ## #70 — account family
 
 [account.html](account.html) supplies seven local families with one shared shell/form/notice treatment; [browser target](../../test/e2e/identity_account.spec.ts) exercises their behavior. Query values are allowlisted fixture selectors, never authentication. No storage, account, mail or deployed service is used.
