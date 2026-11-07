@@ -1,13 +1,7 @@
 defmodule Juegamuchachon.ProducerCaptureFixtures do
   def prepare_capture(roles \\ [101, 102], room \\ Ecto.UUID.generate()) do
-    run = Ecto.UUID.generate()
-    root = Path.join(System.tmp_dir!(), "jm-producer-test-#{run}")
-    directory = Path.join(root, run)
-    File.mkdir!(root)
-    File.chmod!(root, 0o700)
-    File.mkdir!(directory)
-    File.chmod!(directory, 0o700)
-    manifest = "/tmp/jm-benchmark-#{run}.json"
+    f = prepare_capture_namespace()
+    %{run: run, root: root, directory: directory, manifest: manifest} = f
 
     profile = %{
       name: "snake12-display",
@@ -19,7 +13,7 @@ defmodule Juegamuchachon.ProducerCaptureFixtures do
       input_hz: 5
     }
 
-    actors = Enum.with_index(roles, 1) |> Enum.map(fn {id, index} -> %{id: id, index: index} end)
+    actors = Enum.with_index(roles) |> Enum.map(fn {id, index} -> %{id: id, index: index} end)
 
     File.write!(
       manifest,
@@ -33,11 +27,6 @@ defmodule Juegamuchachon.ProducerCaptureFixtures do
     )
 
     File.chmod!(manifest, 0o600)
-
-    ExUnit.Callbacks.on_exit(fn ->
-      File.rm_rf!(root)
-      File.rm(manifest)
-    end)
 
     %{
       run: run,
@@ -56,6 +45,24 @@ defmodule Juegamuchachon.ProducerCaptureFixtures do
         source: String.duplicate("a", 40)
       }
     }
+  end
+
+  def prepare_capture_namespace do
+    run = Ecto.UUID.generate()
+    root = Path.join(System.tmp_dir!(), "jm-producer-test-#{run}")
+    directory = Path.join(root, run)
+    manifest = "/tmp/jm-benchmark-#{run}.json"
+    File.mkdir!(root)
+    File.chmod!(root, 0o700)
+    File.mkdir!(directory)
+    File.chmod!(directory, 0o700)
+
+    ExUnit.Callbacks.on_exit(fn ->
+      File.rm_rf!(root)
+      File.rm(manifest)
+    end)
+
+    %{run: run, root: root, directory: directory, manifest: manifest}
   end
 
   def capture_environment do

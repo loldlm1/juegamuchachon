@@ -479,7 +479,7 @@ defmodule Juegamuchachon.Benchmarks.ProducerCapture do
       true = manifest["rooms"] == [room] and manifest["profile"]["name"] == "snake12-display"
       true = Benchmarks.Operator.valid_saved_profile?(manifest["profile"])
       true = manifest["actors"] |> Enum.take(2) |> Enum.map(& &1["id"]) == [main, peer]
-      true = manifest["actors"] |> Enum.take(2) |> Enum.map(& &1["index"]) == [1, 2]
+      true = manifest["actors"] |> Enum.take(2) |> Enum.map(& &1["index"]) == [0, 1]
 
       binding =
         :crypto.hash(:sha256, Enum.join([run, room, main, peer], ":"))
