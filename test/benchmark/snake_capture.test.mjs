@@ -21,3 +21,13 @@ test('baseline cannot qualify without attributable actual response samples on bo
  assert.equal(renderedResponseReady([good()]),false);
  for(const bad of [{...good(),input_to_visible_response:{unavailable:true,samples:0}},{...good(),input_to_visible_response:{unavailable:false,samples:0}},{...good(),histograms:{draw_interval:{count:1}}},{...good(),visible_draws:0}])assert.equal(renderedResponseReady([good(),bad]),false);
 });
+
+
+test('prospective paid response selection requires its own qualified endpoint and preserves strict default',()=>{
+ const paid=()=>({visible_draws:2,histograms:{draw_interval:{count:1},control_event_to_paid_visible_response:{count:1,mean_ms:24,max_ms:24}},input_to_paid_visible_response:{unavailable:false,samples:1}});
+ const selected={responseMetric:'paid-impulso-pixels-v1'};
+ assert.equal(renderedResponseReady([paid(),paid()],selected),true);
+ assert.equal(renderedResponseReady([paid(),paid()]),false,'new endpoint never silently replaces historical default');
+ for(const bad of [{...paid(),input_to_paid_visible_response:undefined},{...paid(),input_to_paid_visible_response:{unavailable:true,samples:0}},{...paid(),histograms:{draw_interval:{count:1}}},{...paid(),input_to_paid_visible_response:{unavailable:false,samples:2}}])assert.equal(renderedResponseReady([paid(),bad],selected),false);
+ assert.throws(()=>renderedResponseReady([paid(),paid()],{responseMetric:'other'}),/exact_response_metric_required/);
+});

@@ -119,6 +119,7 @@ test('ordinary desktop and native touch boost controls produce attributed actual
   assert.equal(after.histograms.control_event_to_visible_response.count,1,mode);
   assert.ok(after.histograms.control_event_to_visible_response.mean_ms>=0);
   assert.equal(after.input_to_visible_response.samples,1);
+  assert.equal(after.input_to_paid_visible_response.samples,1);
   assert.equal(after.cleanup_pending,0);
  }}finally{await browser.close();}
 });
@@ -128,6 +129,7 @@ test('control response rejects noncausal acceptance, prior motion, unrelated pla
   for(const negative of ['laggingfalse','wrongsocket','stalesocket','wrongtopic','wrongref','wrongseq','rejected','unchanged','oldmotion','oldheld','nonboostevent','wrongowner','death','protection','unpaid','newfalse','disconnect','released','stopped','hidden','hiddenafter','offscreen','covered','noaccepted','readbackerror','nocredit','alreadypaid','preexistingpixels','norender','wrongcanvas','nopixels','readbackcap','expired']){
    const {after}=await scenario(browser,'desktop',negative);
    assert.equal(after.histograms.control_event_to_visible_response?.count||0,0,negative);
+   assert.equal(after.input_to_paid_visible_response.samples,negative==='unpaid'?1:0,negative);
    assert.equal(after.cleanup_pending,0,negative);
    if(negative==='readbackcap')assert.equal(after.input_to_visible_response.readbacks,256);
    if(negative==='expired')assert.equal(after.input_to_visible_response.expired,1);

@@ -14,7 +14,7 @@ try {
   const page = await browser.newPage({viewport: {width: 1280, height: 1000}, deviceScaleFactor: 1});
   await page.goto('about:blank');
   await page.evaluate(() => {window.WebSocket = class extends EventTarget {send() {}};});
-  await page.evaluate(snakeObserverSource({selection: fixture.release === "0.5.0" ? "feedback-0.5.0" : "original-0.2.0", visibleTimeline: true}));
+  await page.evaluate(snakeObserverSource({selection: fixture.release.startsWith("0.5.") ? `feedback-${fixture.release}` : "original-0.2.0", visibleTimeline: true}));
   await page.evaluate(`${source}\nwindow.__draw = draw; window.__parseRunning = parseRunning;`);
   const baseline = await page.evaluate(fixture => {
     document.body.style.margin = '0';
@@ -49,7 +49,8 @@ try {
     const changed = after.filter((yellow, i) => yellow && !before[i]).length;
     window.__snakeProbe.stop();
     return {drawn, changed_halo_pixels: changed, strict_samples: report.input_to_visible_response.samples,
-      strict_pending: report.input_to_visible_response.pending, observer_readbacks: report.input_to_visible_response.readbacks,
+      strict_pending: report.input_to_visible_response.pending, paid_samples: report.input_to_paid_visible_response?.samples,
+      paid_pending: report.input_to_paid_visible_response?.pending, paid_histogram: report.histograms.control_event_to_paid_visible_response, paid_readbacks: report.input_to_paid_visible_response?.readbacks, observer_readbacks: report.input_to_visible_response.readbacks,
       timeline: report.visible_response_timeline, baseline_score: c.fixture.baseline.players[0].score,
       boosted_score: c.fixture.reboost.players[0].score, boosted: c.fixture.reboost.players[0].boosting};
   }, baseline.pixels);
@@ -57,6 +58,11 @@ try {
   assert.ok(result.changed_halo_pixels >= 3, JSON.stringify(result));
   assert.equal(result.boosted, true);
   assert.equal(result.boosted_score, result.baseline_score);
+  assert.equal(result.paid_samples, 1);
+  assert.equal(result.paid_pending, 0);
+  assert.equal(result.paid_histogram.count, 1);
+  assert.equal(result.strict_samples, 0);
+  assert.equal(result.strict_pending, 1);
   process.stdout.write(JSON.stringify(result));
 } finally {
   await browser.close();

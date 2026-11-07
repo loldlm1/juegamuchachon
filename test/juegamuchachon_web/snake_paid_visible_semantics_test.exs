@@ -36,11 +36,15 @@ defmodule JuegamuchachonWeb.SnakePaidVisibleSemanticsTest do
     :ok
   end
 
-  for {profile, release, quantum} <- [{:saved_original, "0.2.0", 250}, {:selected, "0.5.0", 500}] do
+  for {profile, release, quantum} <- [
+        {:saved_original, "0.2.0", 250},
+        {:saved_feedback, "0.5.0", 500},
+        {:selected, "0.5.2", 500}
+      ] do
     @profile profile
     @release release
     @quantum quantum
-    test "#{profile} actual prepaid reboost pixels remain excluded by the unchanged strict net-score metric",
+    test "#{profile} actual prepaid reboost qualifies paid pixels while preserving the strict net-score metric",
          %{
            conn: conn
          } do
@@ -98,6 +102,9 @@ defmodule JuegamuchachonWeb.SnakePaidVisibleSemanticsTest do
       proof = Jason.decode!(output)
       assert proof["changed_halo_pixels"] >= 3
       assert proof["strict_pending"] == 1
+      assert proof["paid_samples"] == 1
+      assert proof["paid_pending"] == 0
+      assert proof["paid_histogram"]["count"] == 1
       assert proof["boosted_score"] == proof["baseline_score"]
 
       if target = System.get_env("SNAKE_PAID_VISIBLE_OBSERVATION") do
@@ -107,7 +114,7 @@ defmodule JuegamuchachonWeb.SnakePaidVisibleSemanticsTest do
           public_states: fixture,
           canvas: proof,
           scope:
-            "real PostgreSQL HTTP/LiveView/Channel current runtime; accelerated game clock; normalized public-state replay into actual Chromium Canvas and unchanged observer, not network or quality timing"
+            "real PostgreSQL HTTP/LiveView/Channel current runtime; accelerated game clock; normalized public-state replay into actual Chromium Canvas and additive paid observer preserving the old endpoint, not network or quality timing"
         }
 
         File.write!(target <> ".#{@release}.json", Jason.encode!(artifact, pretty: true))
@@ -138,8 +145,13 @@ defmodule JuegamuchachonWeb.SnakePaidVisibleSemanticsTest do
 
         {:ok, Repo.insert!(struct(Rooms.Room, quote))}
       else
+        module =
+          if profile == :selected,
+            do: Juegamuchachon.Games.SnakeDisplayProfile,
+            else: Juegamuchachon.Games.SnakeFeedbackProfile
+
         {:ok, quote} =
-          Juegamuchachon.Games.SnakeFeedbackProfile.quote(%{
+          module.quote(%{
             max_players: 2,
             duration_seconds: 300
           })

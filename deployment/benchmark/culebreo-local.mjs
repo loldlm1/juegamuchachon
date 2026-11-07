@@ -23,6 +23,8 @@ const serverStartedAt = process.env.CULEBREO_SERVER_STARTED_AT, serverStarted = 
 if (!Number.isFinite(serverStarted)) throw new Error('recorded_fresh_owned_server_start_required');
 if (![undefined, 'growth', 'extended-growth', 'resource-growth-v2', 'resource-growth-v3', 'resource-growth-v4', 'resource-growth-v5', 'resource-growth-v6'].includes(process.argv[3])) throw new Error('exact_local_workload_required');
 const coilingResource = process.argv[3] === 'resource-growth-v6', competingResource = coilingResource || process.argv[3] === 'resource-growth-v5', latencyResource = competingResource || process.argv[3] === 'resource-growth-v4', guardedResource = latencyResource || process.argv[3] === 'resource-growth-v3', resource = guardedResource || process.argv[3] === 'resource-growth-v2', extended = process.argv[3] === 'extended-growth', growth = resource || extended || process.argv[3] === 'growth', activeCount = growth ? 2 : 12;
+const responseMetric = process.env.CULEBREO_RESPONSE_MEASUREMENT || 'net-score-drop-v1';
+if (!['net-score-drop-v1', 'paid-impulso-pixels-v1'].includes(responseMetric) || responseMetric === 'paid-impulso-pixels-v1' && growth) throw new Error('exact_n12_response_metric_required');
 const visibleTimeline = process.env.CULEBREO_VISIBLE_STAGE_CAPTURE === '1';
 if (![undefined, '0', '1'].includes(process.env.CULEBREO_VISIBLE_STAGE_CAPTURE) || visibleTimeline && growth) throw new Error('explicit_n12_visible_timeline_required');
 if (!/^[a-f0-9-]{36}$/.test(run || '') || !output || !output.startsWith('/') || existsSync(output)) throw new Error('local_run_and_new_absolute_output_required');
@@ -53,6 +55,7 @@ const observerBundle = primaryObserver + '\n' + localObserver;
 const helperHashes = Object.fromEntries(helperFiles.filter(path => existsSync(`deployment/benchmark/${path}`)).map(path => [path, sha256(readFileSync(`deployment/benchmark/${path}`))]));
 const report = {schema: 'jm-culebreo-local-replay-v2', ok: false, collection_result_only: true, run_id: run, selection: target.selection,
   visible_timeline_enabled: visibleTimeline,
+  ...(responseMetric === 'paid-impulso-pixels-v1' ? {response_measurement: {selection: responseMetric, endpoint: 'input_to_paid_visible_response', histogram: 'control_event_to_paid_visible_response', maximum_ms: 884, mean_ms: 808.450, minimum_qualified_samples: 2, scope: 'prospective matched native run only; legacy endpoint and historical failures retained'}} : {}),
   server_process_started_at: serverStartedAt,
   artifact_role: target.selection === 'original-0.2.0' ? 'original-source application baseline' : 'combined current application candidate',
   workload_profile: coilingResource ? 'two rendered ordinary admitted/Listo players; v5 food competition plus3s/5world-unit no-progress target retirement for10s (at most8recent targets), and distinct v6 ordinary sustained1-radian-lead coiling peer with main prior-target/geometry guards unchanged and peer guard explicitly not evaluated; no protected peer, state writes or boost;300 real seconds;resource-growth-v6' : competingResource ? 'two rendered ordinary admitted/Listo players; v5 retained-food competition once per observed second with25%/30-weighted-unit improvement hysteresis; v4 prior-target model, unchanged chord follower and yielding orbit peer; no boost;300 real seconds;resource-growth-v5' : latencyResource ? 'two rendered ordinary admitted/Listo players; v4 previous-SENT-target hold model plus bounded preferred/final path progress; unchanged chord follower; yielding orbit peer; no boost;300 real seconds;resource-growth-v4' : guardedResource ? 'two rendered ordinary admitted/Listo players; v3 retained safe fallback turn, actual600ms discrete-command and moving-head clearance; unchanged collector chord follower; yielding orbit peer; no boost;300 real seconds;resource-growth-v3' : resource ? 'two rendered ordinary admitted/Listo players; observed-food collector with declared saved-curve dispatch and full rival connectors; yielding A-minus70 orbit peer; no boost; 300 real seconds; resource-growth-v2' : extended ? 'two rendered ordinary admitted/Listo players; retained turn-aware food targets across arena; no boost; 300 real seconds' : growth ? 'two rendered ordinary admitted/Listo players; regional forward-reachable food; no boost; 300 real seconds' : 'N12 nearest-food/contact/boost; one rendered and eleven native browser clients; then Práctica60s',
@@ -172,7 +175,7 @@ try {
   report.concurrency = [];
   const end = performance.now() + 325000;
   while (performance.now() < end) {
-    const before = performance.now(), state = await pages[0].evaluate(() => window.__snakeProbe.intent(0));
+    const before = performance.now(), state = await pages[0].evaluate(responseMetric => window.__snakeProbe.intent(0, responseMetric), responseMetric);
     if (state.status && state.status !== 'running') break;
     if (growth && state.status === 'running') {
       for (let i = 0; i < pages.length; i++) {
