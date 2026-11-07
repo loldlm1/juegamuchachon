@@ -2,6 +2,7 @@ import {execFileSync} from 'node:child_process';
 import {lstatSync, renameSync, writeFileSync} from 'node:fs';
 import {expect, test, type Page} from './support/private';
 import {registerAndConfirm} from './support/player';
+import {steerOpponentNorth} from './support/snake_ui';
 
 test.setTimeout(180_000);
 test.use({actionTimeout: 15_000});
@@ -89,41 +90,6 @@ async function lobby(page: Page, id: string) {
   await page.goto(`/salas/${id}`);
   await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
   await expect(page.locator('#snake-control-settings [data-controls-status]')).not.toContainText('Cargando');
-}
-
-// A normal authenticated opponent command keeps this controls scenario clear of
-// the initial head-on clash while game HTML loads. Native UI verifies all controls.
-async function steerOpponentNorth(page: Page, href: string) {
-  await page.evaluate(async href => {
-    const response = await fetch(href);
-    if (!response.ok) throw new Error('Expected the owned public game page');
-    const html = new DOMParser().parseFromString(await response.text(), 'text/html');
-    const root = html.querySelector<HTMLElement>('#authoritative-game');
-    if (!root?.dataset.userId || !root.dataset.matchId) throw new Error('Expected the authenticated actor');
-    const own = root.dataset.userId, topic = `game:${root.dataset.matchId}`;
-    const url = new URL('/game/websocket', location.href); url.protocol = 'ws:';
-    url.searchParams.set('vsn', '2.0.0');
-    url.searchParams.set('_csrf_token', document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')!.content);
-    await new Promise<void>((resolve, reject) => {
-      const socket = new WebSocket(url);
-      const timer = setTimeout(() => {socket.close(); reject(new Error('Opponent setup timed out'));}, 7000);
-      socket.onerror = () => {clearTimeout(timer); socket.close(); reject(new Error('Opponent setup denied'));};
-      socket.onopen = () => socket.send(JSON.stringify(['1', '1', topic, 'phx_join', {}]));
-      socket.onmessage = event => {
-        const frame = JSON.parse(event.data);
-        if (frame[3] !== 'phx_reply') return;
-        if (frame[4].status !== 'ok') {clearTimeout(timer); socket.close(); reject(new Error('Opponent command rejected')); return;}
-        if (frame[1] === '1') {
-          const seq = frame[4].response.sequences[own];
-          if (!Number.isInteger(seq)) {clearTimeout(timer); socket.close(); reject(new Error('Opponent sequence unavailable')); return;}
-          socket.send(JSON.stringify(['1', '2', topic, 'input', {seq: seq + 1, angle: -Math.PI / 2, boost: false}]));
-        } else if (frame[1] === '2') {
-          clearTimeout(timer); resolve();
-          // Navigation to the actual game UI closes this setup subscriber normally.
-        }
-      };
-    });
-  }, href);
 }
 
 async function visiblePlayfield(page: Page) {

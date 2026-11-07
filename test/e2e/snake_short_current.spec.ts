@@ -3,8 +3,10 @@ import {lstatSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {expect, test, type Page} from './support/private';
 import {registerAndConfirm} from './support/player';
+import {steerOpponentNorth} from './support/snake_ui';
 
 test.setTimeout(120_000);
+test.use({viewport: {width: 1280, height: 1000}});
 test.skip(process.env.E2E_SNAKE_PREVIEW !== '1', 'Requires the isolated native snake harness.');
 const database = 'juegamuchachon_e2e_spec97_i107_short30';
 let roomId: string | undefined;
@@ -62,6 +64,7 @@ function observe() {
   const histogram = () => ({count: 0, sum_ms: 0, max_ms: 0, bins: Array(edges.length + 1).fill(0)});
   const data = {edges_ms: edges, raf_interval: histogram(), post_incorporation_observation_age: histogram(),
     forward_elapsed_observations: 0, elapsed_regressions: 0, last_elapsed_ms: -1,
+    running_mutation_callbacks: 0, feedback_childlist_records: 0,
     first_frame_ms: -1, last_frame_ms: -1, hidden_frames: 0, visibility_changes: 0,
     viewport_width: innerWidth, viewport_height: innerHeight, dpr: devicePixelRatio,
     initially_visible: document.visibilityState === 'visible', finally_visible: false};
@@ -80,7 +83,13 @@ function observe() {
       incorporatedAt = performance.now(); data.last_elapsed_ms = elapsed; data.forward_elapsed_observations++;
     } else if (elapsed < data.last_elapsed_ms) data.elapsed_regressions++;
   };
-  const observer = new MutationObserver(incorporation);
+  const observer = new MutationObserver(records => {
+    if (document.querySelector<HTMLElement>('#authoritative-game')?.dataset.status === 'running') {
+      data.running_mutation_callbacks++;
+      data.feedback_childlist_records += records.filter(row => row.type === 'childList' && row.target instanceof Element && row.target.id === 'snake-controls-feedback').length;
+    }
+    incorporation();
+  });
   observer.observe(document, {subtree: true, childList: true, attributes: true, attributeFilter: ['data-elapsed']});
   document.addEventListener('visibilitychange', () => data.visibility_changes++);
   function frame(at: number) {
@@ -181,6 +190,8 @@ test('current0.5.2 native30s ordinary controls reach durable once-only finance w
     await page.locator('#room-ready').click(); await second.locator('#room-ready').click();
     await expect(page.locator('#open-game')).toBeVisible();
     const href = (await page.locator('#open-game').getAttribute('href'))!;
+    await steerOpponentNorth(second, href);
+    result.initial_opponent_input_acked = true;
     await Promise.all(pages.map(p => p.goto(href)));
     for (const p of pages) {
       await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-release', '0.5.2');

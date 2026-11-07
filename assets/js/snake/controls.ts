@@ -19,6 +19,7 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
   let keyBoost = false, mouseBoost = false, boostPointer: number | null = null, stickPointer: number | null = null
   // Only the prepared candidate adopts chord ownership; saved releases keep their event interpretation.
   const chordedMouse = root.dataset?.gameRelease === '0.5.2'
+  const idempotentOutput = root.dataset?.gameRelease === '0.5.2'
   let mousePointer: number | null = null
   const boundedTurning = ['0.2.0', '0.3.0', '0.4.0', '0.5.0', '0.5.1', '0.5.2'].includes(root.dataset?.gameRelease || '')
   // The coiling candidate needs enough finite lead to bridge ordinary snapshot/send delay.
@@ -37,8 +38,10 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
     const head = own()
     if (disposed) return
     if (head) send(normalizeAngle(desired ?? head.angle), held())
-    if (boost) boost.setAttribute?.('aria-pressed', String(held()))
-    if (feedback) feedback.textContent = held() ? 'Impulso pulsado: el juego aplica el coste de masa.' : 'Impulso suelto. Conservas la última dirección.'
+    const pressed = String(held())
+    if (boost && (!idempotentOutput || boost.getAttribute?.('aria-pressed') !== pressed)) boost.setAttribute?.('aria-pressed', pressed)
+    const message = held() ? 'Impulso pulsado: el juego aplica el coste de masa.' : 'Impulso suelto. Conservas la última dirección.'
+    if (feedback && (!idempotentOutput || feedback.textContent !== message || feedback.childNodes?.length !== 1 || feedback.firstChild?.nodeType !== 3)) feedback.textContent = message
   }
   function reset() {
     keys.clear(); nativeBoostKeys.clear(); target = null; desired = null; keyBoost = false; mouseBoost = false; mousePointer = null
