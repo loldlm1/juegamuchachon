@@ -9,6 +9,7 @@ Use this guide with the approved specification and its existing execution record
 | Game rules, deadline, earned/paid credit, exact result or settlement | Controlled server clock through real PostgreSQL HTTP/LiveView/Channel journeys | Native scheduling, rendering latency or sustained capacity |
 | Queued calls, authorization, terminal replies and Channel closure | Deterministic actual-process ordering and real persisted journeys; framework socket characterization where needed | Cause of an earlier unjoined failure or actual network latency |
 | Controls, Canvas pixels, worker startup or mounted DOM | Short real-browser checks using the actual implementation | Physical display latency, actual phones or five-minute capacity |
+| Optional incident reporting across navigation or response completion | Existing short HTTPS/browser cases loading the actual exported reporter | Durable incident storage, whole-game lifecycle or the cause of archived request failures |
 | Geometry edge case inaccessible through a journey | Narrow invariant/numerical check with an independent oracle | Complete admission, financial or browser behavior |
 | Sustained frame cadence, snapshot age or resource use | Existing native workload after cheaper checks pass | A speedup or cause without comparable environment/workload evidence |
 
@@ -36,7 +37,16 @@ node --test test/benchmark/culebreo_age_window.test.mjs
 node --test test/benchmark/culebreo_snapshot_replay.test.mjs
 ```
 
-The bridge verifies actual paid credit and runtime motion before rendering. A client-only flag is insufficient. Retain the old response endpoint separately; the owner-approved new endpoint still needs fresh matched native qualification. The [recorded snapshot replay](../work/spec97/issue-107-snapshot-replay-pilot.md) checks the retained first peer age crossing against archived numeric evidence; the existing age tests cover additional classification/retention boundaries. Neither explains a historical game stall or replaces native quality evidence.
+The bridge verifies actual paid credit and runtime motion before rendering. A client-only flag is insufficient. Retain the old response endpoint separately; the owner-approved new endpoint requires fresh matched native qualification in addition to functional checks. The [completed pair](../work/spec97/issue-107-paid-native-result.md) retains the selected endpoint result and its overall quality failures. The [recorded snapshot replay](../work/spec97/issue-107-snapshot-replay-pilot.md) checks the retained first peer age crossing against archived numeric evidence; the existing age tests cover additional classification/retention boundaries. Neither explains a historical game stall or replaces native quality evidence.
+
+For browser request ownership, run the existing reporter tests before scheduling another match:
+
+```sh
+node --experimental-test-coverage --test-coverage-include=assets/js/game_diagnostics.ts --test assets/js/game_diagnostics.test.ts
+env -u DISPLAY -u WAYLAND_DISPLAY node --test --test-concurrency=1 test/benchmark/browser_failure_browser.test.mjs
+```
+
+The browser cases use the real reporter with an owned HTTPS fixture: delayed accepted headers across disposal/navigation, and eight accepted responses whose bodies stay open until released. They caught two actual defects without game rendering or PostgreSQL. Keep raw cancellations and the strict same-request prior202 classification; a route name or another request's status cannot supply missing evidence. See the [navigation](../work/spec97/issue-107-incident-navigation.md) and [body-release](../work/spec97/issue-107-incident-body-release.md) counterexamples. The [30-second current-game example](../work/spec97/issue-107-short-current-browser.md) adds native admission, control, finality and finance, with its full-case failure and corrected-rerun gap retained; use it only when those broader claims are required.
 
 ## Record the executing environment
 
