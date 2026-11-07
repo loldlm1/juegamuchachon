@@ -61,7 +61,7 @@ test('synchronous reporting failures and local-run resets stay bounded and dispo
   assert.deepEqual(reporter.joinParams(), {})
 })
 
-for (const disposed of [false, true]) test(`an unresponsive reporting request keeps its bounded deadline after dispose=${disposed}`, async () => {
+for (const pendingBody of [false, true]) for (const disposed of [false, true]) test(`an unresponsive report keeps its deadline during body release=${pendingBody}, dispose=${disposed}`, async () => {
   const originalSet = globalThis.setTimeout, originalClear = globalThis.clearTimeout
   const timers = new Map<number, Function>()
   let signal: AbortSignal | undefined
@@ -69,10 +69,11 @@ for (const disposed of [false, true]) test(`an unresponsive reporting request ke
   globalThis.clearTimeout = ((id: number) => timers.delete(id)) as any
   const reporter = createGameDiagnostics(root(), {id: () => 'abcdefghijklmnopqrstuvwx', fetch: (_path, options) => {
     signal = options.signal as AbortSignal
-    return new Promise((_resolve, reject) => signal!.addEventListener('abort', () => reject(Error('private'))))
+    const pending = new Promise((_resolve, reject) => signal!.addEventListener('abort', () => reject(Error('private'))))
+    return pendingBody ? Promise.resolve({ok: true, body: {cancel: () => pending}} as Response) : pending
   }})
   try {
-    reporter.observe('mount'); reporter.observe('first_draw'); assert.equal(timers.size, 1)
+    reporter.observe('mount'); reporter.observe('first_draw'); await tick(); assert.equal(timers.size, 1)
     if (disposed) {
       reporter.dispose(); reporter.dispose()
       assert.equal(signal?.aborted, false)
@@ -99,5 +100,35 @@ for (const failure of ['transport', 'http']) test(`a real connection recovery re
   assert.deepEqual(phases, ['disconnected'])
   reporter.observe('recovered'); await tick()
   assert.deepEqual(phases, ['disconnected', 'recovered'])
+  reporter.dispose()
+})
+
+for (const ok of [true, false]) test(`response body release retains the single active request for ok=${ok}`, async () => {
+  let release: () => void = () => {}, cancellations = 0, requests = 0
+  const pending = new Promise<void>(resolve => {release = resolve})
+  const reporter = createGameDiagnostics(root(), {id: () => 'abcdefghijklmnopqrstuvwx', fetch: async () => {
+    requests++
+    return {ok, body: {cancel: () => {cancellations++; return pending}}} as Response
+  }})
+  try {
+    reporter.observe('mount'); reporter.observe('first_draw'); await tick()
+    assert.equal(cancellations, 1)
+    assert.equal(requests, 1)
+    release(); await tick()
+    assert.equal(requests, ok ? 2 : 1)
+    assert.equal(cancellations, ok ? 2 : 1)
+  } finally {release(); reporter.dispose()}
+})
+
+test('response body release failure is silent and drops queued observations', async () => {
+  let requests = 0, cancellations = 0
+  const reporter = createGameDiagnostics(root(), {id: () => 'abcdefghijklmnopqrstuvwx', fetch: async () => {
+    requests++
+    return {ok: true, body: {cancel: async () => {cancellations++; throw Error('private response failure')}}} as Response
+  }})
+  reporter.observe('mount'); reporter.observe('first_draw'); await tick()
+  assert.equal(cancellations, 1)
+  assert.equal(requests, 1)
+  reporter.observe('render_failed'); await tick(); assert.equal(requests, 1)
   reporter.dispose()
 })

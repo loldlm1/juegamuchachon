@@ -31,7 +31,12 @@ export function createGameDiagnostics(root: HTMLElement, options: Options = {}) 
     try {
       void sender('/juegos/incidencias', {method: 'POST', credentials: 'same-origin', cache: 'no-store', keepalive: true,
         headers: {'content-type': 'application/json', 'x-csrf-token': csrf!}, body, signal: controller.signal})
-        .then(response => {if (!response.ok) {failed = true; queue.length = 0}})
+        .then(async response => {
+          if (!response.ok) {failed = true; queue.length = 0}
+          // Only the acknowledgement matters; release its unread body before
+          // draining another report so accepted streams cannot hold sockets.
+          await response.body?.cancel()
+        })
         .catch(() => {failed = true; queue.length = 0})
         .finally(() => {
           if (timer !== null) clearTimeout(timer)
