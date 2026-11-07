@@ -59,7 +59,7 @@ All twelve clients reach finite saved300000ms outcomes with ordinary result/wall
 
 Five raw failed requests remain: four satisfy the unchanged same-request prior202 optional-incident cancellation predicate; one is unexpected. That page0 rendered-navigation own-loopback POST/fetch `incident_report` starts at48607ms and fails at51323ms with `net::ERR_ABORTED`,canceled:true,status:null,status_source:unavailable. Missing prior202 evidence cannot be supplied from other events or route semantics. This fresh failure follows the reporter corrections but does not prove the archived failures' cause. Page/console/HTTP, dropped diagnostics, observation and detach errors are0.
 
-The272 stored scene samples contain3small/269medium/0long,134 sparse and104 crowded. Food236–303, per-player coordinates8–26,total141–200; main max20coordinates/83.999895arc. No extended-body threshold is reached. This does not certify the resource envelope.
+The272 stored scene samples contain3small/269medium/0long,86 strict sparse (zero nearby opponents) and104 crowded. The earlier134 figure counted at most one nearby opponent and is not the fixed sparse definition. Food236–303, per-player coordinates8–26,total141–200; main max20coordinates/83.999895arc. No extended-body threshold is reached. This does not certify the resource envelope.
 
 ## Resource-growth-v6 result
 

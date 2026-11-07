@@ -1,0 +1,9 @@
+# Ticket107 lossless report storage correction
+
+The [completed resource packet](issue-107-corrected-current-qualification.md) exceeded the unchanged1MiB cap by40,870bytes. Independent audit found that compact JSON could retain every observation within that cap. The prospective driver now omits indentation; no field, value, measurement, filter, reader limit or acceptance condition changes. The trailing newline,0600 mode and exclusive `wx` creation remain.
+
+Direct verification executed the actual trusted production write statement against the complete archived resource object in a new private output directory. Before the edit, semantic roundtrip/private-mode/overwrite-rejection/original-hash checks passed, then the existing cap assertion failed at1,089,446bytes (exit1). After the edit, the identical command passed at637,374bytes (exit0),411,202bytes below the same cap. `node --check deployment/benchmark/culebreo-local.mjs` and `git diff --check` pass. Independent read-only review found no issue.
+
+Command: `node /home/loldlm/.local/state/juegamuchachon/spec97-report-storage-20261107/verify.mjs`. That private0700 directory retains the0600 probe, before/after logs and derived outputs. The probe reads the real writer call, checks every parsed field/value against the input and rejects overwrite. Original resource SHA256 remains `51c4890598d297f93991a18ede094ea975f1baf758c40abdf0ec3c5c6d5b5d96`.
+
+This is a formatting-only correction with direct executable validation, not a new harness or a whole-application coverage claim. It occurs after measurement and cannot explain or repair native frame/latency/coverage failures. The retained native packet remains oversized and failed; its derived compact copy is storage proof, not new native qualification. No match reran, historical result changed, or total-resolution speedup was claimed. Original review baseline and #107/#109 acceptance limits remain unchanged.
