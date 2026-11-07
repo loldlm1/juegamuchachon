@@ -1,4 +1,4 @@
-> **Current scope — owner amendment, 2026-11-07:** Continue backend fixes and preserve mechanics/contracts; deprecate handwritten Canvas presentation in favor of a future Phaser client. The [backend-only amendment](../plans/backend-only-phaser-amendment.md) governs conflicting browser/renderer requirements below. Original approved scope and historical failures remain preserved; backend acceptance and unresolved faster-verification evidence are not waived.
+> **Current scope — owner amendment, 2026-11-07:** Continue backend fixes and preserve mechanics/contracts; deprecate handwritten Canvas presentation in favor of a future Phaser client. The [final owner disposition](../plans/backend-only-phaser-amendment.md#final-owner-disposition) governs conflicting requirements below and explicitly retires legacy timing/envelope qualification and comparative debugging-speed proof. Original scope and failed/unavailable measurements remain history, never reclassified PASS. Backend functional/security/handoff verification remains required.
 
 ## Problem Statement
 

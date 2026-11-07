@@ -18,6 +18,8 @@ Do not classify all of `assets/js/snake` as obsolete or delete/rename it wholesa
 
 The [backend handoff](../work/spec97/backend-handoff.md) indexes current readers, competitive wire fields/units, versions and safe reproduction commands. Its [story/capability disposition](../work/spec97/backend-disposition.md) distinguishes supported backend behavior, attributed history and remaining acceptance; both remain preparatory while #107/#109 are unaccepted.
 
+The [next discussion priorities](../work/spec97/next-discussions.md) start with Phaser client integration. The owner retired the legacy timing/envelope and comparative speedup requirements; preserve their results as history without reopening them as mandatory follow-ups.
+
 Phaser implementation is future work. Its adapters must preserve behavior, saved release/rule interpretation, world coordinates, radian angles, contract milliradian rates and millisecond timing. Preserve finite bounded protocol values, sequence handling, reconnect and terminal semantics. Competitive physics, scoring, results and financial authority stay on the server; browser-local practice remains isolated. Optional Pixi/Three interoperability is not a prerequisite.
 
 Backend acceptance follows the amended specification's quality, security, coverage and functional-test requirements. Old Canvas FPS/pixel targets no longer gate that backend acceptance. The frozen source reference does not establish performance acceptance: historical failed or unavailable measurements remain failed or unavailable in the execution record.

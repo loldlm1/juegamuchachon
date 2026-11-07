@@ -1,4 +1,4 @@
-> **Current scope — owner amendment, 2026-11-07:** Continue backend rules, saved-version compatibility, finite outcomes and exact financial verification. Raw Canvas presentation is frozen; no further renderer qualification is selected. See the [backend-only amendment](../../plans/backend-only-phaser-amendment.md) for active resource gates and unresolved evidence. The original ticket below is retained for provenance, not marked accepted.
+> **Current scope — final owner amendment, 2026-11-07:** Preserve backend rules, saved-version compatibility, finite outcomes and exact financial verification. Raw Canvas presentation is frozen; the owner explicitly retired old timing/envelope and comparative-speed qualification. Retain the implemented500ms/90–150/coil-radius-v1 baseline without an optimal-balance claim; future Phaser feel/tuning is separate work. The [final disposition](../../plans/backend-only-phaser-amendment.md#final-owner-disposition) governs conflicting original criteria below; historical failures remain unchanged.
 
 ## Parent
 

@@ -56,7 +56,7 @@ Source: owner answeredQ5–Q6“Yes”and Q7“Yes”,adding that execution curr
 
 ## Round3: accepted decisions
 
-The later [backend-only owner amendment](backend-only-phaser-amendment.md) freezes raw Canvas work and changes client qualification scope. The original decisions below remain preserved; no historical failure or unproved Q9 improvement is reclassified as PASS.
+The later [backend-only owner amendment](backend-only-phaser-amendment.md#final-owner-disposition) freezes raw Canvas work and explicitly retires the old timing/envelope qualification and Q9 comparative-speed proof for closure. Backend and future framework/game diagnosis remain separate. The original decisions below are preserved as history; no historical failure or unproved improvement becomes PASS.
 
 Source: owner answered “Q8. yes / Q9. Yes / Q10. Yes”. These answers approve the three decisions below; they do not restart the paused implementation.
 
