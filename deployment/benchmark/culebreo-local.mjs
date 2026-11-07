@@ -299,6 +299,7 @@ try {
   eventLoop.disable(); report.generator = {cpu_microseconds: process.cpuUsage(cpu), event_loop_p95_ms: eventLoop.percentile(95) / 1e6, event_loop_max_ms: eventLoop.max / 1e6, rss_bytes: process.memoryUsage().rss};
   if (decisionMeasurements) report.controller_decisions = decisionMeasurements.report();
   await browser?.close(); report.finished_at = new Date().toISOString();
-  writeFileSync(output, JSON.stringify(report, null, 2) + '\n', {mode: 0o600, flag: 'wx'});
+  // Keep every observation; indentation must not consume the artifact budget.
+  writeFileSync(output, JSON.stringify(report) + '\n', {mode: 0o600, flag: 'wx'});
   console.log(JSON.stringify({ok: report.ok, report: output})); if (!report.ok) process.exitCode = 1;
 }
