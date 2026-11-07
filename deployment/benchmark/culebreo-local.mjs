@@ -125,6 +125,13 @@ try {
   const launch = headlessBrowserLaunch(target, process.env);
   report.environment.browser_display = launch.metadata;
   browser = await chromium.launch(launch.launch); report.environment.browser = await browser.version();
+  report.environment.renderer = {unavailable: true}; let rendererSession;
+  try {
+    rendererSession = await browser.newBrowserCDPSession();
+    const {gpu} = await rendererSession.send('SystemInfo.getInfo');
+    report.environment.renderer = {unavailable: false, gl_renderer: gpu.auxAttributes?.glRenderer ?? null,
+      gl_implementation: gpu.auxAttributes?.glImplementationParts ?? null, gpu_compositing: gpu.featureStatus?.gpu_compositing ?? null};
+  } catch {} finally {await rendererSession?.detach().catch(() => {});}
   for (let i = 0; i < activeCount; i++) {
     const context = await browser.newContext({baseURL: target.origin, viewport: {width: 1280, height: 1000}, locale: 'es-VE'});
     contexts.push(context); context.setDefaultTimeout(15000);
