@@ -1,6 +1,6 @@
 {
   "schema": "jm-spec97-issue107-observations-v1",
-  "phase": "candidate required visible/resource failures retained; symmetric N12 diagnostic pair complete with new insufficient-sample/unavailable/request failures; isolated server component diagnosis next; no107acceptance",
+  "phase": "evidenced one-fresh-read authorization repair verified locally; prior required quality failures retained; no post-fix whole-profile pass or107acceptance",
   "frozen_budget": "issue-107-resource-budget.json",
   "frozen_limits_sha256": "0d1f418ed9c2635c7a6bb1611fd444454a0d0e51aebcbfb37bbf27471f853c18",
   "shared_diagnostic_helper_delta": {
@@ -1518,5 +1518,56 @@
       },
       "scope": "Fresh stage diagnosis only; no retrospective attribution, sample substitution or strict metric change"
     }
-  ]
+  ],
+  "authorization_read_fix": {
+    "diagnostic_only_revision": "e873e68cccfab408594d7f0126a311b2f855b37c",
+    "diagnostic_product_not_merged": true,
+    "component02": {
+      "bytes": 25961,
+      "sha256": "762a12aa966158ecf4d6399a5318314ac6409c1b1ce5affaefcf7857dd384ffd",
+      "deliveries": 100,
+      "same_process_authorize_queries": 400,
+      "authorize_elapsed_sum_us": 417165,
+      "authorize_scoped_pg_total_sum_us": 308127,
+      "authorize_contract_subset_sum_us": 44415,
+      "scope": "controlled real-PG authorization component only; Noop test transport, no production serializer/browser/quality/capacity claim"
+    },
+    "red": {
+      "queries": 4,
+      "expected": 1,
+      "passed": 0,
+      "tests": 1,
+      "seconds": 1.7,
+      "seed": 274878
+    },
+    "green": {
+      "queries": 1,
+      "passed": 1,
+      "tests": 1,
+      "seconds": 1.5,
+      "seed": 957657
+    },
+    "authority_regressions": {
+      "passed": 22,
+      "tests": 22,
+      "seconds": 9.8,
+      "seed": 826403
+    },
+    "compatibility_regressions": {
+      "passed": 5,
+      "tests": 5,
+      "seconds": 5.0,
+      "seed": 325139
+    },
+    "source_sha256": {
+      "lib/juegamuchachon/games.ex": "e56130662d28a18197cb55dda279f5d61766977a1ed5fee65eefaf7a45772c6c",
+      "test/juegamuchachon/benchmarks/authorization_read_work_test.exs": "474cc9fe68b72b9b6efc5e447791e26ccef185abb7526f46b1896f3da514e3f1"
+    },
+    "games_line_coverage": {
+      "covered": 55,
+      "executable": 66,
+      "percent": 83.33333333333333
+    },
+    "quality_comparison": "required full post-fix profiles not yet run; all earlier failures retained"
+  }
 }
