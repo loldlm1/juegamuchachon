@@ -44,46 +44,17 @@ defmodule JuegamuchachonWeb.SnakePaidVisibleSemanticsTest do
     @profile profile
     @release release
     @quantum quantum
+    test "#{profile} actual prepaid reboost preserves authoritative retained credit and motion",
+         %{conn: conn} do
+      assert_paid_reboost(conn, @profile, @release, @quantum)
+    end
+
+    @tag :legacy_canvas
     test "#{profile} actual prepaid reboost qualifies paid pixels while preserving the strict net-score metric",
          %{
            conn: conn
          } do
-      {match, players, channel} = start(conn, @profile)
-      assert match.contract["game_release"] == @release
-      assert match.contract["boost_quantum_ms"] == @quantum
-      [first, _] = players
-      command(channel, 1, false)
-      grown = advance(match, channel)
-      assert own(grown, first)["score"] == 4
-      refute own(grown, first)["boosting"]
-      command(channel, 2, true)
-      paid = advance(match, channel)
-      assert own(paid, first)["score"] == 3
-      assert own(paid, first)["boosting"]
-      assert_in_delta own(paid, first)["x"] - own(grown, first)["x"], 7.5, 0.001
-      command(channel, 3, false)
-      baseline = advance(match, channel)
-      refute own(baseline, first)["boosting"]
-      assert own(baseline, first)["score"] == 3
-      command(channel, 4, true)
-      reboost = advance(match, channel)
-      assert own(reboost, first)["boosting"]
-      assert own(reboost, first)["score"] == own(baseline, first)["score"]
-      assert_in_delta own(reboost, first)["x"] - own(baseline, first)["x"], 7.5, 0.001
-
-      assert Enum.sort_by(reboost["food"], & &1["id"]) ==
-               Enum.sort_by(baseline["food"], & &1["id"])
-
-      for state <- [baseline, reboost] do
-        assert own(state, first)["deaths"] == 0
-        assert own(state, first)["protected_ms"] == 0
-      end
-
-      fixture = %{
-        release: @release,
-        baseline: normalize(baseline, players),
-        reboost: normalize(reboost, players)
-      }
+      fixture = assert_paid_reboost(conn, @profile, @release, @quantum)
 
       directory = Path.join(System.tmp_dir!(), "snake-paid-visible-#{Ecto.UUID.generate()}")
       File.mkdir!(directory)
@@ -123,6 +94,46 @@ defmodule JuegamuchachonWeb.SnakePaidVisibleSemanticsTest do
 
       assert proof["strict_samples"] == 0
     end
+  end
+
+  # Shared by the always-active backend cases and opt-in legacy Canvas references.
+  defp assert_paid_reboost(conn, profile, release, quantum) do
+    {match, players, channel} = start(conn, profile)
+    assert match.contract["game_release"] == release
+    assert match.contract["boost_quantum_ms"] == quantum
+    [first, _] = players
+    command(channel, 1, false)
+    grown = advance(match, channel)
+    assert own(grown, first)["score"] == 4
+    refute own(grown, first)["boosting"]
+    command(channel, 2, true)
+    paid = advance(match, channel)
+    assert own(paid, first)["score"] == 3
+    assert own(paid, first)["boosting"]
+    assert_in_delta own(paid, first)["x"] - own(grown, first)["x"], 7.5, 0.001
+    command(channel, 3, false)
+    baseline = advance(match, channel)
+    refute own(baseline, first)["boosting"]
+    assert own(baseline, first)["score"] == 3
+    command(channel, 4, true)
+    reboost = advance(match, channel)
+    assert own(reboost, first)["boosting"]
+    assert own(reboost, first)["score"] == own(baseline, first)["score"]
+    assert_in_delta own(reboost, first)["x"] - own(baseline, first)["x"], 7.5, 0.001
+
+    assert Enum.sort_by(reboost["food"], & &1["id"]) ==
+             Enum.sort_by(baseline["food"], & &1["id"])
+
+    for state <- [baseline, reboost] do
+      assert own(state, first)["deaths"] == 0
+      assert own(state, first)["protected_ms"] == 0
+    end
+
+    %{
+      release: release,
+      baseline: normalize(baseline, players),
+      reboost: normalize(reboost, players)
+    }
   end
 
   defp start(conn, profile) do
