@@ -8,6 +8,7 @@ import {createGameDiagnostics} from '../game_diagnostics.ts'
 import type {Running, Terminal} from './protocol.ts'
 
 type Root = HTMLElement & {gameCleanup?: () => void}
+/** @deprecated Frozen Canvas mount; see docs/agents/game-clients.md. */
 export function mountSnake(root: Root, Socket: any) {
   const diagnostics = createGameDiagnostics(root)
   diagnostics.observe('mount')

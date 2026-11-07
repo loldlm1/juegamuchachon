@@ -35,6 +35,7 @@ export function worldPoint(canvas: HTMLCanvasElement, clientX: number, clientY: 
   return {x: center.x + ((clientX - rect.left) / rect.width - 0.5) * 880,
     y: center.y + ((clientY - rect.top) / rect.height - 0.5) * 880}
 }
+/** @deprecated Frozen Canvas renderer; see docs/agents/game-clients.md. */
 export function draw(canvas: HTMLCanvasElement, state: Running, ownId: string, names: Record<string, string>) {
   const context = canvas.getContext('2d')
   if (!context) return false

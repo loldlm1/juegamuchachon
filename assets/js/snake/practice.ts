@@ -9,6 +9,7 @@ import type {Running} from './protocol.ts'
 import {createGameDiagnostics} from '../game_diagnostics.ts'
 import type {IncidentPhase} from '../game_diagnostics.ts'
 
+/** @deprecated Frozen Canvas practice mount; the engine/worker remain supported. See docs/agents/game-clients.md. */
 export function mountPractice(root: HTMLElement) {
   const diagnostics = createGameDiagnostics(root)
   diagnostics.observe('mount')
