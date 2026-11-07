@@ -1,4 +1,5 @@
 import test from 'node:test';
+import * as phases from '../../deployment/benchmark/culebreo-frame-phases.mjs';
 import assert from 'node:assert/strict';
 import {createFramePhases, installFramePhaseWrappers} from '../../deployment/benchmark/culebreo-frame-phases.mjs';
 
@@ -69,14 +70,15 @@ test('native callback timestamp and receiver pass through once; chained Canvas o
   const original = {raf: environment.requestAnimationFrame, clear: proto.clearRect, restore: proto.restore};
   const m = createFramePhases({warm: 0, measured: 1}), receiver = {}, context = new environment.CanvasRenderingContext2D();
   context.canvas = {id: 'game-canvas'};
-  const cleanup = installFramePhaseWrappers(environment, m, () => {completed++;});
+  let completedTimestamp;
+  const cleanup = installFramePhaseWrappers(environment, m, timestamp => {completed++; completedTimestamp = timestamp;});
   let passed;
   assert.equal(environment.requestAnimationFrame(function(timestamp) {
     assert.equal(this, receiver); passed = timestamp;
     assert.equal(context.clearRect(0, 0, 1, 1), 4); assert.equal(context.restore(), 8);
   }), 123);
   callback.call(receiver, 7.125);
-  assert.equal(passed, 7.125); assert.equal(scheduled, 1); assert.equal(completed, 1);
+  assert.equal(passed, 7.125); assert.equal(scheduled, 1); assert.equal(completed, 1); assert.equal(completedTimestamp, 7.125);
   assert.deepEqual([legacyClear, legacyRestore], [1, 1]); assert.equal(m.report().complete, true);
   cleanup(); cleanup(); assert.equal(environment.requestAnimationFrame, original.raf);
   assert.equal(proto.clearRect, original.clear); assert.equal(proto.restore, original.restore);
@@ -112,4 +114,107 @@ test('seven retained context rows is a page/block bound; warm excursions stay co
   const r = m.report();
   assert.ok(r.gaps.flat().length <= 7); assert.deepEqual(r.gap_counts, [9, 10]);
   assert.deepEqual(r.gaps[0], []); assert.equal(r.gaps[1].length, 7);
+});
+
+
+test('phase 9 retains every finite signed native offset, exact extrema and first seven independent origins', () => {
+  const m = createFramePhases({warm: 2, measured: 10});
+  for (let i = 0; i < 12; i++) draw(m, i * 40 + .25, i * 40, 2);
+  const r = m.report();
+  assert.equal(r.counts.invalid, 0);
+  for (const [group, count] of [[0, 2], [1, 10]]) {
+    const h = r.groups[group][9];
+    assert.equal(h.count, count); assert.equal(h.negative_count, count);
+    assert.equal(h.min, -.25); assert.equal(h.max, -.25); assert.equal(h.sum, -.25 * count);
+    assert.equal(sum(h), count); assert.ok(r.offset_bounds.length <= 96);
+  }
+  assert.equal(r.negative_offsets.length, 7); assert.equal(r.gaps.flat().length, 7);
+  assert.deepEqual(r.negative_offsets[0], [0, 0, 1, 1, .25, 0, -.25]);
+  assert.equal(r.complete, true);
+});
+
+test('signed offsets preserve positive zero and negative values while same-clock reversal and nonfinite clocks fail', () => {
+  const m = createFramePhases({warm: 0, measured: 3});
+  draw(m, 1, 0); draw(m, 40, 40); draw(m, 79, 80);
+  const r = m.report(), h = r.groups[1][9];
+  assert.equal(r.complete, true); assert.equal(h.count, 3); assert.equal(h.min, -1); assert.equal(h.max, 1);
+  assert.equal(h.sum, 0); assert.equal(h.negative_count, 1);
+  const bad = createFramePhases({warm: 0, measured: 2});
+  draw(bad, NaN, 0); draw(bad, 40, 40); bad.enter(80, 80); bad.clearBefore(81);
+  bad.clearAfter(80.5); bad.restoreBefore(80.4); bad.restoreAfter(81.5); bad.leave(81);
+  assert.ok(bad.report().counts.invalid > 0); assert.equal(bad.report().complete, false);
+});
+
+test('queued native callback passes through after cleanup without modifying frozen diagnostic counts', () => {
+  let callback, now = 0, ran = 0;
+  const env = {requestAnimationFrame(fn) {callback = fn; return 1;}, CanvasRenderingContext2D: class {}, performance: {now: () => ++now}};
+  const proto = env.CanvasRenderingContext2D.prototype; proto.clearRect = () => 1; proto.restore = () => 2;
+  const m = createFramePhases({warm: 0, measured: 1}), stop = installFramePhaseWrappers(env, m);
+  env.requestAnimationFrame(() => {ran++;}); stop(); const before = m.report(); callback(1);
+  assert.equal(ran, 1); assert.deepEqual(m.report(), before);
+});
+
+test('freezing phase capture preserves native callbacks and legacy draws until coordinated cleanup', () => {
+  let callback, now = 0, ran = 0, complete = 0;
+  const env = {requestAnimationFrame(fn) {callback = fn; return 1;}, CanvasRenderingContext2D: class {}, performance: {now: () => ++now}};
+  const proto = env.CanvasRenderingContext2D.prototype; proto.clearRect = () => 1; proto.restore = () => 2;
+  const m = createFramePhases({warm: 0, measured: 1}), stop = installFramePhaseWrappers(env, m, () => complete++);
+  const ctx = new env.CanvasRenderingContext2D(); ctx.canvas = {id: 'game-canvas'};
+  const run = () => {ran++; ctx.clearRect(); ctx.restore();};
+  env.requestAnimationFrame(run); callback(1); const before = m.report();
+  stop.freeze(); env.requestAnimationFrame(run); callback(20);
+  assert.equal(ran, 2); assert.equal(complete, 2); assert.deepEqual(m.report(), before); stop();
+});
+
+
+function readyPair() {
+  const b = phases.createFrameOverlap();
+  b.prepare(0); b.prepare(1); assert.ok(b.release()); b.mount(0); b.mount(1);
+  return b;
+}
+function joinPair(b) {
+  for (const p of [0, 1]) {b.native(p, 1); b.advance(p, 7, 2);}
+  const ordinal = b.join(); assert.ok(ordinal);
+  b.ack(0, ordinal); b.ack(1, ordinal); return ordinal;
+}
+test('overlap requires both ready, native callbacks and advancing observers before page ACK and measured draws', () => {
+  const b = readyPair(), join = joinPair(b);
+  for (const p of [0, 1]) {assert.equal(b.measure(p, 61, join), true); assert.equal(b.target(p, 180), true);}
+  assert.equal(b.report().complete, false);
+  assert.equal(b.stop(0, 184, 184), true); assert.equal(b.stop(1, 181, 181), true);
+  const r = b.report(); assert.equal(r.complete, true); assert.equal(r.invalid, 0);
+  assert.deepEqual(r.pages.map(p => p.tail_callbacks), [4, 1]);
+  assert.deepEqual(r.pages.map(p => p.tail_draws), [4, 1]);
+  assert.ok(r.release > Math.max(...r.pages.map(p => p.prepared)));
+  assert.ok(r.join > Math.max(...r.pages.map(p => p.native), ...r.pages.map(p => p.advanced)));
+  assert.ok(Math.min(...r.pages.map(p => p.stopped)) > Math.max(...r.pages.map(p => p.target)));
+  r.pages[0].prepared = 900; assert.notEqual(b.report().pages[0].prepared, 900);
+});
+
+test('old Promise.all alone, delayed peer and missing join ACK cannot pass or repair the first measured boundary', () => {
+  const old = phases.createFrameOverlap(); old.prepare(0); old.mount(0); old.prepare(1); old.mount(1);
+  old.native(0, 1); old.native(1, 1); old.advance(0, 7, 2); old.advance(1, 7, 2);
+  assert.equal(old.measure(0, 61, 0), false); assert.equal(old.report().complete, false);
+  const delayed = readyPair(); delayed.native(0, 1); delayed.advance(0, 7, 2);
+  assert.equal(delayed.join(), 0); assert.equal(delayed.measure(0, 61, 0), false);
+  delayed.native(1, 1); delayed.advance(1, 7, 2); const lateJoin = delayed.join();
+  delayed.ack(0, lateJoin); delayed.ack(1, lateJoin);
+  assert.equal(delayed.measure(0, 62, lateJoin), false); assert.ok(delayed.report().invalid > 0);
+  const noAck = readyPair(), join = joinPair(noAck);
+  assert.equal(noAck.measure(0, 61, 0), false); assert.equal(noAck.report().complete, false);
+});
+
+test('early peer stop, overflow, duplicate milestones, wrong counts and deadline remain explicit overlap failures', () => {
+  const b = readyPair(), join = joinPair(b); b.measure(0, 61, join); b.measure(1, 61, join);
+  b.target(0, 180); assert.equal(b.stop(0, 180, 180), false);
+  b.target(1, 180); b.stop(1, 181, 181); assert.equal(b.report().complete, false);
+  const tooMany = readyPair(), j = joinPair(tooMany);
+  tooMany.measure(0, 61, j); tooMany.measure(1, 61, j); tooMany.target(0, 180); tooMany.target(1, 180);
+  assert.equal(tooMany.stop(0, 513, 513), false); tooMany.stop(1, 180, 180);
+  assert.equal(tooMany.report().complete, false);
+  const invalid = phases.createFrameOverlap(); invalid.prepare(2); invalid.prepare(0); invalid.prepare(0);
+  invalid.native(0, 2); invalid.advance(0, 3, 1); invalid.target(1, 179); invalid.fail(6);
+  assert.ok(invalid.report().invalid >= 6);
+  for (const options of [{warm: -1}, {measured: 0}, {measured: 181}])
+    assert.throws(() => phases.createFrameOverlap(options), /bounded/);
 });
