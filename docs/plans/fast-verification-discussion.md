@@ -1,5 +1,7 @@
 # Faster verification and bounded diagnosis discussion
 
+> **Historical discussion, superseded for closure:** The [final owner decision](backend-only-phaser-amendment.md#final-owner-disposition) retires the old Canvas timing/envelope qualification and comparative total-resolution proof throughout this document, including earlier rounds. Keep useful separated backend/framework diagnosis and bounded investigation practices; do not revive the retired pilot as a required follow-up. Historical failures and unproved improvement remain unchanged.
+
 Status: owner-selected `mattpocock-skills:grill-with-docs` discussion complete. Rounds 1–3 accepted, including the explicit Impulso response-definition amendment, measured pilot acceptance and continuation through the existing backend PR. The owner answered “Yes” to Q11, confirming the shared understanding and closing the discussion on 2026-11-07. This is an agreed amendment brief for the existing specification 97, ticket 107 and PR110; another specification/ticket hierarchy is not required. The owner subsequently authorized adding the follow-up and continuing the current story/tickets: “if so then go ahead”. Resumed execution is tracked in the existing [record](../work/spec-97.md). The discussion itself used only source/document and lightweight read-only hardware inspection; no tests, benchmarks, services, capture tooling, staging or deployment ran during that discussion.
 
 ## Owner's stated intent
