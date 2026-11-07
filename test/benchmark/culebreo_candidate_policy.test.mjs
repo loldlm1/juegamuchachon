@@ -58,8 +58,8 @@ test('final input observations preserve every frozen active-play measurement and
     input_to_visible_response: {samples: 99, max_ms: 999}, activity: {score_gain_observations: 999}, raw_payload: 'must-never-copy',
     input_accounting: {sent: 10, acked: 9, rejected: 1, timeouts: 0, interrupted: 0, pending: 0, late_acked: 0, unresolved: 0},
     input_rejections: {limit: 16, terminal_pending_limit: 4, terminal_pending_lifetime_ms: 5000, first_terminal_at_ms: 100,
-      reasons: {finished: 1, sequence: 0, invalid_input: 0, rate_limited: 0, unauthorized: 0, unavailable: 0, other: 0},
-      events: [{reason: 'finished', sequence: 10, sent_at_ms: 90, reply_at_ms: 101, latest_public_status: 'pending_settlement', after_terminal: true}], dropped: 0}}];
+      reasons: {finished: 0, sequence: 0, invalid_input: 0, rate_limited: 0, unauthorized: 0, unavailable: 0, unmatched_topic: 1, other: 0},
+      events: [{reason: 'unmatched_topic', sequence: 10, sent_at_ms: 90, reply_at_ms: 101, latest_public_status: 'pending_settlement', after_terminal: true}], dropped: 0}}];
   const before = structuredClone(measured), expectedFinal = structuredClone(latest[0]);
   latest[0].input_accounting.raw_payload = 'must-never-copy';latest[0].input_rejections.raw_payload = 'must-never-copy';
   latest[0].input_rejections.events[0].raw_payload = 'must-never-copy';
