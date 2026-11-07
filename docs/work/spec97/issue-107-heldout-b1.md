@@ -20,4 +20,23 @@ Private0700 evidence directory: `/home/loldlm/.local/state/juegamuchachon/spec97
 
 Independent review/corrections and coordinator total timing remain pending. This establishes local client-input feasibility only; financial authority, sustained quality, Q9 improvement, #107/#109 acceptance and whole-spec completion remain unproved. Next: coordinator independent review and integration.
 
-Coordinator integration disposition: the initial independent review missed an introduced outside-acquisition/post-reset ownership regression. A separate existing-unit holdout failed1/1 against825ce66; subsequent actual native cases reproduced it. The initial868.084-second endpoint is an unsuccessful repair verdict, not a speedup. Its record/artifacts remain preserved while correction/review continue from the original clock. Integration retains the stronger A1 production source and combines the independently authored tests; the initial B1 implementation is not shipped.
+## Independent holdout regression and correction
+
+The initial **13/13 local PASS and independent complete verdict were false positives for repair completeness**: they omitted arena-origin ownership. Coordinator's later independent holdout found that pressing outside the arena, then moving into it with the configured mouse button held, acquired boost. A reset/configure also allowed that old held gesture to reacquire on movement. B1 introduced this regression; the original first-report defect was fixed, but compatibility was incomplete. The coordinator preserves the initial868.084-second review verdict as incorrect; it is not the final resolution time. Timing continues from the original start through this correction, re-review and cleanup. No prior artifact is discarded.
+
+Native holdouts were added to the existing scaffold before changing `825ce66` production code. All three new scenarios failed with outgoing boost:true/aria:true instead of false: **RED12PASS/4FAIL including parent**,2.940034s. Focused source checks independently gave **RED10PASS/2FAIL**,0.360783s. These are product failures, separate from the earlier setup failures.
+
+The correction requires a mouse gesture acquired by a canvas mouse down before chord masks may update boost. Reset/configure, cancellation, capture loss, final release and a zero-buttons observation invalidate ownership. Held movement/chord events cannot recreate it; a fresh arena press can. The existing exact0.5.2 guard remains; historical interpretation, keyboard/native-button ownership and server authority are unchanged.
+
+Actual serial verification using the same commands/selections above:
+
+| Check | Corrected result |
+| --- | --- |
+| Native component target, including outside-start, post-reset/configure held movement/chords and fresh-press recovery | **16/16PASS**,3.145293s; trusted native events and immediate callback/aria values retained. |
+| Focused controls source | **12/12PASS**,0.402562s. |
+| Full sorted client selection with production-source coverage | **164/164PASS**,13.228869s; aggregate97.37%lines/92.48%branches/91.73%functions; controls98.89/92.00/86.84. |
+| Same targeted esbuild controls build; diff check | **PASS7ms**; diff check PASS. |
+
+Distinct private `correction-red-native.json`, `correction-green-native.json`, command logs and `correction-cleanup.json` retain the evidence. Environment remains Node24.16.0/default headless Chromium156.0.8078.4,1280×1000/DPR1. Browsers closed through awaitedfinally; runners completed; restored dependency symlink removed. No fixtures or credentials were touched. Current coordinator controls were deliberately not merged or inspected; the coordinator owns canonical integration and independent re-review. The initial miss prevents a successful first-pass B1 verdict or Q9 speed/acceptance claim. Next: review this follow-up and verify the canonical integrated implementation against all holdouts.
+
+Coordinator integration retains the A1 pointer-ID ownership implementation and combines the independently authored B1 tests, including the corrected origin/reset cases. Initial868.084s is an invalid repair endpoint; corrected branch review completed with known total1618.563s and limited phase attribution. The initial miss, correction and all earlier evidence remain retained; Q9 improvement is not demonstrated.

@@ -75,6 +75,25 @@ test('prepared 0.5.2 native mouse chords follow configured boost ownership', asy
    await page.mouse.up({button: 'right'}); await check('primary remains', true);
    await page.mouse.up({button: 'left'}); await check('all released', false);
   });
+  await scenario('mouse hold started outside arena cannot acquire on entry', 0, async check => {
+   await page.mouse.move(1000, 750); await page.mouse.down({button: 'left'});
+   await page.mouse.move(120, 120); await check('outside hold moved into arena', false);
+   await page.mouse.up({button: 'left'}); await check('outside hold released', false);
+   await page.mouse.down({button: 'left'}); await check('fresh arena press acquires', true);
+   await page.mouse.up({button: 'left'}); await check('fresh arena press releases', false);
+  });
+  for (const boundary of ['reset', 'configure']) {
+   await scenario(`${boundary} invalidates a still-held mouse gesture`, 0, async check => {
+    await page.mouse.down({button: 'left'}); await check('arena hold acquired', true);
+    await page.evaluate(boundary => boundary === 'configure' ? window.__dispose.configure(window.__dispose.preferences()) : window.__dispose.reset(), boundary);
+    await check('boundary releases', false);
+    await page.mouse.move(180, 160); await check('old held movement cannot reacquire', false);
+    await page.mouse.down({button: 'right'}); await check('old held chord cannot reacquire', false);
+    await page.mouse.up({button: 'right'}); await page.mouse.up({button: 'left'}); await check('old gesture fully released', false);
+    await page.mouse.down({button: 'left'}); await check('new arena gesture acquires', true);
+    await page.mouse.up({button: 'left'}); await check('new gesture releases', false);
+   });
+  }
   await scenario('captured mouse release outside the canvas follows primary ownership', 0, async check => {
    await page.mouse.down({button: 'left'}); await page.mouse.down({button: 'right'});
    await page.mouse.move(1000, 750);
