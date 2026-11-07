@@ -31,6 +31,136 @@ defmodule Juegamuchachon.Benchmarks.Collector do
             ~w(started input rejected snapshot tick update call call_step outcome_saved channel_delivery)a,
             &[:juegamuchachon, :game, &1]
           ) ++ [[:juegamuchachon, :repo, :query]]
+  # Diagnostic-source-only instrumentation. This branch must never be merged
+  # into the quality/final source or described as exact-original performance.
+  @resource_scope {__MODULE__, :resource_scope}
+  @resource_query_handler {__MODULE__, :resource_query}
+  @resource_phases [:authorize, :fallback, :push, :authorize_contract, :fallback_contract]
+  @resource_histograms ~w(delivery_us authorize_us authorize_contract_us push_us fallback_us fallback_contract_us authorize_pg_total_us authorize_pg_query_us authorize_pg_decode_us authorize_pg_queue_us fallback_pg_total_us fallback_pg_query_us fallback_pg_decode_us fallback_pg_queue_us)a
+  @resource_counters ~w(delivery_started delivery_returned delivery_raised nested_skipped authorize_queries fallback_queries unexpected_other_phase_queries diagnostic_invalid)a
+
+  def resource_delivery(match_id, started, fun) do
+    cond do
+      not Benchmarks.enabled?() or not resource_eligible?(match_id) ->
+        fun.()
+
+      Process.get(@resource_scope) != nil ->
+        resource_increment(:nested_skipped, 1)
+        fun.()
+
+      true ->
+        Process.put(@resource_scope, %{
+          phase: nil,
+          elapsed: %{},
+          calls: %{},
+          finished: nil,
+          nested_skipped: 0
+        })
+
+        try do
+          fun.()
+        after
+          context = Process.delete(@resource_scope)
+          finished = context.finished || System.monotonic_time()
+
+          measurements = %{
+            delivery: finished - started,
+            returned: if(context.finished, do: 1, else: 0),
+            raised: if(context.finished, do: 0, else: 1),
+            nested_skipped: context.nested_skipped
+          }
+
+          measurements =
+            Enum.reduce(@resource_phases, measurements, fn phase, result ->
+              result
+              |> Map.put(phase, Map.get(context.elapsed, phase, 0))
+              |> Map.put({:calls, phase}, Map.get(context.calls, phase, 0))
+            end)
+
+          :telemetry.execute([:juegamuchachon, :game, :resource_delivery], measurements, %{})
+        end
+    end
+  end
+
+  defp resource_eligible?(match_id) do
+    with {:ok, _} <- Ecto.UUID.cast(match_id),
+         owner when is_pid(owner) <- Process.whereis(__MODULE__),
+         %{config: {table, deadline}} <-
+           Enum.find(
+             :telemetry.list_handlers([:juegamuchachon, :repo, :query]),
+             &(&1.id == @resource_query_handler)
+           ),
+         true <- System.monotonic_time(:millisecond) <= deadline,
+         ^owner <- :ets.info(table, :owner) do
+      tag = :crypto.hash(:sha256, match_id) |> Base.encode16(case: :lower) |> binary_part(0, 16)
+
+      Enum.any?(0..1, fn slot ->
+        case :ets.lookup(table, {:cohort, slot}) do
+          [{_, ^tag, _, _}] -> true
+          _ -> false
+        end
+      end)
+    else
+      _ -> false
+    end
+  rescue
+    ArgumentError -> false
+  end
+
+  def resource_finished(finished) do
+    if context = Process.get(@resource_scope),
+      do: Process.put(@resource_scope, %{context | finished: finished})
+
+    :ok
+  end
+
+  def resource_phase(phase, fun) when phase in [:authorize, :fallback, :push] do
+    if context = Process.get(@resource_scope) do
+      Process.put(@resource_scope, %{context | phase: phase})
+      started = System.monotonic_time()
+
+      try do
+        fun.()
+      after
+        resource_elapsed(phase, System.monotonic_time() - started, context.phase)
+      end
+    else
+      fun.()
+    end
+  end
+
+  def resource_contract(fun) do
+    case Process.get(@resource_scope) do
+      %{phase: parent} when parent in [:authorize, :fallback] ->
+        key = if parent == :authorize, do: :authorize_contract, else: :fallback_contract
+        started = System.monotonic_time()
+
+        try do
+          fun.()
+        after
+          resource_elapsed(key, System.monotonic_time() - started, parent)
+        end
+
+      _ ->
+        fun.()
+    end
+  end
+
+  defp resource_elapsed(key, elapsed, parent) do
+    context = Process.get(@resource_scope)
+
+    Process.put(@resource_scope, %{
+      context
+      | phase: parent,
+        elapsed: Map.update(context.elapsed, key, elapsed, &(&1 + elapsed)),
+        calls: Map.update(context.calls, key, 1, &(&1 + 1))
+    })
+  end
+
+  defp resource_increment(key, n) do
+    context = Process.get(@resource_scope)
+    Process.put(@resource_scope, Map.update!(context, key, &(&1 + n)))
+  end
 
   def start_link(opts \\ []) do
     if Benchmarks.enabled?(),
@@ -55,18 +185,50 @@ defmodule Juegamuchachon.Benchmarks.Collector do
           :ets.insert(table, List.to_tuple([key, 0, 0, 0] ++ List.duplicate(0, length(@buckets))))
 
     for key <- @counters, do: :ets.insert(table, {key, 0})
+
+    for key <- @resource_histograms,
+        do:
+          :ets.insert(
+            table,
+            List.to_tuple([{:resource_hist, key}, 0, 0, 0] ++ List.duplicate(0, length(@buckets)))
+          )
+
+    for key <- @resource_counters, do: :ets.insert(table, {{:resource_count, key}, 0})
     for slot <- 0..1, do: :ets.insert(table, {{:cohort, slot}, nil, nil, nil})
     deadline = System.monotonic_time(:millisecond) + @window_ms
     # A registered collector has one stable attachment across an untrappable
     # kill/restart. terminate/2 alone cannot detach a killed process's handler.
     handler = {__MODULE__, Keyword.get(opts, :name, __MODULE__) || self()}
     :telemetry.detach(handler)
-    :ok = :telemetry.attach_many(handler, @events, &__MODULE__.handle_event/4, {table, deadline})
+
+    :ok =
+      :telemetry.attach_many(
+        handler,
+        @events ++ [[:juegamuchachon, :game, :resource_delivery]],
+        &__MODULE__.handle_event/4,
+        {table, deadline}
+      )
+
+    resource_handler =
+      if Keyword.get(opts, :name, __MODULE__) == __MODULE__ do
+        :telemetry.detach(@resource_query_handler)
+
+        :ok =
+          :telemetry.attach(
+            @resource_query_handler,
+            [:juegamuchachon, :repo, :query],
+            &__MODULE__.resource_query/4,
+            {table, deadline}
+          )
+
+        @resource_query_handler
+      end
 
     state = %{
       table: table,
       deadline: deadline,
       handler: handler,
+      resource_handler: resource_handler,
       run_id: run_id,
       export: Keyword.get(opts, :export, true)
     }
@@ -83,6 +245,71 @@ defmodule Juegamuchachon.Benchmarks.Collector do
   rescue
     # A concurrently stopping collector must never break the application event.
     ArgumentError -> :ok
+  end
+
+  @doc false
+  def resource_query(_event, measurements, _metadata, {table, deadline}) do
+    if System.monotonic_time(:millisecond) <= deadline do
+      case Process.get(@resource_scope) do
+        %{phase: phase} when phase in [:authorize, :fallback] ->
+          count_key = if phase == :authorize, do: :authorize_queries, else: :fallback_queries
+          resource_count(table, count_key, 1)
+
+          for {field, key} <- resource_query_keys(phase),
+              do: resource_duration(table, key, measurements[field])
+
+        %{} ->
+          resource_count(table, :unexpected_other_phase_queries, 1)
+
+        _ ->
+          :ok
+      end
+    end
+  rescue
+    ArgumentError -> :ok
+  end
+
+  defp resource_query_keys(:authorize),
+    do: [
+      total_time: :authorize_pg_total_us,
+      query_time: :authorize_pg_query_us,
+      decode_time: :authorize_pg_decode_us,
+      queue_time: :authorize_pg_queue_us
+    ]
+
+  defp resource_query_keys(:fallback),
+    do: [
+      total_time: :fallback_pg_total_us,
+      query_time: :fallback_pg_query_us,
+      decode_time: :fallback_pg_decode_us,
+      queue_time: :fallback_pg_queue_us
+    ]
+
+  defp record([:juegamuchachon, :game, :resource_delivery], m, _, t) do
+    resource_count(t, :delivery_started, 1)
+
+    for {key, field} <- [
+          delivery_returned: :returned,
+          delivery_raised: :raised,
+          nested_skipped: :nested_skipped
+        ],
+        do: resource_count(t, key, m[field])
+
+    resource_duration(t, :delivery_us, m[:delivery])
+
+    for {phase, key} <- [
+          authorize: :authorize_us,
+          fallback: :fallback_us,
+          push: :push_us,
+          authorize_contract: :authorize_contract_us,
+          fallback_contract: :fallback_contract_us
+        ] do
+      case m[{:calls, phase}] do
+        n when is_integer(n) and n in 1..1_000_000 -> resource_duration(t, key, m[phase])
+        n when n in [nil, 0] -> :ok
+        _ -> resource_count(t, :diagnostic_invalid, 1)
+      end
+    end
   end
 
   defp record([:juegamuchachon, :game, :update], m, meta, t) do
@@ -166,6 +393,25 @@ defmodule Juegamuchachon.Benchmarks.Collector do
 
   defp record(_, _, _, _), do: :ok
 
+  defp resource_duration(_, _, nil), do: :ok
+
+  defp resource_duration(t, key, n) when is_integer(n) and n >= 0 do
+    micros = System.convert_time_unit(n, :native, :microsecond)
+
+    if micros <= 1_000_000_000_000,
+      do: value(t, {:resource_hist, key}, micros),
+      else: resource_count(t, :diagnostic_invalid, 1)
+  end
+
+  defp resource_duration(t, _, _), do: resource_count(t, :diagnostic_invalid, 1)
+  defp resource_count(_, _, nil), do: :ok
+
+  defp resource_count(t, key, n) when is_integer(n) and n in 0..1_000_000,
+    do: :ets.update_counter(t, {:resource_count, key}, {2, n})
+
+  defp resource_count(t, _, _),
+    do: :ets.update_counter(t, {:resource_count, :diagnostic_invalid}, {2, 1})
+
   defp cohort(t, id, at, kind) when is_integer(at) do
     if match?({:ok, _}, Ecto.UUID.cast(id)) do
       tag = :crypto.hash(:sha256, id) |> Base.encode16(case: :lower) |> binary_part(0, 16)
@@ -243,6 +489,29 @@ defmodule Juegamuchachon.Benchmarks.Collector do
       storage_entries: :ets.info(state.table, :size),
       counters: Map.new(@counters, &{&1, :ets.lookup_element(state.table, &1, 2)}),
       histograms: Map.new(@histograms, &{&1, histogram(hd(:ets.lookup(state.table, &1)))}),
+      diagnostics: %{
+        resource_phases: %{
+          schema: "jm-resource-phases-diagnostic-v1",
+          source_role: "instrumented diagnostic source only; not quality or exact-original",
+          scope:
+            "native elapsed time; registered active cohort only; contract is a subset; scoped PG is same-process only, not global or CPU attribution",
+          active: Benchmarks.enabled?() and System.monotonic_time(:millisecond) <= state.deadline,
+          query_coverage:
+            if(resource_query_coverage?(state), do: "available", else: "unavailable"),
+          counters:
+            Map.new(
+              @resource_counters,
+              &{&1, :ets.lookup_element(state.table, {:resource_count, &1}, 2)}
+            ),
+          histograms:
+            Map.new(
+              @resource_histograms,
+              &{&1,
+               histogram(hd(:ets.lookup(state.table, {:resource_hist, &1})))
+               |> Map.put(:sum, :ets.lookup_element(state.table, {:resource_hist, &1}, 3))}
+            )
+        }
+      },
       matches:
         for(
           slot <- 0..1,
@@ -251,6 +520,15 @@ defmodule Juegamuchachon.Benchmarks.Collector do
           do: %{tag: tag, started_at_ms: started, outcome_at_ms: outcome}
         )
     }
+  end
+
+  defp resource_query_coverage?(state) do
+    Benchmarks.enabled?() and state.resource_handler != nil and
+      System.monotonic_time(:millisecond) <= state.deadline and
+      Enum.any?(
+        :telemetry.list_handlers([:juegamuchachon, :repo, :query]),
+        &(&1.id == state.resource_handler and &1.config == {state.table, state.deadline})
+      )
   end
 
   defp histogram(row) do
@@ -293,5 +571,9 @@ defmodule Juegamuchachon.Benchmarks.Collector do
   end
 
   @impl true
-  def terminate(_, state), do: :telemetry.detach(state.handler)
+  def terminate(_, state) do
+    :telemetry.detach(state.handler)
+    if state.resource_handler, do: :telemetry.detach(state.resource_handler)
+    :ok
+  end
 end

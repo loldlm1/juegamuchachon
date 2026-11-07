@@ -2,6 +2,7 @@ defmodule JuegamuchachonWeb.GameChannel do
   @moduledoc false
   use Phoenix.Channel, log_join: false, log_handle_in: false
   alias Juegamuchachon.{Diagnostics, Games, GameRuntime}
+  alias Juegamuchachon.Benchmarks.Collector
   @impl true
   def join("game:" <> id, payload, socket) when is_map(payload) and map_size(payload) <= 1 do
     identity = Map.take(socket.assigns, [:user_id, :session_id])
@@ -89,15 +90,20 @@ defmodule JuegamuchachonWeb.GameChannel do
   @impl true
   def handle_info({:game_state, state, sent_at}, socket) when is_integer(sent_at) do
     started = System.monotonic_time()
-    result = deliver(state, socket)
 
-    :telemetry.execute(
-      [:juegamuchachon, :game, :channel_delivery],
-      %{duration: System.monotonic_time() - started, queue_delay: max(started - sent_at, 0)},
-      %{match_id: socket.assigns.match_id}
-    )
+    Collector.resource_delivery(socket.assigns.match_id, started, fn ->
+      result = deliver(state, socket)
+      finished = System.monotonic_time()
+      Collector.resource_finished(finished)
 
-    result
+      :telemetry.execute(
+        [:juegamuchachon, :game, :channel_delivery],
+        %{duration: finished - started, queue_delay: max(started - sent_at, 0)},
+        %{match_id: socket.assigns.match_id}
+      )
+
+      result
+    end)
   end
 
   def handle_info({:game_state, state}, socket), do: deliver(state, socket)
@@ -128,15 +134,21 @@ defmodule JuegamuchachonWeb.GameChannel do
 
   defp deliver(state, socket) do
     with true <- GameRuntime.enabled?(),
-         {:ok, match} <- Games.authorize(socket.assigns.identity, socket.assigns.match_id) do
+         {:ok, match} <-
+           Collector.resource_phase(:authorize, fn ->
+             Games.authorize(socket.assigns.identity, socket.assigns.match_id)
+           end) do
       result =
         if state["status"] == "running" and match.status == "running",
           do: {:ok, state},
-          else: GameRuntime.view(socket.assigns.identity, socket.assigns.match_id)
+          else:
+            Collector.resource_phase(:fallback, fn ->
+              GameRuntime.view(socket.assigns.identity, socket.assigns.match_id)
+            end)
 
       case result do
         {:ok, current} ->
-          push(socket, "state", current)
+          Collector.resource_phase(:push, fn -> push(socket, "state", current) end)
 
           if current["status"] == "running",
             do: {:noreply, socket},

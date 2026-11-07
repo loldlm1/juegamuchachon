@@ -31,7 +31,10 @@ defmodule Juegamuchachon.Games do
            ),
          %Room{} = room <- Repo.get(Room, match.room_id),
          true <- Integration.enabled?(room),
-         true <- Contracts.valid?(match.contract, room) do
+         true <-
+           Juegamuchachon.Benchmarks.Collector.resource_contract(fn ->
+             Contracts.valid?(match.contract, room)
+           end) do
       {:ok, match}
     else
       _ -> {:error, :unauthorized}
