@@ -12,6 +12,7 @@ export function pointerAngle(target: Point, head: Point) {
 export function turnAngle(angle: number, direction: number, seconds: number) {
   return normalizeAngle(angle + direction * 3 * Math.max(0, Math.min(seconds, 0.1)))
 }
+/** @deprecated Frozen Canvas/DOM bindings; pure helpers remain reusable. See docs/agents/game-clients.md. */
 export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () => Player | undefined,
     send: (angle: number, boost?: boolean) => void, initial: Preferences = loadPreferences().preferences) {
   let preferences = validatePreferences(initial) || defaults()
