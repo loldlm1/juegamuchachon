@@ -69,3 +69,9 @@ test('practice observer accepts only its worker run and measures actual draw wor
     for (const [name, descriptor] of saved) {if (descriptor) Object.defineProperty(globalThis, name, descriptor); else delete globalThis[name];}
   }
 });
+
+test('private snapshot-age source option is boolean and default-off', () => {
+  assert.throws(() => localSceneObserverSource({snapshotAgeWindow: '1'}), /boolean_snapshot_age_window_required/);
+  assert.throws(() => localSceneObserverSource({snapshotAgeWindow: null}), /boolean_snapshot_age_window_required/);
+  assert.match(localSceneObserverSource(), /installLocalSceneObserver\(false\)/);
+});

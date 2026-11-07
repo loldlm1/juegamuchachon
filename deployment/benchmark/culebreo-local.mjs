@@ -41,9 +41,16 @@ const sourceChanges = execFileSync('git', ['diff', baseline, '--name-only', '--'
 if (target.selection === 'original-0.2.0' && sourceChanges.length) throw new Error('original_application_source_required');
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const helperFiles = ['protocol.mjs', 'culebreo-local.mjs', 'culebreo-local.sh', 'culebreo-candidate.sh', 'culebreo-replay-policy.mjs', 'culebreo-wallet-facts.mjs',
-  'culebreo-growth.mjs', 'culebreo-death-trace.mjs', 'culebreo-growth-verify.exs', 'culebreo-local-scenes.mjs', 'culebreo-local-observer.mjs', 'snake-source.mjs', 'snake-observer.mjs', 'snake-protocol.mjs', 'snake-visible.mjs', 'snake-draw-cost.mjs', 'snake-probe-plan.mjs', 'amounts.mjs', '../acceptance/snake-workload.mjs',
+  'culebreo-growth.mjs', 'culebreo-death-trace.mjs', 'culebreo-age-window.mjs', 'culebreo-growth-verify.exs', 'culebreo-local-scenes.mjs', 'culebreo-local-observer.mjs', 'snake-source.mjs', 'snake-observer.mjs', 'snake-protocol.mjs', 'snake-visible.mjs', 'snake-draw-cost.mjs', 'snake-probe-plan.mjs', 'amounts.mjs', '../acceptance/snake-workload.mjs',
   '../acceptance/browser-failure-diagnostics.mjs', '../acceptance/snake-attach-diagnostics.mjs'];
 if (['feedback-0.5.0', 'feedback-0.5.1'].includes(target.selection)) helperFiles.push('culebreo-candidate-growth-verify.exs');
+// Prospective standard-cost pair: the v6 cost probe remains available in its
+// own helper/frozen refs. No overhead is subtracted from any collected metric.
+const v6DrawCosts = false, snapshotAgeWindow = coilingResource;
+const primaryObserver = snakeObserverSource({selection: target.selection, deathTransitions: guardedResource, visibleTimeline, v6DrawCosts});
+const localObserver = localSceneObserverSource({snapshotAgeWindow});
+const observerBundle = primaryObserver + '\n' + localObserver;
+const helperHashes = Object.fromEntries(helperFiles.filter(path => existsSync(`deployment/benchmark/${path}`)).map(path => [path, sha256(readFileSync(`deployment/benchmark/${path}`))]));
 const report = {schema: 'jm-culebreo-local-replay-v2', ok: false, collection_result_only: true, run_id: run, selection: target.selection,
   visible_timeline_enabled: visibleTimeline,
   server_process_started_at: serverStartedAt,
@@ -52,7 +59,15 @@ const report = {schema: 'jm-culebreo-local-replay-v2', ok: false, collection_res
   started_at: new Date().toISOString(), original_application_source: baseline,
   checkout: execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim(),
   application_changes_from_original: sourceChanges,
-  measurement_helper_sha256: Object.fromEntries(helperFiles.filter(path => existsSync(`deployment/benchmark/${path}`)).map(path => [path, sha256(readFileSync(`deployment/benchmark/${path}`))])),
+  measurement_helper_sha256: helperHashes,
+  measurement_helper_inventory: {declared_count: helperFiles.length, actual_count: Object.keys(helperHashes).length,
+    missing: helperFiles.filter(path => !Object.hasOwn(helperHashes, path))},
+  measurement_observer_mode: {v6_draw_costs: v6DrawCosts, snapshot_age_window: snapshotAgeWindow,
+    next_draw: 'first eligible scene draw after next accepted running arrival or known terminal observation',
+    timing: 'existing scene observation/clearRect/restore stamps; JavaScript completion, not presentation; callback entry/network/main-thread/producer split unknown'},
+  measurement_observer_sha256: {primary: sha256(primaryObserver), local: sha256(localObserver), composed: sha256(observerBundle)},
+  measurement_parser_sha256: Object.fromEntries(['protocol.ts', 'preferences.ts', 'practice_protocol.ts'].map(path =>
+    [`assets/js/snake/${path}`, sha256(readFileSync(`assets/js/snake/${path}`))])),
   environment: {os: release(), node: process.version, logical_cpus: cpus().length, cpu_model: cpus()[0].model, memory_bytes: totalmem(), erl_schedulers: process.env.ERL_FLAGS, endpoint: target.origin, database: target.database, headless: true},
   limits: ['Owned loopback development build; not staging, physical display, GPU FPS or one-way latency.',
     'Canvas wrappers and pixel readbacks add observer overhead. Renderer and generator share this host.',
@@ -110,7 +125,7 @@ try {
   for (let i = 0; i < activeCount; i++) {
     const context = await browser.newContext({baseURL: target.origin, viewport: {width: 1280, height: 1000}, locale: 'es-VE'});
     contexts.push(context); context.setDefaultTimeout(15000);
-    await context.addInitScript({content: snakeObserverSource({selection: target.selection, deathTransitions: guardedResource, visibleTimeline, v6DrawCosts: coilingResource}) + '\n' + localSceneObserverSource()});
+    await context.addInitScript({content: observerBundle});
     const page = await context.newPage(); pages.push(page); observe(page); failures.observe(page, i);
     const health = await page.goto('/health'), peer = await health.serverAddr();
     if (peer?.ipAddress !== '127.0.0.1' || peer.port !== target.port) throw new Error('owned_loopback_peer_required');
