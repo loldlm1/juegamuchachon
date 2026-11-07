@@ -1,5 +1,6 @@
 // Private local baseline aggregates. No raw frames, identities or credentials.
 import {boundedControllerDiagnostic} from './culebreo-death-trace.mjs';
+import {createSnapshotAgeWindow} from './culebreo-age-window.mjs';
 export function localBaselineTarget({database, port}) {
   if (!/^juegamuchachon_e2e_spec97_i98(?:_[a-z0-9]+)?$/.test(database || '') ||
       !/^[1-9][0-9]{3,4}$/.test(String(port)) || Number(port) > 65535)
@@ -9,14 +10,15 @@ export function localBaselineTarget({database, port}) {
 
 // Serialized into the owned browser. Age uses its monotonic arrival clock;
 // it is neither server-state age nor one-way network delay.
-export function createSceneMeasurements() {
+export function createSceneMeasurements({snapshotAgeWindow = false} = {}) {
+  const ageWindow = snapshotAgeWindow ? createSnapshotAgeWindow() : null;
   const range = () => ({min: null, max: null});
   const add = (r, n) => {if (Number.isFinite(n)) {r.min = r.min === null ? n : Math.min(r.min, n); r.max = r.max === null ? n : Math.max(r.max, n);}};
   const result = {snapshots: 0, dropped_samples: 0, samples: [], bands: {small: 0, medium: 0, long: 0},
     participants: range(), food: range(), body_points_per_player: range(), total_body_points: range(),
     snapshot_arrival_gap_ms: range(), draw_snapshot_arrival_age_ms: range(), camera_offset_world: range()};
-  let current = null, arrived = null, sampled = -Infinity;
-  return {
+  let current = null, arrived = null, sampled = -Infinity, diagnosticErrors = 0;
+  const legacy = {
     observe(state, at) {
       if (!state || state.status !== 'running' || !Array.isArray(state.players) || !state.players.length ||
           !Array.isArray(state.food) || !Number.isFinite(at) || at < 0 ||
@@ -36,9 +38,9 @@ export function createSceneMeasurements() {
       add(result.draw_snapshot_arrival_age_ms, at - arrived);
       const x = Number(canvas.dataset.cameraX), y = Number(canvas.dataset.cameraY);
       add(result.camera_offset_world, Math.hypot(x - own.x, y - own.y));
-      if (current.elapsed_ms - sampled < 1000) return;
+      if (current.elapsed_ms - sampled < 1000) return true;
       sampled = current.elapsed_ms;
-      if (result.samples.length >= 310) {result.dropped_samples++; return;}
+      if (result.samples.length >= 310) {result.dropped_samples++; return true;}
       const rect = canvas.getBoundingClientRect(), scale = Number(canvas.dataset.cameraCssScale);
       const band = own.body.length <= 10 ? 'small' : own.body.length <= 30 ? 'medium' : 'long';
       result.bands[band]++;
@@ -52,7 +54,19 @@ export function createSceneMeasurements() {
         visible_heads: scale > 0 ? current.players.filter(p => Math.abs(p.x - x) * scale <= rect.width / 2 && Math.abs(p.y - y) * scale <= rect.height / 2).length : null,
         backing_width: canvas.width, backing_height: canvas.height, backing_pixels: canvas.width * canvas.height,
         css_width: rect.width, css_height: rect.height, band});
+      return true;
     },
-    report: () => structuredClone(result),
+  };
+  return {
+    observe(state, at, source = 0) {
+      const accepted = legacy.observe(state, at);
+      try {ageWindow?.arrival(state, at, source, accepted);} catch {diagnosticErrors++;}
+      return accepted;
+    },
+    draw(canvas, at, user, intent = null, controller = null, clearStart = null) {
+      const eligible = legacy.draw(canvas, at, user, intent, controller);
+      if (eligible) {try {ageWindow?.draw(current.elapsed_ms, arrived, at, clearStart);} catch {diagnosticErrors++;}}
+    },
+    report: () => ({...structuredClone(result), ...(ageWindow ? {snapshot_age_window: {...ageWindow.report(), diagnostic_errors: diagnosticErrors}} : {})}),
   };
 }

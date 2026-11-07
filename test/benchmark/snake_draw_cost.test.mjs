@@ -11,13 +11,15 @@ import {snakeObserverSource} from '../../deployment/benchmark/snake-source.mjs';
 const renderer = stripTypeScriptTypes(readFileSync(new URL('../../assets/js/snake/render.ts', import.meta.url), 'utf8'))
   .replace(/^import .*\n/gm, '').replace(/\bexport /g, '');
 
-async function actualScene({enabled = true, fakeClock = false, mode = 'actual', composed = false, advancingWork = false, throwOldEffect = false, hidden = false, drawCount = 1} = {}) {
+async function actualScene({enabled = true, fakeClock = false, mode = 'actual', composed = false, advancingWork = false, throwOldEffect = false, hidden = false, drawCount = 1, ageWindow = false, ageCrossing = false, advancingTrace = false, throwTrace = false} = {}) {
   const browser = await chromium.launch({headless: true});
   try {
     const page = await browser.newPage({viewport: {width: 1280, height: 1000}, deviceScaleFactor: 1});
     await page.goto('about:blank');
     await page.evaluate(fakeClock => {
-      window.__clockReads = 0;window.__pixelReads = 0;window.__groupWorkMs = 0;
+      window.__clockReads = 0;window.__pixelReads = 0;window.__groupWorkMs = 0;window.__layoutReads = 0;
+      const rect = Element.prototype.getBoundingClientRect;
+      Element.prototype.getBoundingClientRect = function(...args) {window.__layoutReads++;return rect.apply(this,args);};
       if (fakeClock) Object.defineProperty(performance, 'now', {value: () => ++window.__clockReads + window.__groupWorkMs});
       const read = CanvasRenderingContext2D.prototype.getImageData;
       CanvasRenderingContext2D.prototype.getImageData = function(...args) {window.__pixelReads++;return read.apply(this, args);};
@@ -32,9 +34,18 @@ async function actualScene({enabled = true, fakeClock = false, mode = 'actual', 
       installSnakeObserver(`);
     if (throwOldEffect) observer = observer.replace('visible.complete(this.canvas,drawn,completedAt);', 'throw new Error("controlled_old_effect");');
     await page.evaluate(observer);
-    if (composed) await page.evaluate(localSceneObserverSource());
+    if (composed) {
+      let local = localSceneObserverSource({snapshotAgeWindow: ageWindow});
+      if (advancingTrace || throwTrace) local = local.replace('\ninstallLocalSceneObserver(', `
+        const originalAgeFactory=createSnapshotAgeWindow;
+        createSnapshotAgeWindow=function(){const meter=originalAgeFactory(),draw=meter.draw;meter.draw=function(...args){
+          ${throwTrace ? 'throw new Error("controlled_diagnostic_error");' : 'const result=draw(...args);window.__groupWorkMs+=50;return result;'}
+        };return meter;};
+        installLocalSceneObserver(`);
+      await page.evaluate(local);
+    }
     await page.evaluate(`${renderer}\nwindow.__draw = draw;`);
-    const result = await page.evaluate(({mode,hidden,drawCount}) => {
+    const result = await page.evaluate(({mode,hidden,drawCount,ageCrossing}) => {
       document.body.style.margin = '0';
       document.body.innerHTML = '<div id="authoritative-game"><canvas id="game-canvas" data-viewport="immersive" data-camera-span="520" style="width:1280px;height:1000px"></canvas></div>';
       document.querySelector('#authoritative-game').dataset.userId = '1';
@@ -50,6 +61,7 @@ async function actualScene({enabled = true, fakeClock = false, mode = 'actual', 
       const latest = {...actual, food: [], players: actual.players.map(p => ({...p, body: p.body.slice(0, 2)}))};
       const socket = new WebSocket('https://example.test/game/websocket');
       socket.dispatchEvent(new MessageEvent('message', {data: JSON.stringify(['1', null, 'game:local', 'state', latest])}));
+      if(ageCrossing)window.__groupWorkMs+=230;
       if(hidden)Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});
       let canvas = document.querySelector('canvas'), drawn = false, error = null;
       try {
@@ -71,8 +83,8 @@ async function actualScene({enabled = true, fakeClock = false, mode = 'actual', 
       const pixel = Array.from(canvas.getContext('2d').getImageData(canvas.width / 2, canvas.height / 2, 1, 1).data);
       const report = window.__snakeProbe.report();
       window.__snakeProbe.stop();
-      return {drawn, pixel, report, error, clockReads: window.__clockReads, pixelReads: window.__pixelReads, local: window.__localScenes?.report()};
-    }, {mode,hidden,drawCount});
+      return {drawn, pixel, report, error, clockReads: window.__clockReads, pixelReads: window.__pixelReads, layoutReads: window.__layoutReads, local: window.__localScenes?.report()};
+    }, {mode,hidden,drawCount,ageCrossing});
     return result;
   } finally {
     await browser.close();
@@ -227,4 +239,45 @@ test('invalid intrinsic dimensions cannot stage an object or invoke its coercion
   const context={canvas};meter.begin(canvas);meter.ownLabel(context);meter.complete(canvas,1,true);
   assert.doesNotThrow(()=>meter.report());
   assert.equal(meter.report().unpaired.cost.count,1);
+});
+
+
+test('age-window opt-in preserves complete composed legacy reports, clock, layout and pixel reads', async () => {
+  const config={enabled:false,fakeClock:true,composed:true,mode:'mixed',ageCrossing:true};
+  const off=await actualScene(config),on=await actualScene({...config,ageWindow:true});
+  const {snapshot_age_window,...scenes}=on.local.scenes;
+  assert.equal(snapshot_age_window.crossing_total,2);
+  assert.equal(snapshot_age_window.records.length,2);
+  assert.equal(snapshot_age_window.next_observation_missing,true);
+  assert.equal(snapshot_age_window.next_draw_missing,true);
+  const cross=snapshot_age_window.records.find(r=>r[0]===3);
+  assert.equal(snapshot_age_window.crossing_split_ms.age,cross[8]-cross[6]);
+  assert.equal(snapshot_age_window.crossing_split_ms.age,
+    snapshot_age_window.crossing_split_ms.before_clear+snapshot_age_window.crossing_split_ms.clear_to_completion);
+  assert.deepEqual(on.report,off.report);
+  assert.deepEqual({...on.local,scenes},off.local);
+  for(const field of ['clockReads','pixelReads','layoutReads','pixel'])assert.deepEqual(on[field],off[field]);
+  assert.equal(on.report.draw_workload_costs,undefined,'standard-cost source keeps optional v6 cost probe off');
+});
+
+test('advancing trace work occurs after all legacy primary/secondary draw and scene effects', async () => {
+  const config={enabled:false,fakeClock:true,composed:true,ageCrossing:true};
+  const off=await actualScene(config),on=await actualScene({...config,ageWindow:true,advancingTrace:true});
+  const {snapshot_age_window,...scenes}=on.local.scenes;
+  assert.equal(snapshot_age_window.crossing_total,1);
+  assert.deepEqual(on.report,off.report);
+  assert.deepEqual({...on.local,scenes},off.local);
+  assert.equal(on.clockReads,off.clockReads);
+});
+
+test('diagnostic error is explicit and cannot replace already-completed legacy draw results', async () => {
+  const config={enabled:false,fakeClock:true,composed:true,ageCrossing:true};
+  const off=await actualScene(config),on=await actualScene({...config,ageWindow:true,throwTrace:true});
+  const {snapshot_age_window,...scenes}=on.local.scenes;
+  assert.equal(on.error,null); assert.equal(snapshot_age_window.diagnostic_errors,1);
+  assert.deepEqual(on.report,off.report); assert.deepEqual({...on.local,scenes},off.local);
+  const oldThrow=await actualScene({...config,ageWindow:true,throwOldEffect:true});
+  assert.equal(oldThrow.error,'controlled_old_effect');
+  assert.equal(oldThrow.local.histograms.draw_cpu.count,0);
+  assert.equal(oldThrow.local.scenes.snapshot_age_window.crossing_total,0);
 });
