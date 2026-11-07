@@ -28,8 +28,8 @@ defmodule Juegamuchachon.Catalog do
       do: %Game{
         slug: "serpientes-preview",
         title: "Culebreo",
-        category: "Candidata 0.5.0",
-        game_release: "0.5.0"
+        category: "Candidata 0.5.1",
+        game_release: "0.5.1"
       }
   end
 

@@ -17,14 +17,14 @@ export function mountPractice(root: HTMLElement) {
   const canvas = find<HTMLCanvasElement>('#practice-canvas')
   const startButton = find<HTMLButtonElement>('#practice-start')
   const resetButton = find<HTMLButtonElement>('#practice-reset'), exitButton = find<HTMLButtonElement>('#practice-exit')
-  let profile: {duration_ms: number, rules_version: string}
+  let profile: {duration_ms: number, rules_version: string, game_release: string}
   try {profile = JSON.parse(root.dataset.profile || '')} catch {diagnostics.observe('missing_mount'); return () => diagnostics.dispose()}
   const settings = find('#snake-control-settings')
   if (!status || !stateText || !time || !canvas || !startButton || !resetButton || !exitButton || !settings || !root.dataset.workerSrc || !profile || typeof profile !== 'object') {
     diagnostics.observe('missing_mount'); return () => diagnostics.dispose()
   }
   const settingsCleanup = mountSettings(settings)
-  const hud = createPerformanceHud(root.querySelector('#snake-performance') || null, undefined, () => performance.now(), root.dataset.gameRelease === '0.5.0')
+  const hud = createPerformanceHud(root.querySelector('#snake-performance') || null, undefined, () => performance.now(), ['0.5.0', '0.5.1'].includes(root.dataset.gameRelease || ''))
   const score = root.querySelector<HTMLElement>('#snake-score')
   const impulso = root.querySelector<HTMLElement>('#snake-impulso')
   const encounter = root.querySelector<HTMLElement>('#snake-encounter')
@@ -81,7 +81,7 @@ export function mountPractice(root: HTMLElement) {
     let drawn = false
     if (current && previous) {
       try {
-        drawn = draw(canvas, interpolate(previous, current, (now - received) / 100), '1', names)
+        drawn = draw(canvas, interpolate(previous, current, (now - received) / 100, profile.game_release), '1', names)
         if (drawn) diagnostics.observe('first_draw')
       } catch {fail('render_failed'); return}
       steering?.step((now - last) / 1000)

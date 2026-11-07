@@ -53,7 +53,7 @@ defmodule JuegamuchachonWeb.SnakeSteeringJourneyTest do
     body = get(owner, "/admin/salas/configuracion?game=snake-primitive") |> html_response(200)
     assert body =~ "snake-configured-feedback-rules-v1"
     assert body =~ "giro según tamaño"
-    assert body =~ "Candidata 0.5.0"
+    assert body =~ "Candidata 0.5.1"
     assert body =~ "future-room-settings"
   end
 

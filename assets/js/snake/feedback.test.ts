@@ -9,6 +9,8 @@ import {createPerformanceHud} from './performance.ts'
 const profile = {...coiling, game_release:'0.5.0', rules_version:'snake-configured-feedback-rules-v1', feedback_version:'encounter-v1'}
 test('feedback profile preserves saved coiling and requires the exact immutable new feedback identity',()=>{
  assert.ok(validProfile(profile))
+ assert.ok(validProfile({...profile,game_release:'0.5.1'}))
+ assert.equal(validProfile({...profile,game_release:'0.5.2'}),false)
  assert.ok(validProfile(coiling))
  for(const key of ['game_release','rules_version','feedback_version','camera','movement_version','boost_quantum_ms'])assert.equal(validProfile({...profile,[key]:null}),false)
 })

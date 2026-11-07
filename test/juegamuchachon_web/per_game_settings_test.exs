@@ -53,7 +53,7 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
     assert {fresh.entry_minor, fresh.fee_basis_points, fresh.max_players, fresh.duration_seconds} ==
              {20_000, 2000, 6, 60}
 
-    assert fresh.game_release == "0.5.0"
+    assert fresh.game_release == "0.5.1"
     assert {:ok, c} = Juegamuchachon.Games.Contracts.freeze(fresh)
     assert c["duration_ms"] == 60_000
     assert c["payout_version"] == "snake-adaptive-v1"
@@ -120,7 +120,7 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
     assert {:ok, next} = Rooms.open_game_room("snake-primitive")
 
     assert {next.game_release, next.entry_minor, next.fee_basis_points, next.duration_seconds} ==
-             {"0.5.0", 20_000, 2000, 60}
+             {"0.5.1", 20_000, 2000, 60}
 
     before_modes = Rooms.GameSettings.get("snake-primitive")
 
@@ -183,7 +183,7 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
              ])
 
     assert {:ok, reopened} = Rooms.open_game_room("snake-primitive")
-    assert {reopened.game_release, reopened.entry_minor} == {"0.5.0", 20_000}
+    assert {reopened.game_release, reopened.entry_minor} == {"0.5.1", 20_000}
   end
 
   test "infeasible whole fees durations unknown games and forged fields are rejected before offers",

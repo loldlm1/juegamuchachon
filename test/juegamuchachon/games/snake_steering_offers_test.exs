@@ -60,12 +60,12 @@ defmodule Juegamuchachon.Games.SnakeSteeringOffersTest do
     assert {:ok, row} = Rooms.open_game_room("snake-primitive")
 
     assert {row.game_release, row.rules_version} ==
-             {"0.5.0", "snake-configured-feedback-rules-v1"}
+             {"0.5.1", "snake-configured-feedback-rules-v1"}
 
     assert {:ok, profile} = Practice.snake_profile()
-    assert profile["game_release"] == "0.5.0"
+    assert profile["game_release"] == "0.5.1"
     assert profile["rules_version"] == row.rules_version
-    assert Catalog.snake_preview().game_release == "0.5.0"
+    assert Catalog.snake_preview().game_release == "0.5.1"
     assert {:ok, old} = SnakeConfiguredProfile.quote()
     assert old.game_release == "0.1.0"
     assert GameSettings.rules("snake-primitive") == ["snake-configured-feedback-rules-v1"]

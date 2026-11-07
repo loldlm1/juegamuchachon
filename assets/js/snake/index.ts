@@ -28,7 +28,7 @@ export function mountSnake(root: Root, Socket: any) {
   const name = (id: number) => names[id] || 'Jugador'
   const socket = new Socket('/game', {params: {_csrf_token: csrf}, reconnectAfterMs: (tries: number) => Math.min(tries * 1000, 5000)})
   const channel = socket.channel(`game:${matchId}`, () => diagnostics.joinParams())
-  const hud = createPerformanceHud(root.querySelector('#snake-performance') || null, socket, () => performance.now(), root.dataset.gameRelease === '0.5.0')
+  const hud = createPerformanceHud(root.querySelector('#snake-performance') || null, socket, () => performance.now(), ['0.5.0', '0.5.1'].includes(root.dataset.gameRelease || ''))
   const score = root.querySelector<HTMLElement>('#snake-score')
   const impulso = root.querySelector<HTMLElement>('#snake-impulso')
   const encounter = root.querySelector<HTMLElement>('#snake-encounter')
@@ -82,7 +82,7 @@ export function mountSnake(root: Root, Socket: any) {
     let drawn = false
     if (current && previous) {
       try {
-        drawn = draw(canvas!, interpolate(previous, current, (now - receivedAt) / 100), userId!, names)
+        drawn = draw(canvas!, interpolate(previous, current, (now - receivedAt) / 100, root.dataset.gameRelease), userId!, names)
         if (drawn) diagnostics.observe('first_draw')
       } catch {diagnostics.observe('render_failed')}
       if (active) {steering.step((now - lastFrame) / 1000); transport.flush(performance.now())}

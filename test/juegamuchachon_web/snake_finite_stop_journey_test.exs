@@ -81,7 +81,7 @@ defmodule JuegamuchachonWeb.SnakeFiniteStopJourneyTest do
       subscribe_and_join(socket, GameChannel, "game:" <> match.id)
 
     assert match.contract["game_release"] ==
-             if(context[:legacy_profile], do: "0.2.0", else: "0.5.0")
+             if(context[:legacy_profile], do: "0.2.0", else: "0.5.1")
 
     %{match: match, first: first, channel: channel, players: players}
   end

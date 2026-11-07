@@ -70,7 +70,7 @@ defmodule JuegamuchachonWeb.SnakeFeedbackJourneyTest do
 
     assert own(public, first)["last_loss"] == 40
     assert finance([first, second]) == before
-    assert match.contract["game_release"] == "0.5.0"
+    assert match.contract["game_release"] == "0.5.1"
     assert match.contract["feedback_version"] == "encounter-v1"
 
     for {path, root} <- [

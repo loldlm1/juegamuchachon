@@ -3,13 +3,13 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {createPractice,advance,input,snapshot} from './practice_engine.ts'
 
-test('0.5.0 practice matches exact resources, raw turns to 1e-12 and geometry to one wire quantum',t=>{
+for (const release of ['0.5.0','0.5.1']) test(`${release} practice matches exact resources, raw turns to 1e-12 and geometry to one wire quantum`,t=>{
   let maximumRawDifference=0,maximumWireDifference=0
   const data=JSON.parse(readFileSync(new URL('../../../test/support/snake_feedback_practice_parity.json',import.meta.url),'utf8'))
   assert.equal(data.profile.game_release,'0.5.0')
   assert.equal(data.cases.length,7)
   for(const scenario of data.cases) {
-    const s=createPractice(data.profile)
+    const s=createPractice({...data.profile,game_release:release})
     s.tick=scenario.tick;s.elapsed_ms=scenario.tick*50;s.food=scenario.food
     for(const [id,patch] of Object.entries(scenario.patches))Object.assign(s.players[Number(id)-1],patch)
     for(const command of scenario.inputs) {

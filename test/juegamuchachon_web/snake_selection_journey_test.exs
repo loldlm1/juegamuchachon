@@ -30,7 +30,7 @@ defmodule JuegamuchachonWeb.SnakeSelectionJourneyTest do
     :ok
   end
 
-  for {profile, release, expected_cost} <- [{:original, "0.2.0", 4}, {:selected, "0.5.0", 2}],
+  for {profile, release, expected_cost} <- [{:original, "0.2.0", 4}, {:selected, "0.5.1", 2}],
       tactic <- [:chase, :escape] do
     @profile profile
     @release release
@@ -156,7 +156,7 @@ defmodule JuegamuchachonWeb.SnakeSelectionJourneyTest do
     end
   end
 
-  for {profile, release} <- [{:original, "0.2.0"}, {:selected, "0.5.0"}] do
+  for {profile, release} <- [{:original, "0.2.0"}, {:selected, "0.5.1"}] do
     @error_profile profile
     @error_release release
     test "#{profile} actual sequence and finite-ending Channel rejections retain financial authority",

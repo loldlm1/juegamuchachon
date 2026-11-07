@@ -1,6 +1,6 @@
 {
   "schema": "jm-spec97-issue107-observations-v1",
-  "phase": "one-fresh-read authorization repair and durable finite-stop response repair verified locally; all prior required quality failures retained; full post-fix matrix not yet run; no107acceptance",
+  "phase": "post-fix7e N12/regional/resource completed with required failures retained; evidence-selected compatible camera0.5.1 patch functional verification in progress; no107acceptance",
   "frozen_budget": "issue-107-resource-budget.json",
   "frozen_limits_sha256": "0d1f418ed9c2635c7a6bb1611fd444454a0d0e51aebcbfb37bbf27471f853c18",
   "shared_diagnostic_helper_delta": {
@@ -1616,5 +1616,2168 @@
       }
     },
     "quality_comparison": "required full post-fix profiles not yet run; no gate waiver or historical reply reclassification"
+  },
+  "post_fix_quality": [
+    {
+      "profile": "candidate-postfix-n12-01",
+      "source": "7e602d6f4ba726b11e243be434157149504a4e3b",
+      "report_sha256": "a1f5fe91620270a0ec23424585e852000408c7d93b017462615c79df18398b69",
+      "report_bytes": 791368,
+      "wall_s": 307.998,
+      "saved_duration_ms": 300000,
+      "collection_ok": true,
+      "metric_comparison": {
+        "profile": "n12",
+        "source_report_sha256": "a1f5fe91620270a0ec23424585e852000408c7d93b017462615c79df18398b69",
+        "collection_ok": true,
+        "metric_rows": {
+          "canvas_cpu": {
+            "actual": [
+              2.0247274362157106,
+              10
+            ],
+            "ceiling": [
+              6.386,
+              20
+            ],
+            "pass": true
+          },
+          "draw_interval": {
+            "actual": [
+              33.62186375899277,
+              100
+            ],
+            "ceiling": [
+              97.018,
+              500
+            ],
+            "pass": true
+          },
+          "event_to_send": {
+            "actual": [
+              8.03741554054589,
+              50
+            ],
+            "ceiling": [
+              43.828,
+              null
+            ],
+            "pass": true
+          },
+          "ack_rtt": {
+            "actual": [
+              55.17039627043448,
+              200
+            ],
+            "ceiling": [
+              441.79,
+              1000
+            ],
+            "pass": true
+          },
+          "control_to_ack": {
+            "actual": [
+              63.16613175680647,
+              200
+            ],
+            "ceiling": [
+              471.228,
+              1000
+            ],
+            "pass": true
+          },
+          "heartbeat_rtt": {
+            "actual": [
+              41.17681159416511,
+              200
+            ],
+            "ceiling": [
+              110.559,
+              500
+            ],
+            "pass": true
+          },
+          "arrival_to_draw_age": {
+            "actual": [
+              292.2999999988824,
+              null
+            ],
+            "ceiling": [
+              743,
+              null
+            ],
+            "pass": true
+          },
+          "camera_offset": {
+            "actual": [
+              22.500801274621324,
+              null
+            ],
+            "ceiling": [
+              82,
+              null
+            ],
+            "pass": true
+          },
+          "full_update": {
+            "actual": [
+              10.404122803257609,
+              50.0
+            ],
+            "ceiling": [
+              92.321,
+              200
+            ],
+            "pass": true
+          },
+          "step": {
+            "actual": [
+              2.13631412041997,
+              20.0
+            ],
+            "ceiling": [
+              6.804,
+              50
+            ],
+            "pass": true
+          },
+          "channel_handler": {
+            "actual": [
+              35.8729278983737,
+              100.0
+            ],
+            "ceiling": [
+              109.441,
+              200
+            ],
+            "pass": true
+          },
+          "channel_queue": {
+            "actual": [
+              6.597658267606617,
+              50.0
+            ],
+            "ceiling": [
+              257.641,
+              1000
+            ],
+            "pass": true
+          },
+          "vm_memory": {
+            "actual": [
+              190347048,
+              null
+            ],
+            "ceiling": [
+              247813360,
+              null
+            ],
+            "pass": true
+          },
+          "qualified_visible_boost": {
+            "actual": [
+              9,
+              519.5777777779019,
+              993.8000000007451
+            ],
+            "ceiling": [
+              "at least2",
+              808.45,
+              884
+            ],
+            "pass": false
+          },
+          "overruns": {
+            "actual": [
+              108,
+              4667
+            ],
+            "pass": true
+          },
+          "skips": {
+            "actual": [
+              0,
+              28670
+            ],
+            "pass": true
+          },
+          "errors": {
+            "pass": true,
+            "raw_failed_requests": 9,
+            "unexpected": {
+              "page_errors": 0,
+              "console_errors": 0,
+              "failed_requests": 0,
+              "http_errors": 0
+            }
+          },
+          "practice_cpu": {
+            "actual": [
+              0.3780460096403715,
+              1
+            ],
+            "ceiling": [
+              0.607,
+              2
+            ],
+            "pass": true
+          },
+          "practice_interval": {
+            "actual": [
+              17.106363636363213,
+              50
+            ],
+            "ceiling": [
+              23.238,
+              50
+            ],
+            "pass": true
+          },
+          "practice_age": {
+            "actual": 103.40000000037253,
+            "ceiling": 132,
+            "pass": true
+          },
+          "practice_isolation": {
+            "pass": true
+          },
+          "final_input_accounting": {
+            "pass": true,
+            "clients": [
+              {
+                "sent": 1287,
+                "acked": 1287,
+                "late_acked": 0,
+                "rejected": 0,
+                "timeouts": 0,
+                "interrupted": 0,
+                "pending": 0,
+                "unresolved": 0
+              },
+              {
+                "sent": 1465,
+                "acked": 1464,
+                "late_acked": 0,
+                "rejected": 0,
+                "timeouts": 0,
+                "interrupted": 1,
+                "pending": 0,
+                "unresolved": 0
+              },
+              {
+                "sent": 1470,
+                "acked": 1469,
+                "late_acked": 0,
+                "rejected": 0,
+                "timeouts": 0,
+                "interrupted": 1,
+                "pending": 0,
+                "unresolved": 0
+              },
+              {
+                "sent": 1465,
+                "acked": 1464,
+                "late_acked": 0,
+                "rejected": 0,
+                "timeouts": 0,
+                "interrupted": 1,
+                "pending": 0,
+                "unresolved": 0
+              },
+              {
+                "sent": 1465,
+                "acked": 1464,
+                "late_acked": 0,
+                "rejected": 1,
+                "timeouts": 0,
+                "interrupted": 0,
+                "pending": 0,
+                "unresolved": 0
+              },
+              {
+                "sent": 1465,
+                "acked": 1464,
+                "late_acked": 0,
+                "rejected": 0,
+                "timeouts": 0,
+                "interrupted": 1,
+                "pending": 0,
+                "unresolved": 0
+              },
+              {
+                "sent": 1467,
+                "acked": 1466,
+                "late_acked": 0,
+                "rejected": 1,
+                "timeouts": 0,
+                "interrupted": 0,
+                "pending": 0,
+                "unresolved": 0
+              },
+              {
+                "sent": 1464,
+                "acked": 1463,
+                "late_acked": 0,
+                "rejected": 1,
+                "timeouts": 0,
+                "interrupted": 0,
+                "pending": 0,
+                "unresolved": 0
+              },
+              {
+                "sent": 1462,
+                "acked": 1461,
+                "late_acked": 0,
+                "rejected": 0,
+                "timeouts": 0,
+                "interrupted": 1,
+                "pending": 0,
+                "unresolved": 0
+              },
+              {
+                "sent": 1468,
+                "acked": 1467,
+                "late_acked": 0,
+                "rejected": 1,
+                "timeouts": 0,
+                "interrupted": 0,
+                "pending": 0,
+                "unresolved": 0
+              },
+              {
+                "sent": 1467,
+                "acked": 1466,
+                "late_acked": 0,
+                "rejected": 0,
+                "timeouts": 0,
+                "interrupted": 1,
+                "pending": 0,
+                "unresolved": 0
+              },
+              {
+                "sent": 1467,
+                "acked": 1466,
+                "late_acked": 0,
+                "rejected": 0,
+                "timeouts": 0,
+                "interrupted": 1,
+                "pending": 0,
+                "unresolved": 0
+              }
+            ]
+          },
+          "rejection_attribution": {
+            "pass": true,
+            "clients": [
+              {
+                "limit": 16,
+                "terminal_pending_limit": 4,
+                "terminal_pending_lifetime_ms": 5000,
+                "first_terminal_at_ms": 299744.30000000075,
+                "dropped": 0,
+                "reasons": {
+                  "finished": 0,
+                  "sequence": 0,
+                  "invalid_input": 0,
+                  "rate_limited": 0,
+                  "unauthorized": 0,
+                  "unavailable": 0,
+                  "other": 0
+                },
+                "events": []
+              },
+              {
+                "limit": 16,
+                "terminal_pending_limit": 4,
+                "terminal_pending_lifetime_ms": 5000,
+                "first_terminal_at_ms": 297051,
+                "dropped": 0,
+                "reasons": {
+                  "finished": 0,
+                  "sequence": 0,
+                  "invalid_input": 0,
+                  "rate_limited": 0,
+                  "unauthorized": 0,
+                  "unavailable": 0,
+                  "other": 0
+                },
+                "events": []
+              },
+              {
+                "limit": 16,
+                "terminal_pending_limit": 4,
+                "terminal_pending_lifetime_ms": 5000,
+                "first_terminal_at_ms": 297042.19999999925,
+                "dropped": 0,
+                "reasons": {
+                  "finished": 0,
+                  "sequence": 0,
+                  "invalid_input": 0,
+                  "rate_limited": 0,
+                  "unauthorized": 0,
+                  "unavailable": 0,
+                  "other": 0
+                },
+                "events": []
+              },
+              {
+                "limit": 16,
+                "terminal_pending_limit": 4,
+                "terminal_pending_lifetime_ms": 5000,
+                "first_terminal_at_ms": 297110.4000000004,
+                "dropped": 0,
+                "reasons": {
+                  "finished": 0,
+                  "sequence": 0,
+                  "invalid_input": 0,
+                  "rate_limited": 0,
+                  "unauthorized": 0,
+                  "unavailable": 0,
+                  "other": 0
+                },
+                "events": []
+              },
+              {
+                "limit": 16,
+                "terminal_pending_limit": 4,
+                "terminal_pending_lifetime_ms": 5000,
+                "first_terminal_at_ms": 297116,
+                "dropped": 0,
+                "reasons": {
+                  "finished": 1,
+                  "sequence": 0,
+                  "invalid_input": 0,
+                  "rate_limited": 0,
+                  "unauthorized": 0,
+                  "unavailable": 0,
+                  "other": 0
+                },
+                "events": [
+                  {
+                    "reason": "finished",
+                    "sequence": 1465,
+                    "sent_at_ms": 296865,
+                    "reply_at_ms": 297090.0999999996,
+                    "latest_public_status": "running",
+                    "after_terminal": false
+                  }
+                ]
+              },
+              {
+                "limit": 16,
+                "terminal_pending_limit": 4,
+                "terminal_pending_lifetime_ms": 5000,
+                "first_terminal_at_ms": 297227.5999999996,
+                "dropped": 0,
+                "reasons": {
+                  "finished": 0,
+                  "sequence": 0,
+                  "invalid_input": 0,
+                  "rate_limited": 0,
+                  "unauthorized": 0,
+                  "unavailable": 0,
+                  "other": 0
+                },
+                "events": []
+              },
+              {
+                "limit": 16,
+                "terminal_pending_limit": 4,
+                "terminal_pending_lifetime_ms": 5000,
+                "first_terminal_at_ms": 297219.30000000075,
+                "dropped": 0,
+                "reasons": {
+                  "finished": 1,
+                  "sequence": 0,
+                  "invalid_input": 0,
+                  "rate_limited": 0,
+                  "unauthorized": 0,
+                  "unavailable": 0,
+                  "other": 0
+                },
+                "events": [
+                  {
+                    "reason": "finished",
+                    "sequence": 1467,
+                    "sent_at_ms": 296928.9000000004,
+                    "reply_at_ms": 297154.7000000011,
+                    "latest_public_status": "running",
+                    "after_terminal": false
+                  }
+                ]
+              },
+              {
+                "limit": 16,
+                "terminal_pending_limit": 4,
+                "terminal_pending_lifetime_ms": 5000,
+                "first_terminal_at_ms": 297196.5999999996,
+                "dropped": 0,
+                "reasons": {
+                  "finished": 1,
+                  "sequence": 0,
+                  "invalid_input": 0,
+                  "rate_limited": 0,
+                  "unauthorized": 0,
+                  "unavailable": 0,
+                  "other": 0
+                },
+                "events": [
+                  {
+                    "reason": "finished",
+                    "sequence": 1464,
+                    "sent_at_ms": 296868.4000000004,
+                    "reply_at_ms": 297132.2999999989,
+                    "latest_public_status": "running",
+                    "after_terminal": false
+                  }
+                ]
+              },
+              {
+                "limit": 16,
+                "terminal_pending_limit": 4,
+                "terminal_pending_lifetime_ms": 5000,
+                "first_terminal_at_ms": 297143,
+                "dropped": 0,
+                "reasons": {
+                  "finished": 0,
+                  "sequence": 0,
+                  "invalid_input": 0,
+                  "rate_limited": 0,
+                  "unauthorized": 0,
+                  "unavailable": 0,
+                  "other": 0
+                },
+                "events": []
+              },
+              {
+                "limit": 16,
+                "terminal_pending_limit": 4,
+                "terminal_pending_lifetime_ms": 5000,
+                "first_terminal_at_ms": 297204.4000000004,
+                "dropped": 0,
+                "reasons": {
+                  "finished": 1,
+                  "sequence": 0,
+                  "invalid_input": 0,
+                  "rate_limited": 0,
+                  "unauthorized": 0,
+                  "unavailable": 0,
+                  "other": 0
+                },
+                "events": [
+                  {
+                    "reason": "finished",
+                    "sequence": 1468,
+                    "sent_at_ms": 296898.30000000075,
+                    "reply_at_ms": 297125.4000000004,
+                    "latest_public_status": "running",
+                    "after_terminal": false
+                  }
+                ]
+              },
+              {
+                "limit": 16,
+                "terminal_pending_limit": 4,
+                "terminal_pending_lifetime_ms": 5000,
+                "first_terminal_at_ms": 297302.5999999996,
+                "dropped": 0,
+                "reasons": {
+                  "finished": 0,
+                  "sequence": 0,
+                  "invalid_input": 0,
+                  "rate_limited": 0,
+                  "unauthorized": 0,
+                  "unavailable": 0,
+                  "other": 0
+                },
+                "events": []
+              },
+              {
+                "limit": 16,
+                "terminal_pending_limit": 4,
+                "terminal_pending_lifetime_ms": 5000,
+                "first_terminal_at_ms": 297226.80000000075,
+                "dropped": 0,
+                "reasons": {
+                  "finished": 0,
+                  "sequence": 0,
+                  "invalid_input": 0,
+                  "rate_limited": 0,
+                  "unauthorized": 0,
+                  "unavailable": 0,
+                  "other": 0
+                },
+                "events": []
+              }
+            ],
+            "policy": "Only explicit correlated server-finished replies are classified as finite ending; all other reasons/missing/dropped evidence require investigation. No retrospective historical classification."
+          }
+        },
+        "failed_rows": [
+          "qualified_visible_boost"
+        ],
+        "limits": "Numerical rows only; no automatic whole-ticket acceptance. Keep sample/controlled-scope/comparability and retained unexplained rejection review separate."
+      },
+      "acceptance": "FAIL: required gates retained; no sample filtering, headroom or waiver",
+      "scene_coverage": [
+        {
+          "bands": {
+            "small": 11,
+            "medium": 271,
+            "long": 0
+          },
+          "food": {
+            "min": 233,
+            "max": 304
+          },
+          "body_points_per_player": {
+            "min": 8,
+            "max": 32
+          },
+          "total_body_points": {
+            "min": 136,
+            "max": 231
+          },
+          "arrival_age": {
+            "min": 2.799999998882413,
+            "max": 292.2999999988824
+          },
+          "camera": {
+            "min": 0,
+            "max": 22.500801274621324
+          },
+          "long48_samples": 0,
+          "upper119_samples": 0,
+          "max_own_points": 21,
+          "max_own_arc": 88.0005368854742,
+          "sparse": 113,
+          "crowded": 59
+        }
+      ],
+      "finances": {
+        "gross_minor": 120000,
+        "house_minor": 18000,
+        "pool_minor": 102000,
+        "commits": 12,
+        "settlements": 12,
+        "pot_minor": 0,
+        "reserved_minor": 0,
+        "incoming_minor": 0,
+        "players": [
+          {
+            "prize_minor": 9500,
+            "net_minor": -500,
+            "available_minor": 9500
+          },
+          {
+            "prize_minor": 11500,
+            "net_minor": 1500,
+            "available_minor": 11500
+          },
+          {
+            "prize_minor": 10300,
+            "net_minor": 300,
+            "available_minor": 10300
+          },
+          {
+            "prize_minor": 3100,
+            "net_minor": -6900,
+            "available_minor": 3100
+          },
+          {
+            "prize_minor": 12700,
+            "net_minor": 2700,
+            "available_minor": 12700
+          },
+          {
+            "prize_minor": 3100,
+            "net_minor": -6900,
+            "available_minor": 3100
+          },
+          {
+            "prize_minor": 6267,
+            "net_minor": -3733,
+            "available_minor": 6267
+          },
+          {
+            "prize_minor": 6267,
+            "net_minor": -3733,
+            "available_minor": 6267
+          },
+          {
+            "prize_minor": 12700,
+            "net_minor": 2700,
+            "available_minor": 12700
+          },
+          {
+            "prize_minor": 8800,
+            "net_minor": -1200,
+            "available_minor": 8800
+          },
+          {
+            "prize_minor": 6266,
+            "net_minor": -3734,
+            "available_minor": 6266
+          },
+          {
+            "prize_minor": 11500,
+            "net_minor": 1500,
+            "available_minor": 11500
+          }
+        ],
+        "outcome": {
+          "elapsed_ms": 300000,
+          "players": [
+            {
+              "score": 8,
+              "rank": 1
+            },
+            {
+              "score": 8,
+              "rank": 1
+            },
+            {
+              "score": 7,
+              "rank": 3
+            },
+            {
+              "score": 7,
+              "rank": 3
+            },
+            {
+              "score": 5,
+              "rank": 5
+            },
+            {
+              "score": 4,
+              "rank": 6
+            },
+            {
+              "score": 3,
+              "rank": 7
+            },
+            {
+              "score": 2,
+              "rank": 8
+            },
+            {
+              "score": 2,
+              "rank": 8
+            },
+            {
+              "score": 2,
+              "rank": 8
+            },
+            {
+              "score": 1,
+              "rank": 11
+            },
+            {
+              "score": 1,
+              "rank": 11
+            }
+          ]
+        }
+      },
+      "browser_unexpected": {
+        "page_errors": 0,
+        "console_errors": 0,
+        "failed_requests": 0,
+        "http_errors": 0
+      },
+      "cleanup": {
+        "removed_actors": 12,
+        "server_stopped": true
+      },
+      "visible_stage_findings": {
+        "strict_samples": 9,
+        "strict_mean_ms": 519.5777777777778,
+        "strict_max_ms": 993.8,
+        "also_over_max_ms": 979.7,
+        "actual_classified_halo_to_strict_wait_ms": [
+          763.9,
+          630.4
+        ],
+        "limit": "classified stroke is not earlier pixel proof; no credit/food or historical1823ms attribution"
+      }
+    },
+    {
+      "profile": "candidate-postfix-regional-01",
+      "source": "7e602d6f4ba726b11e243be434157149504a4e3b",
+      "report_sha256": "3def480f5b5bbed7693771111951c5ae3322701545c1c61e988f0d9975278225",
+      "report_bytes": 617621,
+      "wall_s": 302.207,
+      "saved_duration_ms": 300000,
+      "collection_ok": true,
+      "metric_comparison": {
+        "profile": "regional",
+        "source_report_sha256": "3def480f5b5bbed7693771111951c5ae3322701545c1c61e988f0d9975278225",
+        "collection_ok": true,
+        "metric_rows": {
+          "canvas_cpu": {
+            "actual": [
+              0.7622069316946073,
+              5
+            ],
+            "ceiling": [
+              1.186,
+              5
+            ],
+            "pass": true
+          },
+          "draw_interval": {
+            "actual": [
+              38.17574869376851,
+              100
+            ],
+            "ceiling": [
+              50.926,
+              100
+            ],
+            "pass": true
+          },
+          "event_to_send": {
+            "actual": [
+              3.0240088105878673,
+              10
+            ],
+            "ceiling": [
+              3.262,
+              null
+            ],
+            "pass": true
+          },
+          "ack_rtt": {
+            "actual": [
+              26.237761506273035,
+              100
+            ],
+            "ceiling": [
+              41.105,
+              100
+            ],
+            "pass": true
+          },
+          "control_to_ack": {
+            "actual": [
+              28.42816281631974,
+              100
+            ],
+            "ceiling": [
+              43.995,
+              100
+            ],
+            "pass": true
+          },
+          "heartbeat_rtt": {
+            "actual": [
+              28.26956521735891,
+              100
+            ],
+            "ceiling": [
+              32.895,
+              100
+            ],
+            "pass": true
+          },
+          "arrival_to_draw_age": {
+            "actual": [
+              331.5,
+              null
+            ],
+            "ceiling": [
+              545,
+              null
+            ],
+            "pass": true
+          },
+          "camera_offset": {
+            "actual": [
+              40.49992190115928,
+              null
+            ],
+            "ceiling": [
+              35,
+              null
+            ],
+            "pass": false
+          },
+          "full_update": {
+            "actual": [
+              1.80813849852071,
+              10.0
+            ],
+            "ceiling": [
+              2.137,
+              10
+            ],
+            "pass": true
+          },
+          "step": {
+            "actual": [
+              0.37357422813828806,
+              1.0
+            ],
+            "ceiling": [
+              0.432,
+              1
+            ],
+            "pass": true
+          },
+          "channel_handler": {
+            "actual": [
+              10.343371853757118,
+              50.0
+            ],
+            "ceiling": [
+              23.574,
+              50
+            ],
+            "pass": true
+          },
+          "channel_queue": {
+            "actual": [
+              1.2491401800477677,
+              10.0
+            ],
+            "ceiling": [
+              2.62,
+              20
+            ],
+            "pass": true
+          },
+          "vm_memory": {
+            "actual": [
+              95280136,
+              null
+            ],
+            "ceiling": [
+              106393919,
+              null
+            ],
+            "pass": true
+          },
+          "overruns": {
+            "actual": 1,
+            "ceiling": 1,
+            "pass": true
+          },
+          "skips": {
+            "actual": 0,
+            "ceiling": 0,
+            "pass": true
+          },
+          "errors": {
+            "pass": true,
+            "raw_failed_requests": 10,
+            "unexpected": {
+              "page_errors": 0,
+              "console_errors": 0,
+              "failed_requests": 0,
+              "http_errors": 0
+            }
+          },
+          "final_input_accounting": {
+            "pass": true,
+            "clients": [
+              {
+                "sent": 957,
+                "acked": 956,
+                "late_acked": 0,
+                "rejected": 1,
+                "timeouts": 0,
+                "interrupted": 0,
+                "pending": 0,
+                "unresolved": 0
+              },
+              {
+                "sent": 955,
+                "acked": 955,
+                "late_acked": 0,
+                "rejected": 0,
+                "timeouts": 0,
+                "interrupted": 0,
+                "pending": 0,
+                "unresolved": 0
+              }
+            ]
+          },
+          "rejection_attribution": {
+            "pass": true,
+            "clients": [
+              {
+                "limit": 16,
+                "terminal_pending_limit": 4,
+                "terminal_pending_lifetime_ms": 5000,
+                "first_terminal_at_ms": 299961.19999999925,
+                "dropped": 0,
+                "reasons": {
+                  "finished": 1,
+                  "sequence": 0,
+                  "invalid_input": 0,
+                  "rate_limited": 0,
+                  "unauthorized": 0,
+                  "unavailable": 0,
+                  "other": 0
+                },
+                "events": [
+                  {
+                    "reason": "finished",
+                    "sequence": 957,
+                    "sent_at_ms": 299837.5,
+                    "reply_at_ms": 300058.69999999925,
+                    "latest_public_status": "pending_settlement",
+                    "after_terminal": true
+                  }
+                ]
+              },
+              {
+                "limit": 16,
+                "terminal_pending_limit": 4,
+                "terminal_pending_lifetime_ms": 5000,
+                "first_terminal_at_ms": 299954.5999999996,
+                "dropped": 0,
+                "reasons": {
+                  "finished": 0,
+                  "sequence": 0,
+                  "invalid_input": 0,
+                  "rate_limited": 0,
+                  "unauthorized": 0,
+                  "unavailable": 0,
+                  "other": 0
+                },
+                "events": []
+              }
+            ],
+            "policy": "Only explicit correlated server-finished replies are classified as finite ending; all other reasons/missing/dropped evidence require investigation. No retrospective historical classification."
+          }
+        },
+        "failed_rows": [
+          "camera_offset"
+        ],
+        "limits": "Numerical rows only; no automatic whole-ticket acceptance. Keep sample/controlled-scope/comparability and retained unexplained rejection review separate."
+      },
+      "acceptance": "FAIL: required gates retained; no sample filtering, headroom or waiver",
+      "scene_coverage": [
+        {
+          "bands": {
+            "small": 0,
+            "medium": 32,
+            "long": 251
+          },
+          "food": {
+            "min": 37,
+            "max": 45
+          },
+          "body_points_per_player": {
+            "min": 12,
+            "max": 72
+          },
+          "total_body_points": {
+            "min": 25,
+            "max": 136
+          },
+          "arrival_age": {
+            "min": 1.900000000372529,
+            "max": 331.5
+          },
+          "camera": {
+            "min": 0,
+            "max": 36.30935569879075
+          },
+          "long48_samples": 145,
+          "upper119_samples": 0,
+          "max_own_points": 68,
+          "max_own_arc": 300.0005126450565,
+          "sparse": 264,
+          "crowded": 0
+        },
+        {
+          "bands": {
+            "small": 0,
+            "medium": 43,
+            "long": 240
+          },
+          "food": {
+            "min": 37,
+            "max": 45
+          },
+          "body_points_per_player": {
+            "min": 12,
+            "max": 72
+          },
+          "total_body_points": {
+            "min": 25,
+            "max": 136
+          },
+          "arrival_age": {
+            "min": 2,
+            "max": 311.90000000037253
+          },
+          "camera": {
+            "min": 0,
+            "max": 40.49992190115928
+          },
+          "long48_samples": 176,
+          "upper119_samples": 0,
+          "max_own_points": 72,
+          "max_own_arc": 316.0003383305643,
+          "sparse": 264,
+          "crowded": 0
+        }
+      ],
+      "finances": {
+        "gross_minor": 20000,
+        "house_minor": 3000,
+        "pool_minor": 17000,
+        "commits": 2,
+        "settlements": 2,
+        "pot_minor": 0,
+        "reserved_minor": 0,
+        "incoming_minor": 0,
+        "players": [
+          {
+            "prize_minor": 12000,
+            "net_minor": 2000,
+            "available_minor": 12000
+          },
+          {
+            "prize_minor": 5000,
+            "net_minor": -5000,
+            "available_minor": 5000
+          }
+        ],
+        "outcome": {
+          "elapsed_ms": 300000,
+          "players": [
+            {
+              "score": 47,
+              "rank": 1
+            },
+            {
+              "score": 22,
+              "rank": 2
+            }
+          ]
+        }
+      },
+      "browser_unexpected": {
+        "page_errors": 0,
+        "console_errors": 0,
+        "failed_requests": 0,
+        "http_errors": 0
+      },
+      "cleanup": {
+        "removed_actors": 12,
+        "server_stopped": true
+      },
+      "final_deaths": [
+        1,
+        4
+      ],
+      "correction": "earlier worker1/3 was stale286s checkpoint; actual finalactivity and finalconcurrency both1/4; rawpacket unchanged"
+    },
+    {
+      "profile": "candidate-postfix-resource-01",
+      "source": "7e602d6f4ba726b11e243be434157149504a4e3b",
+      "report_sha256": "de1f502382cc7b0f7e2b943a2db228d78d2a61ca40b90a1ff333abe2d9a0c7ef",
+      "report_bytes": 1039944,
+      "wall_s": 304.193,
+      "saved_duration_ms": 300000,
+      "collection_ok": true,
+      "metric_comparison": {
+        "profile": "resource",
+        "source_report_sha256": "de1f502382cc7b0f7e2b943a2db228d78d2a61ca40b90a1ff333abe2d9a0c7ef",
+        "collection_ok": true,
+        "metric_rows": {
+          "canvas_cpu": {
+            "actual": [
+              0.7575791382055879,
+              5
+            ],
+            "ceiling": [
+              0.55,
+              2
+            ],
+            "pass": false
+          },
+          "draw_interval": {
+            "actual": [
+              41.65570432357048,
+              100
+            ],
+            "ceiling": [
+              30.044,
+              100
+            ],
+            "pass": false
+          },
+          "event_to_send": {
+            "actual": [
+              3.3610738254979386,
+              10
+            ],
+            "ceiling": [
+              3.108,
+              null
+            ],
+            "pass": false
+          },
+          "ack_rtt": {
+            "actual": [
+              26.868287526449112,
+              100
+            ],
+            "ceiling": [
+              23.544,
+              50
+            ],
+            "pass": false
+          },
+          "control_to_ack": {
+            "actual": [
+              30.25145413871371,
+              100
+            ],
+            "ceiling": [
+              26.256,
+              100
+            ],
+            "pass": false
+          },
+          "heartbeat_rtt": {
+            "actual": [
+              29.49999999989202,
+              100
+            ],
+            "ceiling": [
+              22.205,
+              50
+            ],
+            "pass": false
+          },
+          "arrival_to_draw_age": {
+            "actual": [
+              307.19999999925494,
+              null
+            ],
+            "ceiling": [
+              222,
+              null
+            ],
+            "pass": false
+          },
+          "camera_offset": {
+            "actual": [
+              26.351074816788778,
+              null
+            ],
+            "ceiling": [
+              23,
+              null
+            ],
+            "pass": false
+          },
+          "full_update": {
+            "actual": [
+              1.5623844198293082,
+              10.0
+            ],
+            "ceiling": [
+              1.504,
+              10.0
+            ],
+            "pass": false
+          },
+          "step": {
+            "actual": [
+              0.3658331517792302,
+              1.0
+            ],
+            "ceiling": [
+              0.328,
+              1.0
+            ],
+            "pass": false
+          },
+          "channel_handler": {
+            "actual": [
+              10.318117497733454,
+              50.0
+            ],
+            "ceiling": [
+              14.091,
+              50.0
+            ],
+            "pass": true
+          },
+          "channel_queue": {
+            "actual": [
+              1.1885994560290118,
+              5.0
+            ],
+            "ceiling": [
+              1.274,
+              10.0
+            ],
+            "pass": true
+          },
+          "vm_memory": {
+            "actual": [
+              97233176,
+              null
+            ],
+            "ceiling": [
+              107567082,
+              null
+            ],
+            "pass": true
+          },
+          "overruns": {
+            "actual": 1,
+            "ceiling": 1,
+            "pass": true
+          },
+          "skips": {
+            "actual": 0,
+            "ceiling": 0,
+            "pass": true
+          },
+          "errors": {
+            "pass": false,
+            "raw_failed_requests": 3,
+            "unexpected": {
+              "page_errors": 0,
+              "console_errors": 0,
+              "failed_requests": 2,
+              "http_errors": 0
+            }
+          },
+          "final_input_accounting": {
+            "pass": true,
+            "clients": [
+              {
+                "sent": 946,
+                "acked": 946,
+                "late_acked": 0,
+                "rejected": 0,
+                "timeouts": 0,
+                "interrupted": 0,
+                "pending": 0,
+                "unresolved": 0
+              },
+              {
+                "sent": 920,
+                "acked": 920,
+                "late_acked": 0,
+                "rejected": 0,
+                "timeouts": 0,
+                "interrupted": 0,
+                "pending": 0,
+                "unresolved": 0
+              }
+            ]
+          },
+          "rejection_attribution": {
+            "pass": true,
+            "clients": [
+              {
+                "limit": 16,
+                "terminal_pending_limit": 4,
+                "terminal_pending_lifetime_ms": 5000,
+                "first_terminal_at_ms": 299571.7999999989,
+                "dropped": 0,
+                "reasons": {
+                  "finished": 0,
+                  "sequence": 0,
+                  "invalid_input": 0,
+                  "rate_limited": 0,
+                  "unauthorized": 0,
+                  "unavailable": 0,
+                  "other": 0
+                },
+                "events": []
+              },
+              {
+                "limit": 16,
+                "terminal_pending_limit": 4,
+                "terminal_pending_lifetime_ms": 5000,
+                "first_terminal_at_ms": 299552.5999999996,
+                "dropped": 0,
+                "reasons": {
+                  "finished": 0,
+                  "sequence": 0,
+                  "invalid_input": 0,
+                  "rate_limited": 0,
+                  "unauthorized": 0,
+                  "unavailable": 0,
+                  "other": 0
+                },
+                "events": []
+              }
+            ],
+            "policy": "Only explicit correlated server-finished replies are classified as finite ending; all other reasons/missing/dropped evidence require investigation. No retrospective historical classification."
+          }
+        },
+        "failed_rows": [
+          "canvas_cpu",
+          "draw_interval",
+          "event_to_send",
+          "ack_rtt",
+          "control_to_ack",
+          "heartbeat_rtt",
+          "arrival_to_draw_age",
+          "camera_offset",
+          "full_update",
+          "step",
+          "errors"
+        ],
+        "limits": "Numerical rows only; no automatic whole-ticket acceptance. Keep sample/controlled-scope/comparability and retained unexplained rejection review separate."
+      },
+      "acceptance": "FAIL: required gates retained; no sample filtering, headroom or waiver",
+      "scene_coverage": [
+        {
+          "bands": {
+            "small": 0,
+            "medium": 72,
+            "long": 211
+          },
+          "food": {
+            "min": 38,
+            "max": 43
+          },
+          "body_points_per_player": {
+            "min": 12,
+            "max": 102
+          },
+          "total_body_points": {
+            "min": 24,
+            "max": 122
+          },
+          "arrival_age": {
+            "min": 1.799999998882413,
+            "max": 285.3999999985099
+          },
+          "camera": {
+            "min": 0,
+            "max": 26.351074816788778
+          },
+          "long48_samples": 169,
+          "upper119_samples": 0,
+          "max_own_points": 102,
+          "max_own_arc": 452.00049053617596,
+          "sparse": 170,
+          "crowded": 0
+        },
+        {
+          "bands": {
+            "small": 0,
+            "medium": 283,
+            "long": 0
+          },
+          "food": {
+            "min": 38,
+            "max": 43
+          },
+          "body_points_per_player": {
+            "min": 12,
+            "max": 102
+          },
+          "total_body_points": {
+            "min": 24,
+            "max": 122
+          },
+          "arrival_age": {
+            "min": 1.8999999985098839,
+            "max": 307.19999999925494
+          },
+          "camera": {
+            "min": 0,
+            "max": 26.136106569008454
+          },
+          "long48_samples": 0,
+          "upper119_samples": 0,
+          "max_own_points": 20,
+          "max_own_arc": 84.00091056066645,
+          "sparse": 169,
+          "crowded": 0
+        }
+      ],
+      "finances": {
+        "gross_minor": 20000,
+        "house_minor": 3000,
+        "pool_minor": 17000,
+        "commits": 2,
+        "settlements": 2,
+        "pot_minor": 0,
+        "reserved_minor": 0,
+        "incoming_minor": 0,
+        "players": [
+          {
+            "prize_minor": 12000,
+            "net_minor": 2000,
+            "available_minor": 12000
+          },
+          {
+            "prize_minor": 5000,
+            "net_minor": -5000,
+            "available_minor": 5000
+          }
+        ],
+        "outcome": {
+          "elapsed_ms": 300000,
+          "players": [
+            {
+              "score": 74,
+              "rank": 1
+            },
+            {
+              "score": 5,
+              "rank": 2
+            }
+          ]
+        }
+      },
+      "browser_unexpected": {
+        "page_errors": 0,
+        "console_errors": 0,
+        "failed_requests": 2,
+        "http_errors": 0
+      },
+      "cleanup": {
+        "removed_actors": 12,
+        "server_stopped": true
+      },
+      "upper_coverage": {
+        "max_coordinates": 102,
+        "max_arc": 452.00049053617596,
+        "joint_at_least_48_coordinates_208_arc": 169,
+        "joint_at_least_119_coordinates_528_arc": 0,
+        "required_upper_missing": true,
+        "deaths": [
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "camera_patch": {
+    "release": "0.5.1",
+    "phase": "functional verification complete; source freeze/review and full quality still required",
+    "unchanged_rules": "snake-configured-feedback-rules-v1",
+    "unchanged_adapter": "snake-configured-feedback-v1",
+    "mechanics_and_saved_profiles_unchanged": true,
+    "render_opt_in": "only0.5.1, authoritative gap>200ms draws current geometry; normal100/200ms interpolation and saved0.5behavior retained",
+    "tdd": {
+      "actual_canvas_red": {
+        "passed": 1,
+        "total": 2,
+        "seconds": 2.367
+      },
+      "explicit_release_red": {
+        "passed": 2,
+        "total": 3,
+        "seconds": 2.054
+      },
+      "release_default_red": {
+        "passed": 1,
+        "total": 3,
+        "seconds": 0.7,
+        "seed": 436726
+      },
+      "release_default_green": {
+        "passed": 3,
+        "total": 3,
+        "seconds": 0.4,
+        "seed": 381268
+      },
+      "actual_canvas_final_green": {
+        "passed": 4,
+        "total": 4,
+        "seconds": 3.51
+      }
+    },
+    "backend_group": {
+      "passed": 38,
+      "seconds": 39.1,
+      "seed": 225205,
+      "export": "issue107-camera-final"
+    },
+    "client_group": {
+      "passed": 44,
+      "seconds": 8.439,
+      "focused_imported_line_percent": 86.34,
+      "scope": "partial imported client source, not whole-client or application coverage"
+    },
+    "coverage": {
+      "exports": [
+        "cover/issue107-camera-final.coverdata"
+      ],
+      "scope": "passing-only current-production source-line union; exclude generated line0 and deduplicate source lines; not branch/function or whole-application coverage",
+      "modules": [
+        {
+          "module": "Juegamuchachon.Games.SnakeCameraProfile",
+          "file": "lib/juegamuchachon/games/snake_camera_profile.ex",
+          "covered": 10,
+          "sha256": "aba70c0dbf223d2b25401f0c08c981728ba07244025ccd068a20d50fc170e0b3",
+          "executable": 11,
+          "percentage": 90.9090909090909,
+          "uncovered": [
+            6
+          ]
+        },
+        {
+          "module": "Juegamuchachon.Games.Integration",
+          "file": "lib/juegamuchachon/games/integration.ex",
+          "covered": 26,
+          "sha256": "83134543cd5c5e3d4def5baf580a83ded4fa5ab1c50e7d7df3e46d44317e0efc",
+          "executable": 44,
+          "percentage": 59.09090909090909,
+          "uncovered": [
+            28,
+            32,
+            54,
+            66,
+            80,
+            81,
+            84,
+            85,
+            93,
+            96,
+            102,
+            110,
+            112,
+            115,
+            121,
+            147,
+            164,
+            170
+          ]
+        },
+        {
+          "module": "Juegamuchachon.Practice",
+          "file": "lib/juegamuchachon/practice.ex",
+          "covered": 5,
+          "sha256": "96d6e8cf9b84167f827912d15c70c9ffbc9240ed415be2fdcf21369243c2cbe0",
+          "executable": 10,
+          "percentage": 50.0,
+          "uncovered": [
+            13,
+            16,
+            23,
+            38,
+            39
+          ]
+        },
+        {
+          "module": "Juegamuchachon.Rooms.GameSettings",
+          "file": "lib/juegamuchachon/rooms/game_settings.ex",
+          "covered": 28,
+          "sha256": "9cf0c81d8ac714b1271a8d624512bb2c921037b5f47b87fc750c1a3bb245f474",
+          "executable": 32,
+          "percentage": 87.5,
+          "uncovered": [
+            28,
+            68,
+            94,
+            97
+          ]
+        },
+        {
+          "module": "Juegamuchachon.Rooms",
+          "file": "lib/juegamuchachon/rooms.ex",
+          "covered": 276,
+          "sha256": "f68c6dee4e33cc6720e1814bfac850519c2efa0558e56f54336c604cc13713ee",
+          "executable": 407,
+          "percentage": 67.81326781326781,
+          "uncovered": [
+            14,
+            52,
+            63,
+            65,
+            66,
+            184,
+            190,
+            204,
+            210,
+            211,
+            242,
+            260,
+            264,
+            265,
+            277,
+            278,
+            279,
+            280,
+            287,
+            288,
+            289,
+            290,
+            291,
+            295,
+            302,
+            303,
+            304,
+            306,
+            307,
+            311,
+            315,
+            318,
+            321,
+            324,
+            325,
+            330,
+            376,
+            377,
+            378,
+            382,
+            384,
+            388,
+            391,
+            394,
+            398,
+            402,
+            413,
+            439,
+            469,
+            470,
+            484,
+            489,
+            495,
+            496,
+            497,
+            498,
+            499,
+            500,
+            501,
+            502,
+            503,
+            504,
+            505,
+            508,
+            509,
+            510,
+            511,
+            512,
+            523,
+            524,
+            525,
+            529,
+            532,
+            533,
+            534,
+            539,
+            540,
+            541,
+            542,
+            543,
+            544,
+            545,
+            546,
+            549,
+            550,
+            551,
+            559,
+            560,
+            561,
+            565,
+            568,
+            569,
+            570,
+            576,
+            577,
+            578,
+            582,
+            584,
+            585,
+            588,
+            598,
+            601,
+            605,
+            613,
+            614,
+            615,
+            616,
+            620,
+            643,
+            712,
+            727,
+            761,
+            762,
+            807,
+            809,
+            831,
+            837,
+            846,
+            848,
+            925,
+            926,
+            929,
+            933,
+            948,
+            1018,
+            1033,
+            1038,
+            1089,
+            1101,
+            1108,
+            1119
+          ]
+        },
+        {
+          "module": "Juegamuchachon.Catalog",
+          "file": "lib/juegamuchachon/catalog.ex",
+          "covered": 16,
+          "sha256": "2d78f43e2624e55692b706630273d819c1653cb831b7f5b547454a675ad013e2",
+          "executable": 17,
+          "percentage": 94.11764705882354,
+          "uncovered": [
+            43
+          ]
+        },
+        {
+          "module": "Juegamuchachon.Games",
+          "file": "lib/juegamuchachon/games.ex",
+          "covered": 52,
+          "sha256": "e56130662d28a18197cb55dda279f5d61766977a1ed5fee65eefaf7a45772c6c",
+          "executable": 66,
+          "percentage": 78.78787878787878,
+          "uncovered": [
+            21,
+            35,
+            51,
+            124,
+            155,
+            157,
+            174,
+            201,
+            202,
+            203,
+            207,
+            213,
+            214,
+            215
+          ]
+        },
+        {
+          "module": "JuegamuchachonWeb.GameChannel",
+          "file": "lib/juegamuchachon_web/channels/game_channel.ex",
+          "covered": 73,
+          "sha256": "6c434ba2695cbb5e9abe861d84fe465d09035dd2323f742f4a4e2057c9712997",
+          "executable": 96,
+          "percentage": 76.04166666666667,
+          "uncovered": [
+            23,
+            27,
+            44,
+            58,
+            70,
+            77,
+            82,
+            108,
+            112,
+            128,
+            138,
+            146,
+            149,
+            156,
+            170,
+            186,
+            204,
+            208,
+            209,
+            210,
+            211,
+            212,
+            214
+          ]
+        }
+      ],
+      "overall_application_coverage": null
+    },
+    "build_checks": [
+      "test/dev warnings-error compile",
+      "global mix format check",
+      "actual app/worker assets.build",
+      "git diff --check"
+    ],
+    "tactics": {
+      "passed": 17,
+      "seconds": 118.3,
+      "seed": 329016,
+      "export": "issue107-camera-tactics",
+      "scope": "accelerated realPG/HTTP/Channel functional journeys; saved0.2 on current runtime is not exact-original application; no ordinary quality/capacity/optimality or coverage-instrumented timing attribution",
+      "tuning": [
+        {
+          "scope": "controlled earned-food HTTP/Channel/PostgreSQL tactic; accelerated game clock, not ordinary quality",
+          "seed": [
+            51,
+            51,
+            51
+          ],
+          "game_release": "0.5.1",
+          "deaths": [
+            0,
+            0
+          ],
+          "tactic": "chase",
+          "paid_ticks": 20,
+          "leader_distance": 150.0,
+          "rival_distance": 90.0,
+          "initial_earned_mass": 40,
+          "positioned_elapsed_ms": 2050,
+          "paid_ms": 1000,
+          "mass_spent": 2,
+          "leader_score_before": 40,
+          "leader_score_after": 38,
+          "longitudinal_gap_before": 201.252,
+          "longitudinal_gap_after": 141.252,
+          "head_gap_before": 209.97851444612138,
+          "head_gap_after": 153.4299075441291,
+          "leader_heading_after_first_preparation_second": 0.0,
+          "leader_body_points": 33
+        },
+        {
+          "scope": "controlled earned-food HTTP/Channel/PostgreSQL tactic; accelerated game clock, not ordinary quality",
+          "seed": [
+            51,
+            51,
+            51
+          ],
+          "game_release": "0.2.0",
+          "deaths": [
+            0,
+            0
+          ],
+          "tactic": "chase",
+          "paid_ticks": 20,
+          "leader_distance": 150.0,
+          "rival_distance": 90.0,
+          "initial_earned_mass": 40,
+          "positioned_elapsed_ms": 2050,
+          "paid_ms": 1000,
+          "mass_spent": 4,
+          "leader_score_before": 40,
+          "leader_score_after": 36,
+          "longitudinal_gap_before": 201.252,
+          "longitudinal_gap_after": 141.252,
+          "head_gap_before": 209.97851444612138,
+          "head_gap_after": 153.4299075441291,
+          "leader_heading_after_first_preparation_second": 0.0,
+          "leader_body_points": 31
+        },
+        {
+          "scope": "controlled earned-food HTTP/Channel/PostgreSQL tactic; accelerated game clock, not ordinary quality",
+          "seed": [
+            51,
+            51,
+            51
+          ],
+          "game_release": "0.2.0",
+          "deaths": [
+            0,
+            0
+          ],
+          "tactic": "escape",
+          "paid_ticks": 20,
+          "leader_distance": 150.00000000000003,
+          "rival_distance": 90.0,
+          "initial_earned_mass": 40,
+          "positioned_elapsed_ms": 2050,
+          "paid_ms": 1000,
+          "mass_spent": 4,
+          "leader_score_before": 40,
+          "leader_score_after": 36,
+          "longitudinal_gap_before": 138.42,
+          "longitudinal_gap_after": 198.42000000000002,
+          "head_gap_before": 170.7340004217086,
+          "head_gap_after": 222.17222801241385,
+          "leader_heading_after_first_preparation_second": 1.8,
+          "leader_body_points": 31
+        },
+        {
+          "scope": "controlled earned-food HTTP/Channel/PostgreSQL tactic; accelerated game clock, not ordinary quality",
+          "seed": [
+            51,
+            51,
+            51
+          ],
+          "game_release": "0.5.1",
+          "deaths": [
+            0,
+            0
+          ],
+          "tactic": "escape",
+          "paid_ticks": 20,
+          "leader_distance": 150.00000000000003,
+          "rival_distance": 90.0,
+          "initial_earned_mass": 40,
+          "positioned_elapsed_ms": 2050,
+          "paid_ms": 1000,
+          "mass_spent": 2,
+          "leader_score_before": 40,
+          "leader_score_after": 38,
+          "longitudinal_gap_before": 193.398,
+          "longitudinal_gap_after": 253.39800000000002,
+          "head_gap_before": 204.01710166797292,
+          "head_gap_after": 261.5926944182502,
+          "leader_heading_after_first_preparation_second": 2.769,
+          "leader_body_points": 33
+        }
+      ],
+      "coiling": [
+        {
+          "direction": -1,
+          "game_release": "0.4.0",
+          "roster": 6,
+          "elapsed_ms": 20000,
+          "boosted": true,
+          "turns": 8.594314050058726,
+          "nearest_distant_trail": 0.05352343834589984,
+          "maximum_body_points": 119,
+          "maximum_body_arc": 528.0013401002215
+        },
+        {
+          "direction": -1,
+          "game_release": "0.3.0",
+          "roster": 2,
+          "elapsed_ms": 20000,
+          "boosted": false,
+          "turns": 5.726412652825017,
+          "nearest_distant_trail": 85.30585047345815,
+          "maximum_body_points": 49,
+          "maximum_body_arc": 212.00085863458517
+        },
+        {
+          "direction": -1,
+          "game_release": "0.4.0",
+          "roster": 2,
+          "elapsed_ms": 20000,
+          "boosted": false,
+          "turns": 8.814743646241018,
+          "nearest_distant_trail": 0.07259165271851525,
+          "maximum_body_points": 48,
+          "maximum_body_arc": 208.00112763496662
+        },
+        {
+          "direction": 1,
+          "game_release": "0.5.1",
+          "roster": 6,
+          "elapsed_ms": 20000,
+          "boosted": true,
+          "turns": 8.594314050058726,
+          "nearest_distant_trail": 0.05352343834589984,
+          "maximum_body_points": 119,
+          "maximum_body_arc": 528.0013401002215
+        },
+        {
+          "direction": -1,
+          "game_release": "0.5.1",
+          "roster": 2,
+          "elapsed_ms": 20000,
+          "boosted": false,
+          "turns": 8.814743646241018,
+          "nearest_distant_trail": 0.07259165271851525,
+          "maximum_body_points": 48,
+          "maximum_body_arc": 208.00112763496662
+        },
+        {
+          "direction": 1,
+          "game_release": "0.4.0",
+          "roster": 2,
+          "elapsed_ms": 20000,
+          "boosted": false,
+          "turns": 8.814743646241018,
+          "nearest_distant_trail": 0.07259165271851525,
+          "maximum_body_points": 48,
+          "maximum_body_arc": 208.00112763496662
+        },
+        {
+          "direction": 1,
+          "game_release": "0.3.0",
+          "roster": 2,
+          "elapsed_ms": 20000,
+          "boosted": false,
+          "turns": 5.724184483621734,
+          "nearest_distant_trail": 85.3056040656181,
+          "maximum_body_points": 49,
+          "maximum_body_arc": 212.00068637494584
+        },
+        {
+          "direction": 1,
+          "game_release": "0.4.0",
+          "roster": 6,
+          "elapsed_ms": 20000,
+          "boosted": true,
+          "turns": 8.594314050058726,
+          "nearest_distant_trail": 0.05352343834589984,
+          "maximum_body_points": 119,
+          "maximum_body_arc": 528.0013401002215
+        },
+        {
+          "direction": 1,
+          "game_release": "0.5.1",
+          "roster": 2,
+          "elapsed_ms": 20000,
+          "boosted": false,
+          "turns": 8.814743646241018,
+          "nearest_distant_trail": 0.07259165271851525,
+          "maximum_body_points": 48,
+          "maximum_body_arc": 208.00112763496662
+        },
+        {
+          "direction": -1,
+          "game_release": "0.5.1",
+          "roster": 6,
+          "elapsed_ms": 20000,
+          "boosted": true,
+          "turns": 8.594314050058726,
+          "nearest_distant_trail": 0.05352343834589984,
+          "maximum_body_points": 119,
+          "maximum_body_arc": 528.0013401002215
+        }
+      ]
+    }
+  },
+  "paid_visible_semantics_counterexample": {
+    "scope": "genuine realPG HTTP/LiveView/Channel public-state component replay into actual Chromium Canvas and unchanged strict observer; not network/quality timing or historical outlier cause",
+    "saved_releases_on_current_runtime": [
+      "0.2.0",
+      "0.5.0"
+    ],
+    "runtime_path": "earn4, prepay1, release/repress with credit; score3 unchanged, actual boosttrue and7.5distance/50ms, no food consumption/death/protection",
+    "changed_halo_pixels_each": 13,
+    "strict_samples_each": 0,
+    "strict_pending_each": 1,
+    "intended_hypothesis_red": {
+      "passed": 0,
+      "total": 2,
+      "seconds": 7.1,
+      "seed": 155681,
+      "failure": "actual strict0 != expected1, after all runtime/pixel preconditions"
+    },
+    "permanent_characterization": {
+      "passed": 2,
+      "seconds": 7.7,
+      "seed": 911359,
+      "assertion": "retain actual paid pixels AND strict0; no metric change or productionGREEN"
+    },
+    "setup_failures_not_red": [
+      "food array traversal order differs despite identical contents",
+      "own label mapping absent from fixture DOM, so observer no_draw"
+    ],
+    "red_artifacts": [
+      {
+        "file": "paid-visible-runtime-red-03.0.2.0.json",
+        "bytes": 17767,
+        "sha256": "d05e46b82a37d76d29a297ec7b0e9fe02b14662c9ecdcafda37d484e2dd4a5be"
+      },
+      {
+        "file": "paid-visible-runtime-red-03.0.5.0.json",
+        "bytes": 18270,
+        "sha256": "76b04a2471d0b69f6550841ac1b7912c20304554f2f6b86f0f8b7e376959288c"
+      }
+    ],
+    "qualification_or_caps_changed": false
   }
 }
