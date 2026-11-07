@@ -218,3 +218,70 @@ test('early peer stop, overflow, duplicate milestones, wrong counts and deadline
   for (const options of [{warm: -1}, {measured: 0}, {measured: 181}])
     assert.throws(() => phases.createFrameOverlap(options), /bounded/);
 });
+
+
+// The retained runner published joined in the page before ACK after evaluate.
+// Keep that exact ordering as an explicit negative control, including during RED.
+const legacyPageJoin = async (_notify, publish, value) => {publish(value); return true;};
+async function notificationRace(pageJoin, legacy = false) {
+  const b = readyPair();
+  for (const p of [0, 1]) {b.native(p, 1); b.advance(p, 7, 2);}
+  const join = b.join(); b.ack(1, join);
+  let joined = 0, responseResolved = false, releaseResponse;
+  const response = new Promise(resolve => {releaseResponse = resolve;});
+  const evaluation = (async () => {
+    const accepted = await pageJoin((kind, n, value) => {
+      assert.deepEqual([kind, n], [5, 0]); return b.ack(0, value);
+    }, value => {joined = value;}, join);
+    await response; responseResolved = true; return accepted;
+  })();
+  // This is the actual first-measure notification path, while evaluate is pending.
+  await Promise.resolve(); await Promise.resolve();
+  assert.equal(responseResolved, false);
+  const measured = b.measure(0, 61, joined);
+  releaseResponse(); await evaluation;
+  if (legacy) b.ack(0, join);
+  return {b, join, measured, responseResolved};
+}
+
+test('page ACK reaches coordinator before callback 61 even when evaluate response resolves after measure notification', async () => {
+  const pageJoin = phases.acknowledgeFrameJoin;
+  const r = await notificationRace(pageJoin);
+  assert.equal(r.measured, true, 'valid page join must not be rejected before evaluate response');
+  assert.equal(r.b.report().invalid, 0);
+  assert.ok(r.b.report().pages[0].acknowledged < r.b.report().pages[0].measured);
+});
+
+test('legacy post-evaluate ACK reproduces permanent false rejection under the same notification order', async () => {
+  const r = await notificationRace(legacyPageJoin, true);
+  assert.equal(r.measured, false); assert.ok(r.b.report().invalid > 0);
+  assert.equal(r.b.measure(0, 62, r.join), false);
+});
+
+
+test('delayed or refused ACK never exposes joined, extends or repairs the measured boundary', async () => {
+  const pageJoin = phases.acknowledgeFrameJoin;
+  for (const delayed of [false, true]) {
+    const b = readyPair();
+    for (const p of [0, 1]) {b.native(p, 1); b.advance(p, 7, 2);}
+    const join = b.join(); let joined = 0, release;
+    const pending = pageJoin(() => delayed ? new Promise(resolve => {release = resolve;}) : false,
+      value => {joined = value;}, join);
+    await Promise.resolve();
+    assert.equal(joined, 0);
+    assert.equal(b.measure(0, 61, joined), false);
+    if (delayed) {b.ack(0, join); release(true);}
+    assert.equal(await pending, delayed);
+    assert.equal(b.measure(0, 62, joined), false);
+    assert.equal(b.report().pages[0].measured, 0); assert.equal(b.report().complete, false);
+  }
+});
+
+test('missing and rejected ACK keep page join unpublished', async () => {
+  const pageJoin = phases.acknowledgeFrameJoin;
+  let joined = 0;
+  assert.equal(await pageJoin(() => undefined, value => {joined = value;}, 10), false);
+  assert.equal(joined, 0);
+  await assert.rejects(pageJoin(() => Promise.reject(new Error('ack_failure')), value => {joined = value;}, 10), /ack_failure/);
+  assert.equal(joined, 0);
+});

@@ -207,3 +207,12 @@ export function createFrameOverlap({warm = 60, measured = 120} = {}) {
       complete: invalid === 0 && pages.every(p => p.target && p.stopped)});},
   };
 }
+
+// Warm-up handshake only: coordinator ACK (milestone 5) must be confirmed before
+// joined is visible to the synchronous native callback. Evaluation response order
+// supplies no ordering guarantee for separate page milestone notifications.
+export async function acknowledgeFrameJoin(notify, publish, value) {
+  if (await notify(5, 0, value) !== true) return false;
+  publish(value);
+  return true;
+}
