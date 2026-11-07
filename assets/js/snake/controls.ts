@@ -17,6 +17,7 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
   let preferences = validatePreferences(initial) || defaults()
   let desired: number | null = null, target: Point | null = null, disposed = false
   let keyBoost = false, mouseBoost = false, boostPointer: number | null = null, stickPointer: number | null = null
+  const mouseChordOwnership = root.dataset?.gameRelease === '0.5.2'
   const boundedTurning = ['0.2.0', '0.3.0', '0.4.0', '0.5.0', '0.5.1', '0.5.2'].includes(root.dataset?.gameRelease || '')
   // The coiling candidate needs enough finite lead to bridge ordinary snapshot/send delay.
   // Saved earlier controls retain their exact half-radian bound.
@@ -52,13 +53,24 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
   const nativeActivation = (event: KeyboardEvent) => event.key === ' ' && event.target instanceof HTMLElement && event.target.closest('button,summary,a[href],[role=button]')
   const pointerTarget = (event: PointerEvent) => canvas.dataset?.viewport === 'immersive'
     ? {x: event.clientX, y: event.clientY} : worldPoint(canvas, event.clientX, event.clientY)
+  function updateMouseBoost(event: PointerEvent) {
+    // Native mouse chords report additional presses/releases as pointermove.
+    // MouseEvent.buttons uses primary=1, secondary=2, middle=4.
+    const mask = [1, 4, 2][preferences.mouseBoost] || 0
+    const next = (event.buttons & mask) !== 0
+    if (next !== mouseBoost) {mouseBoost = next; emit()}
+  }
   listen(canvas, 'pointermove', ((event: PointerEvent) => {
     if (event.pointerType === 'mouse' || event.buttons) target = pointerTarget(event)
+    if (mouseChordOwnership && event.pointerType === 'mouse') updateMouseBoost(event)
   }) as EventListener)
   listen(canvas, 'pointerdown', ((event: PointerEvent) => {
     event.preventDefault(); target = pointerTarget(event)
     canvas.setPointerCapture(event.pointerId)
-    if (event.pointerType === 'mouse' && event.button === preferences.mouseBoost) {mouseBoost = true; emit()}
+    if (event.pointerType === 'mouse') {
+      if (mouseChordOwnership) updateMouseBoost(event)
+      else if (event.button === preferences.mouseBoost) {mouseBoost = true; emit()}
+    }
   }) as EventListener)
   for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
     listen(canvas, event, () => {mouseBoost = false; target = null; emit()})
