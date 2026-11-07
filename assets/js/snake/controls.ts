@@ -17,6 +17,7 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
   let preferences = validatePreferences(initial) || defaults()
   let desired: number | null = null, target: Point | null = null, disposed = false
   let keyBoost = false, mouseBoost = false, boostPointer: number | null = null, stickPointer: number | null = null
+  let mouseGesture = false
   const mouseChordOwnership = root.dataset?.gameRelease === '0.5.2'
   const boundedTurning = ['0.2.0', '0.3.0', '0.4.0', '0.5.0', '0.5.1', '0.5.2'].includes(root.dataset?.gameRelease || '')
   // The coiling candidate needs enough finite lead to bridge ordinary snapshot/send delay.
@@ -39,7 +40,7 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
     if (feedback) feedback.textContent = held() ? 'Impulso pulsado: el juego aplica el coste de masa.' : 'Impulso suelto. Conservas la última dirección.'
   }
   function reset() {
-    keys.clear(); nativeBoostKeys.clear(); target = null; desired = null; keyBoost = false; mouseBoost = false
+    keys.clear(); nativeBoostKeys.clear(); target = null; desired = null; keyBoost = false; mouseBoost = false; mouseGesture = false
     boostPointer = null; stickPointer = null; emit()
   }
   function apply() {
@@ -54,10 +55,13 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
   const pointerTarget = (event: PointerEvent) => canvas.dataset?.viewport === 'immersive'
     ? {x: event.clientX, y: event.clientY} : worldPoint(canvas, event.clientX, event.clientY)
   function updateMouseBoost(event: PointerEvent) {
+    // A hold begun outside the arena, or invalidated by reset, cannot acquire.
+    if (!mouseGesture) return
     // Native mouse chords report additional presses/releases as pointermove.
     // MouseEvent.buttons uses primary=1, secondary=2, middle=4.
     const mask = [1, 4, 2][preferences.mouseBoost] || 0
     const next = (event.buttons & mask) !== 0
+    if (event.buttons === 0) mouseGesture = false
     if (next !== mouseBoost) {mouseBoost = next; emit()}
   }
   listen(canvas, 'pointermove', ((event: PointerEvent) => {
@@ -68,12 +72,12 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
     event.preventDefault(); target = pointerTarget(event)
     canvas.setPointerCapture(event.pointerId)
     if (event.pointerType === 'mouse') {
-      if (mouseChordOwnership) updateMouseBoost(event)
+      if (mouseChordOwnership) {mouseGesture = true; updateMouseBoost(event)}
       else if (event.button === preferences.mouseBoost) {mouseBoost = true; emit()}
     }
   }) as EventListener)
   for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-    listen(canvas, event, () => {mouseBoost = false; target = null; emit()})
+    listen(canvas, event, () => {mouseBoost = false; mouseGesture = false; target = null; emit()})
   }
   listen(canvas, 'contextmenu', (event => {if (preferences.mouseBoost === 2) event.preventDefault()}))
   for (const button of root.querySelectorAll<HTMLButtonElement>('[data-snake-angle]')) {

@@ -213,8 +213,29 @@ test('prepared 0.5.2 follows native mouse button masks and ignores touch for mou
       f.fire(f.canvas, 'pointermove', {pointerId: 1, pointerType: 'mouse', button: mouseBoost, buttons: 0, clientX: 50, clientY: 50})
       f.control.step(.016); assert.equal(f.sent.at(-1)?.boost, false)
       f.fire(f.canvas, 'pointermove', {pointerId: 1, pointerType: 'mouse', button: mouseBoost, buttons: mask, clientX: 50, clientY: 50})
+      f.control.step(.016); assert.equal(f.sent.at(-1)?.boost, false)
+      f.fire(f.canvas, 'pointerdown', {pointerId: 1, pointerType: 'mouse', button: mouseBoost, buttons: mask, clientX: 50, clientY: 50})
       f.control.step(.016); assert.equal(f.sent.at(-1)?.boost, mask !== 0)
       f.fire(f.canvas, 'pointercancel', {pointerId: 1}); assert.equal(f.sent.at(-1)?.boost, false)
+    } finally {f.close()}
+  }
+})
+
+test('prepared 0.5.2 requires a fresh arena mouse gesture after outside entry or reset', () => {
+  for (const boundary of ['reset', 'configure']) {
+    const f = fixture('0.5.2')
+    const move = () => f.fire(f.canvas, 'pointermove', {pointerId: 1, pointerType: 'mouse', buttons: 2, clientX: 50, clientY: 50})
+    const press = () => f.fire(f.canvas, 'pointerdown', {pointerId: 1, pointerType: 'mouse', button: 2, buttons: 2, clientX: 50, clientY: 50})
+    try {
+      f.control.reset(); move(); f.control.step(.016)
+      assert.equal(f.sent.at(-1)?.boost, false, 'outside entry does not own a gesture')
+      press(); assert.equal(f.sent.at(-1)?.boost, true)
+      if (boundary === 'reset') f.control.reset()
+      else f.control.configure(f.control.preferences())
+      move(); f.control.step(.016)
+      assert.equal(f.sent.at(-1)?.boost, false, `${boundary} invalidates old held motion`)
+      f.fire(f.canvas, 'pointerup', {pointerId: 1, pointerType: 'mouse', button: 2, buttons: 0})
+      press(); assert.equal(f.sent.at(-1)?.boost, true, 'fresh arena press acquires')
     } finally {f.close()}
   }
 })
