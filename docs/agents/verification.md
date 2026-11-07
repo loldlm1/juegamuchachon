@@ -33,9 +33,10 @@ The reviewed #107 observer candidate additionally supplies the paid-runtime/Canv
 ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=_verification_local bin/mix-local test test/juegamuchachon_web/snake_paid_visible_semantics_test.exs --seed 107107
 env -u DISPLAY -u WAYLAND_DISPLAY node --test --test-concurrency=1 test/benchmark/snake_visible_timeline.test.mjs
 node --test test/benchmark/culebreo_age_window.test.mjs
+node --test test/benchmark/culebreo_snapshot_replay.test.mjs
 ```
 
-The bridge verifies actual paid credit and runtime motion before rendering. A client-only flag is insufficient. Retain the old response endpoint separately; the owner-approved new endpoint still needs fresh matched native qualification. The pure age replay can expose classification/retention errors quickly but cannot explain a historical game stall.
+The bridge verifies actual paid credit and runtime motion before rendering. A client-only flag is insufficient. Retain the old response endpoint separately; the owner-approved new endpoint still needs fresh matched native qualification. The [recorded snapshot replay](../work/spec97/issue-107-snapshot-replay-pilot.md) checks the retained first peer age crossing against archived numeric evidence; the existing age tests cover additional classification/retention boundaries. Neither explains a historical game stall or replaces native quality evidence.
 
 ## Record the executing environment
 
