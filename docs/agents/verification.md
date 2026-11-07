@@ -45,6 +45,24 @@ node --test test/benchmark/culebreo_snapshot_replay.test.mjs
 
 The [paid native pair](../work/spec97/issue-107-paid-native-result.md) and [snapshot replay](../work/spec97/issue-107-snapshot-replay-pilot.md) retain their original results and limits. Neither explains a historical stall or proves a current server performance fix. Legacy pixel/timeline cases and their failed native qualifications are references for future client work, not a reason to continue optimizing deprecated Canvas presentation.
 
+## Diagnose server costs without rendering
+
+Reuse these existing seams for a specific cost hypothesis before considering a longer workload. These are reproduction examples, not additional executed measurements. Serialize them after other heavy jobs and keep logs private:
+
+```sh
+umask 077
+backend_cost_dir=$(mktemp -d /tmp/jm-backend-cost.XXXXXX)
+ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=_spec97_step_probe bin/mix-local test test/juegamuchachon/benchmarks/call_timing_test.exs:110 --seed 107107 --max-cases 1 >"$backend_cost_dir/session.txt" 2>&1
+ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=_spec97_step_probe bin/mix-local test test/juegamuchachon_web/snake_coiling_journey_test.exs --name-pattern 'direction 1, N6, boosted true, historical false, selected true' --seed 107107 --max-cases 1 >"$backend_cost_dir/coiling.txt" 2>&1
+ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=_spec97_step_probe bin/mix-local test test/juegamuchachon/games/snake_contact_test.exs:257 --seed 107107 --max-cases 1 >"$backend_cost_dir/contact.txt" 2>&1
+```
+
+The [Session timing case](../../test/juegamuchachon/benchmarks/call_timing_test.exs) verifies real nested advance/step telemetry under a controlled clock and historical0.1.0 profile; it is an instrumentation assertion. The selected0.5.2 [coiling journey](../../test/juegamuchachon_web/snake_coiling_journey_test.exs) emits actual full-advance mean/max in `COILING_OBSERVATION.advance_microseconds`, including queue/snapshot overhead. Its200 iterations include30ms sleeps, at least six seconds per selected case. The [contact component](../../test/juegamuchachon/games/snake_contact_test.exs) emits native `contact_us` for synthetic dense curves under a historical contract.
+
+These measure different boundaries from scheduled tick `step_us`; controlled geometry/time, N6's120-food layout and different transport/subscriber load prevent qualification against the old0.328ms scheduled-step ceiling. They neither supply missing native48/208 and119/528 geometry nor preserve the historical food≤40 workload. Retain the failed observation and environment limits. The cause of the historical0.016ms miss remains unproved.
+
+## Short browser references
+
 For browser request ownership, run the existing reporter tests before scheduling another match:
 
 ```sh
