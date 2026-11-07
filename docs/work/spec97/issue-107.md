@@ -293,3 +293,5 @@ ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=spec97_issue107 bin/mix-local test test/ju
 Current next action: freeze the reviewed source and exact helper policy, and resolve remaining strict-visible/resource quality blockers through concrete evidence. No new timed comparison or acceptance is claimed.
 
 The selected exact0.5.1/helper all-call continuation and original-source portability are now locally verified; see [the separate helper receipt](issue-107-helper-051.md). It preserves all old quality failures and does not authorize a timed run.
+
+Private v6 actual-Canvas cost attribution is locally verified on both sources; see [the separate draw-cost receipt](issue-107-draw-cost.md). It changes no quality definition or numerical gate; root source-pair review precedes any run.
