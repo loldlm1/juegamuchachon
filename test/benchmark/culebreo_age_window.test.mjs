@@ -95,3 +95,18 @@ test('default-off reports retain exactly the old shape; legacy effect exceptions
   assert.equal(windowOf(on).crossing_total, 0);
   assert.equal(on.report().draw_snapshot_arrival_age_ms.max, 230, 'already-recorded legacy effects remain');
 });
+
+test('a backwards draw after terminal cannot masquerade as the draw after its marker', () => {
+  const m = createSceneMeasurements({snapshotAgeWindow: true});
+  m.observe(state(0), 10, 1); draw(m, 240, 230);
+  m.observe({status: 'settled'}, 400, 1); draw(m, 350, 340);
+  const waiting = windowOf(m);
+  assert.equal(waiting.next_draw_missing, true);
+  assert.equal(waiting.unfinished, true);
+  assert.equal(waiting.records.length, 3);
+  assert.equal(m.report().draw_snapshot_arrival_age_ms.max, 340, 'legacy terminal age remains eligible');
+  draw(m, 450, 440);
+  assert.deepEqual(windowOf(m).records[3], [4,1,0,1,3,0,10,440,450]);
+  assert.equal(windowOf(m).next_draw_missing, false);
+  assert.equal(windowOf(m).crossing_total, 3);
+});
