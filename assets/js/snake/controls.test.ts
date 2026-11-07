@@ -263,3 +263,35 @@ test('saved releases retain their original pointerdown and final-release interpr
     } finally {f.close()}
   }
 })
+
+test('prepared 0.5.2 follows native mouse button masks and ignores touch for mouse ownership', () => {
+  for (const [mouseBoost, mask] of [[0, 1], [1, 4], [2, 2], [-1, 0]]) {
+    const f = fixture('0.5.2')
+    try {
+      f.control.configure({...f.control.preferences(), mouseBoost})
+      f.fire(f.canvas, 'pointerdown', {pointerId: 1, pointerType: 'mouse', button: mouseBoost, buttons: mask, clientX: 50, clientY: 50})
+      assert.equal(f.sent.at(-1)?.boost, mask !== 0)
+      f.fire(f.canvas, 'pointermove', {pointerId: 1, pointerType: 'touch', buttons: 0, clientX: 50, clientY: 50})
+      f.control.step(.016); assert.equal(f.sent.at(-1)?.boost, mask !== 0)
+      f.fire(f.canvas, 'pointermove', {pointerId: 1, pointerType: 'mouse', button: mouseBoost, buttons: 0, clientX: 50, clientY: 50})
+      f.control.step(.016); assert.equal(f.sent.at(-1)?.boost, false)
+      f.fire(f.canvas, 'pointermove', {pointerId: 1, pointerType: 'mouse', button: mouseBoost, buttons: mask, clientX: 50, clientY: 50})
+      f.control.step(.016); assert.equal(f.sent.at(-1)?.boost, mask !== 0)
+      f.fire(f.canvas, 'pointercancel', {pointerId: 1}); assert.equal(f.sent.at(-1)?.boost, false)
+    } finally {f.close()}
+  }
+})
+
+test('saved earlier releases retain their original mouse transition interpretation', () => {
+  for (const release of ['', '0.1.0', '0.2.0', '0.3.0', '0.4.0', '0.5.0', '0.5.1']) {
+    const f = fixture(release)
+    try {
+      f.control.configure({...f.control.preferences(), mouseBoost: 0})
+      f.fire(f.canvas, 'pointerdown', {pointerId: 1, pointerType: 'mouse', button: 0, buttons: 1, clientX: 50, clientY: 50})
+      f.fire(f.canvas, 'pointermove', {pointerId: 1, pointerType: 'mouse', button: 0, buttons: 2, clientX: 50, clientY: 50})
+      f.control.step(.016); assert.equal(f.sent.at(-1)?.boost, true, release)
+      f.fire(f.canvas, 'pointerup', {pointerId: 1, pointerType: 'mouse', button: 2, buttons: 0})
+      assert.equal(f.sent.at(-1)?.boost, false, release)
+    } finally {f.close()}
+  }
+})
