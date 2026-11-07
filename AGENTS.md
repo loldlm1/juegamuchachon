@@ -18,9 +18,15 @@ Use a single-context layout with root `GLOSSARY.md` and `docs/adr/`. See `docs/a
 
 For every new game or game update, follow `docs/agents/games.md`: independent game versions, preserved match conditions and reuse of the platform's game/financial boundaries. Implement shared support incrementally from actual game needs.
 
+The handwritten Culebreo Canvas client is deprecated and frozen as a compatibility reference. Follow [game client boundaries](docs/agents/game-clients.md); preserve reusable mechanics, protocols, saved contracts and fixtures for the future Phaser implementation.
+
 ### Execution records
 
-Keep one committed execution record per specification in `docs/work/spec-<number>.md`, with ticket evidence linked from that record. Reconcile its scope, original review baseline, Git/PR state and validation before resuming work. Design 0.2.0 execution: `docs/work/spec-83.md`. Prior visual identity execution: `docs/work/spec-64.md`. Prior snake primitive execution: `docs/work/spec-46.md`. Prior QA improvement execution: `docs/work/spec-27.md`.
+Keep one committed execution record per specification in `docs/work/spec-<number>.md`, with ticket evidence linked from that record. Reconcile its scope, original review baseline, Git/PR state and validation before resuming work. Backend alignment execution: `docs/work/spec-97.md`. Design 0.2.0 execution: `docs/work/spec-83.md`. Prior visual identity execution: `docs/work/spec-64.md`. Prior snake primitive execution: `docs/work/spec-46.md`. Prior QA improvement execution: `docs/work/spec-27.md`.
+
+### Local verification
+
+Use [docs/agents/verification.md](docs/agents/verification.md) to select existing functional, browser and sustained-performance checks, identify each execution environment and apply the bounded diagnostic approach. Preserve the approved task's actual acceptance requirements; simulated time and host metadata alone do not prove native performance or a slowdown cause.
 
 ### Operator credential defaults
 

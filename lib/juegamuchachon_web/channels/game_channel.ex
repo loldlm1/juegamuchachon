@@ -81,6 +81,9 @@ defmodule JuegamuchachonWeb.GameChannel do
       {:error, :unauthorized} ->
         close_or_terminal(socket)
 
+      {:error, :unavailable} ->
+        close_or_terminal(socket, :unavailable)
+
       {:error, reason} ->
         {:reply, {:error, %{reason: Atom.to_string(reason)}}, socket}
     end
@@ -150,8 +153,9 @@ defmodule JuegamuchachonWeb.GameChannel do
     end
   end
 
-  defp close_or_terminal(socket) do
+  defp close_or_terminal(socket, fallback \\ :unauthorized) do
     with true <- GameRuntime.enabled?(),
+         true <- fallback != :unavailable or durable_terminal?(socket),
          {:ok, %{"status" => status} = state} <-
            GameRuntime.view(socket.assigns.identity, socket.assigns.match_id),
          true <- status in ["pending_settlement", "settled", "refunded", "interrupted"] do
@@ -160,7 +164,21 @@ defmodule JuegamuchachonWeb.GameChannel do
       push(socket, "state", state)
       {:stop, :normal, {:error, %{reason: "finished"}}, socket}
     else
-      _ -> {:stop, :normal, {:error, %{reason: "unauthorized"}}, socket}
+      _ ->
+        if fallback == :unavailable,
+          do: {:reply, {:error, %{reason: "unavailable"}}, socket},
+          else: {:stop, :normal, {:error, %{reason: "unauthorized"}}, socket}
+    end
+  end
+
+  defp durable_terminal?(socket) do
+    case Games.authorize(socket.assigns.identity, socket.assigns.match_id) do
+      {:ok, %{status: status}}
+      when status in ["pending_settlement", "settled", "refunded", "interrupted"] ->
+        true
+
+      _ ->
+        false
     end
   end
 

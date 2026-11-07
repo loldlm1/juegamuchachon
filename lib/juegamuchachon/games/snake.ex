@@ -88,7 +88,7 @@ defmodule Juegamuchachon.Games.Snake do
       for i <- 0..ceil(contract["starter_length"] / step),
           do: {x - :math.cos(angle) * step * i, y - :math.sin(angle) * step * i}
 
-    %{
+    player = %{
       x: x,
       y: y,
       angle: angle,
@@ -105,6 +105,10 @@ defmodule Juegamuchachon.Games.Snake do
       last_collision_ms: 0,
       body: trim(body, contract["starter_length"])
     }
+
+    if contract["feedback_version"] == "encounter-v1",
+      do: Map.merge(player, %{last_cause: nil, last_retained: 0}),
+      else: player
   end
 
   defp initial_food(roster, contract, rng) do
@@ -435,6 +439,48 @@ defmodule Juegamuchachon.Games.Snake do
       do: Map.put(snapshot, "rules_version", state.contract["rules_version"]),
       else: snapshot
   end
+
+  @doc false
+  def own_impulso(
+        %{contract: %{"rules_version" => rules}} = state,
+        user
+      )
+      when rules in [
+             "snake-configured-impulso-rules-v1",
+             "snake-configured-coiling-rules-v1",
+             "snake-configured-feedback-rules-v1"
+           ] do
+    p = Map.fetch!(state.players, user)
+
+    reason =
+      cond do
+        p.protected_until_ms > state.elapsed_ms -> "protected"
+        p.boost_credit_ms >= state.contract["tick_ms"] -> "prepaid"
+        p.score >= state.contract["boost_cost_mass"] -> "earned_mass"
+        true -> "no_resource"
+      end
+
+    own = %{
+      "impulso" => %{
+        "user_id" => user,
+        "available" => reason in ["prepaid", "earned_mass"],
+        "reason" => reason,
+        "credit_ms" => p.boost_credit_ms,
+        "boosting" => p.boosting
+      }
+    }
+
+    if state.contract["feedback_version"] == "encounter-v1",
+      do:
+        Map.put(own, "encounter", %{
+          "user_id" => user,
+          "cause" => p.last_cause,
+          "retained_mass" => p.last_retained
+        }),
+      else: own
+  end
+
+  def own_impulso(_, _), do: %{}
 
   defp rounded(number), do: Float.round(number * 1.0, 3)
 

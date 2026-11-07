@@ -1,14 +1,14 @@
 // A drawing/connection indicator only. It never changes game input or authority.
 type Output = {textContent: string | null}
 type PingSocket = {isConnected?: () => boolean, ping?: (callback: () => void) => boolean}
-export function createPerformanceHud(output: Output | null, socket?: PingSocket, now = () => performance.now()) {
+export function createPerformanceHud(output: Output | null, socket?: PingSocket, now = () => performance.now(), precise = false) {
   let disposed = false, start: number | null = null, lastFrame: number | null = null
   let draws = 0, fps: number | null = null, paintAt = -Infinity, pingAt = -Infinity
   let rtt: number | null = null, rttAt = -Infinity, connected = false, epoch = 0, sample = 0
   let pending: {start: number, epoch: number, sample: number} | null = null
   const page = typeof document === 'undefined' ? null : document
   let pageVisible = page?.visibilityState !== 'hidden'
-  const text = (at: number) => `${fps === null ? '—' : fps} FPS · ${socket ? rtt !== null && at - rttAt <= 15000 ? `${rtt} ms` : '— ms' : 'Local'}`
+  const text = (at: number) => `${fps === null ? '—' : fps} ${precise ? 'dibujos/s' : 'FPS'} · ${socket ? `${precise ? 'RTT ' : ''}${rtt !== null && at - rttAt <= 15000 ? rtt : '—'} ms` : 'Local'}`
   function paint(at: number) {if (output) output.textContent = text(at); paintAt = at}
   function reset() {
     sample++

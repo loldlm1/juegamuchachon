@@ -2,8 +2,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { mountPractice, initSnakePractice } from './practice.ts'
 import { profile } from './practice_test_profile.ts'
+import {profile as coiling} from './coiling_test_profile.ts'
 import { createPractice, snapshot } from './practice_engine.ts'
-function fixture() {
+function fixture(selected = profile) {
   class Element extends EventTarget {
     dataset: Record<string, string> = {}
     textContent = ''
@@ -30,7 +31,9 @@ function fixture() {
   const selectors = ['#practice-status', '#practice-state', '#practice-time', '#practice-start', '#practice-reset', '#practice-exit', '#practice-canvas', '#snake-boost', '#snake-joystick', '#snake-controls-feedback', '#snake-controls-help', '#snake-control-settings', '[data-controls-status]', '[data-controls-reset]']
   const elements = Object.fromEntries(selectors.map(s => [s, new Element()]))
   const root = new Element() as any
-  root.dataset.profile = JSON.stringify(profile)
+  root.dataset.profile = JSON.stringify(selected)
+  root.dataset.gameRelease = selected.game_release
+  if (selected.game_release === '0.5.2') elements['#snake-performance'] = new Element()
   root.dataset.workerSrc = '/practica/serpientes/worker.js'
   root.querySelector = (s: string) => elements[s]
   ;(elements['#snake-control-settings'] as any).querySelector = (s: string) => elements[s]
@@ -237,4 +240,21 @@ test('practice bootstrap is idempotent and page exit allows a fresh mounted docu
 test('an incomplete practice mount is reported safely without starting a worker', () => {
   const root = {dataset: {profile: JSON.stringify(profile)}, querySelector: () => null, querySelectorAll: () => []} as any
   assert.doesNotThrow(() => {const dispose = mountPractice(root); dispose()})
+})
+
+
+test('0.5.2 Práctica mounts precise local drawing labels and accepts its matching worker state', async () => {
+  const selected = {...coiling, game_release: '0.5.2', rules_version: 'snake-configured-feedback-rules-v1', feedback_version: 'encounter-v1'}
+  const f = fixture(selected)
+  try {
+    assert.equal(f.elements['#snake-performance'].textContent, '— dibujos/s · Local')
+    f.click('#practice-start');await f.flush()
+    assert.equal(f.root.dataset.status, 'running')
+    const worker = f.workers.at(-1), run = worker.sent[0].run_id
+    assert.equal(worker.sent[0].profile.game_release, '0.5.2')
+    worker.onmessage({data: {v: 1, run_id: run, type: 'view_state', state: snapshot(createPractice(selected))}})
+    assert.equal(f.root.dataset.status, 'running')
+    assert.match(f.elements['#practice-state'].textContent, /Masa ganada: 0/)
+    f.click('#practice-exit');assert.equal(worker.terminated, true);assert.equal(f.timers.size, 0)
+  } finally {f.close()}
 })

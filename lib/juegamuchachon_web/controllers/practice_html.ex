@@ -21,22 +21,50 @@ defmodule JuegamuchachonWeb.PracticeHTML do
           height="880"
           data-viewport="immersive"
           data-camera-mode="own"
-          data-camera-span={if @profile["game_release"] == "0.2.0", do: "520", else: "880"}
+          data-camera-span={if @profile["camera"] == "own-follow-520", do: "520", else: "880"}
           aria-label="Arena de práctica con tu serpiente, un bot y comida"
           aria-describedby="snake-controls-help practice-state"
         />
         <header class="snake-hud">
-          <h1>Serpientes · Práctica local · {@profile["game_release"]}</h1>
+          <h1>Culebreo · Práctica local · {@profile["game_release"]}</h1>
           <p id="practice-status" role="status" aria-live="polite">Práctica detenida.</p>
           <p id="practice-time">Tiempo de práctica: {div(@profile["duration_ms"], 1000)} segundos.</p>
           <p id="snake-score">Masa ganada: 0 puntos</p>
+          <p
+            :if={
+              @profile["rules_version"] in [
+                "snake-configured-impulso-rules-v1",
+                "snake-configured-coiling-rules-v1",
+                "snake-configured-feedback-rules-v1"
+              ]
+            }
+            id="snake-impulso"
+            aria-live="off"
+          >
+            Impulso sin confirmar.
+          </p>
+          <p
+            :if={@profile["feedback_version"] == "encounter-v1"}
+            id="snake-encounter"
+            aria-live="polite"
+          >
+          </p>
         </header>
         <output
           id="snake-performance"
-          class="snake-performance"
-          aria-label="Rendimiento del juego"
+          class={[
+            "snake-performance",
+            @profile["feedback_version"] == "encounter-v1" && "snake-performance-precise"
+          ]}
+          aria-label={
+            if @profile["feedback_version"] == "encounter-v1",
+              do: "Dibujos enviados por segundo en práctica local",
+              else: "Rendimiento del juego"
+          }
           aria-live="off"
-        >— FPS · Local</output>
+        >{if @profile["feedback_version"] == "encounter-v1",
+          do: "— dibujos/s · Local",
+          else: "— FPS · Local"}</output>
         <details id="snake-game-menu" class="snake-game-menu" open>
           <summary class="btn btn-sm">Menú</summary>
           <div class="snake-game-panel">
@@ -47,7 +75,7 @@ defmodule JuegamuchachonWeb.PracticeHTML do
               Recoge comida para ganar masa; el impulso consume masa ganada. El borde y las otras serpientes provocan pérdida y reaparición protegida durante dos segundos. Tu propio cuerpo puede cruzarse.
             </p>
             <p>
-              Usa la duración y las reglas actuales de Serpientes. La práctica funciona en tu dispositivo, sin reservar plazas competitivas.
+              Usa la duración y las reglas actuales de Culebreo. La práctica funciona en tu dispositivo, sin reservar plazas competitivas.
             </p>
             <p id="practice-state" aria-live="off">Masa ganada: 0 puntos · Bot local: 0 puntos</p>
             <p id="snake-controls-help">

@@ -141,6 +141,24 @@ a formal latency gate. Restore completion is stamped before readback; readback
 sum/max is separate. Baseline readback and small Canvas wrappers can affect
 instrumented input/draw timing. General accepted-state→draw attribution remains
 unavailable; passive elapsed/ACK observations cannot establish it.
+The additive `input_to_paid_visible_response` and
+`control_event_to_paid_visible_response` histogram measure the first pixel-proved
+authoritative paid Impulso response, including retained credit and food-offset
+score. A pre-ACK pixel proof stays provisional until the exact acceptance reply;
+rejection, cancellation, expiry and existing lifecycle/visibility/death/protection
+guards invalidate it. The old endpoint, histogram, net-score-drop qualification
+and cost counters remain available. Additional reads are separately bounded to256
+and accounted on the new endpoint; baseline and eligible strict reads are reused.
+
+Fresh native checks may explicitly select `paid-impulso-pixels-v1` with
+`runSnakeBaseline({responseMetric: 'paid-impulso-pixels-v1', ...})` or, for the
+current N12 local workload, `CULEBREO_RESPONSE_MEASUREMENT=paid-impulso-pixels-v1`.
+The legacy `net-score-drop-v1` selection remains the default. The opt-in records
+its scope and endpoint without falling back on missing evidence. The approved
+884ms maximum,808.450ms mean and at least2qualified samples remain unchanged;
+functional checks or selection alone do not pass these native quality gates or
+reclassify historical results.
+
 Until each renderer has a qualified sample, its ordinary control load pursues
 food with boost released, then prepares a steady direction when earned mass>=3.
 The bounded driver schedules at most16 one-second false preparations and8

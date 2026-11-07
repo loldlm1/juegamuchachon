@@ -3,7 +3,7 @@ import {expect, test} from './support/private';
 import {randomUUID} from 'node:crypto';
 
 test.use({trace: 'off', screenshot: 'off', video: 'off'});
-test.skip(process.env.E2E_INTERNAL_FIXTURE !== '1', 'Owned local fixture only.');
+test.skip(process.env.E2E_INTERNAL_FIXTURE !== '1' && process.env.E2E_SNAKE_PREVIEW !== '1', 'Owned local fixture only.');
 test.afterEach(async ({}, info) => {
   for (const error of info.errors) for (const key of ['message', 'stack'] as const) {
     if (error[key]) error[key] = error[key]!.replace(/(\/users\/(?:log-in|verify-email|reset-password)\/)[A-Za-z0-9_-]{20,}/g, '$1[redacted]');
@@ -34,13 +34,27 @@ test('pending player practices locally, then explicitly verifies without an extr
   await inspection.close();
   await passwordLogin(page, email);
   expect((await page.goto('/saldo'))!.status()).toBe(403);
-  await page.goto('/practica/integracion');
+  const snake = process.env.E2E_SNAKE_PREVIEW === '1';
+  await page.goto('/');
+  await expect(page.getByText('Puedes explorar y practicar.', {exact:false})).toBeVisible();
+  await page.goto(snake ? '/practica/serpientes' : '/practica/integracion');
+  if (snake) {
+    await expect(page.getByRole('heading', {name:'Culebreo · Práctica local · 0.5.0', exact:true})).toBeVisible();
+    await expect(page.locator('#snake-practice')).toHaveAttribute('data-game-release', '0.5.0');
+  }
   await page.locator('#practice-start').click();
-  await expect(page.locator('#local-practice')).toHaveAttribute('data-status', 'running');
-  await page.locator('#practice-input').click();
-  await expect(page.locator('#practice-state')).toContainText('Jugador: 1');
+  await expect(page.locator(snake ? '#snake-practice' : '#local-practice')).toHaveAttribute('data-status', 'running');
+  if (!snake) {
+    await page.locator('#practice-input').click();
+    await expect(page.locator('#practice-state')).toContainText('Jugador: 1');
+  }
   await page.locator('#practice-exit').click();
-  await expect(page.locator('#local-practice')).toHaveAttribute('data-status', 'disposed');
+  await expect(page.locator(snake ? '#snake-practice' : '#local-practice')).toHaveAttribute('data-status', 'disposed');
+  const unchangedMailbox = await context.newPage();
+  await unchangedMailbox.goto('/dev/mailbox');
+  await expect(unchangedMailbox.locator('#email-details__to')).toContainText(email);
+  await expect(unchangedMailbox.locator('#text-body-content a[href*="/users/verify-email/"]')).toHaveAttribute('href', proof);
+  await unchangedMailbox.close();
   await page.goto(new URL(proof).pathname);
   await page.getByRole('button', {name:'Confirmar correo', exact:true}).click();
   await expect(page).toHaveURL(/\/users\/verification$/);

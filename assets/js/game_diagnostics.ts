@@ -29,9 +29,14 @@ export function createGameDiagnostics(root: HTMLElement, options: Options = {}) 
     const body = queue.shift()!, controller = new AbortController(); active = controller
     timer = setTimeout(() => {controller.abort(); failed = true; queue.length = 0}, 2000)
     try {
-      void sender('/juegos/incidencias', {method: 'POST', credentials: 'same-origin', cache: 'no-store',
+      void sender('/juegos/incidencias', {method: 'POST', credentials: 'same-origin', cache: 'no-store', keepalive: true,
         headers: {'content-type': 'application/json', 'x-csrf-token': csrf!}, body, signal: controller.signal})
-        .then(response => {if (!response.ok) {failed = true; queue.length = 0}})
+        .then(async response => {
+          if (!response.ok) {failed = true; queue.length = 0}
+          // Only the acknowledgement matters; release its unread body before
+          // draining another report so accepted streams cannot hold sockets.
+          await response.body?.cancel()
+        })
         .catch(() => {failed = true; queue.length = 0})
         .finally(() => {
           if (timer !== null) clearTimeout(timer)
@@ -73,8 +78,9 @@ export function createGameDiagnostics(root: HTMLElement, options: Options = {}) 
     dispose() {
       if (disposed) return
       disposed = true; queue.length = 0
-      if (timer !== null) clearTimeout(timer)
-      timer = null; active?.abort(); active = null
+      // Let only the issued request finish across navigation. Its existing
+      // deadline still applies while this document can run timers; after
+      // unload, keepalive is browser-owned and does not guarantee delivery.
     },
   }
 }

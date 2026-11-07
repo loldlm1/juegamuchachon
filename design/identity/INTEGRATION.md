@@ -4,6 +4,8 @@ This is the current standalone selected-A package for [specification83](../../do
 
 Source inspection, synthetic browser reproduction and proposed future contracts are different evidence. The application source observations below retain their exact inspected revisions; none is a claim that backend tests ran for this standalone package. All inspected application sources remain unchanged from immutable review baseline `7397594a8fcfbec40fad067218653678ead8c799`. Current package files evolve on PR96; the #95 evidence manifest identifies their exact bytes. Earlier family checks remain attributed to their original reviewed revisions.
 
+The later approved backend work has its own [current access/operations/diagnostics contract and executable evidence](../../docs/work/spec97/issue-108.md). Use that record for current application bindings, actor permissions and actual local checks; the inspected revisions and synthetic package evidence below remain historical. Full artwork integration and combined staging/physical acceptance remain separate.
+
 ## Reusable components and asset selection
 
 | Component | Current implementation / meaning | Reuse rule |

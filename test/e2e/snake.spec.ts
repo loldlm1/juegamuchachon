@@ -39,7 +39,7 @@ async function funded(page: Page, prefix: string) {
 async function enter(page: Page, id: string) {
   await page.goto('/');
   const game = page.locator('#game-serpientes-preview');
-  await expect(game).toContainText('Candidata 0.2.0');
+  await expect(game).toContainText('Candidata 0.5.0');
   await game.getByRole('button', {name: 'Entrar a competición', exact: true}).click();
   await expect(page).toHaveURL(/\/salas$/);
   await page.locator(`#room-${id}`).getByRole('link', {name: 'Ver condiciones antes de entrar', exact: true}).click();
@@ -97,7 +97,7 @@ test('isolated Canvas steering and earned food reach the saved five-minute resul
     await expect(root).toHaveAttribute('data-game-release', '0.1.0');
     await expect(page.locator('#game-canvas')).toHaveAttribute('data-camera-span', '880');
     await expect(second.locator('#authoritative-game')).toHaveAttribute('data-status', 'running');
-    await expect(page.getByRole('heading', {name: 'Serpientes · candidata 0.1.0', exact: true})).toBeVisible();
+    await expect(page.getByRole('heading', {name: 'Culebreo · candidata 0.1.0', exact: true})).toBeVisible();
     await expect(page.locator('#game-time')).toContainText('Tiempo restante: 29');
     await steerButton(page, '#snake-east'); await steerButton(second, '#snake-south', true);
     await expect.poll(() => inputs.length).toBeGreaterThan(0);
@@ -155,8 +155,9 @@ test('isolated Canvas steering and earned food reach the saved five-minute resul
       await expect(player.locator('#match-net')).toHaveText(net);
       await expect(player.locator('#match-fee')).toHaveText('15,00% · 30 chapitas');
       await expect(player.locator('#payout-rule')).toContainText('85');
-      const operation = await player.locator('#settlement-operation').textContent();
-      await player.reload(); await expect(player.locator('#settlement-operation')).toHaveText(operation!);
+      await expect(player.locator('#result-players [data-result-row]')).toHaveCount(2);
+      const standings = await player.locator('#result-players').textContent();
+      await player.reload(); await expect(player.locator('#result-players')).toHaveText(standings!);
       await player.getByRole('link', {name: 'Ver saldo y movimientos', exact: true}).click();
       await expect(player.locator('#available-balance')).toHaveText(balance);
       await expect(player.locator('#reserved-balance')).toHaveText('0 chapitas');

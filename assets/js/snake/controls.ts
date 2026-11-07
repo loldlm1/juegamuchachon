@@ -12,12 +12,21 @@ export function pointerAngle(target: Point, head: Point) {
 export function turnAngle(angle: number, direction: number, seconds: number) {
   return normalizeAngle(angle + direction * 3 * Math.max(0, Math.min(seconds, 0.1)))
 }
+/** @deprecated Frozen Canvas/DOM bindings; pure helpers remain reusable. See docs/agents/game-clients.md. */
 export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () => Player | undefined,
     send: (angle: number, boost?: boolean) => void, initial: Preferences = loadPreferences().preferences) {
   let preferences = validatePreferences(initial) || defaults()
   let desired: number | null = null, target: Point | null = null, disposed = false
   let keyBoost = false, mouseBoost = false, boostPointer: number | null = null, stickPointer: number | null = null
-  const boundedTurning = root.dataset?.gameRelease === '0.2.0'
+  // Only the prepared candidate adopts chord ownership; saved releases keep their event interpretation.
+  const chordedMouse = root.dataset?.gameRelease === '0.5.2'
+  const idempotentOutput = root.dataset?.gameRelease === '0.5.2'
+  let mousePointer: number | null = null
+  const boundedTurning = ['0.2.0', '0.3.0', '0.4.0', '0.5.0', '0.5.1', '0.5.2'].includes(root.dataset?.gameRelease || '')
+  // The coiling candidate needs enough finite lead to bridge ordinary snapshot/send delay.
+  // Saved earlier controls retain their exact half-radian bound.
+  const headingLead = ['0.4.0', '0.5.0', '0.5.1', '0.5.2'].includes(root.dataset?.gameRelease || '') ? 1 : .5
+  const menu = ['0.5.0', '0.5.1', '0.5.2'].includes(root.dataset?.gameRelease || '') ? root.querySelector?.<HTMLDetailsElement>('#snake-game-menu') : null
   const keys = new Set<string>(), nativeBoostKeys = new Set<string>(), listeners: (() => void)[] = []
   const boost = root.querySelector?.<HTMLButtonElement>('#snake-boost')
   const joystick = root.querySelector?.<HTMLButtonElement>('#snake-joystick')
@@ -30,11 +39,13 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
     const head = own()
     if (disposed) return
     if (head) send(normalizeAngle(desired ?? head.angle), held())
-    if (boost) boost.setAttribute?.('aria-pressed', String(held()))
-    if (feedback) feedback.textContent = held() ? 'Impulso pulsado: el juego aplica el coste de masa.' : 'Impulso suelto. Conservas la última dirección.'
+    const pressed = String(held())
+    if (boost && (!idempotentOutput || boost.getAttribute?.('aria-pressed') !== pressed)) boost.setAttribute?.('aria-pressed', pressed)
+    const message = held() ? 'Impulso pulsado: el juego aplica el coste de masa.' : 'Impulso suelto. Conservas la última dirección.'
+    if (feedback && (!idempotentOutput || feedback.textContent !== message || feedback.childNodes?.length !== 1 || feedback.firstChild?.nodeType !== 3)) feedback.textContent = message
   }
   function reset() {
-    keys.clear(); nativeBoostKeys.clear(); target = null; desired = null; keyBoost = false; mouseBoost = false
+    keys.clear(); nativeBoostKeys.clear(); target = null; desired = null; keyBoost = false; mouseBoost = false; mousePointer = null
     boostPointer = null; stickPointer = null; emit()
   }
   function apply() {
@@ -48,16 +59,28 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
   const nativeActivation = (event: KeyboardEvent) => event.key === ' ' && event.target instanceof HTMLElement && event.target.closest('button,summary,a[href],[role=button]')
   const pointerTarget = (event: PointerEvent) => canvas.dataset?.viewport === 'immersive'
     ? {x: event.clientX, y: event.clientY} : worldPoint(canvas, event.clientX, event.clientY)
+  function syncMouse(event: PointerEvent) {
+    const mask = preferences.mouseBoost < 0 ? 0 : [1, 4, 2][preferences.mouseBoost]
+    const next = (event.buttons & mask) !== 0
+    if (event.buttons === 0) mousePointer = null
+    if (next !== mouseBoost) {mouseBoost = next; emit()}
+  }
   listen(canvas, 'pointermove', ((event: PointerEvent) => {
     if (event.pointerType === 'mouse' || event.buttons) target = pointerTarget(event)
+    // Chord presses/releases are pointermove events until the final button is released.
+    if (chordedMouse && event.pointerType === 'mouse' && event.pointerId === mousePointer) syncMouse(event)
   }) as EventListener)
   listen(canvas, 'pointerdown', ((event: PointerEvent) => {
     event.preventDefault(); target = pointerTarget(event)
     canvas.setPointerCapture(event.pointerId)
-    if (event.pointerType === 'mouse' && event.button === preferences.mouseBoost) {mouseBoost = true; emit()}
+    if (chordedMouse && event.pointerType === 'mouse') {mousePointer = event.pointerId; syncMouse(event)}
+    else if (event.pointerType === 'mouse' && event.button === preferences.mouseBoost) {mouseBoost = true; emit()}
   }) as EventListener)
   for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-    listen(canvas, event, () => {mouseBoost = false; target = null; emit()})
+    listen(canvas, event, ((event: PointerEvent) => {
+      if (!chordedMouse || event.pointerId === mousePointer) {mouseBoost = false; mousePointer = null}
+      target = null; emit()
+    }) as EventListener)
   }
   listen(canvas, 'contextmenu', (event => {if (preferences.mouseBoost === 2) event.preventDefault()}))
   for (const button of root.querySelectorAll<HTMLButtonElement>('[data-snake-angle]')) {
@@ -112,9 +135,10 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
       if (Object.hasOwn(angles, event.key)) {event.preventDefault(); event.stopPropagation(); target = null; desired = angles[event.key]; emit()}
     }) as EventListener)
   }
+  if (menu) listen(menu, 'toggle', reset)
   listen(document, 'keydown', ((event: KeyboardEvent) => {
     const binding = code(event)
-    if (editable(event) || nativeActivation(event) || event.altKey || event.ctrlKey || event.metaKey || ![preferences.left, preferences.right, preferences.boost].includes(binding)) return
+    if (menu?.open || editable(event) || nativeActivation(event) || event.altKey || event.ctrlKey || event.metaKey || ![preferences.left, preferences.right, preferences.boost].includes(binding)) return
     event.preventDefault()
     if (binding === preferences.boost) {if (!event.repeat) {keyBoost = true; emit()}}
     else {target = null; keys.add(binding)}
@@ -144,8 +168,8 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
           // small lead on the authoritative head so shortest-angle wrapping
           // never turns a sustained key into its opposite direction.
           const offset = normalizeAngle(desired - head.angle)
-          const lead = direction > 0 ? Math.min(.5, Math.max(0, offset))
-            : direction < 0 ? Math.max(-.5, Math.min(0, offset)) : 0
+          const lead = direction > 0 ? Math.min(headingLead, Math.max(0, offset))
+            : direction < 0 ? Math.max(-headingLead, Math.min(0, offset)) : 0
           desired = normalizeAngle(head.angle + lead)
         }
       }

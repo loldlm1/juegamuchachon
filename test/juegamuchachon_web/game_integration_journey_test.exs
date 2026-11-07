@@ -60,11 +60,20 @@ defmodule JuegamuchachonWeb.GameIntegrationJourneyTest do
     assert Repo.get!(Rooms.Room, room.id).entry_minor == 1000
     {:ok, first_room, _} = live(first.conn, "/salas/#{room.id}")
     {:ok, second_room, _} = live(second.conn, "/salas/#{room.id}")
+    assert has_element?(first_room, "#room-roster", first.user.username)
+    assert has_element?(first_room, "#room-roster", second.user.username)
     render_click(first_room, "ready", %{"ready" => "true"})
     render_click(second_room, "ready", %{"ready" => "true"})
     match = Repo.get_by!(Rooms.Match, room_id: room.id)
     assert has_element?(first_room, "#open-game[href='/partidas/#{match.id}']")
+    assert has_element?(first_room, "#room-roster", first.user.username)
+    assert has_element?(first_room, "#room-roster", second.user.username)
     assert get(first.conn, "/partidas/#{match.id}") |> html_response(200) =~ "10 segundos"
+
+    assert {:ok, %{roster: %{phase: "running", rows: fixed}}} =
+             Rooms.snapshot(get_session(first.conn, :user_token), room.id)
+
+    assert Enum.map(fixed, & &1.name) == Enum.map(players, & &1.user.username)
 
     {:ok, socket} =
       Phoenix.ChannelTest.connect(GameSocket, %{},
@@ -104,7 +113,7 @@ defmodule JuegamuchachonWeb.GameIntegrationJourneyTest do
     assert [%{"user_id" => winner, "score" => 10}, %{"score" => 0}] = outcome["players"]
     assert winner == first.user.id
     {:ok, result, _} = live(first.conn, "/partidas/#{match.id}/resultado")
-    assert has_element?(result, "#match-prize", "Pendiente")
+    assert has_element?(result, "#match-prize", "Sin confirmar")
 
     assert {:ok, settled} = Settlements.settle(match.id)
     assert {:ok, ^settled} = Settlements.settle(match.id)

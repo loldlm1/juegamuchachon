@@ -8,6 +8,10 @@ defmodule Juegamuchachon.Games.SnakeSteering do
     )
   end
 
+  def turn_per_step(%{"movement_version" => "coil-radius-v1"} = c, score, speed) do
+    min(legacy_turn(c), speed * c["tick_ms"] / 1000 / radius(c, score))
+  end
+
   def turn_per_step(%{"movement_version" => "size-aware-radius-v1"} = c, score, speed) do
     min(legacy_turn(c), speed * c["tick_ms"] / 1000 / radius(c, score))
   end

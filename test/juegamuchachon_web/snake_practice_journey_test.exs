@@ -51,8 +51,8 @@ defmodule JuegamuchachonWeb.SnakePracticeJourneyTest do
 
     assert profile["max_players"] == 2
     assert profile["duration_ms"] == 30_000
-    assert profile["game_release"] == "0.2.0"
-    assert profile["rules_version"] == "snake-configured-steering-rules-v1"
+    assert profile["game_release"] == "0.5.2"
+    assert profile["rules_version"] == "snake-configured-feedback-rules-v1"
   end
 
   test "authentication, master and independent game practice gates guard new pages and worker downloads",
@@ -173,6 +173,8 @@ defmodule JuegamuchachonWeb.SnakePracticeJourneyTest do
           :daily,
           Scope.for_user(Repo.get!(Juegamuchachon.Accounts.User, id))
         )
+        # Freshness belongs to each read; compare the unchanged ranking facts.
+        |> Map.drop([:cutoff, :read_at, :snapshot])
     }
   end
 end

@@ -23,13 +23,7 @@ defmodule Juegamuchachon.Games do
   def authorize(%{user_id: user_id, session_id: session_id}, match_id) do
     with true <- Integration.enabled?(),
          {:ok, _} <- Ecto.UUID.cast(match_id),
-         true <- valid_session?(user_id, session_id),
-         %Match{} = match <- Repo.get(Match, match_id),
-         true <-
-           Repo.exists?(
-             from p in Participation, where: p.match_id == ^match.id and p.user_id == ^user_id
-           ),
-         %Room{} = room <- Repo.get(Room, match.room_id),
+         {%Match{} = match, %Room{} = room} <- authorization_read(user_id, session_id, match_id),
          true <- Integration.enabled?(room),
          true <- Contracts.valid?(match.contract, room) do
       {:ok, match}
@@ -40,20 +34,35 @@ defmodule Juegamuchachon.Games do
 
   def authorize(_, _), do: {:error, :unauthorized}
 
-  def valid_session?(user, session) do
+  defp authorization_read(user, session, match) do
+    Repo.one(
+      from m in Match,
+        join: p in Participation,
+        on: p.match_id == m.id,
+        join: r in Room,
+        on: r.id == m.room_id,
+        join: identity in subquery(eligible_session_query(user, session)),
+        on: identity.user_id == p.user_id,
+        where: m.id == ^match,
+        select: {m, r}
+    )
+  end
+
+  def valid_session?(user, session), do: Repo.exists?(eligible_session_query(user, session))
+
+  defp eligible_session_query(user, session) do
     cutoff = DateTime.add(Clock.utc_now(), -14, :day)
 
-    Repo.exists?(
-      from t in Accounts.UserToken,
-        join: u in subquery(Accounts.User.verified_users_query()),
-        on: u.id == t.user_id,
-        where:
-          t.id == ^session and t.user_id == ^user and t.context == "session" and
-            t.inserted_at > ^cutoff and
-            not is_nil(u.terms_version) and u.terms_version != "" and
-            not is_nil(u.terms_accepted_at) and
-            not is_nil(u.username)
-    )
+    from t in Accounts.UserToken,
+      join: u in subquery(Accounts.User.verified_users_query()),
+      on: u.id == t.user_id,
+      where:
+        t.id == ^session and t.user_id == ^user and t.context == "session" and
+          t.inserted_at > ^cutoff and
+          not is_nil(u.terms_version) and u.terms_version != "" and
+          not is_nil(u.terms_accepted_at) and
+          not is_nil(u.username),
+      select: %{user_id: t.user_id}
   end
 
   def roster(match_id),
@@ -120,37 +129,43 @@ defmodule Juegamuchachon.Games do
 
   @doc "Only the claimed server instance may freeze a terminal result. Replays return the saved result."
   def save_outcome(match_id, instance, outcome) do
-    Repo.transact(fn ->
-      match = Repo.one(from m in Match, where: m.id == ^match_id, lock: "FOR UPDATE")
+    result =
+      Repo.transact(fn ->
+        match = Repo.one(from m in Match, where: m.id == ^match_id, lock: "FOR UPDATE")
 
-      with %Match{runtime_instance_id: ^instance} <- match,
-           true <- not is_nil(instance),
-           room <- Repo.get!(Room, match.room_id),
-           true <- Integration.enabled?(room),
-           true <- Contracts.valid?(match.contract, room),
-           :ok <- Contracts.validate_outcome(outcome, match.contract, roster(match.id)) do
-        case match.status do
-          "running" ->
-            {:ok,
-             Repo.update!(
-               Ecto.Changeset.change(match,
-                 status: "pending_settlement",
-                 outcome: outcome,
-                 finished_at: finite_finish(match),
-                 outcome_saved_at: Clock.utc_now()
-               )
-             )}
+        with %Match{runtime_instance_id: ^instance} <- match,
+             true <- not is_nil(instance),
+             room <- Repo.get!(Room, match.room_id),
+             true <- Integration.enabled?(room),
+             true <- Contracts.valid?(match.contract, room),
+             :ok <- Contracts.validate_outcome(outcome, match.contract, roster(match.id)) do
+          case match.status do
+            "running" ->
+              {:ok,
+               Repo.update!(
+                 Ecto.Changeset.change(match,
+                   status: "pending_settlement",
+                   outcome: outcome,
+                   finished_at: finite_finish(match),
+                   outcome_saved_at: Clock.utc_now()
+                 )
+               )}
 
-          status when status in ["pending_settlement", "settled"] ->
-            if match.outcome == outcome, do: {:ok, match}, else: {:error, :outcome_conflict}
+            status when status in ["pending_settlement", "settled"] ->
+              if match.outcome == outcome, do: {:ok, match}, else: {:error, :outcome_conflict}
 
-          _ ->
-            {:error, :not_running}
+            _ ->
+              {:error, :not_running}
+          end
+        else
+          _ -> {:error, :invalid_outcome}
         end
-      else
-        _ -> {:error, :invalid_outcome}
-      end
-    end)
+      end)
+
+    if match?({:ok, %{status: "pending_settlement"}}, result),
+      do: Phoenix.PubSub.broadcast(Juegamuchachon.PubSub, "match:#{match_id}", :match_updated)
+
+    result
   end
 
   # This becomes a finish fact only alongside a validated terminal outcome.

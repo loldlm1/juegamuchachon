@@ -8,7 +8,7 @@ defmodule JuegamuchachonWeb.GameComponents do
   def instructions(%{contract: %{"adapter" => "snake-preview-v1"}} = assigns) do
     ~H"""
     <div class="space-y-2" id="game-instructions" data-payout-version={@contract["payout_version"]}>
-      <p>Serpientes · condiciones guardadas de la vista previa 0.1.0.</p>
+      <p>Culebreo · condiciones guardadas de la vista previa 0.1.0.</p>
       <p>
         Duración: {div(@contract["duration_ms"], 1000)} segundos. Entrada: 100 chapitas. Comisión: 15%.
       </p>
@@ -39,13 +39,16 @@ defmodule JuegamuchachonWeb.GameComponents do
     ~H"""
     <div class="space-y-2" id="game-instructions" data-payout-version={@contract["payout_version"]}>
       <p>
-        Serpientes · candidata {@contract["game_release"]} · {if @contract["rules_version"] in [
-                                                                   "snake-configured-contact-rules-v1",
-                                                                   "snake-configured-steering-rules-v1"
-                                                                 ],
-                                                                 do: "juego completo",
-                                                                 else:
-                                                                   "condiciones guardadas de una versión anterior"}.
+        Culebreo · candidata {@contract["game_release"]} · {if @contract["rules_version"] in [
+                                                                 "snake-configured-contact-rules-v1",
+                                                                 "snake-configured-steering-rules-v1",
+                                                                 "snake-configured-impulso-rules-v1",
+                                                                 "snake-configured-coiling-rules-v1",
+                                                                 "snake-configured-feedback-rules-v1"
+                                                               ],
+                                                               do: "juego completo",
+                                                               else:
+                                                                 "condiciones guardadas de una versión anterior"}.
       </p>
       <p>
         Duración: {div(@contract["duration_ms"], 1000)} segundos. Entrada: {Juegamuchachon.Money.format(
@@ -58,6 +61,9 @@ defmodule JuegamuchachonWeb.GameComponents do
       <p :if={@contract["movement_version"] == "size-aware-radius-v1"} id="snake-steering-rules">
         Al crecer, giras en arcos más amplios, con un límite que conserva el control cerca del borde. Puedes cruzar tu propio cuerpo y dar vueltas amplias. Una serpiente muy larga todavía puede seguir su cuerpo en una vuelta amplia.
       </p>
+      <p :if={@contract["movement_version"] == "coil-radius-v1"} id="snake-coiling-rules">
+        Al crecer, el giro se amplía suavemente hasta un límite. Con suficiente cuerpo puedes mantener un Enroscamiento en ambos sentidos y cruzar tu propio cuerpo sin perder masa. Mantén una tecla de giro, apunta alrededor de tu cabeza o gira la palanca táctil; al soltar el giro conservas el rumbo. El Impulso consume masa y puede abrir la curva.
+      </p>
       <p>
         La Arena conserva un área proporcional al plantel inicial. La cámara sigue tu cabeza y mantiene legibles la serpiente y la comida.
       </p>
@@ -66,7 +72,7 @@ defmodule JuegamuchachonWeb.GameComponents do
           "boost_speed_per_second"
         ]} unidades por segundo. Cada {@contract["boost_quantum_ms"]} ms de impulso cuestan {@contract[
           "boost_cost_mass"
-        ]} punto de masa ganada, pagado antes de acelerar. El tiempo pagado se conserva al soltar; los toques cortos no evitan el coste. Sin masa ni tiempo pagado, vuelves a la velocidad normal. La masa gastada desaparece y acorta el cuerpo.
+        ]} punto de masa ganada, pagado antes de acelerar. El tiempo pagado se conserva al soltar; un primer toque corto también paga un punto entero. Nunca gasta chapitas. Sin masa ni tiempo pagado, vuelves a la velocidad normal. La masa gastada desaparece y acorta el cuerpo.
       </p>
       <p :if={@contract["collision_version"]} id="snake-comeback-rules">
         Cruzar el borde causa pérdida de masa y Reaparición sin otra Entrada. Conservas 0% hasta el primer 20% del tiempo; después aumenta de forma lineal hasta 20%, 40%, 60% y 70% al 40%, 60%, 80% y 100% del tiempo. Se redondea hacia abajo sobre tu masa actual. La mitad entera de la pérdida queda como comida de colisión con su valor visible; el resto desaparece.

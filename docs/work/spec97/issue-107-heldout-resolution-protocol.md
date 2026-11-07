@@ -1,0 +1,30 @@
+# Ticket107 prospective held-out resolution comparison
+
+Frozen before executable reproduction or product edits on 2026-11-07. This implements the binding Q9 comparison in the [approved amendment](../../plans/fast-verification-discussion.md); it is not a new specification or acceptance waiver. Source-only independent inspection selected the candidate below. A real defect and an efficiency improvement remain unproved.
+
+## Reported task and common endpoint
+
+On current prepared game0.5.2, mouse-button chords should follow the configured Impulso button. With primary configured: hold primary, add secondary, release primary while retaining secondary; outgoing boost intent and `aria-pressed` must become false. In the reverse acquisition order, adding primary must acquire boost. Releasing the other button must not release a separately held keyboard boost. Include independent remapped-secondary/middle, disabled-mouse-binding and reset/disposal controls.
+
+Each trial starts from identical product source `02b24ecac90d4da5169e029065185045d391a19f` in an isolated worktree. A fresh worker receives only the observable report/oracles, not the source diagnosis, another repair, or trial results. It must inspect, reproduce intended RED with actual native Chrome pointer events, make the smallest complete repair and verify GREEN plus independent controls. Record native event/output evidence. Both arms establish client input ownership; neither establishes authoritative paid credit, financial correctness, physical latency or sustained capacity.
+
+The common endpoint requires affected browser checks, the full existing client test selection/coverage, the existing targeted esbuild check, clean diff, independent review and resolved review findings, process/fixture cleanup and a release-compatibility assessment. Game0.5.2 is a prepared unreleased candidate; released/saved earlier interpretations must remain compatible. Do not promote the isolated0.5.3 DOM experiment or change backend/defaults merely for the trial. An unresolved release requirement is an unsuccessful resolution.
+
+## Methods and fair timing
+
+- **A, existing application journey:** use the existing Playwright game-controls/short-current seams with real PostgreSQL, normal account/admission and mounted current controls. Add a narrow chord case; do not run unrelated journeys or wait for a full match solely to inflate cost. Existing controlled cleanup is permitted for this functional claim. Downstream wire observations are additional coverage and must be disclosed.
+- **B, smallest adequate browser component:** extend the existing `test/benchmark/snake_mouse.test.mjs` scaffold, loading the actual exported controls and using real Chrome mouse actions, DOM and output callback. Do not replace native events with synthetic EventTarget events for the primary proof. No application/server/database is required for this input-ownership claim.
+
+Both use the same installed Chrome/Node, viewport1280×1000/DPR1 and constrained host. Heavy commands run serially, with no competing trial. Reuse the established locked dependencies/cache; record actual warm/cold setup, hardware/limits and context, and include setup work rather than hiding it. No new diagnostic platform or clock manipulation for a native timing claim is selected.
+
+Start monotonic/UTC timing before worker inspection/setup; finish only after independent review/corrections and cleanup. Record setup, triage/test authoring, actual RED, repair, GREEN/regressions, review, retries and waiting intervals; ambiguous attribution remains unknown and blocks a complete timing claim. Earlier discovery/case selection is a common reported-task input outside this comparison, not a reconstructed part of the original project's resolution time.
+
+Freeze **three trials per method**, order A1,B1,B2,A2,A3,B3. The first pair checks feasibility. Stop this comparison if the candidate is not reproduced, methods cannot establish the common endpoint, or the diagnostic budget requires a smaller approach; retain the outcome and keep Q9 open. Do not stop or add trials based on the apparent winner. Each trial has a fresh worker; artifacts/patches remain isolated until comparison completion.
+
+For this small descriptive sample, claim an observed reduction beyond observed variation only if all six resolutions pass the common endpoint, timing is complete, and the slowest B total is below the fastest A total. Report every value, medians/ranges, absolute gap, misses/false alarms, additional coverage and limitations. No population percentile, historical whole-task speedup or automatic Q9 acceptance follows. Otherwise report improvement unproved and adjust within the approved diagnostic rule. Reconcile the result with the original pilot's selected defects/independent controls and every remaining game-quality gate before acceptance.
+
+## A1 feasibility outcome and next smaller check
+
+A1 confirmed and repaired the defect, passed independent source/test review and cleaned its owned environment. Coordinator start/end monotonic timestamps record1333.414713312seconds (22m13.415s) through final review/cleanup. However, mixed inter-command inspection/authoring/review/wait activities were not separately attributed, so the frozen complete-phase timing requirement is unmet. The two corrected test/evidence findings and earlier artifacts remain recorded. This is a successful repair and an incomplete measurement, not Q9 acceptance.
+
+The original repetition plan stops at this feasibility failure; no extra application trials are selected to fill it by assumption. Continue with B1 as the smaller native-controls approach on the same broken source, with explicit phase boundaries before inspection, setup, triage/test authoring, RED, repair, verification, cleanup/documentation and independent review. Count every gap/wait and retain any ambiguity. This establishes feasibility and actual cost of the lighter path; it cannot retroactively complete A1 or establish improvement beyond ordinary variation. A revised qualified comparison must be frozen separately before further repetitions. No acceptance criterion is weakened.

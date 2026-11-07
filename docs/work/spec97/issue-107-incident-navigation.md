@@ -1,0 +1,32 @@
+# Ticket107 bounded incident navigation correction
+
+Disposition: **confirmed component defect fixed locally; native quality remains unaccepted**. The [approved amendment](../../plans/fast-verification-discussion.md), [ADR0013](../../adr/0013-bounded-game-incidents-independent-of-gameplay.md) and [execution record](../spec-97.md) govern this work. Original review baseline remains `e3fbde0dcb579cf3cadfff2155c006240542526c`. Worker `worker/spec97-incident-navigation` started at `95609d4` and fast-forwarded integration `3b8c889` before handoff; that intervening change adds only the [native result receipt](issue-107-paid-native-result.md), so it requires no product rerun. Routine task commit is authorized; no extra RED/GREEN checkpoint commits were selected.
+
+## Counterexample and correction
+
+Hypothesis frozen before production edits: disposing the actual reporter after the server receives its POST but before response headers aborts optional reporting during ordinary navigation. The existing HTTPS/Playwright/sanitizer scaffold loads the actual exported TypeScript implementation, stripped with Node's existing helper. It supplies fixed fake context/CSRF/connection values, queues a second observation, awaits actual POST receipt, disposes twice, tries all public entry points, and navigates before 202 headers delayed 250 ms. It requires one POST, a finished server response, successful navigation and zero raw/unexpected browser errors. No full application, database, game or Canvas is required.
+
+The minimal product change adds `keepalive:true` and closes the queue on disposal without aborting the one issued request. Its original 2000 ms deadline and promise cleanup remain; fake-clock cases verify the deadline before and after disposal in a live document. No new request, retry or navigation wait is introduced. [Request.keepalive documentation](https://developer.mozilla.org/en-US/docs/Web/API/Request/keepalive) supports letting an issued fetch outlive page unload. Browser ownership after unload does **not** establish a surviving JavaScript deadline, guaranteed delivery, response consumption or durable server storage.
+
+## Actual ECC RED/GREEN and checks
+
+Runner detection selected npm from the existing package/lock, while these existing tests use Node's native runner; Node 24.16.0, Playwright 1.64.1, headless Chromium 156.0.8078.4. The local AMD A8-3850 host has 4 available logical CPUs/affinity 0–3 and 7263068160 kernel-visible RAM bytes. Readable cgroup ancestry is incomplete; effective limits, actual renderer and background load are unmeasured. HTTPS server, browser and driver share this host; no performance cause is inferred.
+
+Commands below ran from the worker checkout; browser commands use `env -u DISPLAY -u WAYLAND_DISPLAY`.
+
+| Guarantee / actual command | Result |
+| --- | --- |
+| `node --test --test-concurrency=1 --test-name-pattern='actual game reporter' test/benchmark/browser_failure_browser.test.mjs`, unchanged product | **RED1/1**,1.500452s component/2.660942s runner: exact `net::ERR_ABORTED`, canceled:true, status:null/unavailable, unexpected1. A first fixture attempt timed out waiting for a response-end callback omitted on disconnection; that setup failure is retained separately and is not RED. |
+| `node --test assets/js/game_diagnostics.test.ts`, new lifecycle expectations before production edit | **RED4/7PASS**, three intended failures: missing keepalive, immediate disposal abort and lost deadline. |
+| `node --test --test-concurrency=1 assets/js/game_diagnostics.test.ts test/benchmark/browser_failure_browser.test.mjs` after minimal fix | **GREEN10/10**,6.987965s. Existing realHTTP200/202 cancellation controls retain their strict different classifications. |
+| `node --experimental-test-coverage --test-coverage-include=assets/js/game_diagnostics.ts --test --test-concurrency=1 assets/js/game_diagnostics.test.ts test/benchmark/browser_failure_browser.test.mjs test/benchmark/browser_failure_diagnostics.test.mjs test/benchmark/browser_failure_workload.test.mjs` | **22/22PASS**,8.283600s; reporter100%lines/87.30%branches/100%functions. Strict missing/changed202 eligibility and observer-freeze/privacy controls pass. |
+| Final explicit transport/non-OK recovery controls: `node --experimental-test-coverage --test-coverage-include=assets/js/game_diagnostics.ts --test assets/js/game_diagnostics.test.ts` | **8/8PASS**,0.583335s; reporter100%lines/88.89%branches/100%functions. This restores the former non-OK exercise alongside successful disposal completion. |
+| Existing `_build/esbuild-linux-x64 assets/js/game_diagnostics.ts --bundle --target=es2022 --format=esm --outfile=/tmp/jm-incident-navigation-build.mjs` | PASS16ms; targeted reporter build only. `git diff --check` passes. No standalone TypeScript/lint tool is configured or claimed. |
+
+The strengthened browser case passes three times:1.939243s within the coverage selection, then1.585554s and1.894441s standalone using the RED command. Each records one POST, server response-finished:true and every raw/unexpected error counter0. Component median1.894441s/range1.585554–1.939243s; differing command contexts preclude a controlled total-resolution speedup claim. Instrumented execution is seconds; initial reading/setup/analysis/review time is incompletely attributed. No new native match ran.
+
+## Review and limits
+
+Independent read-only security/correctness review found no blocking issue. Relative same-origin route, same-origin credentials, CSRF header, fixed fields, existing body/event/queue bounds, deduplication and failure isolation remain. Disposal rejects observation/recovery/local-run/join entry points and clears queued work. No new identity, URL, raw traffic, response content, log or dependency enters product reporting. Tests use only fixed fake credentials; sanitizer production source and acceptance predicate are unchanged.
+
+This proves the lifecycle counterexample and its correction, **not the cause of the archived navigation failures**. Frozen original/current native packets, missing202 failures, current legacy987ms failure and prior resource failures remain unchanged. Browser V8 coverage of dynamically served source is not aggregated; focused Node source coverage is not full-client/backend coverage. #107/#109 and target acceptance remain outstanding. Next: coordinator independently reviews/integrates this task and selects any further required evidence without automatically rerunning the native pair.

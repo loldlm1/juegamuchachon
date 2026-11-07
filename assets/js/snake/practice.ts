@@ -1,3 +1,5 @@
+import {encounterText, renderEncounter} from './feedback.ts'
+import {impulsoText} from './impulso.ts'
 import {controls} from './controls.ts'
 import {mountSettings} from './settings.ts'
 import {draw, interpolate, remainingTime} from './render.ts'
@@ -7,6 +9,7 @@ import type {Running} from './protocol.ts'
 import {createGameDiagnostics} from '../game_diagnostics.ts'
 import type {IncidentPhase} from '../game_diagnostics.ts'
 
+/** @deprecated Frozen Canvas practice mount; the engine/worker remain supported. See docs/agents/game-clients.md. */
 export function mountPractice(root: HTMLElement) {
   const diagnostics = createGameDiagnostics(root)
   diagnostics.observe('mount')
@@ -15,15 +18,17 @@ export function mountPractice(root: HTMLElement) {
   const canvas = find<HTMLCanvasElement>('#practice-canvas')
   const startButton = find<HTMLButtonElement>('#practice-start')
   const resetButton = find<HTMLButtonElement>('#practice-reset'), exitButton = find<HTMLButtonElement>('#practice-exit')
-  let profile: {duration_ms: number, rules_version: string}
+  let profile: {duration_ms: number, rules_version: string, game_release: string}
   try {profile = JSON.parse(root.dataset.profile || '')} catch {diagnostics.observe('missing_mount'); return () => diagnostics.dispose()}
   const settings = find('#snake-control-settings')
   if (!status || !stateText || !time || !canvas || !startButton || !resetButton || !exitButton || !settings || !root.dataset.workerSrc || !profile || typeof profile !== 'object') {
     diagnostics.observe('missing_mount'); return () => diagnostics.dispose()
   }
   const settingsCleanup = mountSettings(settings)
-  const hud = createPerformanceHud(root.querySelector('#snake-performance') || null)
+  const hud = createPerformanceHud(root.querySelector('#snake-performance') || null, undefined, () => performance.now(), ['0.5.0', '0.5.1', '0.5.2'].includes(root.dataset.gameRelease || ''))
   const score = root.querySelector<HTMLElement>('#snake-score')
+  const impulso = root.querySelector<HTMLElement>('#snake-impulso')
+  const encounter = root.querySelector<HTMLElement>('#snake-encounter')
   const names: Record<number, string> = {1: 'Tú', 2: 'Bot local'}
   const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-snake-angle],#snake-boost,#snake-joystick')]
   let worker: Worker | null = null, run: string | null = null, sourceUrl: string | null = null
@@ -36,12 +41,15 @@ export function mountPractice(root: HTMLElement) {
 
   function setStatus(value: string, text: string) {
     root.dataset.status = value
+    if (value !== 'running') renderEncounter(encounter, '')
     status.textContent = text
+    if (impulso && value !== 'running') impulso.textContent = value === 'loading' ? 'Impulso sin confirmar.' : 'Impulso no disponible. La práctica no está en curso.'
     startButton.disabled = ['loading', 'running'].includes(value)
     buttons.forEach(button => {button.disabled = value !== 'running'})
   }
   function dispose() {
     run = null; hud.reset()
+    renderEncounter(encounter, '')
     if (deadline !== null) clearTimeout(deadline)
     if (lifetime !== null) clearTimeout(lifetime)
     deadline = lifetime = null
@@ -54,6 +62,7 @@ export function mountPractice(root: HTMLElement) {
     }
     if (sourceUrl) URL.revokeObjectURL(sourceUrl)
     sourceUrl = null; current = previous = null; queued = null
+    if (impulso) impulso.textContent = 'Impulso sin confirmar.'
   }
   function fail(phase: IncidentPhase = 'worker_failed') {
     diagnostics.observe(phase)
@@ -73,7 +82,7 @@ export function mountPractice(root: HTMLElement) {
     let drawn = false
     if (current && previous) {
       try {
-        drawn = draw(canvas, interpolate(previous, current, (now - received) / 100), '1', names)
+        drawn = draw(canvas, interpolate(previous, current, (now - received) / 100, profile.game_release), '1', names)
         if (drawn) diagnostics.observe('first_draw')
       } catch {fail('render_failed'); return}
       steering?.step((now - last) / 1000)
@@ -127,12 +136,14 @@ export function mountPractice(root: HTMLElement) {
         previous = current || message.state; current = message.state; received = performance.now()
         root.dataset.elapsed = String(current.elapsed_ms)
         const player = current.players[0]
+        renderEncounter(encounter, encounterText(current, player))
         if (score) score.textContent = `Masa ganada: ${player.score} puntos`
+        if (impulso) impulso.textContent = impulsoText(current, player).slice(3)
         time.textContent = remainingTime(current.elapsed_ms, current.duration_ms)
         stateText.textContent = `Masa ganada: ${player.score} puntos · Bot local: ${current.players[1].score} puntos` +
           (player.deaths ? ` · Reaparición ${player.deaths}: perdiste ${player.last_loss}; comida de colisión ${player.last_drop}` : '') +
           (player.protected_ms ? ` · Protección: ${(player.protected_ms / 1000).toFixed(1).replace('.', ',')} s · Puedes dirigir; sin recoger, dañar ni bloquear` : '') +
-          (player.boosting ? ' · Impulso activo: gasta masa ganada' : ' · Impulso detenido')
+          impulsoText(current, player)
       }
       worker.onerror = event => {event.preventDefault(); fail()}
       worker.onmessageerror = () => fail()

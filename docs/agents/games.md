@@ -43,4 +43,4 @@ Reuse the bounded game-incident boundary in [ADR 0013](../adr/0013-bounded-game-
 
 Reuse concrete code where the platform already owns the behavior; extract additional shared helpers when actual game requirements justify them. Do not build a generic plugin engine, independent game services, a new monitoring platform or permanent hosting of all old versions solely to satisfy this document.
 
-The first snake primitive supplies the first real-game integration and measurements. Its later art/performance refinement will be discussed in a new thread after primitive approval and merge; that deferred story is not created by this standard.
+The handwritten Culebreo Canvas client is deprecated and frozen under the [game client boundaries](game-clients.md). Preserve its mechanics and compatibility evidence; future Phaser work needs its own approved scope.

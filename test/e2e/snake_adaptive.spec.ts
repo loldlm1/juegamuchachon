@@ -53,7 +53,8 @@ test('three actual players see roster schedules, joint places and exact settleme
       await expect(p.locator('#adaptive-result-explanation')).toContainText('puestos ocupados');
       await expect(p.locator('#adaptive-result-explanation')).toContainText('orden guardado');
       await expect(p.locator('#result-players')).toContainText('puesto 2, puntos 0');
-      const op=await p.locator('#settlement-operation').textContent();await p.reload();await expect(p.locator('#settlement-operation')).toHaveText(op!);
+      await expect(p.locator('#result-players [data-result-row]')).toHaveCount(3);
+      const standings=await p.locator('#result-players').textContent();await p.reload();await expect(p.locator('#result-players')).toHaveText(standings!);
     }
     await page.screenshot({path:test.info().outputPath('adaptive-three-result.png'),fullPage:true});
     expect(errors).toEqual([]);

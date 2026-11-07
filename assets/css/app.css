@@ -200,7 +200,11 @@
 .snake-hud { position: absolute; top: max(.5rem, env(safe-area-inset-top)); left: max(.75rem, env(safe-area-inset-left)); max-width: calc(100% - 8.5rem); padding: .4rem .55rem; border-radius: .5rem; background: #101e2bd9; pointer-events: none; font-size: .75rem; line-height: 1.4; }
 .snake-hud h1 { font-weight: 700; font-size: .875rem; }
 .snake-hud p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.snake-hud #snake-impulso, .snake-hud #snake-encounter { white-space: normal; overflow: visible; text-overflow: clip; }
 .snake-performance { position: absolute; top: max(.5rem, env(safe-area-inset-top)); right: max(.75rem, env(safe-area-inset-right)); padding: .35rem .45rem; border-radius: .4rem; background: #101e2bd9; font: .75rem/1.4 ui-monospace, monospace; pointer-events: none; }
+.snake-performance-precise { max-width: 7.5rem; text-align: right; }
+.snake-game[data-game-release="0.5.0"] .snake-game-menu { top: calc(max(.5rem, env(safe-area-inset-top)) + 3.6rem); }
+.snake-practice-game[data-game-release="0.5.0"] .snake-game-panel { max-height: calc(100dvh - 11rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
 .snake-game-menu { position: absolute; z-index: 10; top: calc(max(.5rem, env(safe-area-inset-top)) + 2.3rem); right: max(.75rem, env(safe-area-inset-right)); max-width: calc(100% - 1.5rem); }
 .snake-game-menu > summary { margin-left: auto; width: fit-content; }
 .snake-game-panel { display: grid; gap: .8rem; width: min(32rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 8rem); overflow: auto; margin-top: .4rem; padding: 1rem; border: 1px solid #72c9c4; border-radius: .6rem; background: #101e2bf5; color: #f0f6fa; }

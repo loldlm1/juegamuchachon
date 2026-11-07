@@ -51,9 +51,9 @@ defmodule JuegamuchachonWeb.SnakeSteeringJourneyTest do
   } do
     %{conn: owner} = Juegamuchachon.AdminFixtures.mfa_owner(conn)
     body = get(owner, "/admin/salas/configuracion?game=snake-primitive") |> html_response(200)
-    assert body =~ "snake-configured-steering-rules-v1"
+    assert body =~ "snake-configured-feedback-rules-v1"
     assert body =~ "giro según tamaño"
-    assert body =~ "Candidata 0.2.0"
+    assert body =~ "Candidata 0.5.2"
     assert body =~ "future-room-settings"
   end
 
@@ -70,7 +70,8 @@ defmodule JuegamuchachonWeb.SnakeSteeringJourneyTest do
           settings |> Ecto.Changeset.change(max_players: n) |> Repo.update()
         end)
 
-      {:ok, room} = Rooms.open_game_room("snake-primitive")
+      {:ok, quote} = SnakeSteeringProfile.quote(%{max_players: n})
+      {:ok, room} = Repo.insert(struct(Rooms.Room, quote))
       assert room.game_release == "0.2.0"
       assert room.rules_version == "snake-configured-steering-rules-v1"
 
@@ -150,6 +151,23 @@ defmodule JuegamuchachonWeb.SnakeSteeringJourneyTest do
       assert Enum.sum(prizes) == n * 8500
       assert Enum.all?(prizes, &(&1 > 0))
       assert length(SnakeSteeringProfile.schedule(match.contract, n)) == n
+
+      {:ok, standings} =
+        Juegamuchachon.Settlements.Standings.read(
+          get_session(hd(players).conn, :user_token),
+          match.id
+        )
+
+      assert standings.finality == :settled
+
+      for player <- players do
+        row = Enum.find(standings.players, &(&1.username == player.user.username))
+        receipt = Settlements.owner_receipt(settled, player.user.id)
+        saved = Enum.find(outcome["players"], &(&1["user_id"] == player.user.id))
+
+        assert {row.rank, row.score, row.prize_minor, row.net_minor} ==
+                 {saved["rank"], saved["score"], receipt["prize_minor"], receipt["net_minor"]}
+      end
 
       for player <- players do
         row = Enum.find(settled.financial_receipt["players"], &(&1["user_id"] == player.user.id))

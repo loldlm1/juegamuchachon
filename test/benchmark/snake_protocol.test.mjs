@@ -51,3 +51,49 @@ test('contact and steering join replies retain optional safe correlation without
   response.players.pop();assert.equal(decodeSnakeFrame(JSON.stringify(['1','1','game:'+match,'phx_reply',{status:'ok',response}]),match,ids),null);
  }
 });
+
+for (const selection of ['feedback-0.5.0','feedback-0.5.1','feedback-0.5.2']) test('explicit feedback measurement reader keeps original defaults and binds personalized packets to the actual actor',()=>{
+ const current={...state(),rules_version:'snake-configured-feedback-rules-v1',
+  impulso:{user_id:1,available:false,reason:'no_resource',credit_ms:0,boosting:false},
+  encounter:{user_id:1,cause:null,retained_mass:0}};
+ const policy={selection,ownId:'1'};
+ assert.equal(decodeSnakeFrame(wire(current),match,ids),null);
+ assert.equal(decodeSnakeFrame(wire(current),match,ids,null,policy)?.state.rules_version,current.rules_version);
+ for(const invalid of [{...policy,selection:'latest'},{...policy,ownId:'2'},{...policy,ownId:'13'},
+  {...policy,game_release:'0.6.0'},{}])
+  assert.equal(decodeSnakeFrame(wire(current),match,ids,null,invalid),null);
+ for(const invalid of [{...current,impulso:{...current.impulso,credit_ms:501}},
+  {...current,encounter:{...current.encounter,user_id:2}},
+  {...current,rules_version:'snake-configured-coiling-rules-v1'},
+  {...current,duration_ms:30000}])assert.equal(decodeSnakeFrame(wire(invalid),match,ids,null,policy),null);
+ const terminal={status:'pending_settlement',outcome:{version:1,rules_version:current.rules_version,
+  elapsed_ms:300000,payout_version:'snake-adaptive-v1',players:ids.map(id=>({user_id:Number(id),score:0,rank:1}))}};
+ assert.equal(decodeSnakeFrame(wire(terminal),match,ids,null,policy)?.state.status,'pending_settlement');
+ assert.equal(decodeSnakeFrame(wire(terminal),match,ids),null);
+});
+
+test('rejected input replies expose only a fixed safe reason enum for original and selected profiles',()=>{
+ for(const policy of [undefined,{selection:'feedback-0.5.0',ownId:'1'}]){
+  for(const reason of ['finished','sequence','invalid_input','rate_limited','unauthorized','unavailable']){
+   const raw=JSON.stringify(['1','2','game:'+match,'phx_reply',{status:'error',response:{reason,password:'must-never-survive'}}]);
+   const decoded=decodeSnakeFrame(raw,match,ids,null,policy);
+   assert.equal(decoded?.rejected_reason,reason);assert.equal(decoded.rejected,true);
+   assert.equal(JSON.stringify(decoded).includes('must-never-survive'),false);
+  }
+  for(const reason of ['private-untrusted-secret','unmatched_topic','unmatched topic private','private unmatched topic',{password:'must-never-survive'},null,undefined]){
+   const raw=JSON.stringify(['1','2','game:'+match,'phx_reply',{status:'error',response:{reason}}]);
+   assert.equal(decodeSnakeFrame(raw,match,ids,null,policy)?.rejected_reason,'other');
+  }
+ }
+});
+
+test('ordinary closed-topic V2 error maps only its exact proved wire string to unmatched_topic',()=>{
+ for(const policy of [undefined,{selection:'feedback-0.5.0',ownId:'1'},{selection:'feedback-0.5.1',ownId:'1'}]){
+  // Same fixed envelope as SnakeFiniteCloseWireTest, with owned identifiers
+  // replaced. A missing join ref is the production closed-topic reply shape.
+  const raw=JSON.stringify([null,'5','game:'+match,'phx_reply',{status:'error',response:{reason:'unmatched topic'}}]);
+  assert.deepEqual(decodeSnakeFrame(raw,match,ids,null,policy),{
+   join:null,ref:'5',topic:'game:'+match,event:'phx_reply',rejected:true,rejected_reason:'unmatched_topic'});
+  assert.equal(decodeSnakeFrame(raw,'foreign',ids,null,policy),null);
+ }
+});

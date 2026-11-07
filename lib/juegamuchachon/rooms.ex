@@ -194,7 +194,7 @@ defmodule Juegamuchachon.Rooms do
 
   defp current_quote(%{game_key: "snake-primitive"} = settings),
     do:
-      Juegamuchachon.Games.SnakeSteeringProfile.quote(
+      Juegamuchachon.Games.SnakeDisplayProfile.quote(
         Map.take(settings, [:entry_minor, :fee_basis_points, :max_players, :duration_seconds])
       )
 
@@ -325,6 +325,10 @@ defmodule Juegamuchachon.Rooms do
       error -> error
     end
   end
+
+  @doc "Coherent, read-only room view authorized by a current session and pinned admission."
+  def snapshot(token, room_id, participation_id \\ :any),
+    do: Juegamuchachon.Rooms.Snapshot.read(token, room_id, participation_id)
 
   def join(scope, room_id, attrs) do
     command(scope, room_id, attrs, ~w(operation_id quote_id), fn wallet, room, operation_id ->

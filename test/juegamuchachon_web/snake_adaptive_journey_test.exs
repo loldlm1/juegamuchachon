@@ -11,7 +11,13 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
 
   defmodule WallClock do
     @behaviour Juegamuchachon.Clock
-    def utc_now, do: DateTime.new!(Date.utc_today(), ~T[16:00:00], "Etc/UTC")
+    def utc_now,
+      do:
+        DateTime.add(
+          DateTime.new!(Date.utc_today(), ~T[16:00:00], "Etc/UTC"),
+          div(GameFixtures.Clock.monotonic_ms(), 1000),
+          :second
+        )
   end
 
   defmodule Layout do
@@ -116,6 +122,7 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
       assert settled.financial_receipt["gross_minor"] == n * 10_000
       assert settled.financial_receipt["fee_minor"] == n * 1500
       assert pot(match.id) == 0
+      assert_standings(settled, players)
 
       for {player, prize} <- Enum.zip(players, expected) do
         {:ok, result, _} = live(player.conn, "/partidas/#{match.id}/resultado")
@@ -172,6 +179,7 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
       {:ok, settled} = Settlements.settle(match.id)
       assert Enum.map(settled.financial_receipt["players"], & &1["prize_minor"]) == @expected
       assert settled.financial_receipt["fee_minor"] == 1500 * length(players)
+      assert_standings(settled, players)
 
       assert Enum.sum(@expected) + settled.financial_receipt["fee_minor"] ==
                10_000 * length(players)
@@ -191,13 +199,14 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
           {%{entry_minor: 100, fee_basis_points: 8350}, [2, 1, 0], [23, 17, 10], 250},
           {%{fee_basis_points: 9999}, [1, 0], [1, 1], 19998}
         ] do
-      %{match: match, room: room} = start(conn, scores, attrs)
+      %{match: match, room: room, players: players} = start(conn, scores, attrs)
       advance(match.id, 300_000)
       {:ok, %{"outcome" => _}} = GameRuntime.advance(match.id)
       {:ok, settled} = Settlements.settle(match.id)
       assert settled.financial_receipt["fee_minor"] == fee
       assert Enum.map(settled.financial_receipt["players"], & &1["prize_minor"]) == expected
       assert Enum.sum(expected) + fee == length(scores) * room.entry_minor
+      assert_standings(settled, players)
     end
 
     before = Repo.aggregate(Rooms.Room, :count)
@@ -349,4 +358,35 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
           where: e.account == ^"match:#{id}:pot",
           select: fragment("COALESCE(SUM(?),0)::bigint", e.delta_minor)
       )
+
+  defp assert_standings(match, players) do
+    first = hd(players)
+
+    {:ok, data} =
+      Juegamuchachon.Settlements.Standings.read(get_session(first.conn, :user_token), match.id)
+
+    assert data.finality == :settled
+    assert data.points_state == :saved
+    assert length(data.players) == length(players)
+
+    for player <- players do
+      row = Enum.find(data.players, &(&1.username == player.user.username))
+      saved = Enum.find(match.outcome["players"], &(&1["user_id"] == player.user.id))
+      receipt = Settlements.owner_receipt(match, player.user.id)
+      assert {row.score, row.rank} == {saved["score"], saved["rank"]}
+      assert {row.prize_minor, row.net_minor} == {receipt["prize_minor"], receipt["net_minor"]}
+      assert row.net_minor == row.prize_minor - receipt["entry_minor"]
+
+      assert row.prize_minor ==
+               Repo.one(
+                 from e in Juegamuchachon.Wallets.Entry,
+                   where:
+                     e.operation_id == ^receipt["operation_id"] and
+                       e.account == ^"user:#{player.user.id}:available",
+                   select: fragment("COALESCE(SUM(?),0)::bigint", e.delta_minor)
+               )
+
+      refute inspect(data) =~ receipt["operation_id"]
+    end
+  end
 end

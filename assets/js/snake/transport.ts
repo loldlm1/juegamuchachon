@@ -32,7 +32,7 @@ export function createTransport(channel: Channel, socket: Socket, ids: string[],
   }
   function render(value: unknown) {
     if (disposed || ended) return
-    const state = parseRunning(value, ids)
+    const state = parseRunning(value, ids, ownId)
     if (state) {
       if (state.elapsed_ms < latestElapsed) return
       latestElapsed = state.elapsed_ms; observations++

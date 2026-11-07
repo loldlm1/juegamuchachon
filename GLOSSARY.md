@@ -40,6 +40,14 @@ _Avoid_: Juego (como sinónimo de sala)
 El espacio delimitado en el que se desplazan los participantes y aparece la comida durante una partida. Se distingue de la sala que aloja la partida.
 _Avoid_: Sala, partida (como sinónimos)
 
+**Enroscamiento**:
+La maniobra en la que una serpiente gira de forma sostenida hasta formar una espiral o un anillo con su propio cuerpo. En Culebreo, el contacto con el cuerpo propio es inofensivo.
+_Avoid_: Autocolisión (como sinónimo de la maniobra)
+
+**Impulso**:
+La aceleración temporal de una serpiente que consume masa ganada y reduce la puntuación que conserva. No consume chapitas.
+_Avoid_: Boost, turbo, poder recolectable (como sinónimos)
+
 **Vista de juego**:
 La superficie visible dedicada a jugar una partida o Práctica, con la porción de la arena que observa el jugador, sus indicadores y sus controles. Se distingue de la arena completa y de la sala que aloja la partida.
 _Avoid_: Arena, sala (como sinónimos de vista de juego)

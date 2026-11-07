@@ -16,10 +16,9 @@ defmodule JuegamuchachonWeb.GameDiagnosticsTest do
     File.mkdir_p!(directory)
     File.chmod!(directory, 0o700)
     Supervisor.terminate_child(Juegamuchachon.Supervisor, Diagnostics.Journal)
-    {:ok, journal} = Diagnostics.Journal.start_link(directory: directory)
+    start_link_supervised!({Diagnostics.Journal, directory: directory})
 
     on_exit(fn ->
-      if Process.alive?(journal), do: GenServer.stop(journal)
       Supervisor.restart_child(Juegamuchachon.Supervisor, Diagnostics.Journal)
       File.rm_rf!(directory)
     end)
