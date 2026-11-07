@@ -13,6 +13,12 @@ defmodule JuegamuchachonWeb.SnakeSelectionJourneyTest do
       do: %{seed: {51, 51, 51}, food: for(i <- 1..40, do: {-150.0 + i / 100, 0.0})}
   end
 
+  defmodule RuntimeWallClock do
+    @behaviour Juegamuchachon.Clock
+    def utc_now,
+      do: DateTime.add(DateTime.utc_now(:second), div(GameFixtures.Clock.monotonic_ms(), 1000))
+  end
+
   setup do
     keys = [:snake_preview_enabled, :snake_initializer]
     old = Map.new(keys, &{&1, Application.fetch_env(:juegamuchachon, &1)})
@@ -28,6 +34,203 @@ defmodule JuegamuchachonWeb.SnakeSelectionJourneyTest do
     end)
 
     :ok
+  end
+
+  test "current Culebreo handoff connects discovery and roster to exact results wallet and rankings",
+       %{conn: conn} do
+    old_clock = Application.fetch_env(:juegamuchachon, :clock)
+    Application.put_env(:juegamuchachon, :clock, RuntimeWallClock)
+
+    on_exit(fn ->
+      case old_clock do
+        {:ok, value} -> Application.put_env(:juegamuchachon, :clock, value)
+        :error -> Application.delete_env(:juegamuchachon, :clock)
+      end
+    end)
+
+    %{conn: owner} = Juegamuchachon.AdminFixtures.mfa_owner(conn)
+
+    assert post(owner, "/admin/salas/configuracion", %{
+             "game" => "snake-primitive",
+             "settings" => %{
+               "max_active_rooms" => "2",
+               "min_players" => "2",
+               "max_players" => "2",
+               "entry_amount" => "100",
+               "fee_percent" => "15",
+               "duration_seconds" => "300",
+               "fee_version" => "snake-adaptive-fee-v1",
+               "rules_version" => "snake-configured-feedback-rules-v1"
+             }
+           })
+           |> redirected_to() == "/admin/salas/configuracion?game=snake-primitive"
+
+    {:ok, room} = Rooms.open_game_room("snake-primitive")
+
+    players =
+      for _ <- 1..2 do
+        user = user_fixture()
+        player = log_in_user(conn, user)
+        assert get(player, "/") |> html_response(200) =~ "Culebreo"
+
+        assert post(player, "/juegos/serpientes-preview/competicion", %{}) |> redirected_to() ==
+                 "/salas"
+
+        assert post(player, "/saldo/recargas", %{
+                 "recharge" => %{"operation_id" => Ecto.UUID.generate(), "amount" => "200"}
+               })
+               |> redirected_to() == "/saldo"
+
+        # Ordinary simulated commands establish real older history, not inserted ledger rows.
+        for _ <- 1..25 do
+          assert {:ok, _} =
+                   Wallets.recharge(Juegamuchachon.Accounts.Scope.for_user(user), %{
+                     "operation_id" => Ecto.UUID.generate(),
+                     "amount" => "1"
+                   })
+        end
+
+        attrs = %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
+
+        for _ <- 1..2 do
+          assert post(player, "/salas/#{room.id}/entrar", %{"join" => attrs})
+                 |> redirected_to() == "/salas/#{room.id}"
+        end
+
+        %{user: user, conn: player}
+      end
+
+    [first, second] = players
+    {:ok, lobby, _} = live(first.conn, "/salas/#{room.id}")
+    assert has_element?(lobby, "#room-roster", first.user.username)
+    assert has_element?(lobby, "#room-roster", second.user.username)
+    {:ok, _, _} = live(second.conn, "/salas/#{room.id}")
+    match = Repo.get_by!(Rooms.Match, room_id: room.id)
+    assert has_element?(lobby, "#open-game[href='/partidas/#{match.id}']")
+    assert match.contract["game_release"] == "0.5.2"
+    assert match.contract["boost_quantum_ms"] == 500
+
+    {:ok, socket} =
+      Phoenix.ChannelTest.connect(GameSocket, %{},
+        connect_info: %{session: %{"user_token" => get_session(first.conn, :user_token)}}
+      )
+
+    assert {:ok, %{"status" => "running"}, channel} =
+             subscribe_and_join(socket, GameChannel, "game:" <> match.id)
+
+    command(channel, 1, 0.0, false)
+    assert hd(advance(match, 50)["players"])["score"] == 40
+    command(channel, 2, 0.0, true)
+    assert hd(advance(match, 50)["players"])["boosting"]
+    {:ok, result, _} = live(first.conn, "/partidas/#{match.id}/resultado")
+    GameFixtures.Clock.advance(299_900)
+    assert {:ok, %{"outcome" => outcome}} = GameRuntime.advance(match.id)
+    assert outcome["elapsed_ms"] == 300_000
+    assert has_element?(result, "#result-players [data-prize]", "Sin confirmar")
+    pending_finance = handoff_finance()
+    result |> element("#result-refresh") |> render_click()
+    assert handoff_finance() == pending_finance
+    assert Repo.get!(Rooms.Match, match.id).status == "pending_settlement"
+
+    assert {:ok, settled} = Settlements.settle(match.id)
+    assert {:ok, ^settled} = Settlements.settle(match.id)
+    assert has_element?(result, "#match-result[data-finality='settled']")
+
+    assert {settled.financial_receipt["gross_minor"], settled.financial_receipt["fee_minor"],
+            settled.financial_receipt["pool_minor"]} == {20_000, 3000, 17_000}
+
+    token = get_session(first.conn, :user_token)
+    assert {:ok, standings} = Settlements.Standings.read(token, match.id)
+
+    for player <- players do
+      row = Enum.find(standings.players, &(&1.username == player.user.username))
+
+      receipt =
+        Enum.find(settled.financial_receipt["players"], &(&1["user_id"] == player.user.id))
+
+      assert {row.prize_minor, row.net_minor} == {receipt["prize_minor"], receipt["net_minor"]}
+
+      assert Repo.one!(
+               from e in Wallets.Entry,
+                 where:
+                   e.operation_id == ^receipt["operation_id"] and
+                     e.account == ^"user:#{player.user.id}:available",
+                 select: e.delta_minor
+             ) == row.prize_minor
+
+      refute render(result) =~ player.user.email
+      refute render(result) =~ receipt["operation_id"]
+    end
+
+    withdrawal = Ecto.UUID.generate()
+
+    assert post(first.conn, "/saldo/retiros", %{
+             "withdrawal" => %{"operation_id" => withdrawal, "amount" => "1,25"}
+           })
+           |> redirected_to() == "/saldo"
+
+    {:ok, wallet, _} = live(first.conn, "/saldo?user_id=#{second.user.id}")
+    assert has_element?(wallet, "#wallet-current [data-status-id='#{withdrawal}']", "Pendiente")
+    first_page = handoff_rows(wallet)
+    assert length(first_page) == 25
+    wallet |> element("#wallet-older") |> render_click()
+    older = handoff_rows(wallet)
+    assert older != [] and MapSet.disjoint?(MapSet.new(first_page), MapSet.new(older))
+    assert has_element?(wallet, "#wallet-history[data-first='26'][data-complete='true']")
+
+    assert Enum.sort(first_page ++ older) ==
+             Repo.all(
+               from o in Wallets.Operation,
+                 where: o.user_id == ^first.user.id,
+                 order_by: o.id,
+                 select: o.id
+             )
+
+    assert {:ok, %{history: history}} = Wallets.activity(token)
+    outsider = log_in_user(build_conn(), user_fixture())
+
+    assert {:error, :invalid_cursor} =
+             Wallets.activity(get_session(outsider, :user_token), history.next_cursor)
+
+    assert {:error, :not_found} =
+             Settlements.Standings.read(get_session(outsider, :user_token), match.id)
+
+    assert get(outsider, "/partidas/#{match.id}") |> response(404)
+    before_reads = handoff_finance()
+    wallet |> element("#wallet-current-refresh") |> render_click()
+    assert has_element?(wallet, "#reserved-balance", "1,25 chapitas")
+
+    assert has_element?(
+             wallet,
+             "#available-balance",
+             Juegamuchachon.Money.format(22_500 - 10_000 + standings.own.prize_minor - 125)
+           )
+
+    assert handoff_rows(wallet) == older
+    wallet |> element("#wallet-refresh") |> render_click()
+    assert handoff_rows(wallet) == first_page
+    result |> element("#result-refresh") |> render_click()
+
+    for period <- ["weekly", "daily", "historical"] do
+      {:ok, ranking, _} = live(first.conn, "/ranking?period=#{period}&user_id=#{second.user.id}")
+      assert has_element?(ranking, "#ranking[data-period='#{period}'][data-state='complete']")
+      assert has_element?(ranking, "#ranking-counts", "de 2")
+      assert has_element?(ranking, "#ranking-own", first.user.username)
+      refute has_element?(ranking, "#ranking-own", second.user.username)
+
+      own =
+        Juegamuchachon.Rankings.standings(
+          String.to_existing_atom(period),
+          Juegamuchachon.Accounts.Scope.for_user(first.user)
+        ).own
+
+      assert own.net_minor == standings.own.net_minor
+      ranking |> element("#ranking-refresh") |> render_click()
+    end
+
+    assert handoff_finance() == before_reads
+    assert {:ok, ^settled} = Settlements.settle(match.id)
+    assert handoff_finance() == before_reads
   end
 
   for {profile, release, expected_cost} <- [{:original, "0.2.0", 4}, {:selected, "0.5.2", 2}],
@@ -199,6 +402,20 @@ defmodule JuegamuchachonWeb.SnakeSelectionJourneyTest do
   end
 
   defp gap(a, b), do: :math.sqrt(:math.pow(a["x"] - b["x"], 2) + :math.pow(a["y"] - b["y"], 2))
+
+  defp handoff_rows(view),
+    do:
+      view
+      |> render()
+      |> LazyHTML.from_document()
+      |> LazyHTML.query("#wallet-movements [data-operation-id]")
+      |> LazyHTML.attribute("data-operation-id")
+
+  defp handoff_finance do
+    {Repo.all(from w in Wallets.Wallet, order_by: w.user_id),
+     Repo.all(from o in Wallets.Operation, order_by: o.id),
+     Repo.all(from e in Wallets.Entry, order_by: e.id)}
+  end
 
   defp advance(match, elapsed) do
     GameFixtures.Clock.advance(elapsed)
