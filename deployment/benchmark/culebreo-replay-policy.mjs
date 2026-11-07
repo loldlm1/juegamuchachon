@@ -55,7 +55,7 @@ export function withFinalInputObservations(measured, latest) {
     const source = latest[i]?.input_rejections;
     if (!Array.isArray(source?.events) || source.events.length > 16) throw new Error('bounded_final_input_observations_required');
     const rejections = pick(source, ['limit', 'terminal_pending_limit', 'terminal_pending_lifetime_ms', 'first_terminal_at_ms', 'dropped']);
-    rejections.reasons = pick(source.reasons, ['finished', 'sequence', 'invalid_input', 'rate_limited', 'unauthorized', 'unavailable', 'other']);
+    rejections.reasons = pick(source.reasons, ['finished', 'sequence', 'invalid_input', 'rate_limited', 'unauthorized', 'unavailable', 'unmatched_topic', 'other']);
     rejections.events = source.events.map(event => pick(event, ['reason', 'sequence', 'sent_at_ms', 'reply_at_ms', 'latest_public_status', 'after_terminal']));
     return {...client, final_input_accounting: accounting, final_input_rejections: rejections};
   });

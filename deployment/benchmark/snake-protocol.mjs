@@ -20,7 +20,7 @@ export function decodeSnakeFrame(bytes,match,ids,expectedLeaveRef=null,policy=un
  };
  if(event==='state'){const state=check(p);return state?{join,ref,topic,event,state}:null;}
  if(event!=='phx_reply'||!['ok','error'].includes(p.status)||!p.response||typeof p.response!=='object'||Array.isArray(p.response))return null;
- if(p.status==='error')return {join,ref,topic,event,rejected:true,rejected_reason:['finished','sequence','invalid_input','rate_limited','unauthorized','unavailable'].includes(p.response.reason)?p.response.reason:'other'};
+ if(p.status==='error')return {join,ref,topic,event,rejected:true,rejected_reason:p.response.reason==='unmatched topic'?'unmatched_topic':['finished','sequence','invalid_input','rate_limited','unauthorized','unavailable'].includes(p.response.reason)?p.response.reason:'other'};
  if(typeof expectedLeaveRef==='string'&&expectedLeaveRef.length>0&&ref===expectedLeaveRef&&Object.keys(p.response).length===0)return {join,ref,topic,event,control_leave:true};
  if(Number.isInteger(p.response.seq)&&p.response.seq>0&&p.response.seq<=1000000&&Object.keys(p.response).length===1)return {join,ref,topic,event,reply:p.response};
  const state=check(p.response);return state?{join,ref,topic,event,state}:null;
