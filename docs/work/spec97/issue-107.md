@@ -232,3 +232,21 @@ ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=spec97_issue107 bin/mix-local test test/ju
 ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=spec97_issue107 bin/mix-local test test/juegamuchachon/benchmarks/authorization_read_work_test.exs test/juegamuchachon_web/game_transport_test.exs test/juegamuchachon_web/recovery_test.exs --cover --export-coverage issue107-authorization-read-final --warnings-as-errors
 ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=spec97_issue107 bin/mix-local test test/juegamuchachon_web/per_game_settings_test.exs:71 test/juegamuchachon_web/per_game_settings_test.exs:93 test/juegamuchachon_web/per_game_settings_test.exs:210 test/juegamuchachon_web/snake_feedback_journey_test.exs:167 test/juegamuchachon_web/snake_feedback_journey_test.exs:174 --cover --export-coverage issue107-authorization-compatibility --warnings-as-errors
 ```
+
+
+## Finite-stop input race — persisted decision before finished response
+
+A separate public real-PG Channel counterexample suspends its actual Session,queues the ordinary finite`:tick`before the actual input call,then resumes it. The Session stops normally after saving its valid outcome; the canonical terminal state and normal Channel close are observed before checking the input error. Current selected0.5and **saved0.2on the current application** both receive`unavailable`under the old transport. Initial legacy fixture accidentally opened0.1and failed its0.2setup assertion; that case was not RED,and an earlier both-version claim was corrected. The corrected existing SnakeSteeringProfile saved-offer seam verifies actual0.2before execution. No exact-original application result is claimed by these compatibility fixtures.
+
+Corrected actual **RED2/4PASS,5.2s,seed369679** consists of two unavailable-versus-finished failures and two passing negative controls. Minimal Channel handling gives **GREEN4/4,4.7s,seed500115**. An unavailable input now becomes a known terminal response only after a fresh authorized **persisted non-running** match status; the existing view reauthorizes again before returning the saved private decision. Existing unauthorized behavior stays intact. Still-running/unknown/revoked unavailable paths keep their original unavailable reply. No GameRuntime/profile/asset semantics change.
+
+The still-running control pauses only its fixture Manager,loses the actual runtime while the input waits,and proves the database remains running. Its existing view can synthesize`interrupted`,which is explicitly insufficient for this new durable-decision guard; the input remains unavailable and the Channel open. The revoked-proof control saves a real finite outcome but receives no private terminal state after access is revoked. These controls prevent treating every unavailable input or synthetic view as a valid outcome. Five earlier unavailable replies retain their exact observations and unknown historical cause; no packet is reclassified.
+
+Final affected public/query/race/authority/terminal/refund group **26/26PASS,12.2s,seed83365,`--warnings-as-errors`**,export`issue107-finite-stop-final`. Source-line coverage from this passing current-source export is Games55/66(**83.33%**) and GameChannel80/96(**83.33%**); original/diagnostic/old-Channel exports are not unioned. Test/dev warning-error compiles,global formatting and diff checks pass. Collector/assets/config/priv/mix remain identical to the off base. Whole-application coverage and final combined review remain109/final.
+
+```sh
+ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=spec97_issue107 bin/mix-local test test/juegamuchachon_web/snake_finite_stop_journey_test.exs --only finite_stop
+ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=spec97_issue107 bin/mix-local test test/juegamuchachon_web/snake_finite_stop_journey_test.exs test/juegamuchachon/benchmarks/authorization_read_work_test.exs test/juegamuchachon_web/game_transport_test.exs test/juegamuchachon_web/recovery_test.exs --cover --export-coverage issue107-finite-stop-final --warnings-as-errors
+```
+
+Both independently evidenced backend repairs still require the frozen full N12/300s+Práctica60s,regionalN2/300s and resource-v6/300s quality comparisons under unchanged caps. Prior visible/resource/missing-sample/request/rejection failures remain retained. No107acceptance or post-fix quality pass is claimed.

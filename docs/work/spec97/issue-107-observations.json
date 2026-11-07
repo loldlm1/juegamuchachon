@@ -1,6 +1,6 @@
 {
   "schema": "jm-spec97-issue107-observations-v1",
-  "phase": "evidenced one-fresh-read authorization repair verified locally; prior required quality failures retained; no post-fix whole-profile pass or107acceptance",
+  "phase": "one-fresh-read authorization repair and durable finite-stop response repair verified locally; all prior required quality failures retained; full post-fix matrix not yet run; no107acceptance",
   "frozen_budget": "issue-107-resource-budget.json",
   "frozen_limits_sha256": "0d1f418ed9c2635c7a6bb1611fd444454a0d0e51aebcbfb37bbf27471f853c18",
   "shared_diagnostic_helper_delta": {
@@ -1569,5 +1569,52 @@
       "percent": 83.33333333333333
     },
     "quality_comparison": "required full post-fix profiles not yet run; all earlier failures retained"
+  },
+  "finite_stop_response_fix": {
+    "scope": "selected0.5 and saved0.2 on CURRENT runtime; no exact-original application or historical5cause claim",
+    "red": {
+      "passed": 2,
+      "tests": 4,
+      "failed_cases": [
+        "selected0.5 validqueuednormalstop unavailable!=finished",
+        "saved0.2 CURRENT validqueuednormalstop unavailable!=finished"
+      ],
+      "passing_controls": [
+        "persistedrunning_lostruntime_unavailable",
+        "revoked_identity_no_private_terminal"
+      ],
+      "seconds": 5.2,
+      "seed": 369679
+    },
+    "initial_legacy_setup_error": "opened0.1 instead of intended saved0.2; notRED; earlier both-version claim corrected before implementation",
+    "green": {
+      "passed": 4,
+      "tests": 4,
+      "seconds": 4.7,
+      "seed": 500115
+    },
+    "affected_regressions": {
+      "passed": 26,
+      "tests": 26,
+      "seconds": 12.2,
+      "seed": 83365
+    },
+    "source_sha256": {
+      "lib/juegamuchachon_web/channels/game_channel.ex": "6c434ba2695cbb5e9abe861d84fe465d09035dd2323f742f4a4e2057c9712997",
+      "test/juegamuchachon_web/snake_finite_stop_journey_test.exs": "af30237a181767eb42f0350d0aa72e311accd253cb7c1efadff63261fc0c3a1b"
+    },
+    "coverage": {
+      "Games": {
+        "covered": 55,
+        "executable": 66,
+        "percent": 83.33333333333333
+      },
+      "GameChannel": {
+        "covered": 80,
+        "executable": 96,
+        "percent": 83.33333333333333
+      }
+    },
+    "quality_comparison": "required full post-fix profiles not yet run; no gate waiver or historical reply reclassification"
   }
 }
