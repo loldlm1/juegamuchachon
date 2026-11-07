@@ -16,6 +16,7 @@ test('reports fixed observations and diagnostic IDs without raw errors, URLs or 
   assert.equal(join.diagnostic.context, token)
   assert.equal(sent[0].path, '/juegos/incidencias')
   assert.equal(sent[0].options.credentials, 'same-origin')
+  assert.equal(sent[0].options.keepalive, true)
   assert.equal(sent[0].options.headers['x-csrf-token'], 'csrf-private')
   assert.deepEqual(sent.map(item => item.body.phase), ['join_start', 'reply_received', 'first_draw'])
   assert.equal(sent[1].body.socket_id, 'zyxwvutsrqponmlkjihgfedcb')
@@ -33,8 +34,10 @@ test('deduplicates frame failures, bounds events and keeps only one report in fl
   for (let i = 0; i < 1000; i++) {reporter.joinParams(); reporter.observe('invalid_state')}
   assert.equal(requests.length, 1)
   reporter.dispose()
-  assert.ok(requests[0].signal.aborted)
-  finish({ok: false}); await tick()
+  assert.equal(requests[0].signal.aborted, false)
+  finish({ok: true}); await tick()
+  reporter.observe('recovered'); reporter.localRun()
+  assert.deepEqual(reporter.joinParams(), {})
   assert.equal(requests.length, 1)
 })
 test('failed or disposed reporting is silent and cannot recursively report itself', async () => {
@@ -58,18 +61,23 @@ test('synchronous reporting failures and local-run resets stay bounded and dispo
   assert.deepEqual(reporter.joinParams(), {})
 })
 
-test('an unresponsive reporting request is aborted at its bounded deadline', async () => {
+for (const disposed of [false, true]) test(`an unresponsive reporting request keeps its bounded deadline after dispose=${disposed}`, async () => {
   const originalSet = globalThis.setTimeout, originalClear = globalThis.clearTimeout
   const timers = new Map<number, Function>()
   let signal: AbortSignal | undefined
-  globalThis.setTimeout = ((callback: Function) => {timers.set(1, callback); return 1}) as any
+  globalThis.setTimeout = ((callback: Function, delay: number) => {assert.equal(delay, 2000); timers.set(1, callback); return 1}) as any
   globalThis.clearTimeout = ((id: number) => timers.delete(id)) as any
   const reporter = createGameDiagnostics(root(), {id: () => 'abcdefghijklmnopqrstuvwx', fetch: (_path, options) => {
     signal = options.signal as AbortSignal
     return new Promise((_resolve, reject) => signal!.addEventListener('abort', () => reject(Error('private'))))
   }})
   try {
-    reporter.observe('mount'); assert.equal(timers.size, 1)
+    reporter.observe('mount'); reporter.observe('first_draw'); assert.equal(timers.size, 1)
+    if (disposed) {
+      reporter.dispose(); reporter.dispose()
+      assert.equal(signal?.aborted, false)
+      assert.equal(timers.size, 1)
+    }
     timers.get(1)!(); await tick()
     assert.ok(signal?.aborted)
     assert.equal(timers.size, 0)
@@ -77,11 +85,14 @@ test('an unresponsive reporting request is aborted at its bounded deadline', asy
   } finally {reporter.dispose(); globalThis.setTimeout = originalSet; globalThis.clearTimeout = originalClear}
 })
 
-test('a real connection recovery can resume observation after a failed report without recursive retries', async () => {
+for (const failure of ['transport', 'http']) test(`a real connection recovery resumes observation after ${failure} failure without recursive retries`, async () => {
   const phases: string[] = []
   const reporter = createGameDiagnostics(root(), {id: () => 'abcdefghijklmnopqrstuvwx', fetch: async (_path, options) => {
     phases.push(JSON.parse(options.body as string).phase)
-    if (phases.length === 1) throw Error('private transport failure')
+    if (phases.length === 1) {
+      if (failure === 'transport') throw Error('private transport failure')
+      return {ok: false} as Response
+    }
     return {ok: true} as Response
   }})
   reporter.observe('disconnected'); await tick()
