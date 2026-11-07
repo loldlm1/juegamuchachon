@@ -1,0 +1,52 @@
+# Ticket 107: completed display-patch resource comparison
+
+The [reviewed source pair](issue-107-display-checkpoint.md#reviewed-matched-source-freeze-and-selected-verification) completed once, sequentially: exact-originalf76a5ea,then current0.5.2at4586e36. **Original:27/31 fixed scalar PASS,four FAIL. Current:29/31PASS,draw interval and peer arrival age FAIL.** One current input remains interrupted with an unknown acceptance/reply cause.107is unaccepted; no failed gate is waived by this report.
+
+Both runs retain the same v6roles/controllers,N2ordinary rendered players,no boost,natural/collision-food rules,full300000ms native/saved duration,1280×1000/DPR1 and child-only display isolation. Detailed Canvas costs=false,age tracing=true,death tracing=true,visible-stage tracing=false. Both complete serial prerequisite sequences finished before either timed server. The exact owned server stopped and its absence was checked before each guarded12-account cleanup; all commands exited and sources remain frozen/clean. No other heavy work overlapped either window.
+
+## Whole-window results
+
+| Fixed scalar | Original actual | Current actual | Unchanged ceiling |
+| --- | ---: | ---: | ---: |
+| Draw-interval mean ms,main/peer | **30.238135/30.167335 FAIL** | **30.968930/30.838796 FAIL** | 30.044 |
+| Event→send mean ms,worst | **3.282974 FAIL** | PASS | 3.108 |
+| Running full-update mean ms | **1.520922 FAIL** | 1.222820 | 1.504 |
+| Actual channel-queue mean ms | **1.288606 FAIL** | .841512 | 1.274 |
+| Arrival→draw maximum ms,main/peer | 212.1/212.5 | 202.2/**281.2 FAIL** | 222 |
+| Canvas mean ms,main/peer | .487838/.479696 | .532172/.518084 | .550 |
+| Step mean ms | .310094 | .297946 | .328 |
+| Channel-handler mean ms | 13.832929 | 7.891675 | 14.091 |
+| Whole-after VM maximum bytes | 98500792 | 96869608 | 107567082 |
+
+All applicable p95 and seven zero-error scalars pass,including draw p95bucket100ms and worst Canvas2ms. Runtime overruns,skips,PG/invalid/cohort-overflow and client invalid/timeouts/native errors are0. Exact comparisons use full precision; displayed rounding supplies no allowance. All25runtime interval histograms/10counters and whole-after maxima retain their actual scopes. Canonical limits SHA256 remains `0d1f418ed9c2635c7a6bb1611fd444454a0d0e51aebcbfb37bbf27471f853c18`; this new original cannot rebase it.
+
+| Completed raw | Bytes / SHA256 | Wall / saved ms | Collector interval / preflight remaining ms |
+| --- | --- | --- | --- |
+| Original |1019926 / `e96f37c4e2d5a26260359501b77f00e99c1462d6789db3c56c9814edff97434a`|301795 /300000|305890.719 /580863|
+| Current |1023930 / `b8217667998167a0940664a317bb9a2c3bb0ac79cf3eb8d66acc817ebef0835c`|301966 /300000|307287.863 /569217|
+
+Both600000ms collectors were active before/after and retained>=400000ms at preflight. Current23actual helpers/original21,exact parser/observer bindings and product identities match the corrected manifest. Original remains exacte3; current remains reviewedceca0.5.2. Collection.ok means completion,not quality acceptance.
+
+Original main reaches132coordinates/587.999668arc,215strict joint48/208 and36strict joint119/528samples; current127/564.000836,223lower and14upper samples. Coordinate-only upper counts38/15 remain distinct. Current elapsed285131's119coordinates/527.999721arc is explicitly unqualified; no tolerance bridges528. All other stored outputs,including every larger body,remain included. Original food38–40/total coordinates24–149;current35–40/24–150. Different geometry/dwell populations and sequential host timing prevent a causal rendering-speedup claim.
+
+## Inputs,errors and money
+
+Original1306+1289inputs are all ACKed. Current main1254sent=1253ACK+1interrupted;peer1238/1238ACK. Both measured/final ledgers retain0lateACK,rejected,timeouts,pending or unresolved. Every eight-category reason map,including unmatched_topic,remains0. The interruption is neither erased nor recast as a known reply or finished exception; its cause/acceptance is unproved. Runtime accepted2595/2491 equals observed ACK totals in these packets;runtime rejected0 is a separate boundary.
+
+Each run retains10raw failed requests. All10 independently satisfy the existing same-request observed-prior202 incident-POST cancellation predicate;unexpected,page,console,HTTP-status and dropped/observation/detach diagnostics are0. No incident-durability claim follows. Ordinary saved-result/wallet/ledger readbacks preserve20000gross=3000house+17000poolminor,2commits/settlements and0pot/reserved/incoming. Original final scores135/5,current129/12;both observed deaths1/1,protection19/19,collision-food observations0 and boost0. Death cause is not inferred.
+
+## Captured age context and remaining attribution
+
+Original roles and currentmain have valid zero-crossing windows:records[],source-defined missing-prefix defaults2/2,null split/bracket and no diagnostic/drop/unfinished flags. Currentpeer has two cumulative crossings and one complete seven-row first-crossing context. First255.4ms=255.1before clear+.3clear→completion;preceding retained ages189.3/221.1 and next retained age11.3ms. Browser bracketing308.9ms and public elapsed318ms correspond to observed91524→91842;their clocks stay separate. First crossing is not the281.2ms global maximum and no unpaired maximum is joined to its timestamp.
+
+The first stale scene was already over budget before drawing began. This does not locate producer,delivery,parsing,main-thread or application-incorporation cause. Whole-after scheduled-lateness212ms/interval262ms and their means are unpaired with that browser event. Canvas completion measures JavaScript work;it does not measure browser raster/compositor/presentation or all work between clear calls. No causal DOM speedup or fix is claimed.
+
+All-completed controller populations remain separate from one-second samples: original1262/1261calls,means4.228932/.038743ms,p95buckets20/.1;current1221/1220calls,means3.770292/.042362,p95buckets20/.1. Whole-helper Node CPU82.143266/84.765210s includes setup/readback and cannot explain a specific draw. Full bins,tails and counters remain in private safe projections/raw artifacts.
+
+## Independent evidence and next action
+
+Root's completed-packet extractions independently agree with both offline audits. Original audit6963bytes,SHA256 `7826380c59d2b6cab6b4a9281e3a712aeec927f161b57e5a3e6a2f34d9855a39`;safe base44667bytes SHA256 `7ca2907cc67761b7901cc1182148f106ebf07bd4315b5b8823b0c9a91076a246`;extension18174bytes SHA256 `367e0f540ac69a87712fe118524322504b66a1d090b85e585a2d1ec1986c7d27`. Current audit8077bytes SHA256 `608ba321b714a130e1ee487d650f083848921b1d18f96cbbca59812fadf2fe4f`;base48008bytes SHA256 `1ca6ee7488dbbd944011837abd8a56ebf83d34f0280bc4d07082946ebc3e771e`;extension26254bytes SHA256 `7770074383efdc1dc8595d95b40227938671cde8a899d5b9303ed116c2d82427`. Audits use only granted completed data,Git and stdlib;no app/browser/database/test rerun or live ledger reread.
+
+Worker receipt10393bytes SHA256 `9fe00d60f77bee1a68e94084e8a0c27a7b9b66e3aca0058b86c04f6784a21bc5` retains commands,ownership/stop/cleanup and setup limits. Four shell-redirection logs were initially0664 inside continuously0700private directories;all were corrected0600 without changing bytes/hashes. No public artifact or credential was printed. Future launcher creation must set private file modes before redirection. Frozen sources,budgets,PG/container/volume and unrelated services/human-QA cohorts are preserved.
+
+Next selected work is two bounded **source-only** investigations: producer→Channel→probe freshness,including the unclassified interrupted input;and browser frame work before/after the measured Canvas calls. Each must identify a concrete counterexample or the smallest missing timing join before any instrumentation,optimization or further run is selected. All earlier failures and the [unanswered response-definition proposal](issue-107-visible-gate-proposal.md) remain binding.107is unaccepted,109waits,PR110draft;no main merge,release or staging deployment occurred.
