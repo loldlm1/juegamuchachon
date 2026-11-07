@@ -45,10 +45,18 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohort do
 
   def verify(m), do: verify(m, :original)
   def verify_candidate(m), do: verify(m, :feedback)
+  def verify_camera(m), do: verify(m, :camera)
 
-  def verify_growth_candidate(m) do
+  def verify_growth_candidate(m), do: verify_growth(m, :feedback)
+  def verify_growth_camera(m), do: verify_growth(m, :camera)
+
+  defp verify_growth(m, selection) do
     :ok = guard()
-    true = m["profile"]["name"] == "snake12-feedback"
+
+    true =
+      m["profile"]["name"] ==
+        if(selection == :camera, do: "snake12-camera", else: "snake12-feedback")
+
     ids = owned_ids!(m)
     active = Enum.take(ids, 2)
     [room_id] = m["rooms"]
@@ -61,8 +69,9 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohort do
     true =
       {c["game_release"], c["rules_version"], c["adapter"], c["duration_ms"], c["entry_minor"],
        c["fee_basis_points"], c["boost_quantum_ms"], c["movement_version"]} ==
-        {"0.5.0", "snake-configured-feedback-rules-v1", "snake-configured-feedback-v1", 300_000,
-         10_000, 1500, 500, "coil-radius-v1"}
+        {if(selection == :camera, do: "0.5.1", else: "0.5.0"),
+         "snake-configured-feedback-rules-v1", "snake-configured-feedback-v1", 300_000, 10_000,
+         1500, 500, "coil-radius-v1"}
 
     :ok = Contracts.validate_outcome(match.outcome, c, active)
     scores = Enum.sort_by(match.outcome["players"], &{-&1["score"], &1["user_id"]})
@@ -196,7 +205,11 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohort do
     :ok = guard()
 
     true =
-      m["profile"]["name"] == if(selection == :feedback, do: "snake12-feedback", else: "snake12")
+      m["profile"]["name"] ==
+        Map.fetch!(
+          %{feedback: "snake12-feedback", camera: "snake12-camera", original: "snake12"},
+          selection
+        )
 
     ids = owned_ids!(m)
     [room_id] = m["rooms"]
@@ -209,10 +222,10 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohort do
     profile = {m["profile"]["rules"], c["rules_version"], c["adapter"], c["game_release"]}
 
     accepted =
-      if selection == :feedback do
+      if selection in [:feedback, :camera] do
         [
           {"snake-configured-feedback-rules-v1", "snake-configured-feedback-rules-v1",
-           "snake-configured-feedback-v1", "0.5.0"}
+           "snake-configured-feedback-v1", if(selection == :camera, do: "0.5.1", else: "0.5.0")}
         ]
       else
         [
@@ -234,7 +247,7 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohort do
         true =
           {c["movement_version"], c["camera"]} == {"size-aware-radius-v1", "own-follow-520"}
 
-    if selection == :feedback,
+    if selection in [:feedback, :camera],
       do:
         true =
           {c["boost_quantum_ms"], c["speed_per_second"], c["boost_speed_per_second"],
@@ -446,7 +459,7 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohort do
 
     true =
       m["schema"] == "jm-benchmark-actors-v1" and
-        m["profile"]["name"] in ["snake12", "snake12-feedback"] and
+        m["profile"]["name"] in ["snake12", "snake12-feedback", "snake12-camera"] and
         Juegamuchachon.Benchmarks.Operator.valid_saved_profile?(m["profile"]) and
         length(m["actors"]) == 12 and length(Enum.uniq_by(m["actors"], & &1["id"])) == 12 and
         length(m["rooms"]) <= 1

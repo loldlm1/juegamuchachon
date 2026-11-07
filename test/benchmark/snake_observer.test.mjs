@@ -79,14 +79,14 @@ test('feedback observer explicitly reads only the configured own candidate packe
 
 test('bounded rejection provenance correlates both terminal orders without retaining payloads or changing ACK histograms',async()=>{
  const browser=await chromium.launch({headless:true});try{
-  for(const selection of ['original-0.2.0','feedback-0.5.0'])for(const terminalFirst of [false,true]){
+  for(const selection of ['original-0.2.0','feedback-0.5.0','feedback-0.5.1'])for(const terminalFirst of [false,true]){
    const page=await browser.newPage();await page.goto('about:blank');
    await page.evaluate(()=>{window.WebSocket=class extends EventTarget{send(){};};});
    await page.evaluate(snakeObserverSource({selection}));
    const result=await page.evaluate(({selection,terminalFirst})=>{
     window.__snakeProbe.configure(1,['1','2'],'m');const socket=new WebSocket('https://example.test/game/websocket');
-    const rules=selection==='feedback-0.5.0'?'snake-configured-feedback-rules-v1':'snake-configured-steering-rules-v1';
-    const state={status:'running',rules_version:rules,elapsed_ms:299900,duration_ms:300000,arena_radius:400,natural_introduced:40,boost_enabled:true,sequences:{1:0,2:0},players:[1,2].map(user_id=>({user_id,x:0,y:0,angle:0,score:0,body:[{x:0,y:0}],boosting:false,protected_ms:0,deaths:0,last_loss:0,last_drop:0,last_collision_ms:0})),food:[],...(selection==='feedback-0.5.0'?{impulso:{user_id:1,available:false,reason:'no_resource',credit_ms:0,boosting:false},encounter:{user_id:1,cause:null,retained_mass:0}}:{})};
+    const rules=selection!=='original-0.2.0'?'snake-configured-feedback-rules-v1':'snake-configured-steering-rules-v1';
+    const state={status:'running',rules_version:rules,elapsed_ms:299900,duration_ms:300000,arena_radius:400,natural_introduced:40,boost_enabled:true,sequences:{1:0,2:0},players:[1,2].map(user_id=>({user_id,x:0,y:0,angle:0,score:0,body:[{x:0,y:0}],boosting:false,protected_ms:0,deaths:0,last_loss:0,last_drop:0,last_collision_ms:0})),food:[],...(selection!=='original-0.2.0'?{impulso:{user_id:1,available:false,reason:'no_resource',credit_ms:0,boosting:false},encounter:{user_id:1,cause:null,retained_mass:0}}:{})};
     const receive=(ref,payload,event='phx_reply')=>socket.dispatchEvent(new MessageEvent('message',{data:JSON.stringify(['1',ref,'game:m',event,payload])}));
     receive(null,state,'state');socket.send(JSON.stringify(['1','2','game:m','input',{seq:1,angle:0,boost:false}]));
     const terminal={status:'pending_settlement',outcome:{version:1,elapsed_ms:300000,rules_version:rules,payout_version:'snake-adaptive-v1',players:[{user_id:1,score:0,rank:1},{user_id:2,score:0,rank:1}]}};

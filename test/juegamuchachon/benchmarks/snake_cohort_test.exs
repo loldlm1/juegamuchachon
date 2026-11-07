@@ -108,6 +108,32 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
     assert Repo.aggregate(Rooms.Room, :count) == 0
   end
 
+  test "exact camera patch cohort fails before provisioning on wrong settings and retains the unchanged workload" do
+    users = Repo.aggregate(Accounts.User, :count)
+    assert {:error, :policy_mismatch} = Operator.prepare(Ecto.UUID.generate(), "snake12-camera")
+    assert Repo.aggregate(Accounts.User, :count) == users
+    settings = Repo.get!(Rooms.GameSettings, "snake-primitive")
+
+    settings
+    |> Ecto.Changeset.change(rules_version: "snake-configured-feedback-rules-v1")
+    |> Repo.update!()
+
+    assert {:ok, m} = Operator.prepare(Ecto.UUID.generate(), "snake12-camera")
+    assert m.profile.rules == "snake-configured-feedback-rules-v1"
+
+    assert {m.profile.competitors, m.profile.seats, m.profile.input_hz, m.profile.duration_ms} ==
+             {12, 12, 5, 300_000}
+
+    assert length(m.actors) == 12
+    saved = m |> Jason.encode!() |> Jason.decode!()
+    assert Operator.valid_saved_profile?(saved["profile"])
+
+    assert {:error, :invalid_profile} =
+             Operator.prepare(Ecto.UUID.generate(), "snake12-camera-latest")
+
+    assert Repo.aggregate(Rooms.Room, :count) == 0
+  end
+
   test "saved contact0.1 reader preserves exact legacy contract while rejecting a current-profile mismatch" do
     alias Juegamuchachon.{GameRuntime, Games, Settlements}
     alias Juegamuchachon.Games.SnakeConfiguredProfile
@@ -178,7 +204,9 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
         {"snake12", Juegamuchachon.Games.SnakeSteeringProfile, :verify, "0.2.0",
          "size-aware-radius-v1", "snake-configured-steering-rules-v1"},
         {"snake12-feedback", Juegamuchachon.Games.SnakeFeedbackProfile, :verify_candidate,
-         "0.5.0", "coil-radius-v1", "snake-configured-feedback-rules-v1"}
+         "0.5.0", "coil-radius-v1", "snake-configured-feedback-rules-v1"},
+        {"snake12-camera", Juegamuchachon.Games.SnakeCameraProfile, :verify_camera, "0.5.1",
+         "coil-radius-v1", "snake-configured-feedback-rules-v1"}
       ] do
     @cohort_name name
     @cohort_profile profile
@@ -241,7 +269,7 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
       assert result.contract["game_release"] == @cohort_release
       assert result.contract["movement_version"] == @cohort_movement
 
-      if @cohort_reader == :verify_candidate,
+      if @cohort_reader in [:verify_candidate, :verify_camera],
         do: assert_raise(MatchError, fn -> SnakeCohort.verify(saved) end)
 
       assert length(result.operation_ids) == length(Enum.uniq(result.operation_ids))
@@ -319,80 +347,92 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
     refute Repo.get(Accounts.User, actor.id)
   end
 
-  test "separate feedback growth readback proves exactly two owned ready players and unchanged unused cohort funds" do
-    alias Juegamuchachon.{GameRuntime, Games, Settlements}
-    settings = Repo.get!(Rooms.GameSettings, "snake-primitive")
+  for {name, profile, reader, release} <- [
+        {"snake12-feedback", Juegamuchachon.Games.SnakeFeedbackProfile, :verify_growth_candidate,
+         "0.5.0"},
+        {"snake12-camera", Juegamuchachon.Games.SnakeCameraProfile, :verify_growth_camera,
+         "0.5.1"}
+      ] do
+    @growth_name name
+    @growth_profile profile
+    @growth_reader reader
+    @growth_release release
+    test "#{@growth_name} growth readback proves exactly two owned ready players and unchanged unused cohort funds" do
+      alias Juegamuchachon.{GameRuntime, Games, Settlements}
+      settings = Repo.get!(Rooms.GameSettings, "snake-primitive")
 
-    settings
-    |> Ecto.Changeset.change(rules_version: "snake-configured-feedback-rules-v1")
-    |> Repo.update!()
+      settings
+      |> Ecto.Changeset.change(rules_version: "snake-configured-feedback-rules-v1")
+      |> Repo.update!()
 
-    {:ok, m} = Operator.prepare(Ecto.UUID.generate(), "snake12-feedback")
-    {:ok, quote} = Juegamuchachon.Games.SnakeFeedbackProfile.quote()
-    room = Repo.insert!(struct(Rooms.Room, quote))
+      {:ok, m} = Operator.prepare(Ecto.UUID.generate(), @growth_name)
+      {:ok, quote} = apply(@growth_profile, :quote, [])
+      room = Repo.insert!(struct(Rooms.Room, quote))
 
-    actors =
-      for actor <- Enum.take(m.actors, 2) do
-        user = Accounts.get_user!(actor.id)
+      actors =
+        for actor <- Enum.take(m.actors, 2) do
+          user = Accounts.get_user!(actor.id)
 
-        assert {:ok, _} =
-                 Rooms.join(Accounts.Scope.for_user(user), room.id, %{
-                   "operation_id" => Ecto.UUID.generate(),
-                   "quote_id" => room.id
-                 })
+          assert {:ok, _} =
+                   Rooms.join(Accounts.Scope.for_user(user), room.id, %{
+                     "operation_id" => Ecto.UUID.generate(),
+                     "quote_id" => room.id
+                   })
 
-        token = Accounts.generate_user_session_token(user)
-        assert {:ok, _} = Rooms.connect(token, room.id)
-        %{id: actor.id, token: token}
+          token = Accounts.generate_user_session_token(user)
+          assert {:ok, _} = Rooms.connect(token, room.id)
+          %{id: actor.id, token: token}
+        end
+
+      for actor <- actors do
+        p = Repo.get_by!(Rooms.Participation, room_id: room.id, user_id: actor.id)
+        c = Repo.get_by!(Rooms.Connection, participation_id: p.id)
+        assert {:ok, _} = Rooms.ready(actor.token, c.id, %{"ready" => "true"})
       end
 
-    for actor <- actors do
-      p = Repo.get_by!(Rooms.Participation, room_id: room.id, user_id: actor.id)
-      c = Repo.get_by!(Rooms.Connection, participation_id: p.id)
-      assert {:ok, _} = Rooms.ready(actor.token, c.id, %{"ready" => "true"})
+      match = Repo.get_by!(Rooms.Match, room_id: room.id)
+
+      for actor <- actors do
+        {:ok, identity} = Games.authenticate(actor.token)
+
+        assert {:ok, _} =
+                 GameRuntime.input(identity, match.id, %{
+                   "seq" => 1,
+                   "angle" => 0.0,
+                   "boost" => false
+                 })
+      end
+
+      for _ <- 1..6 do
+        GameFixtures.Clock.advance(50_000)
+        assert {:ok, _} = GameRuntime.advance(match.id)
+      end
+
+      assert {:ok, _} = Settlements.settle(match.id)
+      saved = m |> Map.put(:rooms, [room.id]) |> Jason.encode!() |> Jason.decode!()
+
+      saved =
+        Map.update!(saved, "actors", &Enum.map(&1, fn actor -> Map.delete(actor, "password") end))
+
+      result = apply(SnakeCohort, @growth_reader, [saved])
+
+      assert {result.commits, result.settlements, result.gross_minor, result.house_minor,
+              result.pool_minor} == {2, 2, 20_000, 3000, 17_000}
+
+      assert result.contract["game_release"] == @growth_release
+      assert result.outcome["elapsed_ms"] == 300_000
+      assert result.unused_owned_accounts == 10
+      assert length(result.operation_ids) == 18
+
+      assert_raise MatchError, fn ->
+        apply(SnakeCohort, @growth_reader, [put_in(saved, ["profile", "name"], "snake12")])
+      end
+
+      unused = List.last(m.actors)
+      wallet = Repo.get!(Juegamuchachon.Wallets.Wallet, unused.id)
+      Repo.update!(Ecto.Changeset.change(wallet, available_minor: wallet.available_minor + 1))
+      assert_raise MatchError, fn -> apply(SnakeCohort, @growth_reader, [saved]) end
     end
-
-    match = Repo.get_by!(Rooms.Match, room_id: room.id)
-
-    for actor <- actors do
-      {:ok, identity} = Games.authenticate(actor.token)
-
-      assert {:ok, _} =
-               GameRuntime.input(identity, match.id, %{
-                 "seq" => 1,
-                 "angle" => 0.0,
-                 "boost" => false
-               })
-    end
-
-    for _ <- 1..6 do
-      GameFixtures.Clock.advance(50_000)
-      assert {:ok, _} = GameRuntime.advance(match.id)
-    end
-
-    assert {:ok, _} = Settlements.settle(match.id)
-    saved = m |> Map.put(:rooms, [room.id]) |> Jason.encode!() |> Jason.decode!()
-
-    saved =
-      Map.update!(saved, "actors", &Enum.map(&1, fn actor -> Map.delete(actor, "password") end))
-
-    result = apply(SnakeCohort, :verify_growth_candidate, [saved])
-
-    assert {result.commits, result.settlements, result.gross_minor, result.house_minor,
-            result.pool_minor} == {2, 2, 20_000, 3000, 17_000}
-
-    assert result.outcome["elapsed_ms"] == 300_000
-    assert result.unused_owned_accounts == 10
-    assert length(result.operation_ids) == 18
-
-    assert_raise MatchError, fn ->
-      apply(SnakeCohort, :verify_growth_candidate, [put_in(saved, ["profile", "name"], "snake12")])
-    end
-
-    unused = List.last(m.actors)
-    wallet = Repo.get!(Juegamuchachon.Wallets.Wallet, unused.id)
-    Repo.update!(Ecto.Changeset.change(wallet, available_minor: wallet.available_minor + 1))
-    assert_raise MatchError, fn -> apply(SnakeCohort, :verify_growth_candidate, [saved]) end
   end
 
   test "cleanup rejects foreign participants even in an unlisted room reached by an owned player" do

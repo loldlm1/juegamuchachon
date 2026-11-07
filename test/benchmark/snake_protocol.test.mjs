@@ -52,11 +52,11 @@ test('contact and steering join replies retain optional safe correlation without
  }
 });
 
-test('explicit feedback measurement reader keeps original defaults and binds personalized packets to the actual actor',()=>{
+for (const selection of ['feedback-0.5.0','feedback-0.5.1']) test('explicit feedback measurement reader keeps original defaults and binds personalized packets to the actual actor',()=>{
  const current={...state(),rules_version:'snake-configured-feedback-rules-v1',
   impulso:{user_id:1,available:false,reason:'no_resource',credit_ms:0,boosting:false},
   encounter:{user_id:1,cause:null,retained_mass:0}};
- const policy={selection:'feedback-0.5.0',ownId:'1'};
+ const policy={selection,ownId:'1'};
  assert.equal(decodeSnakeFrame(wire(current),match,ids),null);
  assert.equal(decodeSnakeFrame(wire(current),match,ids,null,policy)?.state.rules_version,current.rules_version);
  for(const invalid of [{...policy,selection:'latest'},{...policy,ownId:'2'},{...policy,ownId:'13'},

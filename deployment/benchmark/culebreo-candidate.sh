@@ -6,7 +6,7 @@ selected_database=${E2E_DATABASE:-}
 selected_port=${E2E_PORT:-}
 selected_run=${BENCHMARK_RUN_ID:-}
 selected_profile=${CULEBREO_LOCAL_PROFILE:-feedback-0.5.0}
-[[ $selected_profile == feedback-0.5.0 ]] || { echo 'Exact feedback0.5 measurement policy required.' >&2; exit 1; }
+[[ $selected_profile == feedback-0.5.0 || $selected_profile == feedback-0.5.1 ]] || { echo 'Exact saved feedback0.5 or camera0.5.1 measurement policy required.' >&2; exit 1; }
 [[ ${E2E_SNAKE_PREVIEW:-0} == 0 && ${E2E_INTERNAL_FIXTURE:-0} == 0 ]] || { echo 'Ordinary real-time candidate requires both alternate harnesses disabled.' >&2; exit 1; }
 # Resolve the same private development defaults as bin/e2e-mix before checking
 # the effective target. A saved default may not redirect the selected replay.
@@ -31,11 +31,19 @@ case ${1:-} in
   snake_prepare|snake_open|snake_invariants|snake_cleanup|metrics)
     export PHX_SERVER=false
     operator_action=$1
+    if [[ $selected_profile == feedback-0.5.1 ]]; then
+      case $1 in
+        snake_prepare) operator_action=snake_camera_prepare ;;
+        snake_open) operator_action=snake_camera_open ;;
+        snake_invariants) operator_action=snake_camera_invariants ;;
+      esac
+    else
     case $1 in
       snake_prepare) operator_action=snake_candidate_prepare ;;
       snake_open) operator_action=snake_candidate_open ;;
       snake_invariants) operator_action=snake_candidate_invariants ;;
     esac
+    fi
     if [[ $1 == snake_prepare ]]; then
       # Twelve normal bcrypt registrations/verifications share the existing
       # atomic ownership transaction. Only offline cohort preparation gets a

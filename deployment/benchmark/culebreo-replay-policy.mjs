@@ -1,8 +1,11 @@
+import {Histogram} from './protocol.mjs';
 // Measurement-only policies. The original-source default never means "latest".
 export function localReplayPolicy({selection = 'original-0.2.0', database, port} = {}) {
   const policies = {
     'original-0.2.0': {game_release: '0.2.0', rules: 'snake-configured-steering-rules-v1',
       manifest_name: 'snake12', operator: 'deployment/benchmark/culebreo-local.sh', database: /^juegamuchachon_e2e_spec97_i98(?:_[a-z0-9]+)?$/},
+    'feedback-0.5.1': {game_release: '0.5.1', rules: 'snake-configured-feedback-rules-v1',
+      manifest_name: 'snake12-camera', operator: 'deployment/benchmark/culebreo-candidate.sh', database: /^juegamuchachon_e2e_spec97_i107(?:_[a-z0-9]+)?$/},
     'feedback-0.5.0': {game_release: '0.5.0', rules: 'snake-configured-feedback-rules-v1',
       manifest_name: 'snake12-feedback', operator: 'deployment/benchmark/culebreo-candidate.sh', database: /^juegamuchachon_e2e_spec97_i107(?:_[a-z0-9]+)?$/},
   };
@@ -54,4 +57,21 @@ export function withFinalInputObservations(measured, latest) {
     rejections.events = source.events.map(event => pick(event, ['reason', 'sequence', 'sent_at_ms', 'reply_at_ms', 'latest_public_status', 'after_terminal']));
     return {...client, final_input_accounting: accounting, final_input_rejections: rejections};
   });
+}
+
+// Node-only, fixed-role aggregation of the existing controller-duration sample.
+// No clock reads, state/intent references, scheduling or controller policy lives here.
+export function createControllerDecisionMeasurements() {
+  const roles = {main: new Histogram(), peer: new Histogram()};
+  return {
+    observe(role, duration) {
+      return Object.hasOwn(roles, role) ? roles[role].add(duration) : false;
+    },
+    report() {
+      return {clock: 'Node performance.now; existing controller callback only, excludes state-read and dispatch awaits',
+        scope: 'every completed already-timed controller call by fixed role; no per-call samples or state',
+        roles: Object.fromEntries(Object.entries(roles).map(([role, histogram]) => [role,
+          {...histogram.report(), sum_ms: histogram.sum, bucket_counts: [...histogram.bins]}]))};
+    },
+  };
 }
