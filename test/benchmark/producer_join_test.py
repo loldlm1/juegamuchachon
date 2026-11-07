@@ -165,6 +165,51 @@ class ProducerJoinTest(unittest.TestCase):
         del ctx['run']['actual_gameplay_ms']
         self.assert_inconclusive(self.analyze(ctx=ctx), 'run_evidence_unavailable')
 
+    def test_selected_offered_and_saved_durations_must_both_be_exactly_300000(self):
+        for offered, saved in [(300001, 300001), (300001, 300000),
+                               (300000, 300001), (300001, 300002)]:
+            with self.subTest(offered=offered, saved=saved):
+                ctx = context()
+                ctx['run'].update(duration_ms=offered, saved_elapsed_ms=saved,
+                                  actual_gameplay_ms=max(offered, saved))
+                result = self.analyze(ctx=ctx)
+                self.assertTrue(result['structural_capture_valid'])
+                self.assertFalse(result['provided_run_evidence_valid'])
+                self.assert_inconclusive(result, 'run_evidence_unavailable')
+
+    def test_actual_gameplay_may_exceed_the_exact_saved_and_offered_duration(self):
+        ctx = context()
+        ctx['run']['actual_gameplay_ms'] = 300001
+        self.assertEqual(self.analyze(ctx=ctx)['attribution'], 'attributed')
+
+    def test_delivery_can_reserve_before_send_when_native_stamps_are_causal(self):
+        data = rows()
+        for offset in (2, 4, 7, 10):
+            data['native'][offset], data['native'][offset + 1] = (
+                data['native'][offset + 1], data['native'][offset])
+        result = self.analyze(data)
+        self.assertEqual(result['attribution'], 'attributed')
+        self.assertEqual(result['roles']['peer']['components'],
+                         self.analyze()['roles']['peer']['components'])
+
+    def test_per_kind_native_streams_remain_ordered_unique_and_stamp_causal(self):
+        for kind in (2, 3):
+            with self.subTest(kind=kind):
+                data = rows()
+                indices = [i for i, r in enumerate(data['native'])
+                           if r[0] == kind and r[1] == 2]
+                a, b = indices
+                data['native'][a], data['native'][b] = data['native'][b], data['native'][a]
+                self.assertEqual(self.analyze(data)['roles']['peer']['reason'], 'ambiguous_rows')
+                data = rows()
+                data['native'].insert(a, data['native'][a])
+                self.assertEqual(self.analyze(data)['roles']['peer']['reason'], 'ambiguous_rows')
+        data = rows()
+        data['native'][5] = (3, 2, 50, 50999, 51300, 1)
+        self.assertEqual(self.analyze(data)['roles']['peer']['reason'], 'ambiguous_rows')
+        data['native'][5] = (3, 2, 50, 51200, 51199, 1)
+        self.assertFalse(self.analyze(data)['structural_capture_valid'])
+
     def test_incomplete_capture_counters_are_preserved_without_invented_sum(self):
         for changes in [{'complete': False, 'unfinished': True, 'attempted': 19,
                          'overflow': 3, 'missing': 2, 'errors': 1},

@@ -241,8 +241,10 @@ def _context(raw, expected_source, binding):
              and roles.keys() == {'main', 'peer'}, 'context_invalid')
     for role in ('main', 'peer'):
         _window(roles[role])
-    proof = (run.keys() == RUN_KEYS and all(_integer(run[key]) and run[key] >= 300000
-             for key in ('duration_ms', 'saved_elapsed_ms', 'actual_gameplay_ms'))
+    proof = (run.keys() == RUN_KEYS and all(_integer(run[key]) for key in
+             ('duration_ms', 'saved_elapsed_ms', 'actual_gameplay_ms'))
+             and run['duration_ms'] == run['saved_elapsed_ms'] == 300000
+             and run['actual_gameplay_ms'] >= 300000
              and run['native_clock'] is True and run['completed'] is True)
     return roles, proof
 
@@ -295,8 +297,9 @@ def _join(native, browser, window, slot):
     tick, send, delivery, state = groups
     if [states.index(row) + 1 for row in state] != [crossing[3], next_rows[0][3]]:
         return _role('join_missing', count)
+    # Different processes reserve SEND/DELIVERY rows; saved native stamps establish causality.
     if (any(not r[5] & 1 for r in delivery)
-        or any(d[3] < s[3] or s[6] >= d[6] for s, d in zip(send, delivery))):
+        or any(d[3] < s[3] for s, d in zip(send, delivery))):
         return _role('ambiguous_rows', count)
     if not (any(r[5] & 16 and not r[5] & (4 | 8 | 32)
                 and r[6] > state[-1][6] and r[3] >= state[-1][4] for r in browser)

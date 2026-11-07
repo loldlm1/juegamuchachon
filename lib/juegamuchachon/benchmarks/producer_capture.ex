@@ -140,7 +140,9 @@ defmodule Juegamuchachon.Benchmarks.ProducerCapture do
   end
 
   def reply(h, socket, payload, kind) when kind in 4..7 do
-    if scoped?(h, socket.assigns.match_id) and socket.assigns.identity.user_id in h.roles do
+    # Seq-only input ACKs carry no authoritative state origin to capture.
+    if (kind != 5 or is_map_key(payload, "status")) and
+         scoped?(h, socket.assigns.match_id) and socket.assigns.identity.user_id in h.roles do
       slot = slot(h, socket.assigns.identity.user_id, self())
       value = elapsed(payload)
 

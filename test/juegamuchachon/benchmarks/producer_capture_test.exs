@@ -248,7 +248,7 @@ defmodule Juegamuchachon.Benchmarks.ProducerCaptureTest do
 
       ProducerCapture.delivery(h, socket, payload, h.native_origin, h.native_origin, 1)
       for kind <- 4..7, do: ProducerCapture.reply(h, socket, payload, kind)
-      ProducerCapture.reply(h, socket, %{}, 5)
+      ProducerCapture.reply(h, socket, %{"status" => "running"}, 5)
 
       ProducerCapture.delivery(
         h,
@@ -279,6 +279,111 @@ defmodule Juegamuchachon.Benchmarks.ProducerCaptureTest do
     assert ProducerCapture.header(h) == before
     assert {:ok, header} = ProducerCapture.shutdown(h)
     assert header["stored"] == 19
+  end
+
+  test "sequence-only input ACKs allocate no rows while state-bearing replies remain explicit" do
+    f = prepare_capture()
+    h = ProducerCapture.arm(f.run, f.config)
+    match = %{id: Ecto.UUID.generate(), room_id: f.room, contract: %{"game_release" => "0.5.2"}}
+    ProducerCapture.bind_match(h, match)
+    ProducerCapture.connection(h, match.id, hd(f.roles), self())
+    socket = %{assigns: %{match_id: match.id, identity: %{user_id: hd(f.roles)}}}
+    ProducerCapture.reply(h, socket, %{"seq" => 1}, 5)
+    assert ProducerCapture.header(h)["attempted"] == 0
+    assert ProducerCapture.header(h)["stored"] == 0
+
+    ProducerCapture.reply(h, socket, %{"status" => "running", "elapsed_ms" => 50}, 5)
+    # A state reply with absent elapsed stays an explicit unknown origin.
+    ProducerCapture.reply(h, socket, %{"status" => "running"}, 5)
+
+    ProducerCapture.reply(
+      h,
+      socket,
+      %{"status" => "settled", "outcome" => %{"elapsed_ms" => 300_000}},
+      5
+    )
+
+    assert {:ok, header} = ProducerCapture.shutdown(h)
+    assert header["stored"] == 3
+
+    <<_::binary-size(4096), first::little-64, _::binary-size(16), unknown::little-64,
+      _::binary-size(16), terminal::little-64, _::binary-size(16)>> =
+      File.read!(Path.join(f.directory, "native.bin"))
+
+    assert Bitwise.band(first, 15) == 5
+    assert Bitwise.band(Bitwise.bsr(first, 6), 63) == 1
+    assert Bitwise.band(Bitwise.bsr(unknown, 6), 63) == 32
+    assert Bitwise.band(Bitwise.bsr(terminal, 6), 63) == 17
+  end
+
+  test "full two-controller population retains every state row within unchanged native and byte caps" do
+    f = prepare_capture()
+    h = ProducerCapture.arm(f.run, f.config)
+    match = %{id: Ecto.UUID.generate(), room_id: f.room, contract: %{"game_release" => "0.5.2"}}
+    ProducerCapture.bind_match(h, match)
+
+    sockets =
+      for user <- f.roles do
+        ProducerCapture.connection(h, match.id, user, self())
+        %{assigns: %{match_id: match.id, identity: %{user_id: user}}}
+      end
+
+    for socket <- sockets,
+        do: ProducerCapture.reply(h, socket, %{"status" => "running", "elapsed_ms" => 0}, 4)
+
+    # Functional population fixture: 20Hz ticks, 10Hz states and 5Hz ACKs per
+    # selected controller for 300s. These numbers do not measure gameplay.
+    for i <- 1..6000 do
+      elapsed = i * 50
+      state = %{match: match, simulation: %{elapsed_ms: elapsed}}
+      ProducerCapture.tick(h, state, h.game_origin + elapsed, h.game_origin + elapsed)
+      payload = %{"status" => "running", "elapsed_ms" => elapsed}
+      stamp = h.native_origin + System.convert_time_unit(elapsed, :millisecond, :native)
+
+      for socket <- sockets do
+        if rem(i, 2) == 0 do
+          ProducerCapture.sent(
+            h,
+            state,
+            socket.assigns.identity.user_id,
+            self(),
+            payload,
+            {:game_state, payload, stamp},
+            0
+          )
+
+          ProducerCapture.delivery(h, socket, payload, stamp, stamp, 1)
+        end
+
+        if rem(i, 4) == 0, do: ProducerCapture.reply(h, socket, %{"seq" => div(i, 4)}, 5)
+        if i == 3000, do: ProducerCapture.reply(h, socket, payload, 5)
+      end
+    end
+
+    for socket <- sockets, kind <- 6..7 do
+      ProducerCapture.reply(
+        h,
+        socket,
+        %{"status" => "settled", "outcome" => %{"elapsed_ms" => 300_000}},
+        kind
+      )
+    end
+
+    assert {:ok, header} = ProducerCapture.shutdown(h)
+    assert header["capacity"] == 20_480
+    assert header["attempted"] == 18_008
+    assert header["stored"] == 18_008
+    assert Enum.all?(~w(overflow missing errors saturation), &(header[&1] == 0))
+    <<_::binary-size(4096), body::binary>> = File.read!(Path.join(f.directory, "native.bin"))
+
+    counts =
+      for <<word::little-64, _::binary-size(16) <- body>>, reduce: %{} do
+        acc -> Map.update(acc, Bitwise.band(word, 15), 1, &(&1 + 1))
+      end
+
+    assert counts == %{1 => 6000, 2 => 6000, 3 => 6000, 4 => 2, 5 => 2, 6 => 2, 7 => 2}
+    assert File.stat!(Path.join(f.directory, "native.bin")).size == 436_288
+    assert 436_288 + 2 * 200_704 + 4096 < 1_048_576
   end
 
   test "counter saturation and callback errors remain unavailable, and missing sent stamps stay missing" do

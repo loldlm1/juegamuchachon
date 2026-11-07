@@ -110,6 +110,40 @@ defmodule Juegamuchachon.Benchmarks.ProducerChannelTest do
     assert Enum.any?(rows, fn {kind, slot, _} -> kind == 4 and slot == 1 end)
   end
 
+  test "real input ACKs and legacy counters remain unchanged without state-origin allocation",
+       c do
+    before = Collector.snapshot(c.collector)
+    markers = Enum.count(rows(c.capture), fn {kind, _, _} -> kind == 5 end)
+    input = %{"seq" => 1, "angle" => 0.0, "boost" => false}
+    ref = Phoenix.ChannelTest.push(c.channel, "input", input)
+    assert_reply ref, :ok, %{"seq" => 1}
+    assert Enum.count(rows(c.capture), fn {kind, _, _} -> kind == 5 end) == markers
+    accepted = Collector.snapshot(c.collector)
+    assert accepted.counters.accepted_inputs == before.counters.accepted_inputs + 1
+
+    assert accepted.histograms.session_input_us.count ==
+             before.histograms.session_input_us.count + 1
+
+    assert accepted.histograms.input_step_us.count == before.histograms.input_step_us.count + 1
+
+    ref = Phoenix.ChannelTest.push(c.channel, "input", input)
+    assert_reply ref, :error, %{reason: "sequence"}
+
+    assert Collector.snapshot(c.collector).counters.rejected_inputs ==
+             before.counters.rejected_inputs + 1
+
+    assert Enum.count(rows(c.capture), fn {kind, _, _} -> kind == 5 end) == markers
+
+    ref = Phoenix.ChannelTest.push(c.channel, "snapshot", %{})
+    assert_reply ref, :ok, %{"status" => "running"}
+
+    assert Enum.count(rows(c.capture), fn {kind, _, flags} -> kind == 5 and flags == 1 end) ==
+             markers + 1
+
+    assert map_size(accepted.histograms) == 25
+    assert map_size(accepted.counters) == 10
+  end
+
   test "revocation still stops delivery and never pushes stale state", c do
     [first | _] = c.players
     Accounts.delete_user_session_token(get_session(first.conn, :user_token))
