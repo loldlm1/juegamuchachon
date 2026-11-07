@@ -1,3 +1,5 @@
+> **Current scope — owner amendment, 2026-11-07:** Continue backend fixes and preserve mechanics/contracts; deprecate handwritten Canvas presentation in favor of a future Phaser client. The [backend-only amendment](../plans/backend-only-phaser-amendment.md) governs conflicting browser/renderer requirements below. Original approved scope and historical failures remain preserved; backend acceptance and unresolved faster-verification evidence are not waived.
+
 ## Problem Statement
 
 The accepted design and artwork 0.2.0 describe a more complete Juegamuchachón experience than the running application currently supplies. Players need a named waiting-room roster, trustworthy per-game rankings and population counts, older wallet activity, understandable match finances and precise Impulso feedback. Frontend contributors need real authorized data and executable behavior behind those views rather than synthetic examples or another round of backend discovery.

@@ -56,6 +56,8 @@ Source: owner answeredQ5–Q6“Yes”and Q7“Yes”,adding that execution curr
 
 ## Round3: accepted decisions
 
+The later [backend-only owner amendment](backend-only-phaser-amendment.md) freezes raw Canvas work and changes client qualification scope. The original decisions below remain preserved; no historical failure or unproved Q9 improvement is reclassified as PASS.
+
 Source: owner answered “Q8. yes / Q9. Yes / Q10. Yes”. These answers approve the three decisions below; they do not restart the paused implementation.
 
 8. **Impulso response amendment.** Replace the new-score-drop-plus-pixel conjunction with the first pixel-proved response corresponding to authoritatively paid Impulso, including already-paid credit. Preserve **884ms maximum, 808.450ms mean and at least two qualified samples**, retain the old metric and every historical failure, and require fresh matched native original/candidate verification. Preserve accepted-command attribution, own-player/newer-state/visibility/death/protection/lifecycle guards and financial authority. A draw call or client-only boost flag is insufficient; this measures observed Canvas content, not physical display latency. Fast functional checks verify credit/availability separately. The definition is approved, but no implementation, fresh native qualification or historical reclassification occurred. This resolves the definition question in the [earlier proposal](../work/spec97/issue-107-visible-gate-proposal.md); its detailed capture implementation remains a proposal.

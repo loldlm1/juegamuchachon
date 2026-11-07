@@ -1,5 +1,7 @@
 # Backend alignment and Culebreo tuning tickets
 
+> **Execution amendment, 2026-11-07:** The owner selected [backend-only continuation and future Phaser handoff](../../plans/backend-only-phaser-amendment.md). The specification and tickets107/109 carry current-scope notices; the original published bodies and hashes below remain publication evidence. This historical publication status is not current implementation acceptance.
+
 Status: **owner-approved tickets published and independently verified** under the explicitly selected `mattpocock-skills:to-tickets`. The owner approved the reviewed twelve-slice breakdown with “Looks really good.” All twelve issues are OPEN native sub-issues of [specification #97](https://github.com/loldlm1/juegamuchachon/issues/97), labeled `ready-for-agent`, with thirteen native blocking edges. The parent's content and state were preserved. Source: the [local specification mirror](../../specs/backend-alignment-and-culebreo-tuning.md) and [confirmed discussion](../../plans/backend-alignment-discussion.md).
 
 T-numbers are stable local planning identifiers. The approved source ticket bodies retain their original text; [published bodies](published-bodies/) contain the exact GitHub text, with real issue references and native blockers replacing textual dependency sections where applicable. The [manifest](manifest.json) records approved/published body identities, source specification, all 170 story owners, thirty capability dispositions and actual issue/edge mappings. These are publication receipts, not implementation evidence.

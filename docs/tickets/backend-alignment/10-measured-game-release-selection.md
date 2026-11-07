@@ -1,3 +1,5 @@
+> **Current scope — owner amendment, 2026-11-07:** Continue backend rules, saved-version compatibility, finite outcomes and exact financial verification. Raw Canvas presentation is frozen; no further renderer qualification is selected. See the [backend-only amendment](../../plans/backend-only-phaser-amendment.md) for active resource gates and unresolved evidence. The original ticket below is retained for provenance, not marked accepted.
+
 ## Parent
 
 [Specification #97 — Complete backend support for design 0.2.0 and refine Culebreo gameplay](https://github.com/loldlm1/juegamuchachon/issues/97). Primary stories: 103, 110, 157–160.
