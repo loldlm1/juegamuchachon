@@ -4,6 +4,7 @@ import {localReplayPolicy, validateReplayManifest, withFinalInputObservations} f
 
 const original = {selection: 'original-0.2.0', database: 'juegamuchachon_e2e_spec97_i98_extension', port: '4498'};
 const candidate = {selection: 'feedback-0.5.0', database: 'juegamuchachon_e2e_spec97_i107', port: '4507'};
+const patch = {...candidate, selection: 'feedback-0.5.1'};
 const manifest = (name, rules) => ({schema: 'jm-benchmark-actors-v1', run_id: '00000000-0000-4000-8000-000000000107',
   profile: {name, competitors: 12, lobbies: 0, seats: 12, duration_ms: 300000, rules, input_hz: 5},
   actors: Array.from({length: 12}, (_, i) => ({id: i + 1})), rooms: ['00000000-0000-4000-8000-000000000001']});
@@ -33,6 +34,19 @@ test('an explicit candidate manifest cannot qualify as the original-source cohor
     {...after, rooms: []}, {...after, profile: {...after.profile, duration_ms: 30000}},
     {...after, profile: {...after.profile, input_hz: 10}}, {...after, profile: {...after.profile, rules: 'unreviewed'}}])
     assert.equal(validateReplayManifest(bad, next), false);
+});
+
+test('camera patch selection retains every controlled input and cannot relabel a saved feedback cohort', () => {
+  const old = localReplayPolicy(candidate), next = localReplayPolicy(patch);
+  assert.equal(next.game_release, '0.5.1');
+  assert.equal(next.rules, old.rules);
+  assert.equal(next.origin, old.origin);
+  const saved = manifest('snake12-feedback', old.rules), fresh = manifest('snake12-camera', next.rules);
+  assert.equal(validateReplayManifest(fresh, next), true);
+  assert.equal(validateReplayManifest(saved, next), false);
+  assert.equal(validateReplayManifest(fresh, old), false);
+  assert.deepEqual({...fresh.profile, name: saved.profile.name}, saved.profile);
+  assert.throws(() => localReplayPolicy({...patch, selection: 'feedback-0.5.2'}), /owned_local_replay/);
 });
 
 test('final input observations preserve every frozen active-play measurement and remain separate from histograms', () => {

@@ -6,7 +6,7 @@ import {chromium} from '@playwright/test';
 import {snakeObserverSource} from '../../deployment/benchmark/snake-source.mjs';
 
 const renderer=stripTypeScriptTypes(readFileSync(new URL('../../assets/js/snake/render.ts',import.meta.url),'utf8')).replace(/^import .*\n/gm,'').replace(/\bexport /g,'');
-const selections=process.env.SNAKE_TIMELINE_ORIGINAL_ONLY?['original-0.2.0']:['original-0.2.0','feedback-0.5.0'];
+const selections=process.env.SNAKE_TIMELINE_ORIGINAL_ONLY?['original-0.2.0']:['original-0.2.0','feedback-0.5.0','feedback-0.5.1'];
 const covered=new Set();
 test.after(()=>{
  if(!process.env.SNAKE_TIMELINE_COVERAGE)return;
@@ -27,7 +27,7 @@ async function scenario(browser,selection,visibleTimeline,kind){
    document.body.style.margin='0';document.body.innerHTML='<div id="authoritative-game"><canvas id="game-canvas" width="880" height="880" style="width:320px;height:320px"></canvas></div>';
    document.querySelector('#authoritative-game').dataset.playerNames=JSON.stringify({1:'Uno',2:'Dos'});
    const socket=new WebSocket('https://example.test/game/websocket'),canvas=document.querySelector('canvas');window.__snakeProbe.configure(1,['1','2'],'m');
-   const state={status:'running',rules_version:selection==='feedback-0.5.0'?'snake-configured-feedback-rules-v1':'snake-configured-steering-rules-v1',elapsed_ms:0,duration_ms:300000,arena_radius:400,natural_introduced:40,boost_enabled:true,sequences:{1:0,2:0},players:[1,2].map(user_id=>({user_id,x:(user_id-1)*100,y:0,angle:0,score:5,body:[{x:(user_id-1)*100,y:0},{x:(user_id-1)*100-10,y:0}],boosting:false,protected_ms:0,deaths:0,last_loss:0,last_drop:0,last_collision_ms:0})),food:[],...(selection==='feedback-0.5.0'?{impulso:{user_id:1,available:true,reason:'earned_mass',credit_ms:0,boosting:false},encounter:{user_id:1,cause:null,retained_mass:0}}:{})};
+   const state={status:'running',rules_version:selection!=='original-0.2.0'?'snake-configured-feedback-rules-v1':'snake-configured-steering-rules-v1',elapsed_ms:0,duration_ms:300000,arena_radius:400,natural_introduced:40,boost_enabled:true,sequences:{1:0,2:0},players:[1,2].map(user_id=>({user_id,x:(user_id-1)*100,y:0,angle:0,score:5,body:[{x:(user_id-1)*100,y:0},{x:(user_id-1)*100-10,y:0}],boosting:false,protected_ms:0,deaths:0,last_loss:0,last_drop:0,last_collision_ms:0})),food:[],...(selection!=='original-0.2.0'?{impulso:{user_id:1,available:true,reason:'earned_mass',credit_ms:0,boosting:false},encounter:{user_id:1,cause:null,retained_mass:0}}:{})};
    const at=n=>{window.__clock=n;},send=(seq,boost)=>socket.send(JSON.stringify(['1',String(seq),'game:m','input',{seq,angle:0,boost}]));
    const ack=(seq,topic='game:m',ref=String(seq))=>socket.dispatchEvent(new MessageEvent('message',{data:JSON.stringify(['1',ref,topic,'phx_reply',{status:'ok',response:{seq}}])}));
    const publish=(time,score,boost,seq=2)=>{at(time);state.elapsed_ms=time;state.sequences[1]=seq;state.players[0].score=score;state.players[0].boosting=boost;if(state.impulso)state.impulso.boosting=boost;socket.dispatchEvent(new MessageEvent('message',{data:JSON.stringify(['1',null,'game:m','state',state])}));};
