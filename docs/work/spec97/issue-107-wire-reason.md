@@ -56,3 +56,6 @@ Private0600 logs under the existing0700 operator state directory retain these SH
 | `wire-characterization-final.log` | 179 | `3968acf626e5289e1ac147fcf753af062f0402380db653215b0a96822857ff9e` |
 
 The sole-heavy lease serialized all execution. Test sandbox cleanup restored owned actors/state, every command/browser exited, and no app server or measured cohort was started. Existing PostgreSQL/container/volume, unrelated services and human-QA cohorts remain preserved. Next: coordinator combines this diagnostic checkpoint with the separate display patch and independently reviews the functional result before selecting any further quality measurement. Historical unknowns, strict response gate and fixed caps hash `0d1f418ed9c2635c7a6bb1611fd444454a0d0e51aebcbfb37bbf27471f853c18` remain binding.
+
+
+The separate [display checkpoint](issue-107-display-patch.md) later merged this source and explicitly binds the current saved-contract wire fixture to0.5.2. Its combined16-case pass and final1-case pass are attributed there; all earlier23c76a results above retain their original revision and meaning.
