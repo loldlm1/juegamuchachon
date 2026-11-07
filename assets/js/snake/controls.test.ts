@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {controls} from './controls.ts'
 
-function fixture() {
+function fixture(release = '') {
   class Element extends EventTarget {
     dataset: Record<string, string> = {}
     textContent = ''; disabled = false; editable = false; nativeAction = false
@@ -23,6 +23,7 @@ function fixture() {
   boost.parent = document; joystick.parent = document; canvas.parent = document
   const action = new Element(); action.nativeAction = true; action.parent = document
   const root = new Element() as any
+  root.dataset.gameRelease = release
   root.querySelectorAll = () => []
   root.querySelector = (selector: string) => ({'#snake-boost': boost, '#snake-joystick': joystick, '#snake-controls-feedback': feedback}[selector])
   const original = ['document', 'window', 'HTMLElement'].map(key => Object.getOwnPropertyDescriptor(globalThis, key))
@@ -196,6 +197,69 @@ test('native action buttons retain Space activation without acquiring a desktop 
         assert.equal(f.fire(f.action, 'keydown', {key: 'Enter', code}), true)
         assert.equal(f.sent.length, 0)
       }
+    } finally {f.close()}
+  }
+})
+
+
+test('prepared0.5.2 follows configured mouse bits during native-style chords in either order', () => {
+  for (const [binding, bit, otherBit, otherButton] of [[0, 1, 2, 2], [1, 4, 2, 2], [2, 2, 1, 0]]) {
+    const f = fixture('0.5.2')
+    const mouse = (type: string, button: number, buttons: number) => f.fire(f.canvas, type, {pointerId: 1, pointerType: 'mouse', button, buttons, clientX: 50, clientY: 50})
+    try {
+      f.control.configure({...f.control.preferences(), mouseBoost: binding})
+      mouse('pointerdown', binding, bit); assert.equal(f.sent.at(-1)?.boost, true)
+      mouse('pointermove', otherButton, bit | otherBit); assert.equal(f.sent.at(-1)?.boost, true)
+      mouse('pointermove', binding, otherBit); assert.equal(f.sent.at(-1)?.boost, false)
+      mouse('pointerup', otherButton, 0)
+      mouse('pointerdown', otherButton, otherBit); assert.equal(f.sent.at(-1)?.boost, false)
+      mouse('pointermove', binding, bit | otherBit); assert.equal(f.sent.at(-1)?.boost, true)
+      mouse('pointermove', otherButton, bit); assert.equal(f.sent.at(-1)?.boost, true)
+      f.fire(f.document, 'keydown', {key: 'w', code: 'KeyW'})
+      mouse('pointerup', binding, 0); assert.equal(f.sent.at(-1)?.boost, true)
+      f.fire(f.document, 'keyup', {key: 'w', code: 'KeyW'}); assert.equal(f.sent.at(-1)?.boost, false)
+    } finally {f.close()}
+  }
+})
+
+test('prepared0.5.2 mouse ownership requires an arena start and clears across reset boundaries', () => {
+  for (const boundary of ['reset', 'configure', 'dispose', 'pointercancel', 'lostpointercapture']) {
+    const f = fixture('0.5.2')
+    const fields = {pointerId: 7, pointerType: 'mouse', button: 2, buttons: 2, clientX: 50, clientY: 50}
+    try {
+      f.fire(f.canvas, 'pointermove', fields); f.control.step(.016)
+      assert.equal(f.sent.at(-1)?.boost ?? false, false, 'an outside hold cannot acquire mouse ownership')
+      f.fire(f.canvas, 'pointerdown', fields); assert.equal(f.sent.at(-1)?.boost, true)
+      f.fire(f.canvas, 'pointermove', {...fields, pointerId: 8, buttons: 0}); assert.equal(f.sent.at(-1)?.boost, true, 'another pointer cannot release the mouse')
+      if (boundary === 'configure') f.control.configure(f.control.preferences())
+      else if (boundary === 'pointercancel' || boundary === 'lostpointercapture') f.fire(f.canvas, boundary, fields)
+      else f.control[boundary]()
+      assert.equal(f.sent.at(-1)?.boost, false, boundary)
+      f.fire(f.canvas, 'pointermove', fields); f.control.step(.016)
+      assert.equal(f.sent.at(-1)?.boost, false, 'old held movement cannot reacquire after reset')
+    } finally {f.close()}
+  }
+})
+
+test('prepared0.5.2 disabled mouse binding stays inactive through chords', () => {
+  const f = fixture('0.5.2')
+  try {
+    f.control.configure({...f.control.preferences(), mouseBoost: -1})
+    f.fire(f.canvas, 'pointerdown', {pointerId: 1, pointerType: 'mouse', button: 0, buttons: 1, clientX: 50, clientY: 50})
+    f.fire(f.canvas, 'pointermove', {pointerId: 1, pointerType: 'mouse', button: 2, buttons: 3, clientX: 50, clientY: 50})
+    f.control.step(.016); assert.equal(f.sent.at(-1)?.boost, false)
+  } finally {f.close()}
+})
+
+test('saved releases retain their original pointerdown and final-release interpretation', () => {
+  for (const release of ['', '0.1.0', '0.2.0', '0.3.0', '0.4.0', '0.5.0', '0.5.1']) {
+    const f = fixture(release)
+    try {
+      f.fire(f.canvas, 'pointerdown', {pointerId: 1, pointerType: 'mouse', button: 2, buttons: 2, clientX: 50, clientY: 50})
+      assert.equal(f.sent.at(-1)?.boost, true)
+      f.fire(f.canvas, 'pointermove', {pointerId: 1, pointerType: 'mouse', button: 2, buttons: 1, clientX: 50, clientY: 50})
+      assert.equal(f.sent.at(-1)?.boost, true)
+      f.fire(f.canvas, 'pointerup', {pointerId: 1}); assert.equal(f.sent.at(-1)?.boost, false)
     } finally {f.close()}
   }
 })

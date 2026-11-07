@@ -1,5 +1,5 @@
 import {execFileSync} from 'node:child_process';
-import {renameSync, writeFileSync} from 'node:fs';
+import {lstatSync, renameSync, writeFileSync} from 'node:fs';
 import {expect, test, type Page} from './support/private';
 import {registerAndConfirm} from './support/player';
 
@@ -378,4 +378,136 @@ test('device-local default and remapped desktop/touch play, persistence, fallbac
     await expect(page.locator('#match-fee')).toContainText('15,00% · 30 chapitas');
     expect(errors).toEqual([]);
   } finally {await mobile.close();}
+});
+
+
+test.describe('current configured mouse chords', () => {
+  test.skip(process.env.E2E_MOUSE_CHORDS !== '1', 'Requires the explicitly selected owned mouse-chord trial.');
+  test.use({viewport: {width: 1280, height: 1000}, deviceScaleFactor: 1});
+  test('native button chords follow the binding and preserve independent keyboard ownership', async ({page, browser, baseURL}) => {
+    const database = 'juegamuchachon_e2e_spec97_a1_chords';
+    if (process.env.E2E_DATABASE !== database) throw new Error('Expected the owned chord browser database');
+    const artifact = process.env.E2E_CHORD_ARTIFACT!;
+    const directory = lstatSync(artifact.slice(0, artifact.lastIndexOf('/')));
+    if (!directory.isDirectory() || directory.isSymbolicLink() || (directory.mode & 0o777) !== 0o700 || directory.uid !== process.getuid!()) throw new Error('Expected a private artifact directory');
+    const evidence: any = {schema: 'current-native-chords-v1', browser: browser.version(), viewport: {width: 1280, height: 1000, dpr: 1}, passed: false, native: [], checkpoints: [], errors: []};
+    const inputs = commands(page);
+    const secondContext = await browser.newContext({baseURL, locale: 'es-VE', viewport: {width: 1280, height: 1000}, deviceScaleFactor: 1});
+    page.on('pageerror', error => evidence.errors.push(error.name));
+    await page.exposeFunction('recordChordEvent', (event: unknown) => evidence.native.push(event));
+    await page.addInitScript(() => {
+      for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'lostpointercapture', 'mousedown', 'mouseup']) {
+        document.addEventListener(type, event => {
+          const e = event as PointerEvent;
+          if ((e.target as HTMLElement)?.id !== 'game-canvas') return;
+          void (window as any).recordChordEvent({type, button: e.button, buttons: e.buttons, pointerType: e.pointerType || null, trusted: e.isTrusted});
+        }, true);
+      }
+    });
+    async function state(label: string, expected: boolean) {
+      const button = page.locator('#snake-boost');
+      const checkpoint: any = {label, expected};
+      evidence.checkpoints.push(checkpoint);
+      try {
+        await expect(button, label).toHaveAttribute('aria-pressed', String(expected), {timeout: 1000});
+        await expect.poll(() => inputs.at(-1)?.boost, {message: label, timeout: 2000}).toBe(expected);
+      } finally {
+        checkpoint.observed = await button.getAttribute('aria-pressed');
+        checkpoint.outgoing = inputs.at(-1)?.boost;
+      }
+    }
+    async function arena() {
+      const canvas = page.locator('#game-canvas'); await canvas.scrollIntoViewIfNeeded();
+      const box = (await canvas.boundingBox())!;
+      await page.mouse.move(box.x + box.width * .7, box.y + box.height / 2);
+    }
+    async function remap(value: string) {
+      await lobby(page, roomId!);
+      await page.locator('#snake-mouse-boost').selectOption(value);
+      await page.goto(gameURL);
+      await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status', 'running');
+      await arena();
+    }
+    let gameURL = '';
+    try {
+      const output = execFileSync('bin/e2e-mix', ['run', '-e', `
+        alias Juegamuchachon.{Repo, Rooms}
+        {:ok,_} = Repo.transact(fn ->
+          gate = Rooms.lock_gate!(); settings = Rooms.GameSettings.ensure!("snake-primitive", gate)
+          settings |> Ecto.Changeset.change(max_players: 3, duration_seconds: 300) |> Repo.update()
+        end)
+        {:ok,q} = Juegamuchachon.Games.SnakeDisplayProfile.quote(%{max_players: 3, duration_seconds: 300})
+        {:ok,r} = Repo.insert(struct(Rooms.Room,q)); IO.puts("SNAKE_ROOM:" <> r.id)
+      `], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
+      roomId = output.match(/SNAKE_ROOM:([a-f0-9-]{36})/)?.[1];
+      if (!roomId) throw new Error('Owned current-release room unavailable');
+      const second = await secondContext.newPage();
+      await enter(page, 'snake-one', roomId); await enter(second, 'snake-two', roomId);
+      await page.locator('#room-ready').click(); await second.locator('#room-ready').click();
+      await expect(page.locator('#open-game')).toBeVisible();
+      const href = (await page.locator('#open-game').getAttribute('href'))!;
+      await steerOpponentNorth(second, href);
+      await page.goto(href); gameURL = page.url();
+      await expect(page.locator('#authoritative-game')).toHaveAttribute('data-game-release', '0.5.2');
+      await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status', 'running');
+      await arena();
+      await page.mouse.down({button: 'left'}); await state('primary acquired', true);
+      await page.mouse.down({button: 'right'}); await state('other added', true);
+      await page.mouse.up({button: 'left'}); await state('primary released while secondary held', false);
+      await page.mouse.up({button: 'right'}); await state('all released', false);
+      await page.mouse.down({button: 'right'}); await state('other alone', false);
+      await page.mouse.down({button: 'left'}); await state('primary added second', true);
+      await page.mouse.up({button: 'right'}); await state('only primary retained', true);
+      await page.mouse.up({button: 'left'}); await state('reverse released', false);
+      await page.keyboard.down('Space'); await state('keyboard acquired', true);
+      await page.mouse.down({button: 'right'}); await page.mouse.up({button: 'right'});
+      await state('other release preserves keyboard', true);
+      await page.keyboard.up('Space'); await state('keyboard released', false);
+      for (const [value, configured, other] of [['2', 'right', 'left'], ['1', 'middle', 'right']] as const) {
+        await remap(value);
+        await page.mouse.down({button: configured}); await state(`${configured} acquired`, true);
+        await page.mouse.down({button: other});
+        await page.mouse.up({button: configured}); await state(`${configured} released first`, false);
+        await page.mouse.up({button: other});
+        await page.mouse.down({button: other}); await state(`${other} alone with ${configured} binding`, false);
+        await page.mouse.down({button: configured}); await state(`${configured} added second`, true);
+        await page.mouse.up({button: other}); await state(`${configured} retained`, true);
+        await page.keyboard.down('Space');
+        await page.mouse.up({button: configured}); await state(`${configured} release preserves keyboard`, true);
+        await page.keyboard.up('Space'); await state(`${configured} keyboard released`, false);
+      }
+      await remap('-1');
+      for (const button of ['left', 'middle', 'right'] as const) {
+        await page.mouse.down({button}); await state(`${button} disabled`, false);
+        await page.keyboard.down('Space'); await page.mouse.up({button});
+        await state(`${button} disabled release preserves keyboard`, true);
+        await page.keyboard.up('Space'); await state(`${button} disabled keyboard released`, false);
+      }
+      await remap('0');
+      await page.mouse.down({button: 'left'}); await state('before reset', true);
+      await page.setViewportSize({width: 1279, height: 1000}); await state('resize resets held mouse', false);
+      await page.mouse.up({button: 'left'});
+      await page.setViewportSize({width: 1280, height: 1000}); await arena();
+      await page.mouse.down({button: 'left'}); await state('before disposal', true);
+      await page.goto('/'); await page.mouse.up({button: 'left'});
+      await page.goto(gameURL); await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status', 'running');
+      await arena(); await state('navigation disposes held mouse', false);
+      expect(evidence.native.some((e: any) => e.type === 'pointermove' && e.buttons === 3 && e.trusted)).toBe(true);
+      expect(evidence.native.every((e: any) => e.trusted)).toBe(true);
+      expect(evidence.errors).toEqual([]);
+      evidence.passed = true;
+    } finally {
+      // Controlled terminal cleanup is functional only; no native-duration or finance claim.
+      for (const button of ['left', 'middle', 'right'] as const) await page.mouse.up({button}).catch(() => {});
+      await page.keyboard.up('Space').catch(() => {});
+      evidence.outgoing = inputs.slice(-20);
+      writeFileSync(artifact, JSON.stringify(evidence, null, 2) + '\n', {mode: 0o600, flag: 'wx'});
+      await secondContext.close();
+      if (roomId) {
+        const clock = `/tmp/${database}_snake_clock`, next = `${clock}.next-${process.pid}`;
+        writeFileSync(next, '300000', {mode: 0o600, flag: 'wx'}); renameSync(next, clock);
+        await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status', /^(pending_settlement|settled)$/, {timeout: 15_000});
+      }
+    }
+  });
 });
