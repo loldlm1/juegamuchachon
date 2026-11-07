@@ -32,9 +32,9 @@ The executed candidate growth-verification wrapper is frozen in Git but absent f
 
 ## First resource comparison: failures retained
 
-Worker reports completion at unchanged d6, 302.164s wall / saved 300000ms. Private `candidate-resource-01/report.json` is 1003075 bytes, SHA256 `db5900eb09d10fbaef7dcbf45d94535170bdaa7a046a2202b17da07340b81d40`. Source-only independent audit is pending. Reported maximum 130 body coordinates / 580.000430 world arc reaches beyond the required upper envelope; strict joint counts and complete distributions remain subject to audit. Larger outputs remain in every whole-window statistic, as prospectively required.
+Independent completed-packet/source audit confirms completion at unchanged d6, 302.164s wall / saved 300000ms, with **7 failed / 24 passing** applicable resource gates. Private `candidate-resource-01/report.json` is 1003075 bytes, SHA256 `db5900eb09d10fbaef7dcbf45d94535170bdaa7a046a2202b17da07340b81d40`. All 25 interval histograms, 10 counter deltas and 17 listed helper hashes match their frozen sources; the separately Git-attributed verification wrapper retains the inventory limitation above. Maximum 130 body coordinates / 580.000430 world arc reaches beyond the required upper envelope, with 213 joint ≥48/208 and 60 joint ≥119/528 samples. The common bounded 48–119-coordinate/208–528-arc envelope has 153 samples, versus original 214. Larger outputs remain in every whole-window statistic, as prospectively required.
 
-| Required resource gate | Reported actual | Frozen limit | Result |
+| Required resource gate | Audited actual | Frozen limit | Result |
 | --- | --- | --- | --- |
 | Canvas CPU mean | 0.573293ms | 0.550ms | FAIL |
 | Draw interval mean | 34.889104ms | 30.044ms | FAIL |
@@ -44,7 +44,7 @@ Worker reports completion at unchanged d6, 302.164s wall / saved 300000ms. Priva
 | Heartbeat mean | 23.379710ms | 22.205ms | FAIL |
 | Channel handler mean | 15.181725ms | 14.091ms | FAIL |
 
-Worker reports queue 1.242364ms, step 0.321283ms and whole VM maximum 101713216 bytes pass; overruns/skips/errors/rejections are 0. Main 1158/1158 and peer 1147/1147 ACK; exact 20000/3000/17000 financial totals, two settlements, zero pot/holds/incoming and owned server-stop/cleanup pass. Neither larger bodies nor shared-host variability establishes the cause of a failed gate or permits a waiver.
+Audited queue 1.242364ms, step 0.321283ms and whole VM maximum 101713216 bytes pass; overruns/skips/errors/rejections are 0. Main 1158/1158 and peer 1147/1147 ACK; exact 20000/3000/17000 financial totals, two settlements, zero pot/holds/incoming pass. Owned server-stop/cleanup remain worker receipts. Neither larger bodies nor shared-host variability establishes the cause of a failed gate or permits a waiver.
 
 ## Diagnosis and next measurement
 
@@ -52,4 +52,4 @@ N12 aggregates lack a correlated attempt timeline. Generic event timings can ref
 
 Additive bounded attempt traces follow ECC counterexample RED/GREEN: original event, send, matching ACK, newer authoritative boost, joint net-score qualification, classified halo and existing strict completion/cancellation/expiry. First state/halo may precede ACK. No extra pixel/DOM reads, raw identities, changed qualification, moved timing boundaries or relaxed caps are selected. Classified halo strokes are not first pixel-proved visibility. Common helper bytes must match across fresh original/candidate diagnostics; expected product-parser bundle differences retain exact source attribution. Every failed packet remains recorded.
 
-Private audits and safe projections stay under the owned 107 state root. [Published failure progress](https://github.com/loldlm1/juegamuchachon/issues/107#issuecomment-6698865112) retains the N12 verdict. Resource diagnosis, passing final tuning/compatibility/parity, all matched gates and independent 107 integration still precede 109 and final combined checks/reviews.
+Private audits and safe projections stay under the owned 107 state root. The resource audit is 17286 bytes, SHA256 `cf58c8100efabb6877358e870bdefffb3b120266772219e8dd624ec5db07ede8`; root independently reproduces its safe projection hash and all histogram/counter arithmetic. [Published failure progress](https://github.com/loldlm1/juegamuchachon/issues/107#issuecomment-6698865112) retains the N12 verdict. [Published resource progress](https://github.com/loldlm1/juegamuchachon/issues/107#issuecomment-6699018668) records all seven reported failures; this receipt now adds independent confirmation. Resource diagnosis, passing final tuning/compatibility/parity, all matched gates and independent 107 integration still precede 109 and final combined checks/reviews.
