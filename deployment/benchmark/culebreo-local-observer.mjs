@@ -62,6 +62,7 @@ export function installLocalSceneObserver() {
       const own = this.canvas.id === 'practice-canvas' ? 1 : document.querySelector('#authoritative-game')?.dataset.userId;
       scenes.draw(this.canvas, completed, own, intent, window.__snakeProbe?.controllerDiagnostic?.());
     }
+    if (this.canvas?.id === 'game-canvas') window.__snakeProbe?.flushDrawCosts?.();
     return value;
   };
   window.__localScenes = {state: () => practice, report: () => ({draws, practice_inputs: practiceInput,

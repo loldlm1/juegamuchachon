@@ -41,7 +41,7 @@ const sourceChanges = execFileSync('git', ['diff', baseline, '--name-only', '--'
 if (target.selection === 'original-0.2.0' && sourceChanges.length) throw new Error('original_application_source_required');
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const helperFiles = ['protocol.mjs', 'culebreo-local.mjs', 'culebreo-local.sh', 'culebreo-candidate.sh', 'culebreo-replay-policy.mjs', 'culebreo-wallet-facts.mjs',
-  'culebreo-growth.mjs', 'culebreo-death-trace.mjs', 'culebreo-growth-verify.exs', 'culebreo-local-scenes.mjs', 'culebreo-local-observer.mjs', 'snake-source.mjs', 'snake-observer.mjs', 'snake-protocol.mjs', 'snake-visible.mjs', 'snake-probe-plan.mjs',
+  'culebreo-growth.mjs', 'culebreo-death-trace.mjs', 'culebreo-growth-verify.exs', 'culebreo-local-scenes.mjs', 'culebreo-local-observer.mjs', 'snake-source.mjs', 'snake-observer.mjs', 'snake-protocol.mjs', 'snake-visible.mjs', 'snake-draw-cost.mjs', 'snake-probe-plan.mjs', 'amounts.mjs', '../acceptance/snake-workload.mjs',
   '../acceptance/browser-failure-diagnostics.mjs', '../acceptance/snake-attach-diagnostics.mjs'];
 if (['feedback-0.5.0', 'feedback-0.5.1'].includes(target.selection)) helperFiles.push('culebreo-candidate-growth-verify.exs');
 const report = {schema: 'jm-culebreo-local-replay-v2', ok: false, collection_result_only: true, run_id: run, selection: target.selection,
@@ -110,7 +110,7 @@ try {
   for (let i = 0; i < activeCount; i++) {
     const context = await browser.newContext({baseURL: target.origin, viewport: {width: 1280, height: 1000}, locale: 'es-VE'});
     contexts.push(context); context.setDefaultTimeout(15000);
-    await context.addInitScript({content: snakeObserverSource({selection: target.selection, deathTransitions: guardedResource, visibleTimeline}) + '\n' + localSceneObserverSource()});
+    await context.addInitScript({content: snakeObserverSource({selection: target.selection, deathTransitions: guardedResource, visibleTimeline, v6DrawCosts: coilingResource}) + '\n' + localSceneObserverSource()});
     const page = await context.newPage(); pages.push(page); observe(page); failures.observe(page, i);
     const health = await page.goto('/health'), peer = await health.serverAddr();
     if (peer?.ipAddress !== '127.0.0.1' || peer.port !== target.port) throw new Error('owned_loopback_peer_required');
