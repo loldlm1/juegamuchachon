@@ -1,3 +1,5 @@
+> **Current scope — owner amendment, 2026-11-07:** Deliver verified backend contracts, executable examples, story/capability disposition and a handoff for a future Phaser client. Keep legacy Canvas coverage separate; do not claim Phaser implementation or rendered acceptance. The [backend-only amendment](../../plans/backend-only-phaser-amendment.md) governs conflicting presentation requirements below. Original criteria and publication evidence remain preserved.
+
 ## Parent
 
 [Specification #97 — Complete backend support for design 0.2.0 and refine Culebreo gameplay](https://github.com/loldlm1/juegamuchachon/issues/97). Primary stories: 149–151, 153–156, 161–170.

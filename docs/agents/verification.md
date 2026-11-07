@@ -1,6 +1,6 @@
 # Choose the smallest adequate verification
 
-Use this guide with the approved specification and its existing execution record. Matt coordinates scope and final Standards/Spec review; ECC is the sole RED/GREEN/refactor provider. Preserve saved game conditions, financial authority, privacy, coverage and required quality evidence. See [ADR0014](../adr/0014-layered-verification-and-execution-environments.md) and the [approved amendment](../plans/fast-verification-discussion.md).
+Use this guide with the approved specification and its existing execution record. Matt coordinates scope and final Standards/Spec review; ECC is the sole RED/GREEN/refactor provider. Preserve saved game conditions, financial authority, privacy, coverage and required quality evidence. See [ADR0014](../adr/0014-layered-verification-and-execution-environments.md), the [faster-verification decisions](../plans/fast-verification-discussion.md) and the [current backend-only amendment](../plans/backend-only-phaser-amendment.md). The handwritten Canvas client is [deprecated](game-clients.md); its renderer checks are optional legacy references during backend-only work.
 
 ## Identify the claim first
 
@@ -8,7 +8,7 @@ Use this guide with the approved specification and its existing execution record
 | --- | --- | --- |
 | Game rules, deadline, earned/paid credit, exact result or settlement | Controlled server clock through real PostgreSQL HTTP/LiveView/Channel journeys | Native scheduling, rendering latency or sustained capacity |
 | Queued calls, authorization, terminal replies and Channel closure | Deterministic actual-process ordering and real persisted journeys; framework socket characterization where needed | Cause of an earlier unjoined failure or actual network latency |
-| Controls, Canvas pixels, worker startup or mounted DOM | Short real-browser checks using the actual implementation | Physical display latency, actual phones or five-minute capacity |
+| Future-client controls/rendering, worker startup or mounted DOM | Short real-browser checks when that client boundary is selected; legacy Canvas is frozen | Physical display latency, actual phones or five-minute capacity |
 | Optional incident reporting across navigation or response completion | Existing short HTTPS/browser cases loading the actual exported reporter | Durable incident storage, whole-game lifecycle or the cause of archived request failures |
 | Geometry edge case inaccessible through a journey | Narrow invariant/numerical check with an independent oracle | Complete admission, financial or browser behavior |
 | Sustained frame cadence, snapshot age or resource use | Existing native workload after cheaper checks pass | A speedup or cause without comparable environment/workload evidence |
@@ -28,16 +28,22 @@ ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=_verification_local bin/mix-local test tes
 
 The finite-stop journey queues a real tick before input and asserts the durable outcome, private terminal delivery and `finished` reply. Its running/unavailable and revoked-session controls prevent a convenient false pass. The separate wire case exercises Phoenix JSON socket callbacks, not native TCP. The contact journey's deadline case checks contact before same-instant food, independently of a candidate-generated parity fixture.
 
-The reviewed #107 observer candidate additionally supplies the paid-runtime/Canvas bridge and pure snapshot-age replay below; run them from the candidate revision containing those files, not from an older integration that lacks them:
+The paid-credit cases now run through the actual PostgreSQL/Channel runtime without launching a renderer:
 
 ```sh
 ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=_verification_local bin/mix-local test test/juegamuchachon_web/snake_paid_visible_semantics_test.exs --seed 107107
-env -u DISPLAY -u WAYLAND_DISPLAY node --test --test-concurrency=1 test/benchmark/snake_visible_timeline.test.mjs
+```
+
+Three server cases retain saved0.2.0, saved0.5.0 and selected0.5.2 credit, movement, score, food, death and protection assertions. The original three Canvas bridges remain under `:legacy_canvas`, excluded by default. To inspect their opt-in selection without rendering, add `--only legacy_canvas --dry-run`; omit `--dry-run` only for explicitly selected legacy reference work. The default full backend suite excludes only that tag. Keep relevant pure practice/parity/protocol checks active.
+
+Pure snapshot-age replay remains available without game rendering:
+
+```sh
 node --test test/benchmark/culebreo_age_window.test.mjs
 node --test test/benchmark/culebreo_snapshot_replay.test.mjs
 ```
 
-The bridge verifies actual paid credit and runtime motion before rendering. A client-only flag is insufficient. Retain the old response endpoint separately; the owner-approved new endpoint requires fresh matched native qualification in addition to functional checks. The [completed pair](../work/spec97/issue-107-paid-native-result.md) retains the selected endpoint result and its overall quality failures. The [recorded snapshot replay](../work/spec97/issue-107-snapshot-replay-pilot.md) checks the retained first peer age crossing against archived numeric evidence; the existing age tests cover additional classification/retention boundaries. Neither explains a historical game stall or replaces native quality evidence.
+The [paid native pair](../work/spec97/issue-107-paid-native-result.md) and [snapshot replay](../work/spec97/issue-107-snapshot-replay-pilot.md) retain their original results and limits. Neither explains a historical stall or proves a current server performance fix. Legacy pixel/timeline cases and their failed native qualifications are references for future client work, not a reason to continue optimizing deprecated Canvas presentation.
 
 For browser request ownership, run the existing reporter tests before scheduling another match:
 
@@ -48,7 +54,7 @@ env -u DISPLAY -u WAYLAND_DISPLAY node --test --test-concurrency=1 test/benchmar
 
 The browser cases use the real reporter with an owned HTTPS fixture: delayed accepted headers across disposal/navigation, and eight accepted responses whose bodies stay open until released. They caught two actual defects without game rendering or PostgreSQL. Keep raw cancellations and the strict same-request prior202 classification; a route name or another request's status cannot supply missing evidence. See the [navigation](../work/spec97/issue-107-incident-navigation.md) and [body-release](../work/spec97/issue-107-incident-body-release.md) counterexamples. The [30-second current-game example](../work/spec97/issue-107-short-current-browser.md) adds native admission, control, finality and finance, with its full-case failure and corrected-rerun gap retained; use it only when those broader claims are required.
 
-For configured mouse-button ownership, use the actual-module native browser case before a full application journey:
+For explicitly selected legacy mouse-button reference work, the retained actual-module browser case precedes a full application journey:
 
 ```sh
 node --test assets/js/snake/controls.test.ts
@@ -75,4 +81,4 @@ Write the hypothesis, smallest differentiating check and expected outcome before
 
 For the pilot, repeat cheap checks three times serially under fixed conditions and report every run, median and range. Track setup, execution, analysis, review and retries as well as total time to verified resolution; label unrecorded intervals unknown. Compare equivalent claims and report independent cases, misses and false alarms. Fast execution alone does not demonstrate faster total resolution. Unavailable evidence never becomes PASS.
 
-Full-duration native checks belong at the approved milestones and before acceptance of sustained claims, after cheaper checks pass. Future games select their own workloads/durations and targets. Keep local verification separate from combined frontend/backend staging and actual-device acceptance.
+Backend-only verification does not launch the deprecated game renderer. Server sustained timing/capacity claims still require matching actual-runtime workloads after cheaper checks pass; controlled-clock functional tests cannot certify them. Future-client full-duration native checks belong at approved milestones and before acceptance of sustained client claims. Future games select their own workloads/durations and targets. Keep local verification separate from combined frontend/backend staging and actual-device acceptance.
