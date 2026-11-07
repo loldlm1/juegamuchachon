@@ -2,6 +2,7 @@ defmodule Juegamuchachon.Benchmarks.Collector do
   @moduledoc "Bounded numeric-only, private test/staging performance capture."
   use GenServer
   alias Juegamuchachon.Benchmarks
+  alias Benchmarks.ProducerCapture
 
   @window_ms 600_000
   @path "/tmp/jm-benchmark-metrics.json"
@@ -48,6 +49,16 @@ defmodule Juegamuchachon.Benchmarks.Collector do
     unless match?({:ok, _}, Ecto.UUID.cast(run_id)),
       do: raise(ArgumentError, "A benchmark run UUID is required")
 
+    producer =
+      ProducerCapture.arm(
+        run_id,
+        Keyword.get(
+          opts,
+          :producer_capture,
+          Application.get_env(:juegamuchachon, :benchmark_producer_capture)
+        )
+      )
+
     table = :ets.new(__MODULE__, [:set, :public, write_concurrency: true, read_concurrency: true])
 
     for key <- @histograms,
@@ -64,6 +75,7 @@ defmodule Juegamuchachon.Benchmarks.Collector do
     :ok = :telemetry.attach_many(handler, @events, &__MODULE__.handle_event/4, {table, deadline})
 
     state = %{
+      producer: producer,
       table: table,
       deadline: deadline,
       handler: handler,
@@ -293,5 +305,9 @@ defmodule Juegamuchachon.Benchmarks.Collector do
   end
 
   @impl true
-  def terminate(_, state), do: :telemetry.detach(state.handler)
+  def terminate(_, state) do
+    :telemetry.detach(state.handler)
+    ProducerCapture.shutdown(state.producer)
+    :ok
+  end
 end

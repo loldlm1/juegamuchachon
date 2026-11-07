@@ -2,6 +2,7 @@ defmodule JuegamuchachonWeb.GameChannel do
   @moduledoc false
   use Phoenix.Channel, log_join: false, log_handle_in: false
   alias Juegamuchachon.{Diagnostics, Games, GameRuntime}
+  alias Juegamuchachon.Benchmarks.ProducerCapture
   @impl true
   def join("game:" <> id, payload, socket) when is_map(payload) and map_size(payload) <= 1 do
     identity = Map.take(socket.assigns, [:user_id, :session_id])
@@ -28,14 +29,21 @@ defmodule JuegamuchachonWeb.GameChannel do
             ),
           else: reply
 
-      {:ok, state,
-       assign(socket,
-         match_id: id,
-         identity: identity,
-         diagnostic: diagnostic,
-         window: now(),
-         requests: 0
-       )}
+      socket =
+        assign(socket,
+          match_id: id,
+          identity: identity,
+          diagnostic: diagnostic,
+          window: now(),
+          requests: 0
+        )
+
+      if capture = ProducerCapture.handle() do
+        ProducerCapture.connection(capture, id, identity.user_id, self())
+        ProducerCapture.reply(capture, socket, state, 4)
+      end
+
+      {:ok, state, socket}
     else
       _ -> {:error, %{reason: "unauthorized"}}
     end
@@ -76,6 +84,9 @@ defmodule JuegamuchachonWeb.GameChannel do
         if response["status"] in ["pending_settlement", "settled", "interrupted", "refunded"],
           do: Process.send_after(self(), :terminal_close, 0)
 
+        if capture = ProducerCapture.handle(),
+          do: ProducerCapture.reply(capture, socket, response, 5)
+
         {:reply, {:ok, response}, socket}
 
       {:error, :unauthorized} ->
@@ -92,15 +103,25 @@ defmodule JuegamuchachonWeb.GameChannel do
   @impl true
   def handle_info({:game_state, state, sent_at}, socket) when is_integer(sent_at) do
     started = System.monotonic_time()
-    result = deliver(state, socket)
+    capture = ProducerCapture.handle()
+    delivered = deliver(state, socket, capture)
 
     :telemetry.execute(
       [:juegamuchachon, :game, :channel_delivery],
-      %{duration: System.monotonic_time() - started, queue_delay: max(started - sent_at, 0)},
+      %{
+        duration: (ended = System.monotonic_time()) - started,
+        queue_delay: max(started - sent_at, 0)
+      },
       %{match_id: socket.assigns.match_id}
     )
 
-    result
+    if capture do
+      {result, flags, payload} = delivered
+      ProducerCapture.delivery(capture, socket, payload, started, ended, flags)
+      result
+    else
+      delivered
+    end
   end
 
   def handle_info({:game_state, state}, socket), do: deliver(state, socket)
@@ -122,6 +143,10 @@ defmodule JuegamuchachonWeb.GameChannel do
         # A terminal snapshot may have been skipped for a slow mailbox. Durable
         # read-back also closes that channel instead of polling forever.
         push(socket, "state", state)
+
+        if capture = ProducerCapture.handle(),
+          do: ProducerCapture.reply(capture, socket, state, 6)
+
         {:stop, :normal, socket}
 
       _ ->
@@ -129,7 +154,7 @@ defmodule JuegamuchachonWeb.GameChannel do
     end
   end
 
-  defp deliver(state, socket) do
+  defp deliver(state, socket, capture \\ nil) do
     with true <- GameRuntime.enabled?(),
          {:ok, match} <- Games.authorize(socket.assigns.identity, socket.assigns.match_id) do
       result =
@@ -141,15 +166,20 @@ defmodule JuegamuchachonWeb.GameChannel do
         {:ok, current} ->
           push(socket, "state", current)
 
-          if current["status"] == "running",
-            do: {:noreply, socket},
-            else: {:stop, :normal, socket}
+          result =
+            if current["status"] == "running",
+              do: {:noreply, socket},
+              else: {:stop, :normal, socket}
+
+          if capture,
+            do: {result, if(current["status"] == "running", do: 1, else: 17), current},
+            else: result
 
         _ ->
-          {:stop, :normal, socket}
+          if capture, do: {{:stop, :normal, socket}, 8, state}, else: {:stop, :normal, socket}
       end
     else
-      _ -> {:stop, :normal, socket}
+      _ -> if capture, do: {{:stop, :normal, socket}, 8, state}, else: {:stop, :normal, socket}
     end
   end
 
@@ -162,6 +192,7 @@ defmodule JuegamuchachonWeb.GameChannel do
       # Input and a finite ending can race. A still-authorized owner receives
       # the saved decision before closure; revoked or foreign sessions get none.
       push(socket, "state", state)
+      if capture = ProducerCapture.handle(), do: ProducerCapture.reply(capture, socket, state, 7)
       {:stop, :normal, {:error, %{reason: "finished"}}, socket}
     else
       _ ->

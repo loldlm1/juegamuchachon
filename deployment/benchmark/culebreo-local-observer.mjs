@@ -6,7 +6,7 @@ import {createSnapshotAgeWindow} from './culebreo-age-window.mjs';
 import {parsePractice} from '../../assets/js/snake/practice_protocol.ts';
 
 // Injected only by the local replay. It does not ship in the application.
-export function installLocalSceneObserver(snapshotAgeWindow = false) {
+export function installLocalSceneObserver(snapshotAgeWindow = false, producerCapture = false) {
   const histogram = () => {
     const bounds = [.1, .25, .5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, Infinity];
     const bins = bounds.map(() => 0); let count = 0, sum = 0, max = 0;
@@ -27,7 +27,8 @@ export function installLocalSceneObserver(snapshotAgeWindow = false) {
     };
     socket.addEventListener('message', e => {
       try {const f = JSON.parse(e.data); if (f[2] === 'phoenix' && f[3] === 'phx_reply' && f[4]?.status === 'ok' && pending.has(f[1])) {h.heartbeat_rtt.add(performance.now() - pending.get(f[1])); pending.delete(f[1]);}} catch {}
-      const state = window.__snakeProbe?.state(); if (state) scenes.observe(state, performance.now(), 1);
+      const state = window.__snakeProbe?.state(); const accepted = state ? scenes.observe(state, performance.now(), 1) : false;
+      if (producerCapture) {try {window.__producerCapture?.finalize(accepted);} catch {}}
     });
     return socket;
   }});
@@ -70,9 +71,10 @@ export function installLocalSceneObserver(snapshotAgeWindow = false) {
     scenes: scenes.report(), histograms: Object.fromEntries(Object.entries(h).map(([key, value]) => [key, value.report()]))})};
 }
 
-export function localSceneObserverSource({snapshotAgeWindow = false} = {}) {
+export function localSceneObserverSource({snapshotAgeWindow = false, producerCapture = false} = {}) {
   if (typeof snapshotAgeWindow !== 'boolean') throw new Error('boolean_snapshot_age_window_required');
+  if (typeof producerCapture !== 'boolean') throw new Error('boolean_producer_capture_required');
   const parser = stripTypeScriptTypes(readFileSync(new URL('../../assets/js/snake/protocol.ts', import.meta.url), 'utf8'));
   const practice = stripTypeScriptTypes(readFileSync(new URL('../../assets/js/snake/practice_protocol.ts', import.meta.url), 'utf8')).replace(/^import .*\n/m, '');
-  return `(()=>{${parser.replace(/\bexport /g, '')}\n${practice.replace(/\bexport /g, '')}\n${boundedControllerDiagnostic}\n${createSnapshotAgeWindow}\n${createSceneMeasurements}\n${installLocalSceneObserver}\ninstallLocalSceneObserver(${JSON.stringify(snapshotAgeWindow)});})();`;
+  return `(()=>{${parser.replace(/\bexport /g, '')}\n${practice.replace(/\bexport /g, '')}\n${boundedControllerDiagnostic}\n${createSnapshotAgeWindow}\n${createSceneMeasurements}\n${installLocalSceneObserver}\ninstallLocalSceneObserver(${JSON.stringify(snapshotAgeWindow)}${producerCapture ? ",true" : ""});})();`;
 }

@@ -3,6 +3,7 @@ defmodule Juegamuchachon.GameRuntime.Session do
   use GenServer, restart: :temporary
   alias Juegamuchachon.{GameRuntime, Games}
   alias GameRuntime.Clock
+  alias Juegamuchachon.Benchmarks.ProducerCapture
 
   def start_link(match),
     do:
@@ -31,6 +32,8 @@ defmodule Juegamuchachon.GameRuntime.Session do
       last_tick_ms: now,
       tick_due_ms: nil
     }
+
+    if capture = ProducerCapture.handle(), do: ProducerCapture.bind_match(capture, match)
 
     metric(:started, %{at_ms: now}, state)
 
@@ -277,6 +280,9 @@ defmodule Juegamuchachon.GameRuntime.Session do
       state
     )
 
+    if capture = ProducerCapture.handle(),
+      do: ProducerCapture.tick(capture, state, actual_ms, due)
+
     if terminal?, do: {:stop, :normal, state}, else: {:noreply, state}
   end
 
@@ -360,6 +366,10 @@ defmodule Juegamuchachon.GameRuntime.Session do
                 else: {:game_state, own_payload}
 
             send(pid, message)
+
+            if capture = ProducerCapture.handle(),
+              do: ProducerCapture.sent(capture, state, user, pid, own_payload, message, size)
+
             {sent + 1, skipped, max(maximum, size), max(bytes, own_bytes)}
 
           {:message_queue_len, size} ->

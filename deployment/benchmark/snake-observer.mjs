@@ -3,8 +3,9 @@
 import {createVisibleBoostProbe} from './snake-visible.mjs';
 import {createDrawCostMeasurements} from './snake-draw-cost.mjs';
 import {createDeathTransitionTrace} from './culebreo-death-trace.mjs';
-export function installSnakeObserver(selection='original-0.2.0',deathTransitions=false,visibleTimeline=false,v6DrawCosts=false){
+export function installSnakeObserver(selection='original-0.2.0',deathTransitions=false,visibleTimeline=false,v6DrawCosts=false,producerConfig=null){
  const hist=()=>{const bounds=[.05,.1,.25,.5,1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,60000,Infinity];const bins=bounds.map(()=>0);let count=0,sum=0,max=0;return {add(n){if(!Number.isFinite(n)||n<0)return;const i=bounds.findIndex(b=>n<=b);bins[i<0?bins.length-1:i]++;count++;sum+=n;max=Math.max(max,n);},report(){const pct=p=>{let n=0;for(let i=0;i<bins.length;i++){n+=bins[i];if(n>=Math.ceil(count*p))return Number.isFinite(bounds[i])?bounds[i]:null;}return null;};return {count,mean_ms:count?sum/count:null,max_ms:count?max:null,p95_upper_ms:count?pct(.95):null,bucket_upper_ms:bounds.map(n=>Number.isFinite(n)?n:null),bucket_counts:[...bins]};}};};
+ const producerCapture=producerConfig?createProducerCapture(producerConfig):null;
  const drawCosts=v6DrawCosts?createDrawCostMeasurements(hist):null;
  const h={draw_interval:hist(),draw_cpu:hist(),event_to_send:hist(),control_event_to_matching_ack:hist(),matched_ack_rtt:hist(),control_event_to_visible_response:hist()};
  let transportEpoch=0,lastTransportSent=null,transportAck=null,lastStateArrived=null;
@@ -35,11 +36,13 @@ export function installSnakeObserver(selection='original-0.2.0',deathTransitions
   else {visible.reject(item);if(decoded.rejected){if(late)stats.interrupted_inputs--;stats.rejected++;rejected(item,decoded);}else if(!late)stats.interrupted_inputs++;}
  }
  const s=decoded.state;if(!s)return;
- if(s.status!=='running'){visible.interrupt();current=s;stats.terminal_observed_at_ms=performance.now();firstTerminalAt??=stats.terminal_observed_at_ms;for(const [ref,p]of pending){clearTimeout(p.timer);stats.interrupted_inputs++;terminalPending.set(ref,{...p,expires_at_ms:stats.terminal_observed_at_ms+5000});if(terminalPending.size>4)terminalPending.delete(terminalPending.keys().next().value);}pending.clear();return;}
- if(current?.status==='running'&&s.elapsed_ms<current.elapsed_ms)return;
+ if(producerCapture){try{producerCapture.decoded(s.elapsed_ms??s.outcome?.elapsed_ms,s.status!=='running');}catch{try{producerCapture.error();}catch{}}}
+ if(s.status!=='running'){visible.interrupt();current=s;stats.terminal_observed_at_ms=performance.now();firstTerminalAt??=stats.terminal_observed_at_ms;for(const [ref,p]of pending){clearTimeout(p.timer);stats.interrupted_inputs++;terminalPending.set(ref,{...p,expires_at_ms:stats.terminal_observed_at_ms+5000});if(terminalPending.size>4)terminalPending.delete(terminalPending.keys().next().value);}pending.clear();return true;}
+ if(current?.status==='running'&&s.elapsed_ms<current.elapsed_ms)return false;
  current=s;lastStateArrived=performance.now();stats.snapshots++;stats.first_state_elapsed_ms??=s.elapsed_ms;stats.last_state_elapsed_ms=s.elapsed_ms;activityState.observe(s,ownId);
  deathTrace?.observe(s,ownId);
  visible.observe(s,lastStateArrived);
+ return true;
 
  }
  function sent(raw,lifecycle){fromDOM();if(!match||lifecycle!==activeLifecycle||typeof raw!=='string'||raw.length>4096)return;
@@ -77,7 +80,7 @@ export function installSnakeObserver(selection='original-0.2.0',deathTransitions
  const lifecycle={leaveRef:null};
  function reset(clearState=true){for(const p of pending.values()){clearTimeout(p.timer);stats.interrupted_inputs++;}pending.clear();terminalPending.clear();visible.reset();lastEvent=null;if(clearState||current?.status==='running')current=null;}
  reset();transportEpoch++;lastTransportSent=null;transportAck=null;lastStateArrived=null;activeLifecycle=lifecycle;
- const send=socket.send;socket.send=function(raw){sent(raw,lifecycle);return send.call(this,raw);};socket.addEventListener('message',e=>{if(typeof e.data==='string')receive(e.data,lifecycle);});
+ const send=socket.send;socket.send=function(raw){sent(raw,lifecycle);return send.call(this,raw);};if(producerCapture)socket.addEventListener('message',()=>{try{producerCapture.entry();}catch{try{producerCapture.error();}catch{}}});socket.addEventListener('message',e=>{if(typeof e.data==='string'){const accepted=receive(e.data,lifecycle);if(producerCapture){try{producerCapture.canonical(accepted);}catch{try{producerCapture.error();}catch{}}}}});
  for(const event of ['close','error'])socket.addEventListener(event,()=>{if(activeLifecycle===lifecycle)reset(false);});
  }return socket;}});
  const proto=CanvasRenderingContext2D.prototype,clear=proto.clearRect,restore=proto.restore,begin=proto.beginPath,arc=proto.arc,stroke=proto.stroke,label=proto.fillText;
@@ -89,6 +92,7 @@ export function installSnakeObserver(selection='original-0.2.0',deathTransitions
  proto.fillText=function(text,x,y,...args){const result=label.call(this,text,x,y,...args);if(this.canvas?.id==='game-canvas'){if(text===`${ownName} (tú)`&&x===Number(this.canvas.dataset.cameraX)&&y===Number(this.canvas.dataset.cameraY)-18){drawn.own=true;drawn.halo=playerHalo;drawCosts?.ownLabel(this);}playerHalo=false;}drawCosts?.label(this);return result;};
  proto.restore=function(...args){const result=restore.apply(this,args);if(this.canvas?.id==='game-canvas'&&drawing!==null){const completedAt=performance.now(),costDuration=completedAt-drawing;stats.draws++;if(document.visibilityState==='visible')stats.visible_draws++;h.draw_cpu.add(completedAt-drawing);drawing=null;try{visible.complete(this.canvas,drawn,completedAt);}finally{drawCosts?.complete(this.canvas,costDuration,drawn.own);}}return result;};
  if(drawCosts){const line=proto.lineTo;proto.lineTo=function(...args){const result=line.apply(this,args);drawCosts.lineTo(this);return result;};}
+ if(producerCapture)window.__producerCapture=producerCapture;
  window.__snakeProbe={
   configure,
   ...(drawCosts?{flushDrawCosts:()=>drawCosts.flush()}:{}),
