@@ -51,7 +51,7 @@ export function createVisibleBoostProbe({state,user,record,visibleTimeline=false
   const s=state(),p=own(s),before=pixels(lastDraw.canvas);if(!before||before.some(Boolean)){denied.baseline_pixels++;return;}
   counts.attempts++;armed={event:at,before,baseline:p,elapsed:s.elapsed_ms,canvas:lastDraw.canvas};
   if(visibleTimeline){
-   if(timelines.length<cap.events){const timeline={attempt:counts.attempts,event_ms:0,baseline_score:p.score,baseline_elapsed_ms:s.elapsed_ms,baseline_deaths:p.deaths,baseline_protected_ms:p.protected_ms,send_ms:null,generic_event_ms:null,generic_boost_event:false,ack_ms:null,boost_state_ms:null,boost_score_delta:null,paid_state_ms:null,paid_score_delta:null,halo_draw_ms:null,halo_score_delta:null,halo_acked:null,strict_completion_ms:null,expiry_deadline_ms:null,end_ms:null,outcome:'pending'};timelines.push(timeline);armed.timeline=timeline;}else timelinesDropped++;
+   if(timelines.length<cap.events){const timeline={attempt:counts.attempts,event_ms:0,baseline_score:p.score,baseline_elapsed_ms:s.elapsed_ms,baseline_deaths:p.deaths,baseline_protected_ms:p.protected_ms,send_ms:null,generic_event_ms:null,generic_boost_event:false,ack_ms:null,boost_state_ms:null,boost_score_delta:null,paid_state_ms:null,paid_score_delta:null,halo_draw_ms:null,halo_score_delta:null,halo_acked:null,strict_completion_ms:null,send_plus_lifetime_ms:null,end_ms:null,outcome:'pending'};timelines.push(timeline);armed.timeline=timeline;}else timelinesDropped++;
   }
  }
  function readiness(){
@@ -66,7 +66,7 @@ export function createVisibleBoostProbe({state,user,record,visibleTimeline=false
    const a=armed;armed=null;
    if(item.requested_boost&&lastCommand?.boost===false&&item.sent-a.event<=cap.lifetime_ms){
     candidate={...a,seq:item.seq,ref:item.ref,topic:item.topic,acked:false};
-    if(candidate.timeline){candidate.timeline.send_ms=relative(candidate,item.sent);candidate.timeline.generic_event_ms=relative(candidate,item.event);candidate.timeline.generic_boost_event=item.boostEvent!==null&&item.boostEvent!==undefined;candidate.timeline.expiry_deadline_ms=relative(candidate,item.sent)+cap.lifetime_ms;}
+    if(candidate.timeline){candidate.timeline.send_ms=relative(candidate,item.sent);candidate.timeline.generic_event_ms=relative(candidate,item.event);candidate.timeline.generic_boost_event=item.boostEvent!==null&&item.boostEvent!==undefined;candidate.timeline.send_plus_lifetime_ms=relative(candidate,item.sent)+cap.lifetime_ms;}
     candidate.timer=setTimeout(()=>{if(visibleTimeline)ended(candidate,'expired',performance.now());candidate=null;counts.expired++;},cap.lifetime_ms);
    }else if(visibleTimeline)ended(a,'discarded',item.sent);
   }

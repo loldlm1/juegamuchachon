@@ -111,7 +111,7 @@ test('partial visible timelines remain bounded, detached and distinct from old c
     const row=timeline.records[0];assert.equal(timeline.retained,1);assert.equal(row.strict_completion_ms,null);
     assert.equal(row.outcome,kind==='reset'?'cancelled':kind);
     assert.equal(row.end_ms,kind==='expired'?5200:kind==='discarded'?10:100);
-    if(kind==='expired'){assert.equal(row.expiry_deadline_ms,5010);assert.equal(on.result.input_to_visible_response.expired,1);}
+    if(kind==='expired'){assert.equal(row.send_plus_lifetime_ms,5010);assert.equal(on.result.input_to_visible_response.expired,1);}
     if(kind==='discarded'){assert.equal(on.result.input_to_visible_response.cancelled,0);assert.equal(row.send_ms,null);}
     else{assert.equal(row.halo_draw_ms,60);assert.equal(row.paid_state_ms,null);}
     assert.equal(on.first.visible_response_timeline.records[0].outcome,kind==='discarded'?'discarded':'pending');
