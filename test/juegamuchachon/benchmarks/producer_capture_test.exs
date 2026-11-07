@@ -51,11 +51,21 @@ defmodule Juegamuchachon.Benchmarks.ProducerCaptureTest do
           profile: "snake12",
           room: Ecto.UUID.generate(),
           roles: [102, 101],
+          roles: [101, 103],
           source: "development"
         ] do
       assert ProducerCapture.arm(f.run, Map.put(f.config, key, value)) == nil
     end
 
+    assert File.ls!(f.directory) == []
+  end
+
+  test "shifted actor indexes fail before any capture files are written" do
+    f = prepare_capture()
+    manifest = File.read!(f.manifest) |> Jason.decode!()
+    shifted = Enum.map(manifest["actors"], &Map.update!(&1, "index", fn index -> index + 1 end))
+    File.write!(f.manifest, Jason.encode!(Map.put(manifest, "actors", shifted)))
+    assert ProducerCapture.arm(f.run, f.config) == nil
     assert File.ls!(f.directory) == []
   end
 
