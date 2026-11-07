@@ -11,7 +11,7 @@ export function installSnakeObserver(selection='original-0.2.0',deathTransitions
  const pending=new Map();let lastEvent=null,lastDraw=null,drawing=null,current=null,ownId=null,ownName='Jugador',ids=[],match=null,activityState=null,native=null,activeLifecycle=null;
  const stats={boost_commands:0,draws:0,visible_draws:0,hidden_draws:0,sent:0,acked:0,rejected:0,invalid:0,timeouts:0,snapshots:0,first_acked_at_ms:null,last_acked_at_ms:null,first_acked_sequence:null,last_acked_sequence:null,first_state_elapsed_ms:null,last_state_elapsed_ms:null,eligible_control_events:0,matched_control_events:0,received_bytes:0,sent_bytes:0,max_pending:0,terminal_rejoins:0,native_errors:0,recovery_requests:0,interrupted_inputs:0,native_offers:0,native_coalesced:0,max_ack_gap_ms:0,terminal_observed_at_ms:null,control_leave_sends:0,control_leave_acks:0};
  stats.late_acked=0;
- const terminalPending=new Map(),rejectionEvents=[],rejectionReasons={finished:0,sequence:0,invalid_input:0,rate_limited:0,unauthorized:0,unavailable:0,other:0};
+ const terminalPending=new Map(),rejectionEvents=[],rejectionReasons={finished:0,sequence:0,invalid_input:0,rate_limited:0,unauthorized:0,unavailable:0,unmatched_topic:0,other:0};
  let firstTerminalAt=null,rejectionsDropped=0;
  function pruneTerminal(){const at=performance.now();for(const [ref,item]of terminalPending)if(item.expires_at_ms<=at)terminalPending.delete(ref);}
  function rejected(item,decoded){const at=performance.now(),reason=Object.hasOwn(rejectionReasons,decoded.rejected_reason)?decoded.rejected_reason:'other';rejectionReasons[reason]++;
@@ -23,7 +23,7 @@ export function installSnakeObserver(selection='original-0.2.0',deathTransitions
  const deathTrace=deathTransitions?createDeathTransitionTrace():null;
  function configure(user,roster,matchId){ownId=String(user);ids=roster.map(String);match=matchId;activityState=activity();try{ownName=JSON.parse(document.querySelector('#authoritative-game')?.dataset.playerNames||'{}')[ownId]||'Jugador';}catch{ownName='Jugador';}}
  function fromDOM(){if(match)return;const root=document.querySelector('#authoritative-game');if(root){try{configure(root.dataset.userId,Object.keys(JSON.parse(root.dataset.playerNames)),root.dataset.matchId);}catch{stats.invalid++;}}}
- const policy=()=>['feedback-0.5.0','feedback-0.5.1'].includes(selection)?{selection,ownId}:undefined;
+ const policy=()=>['feedback-0.5.0','feedback-0.5.1','feedback-0.5.2'].includes(selection)?{selection,ownId}:undefined;
  function receive(raw,lifecycle){fromDOM();if(!match||lifecycle!==activeLifecycle)return;const decoded=decodeSnakeFrame(raw,match,ids,lifecycle.leaveRef,policy());if(!decoded){stats.invalid++;return;}
  stats.received_bytes+=new TextEncoder().encode(raw).byteLength;
  if(['phx_close','phx_error'].includes(decoded.event))visible.interrupt();

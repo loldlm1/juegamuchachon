@@ -3,7 +3,7 @@ import {parseRunning, parseTerminal} from '../../assets/js/snake/protocol.ts';
 // allowance. This is an incoming complete-frame limit, never a write queue cap.
 export const MAX_SNAKE_FRAME_BYTES=400*1024;
 export function decodeSnakeFrame(bytes,match,ids,expectedLeaveRef=null,policy=undefined){
- const candidate=['feedback-0.5.0','feedback-0.5.1'].includes(policy?.selection)&&Object.keys(policy).sort().join(',')==='ownId,selection'&&typeof policy.ownId==='string'&&ids.includes(policy.ownId);
+ const candidate=['feedback-0.5.0','feedback-0.5.1','feedback-0.5.2'].includes(policy?.selection)&&Object.keys(policy).sort().join(',')==='ownId,selection'&&typeof policy.ownId==='string'&&ids.includes(policy.ownId);
  if(policy!==undefined&&!candidate)return null;
  const rules=candidate?['snake-configured-feedback-rules-v1']:['snake-configured-contact-rules-v1','snake-configured-steering-rules-v1'];
  if(typeof bytes!=='string'||new TextEncoder().encode(bytes).byteLength>MAX_SNAKE_FRAME_BYTES)return null;
@@ -20,7 +20,7 @@ export function decodeSnakeFrame(bytes,match,ids,expectedLeaveRef=null,policy=un
  };
  if(event==='state'){const state=check(p);return state?{join,ref,topic,event,state}:null;}
  if(event!=='phx_reply'||!['ok','error'].includes(p.status)||!p.response||typeof p.response!=='object'||Array.isArray(p.response))return null;
- if(p.status==='error')return {join,ref,topic,event,rejected:true,rejected_reason:['finished','sequence','invalid_input','rate_limited','unauthorized','unavailable'].includes(p.response.reason)?p.response.reason:'other'};
+ if(p.status==='error')return {join,ref,topic,event,rejected:true,rejected_reason:p.response.reason==='unmatched topic'?'unmatched_topic':['finished','sequence','invalid_input','rate_limited','unauthorized','unavailable'].includes(p.response.reason)?p.response.reason:'other'};
  if(typeof expectedLeaveRef==='string'&&expectedLeaveRef.length>0&&ref===expectedLeaveRef&&Object.keys(p.response).length===0)return {join,ref,topic,event,control_leave:true};
  if(Number.isInteger(p.response.seq)&&p.response.seq>0&&p.response.seq<=1000000&&Object.keys(p.response).length===1)return {join,ref,topic,event,reply:p.response};
  const state=check(p.response);return state?{join,ref,topic,event,state}:null;

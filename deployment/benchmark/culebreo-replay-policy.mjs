@@ -4,6 +4,8 @@ export function localReplayPolicy({selection = 'original-0.2.0', database, port}
   const policies = {
     'original-0.2.0': {game_release: '0.2.0', rules: 'snake-configured-steering-rules-v1',
       manifest_name: 'snake12', operator: 'deployment/benchmark/culebreo-local.sh', database: /^juegamuchachon_e2e_spec97_i98(?:_[a-z0-9]+)?$/},
+    'feedback-0.5.2': {game_release: '0.5.2', rules: 'snake-configured-feedback-rules-v1',
+      manifest_name: 'snake12-display', operator: 'deployment/benchmark/culebreo-candidate.sh', database: /^juegamuchachon_e2e_spec97_i107(?:_[a-z0-9]+)?$/},
     'feedback-0.5.1': {game_release: '0.5.1', rules: 'snake-configured-feedback-rules-v1',
       manifest_name: 'snake12-camera', operator: 'deployment/benchmark/culebreo-candidate.sh', database: /^juegamuchachon_e2e_spec97_i107(?:_[a-z0-9]+)?$/},
     'feedback-0.5.0': {game_release: '0.5.0', rules: 'snake-configured-feedback-rules-v1',
@@ -53,7 +55,7 @@ export function withFinalInputObservations(measured, latest) {
     const source = latest[i]?.input_rejections;
     if (!Array.isArray(source?.events) || source.events.length > 16) throw new Error('bounded_final_input_observations_required');
     const rejections = pick(source, ['limit', 'terminal_pending_limit', 'terminal_pending_lifetime_ms', 'first_terminal_at_ms', 'dropped']);
-    rejections.reasons = pick(source.reasons, ['finished', 'sequence', 'invalid_input', 'rate_limited', 'unauthorized', 'unavailable', 'other']);
+    rejections.reasons = pick(source.reasons, ['finished', 'sequence', 'invalid_input', 'rate_limited', 'unauthorized', 'unavailable', 'unmatched_topic', 'other']);
     rejections.events = source.events.map(event => pick(event, ['reason', 'sequence', 'sent_at_ms', 'reply_at_ms', 'latest_public_status', 'after_terminal']));
     return {...client, final_input_accounting: accounting, final_input_rejections: rejections};
   });

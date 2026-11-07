@@ -43,7 +43,7 @@ const sha256 = value => createHash('sha256').update(value).digest('hex');
 const helperFiles = ['protocol.mjs', 'culebreo-local.mjs', 'culebreo-local.sh', 'culebreo-candidate.sh', 'culebreo-replay-policy.mjs', 'culebreo-wallet-facts.mjs',
   'culebreo-growth.mjs', 'culebreo-death-trace.mjs', 'culebreo-age-window.mjs', 'culebreo-growth-verify.exs', 'culebreo-local-scenes.mjs', 'culebreo-local-observer.mjs', 'snake-source.mjs', 'snake-observer.mjs', 'snake-protocol.mjs', 'snake-visible.mjs', 'snake-draw-cost.mjs', 'snake-probe-plan.mjs', 'amounts.mjs', '../acceptance/snake-workload.mjs',
   '../acceptance/browser-failure-diagnostics.mjs', '../acceptance/snake-attach-diagnostics.mjs'];
-if (['feedback-0.5.0', 'feedback-0.5.1'].includes(target.selection)) helperFiles.push('culebreo-candidate-growth-verify.exs');
+if (['feedback-0.5.0', 'feedback-0.5.1', 'feedback-0.5.2'].includes(target.selection)) helperFiles.push('culebreo-candidate-growth-verify.exs');
 // Prospective standard-cost pair: the v6 cost probe remains available in its
 // own helper/frozen refs. No overhead is subtracted from any collected metric.
 const v6DrawCosts = false, snapshotAgeWindow = coilingResource;
