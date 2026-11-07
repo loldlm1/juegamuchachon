@@ -1,6 +1,6 @@
 {
   "schema": "jm-spec97-issue107-observations-v1",
-  "phase": "candidate profiles not yet run; no107acceptance",
+  "phase": "first candidate matrix complete: required N12 visible max and seven resource scalar gates failed; bounded additive diagnostics in progress; no107acceptance",
   "frozen_budget": "issue-107-resource-budget.json",
   "frozen_limits_sha256": "0d1f418ed9c2635c7a6bb1611fd444454a0d0e51aebcbfb37bbf27471f853c18",
   "shared_diagnostic_helper_delta": {
@@ -876,5 +876,477 @@
     "Seeded accelerated tactical/coiling/error examples are functional evidence, not ordinary quality.",
     "Original07final rejection and four originalN12client rejection reasons remain unknown.",
     "Whole-application/client/final combined checks remain109/final."
+  ],
+  "candidate_quality": [
+    {
+      "profile": "n12-01",
+      "source": "d6e8c2de3bb7860af65f87d4944fb27456240283",
+      "report_sha256": "6878dc14fe0a0493622201ec1a8460621ebdbe7d11bfc988a424c8ad70fd06e0",
+      "report_bytes": 771056,
+      "wall_s": 307.516,
+      "saved_duration_ms": 300000,
+      "collection_ok": true,
+      "metric_comparison": {
+        "profile": "n12",
+        "collection_ok": true,
+        "all_metric_rows_pass": false,
+        "passed_metric_rows": [
+          "canvas_cpu",
+          "draw_interval",
+          "event_to_send",
+          "ack_rtt",
+          "control_to_ack",
+          "heartbeat_rtt",
+          "arrival_to_draw_age",
+          "camera_offset",
+          "full_update",
+          "step",
+          "channel_handler",
+          "channel_queue",
+          "vm_memory",
+          "overruns",
+          "skips",
+          "errors",
+          "practice_cpu",
+          "practice_interval",
+          "practice_age",
+          "practice_isolation",
+          "final_input_accounting",
+          "rejection_attribution"
+        ],
+        "failed_metric_rows": {
+          "qualified_visible_boost": {
+            "actual": [
+              6,
+              802.4166666668219,
+              1823.2999999998137
+            ],
+            "ceiling": [
+              "at least2",
+              808.45,
+              884
+            ],
+            "pass": false
+          }
+        },
+        "independently_verified_scalar_checks": {
+          "pass": 31,
+          "total": 32
+        },
+        "separate_practice_fixed_rows_pass": true
+      },
+      "acceptance": "FAIL: unchanged required strict paid-visible max; no exclusion/reclassification/waiver",
+      "paid_visible": {
+        "count": 6,
+        "mean_ms": 802.4166666666666,
+        "max_ms": 1823.3,
+        "mean_ceiling_ms": 808.45,
+        "max_ceiling_ms": 884
+      },
+      "accounting": {
+        "sent": 16121,
+        "acked": 16110,
+        "rejected": 9,
+        "interrupted": 2,
+        "timeouts": 0,
+        "final_pending": 0,
+        "final_unresolved": 0,
+        "retained_reason_counts": {
+          "finished": 9
+        }
+      },
+      "finance": {
+        "gross_minor": 120000,
+        "house_minor": 18000,
+        "pool_minor": 102000,
+        "settlements": 12,
+        "pot_minor": 0,
+        "holds_minor": 0,
+        "incoming_minor": 0
+      },
+      "cleanup": {
+        "removed_actors": 12,
+        "server_stopped": true
+      },
+      "diagnosis_limit": "Aggregate visible histogram only; no original-event/send/ACK/first-halo/strict-completion timeline. Source-possible retained prepaid credit/food offset is not actual outlier attribution."
+    },
+    {
+      "profile": "regional-01",
+      "source": "d6e8c2de3bb7860af65f87d4944fb27456240283",
+      "report_sha256": "c5aeb450462fdad1cfff1d909ec10a90e25bb5156f2a1249c62d2d596a806472",
+      "report_bytes": 621455,
+      "wall_s": 302.147,
+      "saved_duration_ms": 300000,
+      "collection_ok": true,
+      "all_fixed_metric_rows_pass": true,
+      "scene_coverage": [
+        {
+          "bands": {
+            "small": 0,
+            "medium": 40,
+            "long": 245
+          },
+          "food": {
+            "min": 37,
+            "max": 40
+          },
+          "body_points_per_player": {
+            "min": 12,
+            "max": 67
+          },
+          "total_body_points": {
+            "min": 24,
+            "max": 125
+          },
+          "arrival_age": {
+            "min": 2,
+            "max": 167.29999999981374
+          },
+          "camera": {
+            "min": 0,
+            "max": 13.500776348047543
+          },
+          "long48_samples": 198,
+          "upper119_samples": 0,
+          "max_own_points": 67,
+          "max_own_arc": 296.00042277685907,
+          "sparse": 269,
+          "crowded": 0
+        },
+        {
+          "bands": {
+            "small": 0,
+            "medium": 46,
+            "long": 239
+          },
+          "food": {
+            "min": 37,
+            "max": 40
+          },
+          "body_points_per_player": {
+            "min": 12,
+            "max": 67
+          },
+          "total_body_points": {
+            "min": 24,
+            "max": 125
+          },
+          "arrival_age": {
+            "min": 1.8999999994412065,
+            "max": 152.79999999981374
+          },
+          "camera": {
+            "min": 0,
+            "max": 13.501069661326829
+          },
+          "long48_samples": 172,
+          "upper119_samples": 0,
+          "max_own_points": 58,
+          "max_own_arc": 256.00044813401325,
+          "sparse": 269,
+          "crowded": 0
+        }
+      ],
+      "input_accounting": [
+        {
+          "sent": 1258,
+          "acked": 1257,
+          "rejected": 1,
+          "reason": "finished",
+          "pending": 0,
+          "unresolved": 0
+        },
+        {
+          "sent": 1231,
+          "acked": 1231,
+          "rejected": 0,
+          "pending": 0,
+          "unresolved": 0
+        }
+      ],
+      "finance": {
+        "gross_minor": 20000,
+        "house_minor": 3000,
+        "pool_minor": 17000,
+        "settlements": 2,
+        "pot_minor": 0,
+        "holds_minor": 0,
+        "incoming_minor": 0
+      },
+      "cleanup": {
+        "removed_actors": 12,
+        "server_stopped": true
+      },
+      "comparability": "Same frozen controlled inputs; larger observed regional body output retained and ALL samples budgeted. N12 required failure remains separate."
+    },
+    {
+      "profile": "resource-01",
+      "source": "d6e8c2de3bb7860af65f87d4944fb27456240283",
+      "report_sha256": "db5900eb09d10fbaef7dcbf45d94535170bdaa7a046a2202b17da07340b81d40",
+      "report_bytes": 1003075,
+      "wall_s": 302.164,
+      "saved_duration_ms": 300000,
+      "collection_ok": true,
+      "failed_metric_rows": {
+        "canvas_cpu": {
+          "actual": [
+            0.5732929387154369,
+            2
+          ],
+          "ceiling": [
+            0.55,
+            2
+          ],
+          "pass": false
+        },
+        "draw_interval": {
+          "actual": [
+            34.88910383405191,
+            100
+          ],
+          "ceiling": [
+            30.044,
+            100
+          ],
+          "pass": false
+        },
+        "ack_rtt": {
+          "actual": [
+            25.772970639038125,
+            100
+          ],
+          "ceiling": [
+            23.544,
+            50
+          ],
+          "pass": false
+        },
+        "control_to_ack": {
+          "actual": [
+            28.45861136158668,
+            100
+          ],
+          "ceiling": [
+            26.256,
+            100
+          ],
+          "pass": false
+        },
+        "heartbeat_rtt": {
+          "actual": [
+            23.379710144930236,
+            50
+          ],
+          "ceiling": [
+            22.205,
+            50
+          ],
+          "pass": false
+        },
+        "channel_handler": {
+          "actual": [
+            15.181724650504336,
+            50.0
+          ],
+          "ceiling": [
+            14.091,
+            50.0
+          ],
+          "pass": false
+        }
+      },
+      "failed_scalar_gates": 7,
+      "all_observations_retained": true,
+      "scene_coverage": [
+        {
+          "bands": {
+            "small": 0,
+            "medium": 34,
+            "long": 250
+          },
+          "food": {
+            "min": 38,
+            "max": 40
+          },
+          "body_points_per_player": {
+            "min": 12,
+            "max": 130
+          },
+          "total_body_points": {
+            "min": 24,
+            "max": 148
+          },
+          "arrival_age": {
+            "min": 2,
+            "max": 197.70000000018626
+          },
+          "camera": {
+            "min": 0,
+            "max": 18.00041368969057
+          },
+          "long48_samples": 214,
+          "upper119_samples": 66,
+          "max_own_points": 130,
+          "max_own_arc": 580.0004299294588,
+          "sparse": 165,
+          "crowded": 0
+        },
+        {
+          "bands": {
+            "small": 0,
+            "medium": 285,
+            "long": 0
+          },
+          "food": {
+            "min": 38,
+            "max": 40
+          },
+          "body_points_per_player": {
+            "min": 12,
+            "max": 130
+          },
+          "total_body_points": {
+            "min": 24,
+            "max": 148
+          },
+          "arrival_age": {
+            "min": 2,
+            "max": 205.29999999981374
+          },
+          "camera": {
+            "min": 0,
+            "max": 15.935355812519273
+          },
+          "long48_samples": 0,
+          "upper119_samples": 0,
+          "max_own_points": 18,
+          "max_own_arc": 76.00106932850237,
+          "sparse": 167,
+          "crowded": 0
+        }
+      ],
+      "joint_coverage": {
+        "at_least48coords_208arc": 213,
+        "at_least119coords_528arc": 60
+      },
+      "peer_region": {
+        "scope": "sampled public scenes, life assigned only outside directly observed public death-transition bracket; not a continuous trajectory/safety bound",
+        "whole": {
+          "samples": 285,
+          "x": [
+            -58.979,
+            269.345
+          ],
+          "y": [
+            -131.305,
+            53.57
+          ],
+          "arena_radius": [
+            8.534969302815329,
+            269.77068266585235
+          ],
+          "body_points": [
+            12,
+            18
+          ]
+        },
+        "per_life": [
+          {
+            "deaths": 0,
+            "observed_scene_region": {
+              "samples": 1,
+              "x": [
+                91.5,
+                91.5
+              ],
+              "y": [
+                0,
+                0
+              ],
+              "arena_radius": [
+                91.5,
+                91.5
+              ],
+              "body_points": [
+                12,
+                12
+              ]
+            }
+          },
+          {
+            "deaths": 1,
+            "observed_scene_region": {
+              "samples": 284,
+              "x": [
+                -58.979,
+                269.345
+              ],
+              "y": [
+                -131.305,
+                53.57
+              ],
+              "arena_radius": [
+                8.534969302815329,
+                269.77068266585235
+              ],
+              "body_points": [
+                12,
+                18
+              ]
+            }
+          }
+        ],
+        "transition_bracket_ms": [
+          1508,
+          1625
+        ],
+        "unassigned_scene_samples": 0,
+        "trace_pre": {
+          "samples": 8,
+          "x": [
+            15,
+            82.5
+          ],
+          "y": [
+            0,
+            0
+          ]
+        },
+        "peer_deaths": 1,
+        "observed_relocations": 1,
+        "peer_boost_commands": 0,
+        "role_safety": "guard not evaluated; no protected peer/collision bypass"
+      },
+      "input_accounting": [
+        {
+          "sent": 1158,
+          "acked": 1158,
+          "rejected": 0,
+          "pending": 0,
+          "unresolved": 0
+        },
+        {
+          "sent": 1147,
+          "acked": 1147,
+          "rejected": 0,
+          "pending": 0,
+          "unresolved": 0
+        }
+      ],
+      "finance": {
+        "gross_minor": 20000,
+        "house_minor": 3000,
+        "pool_minor": 17000,
+        "settlements": 2,
+        "pot_minor": 0,
+        "holds_minor": 0,
+        "incoming_minor": 0
+      },
+      "cleanup": {
+        "removed_actors": 12,
+        "server_stopped": true
+      },
+      "helper_inventory_gap": "17hash inventory omitted executed candidate-growth-verify wrapper; wrapper source attributable to frozenGitd6e8c2de, future inventory corrected; completed packets unchanged"
+    }
   ]
 }

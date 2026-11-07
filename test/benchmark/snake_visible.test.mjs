@@ -30,7 +30,7 @@ async function scenario(browser,mode='desktop',negative=null){
   const page=await context.newPage();await page.goto('about:blank');
   if(process.env.SNAKE_OBSERVER_COVERAGE)await page.coverage.startJSCoverage({reportAnonymousScripts:true});
   await page.evaluate(()=>{window.WebSocket=class extends EventTarget{send(){};};});
-  await page.evaluate(snakeObserverSource()+'\n//# sourceURL=private-snake-observer.js');
+  await page.evaluate(snakeObserverSource({visibleTimeline:process.env.SNAKE_VISIBLE_TIMELINE==='1'})+'\n//# sourceURL=private-snake-observer.js');
   await page.evaluate(`${renderer}\n${preferences}\n${controls}\nwindow.__draw=draw;window.__controls=controls;`);
   await page.evaluate(({negative,mode})=>{
    document.body.style.margin='0';document.body.innerHTML='<div id="authoritative-game"><canvas id="game-canvas" width="880" height="880" style="width:320px;height:320px"></canvas><button id="snake-boost">Impulso</button><button id="snake-joystick">Palanca</button></div>';
