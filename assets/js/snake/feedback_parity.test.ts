@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {createPractice,advance,input,snapshot} from './practice_engine.ts'
 
-for (const release of ['0.5.0','0.5.1']) test(`${release} practice matches exact resources, raw turns to 1e-12 and geometry to one wire quantum`,t=>{
+for (const release of ['0.5.0','0.5.1','0.5.2']) test(`${release} practice matches exact resources, raw turns to 1e-12 and geometry to one wire quantum`,t=>{
   let maximumRawDifference=0,maximumWireDifference=0
   const data=JSON.parse(readFileSync(new URL('../../../test/support/snake_feedback_practice_parity.json',import.meta.url),'utf8'))
   assert.equal(data.profile.game_release,'0.5.0')

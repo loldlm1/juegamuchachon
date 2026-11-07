@@ -11,12 +11,15 @@ defmodule Juegamuchachon.Benchmarks.Operator do
     :snake_prepare,
     :snake_candidate_prepare,
     :snake_camera_prepare,
+    :snake_display_prepare,
     :snake_open,
     :snake_candidate_open,
     :snake_camera_open,
+    :snake_display_open,
     :snake_invariants,
     :snake_candidate_invariants,
     :snake_camera_invariants,
+    :snake_display_invariants,
     :snake_cleanup,
     :prepare,
     :open,
@@ -172,6 +175,7 @@ defmodule Juegamuchachon.Benchmarks.Operator do
   defp command(:snake_prepare, run_id), do: prepare_snake(run_id, "snake12")
   defp command(:snake_candidate_prepare, run_id), do: prepare_snake(run_id, "snake12-feedback")
   defp command(:snake_camera_prepare, run_id), do: prepare_snake(run_id, "snake12-camera")
+  defp command(:snake_display_prepare, run_id), do: prepare_snake(run_id, "snake12-display")
 
   defp command(:snake_open, run_id),
     do: open_snake(run_id, "snake12", "snake-configured-steering-rules-v1")
@@ -181,6 +185,12 @@ defmodule Juegamuchachon.Benchmarks.Operator do
 
   defp command(:snake_camera_open, run_id),
     do: open_snake(run_id, "snake12-camera", "snake-configured-feedback-rules-v1")
+
+  defp command(:snake_display_open, run_id),
+    do: open_snake(run_id, "snake12-display", "snake-configured-feedback-rules-v1")
+
+  defp command(:snake_display_invariants, id),
+    do: Juegamuchachon.Benchmarks.SnakeCohort.verify_display(read_manifest(id))
 
   defp command(:snake_camera_invariants, id),
     do: Juegamuchachon.Benchmarks.SnakeCohort.verify_camera(read_manifest(id))
@@ -516,7 +526,12 @@ defmodule Juegamuchachon.Benchmarks.Operator do
 
         expected_release =
           Map.fetch!(
-            %{"snake12" => "0.2.0", "snake12-feedback" => "0.5.0", "snake12-camera" => "0.5.1"},
+            %{
+              "snake12" => "0.2.0",
+              "snake12-feedback" => "0.5.0",
+              "snake12-camera" => "0.5.1",
+              "snake12-display" => "0.5.2"
+            },
             profile
           )
 
@@ -541,6 +556,7 @@ defmodule Juegamuchachon.Benchmarks.Operator do
        }}
 
   defp profile("snake12-camera"), do: profile("snake12-feedback")
+  defp profile("snake12-display"), do: profile("snake12-feedback")
 
   defp profile("snake12-feedback") do
     {:ok, original} = profile("snake12")

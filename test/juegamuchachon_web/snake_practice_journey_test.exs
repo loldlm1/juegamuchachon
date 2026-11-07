@@ -51,7 +51,7 @@ defmodule JuegamuchachonWeb.SnakePracticeJourneyTest do
 
     assert profile["max_players"] == 2
     assert profile["duration_ms"] == 30_000
-    assert profile["game_release"] == "0.5.1"
+    assert profile["game_release"] == "0.5.2"
     assert profile["rules_version"] == "snake-configured-feedback-rules-v1"
   end
 

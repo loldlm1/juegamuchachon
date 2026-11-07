@@ -46,7 +46,7 @@ test('camera patch selection retains every controlled input and cannot relabel a
   assert.equal(validateReplayManifest(saved, next), false);
   assert.equal(validateReplayManifest(fresh, old), false);
   assert.deepEqual({...fresh.profile, name: saved.profile.name}, saved.profile);
-  assert.throws(() => localReplayPolicy({...patch, selection: 'feedback-0.5.2'}), /owned_local_replay/);
+  assert.throws(() => localReplayPolicy({...patch, selection: 'feedback-0.5.3'}), /owned_local_replay/);
 });
 
 test('final input observations preserve every frozen active-play measurement and remain separate from histograms', () => {
@@ -73,4 +73,17 @@ test('final input observations preserve every frozen active-play measurement and
   assert.equal(result[0].final_input_accounting.sent, 10, 'final metadata is a snapshot rather than a mutable report reference');
   assert.throws(() => withFinalInputObservations(measured, []), /matched_final_input/);
   assert.throws(() => withFinalInputObservations(measured, [{}]), /bounded_final_input/);
+});
+
+test('display patch has an exact additive selection and cannot relabel either saved candidate',()=>{
+ const selected=localReplayPolicy({...candidate,selection:'feedback-0.5.2'});
+ assert.equal(selected.game_release,'0.5.2');assert.equal(selected.manifest_name,'snake12-display');
+ const fresh=manifest('snake12-display',selected.rules);
+ assert.equal(validateReplayManifest(fresh,selected),true);
+ for(const old of [candidate,patch]){
+  const policy=localReplayPolicy(old);assert.equal(validateReplayManifest(fresh,policy),false);
+  assert.equal(validateReplayManifest(manifest(policy.manifest_name,policy.rules),selected),false);
+  assert.deepEqual({...selected,selection:policy.selection,game_release:policy.game_release,manifest_name:policy.manifest_name},policy);
+ }
+ assert.throws(()=>localReplayPolicy({...candidate,selection:'feedback-0.5.3'}),/owned_local_replay/);
 });

@@ -69,7 +69,7 @@ defmodule Juegamuchachon.Benchmarks.AuthorizationReadWorkTest do
     {:ok, %{"status" => "running"}, channel} =
       subscribe_and_join(socket, GameChannel, "game:" <> match.id)
 
-    assert match.contract["game_release"] == "0.5.1"
+    assert match.contract["game_release"] == "0.5.2"
     %{match: match, first: first, channel: channel, players: players}
   end
 

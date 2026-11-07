@@ -23,7 +23,7 @@ export function installSnakeObserver(selection='original-0.2.0',deathTransitions
  const deathTrace=deathTransitions?createDeathTransitionTrace():null;
  function configure(user,roster,matchId){ownId=String(user);ids=roster.map(String);match=matchId;activityState=activity();try{ownName=JSON.parse(document.querySelector('#authoritative-game')?.dataset.playerNames||'{}')[ownId]||'Jugador';}catch{ownName='Jugador';}}
  function fromDOM(){if(match)return;const root=document.querySelector('#authoritative-game');if(root){try{configure(root.dataset.userId,Object.keys(JSON.parse(root.dataset.playerNames)),root.dataset.matchId);}catch{stats.invalid++;}}}
- const policy=()=>['feedback-0.5.0','feedback-0.5.1'].includes(selection)?{selection,ownId}:undefined;
+ const policy=()=>['feedback-0.5.0','feedback-0.5.1','feedback-0.5.2'].includes(selection)?{selection,ownId}:undefined;
  function receive(raw,lifecycle){fromDOM();if(!match||lifecycle!==activeLifecycle)return;const decoded=decodeSnakeFrame(raw,match,ids,lifecycle.leaveRef,policy());if(!decoded){stats.invalid++;return;}
  stats.received_bytes+=new TextEncoder().encode(raw).byteLength;
  if(['phx_close','phx_error'].includes(decoded.event))visible.interrupt();

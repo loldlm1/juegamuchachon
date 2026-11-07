@@ -32,10 +32,10 @@ defmodule Juegamuchachon.Games.SnakeCameraProfileTest do
 
       assert Contracts.freeze(old_quote) == {:ok, old}
       assert Integration.contract_profile(old) == {:ok, SnakeFeedbackProfile}
-      assert {:error, :unsupported_contract} = Contracts.freeze(%{quote | game_release: "0.5.2"})
+      assert {:error, :unsupported_contract} = Contracts.freeze(%{quote | game_release: "0.5.3"})
 
       assert {:error, :unsupported_contract} =
-               Integration.adapter(Map.put(contract, "game_release", "0.5.2"))
+               Integration.adapter(Map.put(contract, "game_release", "0.5.3"))
 
       outcome = %{
         "version" => 1,

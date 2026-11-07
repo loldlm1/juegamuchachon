@@ -79,7 +79,7 @@ test('feedback observer explicitly reads only the configured own candidate packe
 
 test('bounded rejection provenance correlates both terminal orders without retaining payloads or changing ACK histograms',async()=>{
  const browser=await chromium.launch({headless:true});try{
-  for(const selection of ['original-0.2.0','feedback-0.5.0','feedback-0.5.1'])for(const terminalFirst of [false,true]){
+  for(const selection of ['original-0.2.0','feedback-0.5.0','feedback-0.5.1','feedback-0.5.2'])for(const terminalFirst of [false,true]){
    const page=await browser.newPage();await page.goto('about:blank');
    await page.evaluate(()=>{window.WebSocket=class extends EventTarget{send(){};};});
    await page.evaluate(snakeObserverSource({selection}));

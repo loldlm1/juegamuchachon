@@ -17,11 +17,11 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
   let preferences = validatePreferences(initial) || defaults()
   let desired: number | null = null, target: Point | null = null, disposed = false
   let keyBoost = false, mouseBoost = false, boostPointer: number | null = null, stickPointer: number | null = null
-  const boundedTurning = ['0.2.0', '0.3.0', '0.4.0', '0.5.0', '0.5.1'].includes(root.dataset?.gameRelease || '')
+  const boundedTurning = ['0.2.0', '0.3.0', '0.4.0', '0.5.0', '0.5.1', '0.5.2'].includes(root.dataset?.gameRelease || '')
   // The coiling candidate needs enough finite lead to bridge ordinary snapshot/send delay.
   // Saved earlier controls retain their exact half-radian bound.
-  const headingLead = ['0.4.0', '0.5.0', '0.5.1'].includes(root.dataset?.gameRelease || '') ? 1 : .5
-  const menu = ['0.5.0', '0.5.1'].includes(root.dataset?.gameRelease || '') ? root.querySelector?.<HTMLDetailsElement>('#snake-game-menu') : null
+  const headingLead = ['0.4.0', '0.5.0', '0.5.1', '0.5.2'].includes(root.dataset?.gameRelease || '') ? 1 : .5
+  const menu = ['0.5.0', '0.5.1', '0.5.2'].includes(root.dataset?.gameRelease || '') ? root.querySelector?.<HTMLDetailsElement>('#snake-game-menu') : null
   const keys = new Set<string>(), nativeBoostKeys = new Set<string>(), listeners: (() => void)[] = []
   const boost = root.querySelector?.<HTMLButtonElement>('#snake-boost')
   const joystick = root.querySelector?.<HTMLButtonElement>('#snake-joystick')

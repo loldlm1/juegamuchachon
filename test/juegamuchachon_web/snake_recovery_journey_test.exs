@@ -53,7 +53,7 @@ defmodule JuegamuchachonWeb.SnakeRecoveryJourneyTest do
     :ok
   end
 
-  for {profile, release} <- [legacy: "0.1.0", selected: "0.5.1"] do
+  for {profile, release} <- [legacy: "0.1.0", selected: "0.5.2"] do
     @profile profile
     @release release
 

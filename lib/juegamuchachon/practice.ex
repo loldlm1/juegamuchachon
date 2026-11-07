@@ -28,10 +28,10 @@ defmodule Juegamuchachon.Practice do
     settings = GameSettings.get("snake-primitive")
 
     with {:ok, quote} <-
-           Juegamuchachon.Games.SnakeCameraProfile.quote(
+           Juegamuchachon.Games.SnakeDisplayProfile.quote(
              Map.take(settings, [:entry_minor, :fee_basis_points, :max_players, :duration_seconds])
            ),
-         do: Juegamuchachon.Games.SnakeCameraProfile.freeze(quote)
+         do: Juegamuchachon.Games.SnakeDisplayProfile.freeze(quote)
   end
 
   defp mode_enabled? do

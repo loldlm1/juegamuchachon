@@ -24,7 +24,7 @@ export function mountPractice(root: HTMLElement) {
     diagnostics.observe('missing_mount'); return () => diagnostics.dispose()
   }
   const settingsCleanup = mountSettings(settings)
-  const hud = createPerformanceHud(root.querySelector('#snake-performance') || null, undefined, () => performance.now(), ['0.5.0', '0.5.1'].includes(root.dataset.gameRelease || ''))
+  const hud = createPerformanceHud(root.querySelector('#snake-performance') || null, undefined, () => performance.now(), ['0.5.0', '0.5.1', '0.5.2'].includes(root.dataset.gameRelease || ''))
   const score = root.querySelector<HTMLElement>('#snake-score')
   const impulso = root.querySelector<HTMLElement>('#snake-impulso')
   const encounter = root.querySelector<HTMLElement>('#snake-encounter')

@@ -82,3 +82,8 @@ test('a two-window boosted pair still interpolates ordinary geometry within the 
   assert.equal(samples[1].camera_offset, 27);
   assert.equal(samples[2].camera_offset, 0);
 });
+
+for (const release of ['0.5.1','0.5.2']) test(`${release} compatible patch inherits the >200ms camera correction and exact 200ms interpolation`, async () => {
+ const stale = await cameraSamples([201,450,500],release);validDraw(stale);assert.ok(stale.every(sample=>sample.camera_offset===0));
+ const ordinary = await cameraSamples([200],release,150);validDraw(ordinary);assert.equal(ordinary[0].camera_offset,30);assert.equal(ordinary[1].camera_offset,27);
+});

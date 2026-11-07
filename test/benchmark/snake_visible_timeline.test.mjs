@@ -6,7 +6,7 @@ import {chromium} from '@playwright/test';
 import {snakeObserverSource} from '../../deployment/benchmark/snake-source.mjs';
 
 const renderer=stripTypeScriptTypes(readFileSync(new URL('../../assets/js/snake/render.ts',import.meta.url),'utf8')).replace(/^import .*\n/gm,'').replace(/\bexport /g,'');
-const selections=process.env.SNAKE_TIMELINE_ORIGINAL_ONLY?['original-0.2.0']:['original-0.2.0','feedback-0.5.0','feedback-0.5.1'];
+const selections=process.env.SNAKE_TIMELINE_ORIGINAL_ONLY?['original-0.2.0']:['original-0.2.0','feedback-0.5.0','feedback-0.5.1','feedback-0.5.2'];
 const covered=new Set();
 test.after(()=>{
  if(!process.env.SNAKE_TIMELINE_COVERAGE)return;

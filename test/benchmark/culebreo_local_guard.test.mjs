@@ -78,3 +78,11 @@ test('candidate growth readback dispatches its distinct owned candidate reader b
   assert.match(result.stdout, /deployment\/benchmark\/culebreo-candidate-growth-verify\.exs/);
   assert.doesNotMatch(result.stdout, /deployment\/benchmark\/culebreo-growth-verify\.exs/);
 });
+
+for(const [selection,action] of [['feedback-0.5.0','snake_candidate'],['feedback-0.5.1','snake_camera'],['feedback-0.5.2','snake_display']])test(`${selection} wrapper selects its exact preparation/open/invariant command`,()=>{
+ for(const [command,suffix]of [['snake_prepare','prepare'],['snake_open','open'],['snake_invariants','invariants']]) {
+  const result=launch({candidate:true,environment:{CULEBREO_LOCAL_PROFILE:selection},command,captureArgument:true});
+  assert.equal(result.status,0,result.stderr);assert.match(result.stdout,new RegExp(`Operator.run\\(:${action}_${suffix},`));
+ }
+ refused(launch({candidate:true,environment:{CULEBREO_LOCAL_PROFILE:selection},defaults:'CULEBREO_LOCAL_PROFILE=feedback-0.5.3\n'}));
+});

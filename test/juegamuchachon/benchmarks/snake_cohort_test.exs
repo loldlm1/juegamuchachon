@@ -134,6 +134,32 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
     assert Repo.aggregate(Rooms.Room, :count) == 0
   end
 
+  test "exact display patch cohort fails before provisioning on wrong settings and retains the unchanged workload" do
+    users = Repo.aggregate(Accounts.User, :count)
+    assert {:error, :policy_mismatch} = Operator.prepare(Ecto.UUID.generate(), "snake12-display")
+    assert Repo.aggregate(Accounts.User, :count) == users
+    settings = Repo.get!(Rooms.GameSettings, "snake-primitive")
+
+    settings
+    |> Ecto.Changeset.change(rules_version: "snake-configured-feedback-rules-v1")
+    |> Repo.update!()
+
+    assert {:ok, m} = Operator.prepare(Ecto.UUID.generate(), "snake12-display")
+    assert m.profile.rules == "snake-configured-feedback-rules-v1"
+
+    assert {m.profile.competitors, m.profile.seats, m.profile.input_hz, m.profile.duration_ms} ==
+             {12, 12, 5, 300_000}
+
+    assert length(m.actors) == 12
+    saved = m |> Jason.encode!() |> Jason.decode!()
+    assert Operator.valid_saved_profile?(saved["profile"])
+
+    assert {:error, :invalid_profile} =
+             Operator.prepare(Ecto.UUID.generate(), "snake12-display-latest")
+
+    assert Repo.aggregate(Rooms.Room, :count) == 0
+  end
+
   test "saved contact0.1 reader preserves exact legacy contract while rejecting a current-profile mismatch" do
     alias Juegamuchachon.{GameRuntime, Games, Settlements}
     alias Juegamuchachon.Games.SnakeConfiguredProfile
@@ -206,6 +232,8 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
         {"snake12-feedback", Juegamuchachon.Games.SnakeFeedbackProfile, :verify_candidate,
          "0.5.0", "coil-radius-v1", "snake-configured-feedback-rules-v1"},
         {"snake12-camera", Juegamuchachon.Games.SnakeCameraProfile, :verify_camera, "0.5.1",
+         "coil-radius-v1", "snake-configured-feedback-rules-v1"},
+        {"snake12-display", Juegamuchachon.Games.SnakeDisplayProfile, :verify_display, "0.5.2",
          "coil-radius-v1", "snake-configured-feedback-rules-v1"}
       ] do
     @cohort_name name
@@ -269,7 +297,7 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
       assert result.contract["game_release"] == @cohort_release
       assert result.contract["movement_version"] == @cohort_movement
 
-      if @cohort_reader in [:verify_candidate, :verify_camera],
+      if @cohort_reader in [:verify_candidate, :verify_camera, :verify_display],
         do: assert_raise(MatchError, fn -> SnakeCohort.verify(saved) end)
 
       assert length(result.operation_ids) == length(Enum.uniq(result.operation_ids))
@@ -351,7 +379,9 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
         {"snake12-feedback", Juegamuchachon.Games.SnakeFeedbackProfile, :verify_growth_candidate,
          "0.5.0"},
         {"snake12-camera", Juegamuchachon.Games.SnakeCameraProfile, :verify_growth_camera,
-         "0.5.1"}
+         "0.5.1"},
+        {"snake12-display", Juegamuchachon.Games.SnakeDisplayProfile, :verify_growth_display,
+         "0.5.2"}
       ] do
     @growth_name name
     @growth_profile profile

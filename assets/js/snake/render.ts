@@ -4,7 +4,7 @@ import type {Running, Point} from './protocol.ts'
 export function interpolate(previous: Running, current: Running, progress: number, release?: string): Running {
   // A stale same-life pair must not replay its full old pose when snapshots resume.
   // Saved releases retain their presentation; the compatible patch opts in explicitly.
-  if (release === '0.5.1' && current.elapsed_ms - previous.elapsed_ms > 200) return current
+  if ((release === '0.5.1' || release === '0.5.2') && current.elapsed_ms - previous.elapsed_ms > 200) return current
   const t = Math.max(0, Math.min(1, progress))
   const blend = (a: Point, b: Point): Point => ({x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t})
   return {...current, players: current.players.map(player => {

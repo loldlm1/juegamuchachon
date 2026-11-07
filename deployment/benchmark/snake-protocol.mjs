@@ -3,7 +3,7 @@ import {parseRunning, parseTerminal} from '../../assets/js/snake/protocol.ts';
 // allowance. This is an incoming complete-frame limit, never a write queue cap.
 export const MAX_SNAKE_FRAME_BYTES=400*1024;
 export function decodeSnakeFrame(bytes,match,ids,expectedLeaveRef=null,policy=undefined){
- const candidate=['feedback-0.5.0','feedback-0.5.1'].includes(policy?.selection)&&Object.keys(policy).sort().join(',')==='ownId,selection'&&typeof policy.ownId==='string'&&ids.includes(policy.ownId);
+ const candidate=['feedback-0.5.0','feedback-0.5.1','feedback-0.5.2'].includes(policy?.selection)&&Object.keys(policy).sort().join(',')==='ownId,selection'&&typeof policy.ownId==='string'&&ids.includes(policy.ownId);
  if(policy!==undefined&&!candidate)return null;
  const rules=candidate?['snake-configured-feedback-rules-v1']:['snake-configured-contact-rules-v1','snake-configured-steering-rules-v1'];
  if(typeof bytes!=='string'||new TextEncoder().encode(bytes).byteLength>MAX_SNAKE_FRAME_BYTES)return null;

@@ -4,6 +4,8 @@ export function localReplayPolicy({selection = 'original-0.2.0', database, port}
   const policies = {
     'original-0.2.0': {game_release: '0.2.0', rules: 'snake-configured-steering-rules-v1',
       manifest_name: 'snake12', operator: 'deployment/benchmark/culebreo-local.sh', database: /^juegamuchachon_e2e_spec97_i98(?:_[a-z0-9]+)?$/},
+    'feedback-0.5.2': {game_release: '0.5.2', rules: 'snake-configured-feedback-rules-v1',
+      manifest_name: 'snake12-display', operator: 'deployment/benchmark/culebreo-candidate.sh', database: /^juegamuchachon_e2e_spec97_i107(?:_[a-z0-9]+)?$/},
     'feedback-0.5.1': {game_release: '0.5.1', rules: 'snake-configured-feedback-rules-v1',
       manifest_name: 'snake12-camera', operator: 'deployment/benchmark/culebreo-candidate.sh', database: /^juegamuchachon_e2e_spec97_i107(?:_[a-z0-9]+)?$/},
     'feedback-0.5.0': {game_release: '0.5.0', rules: 'snake-configured-feedback-rules-v1',

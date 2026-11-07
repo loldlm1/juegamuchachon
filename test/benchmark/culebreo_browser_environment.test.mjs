@@ -4,7 +4,7 @@ import {localReplayPolicy, headlessBrowserLaunch} from '../../deployment/benchma
 
 test('owned headless display isolation copies its child environment without changing parent or browser flags', () => {
   const parent = {DISPLAY: ':test-display', WAYLAND_DISPLAY: 'test-wayland', PRESERVED: 'sentinel'}, before = {...parent};
-  for (const [selection, database] of [['original-0.2.0', 'juegamuchachon_e2e_spec97_i98'], ['feedback-0.5.0', 'juegamuchachon_e2e_spec97_i107'], ['feedback-0.5.1', 'juegamuchachon_e2e_spec97_i107']]) {
+  for (const [selection, database] of [['original-0.2.0', 'juegamuchachon_e2e_spec97_i98'], ['feedback-0.5.0', 'juegamuchachon_e2e_spec97_i107'], ['feedback-0.5.1', 'juegamuchachon_e2e_spec97_i107'], ['feedback-0.5.2', 'juegamuchachon_e2e_spec97_i107']]) {
     const policy = localReplayPolicy({selection, database, port: '4498'}), result = headlessBrowserLaunch(policy, parent);
     assert.deepEqual(parent, before);
     assert.deepEqual(result.launch, {headless: true, env: {PRESERVED: 'sentinel'}});

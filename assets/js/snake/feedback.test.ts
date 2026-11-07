@@ -10,7 +10,8 @@ const profile = {...coiling, game_release:'0.5.0', rules_version:'snake-configur
 test('feedback profile preserves saved coiling and requires the exact immutable new feedback identity',()=>{
  assert.ok(validProfile(profile))
  assert.ok(validProfile({...profile,game_release:'0.5.1'}))
- assert.equal(validProfile({...profile,game_release:'0.5.2'}),false)
+ assert.ok(validProfile({...profile,game_release:'0.5.2'}))
+ assert.equal(validProfile({...profile,game_release:'0.5.3'}),false)
  assert.ok(validProfile(coiling))
  for(const key of ['game_release','rules_version','feedback_version','camera','movement_version','boost_quantum_ms'])assert.equal(validProfile({...profile,[key]:null}),false)
 })
@@ -49,11 +50,11 @@ test('candidate HUD describes submitted drawing cadence and heartbeat RTT withou
  assert.equal(output.textContent,'60 dibujos/s · RTT 85 ms')
  hud.dispose()
 })
-test('opening candidate Menu cancels a held Impulso and blocks new keyboard holds until closed', async()=>{
+for(const release of ['0.5.0','0.5.1','0.5.2']) test(`${release} opening candidate Menu cancels a held Impulso and blocks new keyboard holds until closed`, async()=>{
  const {controls}=await import('./controls.ts')
  class Element extends EventTarget {open=false;closest(){return null}setPointerCapture(){}setAttribute(){}}
  const document=new Element(),window=new Element(),canvas=new Element(),menu=new Element()
- const root={dataset:{gameRelease:'0.5.0'},querySelectorAll:()=>[],querySelector:(s:string)=>s==='#snake-game-menu'?menu:null}
+ const root={dataset:{gameRelease:release},querySelectorAll:()=>[],querySelector:(s:string)=>s==='#snake-game-menu'?menu:null}
  const saved=['document','window','HTMLElement'].map(k=>Object.getOwnPropertyDescriptor(globalThis,k))
  Object.assign(globalThis,{document,window,HTMLElement:Element})
  const sent:boolean[]=[]

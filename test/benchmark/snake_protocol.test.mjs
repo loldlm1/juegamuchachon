@@ -52,7 +52,7 @@ test('contact and steering join replies retain optional safe correlation without
  }
 });
 
-for (const selection of ['feedback-0.5.0','feedback-0.5.1']) test('explicit feedback measurement reader keeps original defaults and binds personalized packets to the actual actor',()=>{
+for (const selection of ['feedback-0.5.0','feedback-0.5.1','feedback-0.5.2']) test('explicit feedback measurement reader keeps original defaults and binds personalized packets to the actual actor',()=>{
  const current={...state(),rules_version:'snake-configured-feedback-rules-v1',
   impulso:{user_id:1,available:false,reason:'no_resource',credit_ms:0,boosting:false},
   encounter:{user_id:1,cause:null,retained_mass:0}};

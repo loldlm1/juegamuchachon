@@ -60,7 +60,7 @@ defmodule JuegamuchachonWeb.SnakeCoilingJourneyTest do
       {match, first, second, a, b, extras} = start(conn, @n, @historical, @selected)
 
       assert match.contract["game_release"] ==
-               if(@selected, do: "0.5.1", else: if(@historical, do: "0.3.0", else: "0.4.0"))
+               if(@selected, do: "0.5.2", else: if(@historical, do: "0.3.0", else: "0.4.0"))
 
       assert match.contract["movement_version"] ==
                if(@historical, do: "size-aware-radius-v1", else: "coil-radius-v1")
