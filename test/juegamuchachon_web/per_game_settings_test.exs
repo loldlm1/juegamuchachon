@@ -53,7 +53,7 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
     assert {fresh.entry_minor, fresh.fee_basis_points, fresh.max_players, fresh.duration_seconds} ==
              {20_000, 2000, 6, 60}
 
-    assert fresh.game_release == "0.5.0"
+    assert fresh.game_release == "0.5.2"
     assert {:ok, c} = Juegamuchachon.Games.Contracts.freeze(fresh)
     assert c["duration_ms"] == 60_000
     assert c["payout_version"] == "snake-adaptive-v1"
@@ -88,6 +88,102 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
     # The unchanged row-1 operator gate remains authoritative even with enabled per-game records.
     Repo.update_all(from(s in Settings, where: s.id == 1), set: [competition_enabled: false])
     assert {:error, :competition_disabled} = Rooms.open_fixture_room()
+  end
+
+  test "a reserved steering offer starts with its saved price and physics after feedback settings change, then drains normally",
+       %{conn: conn, owner: owner} do
+    alias Juegamuchachon.{GameFixtures, GameRuntime, Games, Settlements}
+    GameFixtures.runtime_setup()
+
+    {:ok, quote} =
+      Juegamuchachon.Games.SnakeSteeringProfile.quote(%{max_players: 2, duration_seconds: 30})
+
+    saved = Repo.insert!(struct(Room, quote))
+    first = funded(conn)
+    assert reserve(first.conn, saved).status == 302
+    assert {:ok, view, _} = live(first.conn, "/salas/#{saved.id}")
+    reserved = Repo.get!(Juegamuchachon.Wallets.Wallet, first.user.id)
+    assert reserved.reserved_minor == 10_000
+    reserved_offer = Repo.get!(Room, saved.id)
+    assert post(owner, @path, %{"game" => "snake-primitive", "settings" => snake()}).status == 302
+    assert Repo.get!(Room, saved.id) == reserved_offer
+    second = funded(conn)
+    assert reserve(second.conn, saved).status == 302
+    assert {:ok, _} = Rooms.connect(get_session(second.conn, :user_token), saved.id)
+    render(view)
+    running = Repo.get_by!(Rooms.Match, room_id: saved.id)
+
+    assert {running.contract["game_release"], running.contract["boost_quantum_ms"],
+            running.contract["movement_version"], running.contract["entry_minor"]} ==
+             {"0.2.0", 250, "size-aware-radius-v1", 10_000}
+
+    assert {:ok, next} = Rooms.open_game_room("snake-primitive")
+
+    assert {next.game_release, next.entry_minor, next.fee_basis_points, next.duration_seconds} ==
+             {"0.5.2", 20_000, 2000, 60}
+
+    before_modes = Rooms.GameSettings.get("snake-primitive")
+
+    assert post(owner, "/admin/salas/disponibilidad", %{
+             "game" => "snake-primitive",
+             "modes" => %{"competition_enabled" => "false", "practice_enabled" => "true"}
+           }).status == 302
+
+    assert Repo.get!(Room, next.id).status == "cancelled"
+    assert Repo.get!(Rooms.Match, running.id) == running
+    assert {:error, :competition_disabled} = Rooms.open_game_room("snake-primitive")
+    assert {:ok, identity} = Games.authenticate(get_session(first.conn, :user_token))
+    assert {:ok, %{"status" => "running"}} = GameRuntime.view(identity, running.id)
+
+    assert {:ok, _} =
+             GameRuntime.input(identity, running.id, %{
+               "seq" => 1,
+               "angle" => 0.0,
+               "boost" => false
+             })
+
+    GameFixtures.Clock.advance(30_000)
+
+    assert {:ok, %{"outcome" => %{"rules_version" => "snake-configured-steering-rules-v1"}}} =
+             GameRuntime.advance(running.id)
+
+    assert {:ok, settled} = Settlements.settle(running.id)
+    assert {:ok, ^settled} = Settlements.settle(running.id)
+
+    assert {settled.financial_receipt["gross_minor"], settled.financial_receipt["fee_minor"],
+            settled.financial_receipt["pool_minor"]} == {20_000, 3000, 17_000}
+
+    for player <- [first, second],
+        do:
+          assert(
+            get(player.conn, "/partidas/#{running.id}/resultado") |> html_response(200) =~
+              "Resultado"
+          )
+
+    assert post(owner, "/admin/salas/disponibilidad", %{
+             "game" => "snake-primitive",
+             "modes" => %{"competition_enabled" => "true", "practice_enabled" => "true"}
+           }).status == 302
+
+    after_modes = Rooms.GameSettings.get("snake-primitive")
+
+    assert Map.take(after_modes, [
+             :entry_minor,
+             :fee_basis_points,
+             :duration_seconds,
+             :rules_version,
+             :max_players
+           ]) ==
+             Map.take(before_modes, [
+               :entry_minor,
+               :fee_basis_points,
+               :duration_seconds,
+               :rules_version,
+               :max_players
+             ])
+
+    assert {:ok, reopened} = Rooms.open_game_room("snake-primitive")
+    assert {reopened.game_release, reopened.entry_minor} == {"0.5.2", 20_000}
   end
 
   test "infeasible whole fees durations unknown games and forged fields are rejected before offers",

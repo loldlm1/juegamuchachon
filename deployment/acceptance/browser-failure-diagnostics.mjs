@@ -9,10 +9,18 @@ const methods=new Set(['GET','HEAD','POST','PUT','PATCH','DELETE','OPTIONS','CON
 const clone=value=>JSON.parse(JSON.stringify(value));
 const status=value=>Number.isInteger(value)&&value>=100&&value<=599?value:null;
 const expectedClassification='expected_optional_incident_response_canceled';
-const incidentScope=value=>value.same_origin_https===true&&value.path==='incident_report'&&value.method==='POST'&&value.resource==='fetch'&&value.navigation===false&&value.metadata_unavailable!==true;
+const incidentScope=value=>(value.same_origin_https===true||value.same_origin_owned_loopback===true)&&value.path==='incident_report'&&value.method==='POST'&&value.resource==='fetch'&&value.navigation===false&&value.metadata_unavailable!==true;
+const ownedHTTPOrigin=origin=>typeof origin==='string'&&/^http:\/\/127\.0\.0\.1:[1-9][0-9]{3,4}$/.test(origin)&&Number(origin.slice('http://127.0.0.1:'.length))<=65535;
 
-export function browserFailurePath(raw,origin){
- const base=attachPathClass(raw,origin);if(base!=='other_path')return base;
+export function browserFailurePath(raw,origin,ownedLoopback=false){
+ let classified=raw,expected=origin;
+ if(ownedLoopback){
+  if(!ownedHTTPOrigin(origin)||typeof raw!=='string')return 'invalid_url';
+  try{if(new URL(raw).protocol!=='http:')return 'invalid_url';}catch{return 'invalid_url';}
+  // Reuse fixed path classes only. Transport provenance below remains HTTP.
+  classified=raw.replace(/^http:/,'https:');expected=origin.replace(/^http:/,'https:');
+ }
+ const base=attachPathClass(classified,expected);if(base!=='other_path')return base;
  const path=new URL(raw).pathname;
  if(path==='/juegos/incidencias')return 'incident_report';
  if(path==='/ranking')return 'ranking';
@@ -21,7 +29,8 @@ export function browserFailurePath(raw,origin){
  return base;
 }
 
-export function createBrowserFailureDiagnostics({origin,now=()=>performance.now()}={}){
+export function createBrowserFailureDiagnostics({origin,now=()=>performance.now(),ownedLoopback=false}={}){
+ if(ownedLoopback!==false&&(ownedLoopback!==true||!ownedHTTPOrigin(origin)))throw new Error('owned_loopback_origin_required');
  const began=now(),controls=new Map(),counts={page_errors:0,console_errors:0,failed_requests:0,http_errors:0},unexpectedCounts={...counts};
  let frozen,detached=false,observationErrors=0,detachErrors=0,expectedCancellations=0;
  const elapsed=()=>{const value=now()-began;return Number.isFinite(value)?Math.min(900000,Math.max(0,Math.round(value))):0;};
@@ -31,12 +40,12 @@ export function createBrowserFailureDiagnostics({origin,now=()=>performance.now(
   const control={row,phase:'login_health_navigation',disposers};controls.set(index,control);
   const known=request=>request&&typeof request==='object'?responses.get(request):undefined;
   const metadata=request=>{
-   const prior=known(request),out={resource:'other',path:'invalid_url',method:'other',navigation:null,same_origin_https:false,
+   const prior=known(request),out={resource:'other',path:'invalid_url',method:'other',navigation:null,same_origin_https:false,same_origin_owned_loopback:false,
     status:prior?.status??null,status_source:prior?.status!==null&&prior?.status!==undefined?'prior_playwright_response':'unavailable',body_finished:prior?.body_finished===true,
     request_phase:prior?.request_phase??'other',request_start_elapsed_ms:prior?.request_start_elapsed_ms??null};
    try{
-    const raw=request.url();out.path=browserFailurePath(raw,origin);
-    if(out.path!=='invalid_url'){const url=new URL(raw),expected=new URL(origin);out.same_origin_https=url.protocol==='https:'&&expected.protocol==='https:'&&url.origin===expected.origin&&!url.username&&!url.password;}
+    const raw=request.url();out.path=browserFailurePath(raw,origin,ownedLoopback);
+    if(out.path!=='invalid_url'){const url=new URL(raw),expected=new URL(origin);out.same_origin_https=url.protocol==='https:'&&expected.protocol==='https:'&&url.origin===expected.origin&&!url.username&&!url.password;out.same_origin_owned_loopback=ownedLoopback&&url.protocol==='http:'&&url.origin===expected.origin&&!url.username&&!url.password;}
     const resource=request.resourceType(),method=request.method();out.resource=resources.has(resource)?resource:'other';out.method=methods.has(method)?method:'other';
     const navigation=request.isNavigationRequest();out.navigation=typeof navigation==='boolean'?navigation:null;
    }catch{out.metadata_unavailable=true;}
@@ -79,7 +88,7 @@ export function createBrowserFailureDiagnostics({origin,now=()=>performance.now(
     counts,unexpected_counts:unexpectedCounts,expected_cancellations:expectedCancellations,pages:[...controls.values()].map(c=>c.row).sort((a,b)=>a.index-b.index),
     events_dropped:[...controls.values()].reduce((n,c)=>n+c.row.events_dropped,0),observation_errors:observationErrors,detach_errors:detachErrors,
     limits:{pages:12,events_per_page:64,records:768,retention:'latest64 error observations per page; all errors still counted',cleanup:'listeners detached at freeze; cleanup observations unobserved',
-     expected_cancellation:'only same-request prior HTTP202, same-origin HTTPS incident_report POST/fetch, non-navigation, unfinished body, exact net::ERR_ABORTED; no durability claim'}});
+     expected_cancellation:`only same-request prior HTTP202, same-origin ${ownedLoopback?'explicit owned loopback HTTP':'HTTPS'} incident_report POST/fetch, non-navigation, unfinished body, exact net::ERR_ABORTED; no durability claim`}});
    controls.clear();
   }
   return clone(frozen);

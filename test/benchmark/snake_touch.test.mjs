@@ -28,11 +28,13 @@ test('genuine native touch releases paid boost, keeps steering usable, and produ
   await send(0,false);await server();await send(0,true);await server();
   assert.equal(await page.locator('#snake-boost').getAttribute('aria-pressed'),'true');
   assert.equal(await page.evaluate(()=>window.__snakeProbe.report().input_to_visible_response.samples),1);
+  assert.equal(await page.evaluate(()=>window.__snakeProbe.report().input_to_paid_visible_response.samples),1);
   await send(0,false);await server();
   assert.equal(await page.locator('#snake-boost').getAttribute('aria-pressed'),'false','release must end the boost finger');
   assert.equal(await page.evaluate(()=>window.__touch.sent.at(-1).boost),false,'ordinary wire command must release boost');
   await send(Math.PI/2,false);await server();assert.equal(await page.evaluate(()=>window.__touch.sent.at(-1).boost),false);assert.ok(Math.abs(await page.evaluate(()=>window.__touch.sent.at(-1).angle)-Math.PI/2)<.001);
   await send(Math.PI/2,true);await server();assert.equal(await page.evaluate(()=>window.__snakeProbe.report().input_to_visible_response.samples),2,'second real boost needs a new false baseline and own halo change');
+  assert.equal(await page.evaluate(()=>window.__snakeProbe.report().input_to_paid_visible_response.samples),2,'the additive endpoint retains distinct accepted boost edges');
   await send(Math.PI/2,false);await server();assert.equal(await page.locator('#snake-boost').getAttribute('aria-pressed'),'false');
   await page.evaluate(()=>{window.__touch.steering.dispose();window.__snakeProbe.stop();});await context.close();
  }finally{await browser.close();}

@@ -63,9 +63,11 @@ export function captureReady(text,runId,revision,image){
    Number.isFinite(s.at)&&s.runtime.run_id===runId&&s.runtime.revision===revision&&s.runtime.active===true;
  }catch{return false;}
 }
-export function renderedResponseReady(clients){
+export function renderedResponseReady(clients,{responseMetric='net-score-drop-v1'}={}){
+ if(!['net-score-drop-v1','paid-impulso-pixels-v1'].includes(responseMetric))throw new Error('exact_response_metric_required');
+ const paid=responseMetric==='paid-impulso-pixels-v1';
  return Array.isArray(clients)&&clients.length>=2&&clients.slice(0,2).every(c=>{
-  const response=c.input_to_visible_response,h=c.histograms?.control_event_to_visible_response;
+  const response=paid?c.input_to_paid_visible_response:c.input_to_visible_response,h=paid?c.histograms?.control_event_to_paid_visible_response:c.histograms?.control_event_to_visible_response;
   return c.visible_draws>=2&&c.histograms?.draw_interval?.count>=1&&response?.unavailable===false&&response.samples>=1&&response.samples<=16&&h?.count===response.samples&&Number.isFinite(h.mean_ms)&&h.mean_ms>=0&&Number.isFinite(h.max_ms)&&h.max_ms>=h.mean_ms;
  });
 }
@@ -83,11 +85,13 @@ export async function restartSnakeCollector(owner,restart){
  await restart();
  await configureSnakeBaseline(owner);
 }
-export async function runSnakeBaseline({browser,manifest,operator,localFixture=false,expectedPeer,beginCapture,reportProgress=()=>{},onPrivateFailure=()=>{}}){
+export async function runSnakeBaseline({browser,manifest,operator,localFixture=false,expectedPeer,beginCapture,reportProgress=()=>{},onPrivateFailure=()=>{},responseMetric='net-score-drop-v1'}){
+ must(['net-score-drop-v1','paid-impulso-pixels-v1'].includes(responseMetric),'exact_response_metric_required');
  must((localFixture&&process.env.ACCEPTANCE_LOCAL_FIXTURE==='1')||(!localFixture&&process.env.ACCEPTANCE_TARGET_WINDOW==='1'),'explicit_workload_window_required');
  must(manifest.schema==='jm-benchmark-actors-v1'&&manifest.profile.name==='snake12'&&['snake-configured-contact-rules-v1','snake-configured-steering-rules-v1'].includes(manifest.profile.rules)&&manifest.actors.length===12&&manifest.rooms.length===1,'cohort_identity');
  must(typeof beginCapture==='function','whole_game_host_capture_required');
  const report={schema:'jm-snake-baseline-v1',run_id:manifest.run_id,started_at:new Date().toISOString(),source:manifest.profile.rules==='snake-configured-steering-rules-v1'?'actual configured-steering Snake 0.2.0':'actual configured-contact Snake 0.1.0',offered_input_hz:5,observations:[],clients:[],browser_errors:{page_errors:0,console_errors:0,failed_requests:0,http_errors:0},local_only:localFixture,automation:'12 scoped dummy accounts; 2 real rendered pages with ordinary mouse/keyboard/touch controls; 10 nonrendering browser-page WebSockets; no competitive platform bots',browser:await browser.version(),generator:{node:process.version,logical_cpus:cpus().length,cpu_model:cpus()[0]?.model,memory_bytes:totalmem(),support_browser_contexts_at_start:browser.contexts().length,support_browser_pages_at_start:browser.contexts().reduce((n,c)=>n+c.pages().length,0),workload_contexts:12,headless:true,network:localFixture?'owned loopback TLS gateway, Chromium-only mapping; local CA exception limited to owned contexts':'ordinary trusted public HTTPS/TLS; no artificial shaping'},limits:['JavaScript Canvas completion is not physical display latency','headless desktop and emulated phone are not physical device measurements','native clients run in browser pages, not host Node and not background workers','generator competes for local host resources during local preflight; target generator is off-host','snapshot cadence, simulation work, draw cadence, input-to-send and matching ACK RTT are separate clocks/quantities']};
+ if(responseMetric!=='net-score-drop-v1')report.response_measurement={selection:responseMetric,scope:'prospective run only; legacy endpoint retained'};
  const pages=[],contexts=[],cdp=[],probes=[createControlResponseProbe(),createControlResponseProbe()],loop=monitorEventLoopDelay({resolution:20});loop.enable();const cpu=process.cpuUsage(),start=performance.now();let phase='login',capture,attachmentDiagnostics;
  const browserFailures=createBrowserFailureDiagnostics({origin});
  try{
@@ -133,13 +137,13 @@ export async function runSnakeBaseline({browser,manifest,operator,localFixture=f
   pages.forEach((_,index)=>browserFailures.stage(index,'active_game'));
   const deadline=performance.now()+325000;
   while(performance.now()<deadline){
-   const tick=performance.now();const states=await Promise.all(pages.slice(0,2).map((p,index)=>p.evaluate(i=>window.__snakeProbe.intent(i),index)));
+   const tick=performance.now();const states=await Promise.all(pages.slice(0,2).map((p,index)=>p.evaluate(({index,responseMetric})=>window.__snakeProbe.intent(index,responseMetric),{index,responseMetric})));
    if(states.every(s=>s&&s.status!=='running'))break;
    for(let index=0;index<2;index++){
     let s=states[index];if(s?.status!=='running')continue;const page=pages[index];
     if(probes[index].preparing()&&!s.response_probe.ready){
-     try{await page.waitForFunction(i=>{const s=window.__snakeProbe.intent(i);return s.status!=='running'||!s.response_probe.eligible||s.response_probe.ready;},index,{timeout:300,polling:'raf'});}catch(error){if(error.name!=='TimeoutError')throw error;}
-     s=await page.evaluate(i=>window.__snakeProbe.intent(i),index);if(s?.status!=='running')continue;
+     try{await page.waitForFunction(({index,responseMetric})=>{const s=window.__snakeProbe.intent(index,responseMetric);return s.status!=='running'||!s.response_probe.eligible||s.response_probe.ready;},{index,responseMetric},{timeout:300,polling:'raf'});}catch(error){if(error.name!=='TimeoutError')throw error;}
+     s=await page.evaluate(({index,responseMetric})=>window.__snakeProbe.intent(index,responseMetric),{index,responseMetric});if(s?.status!=='running')continue;
     }
     const intent=probes[index].intent(s,performance.now());
     // Dispatch a real boost edge before any new steering event can race its
@@ -162,7 +166,7 @@ export async function runSnakeBaseline({browser,manifest,operator,localFixture=f
   must(report.clients.every(c=>c.last_state_elapsed_ms>=295000&&c.acked>=100&&c.first_state_elapsed_ms<10000&&c.last_acked_at_ms-c.first_acked_at_ms>=285000&&c.max_ack_gap_ms<=5000&&c.terminal_observed_at_ms-c.last_acked_at_ms<=5000&&c.invalid===0&&c.timeouts===0&&c.native_errors===0),'sustained_twelve_activity_required');
   report.achieved_concurrency={samples:report.observations.length,full_fresh_samples:report.observations.filter(s=>s.fresh_clients===12).length,sample_interval_ms:2000,freshness_ms:1000,max_accepted_input_gap_ms:Math.max(...report.clients.map(c=>c.max_ack_gap_ms)),max_terminal_input_gap_ms:Math.max(...report.clients.map(c=>c.terminal_observed_at_ms-c.last_acked_at_ms)),active_span_min_ms:Math.min(...report.clients.map(c=>c.last_acked_at_ms-c.first_acked_at_ms)),qualification:'each player active input span>=285s after disclosed attachment; no accepted-input gap>5s; timestamped2s freshness/deltas retained; no FPS/latency target'};
   must(report.achieved_concurrency.full_fresh_samples>0,'twelve_fresh_overlap_required');
-  must(renderedResponseReady(report.clients),'attributable_visible_response_on_both_renderers_required');
+  must(renderedResponseReady(report.clients,{responseMetric}),'attributable_visible_response_on_both_renderers_required');
   // Stop owned native transports before result navigation; the rendered
   // clients have already observed their ordinary finite terminal transition.
   await Promise.all(pages.map(p=>p.evaluate(()=>window.__snakeProbe.stop())));

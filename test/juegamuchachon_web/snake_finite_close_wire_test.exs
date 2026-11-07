@@ -161,6 +161,7 @@ defmodule JuegamuchachonWeb.SnakeFiniteCloseWireTest do
 
     for player <- players, do: assert({:ok, _, _} = live(player.conn, "/salas/#{room.id}"))
     match = Repo.get_by!(Rooms.Match, room_id: room.id)
+    assert match.contract["game_release"] == "0.5.2"
     assert get(hd(players).conn, "/partidas/#{match.id}").status == 200
     {match, players}
   end

@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {controls, normalizeAngle} from './controls.ts'
 
-for (const release of ['0.2.0', '0.3.0', '0.4.0', '0.5.0']) for (const direction of [-1, 1]) test(`grown${release} keyboard steering stays in held direction ${direction} and clears the queued lead on release`, () => {
+for (const release of ['0.2.0', '0.3.0', '0.4.0', '0.5.0', '0.5.1', '0.5.2']) for (const direction of [-1, 1]) test(`grown${release} keyboard steering stays in held direction ${direction} and clears the queued lead on release`, () => {
   class Element extends EventTarget {dataset: Record<string, string> = {}; closest() {return null}}
   const document = new Element(), window = new Element(), canvas = new Element()
   const root = {dataset: {gameRelease: release}, querySelectorAll: () => []}
@@ -21,7 +21,8 @@ for (const release of ['0.2.0', '0.3.0', '0.4.0', '0.5.0']) for (const direction
       head.angle = normalizeAngle(head.angle + direction * .03)
     }
     assert.ok(offsets.every(offset => offset >= -1e-8), 'holding one key must never request the opposite turn')
-    assert.ok(offsets.every(offset => offset <= (['0.4.0','0.5.0'].includes(release) ? 1 : .5) + 1e-8), 'a slow snake must not accumulate a large banked turn')
+    assert.ok(offsets.every(offset => offset <= (['0.4.0','0.5.0','0.5.1','0.5.2'].includes(release) ? 1 : .5) + 1e-8), 'a slow snake must not accumulate a large banked turn')
+    assert.ok(offsets.some(offset => Math.abs(offset - (['0.4.0','0.5.0','0.5.1','0.5.2'].includes(release) ? 1 : .5)) < 1e-8), 'the saved heading lead is actually reached')
     document.dispatchEvent(Object.assign(new Event('keyup', {cancelable: true}), {key, code: key}))
     assert.ok(Math.abs(normalizeAngle(sent.at(-1)! - head.angle)) < 1e-8, 'release queues the current authoritative heading')
     const released = sent.at(-1); control.step(.1); assert.equal(sent.at(-1), released)

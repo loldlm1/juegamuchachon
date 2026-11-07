@@ -9,8 +9,17 @@ defmodule Juegamuchachon.Benchmarks.Operator do
 
   @commands [
     :snake_prepare,
+    :snake_candidate_prepare,
+    :snake_camera_prepare,
+    :snake_display_prepare,
     :snake_open,
+    :snake_candidate_open,
+    :snake_camera_open,
+    :snake_display_open,
     :snake_invariants,
+    :snake_candidate_invariants,
+    :snake_camera_invariants,
+    :snake_display_invariants,
     :snake_cleanup,
     :prepare,
     :open,
@@ -163,40 +172,34 @@ defmodule Juegamuchachon.Benchmarks.Operator do
     Map.put(result, :ok, true)
   end
 
-  defp command(:snake_prepare, run_id) do
-    {:ok, manifest} =
-      Repo.transact(fn ->
-        {:ok, manifest} = prepare(run_id, "snake12")
-        :ok = write_manifest(run_id, manifest)
-        {:ok, manifest}
-      end)
+  defp command(:snake_prepare, run_id), do: prepare_snake(run_id, "snake12")
+  defp command(:snake_candidate_prepare, run_id), do: prepare_snake(run_id, "snake12-feedback")
+  defp command(:snake_camera_prepare, run_id), do: prepare_snake(run_id, "snake12-camera")
+  defp command(:snake_display_prepare, run_id), do: prepare_snake(run_id, "snake12-display")
 
-    %{ok: true, actors: length(manifest.actors), manifest_path: path(run_id)}
-  end
+  defp command(:snake_open, run_id),
+    do: open_snake(run_id, "snake12", "snake-configured-steering-rules-v1")
 
-  defp command(:snake_open, run_id) do
-    m = read_manifest(run_id)
-    :ok = policy(%{seats: 12, rules: "snake-configured-steering-rules-v1"})
-    true = m["profile"]["rules"] == "snake-configured-steering-rules-v1"
-    true = m["profile"]["name"] == "snake12" and m["rooms"] == []
+  defp command(:snake_candidate_open, run_id),
+    do: open_snake(run_id, "snake12-feedback", "snake-configured-feedback-rules-v1")
 
-    {:ok, room} =
-      Repo.transact(fn ->
-        Rooms.lock_gate!()
+  defp command(:snake_camera_open, run_id),
+    do: open_snake(run_id, "snake12-camera", "snake-configured-feedback-rules-v1")
 
-        if Repo.exists?(from r in Room, where: r.status in ["waiting", "running"]),
-          do: Repo.rollback(:window_busy)
+  defp command(:snake_display_open, run_id),
+    do: open_snake(run_id, "snake12-display", "snake-configured-feedback-rules-v1")
 
-        {:ok, room} = Rooms.open_game_room("snake-primitive")
-        :ok = write_manifest(run_id, Map.put(m, "rooms", [room.id]))
-        {:ok, room}
-      end)
+  defp command(:snake_display_invariants, id),
+    do: Juegamuchachon.Benchmarks.SnakeCohort.verify_display(read_manifest(id))
 
-    %{ok: true, rooms: [room.id]}
-  end
+  defp command(:snake_camera_invariants, id),
+    do: Juegamuchachon.Benchmarks.SnakeCohort.verify_camera(read_manifest(id))
 
   defp command(:snake_invariants, id),
     do: Juegamuchachon.Benchmarks.SnakeCohort.verify(read_manifest(id))
+
+  defp command(:snake_candidate_invariants, id),
+    do: Juegamuchachon.Benchmarks.SnakeCohort.verify_candidate(read_manifest(id))
 
   defp command(:snake_cleanup, id) do
     result = Juegamuchachon.Benchmarks.SnakeCohort.cleanup(read_manifest(id))
@@ -495,6 +498,51 @@ defmodule Juegamuchachon.Benchmarks.Operator do
     end
   end
 
+  defp prepare_snake(run_id, profile) do
+    {:ok, manifest} =
+      Repo.transact(fn ->
+        {:ok, manifest} = prepare(run_id, profile)
+        :ok = write_manifest(run_id, manifest)
+        {:ok, manifest}
+      end)
+
+    %{ok: true, actors: length(manifest.actors), manifest_path: path(run_id)}
+  end
+
+  defp open_snake(run_id, profile, rules) do
+    m = read_manifest(run_id)
+    :ok = policy(%{seats: 12, rules: rules})
+    true = m["profile"]["rules"] == rules
+    true = m["profile"]["name"] == profile and m["rooms"] == []
+
+    {:ok, room} =
+      Repo.transact(fn ->
+        Rooms.lock_gate!()
+
+        if Repo.exists?(from r in Room, where: r.status in ["waiting", "running"]),
+          do: Repo.rollback(:window_busy)
+
+        {:ok, room} = Rooms.open_game_room("snake-primitive")
+
+        expected_release =
+          Map.fetch!(
+            %{
+              "snake12" => "0.2.0",
+              "snake12-feedback" => "0.5.0",
+              "snake12-camera" => "0.5.1",
+              "snake12-display" => "0.5.2"
+            },
+            profile
+          )
+
+        true = room.game_release == expected_release
+        :ok = write_manifest(run_id, Map.put(m, "rooms", [room.id]))
+        {:ok, room}
+      end)
+
+    %{ok: true, rooms: [room.id]}
+  end
+
   defp profile("snake12"),
     do:
       {:ok,
@@ -506,6 +554,14 @@ defmodule Juegamuchachon.Benchmarks.Operator do
          rules: "snake-configured-steering-rules-v1",
          input_hz: 5
        }}
+
+  defp profile("snake12-camera"), do: profile("snake12-feedback")
+  defp profile("snake12-display"), do: profile("snake12-feedback")
+
+  defp profile("snake12-feedback") do
+    {:ok, original} = profile("snake12")
+    {:ok, %{original | rules: "snake-configured-feedback-rules-v1"}}
+  end
 
   defp profile("staging50"),
     do:
@@ -536,14 +592,15 @@ defmodule Juegamuchachon.Benchmarks.Operator do
 
   defp profile(_), do: {:error, :invalid_profile}
 
-  defp policy(%{rules: "snake-configured-steering-rules-v1"}) do
+  defp policy(%{rules: rules})
+       when rules in ["snake-configured-steering-rules-v1", "snake-configured-feedback-rules-v1"] do
     gate = Repo.get(Rooms.Settings, 1) || %Rooms.Settings{}
     s = Rooms.GameSettings.get("snake-primitive", gate)
 
     if Juegamuchachon.Games.Integration.enabled?("snake-primitive") and
          {s.min_players, s.max_players, s.entry_minor, s.fee_basis_points, s.duration_seconds,
           s.rules_version} ==
-           {2, 12, 10_000, 1500, 300, "snake-configured-steering-rules-v1"},
+           {2, 12, 10_000, 1500, 300, rules},
        do: :ok,
        else: {:error, :policy_mismatch}
   end

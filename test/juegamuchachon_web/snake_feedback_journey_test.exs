@@ -70,7 +70,7 @@ defmodule JuegamuchachonWeb.SnakeFeedbackJourneyTest do
 
     assert own(public, first)["last_loss"] == 40
     assert finance([first, second]) == before
-    assert match.contract["game_release"] == "0.5.0"
+    assert match.contract["game_release"] == "0.5.2"
     assert match.contract["feedback_version"] == "encounter-v1"
 
     for {path, root} <- [
@@ -169,6 +169,29 @@ defmodule JuegamuchachonWeb.SnakeFeedbackJourneyTest do
     assert match.contract["game_release"] == "0.4.0"
     refute Map.has_key?(match.contract, "feedback_version")
     refute Map.has_key?(read(a), "encounter")
+  end
+
+  test "an incompatible persisted runtime profile denies HTTP and Channel access without financial effects",
+       %{conn: conn} do
+    {match, first, second, _a, _b, []} = start(conn, 2)
+    before = finance([first, second])
+    original = match.contract
+    incompatible = Map.put(original, "adapter", "snake-configured-unreviewed-v1")
+    Repo.update!(Ecto.Changeset.change(match, contract: incompatible))
+    assert get(first.conn, "/partidas/#{match.id}").status == 404
+
+    assert {:ok, socket} =
+             Phoenix.ChannelTest.connect(GameSocket, %{},
+               connect_info: %{session: %{"user_token" => get_session(first.conn, :user_token)}}
+             )
+
+    assert {:error, %{reason: "unauthorized"}} =
+             subscribe_and_join(socket, GameChannel, "game:" <> match.id)
+
+    assert finance([first, second]) == before
+    Repo.update!(Ecto.Changeset.change(Repo.get!(Rooms.Match, match.id), contract: original))
+    assert get(first.conn, "/partidas/#{match.id}").status == 200
+    assert finance([first, second]) == before
   end
 
   defp wrap(a), do: :math.atan2(:math.sin(a), :math.cos(a))
