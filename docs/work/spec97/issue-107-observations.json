@@ -1,6 +1,6 @@
 {
   "schema": "jm-spec97-issue107-observations-v1",
-  "phase": "first candidate matrix complete: required N12 visible max and seven resource scalar gates failed; bounded additive diagnostics in progress; no107acceptance",
+  "phase": "candidate required visible/resource failures retained; symmetric N12 diagnostic pair complete with new insufficient-sample/unavailable/request failures; isolated server component diagnosis next; no107acceptance",
   "frozen_budget": "issue-107-resource-budget.json",
   "frozen_limits_sha256": "0d1f418ed9c2635c7a6bb1611fd444454a0d0e51aebcbfb37bbf27471f853c18",
   "shared_diagnostic_helper_delta": {
@@ -1347,6 +1347,176 @@
         "server_stopped": true
       },
       "helper_inventory_gap": "17hash inventory omitted executed candidate-growth-verify wrapper; wrapper source attributable to frozenGitd6e8c2de, future inventory corrected; completed packets unchanged"
+    }
+  ],
+  "visible_trace_pair": [
+    {
+      "role": "original",
+      "source": "818bf4a0a9770000a62412d9a86cc8e4d8fdd487",
+      "report_sha256": "254ded6a8e4e165d5af94b7afbb66199b47816b51b4699754ed27b63895698dc",
+      "report_bytes": 782526,
+      "wall_s": 307.262,
+      "saved_duration_ms": 300000,
+      "failed_rows": [],
+      "main_stage_records": [
+        {
+          "attempt": 1,
+          "event_ms": 0,
+          "baseline_score": 3,
+          "baseline_elapsed_ms": 27651,
+          "baseline_deaths": 5,
+          "baseline_protected_ms": 0,
+          "send_ms": 15.700000001117587,
+          "generic_event_ms": 0,
+          "generic_boost_event": true,
+          "ack_ms": 50.70000000111759,
+          "boost_state_ms": 267.90000000037253,
+          "boost_score_delta": -1,
+          "paid_state_ms": 267.90000000037253,
+          "paid_score_delta": -1,
+          "halo_draw_ms": 273.5,
+          "halo_score_delta": -1,
+          "halo_acked": true,
+          "strict_completion_ms": 273.5,
+          "send_plus_lifetime_ms": 5015.700000001118,
+          "end_ms": 273.5,
+          "outcome": "completed",
+          "send_to_ack_ms": 35.0,
+          "ack_to_first_boost_ms": 217.19999999925494,
+          "boost_to_first_halo_ms": 5.599999999627471,
+          "halo_to_strict_ms": 0.0,
+          "boost_to_joint_net_below_ms": 0.0
+        },
+        {
+          "attempt": 2,
+          "event_ms": 0,
+          "baseline_score": 3,
+          "baseline_elapsed_ms": 53631,
+          "baseline_deaths": 5,
+          "baseline_protected_ms": 0,
+          "send_ms": 91.39999999850988,
+          "generic_event_ms": 0,
+          "generic_boost_event": true,
+          "ack_ms": 234.69999999925494,
+          "boost_state_ms": 452.5,
+          "boost_score_delta": 0,
+          "paid_state_ms": 781.7999999988824,
+          "paid_score_delta": -1,
+          "halo_draw_ms": 475.19999999925494,
+          "halo_score_delta": 0,
+          "halo_acked": true,
+          "strict_completion_ms": 791.5999999996275,
+          "send_plus_lifetime_ms": 5091.39999999851,
+          "end_ms": 791.5999999996275,
+          "outcome": "completed",
+          "send_to_ack_ms": 143.30000000074506,
+          "ack_to_first_boost_ms": 217.80000000074506,
+          "boost_to_first_halo_ms": 22.699999999254942,
+          "halo_to_strict_ms": 316.40000000037253,
+          "boost_to_joint_net_below_ms": 329.2999999988824
+        }
+      ],
+      "strict_histogram": {
+        "count": 2,
+        "mean_ms": 532.5499999998137,
+        "max_ms": 791.5999999996275
+      },
+      "accounting": {
+        "sent": 16149,
+        "acked": 16134,
+        "late_acked": 0,
+        "rejected": 8,
+        "timeouts": 0,
+        "interrupted": 7,
+        "pending": 0,
+        "unresolved": 0
+      },
+      "reason_totals": {
+        "finished": 8,
+        "sequence": 0,
+        "invalid_input": 0,
+        "rate_limited": 0,
+        "unauthorized": 0,
+        "unavailable": 0,
+        "other": 0
+      },
+      "cleanup": {
+        "removed_actors": 12,
+        "server_stopped": true
+      },
+      "scope": "Fresh stage diagnosis only; no retrospective attribution, sample substitution or strict metric change"
+    },
+    {
+      "role": "candidate",
+      "source": "eafbe1905b4f074cd4a192406a2c4468c4f97729",
+      "report_sha256": "03778cab80fd9833892d65eb8798c32fa9bbff77fccdf3b3b3919a7aa4f9dd93",
+      "report_bytes": 766391,
+      "wall_s": 316.848,
+      "saved_duration_ms": 300000,
+      "failed_rows": [
+        "qualified_visible_boost",
+        "errors",
+        "rejection_attribution"
+      ],
+      "main_stage_records": [
+        {
+          "attempt": 1,
+          "event_ms": 0,
+          "baseline_score": 3,
+          "baseline_elapsed_ms": 49439,
+          "baseline_deaths": 2,
+          "baseline_protected_ms": 0,
+          "send_ms": 81.30000000074506,
+          "generic_event_ms": 0,
+          "generic_boost_event": true,
+          "ack_ms": 304.2000000011176,
+          "boost_state_ms": 479.2000000011176,
+          "boost_score_delta": -1,
+          "paid_state_ms": 479.2000000011176,
+          "paid_score_delta": -1,
+          "halo_draw_ms": 496.7000000011176,
+          "halo_score_delta": -1,
+          "halo_acked": true,
+          "strict_completion_ms": 496.7000000011176,
+          "send_plus_lifetime_ms": 5081.300000000745,
+          "end_ms": 496.7000000011176,
+          "outcome": "completed",
+          "send_to_ack_ms": 222.90000000037253,
+          "ack_to_first_boost_ms": 175.0,
+          "boost_to_first_halo_ms": 17.5,
+          "halo_to_strict_ms": 0.0,
+          "boost_to_joint_net_below_ms": 0.0
+        }
+      ],
+      "strict_histogram": {
+        "count": 1,
+        "mean_ms": 496.7000000011176,
+        "max_ms": 496.7000000011176
+      },
+      "accounting": {
+        "sent": 13050,
+        "acked": 13035,
+        "late_acked": 0,
+        "rejected": 8,
+        "timeouts": 0,
+        "interrupted": 7,
+        "pending": 0,
+        "unresolved": 0
+      },
+      "reason_totals": {
+        "finished": 3,
+        "sequence": 0,
+        "invalid_input": 0,
+        "rate_limited": 0,
+        "unauthorized": 0,
+        "unavailable": 5,
+        "other": 0
+      },
+      "cleanup": {
+        "removed_actors": 12,
+        "server_stopped": true
+      },
+      "scope": "Fresh stage diagnosis only; no retrospective attribution, sample substitution or strict metric change"
     }
   ]
 }
