@@ -14,4 +14,13 @@ The owner approved the [discussion and checklist](../../plans/fast-verification-
 
 ## Current evidence
 
-At resume, only read-only recovery and repository reconciliation have occurred. No new test, coverage, benchmark or improvement result is claimed here. Actual commands, RED/GREEN, timings, source identities, coverage and limitations will be appended as the pilot executes.
+The approved amendment is published on [#107](https://github.com/loldlm1/juegamuchachon/issues/107#issuecomment-6706869423), [#97](https://github.com/loldlm1/juegamuchachon/issues/97#issuecomment-6706873732) and [PR110](https://github.com/loldlm1/juegamuchachon/pull/110#issuecomment-6706876541).
+
+| Pilot slice | Current evidence and limits |
+| --- | --- |
+| Terminal ordering | Integrated scoped commit `83d8b36`: intended RED 2/4; three GREEN 4/4; separate socket characterization1/1; affected47/47. Channel88.54% and unchanged Games89.71% focused line coverage. Independent source/security review found no material issue. [Commands, timing and source evidence](issue-107-terminal-pilot.md). Historical unknown causes/native timing remain unproved. |
+| Environment and reusable guidance | Integrated metadata command/guide from `1247d32` and repeat/review evidence `b641105`. Four focused fixture cases pass,89.09%lines/87.88%branches; real read-only inventory exits0 in0.152s. [Evidence](issue-107-verification-environment.md), [guide](../../agents/verification.md). Hardware context is not a slowdown cause. |
+| Paid Impulso response | Isolated implementation from reviewed `4586e36` reproduced the missing additive endpoint in all three real-runtime/Canvas saved0.2/0.5/current0.5.2 cases. Final focused GREEN/coverage and independent review are in progress; no acceptance is claimed. The old metric remains separately reported. |
+| Snapshot-age replay and independent contact | Exact retained seven-row age context was located and hash-verified; a small independent numeric replay is in progress. Independent persisted contact verification follows when the serial heavy window is free. |
+
+Actual current Chrome metadata reports SwiftShader software rendering. This identifies its executing backend, not the cause of the earlier frame/snapshot failures. No new native quality result or total-resolution speedup is established. #107 remains unaccepted, #109 waits, and every original failed or unavailable result is retained.
