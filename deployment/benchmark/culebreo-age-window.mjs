@@ -35,7 +35,7 @@ export function createSnapshotAgeWindow() {
     const age = completed - arrived;
     if (age > 222) crossingTotal++;
     if (records) {
-      if (nextObservation && !nextDraw) {
+      if (nextObservation && !nextDraw && completed >= nextObservation[6]) {
         nextDraw = [4,1,0,arrivals,draws,elapsed,arrived,clearValid ? started : -1,completed];
         records.push(nextDraw);
       }
