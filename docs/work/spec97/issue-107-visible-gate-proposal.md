@@ -1,6 +1,6 @@
-# Proposed response-definition clarification for ticket 107
+# Impulso response-definition clarification for ticket 107
 
-**Pending owner decision.** The existing net-score-decline AND changed-pixels response gate remains binding. This proposal changes no current result, threshold or other quality requirement. [Completed post-fix comparisons](issue-107-postfix-comparison.md) remain failed.
+**Response definition approved by the owner on 2026-11-07.** In [follow-up Q8](../../plans/fast-verification-discussion.md#round3-accepted-decisions), the owner selected the first pixel-proved response corresponding to authoritatively paid Impulso, including retained credit, while preserving the 884ms maximum, 808.450ms mean, at least two qualified samples, the old metric/failures and fresh matched native original/candidate verification. This resolves the semantic decision only: the detailed capture implementation below was not selected as a package, and implementation remains paused. No current result is reclassified; [completed post-fix comparisons](issue-107-postfix-comparison.md) remain failed.
 
 ## Concrete contradiction
 
@@ -12,9 +12,9 @@ Both rule versions consume retained paid credit or charge earned mass before mot
 
 Private runtime/pixel evidence SHA256: saved0.2 `d05e46b82a37d76d29a297ec7b0e9fe02b14662c9ecdcafda37d484e2dd4a5be`; saved0.5 `76b04a2471d0b69f6550841ac1b7912c20304554f2f6b86f0f8b7e376959288c`.
 
-## Proposed checklist
+## Proposed implementation checklist
 
-If explicitly approved by the owner:
+These are retained implementation proposals. Q8 accepted the response definition and preserved limits/evidence, not the custom capture strategy or its exact read budgets. The existing work's [approved amendment](../../plans/fast-verification-discussion.md#amendment-checklist-for-the-current-work) requires choosing the smallest adequate implementation under the accepted follow-up decisions; a separate specification is not required:
 
 - [ ] Define response as the first observed **pixel-proved authoritative paid Impulso** associated with the accepted command, including retained credit; keep the existing baseline, own-player, newer-state, visibility, death/protection and lifecycle guards. A classified draw call alone is insufficient. This proves observed Canvas content, not physical display latency or globally earliest pixels.
 - [ ] Keep maximum **884ms**, mean **808.450ms** and minimum **two qualified samples**. Keep every other fixed cap, error/finance requirement and workload/input policy unchanged. No threshold relaxation or selective sample removal.
@@ -22,4 +22,4 @@ If explicitly approved by the owner:
 - [ ] Bound supplemental first-eligible pixel proof to one additional sixteen-point read operation per armed attempt, at most 64 operations. Reuse the original read when eligible; no later-frame retry after first proof fails. Count actual reads, failures and cost. Before matching ACK, proof is provisional; rejection, interruption, expiry, partial or dropped traces stay explicit.
 - [ ] Use ECC RED/GREEN for paid retained credit, food-offset depletion, covered strokes, proof-before-ACK, rejection/cancellation, read bounds and unchanged old output under a fake clock. Freeze reviewed helpers and collect fresh matched exact-original/candidate evidence with symmetric instrumentation and disclosed overhead before acceptance. New evidence must meet all remaining gates; no zero-overhead assumption.
 
-If the owner retains the existing definition, its net-decline composite gate remains required and no new first-pixel result replaces it. Camera and resource work continue independently under either choice. The clarification is needed because approved ticket 107 forbids waiving recorded failures and ticket 98 requires equally qualified samples; routine implementation authority does not settle this acceptance-definition choice.
+The old net-decline composite metric and its failures remain separately reported historical evidence. The accepted definition requires new matched native verification; the retained-credit counterexample alone proves neither a performance fix nor the cause of earlier delays. Ticket 107's remaining quality requirements and ticket 98's equally qualified samples still apply. Definition approval does not restart implementation or authorize release/deployment.
