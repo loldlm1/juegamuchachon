@@ -48,6 +48,15 @@ env -u DISPLAY -u WAYLAND_DISPLAY node --test --test-concurrency=1 test/benchmar
 
 The browser cases use the real reporter with an owned HTTPS fixture: delayed accepted headers across disposal/navigation, and eight accepted responses whose bodies stay open until released. They caught two actual defects without game rendering or PostgreSQL. Keep raw cancellations and the strict same-request prior202 classification; a route name or another request's status cannot supply missing evidence. See the [navigation](../work/spec97/issue-107-incident-navigation.md) and [body-release](../work/spec97/issue-107-incident-body-release.md) counterexamples. The [30-second current-game example](../work/spec97/issue-107-short-current-browser.md) adds native admission, control, finality and finance, with its full-case failure and corrected-rerun gap retained; use it only when those broader claims are required.
 
+For configured mouse-button ownership, use the actual-module native browser case before a full application journey:
+
+```sh
+node --test assets/js/snake/controls.test.ts
+env -u DISPLAY -u WAYLAND_DISPLAY node --test --test-concurrency=1 test/benchmark/snake_mouse.test.mjs
+```
+
+Keep both outside **release** and outside **acquisition** cases, held movement after reset/configuration, fresh-press recovery, remapped/disabled buttons and independent keyboard holds. The [held-out pilot](../work/spec97/issue-107-heldout-b1.md) initially missed acquisition boundaries despite passing its first cases and review. A small seam needs independent negative cases. Native-module proof covers client intent/DOM; use the existing persisted journeys for authoritative paid-credit claims. Reuse the scaffold's default browser launch. In this pilot, the installed headless browser worked while the normal executable metadata path was absent; do not force a different executable merely to obtain metadata.
+
 ## Record the executing environment
 
 Run this read-only metadata command in the actual execution context before each measured command; keep output/logs private (`umask 077`). It reads no credentials, process command lines, machine identifiers or container environments:

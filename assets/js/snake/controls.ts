@@ -58,6 +58,7 @@ export function controls(root: HTMLElement, canvas: HTMLCanvasElement, own: () =
   function syncMouse(event: PointerEvent) {
     const mask = preferences.mouseBoost < 0 ? 0 : [1, 4, 2][preferences.mouseBoost]
     const next = (event.buttons & mask) !== 0
+    if (event.buttons === 0) mousePointer = null
     if (next !== mouseBoost) {mouseBoost = next; emit()}
   }
   listen(canvas, 'pointermove', ((event: PointerEvent) => {
