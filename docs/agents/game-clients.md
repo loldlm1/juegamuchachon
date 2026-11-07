@@ -16,7 +16,7 @@ Do not classify all of `assets/js/snake` as obsolete or delete/rename it wholesa
 
 ## Future clients and acceptance
 
-The [backend handoff](../work/spec97/backend-handoff.md) indexes current readers, competitive wire fields/units, versions and safe reproduction commands. Its [story/capability disposition](../work/spec97/backend-disposition.md) distinguishes supported backend behavior, attributed history and remaining acceptance; both remain preparatory while #107/#109 are unaccepted.
+The locally verified [backend handoff](../work/spec97/backend-handoff.md) indexes current readers, competitive wire fields/units, versions and safe reproduction commands. Its [story/capability disposition](../work/spec97/backend-disposition.md) distinguishes supported backend behavior, attributed history and future work; [final review](../work/spec97/final-review.md) records acceptance checks, while GitHub owns actual merge and issue completion evidence.
 
 The [next discussion priorities](../work/spec97/next-discussions.md) start with Phaser client integration. The owner retired the legacy timing/envelope and comparative speedup requirements; preserve their results as history without reopening them as mandatory follow-ups.
 
