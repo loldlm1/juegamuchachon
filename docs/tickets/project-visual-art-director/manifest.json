@@ -3,7 +3,7 @@
   "parent_issue": 111,
   "phase": "ticket publication complete; primary and independent verification passed",
   "publication_authorized": true,
-  "execution_selected": false,
+  "execution_selected": true,
   "source_specification": "../../specs/project-visual-art-director.md",
   "source_sha256": "e3b3a6abb66e8c9b5fb227278576eb2fded536aa85128a7c5bb0e80a55fc5a58",
   "source_user_story_count": 74,
@@ -83,7 +83,10 @@
       "published_state": "OPEN",
       "published_labels": [
         "ready-for-agent"
-      ]
+      ],
+      "execution_state": "integrated and accepted; issue closure pending authorized PR merge",
+      "integration_commit": "5b5c8bbe",
+      "review_commit": "2460621ca6e0b2ee09ec321c8975ef54c20b72d4"
     },
     {
       "key": "T02",
@@ -130,7 +133,8 @@
       "published_state": "OPEN",
       "published_labels": [
         "ready-for-agent"
-      ]
+      ],
+      "execution_state": "ready after integrated #112"
     },
     {
       "key": "T03",
@@ -168,7 +172,8 @@
       "published_state": "OPEN",
       "published_labels": [
         "ready-for-agent"
-      ]
+      ],
+      "execution_state": "ready after integrated #112"
     },
     {
       "key": "T04",
@@ -218,7 +223,8 @@
       "published_state": "OPEN",
       "published_labels": [
         "ready-for-agent"
-      ]
+      ],
+      "execution_state": "waiting for both initial concepts and owner review"
     }
   ],
   "direct_blocking_edge_count": 4,
@@ -246,5 +252,7 @@
   "initial_frontier_issue_numbers": [
     112
   ],
-  "independent_verification": "passed; separate read-only live audit found no material issues"
+  "independent_verification": "passed; separate read-only live audit found no material issues",
+  "execution_record": "../../work/spec-111.md",
+  "execution_authorization": "Owner explicitly invoked mattpocock-skills:implement-spec after ticket approval; installed hybrid routine scoped Git/issue/draft-PR authorization applies, excluding final target merge/release/deployment."
 }
