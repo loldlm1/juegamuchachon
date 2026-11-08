@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 111,
-  "phase": "ticket publication complete; primary and independent verification passed",
+  "phase": "all four tickets integrated and ticket acceptance passed; final whole-spec review and verification in progress",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/project-visual-art-director.md",
@@ -134,9 +134,10 @@
       "published_labels": [
         "ready-for-agent"
       ],
-      "execution_state": "integrated and independently reviewed initial candidate; owner review pending in #115",
+      "execution_state": "integrated and accepted; issue closure pending authorized PR merge",
       "integration_commit": "cf40cf76ba65abcd35e3253caf39a713b966d0bb",
-      "review_commit": "5eab975c563e7f649d84a1c390d7cbd1e5de4364"
+      "review_commit": "5eab975c563e7f649d84a1c390d7cbd1e5de4364",
+      "owner_review": "Keep both reference concepts; exact unchanged original; zero revisions; reference-only approval"
     },
     {
       "key": "T03",
@@ -175,9 +176,10 @@
       "published_labels": [
         "ready-for-agent"
       ],
-      "execution_state": "integrated and independently reviewed initial candidate; owner review pending in #115",
+      "execution_state": "integrated and accepted; issue closure pending authorized PR merge",
       "integration_commit": "5e475d590352954137f2bf98bd427f59c51698ef",
-      "review_commit": "0f4c413abe62bc1fbf9f407cbbd40369cc96c708"
+      "review_commit": "0f4c413abe62bc1fbf9f407cbbd40369cc96c708",
+      "owner_review": "Keep both reference concepts; exact unchanged original; zero revisions; reference-only approval"
     },
     {
       "key": "T04",
@@ -228,7 +230,10 @@
       "published_labels": [
         "ready-for-agent"
       ],
-      "execution_state": "paired review preparation; owner feedback and completed paired configured-role assessment pending"
+      "execution_state": "integrated and accepted; issue closure pending authorized PR merge",
+      "integration_commit": "c557dee04e89754aa71eddabea6ecfa6a2a922ad",
+      "review_commit": "376e96deec5303f832d05b1bf4e5b27954e6db26",
+      "evidence": "../../work/spec111/review-115.md"
     }
   ],
   "direct_blocking_edge_count": 4,
