@@ -828,6 +828,27 @@
       "designVersion": "0.2.0",
       "generatedOn": "2026-11-08",
       "productionUse": false
+    },
+    {
+      "path": "masters/rebulu-concept-initial-v1.png",
+      "ticket": 114,
+      "role": "raster-master",
+      "purpose": "Rebulú: one original text-free opaque landscape identity concept; not a runtime asset, screenshot or playable game",
+      "format": "PNG",
+      "bytes": 1419020,
+      "sha256": "e01323025778d0ce15a8a9b94be276e2dd7bb8818e5303c9c41caa559823ad05",
+      "source": null,
+      "provenance": "Original built-in image_gen__imagegen generation; no attached images or edit target; exact prompt, visually consulted references and original/copy proof in docs/work/spec111/evidence/114/generation.json",
+      "approval": "initial-concept-pending-independent-and-owner-review",
+      "approvalEvidence": "../../docs/work/spec111/issue-114.md",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alpha": "opaque; no alpha channel",
+      "designVersion": "0.2.0",
+      "conceptOnly": true,
+      "upstreamMapping": "Puzzling Potions",
+      "generationEvidence": "../../docs/work/spec111/evidence/114/generation.json"
     }
   ],
   "deferredAssets": [],
