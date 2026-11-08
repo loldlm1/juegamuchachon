@@ -807,6 +807,27 @@
       "provenance": "Original local native SVG composition/lifecycle; unchanged reviewed85 heads/body/food and original65 raster fallback",
       "approval": "agent-reviewed-under-owner-delegation",
       "approvalEvidence": "../../docs/work/spec83/issue-86.md"
+    },
+    {
+      "path": "masters/que-bolas-concept-master-v1.png",
+      "ticket": 113,
+      "role": "raster-master",
+      "purpose": "¡Qué Bolas! → Bubbo Bubbo: original text-free opaque landscape initial identity concept; no runtime integration",
+      "format": "PNG",
+      "bytes": 1450875,
+      "sha256": "9a78e44bce521438591812ad846f527b29c09f38557cb9f051d4edd97a6edb3c",
+      "source": null,
+      "provenance": "Original built-in image_gen__imagegen; exact prompt, consulted/not-attached references and actual tool facts in docs/work/spec111/evidence/113/generation.json and PROVENANCE.md",
+      "approval": "initial-concept-pending-owner-review",
+      "approvalEvidence": "../../docs/work/spec111/issue-113.md",
+      "reviewStatus": "producer-self-review-complete-independent-review-pending",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alpha": "opaque RGB; no alpha channel",
+      "designVersion": "0.2.0",
+      "generatedOn": "2026-11-08",
+      "productionUse": false
     }
   ],
   "deferredAssets": [],
