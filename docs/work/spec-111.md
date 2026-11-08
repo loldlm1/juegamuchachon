@@ -24,11 +24,11 @@ The owner explicitly invoked `mattpocock-skills:implement-spec` on 2026-11-08: â
 - Initial frontier: [#112](https://github.com/loldlm1/juegamuchachon/issues/112).
 - [#113](https://github.com/loldlm1/juegamuchachon/issues/113) and [#114](https://github.com/loldlm1/juegamuchachon/issues/114) depend on integrated, accepted #112; [#115](https://github.com/loldlm1/juegamuchachon/issues/115) depends on both initial concepts.
 - One PR: not created yet; create a draft after the first ticket integration.
-- Worker branches/worktrees: not created yet. Preserve unrelated historical worktrees.
+- #112 worker: `worker/spec111-112` at `/home/loldlm/.local/share/codex-worktrees/juegamuchachon/spec111/issue112`, created from planning commit `212a223`. Preserve unrelated historical worktrees.
 
 ## Phase
 
-Execution startup: commit planning sources and this record, then begin #112 in an isolated worktree. A read-only exploration agent is checking supported native custom-role invocation and observable launch effort. Its notes are outside the repository at `/tmp/jm-spec111-role-runtime-notes.md` when available.
+Implementing #112 in its isolated worktree. Planning sources and this record were committed as `212a223` before workers branched. A read-only exploration agent is checking supported native custom-role invocation and observable launch effort; its notes are outside the repository at `/tmp/jm-spec111-role-runtime-notes.md` when available.
 
 ## Integration and validation evidence
 
@@ -48,4 +48,4 @@ None. The owner's concurrency question is clarified within the existing selected
 
 ## Next action
 
-Commit the authorized planning package and execution record, then assign #112 with the hybrid/ECC handoff and the original review baseline.
+Complete #112's configured role/skill and supported native validation, then review/integrate it before starting the two concept tickets.
