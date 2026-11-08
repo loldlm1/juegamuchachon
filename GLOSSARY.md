@@ -16,6 +16,14 @@ _Avoid_: Identidad de toda la plataforma, versión de juego (como sinónimos)
 El juego de arena de serpientes de Juegamuchachón, conocido inicialmente como Serpientes.
 _Avoid_: Serpientes (como nombre de marca definitivo)
 
+**¡Qué Bolas!**:
+El juego proyectado de Juegamuchachón en el que se disparan bolas de colores para formar grupos del mismo color. Su identidad se distingue de Rebulú.
+_Avoid_: Bubbo Bubbo (como nombre público del juego), Rebulú (como sinónimo)
+
+**Rebulú**:
+El juego proyectado de Juegamuchachón en el que se intercambian piezas para formar combinaciones de tres o más y provocar cascadas. Su identidad se distingue de ¡Qué Bolas!.
+_Avoid_: Puzzling Potions (como nombre público del juego), ¡Qué Bolas! (como sinónimo)
+
 **Corredera**:
 La propuesta de juego de carreras de obstáculos de Juegamuchachón.
 _Avoid_: Culebreo, Pinta la Zona (como sinónimos)

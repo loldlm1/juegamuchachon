@@ -1,0 +1,92 @@
+# Project visual agent and identity workflow discussion
+
+Status: owner-selected `mattpocock-skills:grill-with-docs` discussion complete, 2026-11-08. Rounds 1 and 2 are accepted with the amendments below. The owner answered Q9, “Yes, thats correct”, confirming shared understanding of the consolidated brief. The design frontier is empty. This record captures discussion decisions; it does not start implementation, publish an issue, commit, deploy or approve unseen artwork.
+
+## Purpose
+
+Give Juegamuchachón project-owned creative direction and practical artwork production guidance. The owner finds prior frontend output visually dated and wants a complete refactor of the identity skill, informed by the supplied visual-art-director reference. Keep global orchestration general and this first update inexpensive.
+
+## Inspected starting facts
+
+- The [existing identity skill](../../.agents/skills/juegamuchachon-identity/SKILL.md) is a thin router to the canonical package and has no explicit ECC invocation. Broad inherited ECC routing and historical visual-support references are distinct from that local skill.
+- The supplied `/home/loldlm/Downloads/visual-art-director-codex.zip` contains one 19,298-byte skill, `.agents/skills/visual-art-director/SKILL.md`. It contains no custom-agent configuration, executable tooling, model or image assets. It preserves the existing project identity and proposes art-direction, production and review practices.
+- `/home/loldlm/Downloads/photo_5152628770337393944_y.jpg` describes a visual-production workflow: brief, references, identity, asset generation, review and technical handoff. Its visual style is not a selected project art direction.
+- Current canonical identity sources remain [INTEGRATION.md](../../design/identity/INTEGRATION.md), [GUIDELINES.md](../../design/identity/GUIDELINES.md), [tokens.css](../../design/identity/tokens.css), [assets.json](../../design/identity/assets.json) and [PROVENANCE.md](../../design/identity/PROVENANCE.md). Existing approval evidence remains attributed to its original scope.
+- No project-local custom-agent configuration currently exists. A skill supplies instructions; available runtime tools supply execution and image generation.
+
+## Verified follow-up facts
+
+- The official [custom-agent documentation](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agents) supports project-local `.codex/agents/*.toml` instructions. A fixed `model_reasoning_effort` in an agent file takes precedence over an explicit spawn value. Leaving it unset permits caller selection. The [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference) makes available levels dependent on the selected model/client; the current local tooling advertises both `xhigh` and `max`. No exposed session tool establishes that an agent can change its own reasoning effort mid-turn. Task-based launch selection is supported; prompt-only self-switching must not be promised.
+- Upstream mechanics were inspected read-only at `pixijs/open-games` revision `83b46762a5572430a94c01091353d0fa3d9909a4`. This is a research snapshot, not a selected integration dependency. Bubbo Bubbo [fires colored bubbles](https://github.com/pixijs/open-games/blob/83b46762a5572430a94c01091353d0fa3d9909a4/bubbo-bubbo/src/game/systems/CannonSystem.ts) and removes matching clusters. Puzzling Potions [swaps board pieces](https://github.com/pixijs/open-games/blob/83b46762a5572430a94c01091353d0fa3d9909a4/puzzling-potions/src/match3/Match3Actions.ts) for match-3 cascades. The owner subsequently accepted Bubbo Bubbo → `¡Qué Bolas!`, Puzzling Potions → `Rebulú` in Q5.
+- [ASALE records `rebulú`](https://www.asale.org/damer/rebul%C3%BA) with the accent and a meaning of commotion/confusion. This supports spelling, not a claim that its entry establishes Venezuelan usage. The owner's intended Venezuelan voice remains the source of the naming proposal.
+- Both upstream READMEs restrict reuse of their linked Figma assets. The trial should use original artwork informed by mechanics; its images would be concepts, not implemented game screenshots or runtime-ready asset packs.
+
+## Round 1: accepted decisions and owner amendments
+
+Source: the owner answered Q1–Q4 yes, with additional reference-art, handoff and reasoning requests.
+
+1. **Current scope.** Refactor project agent roles, the identity skill, artwork rules and supporting documentation. Include a bounded trial producing reference identity images for the two upcoming PixiJS adaptations so the owner can judge image-generation results. Application and gameplay implementation remain outside this update.
+2. **ECC boundary.** Stop invoking ECC frontend/design skills in this repository. All other skills remain available, including general testing, security and backend support. Existing functional and accessibility requirements remain; the new project guidance owns creative choices.
+3. **Retained identity.** Preserve current approved marks, palette, Montserrat and asset approvals for this update. A complete skill rewrite does not itself replace approved artwork or create blanket approval for future work.
+4. **Reference role.** Use both supplied references for capabilities and workflow. The ZIP is a strong reference for a robust project skill; its process and the infographic's appearance are not automatically adopted as product identity.
+5. **Future handoff.** The owner requests an artwork/design upgrade immediately after current priority 1 in the [forward handoff](../work/spec97/next-discussions.md), covering web design, game design and web-app artwork through the new skill. This future work must be distinguished from the current inexpensive guidance/reference-art update and the later application integration.
+6. **Initial names.** The owner proposed `Que Bolas!` and `Rebulu` as Venezuelan colloquial public names and permitted spelling/name refinement. Q5 below settles exact spelling and mapping; released identifiers remain outside this discussion.
+7. **Initial reasoning request.** The owner requested selection between `xhigh` and `max` according to task needs. The verified runtime boundary above and Q6 below settle selection ownership and escalation criteria.
+
+## Round 2: accepted decisions
+
+Source: the owner answered Q5–Q8 yes: “thats correct”, “thats good”, “Yes” and “thats the goal”.
+
+8. **Public identities (Q5).** Use **¡Qué Bolas!** for the Bubbo Bubbo adaptation and **Rebulú** for the Puzzling Potions adaptation. These names are settled vocabulary for planned games; they do not imply playable availability, selected modes, new mechanics or released identifiers.
+9. **Project agent and skill (Q6).** Start with one project art-director agent backed by the completely rewritten identity skill. It owns art direction, production guidance and visual critique. Implementation agents consume its handoff; substantial visual changes receive independent review. Use the supplied ZIP as a strong capability reference and scale process depth to the task. Preserve global orchestration and keep agent/runtime instructions project-local.
+10. **Reasoning policy (Q6).** The orchestrator selects `xhigh` by default and `max` for difficult identity decisions, competing directions or unresolved visual problems. Avoid a fixed effort override that would defeat task-based launch selection. The art director can identify an escalation need; do not claim it can switch its own runtime effort through instructions alone. Retain the current model selection rather than introducing an unrelated migration. Agent reasoning and image-generator capabilities are distinct.
+11. **Reference-art trial (Q7).** Produce one original landscape identity image for each new game, allowing at most one focused revision per image after owner review. Aim for bold, polished illustrations with adult arcade energy, distinct game personalities and clear mobile/card-size composition. Review recognizability, consistency and finish. Label outputs as concepts; they do not become approved artwork, runtime assets or screenshots merely by being generated or independently reviewed.
+12. **Future design package (Q8).** Insert an upgrade of the existing standalone design package after priority 1 and before application integration. It covers web pages, game presentation and every web-app artwork family. Review the whole inventory, retain strong approved work and replace pieces that fail the selected direction. The broader upgrade is a future work item with its own detailed scope and acceptance; the current bounded trial does not complete it.
+
+## Confirmed consolidated brief
+
+The owner confirmed this brief in Q9 on 2026-11-08. The selected discussion is complete; no further scope interview is required unless a concrete contradiction or new owner request arises.
+
+- Deliver one project-local art-director role, a completely rewritten identity skill and proportional artwork-production/review rules. Exclude ECC frontend/design skill routing in this project while preserving other skills and established technical verification.
+- Preserve canonical identity sources, existing approvals, marks, palette and Montserrat as the current baseline. Avoid duplicate token systems or a parallel asset/provenance inventory. Proposed replacement artwork needs a concrete visual decision.
+- Use original image generation for the two named game concepts, appropriate native/vector methods for precise editable interface elements, and actual visual inspection of produced results. Reuse the existing project tooling and image-generation capability without adding speculative dependencies or paid-service fallbacks.
+- Select the director's effort at launch using the accepted `xhigh`/`max` policy. Use independent review for substantial visual changes and owner review for the trial's concepts/revisions.
+- Preserve the requested handoff order: PixiJS adaptations → standalone web/game artwork/design upgrade → platform integration → appropriate diagnosis/QA and separately authorized staging/production preparation. The diagnosis guidance remains applicable throughout, not only after integration.
+- Keep the current deliverable limited to guidance, agent configuration, reference concepts and documentation. The larger design upgrade, application code, game-rule changes and deployment remain later work.
+
+## Domain documentation
+
+The [glossary](../../GLOSSARY.md) now defines ¡Qué Bolas! and Rebulú as distinct planned game identities with their player-visible mechanics. Upstream mapping and agent configuration remain in this discussion/handoff rather than the product glossary. No hard-to-reverse architectural decision has emerged that justifies an ADR.
+
+## Discussion documentation and validation
+
+Accepted names and the future standalone artwork/design step are reflected in the [forward handoff](../work/spec97/next-discussions.md). The art-director role and rewritten skill remain unimplemented, and no images have been generated. Direct validation passed for all three changed documents: whitespace/final newlines, 19 local links, handoff numbering 1–6 and canonical game names; `git diff --check` also passed. An independent Codex review found no material scope or consistency issues and confirmed preservation of financial/game-client boundaries. Application tests and TDD are not applicable to these discussion-document changes.
+
+## Next action
+
+The discussion, specification publication and approved `mattpocock-skills:to-tickets` publication are complete. The owner subsequently selected `mattpocock-skills:implement-spec`; follow the [execution record](../work/spec-111.md), preserving this confirmed scope and its approved validation seams.
+
+## Specification handoff
+
+- **Selected stage:** the owner explicitly invoked `mattpocock-skills:to-spec`, authorizing synthesis and publication of one specification in the configured issue tracker with `ready-for-agent`.
+- **Published specification:** [#111 — Create the project art director and refactor the identity workflow](https://github.com/loldlm1/juegamuchachon/issues/111), verified OPEN with sole `ready-for-agent` label. The [local specification](../specs/project-visual-art-director.md) is a self-contained mirror with all seven required sections and 74 consecutive user stories. Its sources are this confirmed brief, canonical game names and current forward handoff. Publication does not select implementation or ticket decomposition.
+- **Testing seams:** the owner answered “Yes, use these seams” to an end-to-end trial of the actual project art-director and rewritten skill on the two agreed briefs; routing and launch-time effort checks; actual landscape/mobile-card output inspection; direct configuration/link/provenance validation; independent visual review and owner artwork review. Existing identity-bundle tests remain prior art, with affected checks selected only if their actual surfaces/contracts change. No new automated prose-test machinery or broad application/performance suite is required.
+- **Tracker preflight:** authenticated read-only checks confirmed repository `loldlm1/juegamuchachon`, no open issues and the existing `ready-for-agent` label. No connected GitHub tool is available, so publication uses the configured `gh` CLI fallback.
+- **Review and validation:** independent scope and testing-seam reviews found no material issues. Direct checks passed for exact template sections, story sequence/format, canonical names, formatting and absence of specific paths/code in Implementation Decisions. GitHub read-back verified the intended repository, issue number/URL, title, OPEN state, sole label and complete issue-body agreement with the local mirror after newline normalization. Normalized body SHA-256: `e3b3a6abb66e8c9b5fb227278576eb2fded536aa85128a7c5bb0e80a55fc5a58`. No implementation, application tests, artwork generation, ticket decomposition or commits ran during this stage.
+- **Next action:** no work remains within `to-spec`. Follow the owner's selected next stage using #111 and the approved validation seams; do not automatically chain ticketing or implementation. Preserve the uncommitted local specification, discussion, glossary and handoff work.
+
+## Ticket decomposition handoff
+
+- **Selected stage and approval:** the owner explicitly invoked `mattpocock-skills:to-tickets` and approved the concrete four-ticket granularity, blockers and merge/split review with “Looks great!”. Publication of these four native sub-issues and four blocking edges is authorized; implementation and commits remain unselected.
+- **Source reconciliation:** fetched #111's complete body and comments. Its body still agrees with the local specification and normalized SHA-256 `e3b3a6abb66e8c9b5fb227278576eb2fded536aa85128a7c5bb0e80a55fc5a58`. Parent is OPEN with sole `ready-for-agent` label, no comments and no native sub-issues at draft preparation. Parent content/state has not been modified.
+- **Approved package:** [four tickets](../tickets/project-visual-art-director/README.md) and their [coverage/dependency manifest](../tickets/project-visual-art-director/manifest.json). T01 delivers the real usable local workflow; T02 and T03 independently deliver initial game concepts after T01; T04 resolves paired owner feedback, any permitted focused revisions and final handoff after both concepts.
+- **Dependency and acceptance boundary:** four direct blocking edges, with T01 as the initial frontier. Initial concept delivery includes its own inspection, independent review and provenance and stays pending owner review; T04 must not absorb missing prior-slice checks. Required owner/runtime evidence gates final acceptance. The future whole-package design/artwork upgrade remains separate.
+- **Draft verification:** direct checks passed for four issue-template bodies, 30 acceptance criteria, exact single-owner coverage of all 74 stories, four acyclic direct blocking edges, ticket-body hashes, local links and formatting. Issue bodies contain no specific implementation paths or code. Independent review found no material issues in slice completeness, ownership, scope or dependencies. No application tests ran and no issues were created.
+- **Published issues:** T01–T04 are [#112](https://github.com/loldlm1/juegamuchachon/issues/112), [#113](https://github.com/loldlm1/juegamuchachon/issues/113), [#114](https://github.com/loldlm1/juegamuchachon/issues/114) and [#115](https://github.com/loldlm1/juegamuchachon/issues/115), all OPEN, unassigned and solely `ready-for-agent`, with native parent #111. Native edges are #112 → #113/#114 and #113/#114 → #115; #112 is the initial frontier.
+- **Publication verification:** primary readback verified exact titles/bodies, labels, state, parent child set, all four direct/reverse blocking relationships, unchanged approved source hashes and preservation of #111's body/title/state/labels/comments. The [publication receipt](../tickets/project-visual-art-director/publication-verification.json) records the actual result. No acceptance criteria changed; published dependent tickets omit textual blockers because native edges are authoritative.
+- **Independent verification:** a separate live read-only audit passed with no material issues, confirming all four issue bodies/titles/states/labels/assignees, native parent links, exact child set, direct/reverse blocking edges, unchanged source hashes and preservation of parent content/state/comments. Final local publication checks passed.
+- **Next action:** no work remains in `to-tickets`. Follow the owner's next selected stage using the approved package and initial frontier #112. Commits, implementation and image generation remain outside the selected publication stage. No watcher is running.
+
+## Execution handoff
+
+The owner explicitly invoked `mattpocock-skills:implement-spec` after publication: “Perfect, lets … implement-spec”. The installed hybrid execution contract now governs the four approved tickets through one integration branch and PR. Routine scoped commits, local integration, task pushes and shared issue/PR progress are authorized; final target merge, release and deployment remain separate. Follow [specification 111 execution](../work/spec-111.md) for the immutable baseline, worker pointers, actual validation, owner-review wait and next action. Replace delegated Matt TDD with ECC TDD for every implementation worker; no additional planning interview or checkpoint-commit sequence is selected.

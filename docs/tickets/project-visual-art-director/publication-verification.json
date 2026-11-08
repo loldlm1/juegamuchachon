@@ -1,0 +1,108 @@
+{
+  "repository": "loldlm1/juegamuchachon",
+  "parent_issue": 111,
+  "verified_at_utc": "2026-11-08T21:38:12.679269+00:00",
+  "source_sha256": "e3b3a6abb66e8c9b5fb227278576eb2fded536aa85128a7c5bb0e80a55fc5a58",
+  "parent_content_and_state_preserved": true,
+  "parent_comment_snapshot_preserved": true,
+  "native_children": [
+    112,
+    113,
+    114,
+    115
+  ],
+  "direct_blocking_edge_count": 4,
+  "tickets": [
+    {
+      "key": "T01",
+      "issue_number": 112,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/112",
+      "title_verified": true,
+      "body_matches_published_file": true,
+      "body_sha256": "e5a08ff79e51284d396a24921bb295c237a2de39d705d6b737fa7bd48b1840b7",
+      "approved_source_unchanged": true,
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "assignees": [],
+      "native_parent": 111,
+      "blocked_by": [],
+      "blocking": [
+        113,
+        114
+      ]
+    },
+    {
+      "key": "T02",
+      "issue_number": 113,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/113",
+      "title_verified": true,
+      "body_matches_published_file": true,
+      "body_sha256": "1408d37a9e2ff72975289604e296a785215722018fcfe8209f32c62aee6ed240",
+      "approved_source_unchanged": true,
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "assignees": [],
+      "native_parent": 111,
+      "blocked_by": [
+        112
+      ],
+      "blocking": [
+        115
+      ]
+    },
+    {
+      "key": "T03",
+      "issue_number": 114,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/114",
+      "title_verified": true,
+      "body_matches_published_file": true,
+      "body_sha256": "009c4978fb659cc93b4328f1594b7226002945fc8baa1758f0ca126ef96e68ec",
+      "approved_source_unchanged": true,
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "assignees": [],
+      "native_parent": 111,
+      "blocked_by": [
+        112
+      ],
+      "blocking": [
+        115
+      ]
+    },
+    {
+      "key": "T04",
+      "issue_number": 115,
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/115",
+      "title_verified": true,
+      "body_matches_published_file": true,
+      "body_sha256": "670f80d57a802f63e3f4745526b6b7656f5cb993ae34090260cada325cdb10d1",
+      "approved_source_unchanged": true,
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "assignees": [],
+      "native_parent": 111,
+      "blocked_by": [
+        113,
+        114
+      ],
+      "blocking": []
+    }
+  ],
+  "initial_frontier": [
+    112
+  ],
+  "independent_audit": {
+    "status": "passed",
+    "material_issues": [],
+    "scope": "Exact source/published bodies; title/state/sole-label/unassigned status; native parent child set; all direct and reverse blocking edges; unchanged parent body/title/state/labels/comments",
+    "recorded_at_utc": "2026-11-08T21:39:42.880572+00:00"
+  }
+}
