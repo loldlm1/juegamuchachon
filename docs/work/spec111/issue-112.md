@@ -30,10 +30,30 @@ The role format follows the official [standalone custom-agent contract](https://
 
 Before handoff, merged the then-current integration tip `2f9296f` (fast-forward, coordinator execution-record update) into this worker branch and reran skill, role-field, link, newline/copy and whitespace checks successfully. The worker did not edit the shared execution record.
 
-## Required evidence still pending
+## Native role and skill proof — PASS
 
-**Not complete / not a dependency pass yet.** The coordinator will serialize the non-generating native smoke trial after this worker frees its child slot. It must connect actual role-selected child metadata (`agentRole` and native spawn source), loaded local instructions/skill, exposed caller effort and completed useful work on existing material. Both `xhigh` and `max` selection need exposed launch/configuration evidence. A role-shaped prompt, self-report, instruction-source path or parsed TOML alone cannot satisfy this gate. Current worker collaboration has no named-role selector; no hidden nested model session was launched.
+The coordinator completed serialized, read-only native trials at both `xhigh` and `max` using the unchanged `gpt-6.1-sol` model. Each passing trial launched one configured `juegamuchachon-art-director` child and completed useful work on existing material without copying the role prompt or generating an image. The [portable proof](evidence/112/native-role-proof.json) retains filtered native fields, source/raw-evidence SHA-256 fingerprints, the actual useful child outputs and observation limits. Machine paths, session/thread identifiers, account data and private raw-log locations are omitted.
 
-Independent review of this substantial guidance change is also pending. The coordinator owns that review, runtime evidence, any follow-up corrections and the decision to integrate/accept #112 before starting either concept ticket. Local schema/link checks do not establish the missing required evidence. Staging/device/performance/release/deployment acceptance is outside this ticket.
+The evidence finalizer independently checked both raw artifacts before producing that receipt:
 
-Next action: run the supported serialized existing-material role/skill smoke and independent review, then append their actual evidence and resolve any finding before marking #112 accepted.
+| Required observation | `xhigh` | `max` |
+| --- | --- | --- |
+| Child `agentRole` and native `source.subAgent.thread_spawn.agent_role` both identify the configured role | PASS | PASS |
+| Child and native spawn source link to the actual trial parent | PASS | PASS |
+| Child configured effort and native `subAgentActivity` start effort match the caller selection; current model preserved | PASS | PASS |
+| Successful child reads of root `AGENTS.md` and the rewritten identity skill match the complete hashed source contents | PASS | PASS |
+| Useful completed existing-material output with canonical constraints and a practical next gate | Culebreo cover critique | Identity/approval brief |
+
+The child's successful source reads demonstrate local routing use; no ECC frontend/design skill invocation was observed. Native role metadata supplies the configured-role evidence that parsing, a role-shaped prompt or self-report could not. The first `xhigh` observer failed to retain native metadata and is excluded from the passing proof; the corrected observer captured it while the child was loaded. Configured effort and launch events are runtime metadata, not per-token execution telemetry or image-quality evidence.
+
+The Culebreo critique inspected the existing master and 640×360 export and preserved the actual 320×180 CSS-size check as an unverified next gate after browser access was unavailable. This is a limitation of that existing-artwork critique, not a claim of new product/device acceptance. No new artwork, model migration, global configuration change or hidden concurrent trial was introduced.
+
+## Review and integration handoff
+
+The coordinator reported that independent merger review of candidate `4c456ae` and the raw native proof passed with no findings on 2026-11-08. That report covers the guidance/configuration and runtime artifacts; the final filtered receipt still needs merger readback. The evidence finalizer merged current integration tip `2327e4250ade3d2493c2e3b7e57291f26cf5184e` before final checks and did not edit the shared execution record.
+
+Final direct validation passed: role fields; skill quick-validation (`Skill is valid!`); proof JSON/source hashes and privacy filter; 31 local Markdown links plus both proof artwork paths; LF/final newlines; unchanged 260,219-byte infographic fingerprint; and `git diff --check`. These checks add no application test or coverage claim.
+
+**Native proof and candidate review pass; #112 is not yet a final integrated dependency pass.** The coordinator owns final filtered-evidence review and the integration/acceptance decision before either concept ticket starts. Staging/device/performance/release/deployment acceptance is outside this ticket. RED/GREEN tests and coverage remain not applicable to this evidence-only update.
+
+Next action: check the filtered evidence, integrate this worker revision and record the coordinator's acceptance decision in the shared execution record.
