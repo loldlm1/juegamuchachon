@@ -1,5 +1,7 @@
 # Backend handoff for the future Culebreo client
 
+> **Current priority, 2026-11-08:** The owner now prioritizes [PixiJS adaptations of Puzzling Potions and Bubbo Bubbo](next-discussions.md) before a new Snake client or Phaser integration. This verified package remains the existing platform/Culebreo contract reference. New puzzle-game adaptations reuse platform boundaries with their own mechanics and contracts; they do not inherit snake-specific inputs or saved-match settings. Existing source/evidence attribution below is preserved.
+
 This #109 package indexes the implemented backend contracts, executable examples and attributed evidence. The [contributor verification](issue-109.md) records the integrated revision and actual checks; final review, issue closure and merge evidence belong to the coordinator. The [execution record](../spec-97.md) owns current results and next actions. The [owner amendment](../../plans/backend-only-phaser-amendment.md) freezes handwritten Canvas presentation at `b246b6033d2378686a5f9a677ab91f12b7bba7a0`; [client boundaries](../../agents/game-clients.md) identifies reusable code. Phaser implementation and rendered acceptance remain future work.
 
 ## Application contracts

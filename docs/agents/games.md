@@ -43,4 +43,4 @@ Reuse the bounded game-incident boundary in [ADR 0013](../adr/0013-bounded-game-
 
 Reuse concrete code where the platform already owns the behavior; extract additional shared helpers when actual game requirements justify them. Do not build a generic plugin engine, independent game services, a new monitoring platform or permanent hosting of all old versions solely to satisfy this document.
 
-The handwritten Culebreo Canvas client is deprecated and frozen under the [game client boundaries](game-clients.md). Preserve its mechanics and compatibility evidence; future Phaser work needs its own approved scope.
+The handwritten Culebreo Canvas client is deprecated and frozen under the [game client boundaries](game-clients.md). Preserve its mechanics and compatibility evidence. The [current handoff](../work/spec97/next-discussions.md) prioritizes PixiJS adaptations of Puzzling Potions and Bubbo Bubbo; a new Culebreo client and Phaser integration are later work. Each adaptation retains its own identity, rules, releases and rights review under the platform boundaries above.

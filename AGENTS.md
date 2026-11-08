@@ -18,7 +18,7 @@ Use a single-context layout with root `GLOSSARY.md` and `docs/adr/`. See `docs/a
 
 For every new game or game update, follow `docs/agents/games.md`: independent game versions, preserved match conditions and reuse of the platform's game/financial boundaries. Implement shared support incrementally from actual game needs.
 
-The handwritten Culebreo Canvas client is deprecated and frozen as a compatibility reference. Follow [game client boundaries](docs/agents/game-clients.md); preserve reusable mechanics, protocols, saved contracts and fixtures for the future Phaser implementation.
+The handwritten Culebreo Canvas client is deprecated and frozen as a compatibility reference. Follow [game client boundaries](docs/agents/game-clients.md); preserve reusable mechanics, protocols, saved contracts and fixtures. The [current handoff priorities](docs/work/spec97/next-discussions.md) put PixiJS adaptations of Puzzling Potions and Bubbo Bubbo before a new Culebreo client or Phaser integration.
 
 ### Execution records
 
