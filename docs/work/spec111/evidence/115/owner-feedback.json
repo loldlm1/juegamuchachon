@@ -24,6 +24,7 @@
     "rebulu": 0
   },
   "approvalScope": "Both exact originals retained as reference concepts only. This does not grant runtime/export artwork approval, application/catalog/game integration, playable availability, release, deployment or blanket approval of other assets.",
-  "pairedConfiguredRoleAssessment": "pending: coordinator will run the completed native read-only paired review after preparation worker returns",
-  "ticketCompletion": "pending required paired native-role assessment and final technical acceptance"
+  "pairedConfiguredRoleAssessment": "complete: actual configured native role at max inspected both originals and all six prepared proofs; see ../../paired-director-assessment.md",
+  "ticketCompletion": "ticket-scoped technical acceptance passed; see ../../review-115.md; whole-spec combined review and target acceptance remain separate",
+  "historicalPreparationState": "At worker commit280490fbe12cd3a078ce30bdcbb15b238766312e, the owner-kept verdict was already complete and paired native assessment/final technical acceptance were still pending."
 }
