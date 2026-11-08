@@ -25,10 +25,12 @@ The owner explicitly invoked `mattpocock-skills:implement-spec` on 2026-11-08: â
 - [#113](https://github.com/loldlm1/juegamuchachon/issues/113) and [#114](https://github.com/loldlm1/juegamuchachon/issues/114) depend on integrated, accepted #112; [#115](https://github.com/loldlm1/juegamuchachon/issues/115) depends on both initial concepts.
 - One PR: [draft #116](https://github.com/loldlm1/juegamuchachon/pull/116), base `main`, head `spec/111-project-art-director`. Readback confirmed OPEN/draft and closing reference only for completed #112; parent/other-ticket acceptance remains incomplete.
 - #112 worker: `worker/spec111-112`, created from planning commit `212a223`; implementation `4c456aef849419af932480fc82d2da92eec5a931`, portable proof `37f46ccb279d5c45f0181f1aa09626d720ad1f7a`. Integrated by `5b5c8bbe`; independent review committed as `2460621ca6e0b2ee09ec321c8975ef54c20b72d4`. Its identified clean worktree was removed after verifying its tip is reachable from integration; branch/history retained. Unrelated historical worktrees are preserved.
+- #113 worker: `worker/spec111-113` at `/home/loldlm/.local/share/codex-worktrees/juegamuchachon/spec111/issue113`, based on `cb33298`, caller-selected xhigh.
+- #114 worker: `worker/spec111-114` at `/home/loldlm/.local/share/codex-worktrees/juegamuchachon/spec111/issue114`, based on `cb33298`, caller-selected xhigh. Both workers are independent; shared inventory/provenance additions will be integrated serially.
 
 ## Phase
 
-#112 is integrated and accepted as a dependency pass. Its independent review found no material issues or missing required evidence. Draft PR #116 is published. The concept frontier is #113 and #114. A combined read-only direction call produced useful preliminary game-specific observations but exceeded its 210-second bound before a final handoff. Preserve it as partial; use the [recorded observations and production handoff](spec111/concept-direction.md) with the validated skill for the two independent concept workers, then finish the paired workflow/visual review on their actual outputs. Planning sources were committed as `212a223` before workers branched; original review baseline remains unchanged.
+#112 is integrated and accepted as a dependency pass. Its independent review found no material issues or missing required evidence. Draft PR #116 is published. #113 and #114 are running in isolated xhigh workers with the rewritten identity skill and built-in image-generation capability. A combined read-only direction call produced useful preliminary game-specific observations but exceeded its 210-second bound before a final handoff. Preserve it as partial; the [recorded observations and production handoff](spec111/concept-direction.md) inform the workers' briefs, with paired workflow/visual review on their actual outputs still required. Planning sources were committed as `212a223` before workers branched; original review baseline remains unchanged.
 
 ## Integration and validation evidence
 
@@ -56,4 +58,4 @@ None. The owner's concurrency question is clarified within the existing selected
 
 ## Next action
 
-Assign #113 and #114 in parallel isolated worktrees using the recorded direction and validated local workflow; retain the bounded direction call's incomplete status for the paired review.
+Complete both initial concept workers' generation, inspection and provenance, then independently review/integrate their candidates and present them together for the original owner-feedback step.
