@@ -1,6 +1,6 @@
 # Ticket113 — ¡Qué Bolas! initial reference concept
 
-Implements the initial production slice of [#113](https://github.com/loldlm1/juegamuchachon/issues/113) within [specification111](../../specs/project-visual-art-director.md). The image and local evidence are complete for independent review; **owner review and independent visual review remain pending**. [#115](https://github.com/loldlm1/juegamuchachon/issues/115) owns paired owner feedback and at most one focused revision per image. No revision or extra alternative has been generated.
+Implements the initial production slice of [#113](https://github.com/loldlm1/juegamuchachon/issues/113) within [specification111](../../specs/project-visual-art-director.md). The worker handed off the image with owner and independent visual review pending. The subsequent [independent initial-candidate review](review-113.md) passed; **owner review remains pending**. [#115](https://github.com/loldlm1/juegamuchachon/issues/115) owns paired owner feedback and at most one focused revision per image. No revision or extra alternative has been generated.
 
 The clean isolated worker `worker/spec111-113` began at integration `cb33298`, preserving immutable review baseline `28784a19ae3674bd3dc4279b87941b34ac2dc2f6`. The explicit implement-spec authorization permits this scoped routine task commit/local integration; the coordinator alone owns shared execution-record and GitHub changes. The worker merged current integration `e79bce20109965886fbc27f770a7b9f7adc17ec4` before its final validation/commit. No target merge, release or deployment.
 
@@ -52,4 +52,4 @@ The [machine-readable direct-check receipt](evidence/113/validation.json) retain
 
 [Canonical inventory](../../../design/identity/assets.json) and [provenance](../../../design/identity/PROVENANCE.md) add the exact master and pending status without changing existing approvals. Current marks, Montserrat, token values, application/catalog availability, game code and financial/access contracts remain unchanged. No shared execution record was edited by the worker.
 
-Next gate: coordinator independently reviews the actual original and size proofs, integrates this initial candidate if it passes, then presents both concepts for owner feedback under #115. Required missing review/owner evidence remains pending.
+Next gate: present both independently reviewed initial concepts for owner feedback under #115. The [independent receipt](review-113.md) records this candidate's integration and remaining limits; required paired-workflow and owner evidence remain pending.
