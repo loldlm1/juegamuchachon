@@ -23,12 +23,12 @@ The owner explicitly invoked `mattpocock-skills:implement-spec` on 2026-11-08: â
 - Integration branch: `spec/111-project-art-director`.
 - Initial frontier: [#112](https://github.com/loldlm1/juegamuchachon/issues/112).
 - [#113](https://github.com/loldlm1/juegamuchachon/issues/113) and [#114](https://github.com/loldlm1/juegamuchachon/issues/114) depend on integrated, accepted #112; [#115](https://github.com/loldlm1/juegamuchachon/issues/115) depends on both initial concepts.
-- One PR: not created yet; create a draft after the first ticket integration.
-- #112 worker: `worker/spec111-112` at `/home/loldlm/.local/share/codex-worktrees/juegamuchachon/spec111/issue112`, created from planning commit `212a223`; implementation `4c456aef849419af932480fc82d2da92eec5a931`, portable proof `37f46ccb279d5c45f0181f1aa09626d720ad1f7a`. Integrated by `5b5c8bbe`; independent review committed as `2460621ca6e0b2ee09ec321c8975ef54c20b72d4`. Preserve unrelated historical worktrees.
+- One PR: [draft #116](https://github.com/loldlm1/juegamuchachon/pull/116), base `main`, head `spec/111-project-art-director`. Readback confirmed OPEN/draft and closing reference only for completed #112; parent/other-ticket acceptance remains incomplete.
+- #112 worker: `worker/spec111-112`, created from planning commit `212a223`; implementation `4c456aef849419af932480fc82d2da92eec5a931`, portable proof `37f46ccb279d5c45f0181f1aa09626d720ad1f7a`. Integrated by `5b5c8bbe`; independent review committed as `2460621ca6e0b2ee09ec321c8975ef54c20b72d4`. Its identified clean worktree was removed after verifying its tip is reachable from integration; branch/history retained. Unrelated historical worktrees are preserved.
 
 ## Phase
 
-#112 is integrated and accepted as a dependency pass. Its independent review found no material issues or missing required evidence. The concept frontier is now #113 and #114; obtain their actual configured-director production handoff, then run their isolated implementers in parallel. Planning sources were committed as `212a223` before workers branched; original review baseline remains unchanged.
+#112 is integrated and accepted as a dependency pass. Its independent review found no material issues or missing required evidence. Draft PR #116 is published. The concept frontier is now #113 and #114; their configured-director production handoff is running as one bounded read-only native invocation, then their isolated implementers can run in parallel. Planning sources were committed as `212a223` before workers branched; original review baseline remains unchanged.
 
 ## Integration and validation evidence
 
