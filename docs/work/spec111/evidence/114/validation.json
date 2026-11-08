@@ -1,0 +1,167 @@
+{
+  "ticket": 114,
+  "checkedOn": "2026-11-08",
+  "workerBase": "cb332987bf11bb9b2e32d6a8a4820881e3f16f82",
+  "mergedIntegrationTip": "e79bce20109965886fbc27f770a7b9f7adc17ec4",
+  "immutableReviewBaseline": "28784a19ae3674bd3dc4279b87941b34ac2dc2f6",
+  "result": "PASS for local artifact/provenance handoff; independent/owner review pending",
+  "checks": {
+    "inventoryFilesBytesHashesAndSourcePaths": {
+      "result": "PASS",
+      "count": 46,
+      "priorEntriesUnchanged": 45,
+      "newPendingConceptEntries": 1,
+      "otherInventoryFieldsUnchanged": true,
+      "unchangedHistoricalExternalSourceLinksNotFetched": 3
+    },
+    "newPngHeader": {
+      "result": "PASS",
+      "width": 1672,
+      "height": 941,
+      "bitDepth": 8,
+      "colorType": 2,
+      "mode": "RGB, opaque, no alpha"
+    },
+    "nativeCopyPromptReferenceAndScreenshotHashes": "PASS",
+    "actualToolPromptComparedToSavedText": "PASS; original parameter from tool orchestration matches saved text with final newline trimmed",
+    "proofImagesDecodedAndNoHorizontalOverflow": "PASS, both viewports; exact 320x180 and 288x162 CSS cards",
+    "newLocalMarkdownLinks": {
+      "result": "PASS",
+      "count": 26,
+      "links": [
+        {
+          "source": "docs/work/spec111/issue-114.md",
+          "target": "../../tickets/project-visual-art-director/03-initial-rebulu-concept.md"
+        },
+        {
+          "source": "docs/work/spec111/issue-114.md",
+          "target": "../../specs/project-visual-art-director.md"
+        },
+        {
+          "source": "docs/work/spec111/issue-114.md",
+          "target": "../spec-111.md"
+        },
+        {
+          "source": "docs/work/spec111/issue-114.md",
+          "target": "concept-direction.md"
+        },
+        {
+          "source": "docs/work/spec111/issue-114.md",
+          "target": "../../../design/identity/tokens.css"
+        },
+        {
+          "source": "docs/work/spec111/issue-114.md",
+          "target": "../../../design/identity/GUIDELINES.md"
+        },
+        {
+          "source": "docs/work/spec111/issue-114.md",
+          "target": "../../../design/identity/INTEGRATION.md"
+        },
+        {
+          "source": "docs/work/spec111/issue-114.md",
+          "target": "../../../design/identity/assets.json"
+        },
+        {
+          "source": "docs/work/spec111/issue-114.md",
+          "target": "../../../design/identity/PROVENANCE.md"
+        },
+        {
+          "source": "docs/work/spec111/issue-114.md",
+          "target": "../../../.agents/skills/juegamuchachon-identity/references/owner-visual-production.jpg"
+        },
+        {
+          "source": "docs/work/spec111/issue-114.md",
+          "target": "evidence/114/prompt.txt"
+        },
+        {
+          "source": "docs/work/spec111/issue-114.md",
+          "target": "evidence/114/generation.json"
+        },
+        {
+          "source": "docs/work/spec111/issue-114.md",
+          "target": "../../../design/identity/masters/rebulu-concept-initial-v1.png"
+        },
+        {
+          "source": "docs/work/spec111/issue-114.md",
+          "target": "../../../design/identity/assets.json"
+        },
+        {
+          "source": "docs/work/spec111/issue-114.md",
+          "target": "evidence/114/landscape-proof.png"
+        },
+        {
+          "source": "docs/work/spec111/issue-114.md",
+          "target": "evidence/114/mobile-proof.png"
+        },
+        {
+          "source": "docs/work/spec111/issue-114.md",
+          "target": "evidence/114/size-proof.json"
+        },
+        {
+          "source": "docs/work/spec111/issue-114.md",
+          "target": "evidence/114/validation.json"
+        },
+        {
+          "source": "design/identity/PROVENANCE.md",
+          "target": "../../docs/work/spec111/concept-direction.md"
+        },
+        {
+          "source": "design/identity/PROVENANCE.md",
+          "target": "masters/rebulu-concept-initial-v1.png"
+        },
+        {
+          "source": "design/identity/PROVENANCE.md",
+          "target": "../../docs/work/spec111/evidence/114/prompt.txt"
+        },
+        {
+          "source": "design/identity/PROVENANCE.md",
+          "target": "../../docs/work/spec111/evidence/114/generation.json"
+        },
+        {
+          "source": "design/identity/PROVENANCE.md",
+          "target": "../../docs/work/spec111/issue-114.md"
+        },
+        {
+          "source": "design/identity/PROVENANCE.md",
+          "target": "../../docs/work/spec111/evidence/114/landscape-proof.png"
+        },
+        {
+          "source": "design/identity/PROVENANCE.md",
+          "target": "../../docs/work/spec111/evidence/114/mobile-proof.png"
+        },
+        {
+          "source": "design/identity/PROVENANCE.md",
+          "target": "../../docs/work/spec111/evidence/114/size-proof.json"
+        }
+      ]
+    },
+    "scope": "PASS; no application/catalog/game/dependency/font/token/mark/approved-asset changes",
+    "textLfFinalNewlineAndCredentialPatterns": {
+      "result": "PASS",
+      "files": [
+        "design/identity/PROVENANCE.md",
+        "design/identity/assets.json",
+        "docs/work/spec111/evidence/114/generation.json",
+        "docs/work/spec111/evidence/114/prompt.txt",
+        "docs/work/spec111/evidence/114/size-proof.json",
+        "docs/work/spec111/issue-114.md",
+        "docs/work/spec111/evidence/114/validation.json"
+      ],
+      "credentialValuesFound": 0
+    },
+    "gitDiffCheck": "PASS"
+  },
+  "checkCorrection": "Initial direct inventory check incorrectly treated an unchanged historical GitHub source URL as a local path and stopped; corrected URL handling passed. This was validator setup, not an artifact failure or intended behavior RED.",
+  "phaseApplicability": {
+    "build": "not applicable: static artwork/docs/metadata; package has no artwork build target",
+    "types": "not applicable: no executable source changed",
+    "lint": "direct JSON parse/LF/local-link/whitespace checks passed",
+    "tests": "not applicable: no behavior change; browser proof is direct artifact inspection",
+    "coverage": "not applicable; no line/branch result inferred",
+    "targetAcceptance": "independent review pending; owner review #115 pending; no physical/staging/performance claim"
+  },
+  "node": "v24.16.0",
+  "playwright": "1.64.1",
+  "browser": "156.0.8078.4",
+  "newInfrastructure": false
+}
