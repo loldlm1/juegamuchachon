@@ -134,7 +134,9 @@
       "published_labels": [
         "ready-for-agent"
       ],
-      "execution_state": "ready after integrated #112"
+      "execution_state": "integrated and independently reviewed initial candidate; owner review pending in #115",
+      "integration_commit": "cf40cf76ba65abcd35e3253caf39a713b966d0bb",
+      "review_commit": "5eab975c563e7f649d84a1c390d7cbd1e5de4364"
     },
     {
       "key": "T03",
@@ -173,7 +175,9 @@
       "published_labels": [
         "ready-for-agent"
       ],
-      "execution_state": "ready after integrated #112"
+      "execution_state": "integrated and independently reviewed initial candidate; owner review pending in #115",
+      "integration_commit": "5e475d590352954137f2bf98bd427f59c51698ef",
+      "review_commit": "0f4c413abe62bc1fbf9f407cbbd40369cc96c708"
     },
     {
       "key": "T04",
@@ -224,7 +228,7 @@
       "published_labels": [
         "ready-for-agent"
       ],
-      "execution_state": "waiting for both initial concepts and owner review"
+      "execution_state": "paired review preparation; owner feedback and completed paired configured-role assessment pending"
     }
   ],
   "direct_blocking_edge_count": 4,
@@ -254,5 +258,6 @@
   ],
   "independent_verification": "passed; separate read-only live audit found no material issues",
   "execution_record": "../../work/spec-111.md",
-  "execution_authorization": "Owner explicitly invoked mattpocock-skills:implement-spec after ticket approval; installed hybrid routine scoped Git/issue/draft-PR authorization applies, excluding final target merge/release/deployment."
+  "execution_authorization": "Owner explicitly invoked mattpocock-skills:implement-spec after ticket approval; installed hybrid routine scoped Git/issue/draft-PR authorization applies, excluding final target merge/release/deployment.",
+  "integration_pr": "https://github.com/loldlm1/juegamuchachon/pull/116"
 }
