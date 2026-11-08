@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dos identidades · Revisión de conceptos #115</title>
+  <link rel="stylesheet" href="../../../../../design/identity/tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-canvas); color: var(--color-text); font-family: var(--font-ui); }
+    main { width: min(100% - 48px, 1200px); margin: 32px auto; }
+    header { max-width: 840px; margin-bottom: 28px; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; font-size: 16px; font-weight: 700; }
+    .brand img { width: 36px; height: 36px; }
+    h1 { margin: 0 0 12px; font-size: clamp(28px, 3vw, 40px); line-height: 1.15; font-weight: 900; }
+    p { margin: 0 0 12px; line-height: 1.5; }
+    .muted, figcaption, footer { color: var(--color-muted); }
+    .status { display: inline-block; margin-bottom: 12px; color: var(--color-action); font-weight: 700; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    figure { margin: 0; }
+    .composition { position: relative; }
+    .composition > img { display: block; width: 100%; height: auto; }
+    .game-title { position: absolute; top: 15%; left: 6%; width: 42%; margin: 0; font-size: clamp(30px, 4vw, 56px); line-height: 1.08; font-weight: 900; letter-spacing: -.035em; }
+    .game-title span { display: block; }
+    figcaption { padding-top: 16px; font-size: 15px; line-height: 1.5; }
+    .mapping { margin-bottom: 8px; color: var(--color-text); font-size: 15px; font-weight: 700; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; }
+    a { color: var(--color-text); text-underline-offset: 4px; }
+    a:hover { color: var(--color-action); }
+    a:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
+    footer { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border); font-size: 14px; }
+    footer p:last-child { margin-bottom: 0; }
+    @media (max-width: 700px) {
+      main { width: calc(100% - 40px); margin: 24px auto; }
+      .brand { margin-bottom: 20px; }
+      .pair { grid-template-columns: 1fr; gap: 32px; }
+      .game-title { font-size: clamp(30px, 7.7vw, 48px); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><img src="../../../../../design/identity/exports/compact-mark.svg" alt="" width="36" height="36"><span>Juegamuchachón · Prueba de revisión #115</span></div>
+      <p class="status">Conceptos de referencia · El propietario conserva ambos</p>
+      <h1>Dos juegos, una plataforma</h1>
+      <p class="muted">Originales sin modificar, con títulos Montserrat editables sobre su espacio reservado. Esta prueba reúne las dos identidades para revisar su personalidad, composición y acabado.</p>
+    </header>
+    <div class="pair">
+      <figure>
+        <div class="composition">
+          <img id="que-bolas-original" src="../../../../../design/identity/masters/que-bolas-concept-master-v1.png" alt="Esferas brillantes: una bola cian se aproxima a un grupo de bolas del mismo color." width="1672" height="941">
+          <h2 class="game-title" id="que-bolas-title"><span>¡Qué </span><span>Bolas!</span></h2>
+        </div>
+        <figcaption>
+          <p class="mapping">¡Qué Bolas! → Bubbo Bubbo</p>
+          <p>Volumen redondo y tensión de disparo. El grupo cian domina; los márgenes superior y derecho son ajustados.</p>
+          <p>Revisión independiente inicial completada. El propietario conserva este concepto de referencia, sin revisión solicitada.</p>
+          <div class="links"><a href="../../../../../design/identity/masters/que-bolas-concept-master-v1.png">Original completo</a><a href="../../review-113.md">Hallazgos independientes</a><a href="../113/landscape-proof.png">Tarjetas 320 / 288 px</a><a href="../113/mobile-proof.png">Prueba móvil inicial</a></div>
+        </figcaption>
+      </figure>
+      <figure>
+        <div class="composition">
+          <img id="rebulu-original" src="../../../../../design/identity/masters/rebulu-concept-initial-v1.png" alt="Piezas biseladas: diamantes cian, cuadrados coral y hexágonos azules se repiten en diagonal." width="1672" height="941">
+          <h2 class="game-title" id="rebulu-title">Rebulú</h2>
+        </div>
+        <figcaption>
+          <p class="mapping">Rebulú → Puzzling Potions</p>
+          <p>Ritmo angular y repetición de piezas. La diagonal sugiere cascada, aunque su base se percibe apoyada y el movimiento es contenido.</p>
+          <p>Revisión independiente inicial completada. El propietario conserva este concepto de referencia, sin revisión solicitada.</p>
+          <div class="links"><a href="../../../../../design/identity/masters/rebulu-concept-initial-v1.png">Original completo</a><a href="../../review-114.md">Hallazgos independientes</a><a href="../114/landscape-proof.png">Tarjetas 320 / 288 px</a><a href="../114/mobile-proof.png">Prueba móvil inicial</a></div>
+        </figcaption>
+      </figure>
+    </div>
+    <footer>
+      <p>Comparten navy, acentos cian y luz superior izquierda; las esferas y las piezas angulares distinguen las propuestas. Los títulos son texto HTML separado, sin letras pintadas en las imágenes.</p>
+      <p>Decisión del propietario: “Keep both reference concepts”. No solicitó cambios. Pendiente: revisión comparativa completa del director configurado.</p>
+      <p>Prueba estática de conceptos. No establece arte aprobado para producción, disponibilidad jugable, integración, aceptación de dispositivos ni rendimiento.</p>
+    </footer>
+  </main>
+</body>
+</html>
