@@ -1,6 +1,6 @@
 # Ticket 114 — initial Rebulú concept
 
-Status: one initial candidate produced and locally inspected, pending independent and owner review. [Approved ticket](../../tickets/project-visual-art-director/03-initial-rebulu-concept.md), [specification](../../specs/project-visual-art-director.md) and [execution record](../spec-111.md) own scope. The coordinator owns shared record/GitHub writes.
+Status: one initial candidate produced, locally inspected and [independently reviewed](review-114.md), pending owner review. [Approved ticket](../../tickets/project-visual-art-director/03-initial-rebulu-concept.md), [specification](../../specs/project-visual-art-director.md) and [execution record](../spec-111.md) own scope. The coordinator owns shared record/GitHub writes. The production evidence below retains its historical worker-handoff state.
 
 ## Brief and production boundary
 
@@ -56,4 +56,4 @@ Worker `worker/spec111-114` started clean at integrated accepted #112/direction 
 
 Before final handoff, merged current integration tip `e79bce20109965886fbc27f770a7b9f7adc17ec4` by fast-forward and reran affected direct checks successfully. That integration update changed only the coordinator's shared execution record; this worker did not edit it. The only shared artwork metadata edits append this pending candidate and its provenance, ready for normal merge coordination with the independent ¡Qué Bolas! ticket.
 
-Next: the coordinator independently reviews this actual image and evidence before the paired owner-feedback gate. Independent review and owner approval remain pending; #115 owns the paired end-to-end review and any owner-authorized focused revision. No additional image will be produced before that feedback.
+Current handoff: [independent review and integration](review-114.md) accepted this initial candidate for paired owner feedback. #115 still owns the paired end-to-end review, owner approval and any owner-authorized focused revision. No additional image will be produced before that feedback.
