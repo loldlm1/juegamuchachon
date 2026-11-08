@@ -31,7 +31,7 @@ The owner explicitly invoked `mattpocock-skills:implement-spec` on 2026-11-08: �
 
 ## Phase
 
-#112, #113 and #114 are integrated and accepted for their ticket scopes. Draft PR #116 is published. Each xhigh concept worker produced exactly one original, completed inspection/provenance and passed independent initial-candidate review. #115 is preparing the portable paired proof and compact story/evidence map in its own worktree; it is not complete. A combined read-only direction call supplied preliminary observations but exceeded its 210-second bound before a final handoff; it remains partial. The [recorded direction](spec111/concept-direction.md) informed the workers' briefs, while completed paired configured-role assessment and owner feedback remain required. Original review baseline remains unchanged.
+#112, #113 and #114 are integrated and accepted for their ticket scopes. Draft PR #116 is published. Each xhigh concept worker produced exactly one original, completed inspection/provenance and passed independent initial-candidate review. The owner answered “Keep both reference concepts” after both exact originals were displayed; no revisions are requested. #115 is preparing the portable paired proof, reference-only owner evidence and compact story/evidence map in its own worktree; it is not complete. A combined read-only direction call supplied preliminary observations but exceeded its 210-second bound before a final handoff; it remains partial. Completed paired configured-role assessment and final combined review/verification remain required. Original review baseline remains unchanged.
 
 ## Integration and validation evidence
 
@@ -55,7 +55,7 @@ The current session exposes three active-agent slots including the parent; the s
 
 ## Blockers
 
-No missing #112 evidence remains. Owner concept feedback was requested asynchronously after displaying both exact initial images; it remains unanswered at this update. #115 requires that original owner review, any requested bounded revisions and completed paired workflow/visual evidence. The final whole-spec Standards/Spec review remains later, after all selected implementation and original artwork feedback are complete.
+The original owner concept-review gate is satisfied: “Keep both reference concepts”, applying to original hashes `9a78e44bce521438591812ad846f527b29c09f38557cb9f051d4edd97a6edb3c` (¡Qué Bolas!) and `e01323025778d0ce15a8a9b94be276e2dd7bb8818e5303c9c41caa559823ad05` (Rebulú). This accepts reference concepts only, not runtime art, game availability, application integration or deployment. Revision count remains zero per image; no regeneration is needed. Remaining gates are completed paired configured-role assessment, #115 technical integration and final whole-spec Standards/Spec review plus applicable verification. Final target-branch merge remains unauthorized.
 
 ## Amendment
 
@@ -63,4 +63,4 @@ None. The owner's concurrency question is clarified within the existing selected
 
 ## Next action
 
-Prepare #115's paired proof and evidence map, then complete the configured-director paired assessment and await the requested owner feedback without a watcher.
+Finish #115's paired proof/owner evidence/map, then complete the configured-director assessment and final combined review/verification without changing the retained originals.
