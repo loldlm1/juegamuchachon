@@ -28,7 +28,7 @@ The owner explicitly invoked `mattpocock-skills:implement-spec` on 2026-11-08: â
 
 ## Phase
 
-#112 is integrated and accepted as a dependency pass. Its independent review found no material issues or missing required evidence. Draft PR #116 is published. The concept frontier is now #113 and #114; their configured-director production handoff is running as one bounded read-only native invocation, then their isolated implementers can run in parallel. Planning sources were committed as `212a223` before workers branched; original review baseline remains unchanged.
+#112 is integrated and accepted as a dependency pass. Its independent review found no material issues or missing required evidence. Draft PR #116 is published. The concept frontier is #113 and #114. A combined read-only direction call produced useful preliminary game-specific observations but exceeded its 210-second bound before a final handoff. Preserve it as partial; use the [recorded observations and production handoff](spec111/concept-direction.md) with the validated skill for the two independent concept workers, then finish the paired workflow/visual review on their actual outputs. Planning sources were committed as `212a223` before workers branched; original review baseline remains unchanged.
 
 ## Integration and validation evidence
 
@@ -56,4 +56,4 @@ None. The owner's concurrency question is clarified within the existing selected
 
 ## Next action
 
-Run the configured director on the two approved concept briefs, then assign #113 and #114 in parallel isolated worktrees using its recorded handoff.
+Assign #113 and #114 in parallel isolated worktrees using the recorded direction and validated local workflow; retain the bounded direction call's incomplete status for the paired review.
