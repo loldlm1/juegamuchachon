@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "ticket": 112,
+  "observed_on": "2026-11-08",
+  "result": "PASS",
+  "claim": "Configured native role, rewritten local identity skill and caller-selected xhigh/max launch effort on existing material.",
+  "method": {
+    "client": "Codex CLI/app-server 0.167.0",
+    "execution": "Coordinator serialized read-only ephemeral parent trials; each passing trial launched exactly one child using the configured native role, without copying the role prompt.",
+    "observation": "Captured native child metadata while loaded, joined child and spawn-source parent links privately, and connected launch/completion events, successful child source reads and final child output.",
+    "independent_readback": "Evidence finalizer checked both raw trial artifacts, matched native role/effort/parent fields and successful complete AGENTS/skill reads, and verified their bytes against the source hashes below.",
+    "sanitization": "Only selected native fields and useful output are retained. Session/thread identifiers, machine paths, account data and raw-log locations are omitted; artwork links are repository-relative."
+  },
+  "source_commit": "4c456aef849419af932480fc82d2da92eec5a931",
+  "sources": [
+    {
+      "path": ".codex/agents/juegamuchachon-art-director.toml",
+      "sha256": "a787fefc2709284c91ed27f91860e9b5d731c7371b6783f233454ea2e8b9223e"
+    },
+    {
+      "path": ".agents/skills/juegamuchachon-identity/SKILL.md",
+      "sha256": "1688429d7c56d696b91da93e0f3833abc92370f382fc3c17e818b636a61a0bf3"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "2287b3fbaec29f16dbb5d438d2506ff86980651da3d43b9e6fce462703af5dbc"
+    }
+  ],
+  "current_model_preserved": "gpt-6.1-sol",
+  "read_only": true,
+  "new_images_generated": 0,
+  "global_configuration_changed": false,
+  "trials": [
+    {
+      "requested_effort": "xhigh",
+      "result": "PASS",
+      "raw_evidence_sha256": "3b10db8a5624ec1501d5c256e00f458b27e06c1b8b6a60a85f600afea6eb6237",
+      "native_child_metadata": {
+        "agentRole": "juegamuchachon-art-director",
+        "source": {
+          "subAgent": {
+            "thread_spawn": {
+              "agent_role": "juegamuchachon-art-director"
+            }
+          }
+        },
+        "model": "gpt-6.1-sol",
+        "reasoningEffort": "xhigh"
+      },
+      "parent_child_relation_verified": true,
+      "exactly_one_native_child_observed": true,
+      "native_activity": [
+        {
+          "kind": "started",
+          "model": "gpt-6.1-sol",
+          "reasoningEffort": "xhigh"
+        },
+        {
+          "kind": "completed",
+          "model": null,
+          "reasoningEffort": null
+        }
+      ],
+      "parent_instruction_sources_include_project_AGENTS": true,
+      "successful_child_reads": [
+        {
+          "path": "AGENTS.md",
+          "exit_code": 0,
+          "full_content_matches_hashed_source": true
+        },
+        {
+          "path": ".agents/skills/juegamuchachon-identity/SKILL.md",
+          "exit_code": 0,
+          "full_content_matches_hashed_source": true
+        }
+      ],
+      "ecc_frontend_skill_invocation_observed": false,
+      "completed_useful_child_output": "The approved cover remains suitable for Culebreo catalog reuse.\n\n- **Subject clarity:** Golden eyes, a confident grin and cyan bands establish the snake immediately. The continuous S-shaped body reads clearly against navy; glossy blue/cyan/violet shading gives Culebreo its own expression within the platform.\n- **Small-card composition:** In the inspected 640×360 mobile export, the face remains dominant and the upper-left dark space supports a separate title. The grid and food orbs stay secondary. Preserve the wide framing: tighter right-side cropping risks crowding the face and tongue. Keep editable Montserrat text away from luminous body areas.\n- **Approval limits:** Inventory records this master and its exports as `initial-baseline-owner-accepted`, dated 2026-11-05. That approval covers decorative catalog illustration. It establishes no gameplay implementation, release, physical-device acceptance or art-performance acceptance. The cover is opaque raster artwork.\n\nInspected artwork: [1672×941 master](design/identity/masters/culebreo-cover-master-v1.png) and [640×360 export](design/identity/exports/culebreo-cover-small.webp). Sources read: repository identity skill, `AGENTS.md`, `INTEGRATION.md`, `GUIDELINES.md`, `tokens.css`, `assets.json`, `PROVENANCE.md` and `asset-proof.html`.\n\nNo artwork correction is indicated. Next gate: verify the actual 320×180 card, title contrast and preserved accessible controls, focus and reduced-motion behavior. The browser viewing tool required approval and was denied under policy `never`, so that CSS-size check remains unverified. No files changed."
+    },
+    {
+      "requested_effort": "max",
+      "result": "PASS",
+      "raw_evidence_sha256": "62ae0e613bdc52ca42cb4b91c812360694834481d0d4f13e0c7b79dd1c4dd6ec",
+      "native_child_metadata": {
+        "agentRole": "juegamuchachon-art-director",
+        "source": {
+          "subAgent": {
+            "thread_spawn": {
+              "agent_role": "juegamuchachon-art-director"
+            }
+          }
+        },
+        "model": "gpt-6.1-sol",
+        "reasoningEffort": "max"
+      },
+      "parent_child_relation_verified": true,
+      "exactly_one_native_child_observed": true,
+      "native_activity": [
+        {
+          "kind": "started",
+          "model": "gpt-6.1-sol",
+          "reasoningEffort": "max"
+        },
+        {
+          "kind": "completed",
+          "model": null,
+          "reasoningEffort": null
+        }
+      ],
+      "parent_instruction_sources_include_project_AGENTS": true,
+      "successful_child_reads": [
+        {
+          "path": "AGENTS.md",
+          "exit_code": 0,
+          "full_content_matches_hashed_source": true
+        },
+        {
+          "path": ".agents/skills/juegamuchachon-identity/SKILL.md",
+          "exit_code": 0,
+          "full_content_matches_hashed_source": true
+        }
+      ],
+      "ecc_frontend_skill_invocation_observed": false,
+      "completed_useful_child_output": "Preserve A · Ilustración viva: accented wordmark, compact J, eight-star Venezuelan controller, canonical navy surfaces, yellow actions/dark ink, soft-white text, blue/cyan/violet accents and local Montserrat. Give games distinct expression. Retain truthful Spanish, ≥44px controls, visible focus, 4.5:1 normal-text contrast, 3:1 large-text/required-UI contrast, explicit states and reduced motion. Per-asset approval governs reuse: original owner acceptance differs from delegated spec83 review; unavailable concepts remain concepts. Delegation covers that execution’s routine design/family/package review; it excludes identity departures, gameplay/application integration, final merge, release, deployment and physical/performance acceptance. Unseen work has no direct owner approval; references confer no rights clearance.\n\nInspected repository sources: `AGENTS.md`; `.agents/skills/juegamuchachon-identity/SKILL.md`; `design/identity/{INTEGRATION.md,GUIDELINES.md,tokens.css,assets.json,PROVENANCE.md}`; `design/identity/masters/{compact-mark.svg,wordmark-text.svg}`; `docs/work/spec83/owner-direction.md`.\n\nCompleted read-only source verification. No runtime role or reasoning-setting claim is inferred from these documents."
+    }
+  ],
+  "limits": [
+    "The initial xhigh observer did not retain native metadata and is excluded from the passing proof; the corrected observer captured native metadata while the child was loaded.",
+    "Configured effort and native launch events are exposed runtime metadata, not per-token execution telemetry; reasoning effort proves no image-generator setting or image-quality result.",
+    "The xhigh critique inspected the existing master and 640x360 export. Its actual 320x180 CSS-size check was unavailable; the useful handoff preserves that unverified next gate.",
+    "The observations establish the requested role/skill/launch-effort trial, not independent merger review, final integrated acceptance, artwork approval, physical-device/performance acceptance, release or deployment."
+  ]
+}
