@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 111,
-  "phase": "all four tickets integrated and ticket acceptance passed; final whole-spec review and verification in progress",
+  "phase": "all four tickets integrated and accepted; final Standards/Spec review and verification passed; PR readiness publication pending",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/project-visual-art-director.md",
@@ -264,5 +264,7 @@
   "independent_verification": "passed; separate read-only live audit found no material issues",
   "execution_record": "../../work/spec-111.md",
   "execution_authorization": "Owner explicitly invoked mattpocock-skills:implement-spec after ticket approval; installed hybrid routine scoped Git/issue/draft-PR authorization applies, excluding final target merge/release/deployment.",
-  "integration_pr": "https://github.com/loldlm1/juegamuchachon/pull/116"
+  "integration_pr": "https://github.com/loldlm1/juegamuchachon/pull/116",
+  "final_review": "../../work/spec111/combined-review.md",
+  "final_verification": "../../work/spec111/final-verification.md"
 }
