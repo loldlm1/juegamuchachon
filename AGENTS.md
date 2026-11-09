@@ -24,7 +24,7 @@ Use a single-context layout with root `GLOSSARY.md` and `docs/adr/`. See `docs/a
 
 ### Game integration standard
 
-For every new game or game update, follow `docs/agents/games.md`: independent game versions, preserved match conditions and reuse of the platform's game/financial boundaries. Implement shared support incrementally from actual game needs.
+For every new game or game update, follow `docs/agents/games.md`: independent game versions, preserved match conditions and reuse of the platform's game/financial boundaries. Implement shared support incrementally from actual game needs. For the selected Pixi adaptations, use the concise [Pixi game integration guide](docs/agents/pixi-games.md) with official framework guidance and the actual project identity sources.
 
 The handwritten Culebreo Canvas client is deprecated. The [accepted adaptation discussion](docs/plans/pixi-games-backend-discussion.md) selects keeping Culebreo unplayable and retiring its active Canvas presentation during the future puzzle-game implementation, superseding active-client retention. Follow [game client boundaries](docs/agents/game-clients.md); preserve the immutable source reference, backend mechanics, renderer-neutral protocols, saved contracts/results and useful pure practice/fixtures. The [current handoff priorities](docs/work/spec97/next-discussions.md) put Rebulú then ¡Qué Bolas! with minimum working platform integration before the larger standalone artwork upgrade, final reviewed-design binding and a future Culebreo client. This guidance does not claim the retirement or adaptations are implemented.
 
