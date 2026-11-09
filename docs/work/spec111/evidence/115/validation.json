@@ -1,0 +1,443 @@
+{
+  "ticket": 115,
+  "status": "owner-kept-reference-concepts-native-assessment-and-ticket-technical-review-complete",
+  "capturedAt": "2026-11-08T23:06:50.703Z",
+  "environment": {
+    "node": "v24.16.0",
+    "playwright": "1.64.1",
+    "chromium": "156.0.8078.4",
+    "headless": true,
+    "deviceScaleFactor": 1,
+    "locale": "es-VE",
+    "reducedMotion": "reduce",
+    "method": "Owned loopback Python static server and existing Playwright Chromium; full-page browser screenshots; original local files and canonical tokens/font, no embedded raster or raster editing."
+  },
+  "sourceSha256": {
+    "docs/work/spec111/evidence/115/paired-proof.html": "a87b40f318a3cec624bca90f0aa32cfaf51d6a15fe0901d0f5a80a1b0f93c4c9",
+    "docs/work/spec111/evidence/115/owner-feedback.json": "60c33076f8c461f025283cb4a5e26f73e21048d1484bd1a69486388b0955fe91",
+    "design/identity/assets.json": "17e428929b1884ab1a82caccd88ad2f241782fdc49035a596f9ff05ea1b3ee8b",
+    "design/identity/PROVENANCE.md": "e12f26e6ca459159a702e33221822fee2a363fece333634c86bd0086f945acb6",
+    "design/identity/tokens.css": "4cd113b816c6ee26e80411cf7a343938e768b05db6907080bfd8b1fd19cc7c33",
+    "design/identity/fonts/montserrat.woff2": "5992fdacdd745edc93d48a89bdeb5de0e68100fc85f5b0da73563e0dbcf5c87d",
+    "design/identity/exports/compact-mark.svg": "080952fce6865b34b7658826527e6213f25866ad3a0f8e141bd08973d773debf",
+    "design/identity/masters/que-bolas-concept-master-v1.png": "9a78e44bce521438591812ad846f527b29c09f38557cb9f051d4edd97a6edb3c",
+    "design/identity/masters/rebulu-concept-initial-v1.png": "e01323025778d0ce15a8a9b94be276e2dd7bb8818e5303c9c41caa559823ad05"
+  },
+  "sourcesUnchangedAfterCapture": true,
+  "views": [
+    {
+      "label": "desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 1050
+      },
+      "devicePixelRatio": 1,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+      "horizontalOverflow": false,
+      "scrollHeight": 1050,
+      "fontFaceReady": true,
+      "images": [
+        {
+          "id": "compact-mark",
+          "source": "../../../../../design/identity/exports/compact-mark.svg",
+          "decoded": true,
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "x": 40,
+          "y": 32,
+          "width": 36,
+          "height": 36,
+          "objectFit": "fill"
+        },
+        {
+          "id": "que-bolas-original",
+          "source": "../../../../../design/identity/masters/que-bolas-concept-master-v1.png",
+          "decoded": true,
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "x": 40,
+          "y": 260.15625,
+          "width": 588,
+          "height": 330.921875,
+          "objectFit": "fill"
+        },
+        {
+          "id": "rebulu-original",
+          "source": "../../../../../design/identity/masters/rebulu-concept-initial-v1.png",
+          "decoded": true,
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "x": 652,
+          "y": 260.15625,
+          "width": 588,
+          "height": 330.921875,
+          "objectFit": "fill"
+        }
+      ],
+      "titles": [
+        {
+          "id": "que-bolas-title",
+          "text": "¡Qué Bolas!",
+          "fontFamily": "Montserrat, Arial, sans-serif",
+          "fontSize": "51.2px",
+          "fontWeight": "900",
+          "x": 75.265625,
+          "y": 309.78125,
+          "width": 246.953125,
+          "height": 110.59375,
+          "withinImage": true,
+          "renderedFonts": [
+            {
+              "familyName": "Montserrat Thin",
+              "postScriptName": "Montserrat-Thin",
+              "isCustomFont": true,
+              "glyphCount": 10
+            }
+          ]
+        },
+        {
+          "id": "rebulu-title",
+          "text": "Rebulú",
+          "fontFamily": "Montserrat, Arial, sans-serif",
+          "fontSize": "51.2px",
+          "fontWeight": "900",
+          "x": 687.265625,
+          "y": 309.78125,
+          "width": 246.953125,
+          "height": 55.296875,
+          "withinImage": true,
+          "renderedFonts": [
+            {
+              "familyName": "Montserrat Thin",
+              "postScriptName": "Montserrat-Thin",
+              "isCustomFont": true,
+              "glyphCount": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "devicePixelRatio": 1,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+      "horizontalOverflow": false,
+      "scrollHeight": 1695,
+      "fontFaceReady": true,
+      "images": [
+        {
+          "id": "compact-mark",
+          "source": "../../../../../design/identity/exports/compact-mark.svg",
+          "decoded": true,
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "x": 20,
+          "y": 25,
+          "width": 36,
+          "height": 36,
+          "objectFit": "fill"
+        },
+        {
+          "id": "que-bolas-original",
+          "source": "../../../../../design/identity/masters/que-bolas-concept-master-v1.png",
+          "decoded": true,
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "x": 20,
+          "y": 366.375,
+          "width": 350,
+          "height": 196.96875,
+          "objectFit": "fill"
+        },
+        {
+          "id": "rebulu-original",
+          "source": "../../../../../design/identity/masters/rebulu-concept-initial-v1.png",
+          "decoded": true,
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "x": 20,
+          "y": 857.84375,
+          "width": 350,
+          "height": 196.96875,
+          "objectFit": "fill"
+        }
+      ],
+      "titles": [
+        {
+          "id": "que-bolas-title",
+          "text": "¡Qué Bolas!",
+          "fontFamily": "Montserrat, Arial, sans-serif",
+          "fontSize": "30.03px",
+          "fontWeight": "900",
+          "x": 41,
+          "y": 395.90625,
+          "width": 147,
+          "height": 64.84375,
+          "withinImage": true,
+          "renderedFonts": [
+            {
+              "familyName": "Montserrat Thin",
+              "postScriptName": "Montserrat-Thin",
+              "isCustomFont": true,
+              "glyphCount": 10
+            }
+          ]
+        },
+        {
+          "id": "rebulu-title",
+          "text": "Rebulú",
+          "fontFamily": "Montserrat, Arial, sans-serif",
+          "fontSize": "30.03px",
+          "fontWeight": "900",
+          "x": 41,
+          "y": 887.375,
+          "width": 147,
+          "height": 32.421875,
+          "withinImage": true,
+          "renderedFonts": [
+            {
+              "familyName": "Montserrat Thin",
+              "postScriptName": "Montserrat-Thin",
+              "isCustomFont": true,
+              "glyphCount": 6
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "localResourcesAndLinks": [
+    {
+      "path": "/design/identity/tokens.css",
+      "status": 200
+    },
+    {
+      "path": "/design/identity/exports/compact-mark.svg",
+      "status": 200
+    },
+    {
+      "path": "/design/identity/masters/que-bolas-concept-master-v1.png",
+      "status": 200
+    },
+    {
+      "path": "/docs/work/spec111/review-113.md",
+      "status": 200
+    },
+    {
+      "path": "/docs/work/spec111/evidence/113/landscape-proof.png",
+      "status": 200
+    },
+    {
+      "path": "/docs/work/spec111/evidence/113/mobile-proof.png",
+      "status": 200
+    },
+    {
+      "path": "/design/identity/masters/rebulu-concept-initial-v1.png",
+      "status": 200
+    },
+    {
+      "path": "/docs/work/spec111/review-114.md",
+      "status": 200
+    },
+    {
+      "path": "/docs/work/spec111/evidence/114/landscape-proof.png",
+      "status": 200
+    },
+    {
+      "path": "/docs/work/spec111/evidence/114/mobile-proof.png",
+      "status": 200
+    },
+    {
+      "path": "/docs/work/spec111/paired-director-assessment.md",
+      "status": 200
+    }
+  ],
+  "loadedResourcePaths": [
+    "/docs/work/spec111/evidence/115/paired-proof.html",
+    "/design/identity/tokens.css",
+    "/design/identity/exports/compact-mark.svg",
+    "/design/identity/masters/que-bolas-concept-master-v1.png",
+    "/design/identity/masters/rebulu-concept-initial-v1.png",
+    "/design/identity/fonts/montserrat.woff2"
+  ],
+  "browserErrors": [],
+  "screenshots": {
+    "desktop-proof.png": {
+      "bytes": 427889,
+      "sha256": "5398b6083da55ccece42dc6519282b0898b39c89782c0195fdc7c4cece91a610"
+    },
+    "mobile-proof.png": {
+      "bytes": 224088,
+      "sha256": "f4696455291d433f4521fbdb0652ede8738641cefbfc9881e892525e17f44c0e"
+    }
+  },
+  "ownerFeedback": {
+    "exactVerdict": "Keep both reference concepts",
+    "status": "original owner concept review complete; both exact originals kept unchanged as reference concepts only",
+    "evidence": "docs/work/spec111/evidence/115/owner-feedback.json"
+  },
+  "pairedConfiguredRoleReview": "complete; actual configured role inspected commit280 prepared snapshots; later status-only recapture is separate; see paired-native-assessment.json",
+  "revisions": {
+    "queBolas": 0,
+    "rebulu": 0
+  },
+  "codeCoverage": "not applicable: static HTML/artifact/documentation only; no executable product behavior or tests asserting prose",
+  "acceptanceLimits": [
+    "local browser emulation only",
+    "not physical-device, touch, gameplay or performance acceptance",
+    "owner kept exact reference concepts only; no runtime/export art approval, availability or release"
+  ],
+  "preparedSnapshot": {
+    "workerCommit": "280490fbe12cd3a078ce30bdcbb15b238766312e",
+    "validationPath": "docs/work/spec111/evidence/115/validation.json",
+    "proofHtmlSha256": "21fe68c514a762dd7e11117f66baf60a7a07e39905f663190876c6efffb326f1",
+    "screenshots": {
+      "desktop-proof.png": {
+        "bytes": 426796,
+        "sha256": "0a596b54628a84cf26d5a8fd963cf1ff50cdc842bd4ba71018bec1f395cc2a31"
+      },
+      "mobile-proof.png": {
+        "bytes": 222895,
+        "sha256": "03bb0ad7afa7ec3d76d8d2ab18b827a18b30f2ada106d70f899bcc5e381b2c89"
+      }
+    },
+    "nativeDirectorViewedThisSnapshot": true,
+    "historicalState": "Owner-kept exact references; paired native assessment and final technical review were still pending at preparation."
+  },
+  "statusOnlyRecapture": {
+    "change": "Only stale footer native-review status and local assessment link; no art, title placement, palette or layout change",
+    "nativeDirectorViewedLaterBytes": false,
+    "unchangedViewFactsComparedWithPreparedSnapshot": true,
+    "newAssessmentLinkChecked": true
+  },
+  "pairedNativeEvidence": {
+    "path": "docs/work/spec111/evidence/115/paired-native-assessment.json",
+    "sha256": "07b12ab312cd85533b86a84d60a8de02dfc924421c543fd960126d712522f78b",
+    "viewedWorkerCommit": "280490fbe12cd3a078ce30bdcbb15b238766312e",
+    "rawRoleSkillEightViewedArtifactHashesVerified": true,
+    "actualRoleSpawnSourceParentJoinEffortSkillReadsAndEightImageViewsVerified": true,
+    "completedUsefulFinalVerified": "Observed final agrees after only portable source-link normalization",
+    "nativeConfiguredAndStartedEffort": "max",
+    "modelPreserved": "gpt-6.1-sol"
+  },
+  "directChecks": {
+    "checkedAfterMerge": "c557dee04e89754aa71eddabea6ecfa6a2a922ad",
+    "preservedIntegrationTip": "a15b9ebc7524a28fc04d1251c4811a6ac5aba9db",
+    "localMarkdownLinks": 133,
+    "localHtmlReferences": 13,
+    "htmlScripts": 0,
+    "storyMapping": {
+      "count": 74,
+      "unique": true,
+      "exactPrimaryOwnersMatchManifest": true,
+      "byPrimaryIssue": {
+        "112": 39,
+        "113": 14,
+        "114": 5,
+        "115": 16
+      }
+    },
+    "canonicalFilesByteIdenticalToIntegration": {
+      "AGENTS.md": "2287b3fbaec29f16dbb5d438d2506ff86980651da3d43b9e6fce462703af5dbc",
+      ".codex/agents/juegamuchachon-art-director.toml": "a787fefc2709284c91ed27f91860e9b5d731c7371b6783f233454ea2e8b9223e",
+      ".agents/skills/juegamuchachon-identity/SKILL.md": "1688429d7c56d696b91da93e0f3833abc92370f382fc3c17e818b636a61a0bf3",
+      "design/identity/tokens.css": "4cd113b816c6ee26e80411cf7a343938e768b05db6907080bfd8b1fd19cc7c33",
+      "design/identity/fonts/montserrat.woff2": "5992fdacdd745edc93d48a89bdeb5de0e68100fc85f5b0da73563e0dbcf5c87d",
+      "design/identity/exports/compact-mark.svg": "080952fce6865b34b7658826527e6213f25866ad3a0f8e141bd08973d773debf",
+      "design/identity/masters/que-bolas-concept-master-v1.png": "9a78e44bce521438591812ad846f527b29c09f38557cb9f051d4edd97a6edb3c",
+      "design/identity/masters/rebulu-concept-initial-v1.png": "e01323025778d0ce15a8a9b94be276e2dd7bb8818e5303c9c41caa559823ad05"
+    },
+    "fontVariationAxes": [
+      {
+        "tag": "wght",
+        "min": 100.0,
+        "default": 100.0,
+        "max": 900.0
+      }
+    ],
+    "sourceTitleContrast": [
+      {
+        "viewport": "desktop",
+        "title": "que-bolas-title",
+        "method": "Conservative complete title bounding-box region against unchanged original source pixels, not only glyph pixels",
+        "sourcePixelBox": [
+          100,
+          141,
+          803,
+          456
+        ],
+        "minimumContrast": 17.152
+      },
+      {
+        "viewport": "desktop",
+        "title": "rebulu-title",
+        "method": "Conservative complete title bounding-box region against unchanged original source pixels, not only glyph pixels",
+        "sourcePixelBox": [
+          100,
+          141,
+          803,
+          299
+        ],
+        "minimumContrast": 17.784
+      },
+      {
+        "viewport": "mobile",
+        "title": "que-bolas-title",
+        "method": "Conservative complete title bounding-box region against unchanged original source pixels, not only glyph pixels",
+        "sourcePixelBox": [
+          100,
+          141,
+          803,
+          451
+        ],
+        "minimumContrast": 17.152
+      },
+      {
+        "viewport": "mobile",
+        "title": "rebulu-title",
+        "method": "Conservative complete title bounding-box region against unchanged original source pixels, not only glyph pixels",
+        "sourcePixelBox": [
+          100,
+          141,
+          803,
+          296
+        ],
+        "minimumContrast": 17.784
+      }
+    ],
+    "pngScreenshotsDecodedAndHashesMatch": true,
+    "textFilesUtf8LfFinalNewline": 10,
+    "scopedCredentialPatternMatches": 0,
+    "scopeFiles": [
+      "design/identity/PROVENANCE.md",
+      "design/identity/assets.json",
+      "docs/work/spec111/evidence/115/desktop-proof.png",
+      "docs/work/spec111/evidence/115/mobile-proof.png",
+      "docs/work/spec111/evidence/115/owner-feedback.json",
+      "docs/work/spec111/evidence/115/paired-native-assessment.json",
+      "docs/work/spec111/evidence/115/paired-proof.html",
+      "docs/work/spec111/evidence/115/validation.json",
+      "docs/work/spec111/issue-115.md",
+      "docs/work/spec111/paired-director-assessment.md",
+      "docs/work/spec111/review-115.md",
+      "docs/work/spec111/story-evidence-115.md"
+    ],
+    "inventoryRecords": 47,
+    "inventoryPathsBytesHashesAndLocalSourcesVerified": true,
+    "preservedHistoricalRemoteSourcePointers": 3,
+    "original45RecordsUnchangedFromIntegrationAndImmutableBaseline": true,
+    "onlyTwoConceptStatusFieldsChanged": true,
+    "historicalProvenancePreservedAsExactPrefix": true,
+    "ownerVerdictMatchesExactOriginals": true,
+    "sharedExecutionRecordUnchanged": true,
+    "gitDiffCheck": "pass",
+    "captureHelperSha256": "8e8535a91052c167a1c2cd0b17f236668721e5c36c6240ec0f55daff3aba4dac",
+    "captureProcessesClosed": "Owned Playwright browser closed and exact Python child SIGTERM/exit awaited in finally; capture command exited0",
+    "preparationDiagnosticCorrection": "First capture rejected internal family Montserrat Thin; existing wght100–900 axis/custom local font confirmed; matching internal Montserrat family prefix corrected the verifier, then capture passed. Not a behavior RED.",
+    "reviewDiagnosticCorrections": "Native subAgentActivity event shape inspected; historical HTTPS source pointers distinguished from local source paths. Setup-only corrections, no behavior RED."
+  }
+}

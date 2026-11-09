@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuevas propuestas · Revisión de arte QA1</title>
+  <link rel="stylesheet" href="../../../../design/identity/tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--color-canvas); color: var(--color-text); font-family: var(--font-ui); }
+    main { width: min(100% - 48px, 1200px); margin: 32px auto; }
+    header { max-width: 880px; margin-bottom: 28px; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; font-size: 16px; font-weight: 700; }
+    .brand img { width: 36px; height: 36px; }
+    h1 { margin: 0 0 12px; font-size: clamp(28px, 3vw, 40px); line-height: 1.15; font-weight: 900; }
+    h2 { margin: 0 0 8px; font-size: clamp(28px, 3vw, 40px); line-height: 1.15; font-weight: 900; }
+    h3 { margin: 0 0 12px; font-size: 20px; font-weight: 800; }
+    p { margin: 0 0 12px; line-height: 1.5; }
+    .muted, figcaption, footer { color: var(--color-muted); }
+    .status { margin-bottom: 12px; color: var(--color-action); font-weight: 700; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    figure { margin: 0; min-width: 0; }
+    .mapping { color: var(--color-text); font-weight: 700; }
+    .artwork { margin-top: 16px; }
+    .artwork img, .reference-card img { display: block; width: 100%; height: auto; }
+    figcaption { padding-top: 16px; font-size: 15px; line-height: 1.5; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; }
+    a { color: var(--color-text); text-underline-offset: 4px; }
+    a:hover { color: var(--color-action); }
+    a:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
+    .size-proof { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+    .size-proof > h2 { font-size: 28px; }
+    .reference-group { margin-top: 24px; }
+    .reference-sizes { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+    .reference-card { flex: 0 0 auto; max-width: 100%; }
+    .reference-card figcaption { padding-top: 8px; font-size: 14px; }
+    .reference-card[data-width="320"] { width: 320px; }
+    .reference-card[data-width="288"] { width: 288px; }
+    footer { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border); font-size: 14px; }
+    footer p:last-child { margin-bottom: 0; }
+    @media (max-width: 700px) {
+      main { width: calc(100% - 40px); margin: 24px auto; }
+      .brand { margin-bottom: 20px; }
+      .pair { grid-template-columns: 1fr; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><img id="compact-mark" src="../../../../design/identity/exports/compact-mark.svg" alt="" width="36" height="36"><span>Juegamuchachón · Revisión QA1</span></div>
+      <p class="status">Conceptos de referencia · Pendientes de revisión del propietario</p>
+      <h1>Dos juegos con acción y personalidad</h1>
+      <p class="muted">Vista previa existente de ¡Qué Bolas! y nueva propuesta de Rebulú. Los títulos son texto Montserrat editable, fuera de las ilustraciones. Se muestra el encuadre completo; estas propuestas no son pantallas implementadas ni arte aprobado para producción.</p>
+    </header>
+    <div class="pair">
+      <figure id="que-bolas-concept">
+        <h2 class="game-title" id="que-bolas-title">¡Qué Bolas!</h2>
+        <p class="mapping">¡Qué Bolas! → Bubbo Bubbo</p>
+        <p class="muted">Vista previa API anterior reutilizada · Pendiente de revisión</p>
+        <div class="artwork"><img id="que-bolas-current" src="../../../../design/identity/masters/que-bolas-api-reference-v2.png" alt="Una bola cian sale de un lanzador en una terraza y alcanza un grupo del mismo color dentro de un tablero de esferas." width="1536" height="1024"></div>
+        <figcaption>
+          <p>Tablero poblado, disparo y coincidencia de color. El lanzador y el impacto enlazan el primer plano con la ciudad y las montañas del fondo.</p>
+          <p>Los letreros pequeños de las máquinas contienen pseudo-letras. El detalle del fondo y la densidad del tablero requieren atención al reducir la imagen. Esta vista previa no se produjo con la nueva dirección.</p>
+          <div class="links"><a href="../../../../design/identity/masters/que-bolas-api-reference-v2.png">Imagen completa</a><a href="reuse-receipt.md">Origen y límites</a></div>
+        </figcaption>
+      </figure>
+      <figure id="rebulu-concept">
+        <h2 class="game-title" id="rebulu-title">Rebulú</h2>
+        <p class="mapping">Rebulú → Puzzling Potions</p>
+        <p class="muted">Nueva propuesta dirigida antes de generar · Pendiente de revisión</p>
+        <div class="artwork"><img id="rebulu-current" src="../../../../design/identity/masters/rebulu-qa1-concept-v2.png" alt="Diamantes cian, hexágonos cobalto y cuadrados coral llenan un tablero de porcelana; una fila brillante vierte una cascada hacia un recipiente de vidrio." width="1536" height="1024"></div>
+        <figcaption>
+          <p id="rebulu-description">Un taller de porcelana y latón organiza piezas repetidas. Una fila cian se activa y vierte una cascada luminosa hacia un recipiente de vidrio; los huecos oscuros y una pieza descendente sugieren el siguiente movimiento.</p>
+          <p id="rebulu-limits">El borde superior del marco queda cortado. El intercambio depende de estelas y de una pieza coral desplazada; su lectura es menos directa que la combinación y la cascada. Pendiente de revisión independiente y del propietario.</p>
+          <div class="links"><a href="../../../../design/identity/masters/rebulu-qa1-concept-v2.png">Imagen completa</a><a href="production-receipt.md">Dirección, producción y límites</a></div>
+        </figcaption>
+      </figure>
+    </div>
+    <section class="size-proof" aria-labelledby="size-proof-title">
+      <h2 id="size-proof-title">Referencias a 320 y 288 px</h2>
+      <p class="muted">Cada imagen conserva todo su encuadre y su proporción natural. No hay recorte, estiramiento ni una versión de juego integrada.</p>
+      <div class="reference-group">
+        <h3>¡Qué Bolas!</h3>
+        <div class="reference-sizes">
+          <figure class="reference-card" data-width="320"><img id="que-bolas-320" src="../../../../design/identity/masters/que-bolas-api-reference-v2.png" alt="Encuadre completo de ¡Qué Bolas! a 320 píxeles de ancho." width="1536" height="1024"><figcaption>320 px · Encuadre completo</figcaption></figure>
+          <figure class="reference-card" data-width="288"><img id="que-bolas-288" src="../../../../design/identity/masters/que-bolas-api-reference-v2.png" alt="Encuadre completo de ¡Qué Bolas! a 288 píxeles de ancho." width="1536" height="1024"><figcaption>288 px · Encuadre completo</figcaption></figure>
+        </div>
+      </div>
+      <div class="reference-group">
+        <h3>Rebulú</h3>
+        <div class="reference-sizes">
+          <figure class="reference-card" data-width="320"><img id="rebulu-320" src="../../../../design/identity/masters/rebulu-qa1-concept-v2.png" alt="Encuadre completo de Rebulú a 320 píxeles de ancho." width="1536" height="1024"><figcaption>320 px · Encuadre completo</figcaption></figure>
+          <figure class="reference-card" data-width="288"><img id="rebulu-288" src="../../../../design/identity/masters/rebulu-qa1-concept-v2.png" alt="Encuadre completo de Rebulú a 288 píxeles de ancho." width="1536" height="1024"><figcaption>288 px · Encuadre completo</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <p>Estas propuestas requieren su propia revisión y decisión del propietario. No heredan la aprobación de los dos conceptos originales conservados.</p>
+      <p><a href="../evidence/115/paired-proof.html">Comparación histórica de los originales</a> · <a href="../evidence/115/owner-feedback.json">Decisión histórica sobre esos originales</a> · <a href="../qa1-art-direction-checklist.md">Alcance y presupuesto QA1</a></p>
+      <p>Prueba estática local: no acredita disponibilidad jugable, integración, aceptación de dispositivos ni rendimiento. No autoriza publicación, lanzamiento ni despliegue.</p>
+    </footer>
+  </main>
+</body>
+</html>

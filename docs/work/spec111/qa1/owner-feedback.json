@@ -1,0 +1,29 @@
+{
+  "ticket": 111,
+  "amendment": "QA1 artwork budget A",
+  "observedOn": "2026-11-09",
+  "source": "Original owner response in the active conversation immediately after the two exact QA1 PNGs were displayed in-chat, relayed by the coordinating agent to this metadata worker.",
+  "exactOwnerVerdict": "Thats way more better and robust. So i approve this change, thanks.",
+  "approvalOfCurrentResult": true,
+  "ownerConceptReview": "complete: keep both current QA1 images unchanged as reference concepts",
+  "reviewedOutputs": [
+    {
+      "name": "¡Qué Bolas!",
+      "upstreamMapping": "Bubbo Bubbo",
+      "path": "design/identity/masters/que-bolas-api-reference-v2.png",
+      "sha256": "2c05633d2d7d46cd3fb41bd9dd491371e31e39be0c1ddf92d530b15a9af5af04"
+    },
+    {
+      "name": "Rebulú",
+      "upstreamMapping": "Puzzling Potions",
+      "path": "design/identity/masters/rebulu-qa1-concept-v2.png",
+      "sha256": "dac00af09769a1e7c2fdb012352e4d175d7e870b409413dbdc17cdda301ac664"
+    }
+  ],
+  "revisionRequested": false,
+  "furtherRevisionsAuthorized": false,
+  "furtherGenerationsAuthorized": false,
+  "approvalUpdate": "Metadata only: zero image generations, edits, variants, runtime exports or proof recaptures.",
+  "approvalScope": "Both exact current QA1 images are retained as reference concepts only, with conceptOnly:true and productionUse:false. This does not grant runtime/export artwork approval, application/catalog/game integration, playable availability, release, deployment, physical-device/performance acceptance or blanket approval of other assets.",
+  "historicalEvidence": "Earlier producer, generation, browser and independent-review receipts retain their historical states. The original two concepts and their separate #115 owner approvals remain unchanged."
+}

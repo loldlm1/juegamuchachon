@@ -1,6 +1,14 @@
 ## Agent skills
 
-For relevant web sections and game presentation, use the discoverable repository [Juegamuchachón identity skill](.agents/skills/juegamuchachon-identity/SKILL.md). It routes to canonical identity sources, per-asset approvals and portable local review guidance.
+For relevant web sections, frontend work and game presentation, use the discoverable repository [Juegamuchachón identity skill](.agents/skills/juegamuchachon-identity/SKILL.md). Project-owned guidance is the creative authority for direct work and delegated work. Pass this rule and the relevant canonical sources to visual implementation/review workers.
+
+Invoke the one project-local [Juegamuchachón art director](.codex/agents/juegamuchachon-art-director.toml) for new visual directions, substantial artwork or interface changes, coherent asset families, and unresolved visual critique. Before generation, the director completes the distinctive concept, inspected-reference decisions and exact production prompt; production workers preserve that direction and return material changes for the director's decision. It also owns focused revision decisions and an implementation handoff; implementation workers own code and technical verification. A later critique alone does not establish director-led production. Small changes that simply reuse approved treatment can use the identity skill directly. Backend-only and unrelated tasks need no art-director pass or visual ceremony.
+
+For authorized raster generation/editing, use the latest officially supported detailed-work Images API model first through the installed imagegen skill's API/CLI path, with the bounded native fallback described in the skill's [API production reference](.agents/skills/juegamuchachon-identity/references/image-api-production.md). This is the owner's explicit route selection; preserve the selected task's generation budget, private subprocess-only credentials and actual exposed settings. Rendering quality and director reasoning are separate controls.
+
+Do not invoke any ECC frontend/design skill in this repository, including through delegation. This covers ECC guidance for frontend implementation, visual design, styling, decorative motion and frontend-specific accessibility, such as `frontend-design-direction`, `frontend-patterns`, `frontend-a11y`, `design-system`, `make-interfaces-feel-better`, `inherit-legacy-style`, framework frontend patterns and motion skills. Other skills remain available: ECC testing, security, backend and other non-excluded engineering support still apply when relevant. Preserve functional and accessibility requirements through project standards, actual checks and non-excluded technical support, including accessible controls, contrast, focus and reduced motion. This is an active local routing rule; historical records of earlier skill use remain evidence of their original work.
+
+The orchestrator selects art-director reasoning at launch: `xhigh` normally; `max` for difficult identity decisions, competing directions or unresolved visual problems. Preserve the current model. The role deliberately pins neither model nor reasoning effort, so a fixed role setting cannot override the caller. The director may identify an escalation need; the orchestrator applies it through a supported subsequent launch, without promising a mid-run switch. Discover the current client's named-role and effort controls and retain actual launch evidence; a copied prompt or parsed configuration alone does not prove that the configured role ran. Missing runtime evidence remains pending. Reasoning effort is separate from image-generator settings and proves no image-quality result.
 
 ### Issue tracker
 
@@ -22,7 +30,7 @@ The handwritten Culebreo Canvas client is deprecated and frozen as a compatibili
 
 ### Execution records
 
-Keep one committed execution record per specification in `docs/work/spec-<number>.md`, with ticket evidence linked from that record. Reconcile its scope, original review baseline, Git/PR state and validation before resuming work. Backend alignment execution: `docs/work/spec-97.md`. Design 0.2.0 execution: `docs/work/spec-83.md`. Prior visual identity execution: `docs/work/spec-64.md`. Prior snake primitive execution: `docs/work/spec-46.md`. Prior QA improvement execution: `docs/work/spec-27.md`.
+Keep one committed execution record per specification in `docs/work/spec-<number>.md`, with ticket evidence linked from that record. Reconcile its scope, original review baseline, Git/PR state and validation before resuming work. Project art-director execution: `docs/work/spec-111.md`. Backend alignment execution: `docs/work/spec-97.md`. Design 0.2.0 execution: `docs/work/spec-83.md`. Prior visual identity execution: `docs/work/spec-64.md`. Prior snake primitive execution: `docs/work/spec-46.md`. Prior QA improvement execution: `docs/work/spec-27.md`.
 
 ### Local verification
 

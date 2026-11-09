@@ -1,0 +1,73 @@
+{
+  "ticket": 113,
+  "publicName": "¡Qué Bolas!",
+  "upstreamMapping": "Bubbo Bubbo",
+  "status": "initial-concept-pending-owner-review-and-independent-review",
+  "method": "original raster generation via built-in image_gen__imagegen",
+  "calls": 1,
+  "successfulCalls": 1,
+  "revisions": 0,
+  "startedUtc": "2026-11-08T22:23:29.068Z",
+  "finishedUtc": "2026-11-08T22:23:46.002Z",
+  "observedElapsedSeconds": 16.934,
+  "arguments": {
+    "promptFile": "docs/work/spec111/evidence/113/prompt.txt",
+    "promptSha256": "9f46b037e6e0c6c5631ffe61d0fdc7baf9f01f3ea91c09815de36a14102f410d",
+    "transparent_background": false,
+    "referenced_image_paths": "omitted",
+    "num_last_images_to_include": "omitted",
+    "promptFileSha256": "e3627d4a0d8ad3fa01d3dcbaff0211b742f4fd54d4404c736cbd9f40c2551f45",
+    "promptSerialization": "Exact tool prompt is promptFile content without its terminal LF; file keeps conventional final LF."
+  },
+  "attachedImages": [],
+  "editTargets": [],
+  "visuallyConsultedReferences": [
+    {
+      "path": "design/identity/references/platform-board.png",
+      "role": "platform identity/context only",
+      "inspection": "view_image before generation",
+      "attached": false,
+      "sha256": "226474c4ce7291f54658f4ef3e077f8aa53d31f6b3451e4be69a0996bc863e75"
+    },
+    {
+      "path": "design/identity/masters/culebreo-cover-master-v1.png",
+      "role": "right-side focal hierarchy, navy negative space and dimensional finish",
+      "inspection": "view_image before generation",
+      "attached": false,
+      "sha256": "35ae94977cdcc557cf9fc52f9bd2c69a5371973f92799d2c540259eb22f85dd4"
+    },
+    {
+      "path": "design/identity/masters/pinta-la-zona-cover-master-v2.png",
+      "role": "controlled contact light/shadow and readable mass",
+      "inspection": "view_image before generation",
+      "attached": false,
+      "sha256": "dd50ebd192ebfc5aa782adbda225d204d2c938f1a7bbbe17141d10101fec530b"
+    }
+  ],
+  "processReference": "Identity skill creative-production adaptation read; infographic not visually consulted or attached and not a style target.",
+  "nativeDirection": "docs/work/spec111/concept-direction.md; bounded combined native call provided preliminary direction, not a completed end-to-end review; #112 accepted native role proof is separate.",
+  "nativeOutputRelativeToCodexHome": "generated_images/01a1bd40-465c-75a1-a564-8250acc2706c/exec-9ba76611-c592-43b3-87e2-df3c6167833c.png",
+  "repositoryCopy": {
+    "artifact": "design/identity/masters/que-bolas-concept-master-v1.png",
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "mode": "RGB",
+    "bytes": 1450875,
+    "sha256": "9a78e44bce521438591812ad846f527b29c09f38557cb9f051d4edd97a6edb3c",
+    "alpha": "opaque RGB; no alpha channel",
+    "byteIdenticalToNative": true
+  },
+  "retention": "Native original preserved; repository master is byte-identical. No manual image edit, resize, repaint, filter, regeneration or variant.",
+  "toolDisclosure": "No generator model, quality level, price, cost, quota, license or per-call receipt was exposed; none is inferred from agent reasoning.",
+  "fallbacks": "No CLI/API fallback, key, paid-service request, model installation or dependency added.",
+  "proof": {
+    "method": "Existing ephemeral Playwright helper embeds original bytes and canonical token/font bytes; CSS scales/crops only; original unchanged. Exact token/font bytes match this worker checkout.",
+    "helperSha256": "546f5b23d48b17fdc54236b4314ae2520dbb35413874d037c4b2d271ca643ad1",
+    "browser": "Chromium 156.0.8078.4",
+    "playwright": "1.64.1",
+    "headless": true,
+    "physicalDeviceAcceptance": false,
+    "sizeFacts": "docs/work/spec111/evidence/113/size-proof.json"
+  }
+}

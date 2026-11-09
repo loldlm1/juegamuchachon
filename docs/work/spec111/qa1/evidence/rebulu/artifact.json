@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "path": "design/identity/masters/rebulu-qa1-concept-v2.png",
+  "generationEvidence": "generation.json",
+  "directionEvidence": "direction.json",
+  "format": "PNG",
+  "width": 1536,
+  "height": 1024,
+  "mode": "RGB",
+  "alpha": "opaque RGB; no alpha channel",
+  "aspectRatio": "3:2",
+  "bytes": 2753910,
+  "sha256": "dac00af09769a1e7c2fdb012352e4d175d7e870b409413dbdc17cdda301ac664",
+  "sourceSha256": "dac00af09769a1e7c2fdb012352e4d175d7e870b409413dbdc17cdda301ac664",
+  "source": "Original helper-decoded API output written directly to the additive master; no image processing, resize, recompression, crop, edit or runtime export.",
+  "ownerReferenceApproval": "pending",
+  "productionUse": false,
+  "manualApiGenerationInvocations": 1,
+  "nativeFallbackInvocations": 0
+}

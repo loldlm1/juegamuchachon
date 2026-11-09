@@ -1,0 +1,30 @@
+{
+  "ticket": 115,
+  "observedOn": "2026-11-08",
+  "source": "Original owner answer to the asynchronous paired review of the two exact originals, relayed by the coordinating agent to this preparation worker in the active conversation.",
+  "exactOwnerVerdict": "Keep both reference concepts",
+  "ownerConceptReview": "complete: keep both unchanged as reference concepts",
+  "reviewedOutputs": [
+    {
+      "name": "¡Qué Bolas!",
+      "upstreamMapping": "Bubbo Bubbo",
+      "path": "design/identity/masters/que-bolas-concept-master-v1.png",
+      "sha256": "9a78e44bce521438591812ad846f527b29c09f38557cb9f051d4edd97a6edb3c"
+    },
+    {
+      "name": "Rebulú",
+      "upstreamMapping": "Puzzling Potions",
+      "path": "design/identity/masters/rebulu-concept-initial-v1.png",
+      "sha256": "e01323025778d0ce15a8a9b94be276e2dd7bb8818e5303c9c41caa559823ad05"
+    }
+  ],
+  "revisionRequested": false,
+  "focusedRevisionsUsed": {
+    "queBolas": 0,
+    "rebulu": 0
+  },
+  "approvalScope": "Both exact originals retained as reference concepts only. This does not grant runtime/export artwork approval, application/catalog/game integration, playable availability, release, deployment or blanket approval of other assets.",
+  "pairedConfiguredRoleAssessment": "complete: actual configured native role at max inspected both originals and all six prepared proofs; see ../../paired-director-assessment.md",
+  "ticketCompletion": "ticket-scoped technical acceptance passed; see ../../review-115.md; whole-spec combined review and target acceptance remain separate",
+  "historicalPreparationState": "At worker commit280490fbe12cd3a078ce30bdcbb15b238766312e, the owner-kept verdict was already complete and paired native assessment/final technical acceptance were still pending."
+}

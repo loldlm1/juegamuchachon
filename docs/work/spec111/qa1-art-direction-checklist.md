@@ -1,0 +1,43 @@
+# QA1 approved amendment — stronger art direction and API-first generation
+
+Status: **budget A implemented, reviewed, verified, published and owner accepted; squash merge authorized**.
+
+Approval source: the owner answered “Yes, lets do it because the current images are still the same” to the proposed checklist and recommended trial in the active conversation on 2026-11-09. This authorizes the guidance changes, reuse of the richer ¡Qué Bolas! preview and one new Rebulú job (one API invocation, at most one native fallback after failure); it does not authorize a fresh ¡Qué Bolas! generation or whole-design implementation. Continue on [PR116](https://github.com/loldlm1/juegamuchachon/pull/116) and specification111; no new spec/tickets. Before this proposal, reviewed integration HEAD is `8ddbdc3ab48a9e60ae7055b5d98fafc99e9cc5e9`. The immutable original review baseline remains `28784a19ae3674bd3dc4279b87941b34ac2dc2f6`.
+
+The owner requests the recommended artwork-agent improvements, the latest image-generation API as the required first route, native generation if that route fails, and inclusion in the same PR as human-review improvements. This approved checklist preserves that direction and makes the scope/budget concrete. Implementation and QA1 reference acceptance are complete on the same PR.
+
+## Approved changes
+
+- [x] Update the configured art director, identity skill and creative-production reference so the actual director completes the visual concept, inspected-reference decisions and exact production prompt **before** generation. Implementers preserve that direction; completed retrospective critique alone is not evidence of a director-led production cycle. Keep caller-selected xhigh/max reasoning and actual named-role evidence.
+- [x] Strengthen creative review: assess game specificity, recognizable action, originality, emotional appeal, composition, depth/material/light and usefulness at final sizes. Treat interchangeable glossy objects or generic template composition as reasons to revise a direction. Remove blanket prohibitions on depicted boards, launchers, scenery or characters and fixed empty-space percentages; select these by purpose while keeping concept labels honest. Richness is purposeful rather than a mandatory object count. Preserve approved marks, palette roles, Montserrat, accessibility and the local ECC frontend/design exclusion.
+- [x] Make the latest officially supported detailed-work Images API model the first route, currently `gpt-image-2.6-sunburst`. Verify the actual available model/helper controls when executing and record the exact request. Keep rendering quality high for this trial, independently of director reasoning; document the current helper's control limits and private subprocess-only credential loading. Do not change Codex login, application dependencies or upstream system helpers.
+- [x] Authorize **at most one native fallback per selected image job** after a technical/access failure of its API generation. Record the failure, any unknown server completion/billing, the fallback route and exposed settings; never claim an unexposed native model. No blind paid API retry, extra variants or silent downgrade. A content/safety refusal requires a compliant correction rather than switching routes to bypass the refusal. Reconcile ambiguous outcomes as far as tooling permits and retain uncertainty; fallback stays within the selected attempt budget.
+- [x] Apply the selected artwork budget below. Preserve both owner-kept original PNGs, their exact historical approvals and existing evidence. New output/evidence is additive and pending owner review, with no production/runtime approval inherited. Exact prompts, real source/route facts and provenance remain in the canonical conventions; no private key or account/log state enters Git.
+- [x] Inspect selected actual images at full size and representative 320/288px card/mobile presentation. Review the pair for coherent platform identity and distinct games, including firing/matching action for ¡Qué Bolas! and a readable repeated-piece/cascade idea for Rebulú. Flag pseudo-lettering and distracting/incorrect details explicitly; technical validity alone is not a creative pass. Retain proportional independent review, owner-facing comparison and focused configuration/link/provenance/privacy checks. Review fallback decision cases without deliberately spending an API request on a forced failure; distinguish reviewed routing from an actually exercised live fallback.
+- [x] Update the same PR and execution record with the amendment's approved scope, actual evidence, remaining limits and next owner review. Keep initial technical reviews as historical evidence; review the amendment against this checklist and the original baseline before returning it for QA.
+
+## Artwork budget — A selected
+
+**A — APPROVED:** Reuse the existing richer ¡Qué Bolas! API preview as comparison evidence, then produce **one new Rebulú concept** through the amended director-led flow. Maximum new manual generation invocations: one API invocation plus one native fallback only if needed. No new ¡Qué Bolas! generation/edit. Its existing preview is 1536×1024 (3:2), contains small cabinet pseudo-lettering and initially lacked card/crop checks; inspect and disclose those limits rather than silently promoting it or claiming it was produced under the amended guidance. Existing preview copies and proofs do not count as new generations.
+
+**B — Not selected, fresh pair:** Produce one fresh improved concept for each game through the amended flow. Maximum new manual invocations: one API invocation per game plus at most one native fallback per failed job (two API invocations; up to two fallback invocations). Preserve all earlier originals. No unsolicited alternatives or follow-up revisions.
+
+**C — Not selected, guidance only:** Update agent/skill/routing and review existing artifacts; no new generation or edit. Record that fresh production under the amended flow remains unexercised.
+
+These budgets govern manual invocations and saved outputs; exposed SDK/internal retries and uncertain API completion are recorded honestly. No further visual revision is included before the owner reviews the amended result.
+
+## Boundary retained
+
+This amendment prepares the more robust workflow for the existing [larger standalone design/artwork upgrade](../spec97/next-discussions.md). That upgrade still follows priority1 PixiJS adaptations and precedes platform integration; it is not performed in this PR. No application/gameplay code, catalogue availability, runtime export, release, deployment or final main merge is included. Existing global API setup changes remain outside this project PR; project policy will document the portable capability requirements and this explicitly selected fallback.
+
+The installed global `workflow/qa.md` approval gate is satisfied by the owner response recorded above. Original routine scoped Git/PR authorization continues; final main merge, release and deployment remain separate.
+
+## Implementation evidence
+
+The [foundation review](qa1/foundation-review.md), [production receipt](qa1/production-receipt.md), [independent artifact integration](qa1/artifact-integration-review.md), [direct checks](qa1/production-validation.json) and [actual browser checks](qa1/browser-validation.json) cover the completed changes. The new [paired proof](qa1/paired-proof.html), [desktop](qa1/desktop-proof.png) and [mobile](qa1/mobile-proof.png) show the current pair first. One new Rebulú API invocation succeeded; zero new ¡Qué Bolas! generation/edit invocations and zero fallback/revision invocations. Card/mobile inspection is complete. Both current references are now owner accepted as reference concepts; original exact approvals remain preserved.
+
+[Focused Standards/Spec review](qa1/combined-review.md): zero findings per axis. [Final local verification](qa1/final-verification.md) passed; same-PR publication/readback passed at `42a9beab997f382a7bfd06e0ebb357fc4c88f21e` (OPEN/non-draft, CLEAN, no listed checks). The current pair is shown first; fresh owner reference review passed with the exact verdict in [owner feedback](qa1/owner-feedback.json).
+
+## Owner acceptance and final merge authorization
+
+After both full-size QA1 PNGs were shown in chat, the owner said “Thats way more better and robust. So i approve this change, thanks.” The separate instruction “You can also squash-merge the PR and sync the story please” authorizes the final squash merge into `main` and tracker/local synchronization. Reference acceptance retains `productionUse:false`; no release/deployment is authorized.

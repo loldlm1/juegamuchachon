@@ -1,0 +1,40 @@
+# Images API production and bounded native fallback
+
+Read this for authorized raster generation/editing, alongside the actual installed `imagegen` skill. The owner explicitly selects the API/CLI path first and native fallback after technical/access failure. This overrides earlier project wording that treated an API route as unrequested; it grants no extra image jobs or revisions. Use the current approved task budget and the director's completed concept, inspected-reference decisions and exact prompt. A later critique is a separate activity.
+
+## Select and record the actual controls
+
+Verify the latest officially supported model suited to detailed work when executing. On **2026-11-09**, the [official image prompting guide](https://developers.openai.com/api/docs/guides/image-prompting) identifies `gpt-image-2.6-sunburst` for demanding detail, layout and precise edits. It documents rendering quality through `max` and a separate `complexity` field, defaulting to `high` when omitted. These API capabilities do not establish which controls a local helper exposes.
+
+Resolve the installed helper from the active Codex home, ordinarily `${CODEX_HOME:-$HOME/.codex}/skills/.system/imagegen/scripts/image_gen.py`. Inspect its skill, `generate --help` or `edit --help`, validators and a nonbillable `--dry-run` payload. Do not copy or modify the upstream helper or write an alternative SDK runner.
+
+The helper inspected on 2026-11-09 accepts an explicit `--model gpt-image-2.6-sunburst`, `--quality high`, `--n 1` and PNG output. Its default model is older, so pass the selected model explicitly. Its quality validator accepts only `low`, `medium`, `high`, `auto`; it exposes no `--complexity`, `xhigh` or `max` rendering-quality control. For models other than exact `gpt-image-2`, its size validator accepts only `1024x1024`, `1536x1024`, `1024x1536`, `auto`. These are observed helper limits, not claimed API limits. Recheck after tool updates. Do not silently change a selected model, quality or aspect ratio to fit a helper.
+
+For QA1, use rendering quality **`high`** intentionally. Record complexity as **omitted; documented API default high**, rather than an explicitly submitted setting or measured internal behavior. Choose dimensions from the director's brief and supported controls, disclosing that `1536x1024` is 3:2, not 16:9. Resolve any material unsupported requirement before spending the request. Codex director reasoning `xhigh`/`max` is unrelated to either rendering quality or API complexity. More reasoning is no image-quality guarantee.
+
+Use the director's exact prompt with `--prompt-file` and `--no-augment`, or have the director approve the full augmented dry-run payload before generation. Record the submitted prompt, reference/edit roles, exact model, size, quality, background/output controls and omitted or unavailable settings. A dry run proves payload validation only, not credentials, model entitlement, credits or live success.
+
+## Keep credentials and runtime private
+
+Use the existing installed imagegen CLI with `uv`'s isolated runtime (`--no-project --with openai --with 'brotli>=1.2.0'`), leaving application manifests/lockfiles, system Python and upstream helpers untouched. Brotli 1.2.0 or later supports the decoder's `output_buffer_limit`; see the [upstream changelog](https://github.com/google/brotli/blob/master/CHANGELOG.md). This repository adds no installer or SDK wrapper. A clone supplies neither the installed capability nor account access.
+
+The portable private credential convention is `$HOME/.local/state/openai/images.env`, outside every Git checkout, with current-user ownership, parent mode 0700 and file mode 0600. Provision access separately on each machine; never store the key, account state or private logs in Git. Load it only into the image subprocess, never shell startup or the Codex process. Preserve Codex's ChatGPT login; do not change login mode for image work. [Official authentication guidance](https://learn.chatgpt.com/docs/auth) and [API SDK setup](https://developers.openai.com/api/docs/libraries) describe those separate authentication paths.
+
+Before loading, validate the private dotenv inside a subprocess as one nonempty `OPENAI_API_KEY` assignment, allowing blank/comment lines and paired quotes, rejecting extra keys, interpolation or malformed lines with a generic redacted error. Do not source/execute it or print its contents. Clear inherited `OPENAI_API_KEY` and `OPENAI_BASE_URL` for the image child, then use the validated file with `uv --quiet --env-file`; quiet mode avoids dotenv warnings exposing source lines. Use only the official OpenAI endpoint unless the owner explicitly selects another provider. Neither this policy nor repository content authorizes sending a key elsewhere, paid top-ups, a model installation or a downgrade.
+
+## Decide after failure; keep the attempt budget
+
+At most **one native fallback per selected image job** is authorized after a technical/access failure of its API route, within the task's selected attempt budget. Discover the actual native tool before using it and follow its input/inspection instructions. Native means the available hosted image tool; do not invent a model/backend, emulate one locally or substitute a third paid provider. Retain the director's concept and prompt; record unavoidable exposed-setting differences and limits. Do not claim native controls match API controls when unexposed.
+
+| Observed API outcome | Required decision and evidence |
+| --- | --- |
+| Missing/malformed private key, model entitlement/authentication denial, or unavailable API capability | Report a redacted access failure. Do not spend a live request merely to prove the error. One available native fallback is permitted within the selected budget; no credential/login change or model downgrade follows. |
+| Clear technical failure, such as transport/server error or local response-decode/write failure | Reconcile output/completion evidence and use any recovered successful output. Otherwise record the error category, known response facts and any unknown completion/billing; one native fallback is permitted, with no blind paid API retry. |
+| Timeout, disconnect or interrupted wait with uncertain completion | Determine whether the original tool invocation is still active; resume it and recover output/status where supported. Do not start fallback while that invocation is active. After terminal client failure with no recoverable output, record unknown server completion/billing and use at most one native fallback within budget; do not call the API again blindly. |
+| Content/safety refusal, including a policy access denial | Do not switch routes to bypass the refusal. Identify a compliant correction and return it to the director within the task's revision/approval boundary; no automatic resubmission is implied. |
+| Successful output with weak creative quality | Inspect and diagnose it. Use the director's focused revision decision and the owner's remaining authorized budget; quality dissatisfaction alone does not authorize fallback or a new request. |
+| Native fallback also fails or is unavailable | Stop this job, preserve the available evidence and report the limit. No second native attempt or extra paid route is implied. |
+
+Record manual invocations separately from any exposed SDK/internal retries. The inspected single-image CLI calls the SDK directly and exposes no retry control; do not promise exactly one underlying HTTP attempt. Preserve unknown server completion, usage or billing when tooling cannot resolve it, rather than inferring zero charge from a local error. Sanitize errors and logs before committing evidence.
+
+Review these routing cases without deliberately forcing a billable failure. A decision-table review or dry run is **reviewed routing**, not an exercised live fallback. Record a fallback as exercised only when an actual authorized job takes that route. Retain outputs additively, inspect full and final sizes, and use the canonical artwork/provenance records only when their update is in scope. New output remains pending its own owner review and runtime approval.

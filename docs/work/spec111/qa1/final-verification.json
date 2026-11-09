@@ -1,0 +1,66 @@
+{
+  "reviewedHead": "9563aefc286b0cc1bc7e3a25b425b4632036d06c",
+  "qaDiffAnchor": "8ddbdc3ab48a9e60ae7055b5d98fafc99e9cc5e9",
+  "immutableOriginalReviewBaseline": "28784a19ae3674bd3dc4279b87941b34ac2dc2f6",
+  "result": "PASS",
+  "changedFiles": 35,
+  "assetsVerified": 49,
+  "priorAssetRecordsExact": 47,
+  "historicalMasterAndEvidenceFilesExact": 38,
+  "jsonDecoded": 11,
+  "markdownLocalLinksChecked": 208,
+  "roleTomlAndNoModelEffortPin": "PASS",
+  "skillQuickValidate": "PASS separate command",
+  "sourceAndExactPromptHashes": "PASS",
+  "manualApiInvocations": 1,
+  "nativeFallbackInvocations": 0,
+  "newQueBolasInvocations": 0,
+  "privacyScan": "PASS scoped public text; no values printed",
+  "scope": "PASS static guidance/config/art/evidence only",
+  "coverage": "N/A static scope; no executable product behavior",
+  "browserEvidence": "Actual producer Chromium156.0.8078.4/Playwright1.64.1 captures; independent merger and root viewed actual files. No repeat capture.",
+  "originalIssueBodiesAndOpenStates": [
+    {
+      "number": 111,
+      "state": "OPEN",
+      "approvedBodyFingerprint": "PASS"
+    },
+    {
+      "number": 112,
+      "state": "OPEN",
+      "approvedBodyFingerprint": "PASS"
+    },
+    {
+      "number": 113,
+      "state": "OPEN",
+      "approvedBodyFingerprint": "PASS"
+    },
+    {
+      "number": 114,
+      "state": "OPEN",
+      "approvedBodyFingerprint": "PASS"
+    },
+    {
+      "number": 115,
+      "state": "OPEN",
+      "approvedBodyFingerprint": "PASS"
+    }
+  ],
+  "independentReview": {
+    "standardsFindings": 0,
+    "specFindings": 0,
+    "reviewedHead": "9563aefc286b0cc1bc7e3a25b425b4632036d06c",
+    "report": "combined-review.md"
+  },
+  "worktreeCleanup": "Only identified clean integrated QA1 guidance/artifact worktrees removed; branches/history and unrelated worktrees retained.",
+  "subsequentCoordinatorMetadataChecks": {
+    "result": "PASS",
+    "files": 6,
+    "localLinks": 63,
+    "jsonAndPrivacy": "PASS",
+    "publicationVerifiedHead": "42a9beab997f382a7bfd06e0ebb357fc4c88f21e",
+    "publicationState": "OPEN/non-draft; CLEAN; no listed status checks",
+    "ownerReview": "pending",
+    "mergeAuthorized": false
+  }
+}

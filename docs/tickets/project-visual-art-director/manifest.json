@@ -1,0 +1,331 @@
+{
+  "repository": "loldlm1/juegamuchachon",
+  "parent_issue": 111,
+  "phase": "Owner accepted QA1; final squash merge and story synchronization explicitly authorized",
+  "publication_authorized": true,
+  "execution_selected": true,
+  "source_specification": "../../specs/project-visual-art-director.md",
+  "source_sha256": "e3b3a6abb66e8c9b5fb227278576eb2fded536aa85128a7c5bb0e80a55fc5a58",
+  "source_user_story_count": 74,
+  "parent_snapshot": {
+    "title": "Create the project art director and refactor the identity workflow",
+    "state": "OPEN",
+    "labels": [
+      "ready-for-agent"
+    ],
+    "body_sha256": "e3b3a6abb66e8c9b5fb227278576eb2fded536aa85128a7c5bb0e80a55fc5a58",
+    "comments": [],
+    "native_subissue_numbers": []
+  },
+  "tickets": [
+    {
+      "key": "T01",
+      "title": "Make the project art-director workflow usable",
+      "source_file": "01-usable-art-direction-workflow.md",
+      "blocked_by": [],
+      "source_user_stories": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        62,
+        64,
+        65,
+        71,
+        72,
+        73
+      ],
+      "source_sha256": "e5a08ff79e51284d396a24921bb295c237a2de39d705d6b737fa7bd48b1840b7",
+      "planned_label": "ready-for-agent",
+      "issue_number": 112,
+      "approved_source_sha256": "e5a08ff79e51284d396a24921bb295c237a2de39d705d6b737fa7bd48b1840b7",
+      "published_body_file": "published-bodies/01-usable-art-direction-workflow.md",
+      "planned_published_body_sha256": "e5a08ff79e51284d396a24921bb295c237a2de39d705d6b737fa7bd48b1840b7",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/112",
+      "published_blocker_numbers": [],
+      "creation_exit_code": 0,
+      "published_body_sha256": "e5a08ff79e51284d396a24921bb295c237a2de39d705d6b737fa7bd48b1840b7",
+      "verified_blocker_numbers": [],
+      "published_blocking_numbers": [
+        113,
+        114
+      ],
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "execution_state": "integrated and accepted; issue closure pending authorized PR merge",
+      "integration_commit": "5b5c8bbe",
+      "review_commit": "2460621ca6e0b2ee09ec321c8975ef54c20b72d4"
+    },
+    {
+      "key": "T02",
+      "title": "Create the initial ¡Qué Bolas! identity concept",
+      "source_file": "02-initial-que-bolas-concept.md",
+      "blocked_by": [
+        "T01"
+      ],
+      "source_user_stories": [
+        34,
+        35,
+        38,
+        39,
+        42,
+        43,
+        44,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "source_sha256": "451a3d266595315d46af49ec5d84b8d81485f051d7eba4bf94e75a1af4e669d1",
+      "planned_label": "ready-for-agent",
+      "issue_number": 113,
+      "approved_source_sha256": "451a3d266595315d46af49ec5d84b8d81485f051d7eba4bf94e75a1af4e669d1",
+      "published_body_file": "published-bodies/02-initial-que-bolas-concept.md",
+      "planned_published_body_sha256": "1408d37a9e2ff72975289604e296a785215722018fcfe8209f32c62aee6ed240",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/113",
+      "published_blocker_numbers": [
+        112
+      ],
+      "creation_exit_code": 0,
+      "published_body_sha256": "1408d37a9e2ff72975289604e296a785215722018fcfe8209f32c62aee6ed240",
+      "verified_blocker_numbers": [
+        112
+      ],
+      "published_blocking_numbers": [
+        115
+      ],
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "execution_state": "integrated and accepted; issue closure pending authorized PR merge",
+      "integration_commit": "cf40cf76ba65abcd35e3253caf39a713b966d0bb",
+      "review_commit": "5eab975c563e7f649d84a1c390d7cbd1e5de4364",
+      "owner_review": "Keep both reference concepts; exact unchanged original; zero revisions; reference-only approval"
+    },
+    {
+      "key": "T03",
+      "title": "Create the initial Rebulú identity concept",
+      "source_file": "03-initial-rebulu-concept.md",
+      "blocked_by": [
+        "T01"
+      ],
+      "source_user_stories": [
+        36,
+        37,
+        41,
+        51,
+        53
+      ],
+      "source_sha256": "3d2475dfa89ad104562e581f863161d55ba79c12e8ca8203034b94f59c330165",
+      "planned_label": "ready-for-agent",
+      "issue_number": 114,
+      "approved_source_sha256": "3d2475dfa89ad104562e581f863161d55ba79c12e8ca8203034b94f59c330165",
+      "published_body_file": "published-bodies/03-initial-rebulu-concept.md",
+      "planned_published_body_sha256": "009c4978fb659cc93b4328f1594b7226002945fc8baa1758f0ca126ef96e68ec",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/114",
+      "published_blocker_numbers": [
+        112
+      ],
+      "creation_exit_code": 0,
+      "published_body_sha256": "009c4978fb659cc93b4328f1594b7226002945fc8baa1758f0ca126ef96e68ec",
+      "verified_blocker_numbers": [
+        112
+      ],
+      "published_blocking_numbers": [
+        115
+      ],
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "execution_state": "integrated and accepted; issue closure pending authorized PR merge",
+      "integration_commit": "5e475d590352954137f2bf98bd427f59c51698ef",
+      "review_commit": "0f4c413abe62bc1fbf9f407cbbd40369cc96c708",
+      "owner_review": "Keep both reference concepts; exact unchanged original; zero revisions; reference-only approval"
+    },
+    {
+      "key": "T04",
+      "title": "Resolve owner feedback and finalize the reference-art handoff",
+      "source_file": "04-owner-feedback-and-final-handoff.md",
+      "blocked_by": [
+        "T02",
+        "T03"
+      ],
+      "source_user_stories": [
+        40,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        52,
+        61,
+        63,
+        66,
+        67,
+        68,
+        69,
+        70,
+        74
+      ],
+      "source_sha256": "a13d24bc8cae8f7953f2be3496263ceba9296c325e43c1cad9771ac19bcfe5b0",
+      "planned_label": "ready-for-agent",
+      "issue_number": 115,
+      "approved_source_sha256": "a13d24bc8cae8f7953f2be3496263ceba9296c325e43c1cad9771ac19bcfe5b0",
+      "published_body_file": "published-bodies/04-owner-feedback-and-final-handoff.md",
+      "planned_published_body_sha256": "670f80d57a802f63e3f4745526b6b7656f5cb993ae34090260cada325cdb10d1",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/115",
+      "published_blocker_numbers": [
+        113,
+        114
+      ],
+      "creation_exit_code": 0,
+      "published_body_sha256": "670f80d57a802f63e3f4745526b6b7656f5cb993ae34090260cada325cdb10d1",
+      "verified_blocker_numbers": [
+        113,
+        114
+      ],
+      "published_blocking_numbers": [],
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "execution_state": "integrated and accepted; issue closure pending authorized PR merge",
+      "integration_commit": "c557dee04e89754aa71eddabea6ecfa6a2a922ad",
+      "review_commit": "376e96deec5303f832d05b1bf4e5b27954e6db26",
+      "evidence": "../../work/spec111/review-115.md"
+    }
+  ],
+  "direct_blocking_edge_count": 4,
+  "initial_frontier": [
+    "T01"
+  ],
+  "approval": {
+    "owner_response": "Looks great!",
+    "source": "Current conversation in response to the four-ticket granularity, blockers and merge/split review",
+    "scope": "Publish exactly these four native subissues of #111 with ready-for-agent and the four approved native blocking edges; no implementation or commits."
+  },
+  "draft_verification": {
+    "ticket_count": 4,
+    "acceptance_criterion_count": 30,
+    "story_count": 74,
+    "single_primary_owner_per_story": true,
+    "direct_blocking_edge_count": 4,
+    "acyclic": true,
+    "template_and_body_hash_checks": "passed",
+    "local_links_and_formatting": "passed",
+    "independent_review": "no material issues",
+    "implementation_or_artwork_executed": false
+  },
+  "publication_verification": "publication-verification.json",
+  "initial_frontier_issue_numbers": [
+    112
+  ],
+  "independent_verification": "passed; separate read-only live audit found no material issues",
+  "execution_record": "../../work/spec-111.md",
+  "execution_authorization": "Owner explicitly invoked mattpocock-skills:implement-spec after ticket approval; installed hybrid routine scoped Git/issue/draft-PR authorization applies, excluding final target merge/release/deployment.",
+  "integration_pr": "https://github.com/loldlm1/juegamuchachon/pull/116",
+  "final_review": "../../work/spec111/combined-review.md",
+  "final_verification": "../../work/spec111/final-verification.md",
+  "readiness_publication": {
+    "state": "OPEN",
+    "is_draft": false,
+    "verified_head": "78e7eca6ad7adc190498ab33110545e72e8753ab",
+    "base": "main",
+    "head": "spec/111-project-art-director",
+    "closing_issue_numbers": [
+      111,
+      112,
+      113,
+      114,
+      115
+    ],
+    "merge_authorized": false
+  },
+  "qa1": {
+    "status": "owner accepted reference concepts; final premerge checks",
+    "checklist": "../../work/spec111/qa1-art-direction-checklist.md",
+    "pr_comment": "https://github.com/loldlm1/juegamuchachon/pull/116#issuecomment-6730359836",
+    "pre_amendment_head": "8ddbdc3ab48a9e60ae7055b5d98fafc99e9cc5e9",
+    "selected_artwork_budget": "A",
+    "implementation_started": true,
+    "new_images_generated": 1,
+    "approval": "Owner: Yes, lets do it because the current images are still the same; active conversation2026-11-09",
+    "foundation_commit": "34e808434792ef4e9e9bb3790ec6391b14131c2f",
+    "foundation_review": "../../work/spec111/qa1/foundation-review.md",
+    "new_que_bolas_generations_or_edits": 0,
+    "manual_api_invocations": 1,
+    "native_fallback_invocations": 0,
+    "creative_revision_invocations": 0,
+    "production_commit": "1080e92afba0c26bd88665d0da0572224f262d3e",
+    "production_integration_commit": "d3106bbe41b99350c8b71389176ee562f8b20157",
+    "artifact_review_commit": "f345ee8d481c6f405503408aca8c27197bd942fa",
+    "artifact_review": "../../work/spec111/qa1/artifact-integration-review.md",
+    "paired_proof": "../../work/spec111/qa1/paired-proof.html",
+    "owner_review": "approved both exact QA1 references after full-size in-chat review; reference-only",
+    "reviewed_head": "9563aefc286b0cc1bc7e3a25b425b4632036d06c",
+    "final_review": "../../work/spec111/qa1/combined-review.md",
+    "final_verification": "../../work/spec111/qa1/final-verification.md",
+    "standards_findings": 0,
+    "spec_findings": 0,
+    "worker_worktrees": "Both identified clean integrated QA1 worktrees removed; branches/history retained.",
+    "readiness_publication": {
+      "state": "OPEN",
+      "is_draft": false,
+      "verified_head": "42a9beab997f382a7bfd06e0ebb357fc4c88f21e",
+      "base": "main",
+      "head": "spec/111-project-art-director",
+      "merge_state": "CLEAN",
+      "listed_status_checks": 0,
+      "current_pair_shown_first": true,
+      "merge_authorized": false
+    },
+    "owner_feedback": "../../work/spec111/qa1/owner-feedback.json",
+    "owner_acceptance": "Thats way more better and robust. So i approve this change, thanks.",
+    "final_merge_authorization": "You can also squash-merge the PR and sync the story please",
+    "squash_merge_authorized": true,
+    "owner_acceptance_commit": "c3631f501bd6642f40137b0eadf069c0cb3330a8",
+    "owner_acceptance_integration": "95f6bbb46335f10c8f29d500ba9609065a5cb0cd",
+    "owner_acceptance_review": "PASS independent review; hashes/approval scope/preservation/links/JSON/whitespace; no findings"
+  }
+}

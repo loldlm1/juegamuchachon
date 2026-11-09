@@ -1,0 +1,115 @@
+{
+  "ticket": 114,
+  "game": "Rebulú",
+  "upstreamMapping": "Puzzling Potions",
+  "status": "initial-concept-pending-independent-and-owner-review",
+  "scope": "One original opaque landscape concept; no runtime assets/exports, UI, game/catalog availability or gameplay change.",
+  "tool": "image_gen__imagegen",
+  "mode": "built-in native generation",
+  "callCount": 1,
+  "retryCount": 0,
+  "revisionCount": 0,
+  "callParameters": {
+    "promptFile": "docs/work/spec111/evidence/114/prompt.txt",
+    "promptFileSha256": "329288cfa7d68f700fe129a7101bb034f10b5501383ab2b86b56e415f1bf0576",
+    "promptParameterSha256": "5e057aa7e731467761a350edd1facc99fee951cae05afdfb14507e568333ba4c",
+    "promptParameterNote": "Exact prompt.txt text with final newline trimmed.",
+    "transparent_background": false,
+    "referenced_image_paths": "omitted",
+    "num_last_images_to_include": "omitted"
+  },
+  "observedStartUtc": "2026-11-08 22:24:07 UTC",
+  "observedEndUtc": "2026-11-08 22:24:23 UTC",
+  "wrapperWallTimeSeconds": 17.2,
+  "timingLimit": "UTC observations have one-second precision; wrapper wall time includes prompt read and tool orchestration, not isolated generator execution.",
+  "nativeOutput": "generated_images/01a1bd40-995f-7c50-bd45-34dca8e65ac7/exec-5b140732-e8dd-40a3-af8d-5b502194f0a4.png",
+  "nativeOutputPathBase": "active CODEX_HOME; exact path returned by native tool; original retained",
+  "selectedCopy": {
+    "path": "design/identity/masters/rebulu-concept-initial-v1.png",
+    "bytes": 1419020,
+    "sha256": "e01323025778d0ce15a8a9b94be276e2dd7bb8818e5303c9c41caa559823ad05",
+    "format": "PNG",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "alpha": "opaque; no alpha channel",
+    "originalByteIdentical": true,
+    "processing": "Byte copy only; no editing, filtering, resizing, recompression or model/CLI fallback."
+  },
+  "references": [
+    {
+      "path": "design/identity/references/platform-board.png",
+      "role": "owner-supplied platform identity reference board; canonical current tokens override board swatches",
+      "visuallyInspectedBeforeGeneration": true,
+      "attachedToGeneration": false,
+      "sha256": "226474c4ce7291f54658f4ef3e077f8aa53d31f6b3451e4be69a0996bc863e75",
+      "bytes": 2201241
+    },
+    {
+      "path": "design/identity/masters/culebreo-cover-master-v1.png",
+      "role": "composition/material and quiet navy title region; no copied snake/arena",
+      "visuallyInspectedBeforeGeneration": true,
+      "attachedToGeneration": false,
+      "sha256": "35ae94977cdcc557cf9fc52f9bd2c69a5371973f92799d2c540259eb22f85dd4",
+      "bytes": 1578997
+    },
+    {
+      "path": "design/identity/masters/pinta-la-zona-cover-master-v2.png",
+      "role": "large planes and material separation; no copied character/face/landscape",
+      "visuallyInspectedBeforeGeneration": true,
+      "attachedToGeneration": false,
+      "sha256": "dd50ebd192ebfc5aa782adbda225d204d2c938f1a7bbbe17141d10101fec530b",
+      "bytes": 1835341
+    },
+    {
+      "path": ".agents/skills/juegamuchachon-identity/references/owner-visual-production.jpg",
+      "role": "workflow/process only; not artwork/style target",
+      "visuallyInspectedBeforeGeneration": true,
+      "attachedToGeneration": false,
+      "sha256": "1fc41b88fd7332e9cec690edbe52846adfd057ace8d1a7056aaa62c9918f2124",
+      "bytes": 260219
+    }
+  ],
+  "editTargets": [],
+  "attachedImages": [],
+  "model": null,
+  "price": null,
+  "quota": null,
+  "toolFactLimit": "The built-in tool did not expose a model identifier, settings/quality guarantee, price, quota or rights/billing receipt. Reasoning effort supplies no image-generation quality evidence.",
+  "productionDirection": "docs/work/spec111/concept-direction.md",
+  "directionLimit": "Configured-role combined preliminary direction exceeded its bound before final handoff; ordinary worker production is not a native configured-role-loaded claim. Paired end-to-end review remains #115.",
+  "sizeProof": {
+    "path": "docs/work/spec111/evidence/114/size-proof.json",
+    "helper": "ephemeral /tmp/jm-spec111-card-proof.mjs; existing Playwright and canonical tokens/font only",
+    "helperSha256": "546f5b23d48b17fdc54236b4314ae2520dbb35413874d037c4b2d271ca643ad1",
+    "method": "Original bytes embedded; CSS display sizing and centered 16:9 cover only. No edited master or generated variants.",
+    "tokensSha256": "4cd113b816c6ee26e80411cf7a343938e768b05db6907080bfd8b1fd19cc7c33",
+    "fontSha256": "5992fdacdd745edc93d48a89bdeb5de0e68100fc85f5b0da73563e0dbcf5c87d",
+    "screenshots": [
+      {
+        "path": "docs/work/spec111/evidence/114/landscape-proof.png",
+        "sha256": "aa18de3370bbd4cb19f8fba473f95be1a1494c0a78d8aec135a7286fbab7a625",
+        "bytes": 478679
+      },
+      {
+        "path": "docs/work/spec111/evidence/114/mobile-proof.png",
+        "sha256": "f6d02d8630b324f86400a65bc1b7a14f1549287894a80482c4e4084f7b3c6ec6",
+        "bytes": 165026
+      }
+    ]
+  },
+  "review": {
+    "actualOriginalInspected": true,
+    "landscapeCardAndMobileProofInspected": true,
+    "independentVisualReview": "pending coordinator review",
+    "ownerReview": "pending #115; no regeneration or revision before owner feedback",
+    "physicalDeviceOrPerformanceAcceptance": false
+  },
+  "rights": "Original generated concept, with no upstream/Figma art input or tracing. Consulted reference rights are not independently established; generation is not legal/trademark clearance.",
+  "tdd": {
+    "provider": "ecc:tdd-workflow replaces delegated Matt TDD",
+    "redGreenRefactor": "not applicable: static illustration and metadata/docs only",
+    "coverage": "not applicable; no executable behavior changed",
+    "checkpointCommits": "none; opt-in only"
+  }
+}

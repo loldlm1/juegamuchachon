@@ -1,0 +1,430 @@
+{
+  "specification": 111,
+  "amendment": "QA1 artwork budget A",
+  "status": "local-paired-proof-captured-pending-independent-and-owner-review",
+  "capturedAt": "2026-11-09T11:51:04.314Z",
+  "environment": {
+    "node": "v24.16.0",
+    "playwright": "1.64.1",
+    "chromium": "156.0.8078.4",
+    "headless": true,
+    "deviceScaleFactor": 1,
+    "locale": "es-VE",
+    "reducedMotion": "reduce",
+    "method": "Owned finite loopback Python static server and existing Playwright Chromium; full-page browser screenshots; unchanged original local masters and canonical tokens/font; no raster edits, exports, crops or external resources."
+  },
+  "sourceSha256": {
+    "docs/work/spec111/qa1/paired-proof.html": "6c42758f4ff186d43605b1eb9d0c7d5e5bf319958f5b474d27b035940c84d7bd",
+    "design/identity/assets.json": "3fcb7344481c70129a2a537c978dd5895be177b34c869573b1ce05332c7b2ba5",
+    "design/identity/PROVENANCE.md": "a07926ddb8e3cf2d132edbbb6f1e9ccd23f22d6c805db9b547eaa3159ad08c15",
+    "design/identity/tokens.css": "4cd113b816c6ee26e80411cf7a343938e768b05db6907080bfd8b1fd19cc7c33",
+    "design/identity/fonts/montserrat.woff2": "5992fdacdd745edc93d48a89bdeb5de0e68100fc85f5b0da73563e0dbcf5c87d",
+    "design/identity/exports/compact-mark.svg": "080952fce6865b34b7658826527e6213f25866ad3a0f8e141bd08973d773debf",
+    "design/identity/masters/que-bolas-api-reference-v2.png": "2c05633d2d7d46cd3fb41bd9dd491371e31e39be0c1ddf92d530b15a9af5af04",
+    "design/identity/masters/rebulu-qa1-concept-v2.png": "dac00af09769a1e7c2fdb012352e4d175d7e870b409413dbdc17cdda301ac664",
+    "docs/work/spec111/qa1/evidence/rebulu/prompt.txt": "78ef568ef15791a8a9657ace9daf2e89490bc84b30aea661dca8a2c1df6598c9",
+    "docs/work/spec111/qa1/evidence/rebulu/brief.md": "da4c36ecbb2f578eb9106d552fb9805de0f591a537e30020594ac91daa165d0f",
+    "docs/work/spec111/qa1/evidence/rebulu/director-launch.json": "00fc4ee32c4a2378693a369f490700ce262fea9152392dba63daa9b94e5c800e",
+    "docs/work/spec111/qa1/evidence/rebulu/direction.json": "053283c4efa3784d748f8de4eb008097517e1649be02ca8d971e3faa4ab1d61f",
+    "docs/work/spec111/qa1/evidence/rebulu/generation.json": "83f9e9e7f1127575a399b49f02339898f2bc08dbb5fd7f75145c12a975ffd383"
+  },
+  "sourcesUnchangedAfterCapture": true,
+  "views": [
+    {
+      "label": "desktop",
+      "viewport": {
+        "width": 1280,
+        "height": 1050
+      },
+      "devicePixelRatio": 1,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+      "horizontalOverflow": false,
+      "scrollHeight": 1938,
+      "fontFaceReady": true,
+      "images": [
+        {
+          "id": "compact-mark",
+          "source": "../../../../design/identity/exports/compact-mark.svg",
+          "decoded": true,
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "x": 40,
+          "y": 32,
+          "width": 36,
+          "height": 36,
+          "objectFit": "fill",
+          "intrinsicAspectPreserved": true,
+          "aspectHeightErrorCssPx": 0,
+          "referenceWidth": null
+        },
+        {
+          "id": "que-bolas-current",
+          "source": "../../../../design/identity/masters/que-bolas-api-reference-v2.png",
+          "decoded": true,
+          "naturalWidth": 1536,
+          "naturalHeight": 1024,
+          "x": 40,
+          "y": 412.3125,
+          "width": 588,
+          "height": 392,
+          "objectFit": "fill",
+          "intrinsicAspectPreserved": true,
+          "aspectHeightErrorCssPx": 0,
+          "referenceWidth": null
+        },
+        {
+          "id": "rebulu-current",
+          "source": "../../../../design/identity/masters/rebulu-qa1-concept-v2.png",
+          "decoded": true,
+          "naturalWidth": 1536,
+          "naturalHeight": 1024,
+          "x": 652,
+          "y": 412.3125,
+          "width": 588,
+          "height": 392,
+          "objectFit": "fill",
+          "intrinsicAspectPreserved": true,
+          "aspectHeightErrorCssPx": 0,
+          "referenceWidth": null
+        },
+        {
+          "id": "que-bolas-320",
+          "source": "../../../../design/identity/masters/que-bolas-api-reference-v2.png",
+          "decoded": true,
+          "naturalWidth": 1536,
+          "naturalHeight": 1024,
+          "x": 40,
+          "y": 1217.5,
+          "width": 320,
+          "height": 213.328125,
+          "objectFit": "fill",
+          "intrinsicAspectPreserved": true,
+          "aspectHeightErrorCssPx": 0.005208333333342807,
+          "referenceWidth": 320
+        },
+        {
+          "id": "que-bolas-288",
+          "source": "../../../../design/identity/masters/que-bolas-api-reference-v2.png",
+          "decoded": true,
+          "naturalWidth": 1536,
+          "naturalHeight": 1024,
+          "x": 384,
+          "y": 1217.5,
+          "width": 288,
+          "height": 192,
+          "objectFit": "fill",
+          "intrinsicAspectPreserved": true,
+          "aspectHeightErrorCssPx": 0,
+          "referenceWidth": 288
+        },
+        {
+          "id": "rebulu-320",
+          "source": "../../../../design/identity/masters/rebulu-qa1-concept-v2.png",
+          "decoded": true,
+          "naturalWidth": 1536,
+          "naturalHeight": 1024,
+          "x": 40,
+          "y": 1519.828125,
+          "width": 320,
+          "height": 213.328125,
+          "objectFit": "fill",
+          "intrinsicAspectPreserved": true,
+          "aspectHeightErrorCssPx": 0.005208333333342807,
+          "referenceWidth": 320
+        },
+        {
+          "id": "rebulu-288",
+          "source": "../../../../design/identity/masters/rebulu-qa1-concept-v2.png",
+          "decoded": true,
+          "naturalWidth": 1536,
+          "naturalHeight": 1024,
+          "x": 384,
+          "y": 1519.828125,
+          "width": 288,
+          "height": 192,
+          "objectFit": "fill",
+          "intrinsicAspectPreserved": true,
+          "aspectHeightErrorCssPx": 0,
+          "referenceWidth": 288
+        }
+      ],
+      "titles": [
+        {
+          "id": "que-bolas-title",
+          "text": "¡Qué Bolas!",
+          "fontFamily": "Montserrat, Arial, sans-serif",
+          "fontSize": "38.4px",
+          "fontWeight": "900",
+          "x": 40,
+          "y": 284.15625,
+          "width": 588,
+          "height": 44.15625,
+          "outsideArtwork": true,
+          "withinViewport": true,
+          "renderedFonts": [
+            {
+              "familyName": "Montserrat Thin",
+              "postScriptName": "Montserrat-Thin",
+              "isCustomFont": true,
+              "glyphCount": 11
+            }
+          ]
+        },
+        {
+          "id": "rebulu-title",
+          "text": "Rebulú",
+          "fontFamily": "Montserrat, Arial, sans-serif",
+          "fontSize": "38.4px",
+          "fontWeight": "900",
+          "x": 652,
+          "y": 284.15625,
+          "width": 588,
+          "height": 44.15625,
+          "outsideArtwork": true,
+          "withinViewport": true,
+          "renderedFonts": [
+            {
+              "familyName": "Montserrat Thin",
+              "postScriptName": "Montserrat-Thin",
+              "isCustomFont": true,
+              "glyphCount": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "devicePixelRatio": 1,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+      "horizontalOverflow": false,
+      "scrollHeight": 3491,
+      "fontFaceReady": true,
+      "images": [
+        {
+          "id": "compact-mark",
+          "source": "../../../../design/identity/exports/compact-mark.svg",
+          "decoded": true,
+          "naturalWidth": 150,
+          "naturalHeight": 150,
+          "x": 20,
+          "y": 24,
+          "width": 36,
+          "height": 36,
+          "objectFit": "fill",
+          "intrinsicAspectPreserved": true,
+          "aspectHeightErrorCssPx": 0,
+          "referenceWidth": null
+        },
+        {
+          "id": "que-bolas-current",
+          "source": "../../../../design/identity/masters/que-bolas-api-reference-v2.png",
+          "decoded": true,
+          "naturalWidth": 1536,
+          "naturalHeight": 1024,
+          "x": 20,
+          "y": 552.5625,
+          "width": 350,
+          "height": 233.328125,
+          "objectFit": "fill",
+          "intrinsicAspectPreserved": true,
+          "aspectHeightErrorCssPx": 0.005208333333342807,
+          "referenceWidth": null
+        },
+        {
+          "id": "rebulu-current",
+          "source": "../../../../design/identity/masters/rebulu-qa1-concept-v2.png",
+          "decoded": true,
+          "naturalWidth": 1536,
+          "naturalHeight": 1024,
+          "x": 20,
+          "y": 1227.078125,
+          "width": 350,
+          "height": 233.328125,
+          "objectFit": "fill",
+          "intrinsicAspectPreserved": true,
+          "aspectHeightErrorCssPx": 0.005208333333342807,
+          "referenceWidth": null
+        },
+        {
+          "id": "que-bolas-320",
+          "source": "../../../../design/identity/masters/que-bolas-api-reference-v2.png",
+          "decoded": true,
+          "naturalWidth": 1536,
+          "naturalHeight": 1024,
+          "x": 20,
+          "y": 2120.78125,
+          "width": 320,
+          "height": 213.328125,
+          "objectFit": "fill",
+          "intrinsicAspectPreserved": true,
+          "aspectHeightErrorCssPx": 0.005208333333342807,
+          "referenceWidth": 320
+        },
+        {
+          "id": "que-bolas-288",
+          "source": "../../../../design/identity/masters/que-bolas-api-reference-v2.png",
+          "decoded": true,
+          "naturalWidth": 1536,
+          "naturalHeight": 1024,
+          "x": 20,
+          "y": 2387.109375,
+          "width": 288,
+          "height": 192,
+          "objectFit": "fill",
+          "intrinsicAspectPreserved": true,
+          "aspectHeightErrorCssPx": 0,
+          "referenceWidth": 288
+        },
+        {
+          "id": "rebulu-320",
+          "source": "../../../../design/identity/masters/rebulu-qa1-concept-v2.png",
+          "decoded": true,
+          "naturalWidth": 1536,
+          "naturalHeight": 1024,
+          "x": 20,
+          "y": 2668.109375,
+          "width": 320,
+          "height": 213.328125,
+          "objectFit": "fill",
+          "intrinsicAspectPreserved": true,
+          "aspectHeightErrorCssPx": 0.005208333333342807,
+          "referenceWidth": 320
+        },
+        {
+          "id": "rebulu-288",
+          "source": "../../../../design/identity/masters/rebulu-qa1-concept-v2.png",
+          "decoded": true,
+          "naturalWidth": 1536,
+          "naturalHeight": 1024,
+          "x": 20,
+          "y": 2934.4375,
+          "width": 288,
+          "height": 192,
+          "objectFit": "fill",
+          "intrinsicAspectPreserved": true,
+          "aspectHeightErrorCssPx": 0,
+          "referenceWidth": 288
+        }
+      ],
+      "titles": [
+        {
+          "id": "que-bolas-title",
+          "text": "¡Qué Bolas!",
+          "fontFamily": "Montserrat, Arial, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "900",
+          "x": 20,
+          "y": 412.375,
+          "width": 350,
+          "height": 32.1875,
+          "outsideArtwork": true,
+          "withinViewport": true,
+          "renderedFonts": [
+            {
+              "familyName": "Montserrat Thin",
+              "postScriptName": "Montserrat-Thin",
+              "isCustomFont": true,
+              "glyphCount": 11
+            }
+          ]
+        },
+        {
+          "id": "rebulu-title",
+          "text": "Rebulú",
+          "fontFamily": "Montserrat, Arial, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "900",
+          "x": 20,
+          "y": 1086.890625,
+          "width": 350,
+          "height": 32.1875,
+          "outsideArtwork": true,
+          "withinViewport": true,
+          "renderedFonts": [
+            {
+              "familyName": "Montserrat Thin",
+              "postScriptName": "Montserrat-Thin",
+              "isCustomFont": true,
+              "glyphCount": 6
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "localResourcesAndLinks": [
+    {
+      "path": "/design/identity/tokens.css",
+      "status": 200
+    },
+    {
+      "path": "/design/identity/exports/compact-mark.svg",
+      "status": 200
+    },
+    {
+      "path": "/design/identity/masters/que-bolas-api-reference-v2.png",
+      "status": 200
+    },
+    {
+      "path": "/docs/work/spec111/qa1/reuse-receipt.md",
+      "status": 200
+    },
+    {
+      "path": "/design/identity/masters/rebulu-qa1-concept-v2.png",
+      "status": 200
+    },
+    {
+      "path": "/docs/work/spec111/qa1/production-receipt.md",
+      "status": 200
+    },
+    {
+      "path": "/docs/work/spec111/evidence/115/paired-proof.html",
+      "status": 200
+    },
+    {
+      "path": "/docs/work/spec111/evidence/115/owner-feedback.json",
+      "status": 200
+    },
+    {
+      "path": "/docs/work/spec111/qa1-art-direction-checklist.md",
+      "status": 200
+    }
+  ],
+  "loadedResourcePaths": [
+    "/docs/work/spec111/qa1/paired-proof.html",
+    "/design/identity/tokens.css",
+    "/design/identity/exports/compact-mark.svg",
+    "/design/identity/masters/que-bolas-api-reference-v2.png",
+    "/design/identity/masters/rebulu-qa1-concept-v2.png",
+    "/design/identity/fonts/montserrat.woff2"
+  ],
+  "browserErrors": [],
+  "screenshots": {
+    "desktop-proof.png": {
+      "bytes": 1590567,
+      "sha256": "616ef38cc7e51c803627deaa1b68914fa05e3fe6fe092293bb2630f1b0a46f92"
+    },
+    "mobile-proof.png": {
+      "bytes": 1030326,
+      "sha256": "09a181e4007b9be8b145d2ed60538c90cb5725c275462c36356d7abbf483eb6d"
+    }
+  },
+  "productionUse": false,
+  "ownerReferenceApproval": "pending for both exact current QA1 concepts; historical original approvals remain separate",
+  "newQueBolasGenerationInvocations": 0,
+  "newRebuluManualApiGenerationInvocations": 1,
+  "nativeFallbackUsed": false,
+  "codeCoverage": "not applicable: static HTML/artwork/documentation only; no executable product behavior",
+  "acceptanceLimits": [
+    "local browser emulation only",
+    "not physical-device, touch, gameplay or performance acceptance",
+    "full intrinsic frame at all observed sizes; no tighter crop approval",
+    "independent review and fresh owner reference approval pending",
+    "not runtime/export artwork approval, availability, release or deployment"
+  ]
+}

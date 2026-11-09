@@ -1,0 +1,92 @@
+{
+  "result": "PASS",
+  "checked_commit": "37d55f904d25340b7b7d90d575f0b6d3172892ee",
+  "immutable_baseline": "28784a19ae3674bd3dc4279b87941b34ac2dc2f6",
+  "changed_files": 57,
+  "parsed_json_files": 14,
+  "text_files_utf8_lf": 48,
+  "decoded_changed_pngs": 8,
+  "local_markdown_links_resolved": 344,
+  "paired_html_local_references": 13,
+  "paired_html_scripts": 0,
+  "inventory_assets_verified": 47,
+  "original_asset_records_unchanged": 45,
+  "local_source_paths_verified": 28,
+  "historical_remote_source_pointers_preserved": 3,
+  "story_count": 74,
+  "primary_owners": {
+    "112": 39,
+    "113": 14,
+    "114": 5,
+    "115": 16
+  },
+  "reference_generation_calls": 2,
+  "revisions": 0,
+  "credential_pattern_findings": 0,
+  "native_effort_trials": [
+    "xhigh",
+    "max"
+  ],
+  "paired_native_image_views": 8,
+  "raw_paired_receipt_fingerprint_verified": true,
+  "portable_reference_originals_verified": true,
+  "application_runtime_dependency_changes": false,
+  "build_types_lint_tests_coverage": "not applicable; static configuration, guidance, artwork and proof only",
+  "browser_capture": "reused final ticket115 actual capture; current source/screenshot fingerprints verified; no new browser run",
+  "target_acceptance": "not applicable to selected local reference trial; physical-device/gameplay/runtime-export/performance acceptance unclaimed",
+  "command": "python3 /tmp/jm-spec111-final-direct.py (coordinator one-off direct inspection; no test framework added)",
+  "inspection_script_sha256": "cd8e02eeb1fe1b19fafc235bfed45df9de36112acf6d093780b028a9197dbbab",
+  "python": "3.12.11",
+  "skill_validation": {
+    "command": "python3 /home/loldlm/.codex/skills/.system/skill-creator/scripts/quick_validate.py .agents/skills/juegamuchachon-identity",
+    "exit_code": 0,
+    "output": "Skill is valid!"
+  },
+  "github_readback_before_publication": {
+    "result": "PASS",
+    "issues": [
+      {
+        "issue": 111,
+        "state": "OPEN",
+        "approvedBodySha256": "e3b3a6abb66e8c9b5fb227278576eb2fded536aa85128a7c5bb0e80a55fc5a58",
+        "unchanged": true
+      },
+      {
+        "issue": 112,
+        "state": "OPEN",
+        "approvedBodySha256": "e5a08ff79e51284d396a24921bb295c237a2de39d705d6b737fa7bd48b1840b7",
+        "unchanged": true
+      },
+      {
+        "issue": 113,
+        "state": "OPEN",
+        "approvedBodySha256": "1408d37a9e2ff72975289604e296a785215722018fcfe8209f32c62aee6ed240",
+        "unchanged": true
+      },
+      {
+        "issue": 114,
+        "state": "OPEN",
+        "approvedBodySha256": "009c4978fb659cc93b4328f1594b7226002945fc8baa1758f0ca126ef96e68ec",
+        "unchanged": true
+      },
+      {
+        "issue": 115,
+        "state": "OPEN",
+        "approvedBodySha256": "670f80d57a802f63e3f4745526b6b7656f5cb993ae34090260cada325cdb10d1",
+        "unchanged": true
+      }
+    ],
+    "githubMain": "28784a19ae3674bd3dc4279b87941b34ac2dc2f6",
+    "pr": {
+      "baseRefName": "main",
+      "headRefName": "spec/111-project-art-director",
+      "headRefOid": "a15b9ebc7524a28fc04d1251c4811a6ac5aba9db",
+      "isDraft": true,
+      "mergeStateStatus": "CLEAN",
+      "state": "OPEN",
+      "statusCheckRollup": [],
+      "url": "https://github.com/loldlm1/juegamuchachon/pull/116"
+    },
+    "note": "Read-only snapshot before final evidence publication; issues remain open pending separately authorized main merge."
+  }
+}

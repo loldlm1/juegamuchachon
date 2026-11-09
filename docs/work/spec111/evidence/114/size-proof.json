@@ -1,0 +1,85 @@
+{
+  "artifact": "design/identity/masters/rebulu-concept-initial-v1.png",
+  "title": "Rebulú",
+  "method": "Original bytes embedded in browser; CSS display sizing/cropping only; master untouched.",
+  "browser": "156.0.8078.4",
+  "physicalDeviceAcceptance": false,
+  "views": [
+    {
+      "label": "landscape",
+      "viewport": {
+        "width": 1280,
+        "height": 1100
+      },
+      "devicePixelRatio": 1,
+      "horizontalOverflow": false,
+      "images": [
+        {
+          "id": "wide",
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "width": 880,
+          "height": 495.25,
+          "objectFit": "fill",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "id": "card320",
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "width": 320,
+          "height": 180,
+          "objectFit": "cover",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "id": "card288",
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "width": 288,
+          "height": 162,
+          "objectFit": "cover",
+          "objectPosition": "50% 50%"
+        }
+      ]
+    },
+    {
+      "label": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "devicePixelRatio": 1,
+      "horizontalOverflow": false,
+      "images": [
+        {
+          "id": "wide",
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "width": 350,
+          "height": 196.96875,
+          "objectFit": "fill",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "id": "card320",
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "width": 320,
+          "height": 180,
+          "objectFit": "cover",
+          "objectPosition": "50% 50%"
+        },
+        {
+          "id": "card288",
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "width": 288,
+          "height": 162,
+          "objectFit": "cover",
+          "objectPosition": "50% 50%"
+        }
+      ]
+    }
+  ]
+}

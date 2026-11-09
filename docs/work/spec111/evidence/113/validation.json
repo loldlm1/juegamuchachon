@@ -1,0 +1,67 @@
+{
+  "status": "PASS-local-direct-checks",
+  "integrationTipMerged": "e79bce20109965886fbc27f770a7b9f7adc17ec4",
+  "checkedOn": "2026-11-08",
+  "inventoryPathsResolved": 46,
+  "existingInventoryRecordsPreserved": 45,
+  "newPendingConceptRecords": 1,
+  "jsonFilesParsedIncludingPriorReceipt": 4,
+  "localMarkdownLinksResolved": 67,
+  "inventoryEvidencePathsResolved": 1,
+  "changedFilesInScope": [
+    "design/identity/PROVENANCE.md",
+    "design/identity/assets.json",
+    "design/identity/masters/que-bolas-concept-master-v1.png",
+    "docs/work/spec111/evidence/113/artifact.json",
+    "docs/work/spec111/evidence/113/brief.md",
+    "docs/work/spec111/evidence/113/generation.json",
+    "docs/work/spec111/evidence/113/landscape-proof.png",
+    "docs/work/spec111/evidence/113/mobile-proof.png",
+    "docs/work/spec111/evidence/113/prompt.txt",
+    "docs/work/spec111/evidence/113/size-proof.json",
+    "docs/work/spec111/evidence/113/validation.json",
+    "docs/work/spec111/issue-113.md"
+  ],
+  "newlineFilesChecked": 9,
+  "secretPatternFindings": 0,
+  "masterNativeCopyByteIdentical": true,
+  "masterUntouchedAfterBrowserProof": true,
+  "proofHorizontalOverflow": false,
+  "imageRecords": [
+    {
+      "path": "design/identity/masters/que-bolas-concept-master-v1.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "bytes": 1450875,
+      "sha256": "9a78e44bce521438591812ad846f527b29c09f38557cb9f051d4edd97a6edb3c"
+    },
+    {
+      "path": "docs/work/spec111/evidence/113/landscape-proof.png",
+      "dimensions": [
+        1280,
+        1100
+      ],
+      "bytes": 513546,
+      "sha256": "8fefb3862db8a770325c0b33734a1316d286d611a6d00aea7fb0f2a0a4a820f8"
+    },
+    {
+      "path": "docs/work/spec111/evidence/113/mobile-proof.png",
+      "dimensions": [
+        390,
+        844
+      ],
+      "bytes": 186677,
+      "sha256": "6f62506ea010c4bec1a21333543d3dc9dcece434de8bd0323e8dbdc398cc8a8d"
+    }
+  ],
+  "gitDiffCheck": "PASS",
+  "validationSetupNote": "Initial validator detected its own not-yet-written receipt link. Initializing that receipt then rerunning resolved the bookkeeping failure; no asset or acceptance criterion changed.",
+  "functionalTests": "not applicable: no executable behavior changed",
+  "redGreen": "not applicable: static artwork/docs/metadata; no prose tests added",
+  "coverage": "not applicable; not measured or invented",
+  "ownerReview": "pending",
+  "independentVisualReview": "pending at worker handoff",
+  "targetAcceptance": "not applicable to local static concept; no physical/runtime/gameplay/performance acceptance claimed"
+}
