@@ -36,6 +36,23 @@
     >
       <span class="text-sm">{game.category}</span>
       <h2 class="text-xl font-bold">{game.title}</h2>
+      <div :if={Juegamuchachon.Catalog.rebulu?(game)} class="space-y-3">
+        <p>Intercambia piezas vecinas, forma combinaciones y encadena cascadas.</p>
+        <p>
+          Práctica a solas en tu navegador. Sin entrada, premios ni cambios en tus chapitas o ranking.
+        </p>
+        <p>Versión inicial en desarrollo. Las etapas de dificultad siguen en preparación.</p>
+        <p>Competición: No disponible</p>
+        <.form for={%{}} action={~p"/juegos/rebulu/practica"}>
+          <button
+            class="btn btn-primary"
+            disabled={!Juegamuchachon.Catalog.available?(game, :practice)}
+          >Practicar Rebulú</button>
+        </.form>
+        <p :if={!Juegamuchachon.Catalog.available?(game, :practice)}>
+          Práctica cerrada para nuevos accesos.
+        </p>
+      </div>
       <div :if={Juegamuchachon.Catalog.staging_example?(game)} class="space-y-3">
         <p>
           Juego temporal para probar salas y partidas en staging. Muévete para sumar puntos; consulta las condiciones de cada sala antes de reservar tu entrada.
@@ -75,7 +92,8 @@
       </div>
       <div
         :if={
-          !Juegamuchachon.Catalog.staging_example?(game) &&
+          !Juegamuchachon.Catalog.rebulu?(game) &&
+            !Juegamuchachon.Catalog.staging_example?(game) &&
             !Juegamuchachon.Catalog.snake_preview?(game)
         }
         class="space-y-3"

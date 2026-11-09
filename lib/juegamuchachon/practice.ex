@@ -20,6 +20,11 @@ defmodule Juegamuchachon.Practice do
       Juegamuchachon.Catalog.available?(Juegamuchachon.Catalog.snake_preview(), :practice)
   end
 
+  def available?(%Scope{user: %{id: id}}, "rebulu") do
+    match?(%User{}, Repo.get(User, id)) and
+      Juegamuchachon.Catalog.available?(Juegamuchachon.Catalog.rebulu(), :practice)
+  end
+
   def available?(_, _), do: false
 
   # The current selected-game settings/profile are shared with future room offers.

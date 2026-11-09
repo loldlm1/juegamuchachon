@@ -2,6 +2,8 @@ defmodule JuegamuchachonWeb.PracticeController do
   use JuegamuchachonWeb, :controller
   plug :eligible
 
+  def rebulu(conn, _params), do: render(conn, :rebulu)
+
   def show(conn, _params), do: render(conn, :show)
 
   def worker(conn, _params) do
@@ -12,7 +14,14 @@ defmodule JuegamuchachonWeb.PracticeController do
   defp eligible(conn, _options) do
     conn = put_resp_header(conn, "cache-control", "private, no-store")
 
-    available = Juegamuchachon.Practice.available?(conn.assigns.current_scope)
+    available =
+      case action_name(conn) do
+        :rebulu ->
+          Juegamuchachon.Practice.available?(conn.assigns.current_scope, "rebulu")
+
+        _ ->
+          Juegamuchachon.Practice.available?(conn.assigns.current_scope)
+      end
 
     if available,
       do: conn,
