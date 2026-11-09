@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 111,
-  "phase": "QA1 approved with budget A; implementation in progress on existing draft PR116",
+  "phase": "QA1 foundation integrated/reviewed; actual updated-director Rebulú production and paired proof next",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/project-visual-art-director.md",
@@ -288,8 +288,10 @@
     "pr_comment": "https://github.com/loldlm1/juegamuchachon/pull/116#issuecomment-6730359836",
     "pre_amendment_head": "8ddbdc3ab48a9e60ae7055b5d98fafc99e9cc5e9",
     "selected_artwork_budget": "A",
-    "implementation_started": false,
+    "implementation_started": true,
     "new_images_generated": 0,
-    "approval": "Owner: Yes, lets do it because the current images are still the same; active conversation2026-11-09"
+    "approval": "Owner: Yes, lets do it because the current images are still the same; active conversation2026-11-09",
+    "foundation_commit": "34e808434792ef4e9e9bb3790ec6391b14131c2f",
+    "foundation_review": "../../work/spec111/qa1/foundation-review.md"
   }
 }
