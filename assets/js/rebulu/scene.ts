@@ -95,11 +95,11 @@ export async function createBoardView(host:HTMLElement, callbacks:{choose:(p:Pos
     const b=canvas.getBoundingClientRect();return {row:Math.floor((e.clientY-b.top)*HEIGHT/b.height/CELL),column:Math.floor((e.clientX-b.left)*WIDTH/b.width/CELL)}
   }
   const down=(e:PointerEvent)=>{
-    if(dead||e.button!==0)return
+    if(dead||e.button!==0||press)return
     press={position:cell(e),x:e.clientX,y:e.clientY,id:e.pointerId};canvas.setPointerCapture(e.pointerId);host.focus({preventScroll:true})
   }
   const up=(e:PointerEvent)=>{
-    if(!press||dead)return
+    if(!press||dead||e.pointerId!==press.id)return
     const start=press;press=null
     if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId)
     const dx=e.clientX-start.x,dy=e.clientY-start.y
@@ -110,7 +110,7 @@ export async function createBoardView(host:HTMLElement, callbacks:{choose:(p:Pos
       callbacks.choose(start.position);callbacks.choose(end)
     }else callbacks.choose(start.position)
   }
-  const cancelPress=()=>{press=null}
+  const cancelPress=(e:PointerEvent)=>{if(press?.id===e.pointerId)press=null}
   canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',cancelPress)
   function tween(duration:number,update:(progress:number)=>void){
     if(dead)return Promise.resolve()

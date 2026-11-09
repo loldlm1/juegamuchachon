@@ -1,6 +1,7 @@
 import {test,expect} from './support/private'
 import {registerAndConfirm} from './support/player'
 import {newRound,legalSwap} from '../../assets/js/rebulu/engine'
+import {startSourceCoverage,saveSourceCoverage} from './support/source-coverage'
 
 function legalMove(){
   const grid=newRound(7).grid
@@ -12,7 +13,7 @@ function legalMove(){
 }
 
 test('real Pixi practice swaps, finishes, restarts, exits and remounts without competitive traffic',async({page})=>{
-  test.setTimeout(60000)
+  test.setTimeout(process.env.REBULU_COVERAGE_DIR?90000:60000)
   const errors:string[]=[],competitive:string[]=[]
   page.on('pageerror',error=>errors.push(error.message))
   page.on('request',request=>{if(/\/game(?:\?|\/)|\/salas\/.*\/(entrar|salir)|\/practica\/rebulu\/(completar|result)/.test(request.url()))competitive.push(request.url())})
@@ -28,6 +29,7 @@ test('real Pixi practice swaps, finishes, restarts, exits and remounts without c
     }
   })
   await page.clock.install()
+  await startSourceCoverage(page)
   await page.goto('/practica/rebulu')
   const root=page.locator('#rebulu-practice'),board=page.locator('#rebulu-board')
   await expect(page.locator('#rebulu-start')).toBeEnabled()
@@ -59,6 +61,7 @@ test('real Pixi practice swaps, finishes, restarts, exits and remounts without c
   await expect(page.locator('#rebulu-start')).toBeEnabled()
   await expect(board.locator('canvas')).toHaveCount(1)
   await page.getByRole('button',{name:'Empezar práctica',exact:true}).click()
+  await saveSourceCoverage(page,'rebulu-phoenix')
   await page.getByRole('link',{name:'Salir de práctica',exact:true}).click()
   await expect(page).toHaveURL(/\/$/)
   await expect(page.locator('.rebulu-canvas')).toHaveCount(0)
@@ -70,7 +73,7 @@ test('real Pixi practice swaps, finishes, restarts, exits and remounts without c
   expect(fonts.some(font=>font.status==='loaded')).toBe(true)
   for(const [width,height] of [[1280,800],[390,844],[320,844],[844,390]]){
     await page.setViewportSize({width,height})
-    await page.screenshot({path:test.info().outputPath(`rebulu-${width}x${height}.png`),fullPage:true})
+    if(!process.env.REBULU_COVERAGE_DIR)await page.screenshot({path:test.info().outputPath(`rebulu-${width}x${height}.png`),fullPage:true})
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
   }
   await page.mouse.wheel(0,1200)
