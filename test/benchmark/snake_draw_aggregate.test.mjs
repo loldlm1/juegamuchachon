@@ -36,4 +36,3 @@ test('fixed groups retain large bodies and elapsed tails while incomplete, inval
   assert.equal(JSON.stringify(meter.report()).includes('\"canvas\":'), false, 'no live Canvas reference is serialized');
   assert.equal(JSON.stringify(meter.report()).includes('user_id'), false);
 });
-
