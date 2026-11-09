@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 117,
-  "phase": "Hybrid implementation selected; initial frontier #118/#119",
+  "phase": "T01 functional draft integration; required coverage/output review pending, T02 ongoing",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/pixi-puzzle-game-adaptations.md",
@@ -560,5 +560,18 @@
   "execution_record": "../../work/spec-117.md",
   "integration_branch": "spec/117-pixi-puzzle-adaptations",
   "review_baseline": "fd99041df35790d87107f0240b1e9cd1f1a6a899",
-  "execution_authorization": "Owner explicitly invoked mattpocock-skills:implement-spec; installed hybrid routine scoped Git/issue/draft-PR authorization applies, excluding final target merge/release/deployment."
+  "execution_authorization": "Owner explicitly invoked mattpocock-skills:implement-spec; installed hybrid routine scoped Git/issue/draft-PR authorization applies, excluding final target merge/release/deployment.",
+  "execution_progress": {
+    "118": {
+      "state": "integrated-draft-acceptance-pending",
+      "worker_commit": "3b5672f2ba56d2a42c2567edb41d6d2b253f1b1a",
+      "merge_commit": "12a03ae645e6d101c07c5c1f7cd9fd5127b79764",
+      "receipt": "../../work/spec117/issue-118.md",
+      "remaining": "affected-module/native-scene coverage and named director output review"
+    },
+    "119": {
+      "state": "implementation-in-progress"
+    },
+    "next_dependency_unlocked": false
+  }
 }
