@@ -11,6 +11,7 @@ export async function mountRebulu(root:PracticeRoot, loadScene:()=>Promise<Pick<
   const start=root.querySelector<HTMLButtonElement>('#rebulu-start')!,restart=root.querySelector<HTMLButtonElement>('#rebulu-restart')!
   const exit=root.querySelector<HTMLAnchorElement>('#rebulu-exit')!,status=root.querySelector<HTMLElement>('#rebulu-status')!
   const score=root.querySelector<HTMLElement>('#rebulu-score')!,time=root.querySelector<HTMLElement>('#rebulu-time')!
+  const phase=root.querySelector<HTMLElement>('#rebulu-phase')!
   const cell=root.querySelector<HTMLElement>('#rebulu-cell')!,end=root.querySelector<HTMLElement>('#rebulu-end')!
   let disposed=false,session:ReturnType<typeof createSession>|undefined
   const listeners:[EventTarget,string,EventListener][]=[]
@@ -23,10 +24,11 @@ export async function mountRebulu(root:PracticeRoot, loadScene:()=>Promise<Pick<
     if(disposed)return
     root.dataset.status=state.status;root.dataset.busy=String(state.busy)
     score.textContent=String(state.score)
+    phase.textContent=`${state.phase} de 3`
     const remaining=Math.ceil(state.remainingMs/1000);time.textContent=`${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`
     // Keep live announcements stable; never announce every ticker frame.
     if(status.textContent!==state.message)status.textContent=state.message
-    start.hidden=state.status==='playing'||state.status==='ended'
+    start.hidden=state.status==='playing'||state.status==='ending'||state.status==='ended'
     restart.disabled=state.status==='idle';end.hidden=state.status!=='ended'
     host.setAttribute('aria-disabled',String(state.status!=='playing'||state.busy))
   }

@@ -2,6 +2,29 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {createSession} from './session.ts'
 
+test('deadline during animation closes input, then reveals the fixed ending; restart cancels it',async()=>{
+  let now=0,current:any,release=()=>{},draws=0,cancelled=0
+  const session=createSession({draw:()=>{draws++},select:()=>{},animate:()=>new Promise<void>(r=>{release=r}),
+    cancel:()=>{cancelled++;release()},destroy:()=>release()},{now:()=>now,seed:()=>7,change:s=>{current=s}})
+  session.start();now=59999;session.tick()
+  // Upstream-seeded fixture: this exchange forms row1's horizontal three.
+  await session.choose({row:0,column:1})
+  const pending=session.choose({row:1,column:1})
+  assert.equal(current.busy,true)
+  assert.ok(current.score>0)
+  now=120000;session.tick();assert.equal(current.phase,3)
+  now=180000;session.tick()
+  assert.equal(current.status,'ending');assert.match(current.message,/Terminando la jugada/)
+  const points=current.score,rendered=draws
+  await session.choose({row:0,column:1});assert.equal(current.score,points);assert.equal(draws,rendered)
+  release();await pending
+  assert.equal(current.status,'ended');assert.equal(current.busy,false);assert.equal(current.score,points)
+  session.start();await session.choose({row:0,column:1})
+  const old=session.choose({row:1,column:1});session.start();await old
+  assert.equal(current.status,'playing');assert.equal(current.score,0);assert.equal(current.remainingMs,180000)
+  assert.ok(cancelled>=3);session.dispose()
+})
+
 test('one finite session owns its clock, input, animation and restart; disposal is terminal', async () => {
   let now=0, destroyed=0, render=0, ticks:()=>void=()=>{}, time=0, score=0, status=''
   const view={draw:()=>{render++}, animate:async()=>{}, select:()=>{}, destroy:()=>{destroyed++}}

@@ -1,6 +1,6 @@
 import {act, advance, newRound, isSpecial} from './engine.ts'
 import type {Frame, Position, Round} from './engine.ts'
-export type LocalState = Omit<Round, 'status'> & {status: 'playing'|'ended'|'idle'|'disposed'; busy:boolean; message:string}
+export type LocalState = Omit<Round, 'status'> & {status: 'playing'|'ending'|'ended'|'idle'|'disposed'; busy:boolean; message:string}
 export interface BoardView {
   draw(state:Round):void
   animate(frames:Frame[], before:Round):Promise<void>
@@ -14,8 +14,12 @@ export function createSession(view:BoardView, options:{now:()=>number;seed:()=>n
   const emit=()=>options.change({...state,status,busy,message})
   const tick=()=>{
     if(disposed||status!=='playing') return
-    const now=options.now(); advance(state,Math.max(0,now-last));last=now
-    if(state.status==='ended'){status='ended';selected=null;message='Práctica terminada.';view.select(cursor,null)}
+    const now=options.now(),phase=state.phase; advance(state,Math.max(0,now-last));last=now
+    if(state.phase!==phase&&!busy)message=`Etapa ${state.phase} de 3 · Las nuevas piezas usan ${state.ordinaryTypes.length} tipos.`
+    if(state.status==='ended'){
+      status=busy?'ending':'ended';selected=null
+      message=busy?'Terminando la jugada…':'Práctica terminada.';view.select(cursor,null)
+    }
     emit()
   }
   function start(){
@@ -43,13 +47,19 @@ export function createSession(view:BoardView, options:{now:()=>number;seed:()=>n
       result.frames.push({kind:'swap',grid:swapped,score:state.score,combo:0,popped:[],from:previous,to:at},
         {kind:'swap',grid:before.grid,score:state.score,combo:0,popped:[],from:at,to:previous})
     }
-    busy=true;message='Resolviendo la jugada…';const current=++generation;emit()
+    busy=true;message=result.recovery&&result.recovery.kind!=='none'?'Reorganizando el tablero…':'Resolviendo la jugada…'
+    const current=++generation;emit()
     try {
       await view.animate(result.frames,before)
       if(disposed||current!==generation) return
       view.draw(state);busy=false
+      // Charge animation wall time before exposing another input, even without a ticker frame.
+      if(status==='playing')tick()
+      status=state.status==='ended'?'ended':'playing'
       const combo=Math.max(0,...result.frames.map(frame=>frame.combo))
-      message=state.status==='ended'?'Práctica terminada.':!result.accepted?'Ese intercambio no forma una combinación.':combo>1?`Cascada ×${combo}`:'Combinación resuelta.'
+      message=state.endReason==='work-limit'?'No pudimos continuar la práctica. Vuelve a practicar.':state.status==='ended'?'Práctica terminada.':
+        !result.accepted?'Ese intercambio no forma una combinación.':result.recovery&&result.recovery.kind!=='none'?'Tablero reorganizado. Sigue jugando.':
+          combo>1?`Cascada ×${combo}`:'Combinación resuelta.'
       emit()
     } catch {
       if(disposed||current!==generation) return

@@ -50,6 +50,9 @@ test('mounted DOM controls drive local play, keyboard, finite ending and restart
     assert.equal(mounts,1)
     root.querySelector('#rebulu-start').dispatchEvent(new Event('click'))
     assert.equal(root.dataset.status,'playing')
+    assert.equal(root.querySelector('#rebulu-phase').textContent,'1 de 3')
+    now=60000;callbacks.tick();assert.equal(root.querySelector('#rebulu-phase').textContent,'2 de 3')
+    now=120000;callbacks.tick();assert.equal(root.querySelector('#rebulu-phase').textContent,'3 de 3')
     const keyboard=(key:string,repeat=false)=>{const event=new Event('keydown',{cancelable:true});Object.assign(event,{key,repeat});root.querySelector('#rebulu-board').dispatchEvent(event)}
     keyboard('ArrowRight');keyboard('Enter');keyboard('Escape');keyboard('ArrowDown',true)
     assert.match(root.querySelector('#rebulu-cell').textContent,/columna 2/)
