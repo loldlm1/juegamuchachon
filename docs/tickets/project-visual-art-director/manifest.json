@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 111,
-  "phase": "QA1 local checks and both focused reviews passed; same-PR owner-QA publication next",
+  "phase": "QA1 implemented, independently reviewed, locally verified and published; awaiting owner reference review",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/project-visual-art-director.md",
@@ -283,7 +283,7 @@
     "merge_authorized": false
   },
   "qa1": {
-    "status": "implementation/review/verification complete; publication next",
+    "status": "awaiting owner QA of both exact updated reference concepts",
     "checklist": "../../work/spec111/qa1-art-direction-checklist.md",
     "pr_comment": "https://github.com/loldlm1/juegamuchachon/pull/116#issuecomment-6730359836",
     "pre_amendment_head": "8ddbdc3ab48a9e60ae7055b5d98fafc99e9cc5e9",
@@ -308,6 +308,17 @@
     "final_verification": "../../work/spec111/qa1/final-verification.md",
     "standards_findings": 0,
     "spec_findings": 0,
-    "worker_worktrees": "Both identified clean integrated QA1 worktrees removed; branches/history retained."
+    "worker_worktrees": "Both identified clean integrated QA1 worktrees removed; branches/history retained.",
+    "readiness_publication": {
+      "state": "OPEN",
+      "is_draft": false,
+      "verified_head": "42a9beab997f382a7bfd06e0ebb357fc4c88f21e",
+      "base": "main",
+      "head": "spec/111-project-art-director",
+      "merge_state": "CLEAN",
+      "listed_status_checks": 0,
+      "current_pair_shown_first": true,
+      "merge_authorized": false
+    }
   }
 }

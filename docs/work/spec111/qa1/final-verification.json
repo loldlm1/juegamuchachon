@@ -52,5 +52,15 @@
     "reviewedHead": "9563aefc286b0cc1bc7e3a25b425b4632036d06c",
     "report": "combined-review.md"
   },
-  "worktreeCleanup": "Only identified clean integrated QA1 guidance/artifact worktrees removed; branches/history and unrelated worktrees retained."
+  "worktreeCleanup": "Only identified clean integrated QA1 guidance/artifact worktrees removed; branches/history and unrelated worktrees retained.",
+  "subsequentCoordinatorMetadataChecks": {
+    "result": "PASS",
+    "files": 6,
+    "localLinks": 63,
+    "jsonAndPrivacy": "PASS",
+    "publicationVerifiedHead": "42a9beab997f382a7bfd06e0ebb357fc4c88f21e",
+    "publicationState": "OPEN/non-draft; CLEAN; no listed status checks",
+    "ownerReview": "pending",
+    "mergeAuthorized": false
+  }
 }

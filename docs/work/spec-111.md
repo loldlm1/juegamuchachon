@@ -41,7 +41,7 @@ Original selected worker worktrees were removed after clean/ancestor checks; bra
 
 ## Phase
 
-**Current phase: QA1 implementation, focused review and local verification complete; publication for owner QA next.** PR #116 remains OPEN/draft until the coordinator publishes the reviewed amendment. Fresh owner review of both exact QA1 concepts remains pending. Original owner reference approvals and historical readiness are preserved; neither accepts the new pair or authorizes main merge.
+**Current phase: awaiting user QA of both exact QA1 references.** PR #116 is OPEN/non-draft after publishing the current pair first. Readback at `42a9beab997f382a7bfd06e0ebb357fc4c88f21e` confirmed the expected main/integration branches, CLEAN merge state and no listed status checks; subsequent coordinator metadata only persists this handoff. Fresh owner review of both exact QA1 concepts remains pending. Original owner reference approvals and historical readiness are preserved; neither accepts the new pair or authorizes main merge.
 
 ## Integration and validation evidence
 
@@ -61,7 +61,7 @@ All 49 asset paths/bytes/SHA values and 28 local sources pass; all 48 preceding 
 
 Local static checks do not establish playable games, runtime-art approval, physical-device/touch acceptance or sustained performance. Application build/type/unit/coverage suites and staging acceptance are not applicable to this scope. Credentials were privately validated and loaded only into the image subprocess; no values or raw logs enter Git. The separate global API setup remains outside this PR.
 
-Fresh [Standards/Spec amendment review](spec111/qa1/combined-review.md) returned zero findings per axis at `9563aefc286b0cc1bc7e3a25b425b4632036d06c`. [Final local verification](spec111/qa1/final-verification.md) and [machine-readable checks](spec111/qa1/final-verification.json) passed for all 49 assets,47 preserved records,38 historical files,11 changed JSON files,208 local links, source/prompt/role contracts, privacy and whitespace. Live GitHub readback verified the five original approved issue bodies unchanged and OPEN. No technical readiness blocker remains.
+Fresh [Standards/Spec amendment review](spec111/qa1/combined-review.md) returned zero findings per axis at `9563aefc286b0cc1bc7e3a25b425b4632036d06c`. [Final local verification](spec111/qa1/final-verification.md) and [machine-readable checks](spec111/qa1/final-verification.json) passed for all 49 assets, 47 preserved records, 38 historical files, 11 changed JSON files, 208 local links, source/prompt/role contracts, privacy and whitespace. Live GitHub readback verified the five original approved issue bodies unchanged and OPEN. No technical readiness blocker remains.
 
 ## Concurrency and reasoning clarification
 
@@ -69,7 +69,7 @@ Three current active-agent slots include the parent, allowing two children. Work
 
 ## Blockers
 
-No technical blocker remains. Same-PR publication is the remaining coordinator step before returning QA1 for owner review. The owner must review both exact new references; earlier original acceptance does not satisfy that gate. Final target-branch merge remains unauthorized.
+No technical readiness blocker remains. Fresh owner reference review is outstanding for ¡Qué Bolas! SHA-256 `2c05633d2d7d46cd3fb41bd9dd491371e31e39be0c1ddf92d530b15a9af5af04` and Rebulú SHA-256 `dac00af09769a1e7c2fdb012352e4d175d7e870b409413dbdc17cdda301ac664`. Earlier original acceptance does not satisfy that gate. Final target-branch merge remains unauthorized.
 
 ## Amendment
 
@@ -77,4 +77,4 @@ QA1 budget A is approved in the [checklist](spec111/qa1-art-direction-checklist.
 
 ## Next action
 
-Publish the reviewed amendment on the same PR with the current pair first, then obtain fresh owner reference review. Preserve the original baseline and exact original approvals; no extra generation, watcher, main merge, release or deployment.
+Obtain the owner’s keep/change verdict on both exact QA1 references shown first in PR116. Then reconcile that response on the same PR under `workflow/qa.md`; focused changes require an approved amendment and remaining budget. Preserve the original baseline and original approvals. No extra generation, watcher, main merge, release or deployment is authorized.
