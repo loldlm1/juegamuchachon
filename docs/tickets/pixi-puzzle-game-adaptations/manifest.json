@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 117,
-  "phase": "Initial T01/T02 scoped local acceptance passed; T03 unlocked",
+  "phase": "T01/T02 locally accepted; T03 timed Rebulú rules in progress",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/pixi-puzzle-game-adaptations.md",
@@ -587,8 +587,11 @@
       "scope": "affected source-line80% and local ticket functional acceptance; no full-app/native-capacity/deployment claim"
     },
     "120": {
-      "state": "unlocked-next-frontier",
-      "accepted_prerequisite": 118
+      "state": "implementation-in-progress",
+      "accepted_prerequisite": 118,
+      "branch": "worker/spec117-issue120",
+      "started_from": "c20ea06",
+      "reasoning": "max, current model preserved; difficult source/time-boundary fidelity"
     }
   },
   "integration_pr": {
