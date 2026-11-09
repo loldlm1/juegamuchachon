@@ -1,8 +1,10 @@
 # QA1 proposed amendment — stronger art direction and API-first generation
 
-Status: **proposed; awaiting owner approval of this checklist and its artwork budget**. Continue on [PR116](https://github.com/loldlm1/juegamuchachon/pull/116) and specification111; no new spec/tickets. Before this proposal, reviewed integration HEAD is `8ddbdc3ab48a9e60ae7055b5d98fafc99e9cc5e9`. The immutable original review baseline remains `28784a19ae3674bd3dc4279b87941b34ac2dc2f6`.
+Status: **approved; artwork budget A selected; implementation in progress**.
 
-The owner requests the recommended artwork-agent improvements, the latest image-generation API as the required first route, native generation if that route fails, and inclusion in the same PR as human-review improvements. This proposal preserves that direction and makes the remaining scope/budget concrete. It does not implement the amendment yet.
+Approval source: the owner answered “Yes, lets do it because the current images are still the same” to the proposed checklist and recommended trial in the active conversation on2026-11-09. This authorizes the guidance changes, reuse of the richer ¡Qué Bolas! preview and one new Rebulú job (one API invocation, at most one native fallback after failure); it does not authorize a fresh ¡Qué Bolas! generation or whole-design implementation. Continue on [PR116](https://github.com/loldlm1/juegamuchachon/pull/116) and specification111; no new spec/tickets. Before this proposal, reviewed integration HEAD is `8ddbdc3ab48a9e60ae7055b5d98fafc99e9cc5e9`. The immutable original review baseline remains `28784a19ae3674bd3dc4279b87941b34ac2dc2f6`.
+
+The owner requests the recommended artwork-agent improvements, the latest image-generation API as the required first route, native generation if that route fails, and inclusion in the same PR as human-review improvements. This approved checklist preserves that direction and makes the scope/budget concrete. Implementation proceeds on the same draft PR.
 
 ## Proposed changes
 
@@ -14,13 +16,13 @@ The owner requests the recommended artwork-agent improvements, the latest image-
 - [ ] Inspect selected actual images at full size and representative 320/288px card/mobile presentation. Review the pair for coherent platform identity and distinct games, including firing/matching action for ¡Qué Bolas! and a readable repeated-piece/cascade idea for Rebulú. Flag pseudo-lettering and distracting/incorrect details explicitly; technical validity alone is not a creative pass. Retain proportional independent review, owner-facing comparison and focused configuration/link/provenance/privacy checks. Review fallback decision cases without deliberately spending an API request on a forced failure; distinguish reviewed routing from an actually exercised live fallback.
 - [ ] Update the same PR and execution record with the amendment's approved scope, actual evidence, remaining limits and next owner review. Keep initial technical reviews as historical evidence; review the amendment against this checklist and the original baseline before returning it for QA.
 
-## Artwork budget to select
+## Artwork budget — A selected
 
-**A — Recommended:** Reuse the existing richer ¡Qué Bolas! API preview as comparison evidence, then produce **one new Rebulú concept** through the amended director-led flow. Maximum new manual generation invocations: one API invocation plus one native fallback only if needed. No new ¡Qué Bolas! generation/edit. Its existing preview is 1536×1024 (3:2), contains small cabinet pseudo-lettering and lacks card/crop checks; inspect and disclose those limits rather than silently promoting it or claiming it was produced under the amended guidance. Existing preview copies and proofs do not count as new generations.
+**A — APPROVED:** Reuse the existing richer ¡Qué Bolas! API preview as comparison evidence, then produce **one new Rebulú concept** through the amended director-led flow. Maximum new manual generation invocations: one API invocation plus one native fallback only if needed. No new ¡Qué Bolas! generation/edit. Its existing preview is 1536×1024 (3:2), contains small cabinet pseudo-lettering and lacks card/crop checks; inspect and disclose those limits rather than silently promoting it or claiming it was produced under the amended guidance. Existing preview copies and proofs do not count as new generations.
 
-**B — Fresh pair:** Produce one fresh improved concept for each game through the amended flow. Maximum new manual invocations: one API invocation per game plus at most one native fallback per failed job (two API invocations; up to two fallback invocations). Preserve all earlier originals. No unsolicited alternatives or follow-up revisions.
+**B — Not selected, fresh pair:** Produce one fresh improved concept for each game through the amended flow. Maximum new manual invocations: one API invocation per game plus at most one native fallback per failed job (two API invocations; up to two fallback invocations). Preserve all earlier originals. No unsolicited alternatives or follow-up revisions.
 
-**C — Guidance only:** Update agent/skill/routing and review existing artifacts; no new generation or edit. Record that fresh production under the amended flow remains unexercised.
+**C — Not selected, guidance only:** Update agent/skill/routing and review existing artifacts; no new generation or edit. Record that fresh production under the amended flow remains unexercised.
 
 These budgets govern manual invocations and saved outputs; exposed SDK/internal retries and uncertain API completion are recorded honestly. No further visual revision is included before the owner reviews the amended result.
 
@@ -28,4 +30,4 @@ These budgets govern manual invocations and saved outputs; exposed SDK/internal 
 
 This amendment prepares the more robust workflow for the existing [larger standalone design/artwork upgrade](../spec97/next-discussions.md). That upgrade still follows priority1 PixiJS adaptations and precedes platform integration; it is not performed in this PR. No application/gameplay code, catalogue availability, runtime export, release, deployment or final main merge is included. Existing global API setup changes remain outside this project PR; project policy will document the portable capability requirements and this explicitly selected fallback.
 
-The installed global `workflow/qa.md` contract requires approval of the concrete amendment checklist before additional implementation. The coordinator will record the owner's selected budget and approval here and in the execution record, then implement on the same PR branch.
+The installed global `workflow/qa.md` approval gate is satisfied by the owner response recorded above. Original routine scoped Git/PR authorization continues; final main merge, release and deployment remain separate.
