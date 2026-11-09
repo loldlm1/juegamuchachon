@@ -598,7 +598,15 @@
       "branch": "worker/spec117-issue121",
       "component_branch": "worker/spec117-issue121-payout",
       "started_from": "fb9202f",
-      "reasoning": "current model; main max, pure payout extraction xhigh"
+      "reasoning": "current model; main max, pure payout extraction xhigh",
+      "payout_component": {
+        "state": "independently-integrated-component",
+        "worker_commit": "c959425145b9b075104c3c765fdebb459276e601",
+        "merge_commit": "cedc32069e48e9783d24f8e12ee62c5328fd78bb",
+        "receipt": "../../work/spec117/issue-121-payout.md",
+        "validation": "fresh postmerge helper+legacy14/14; compile warnings-as-errors/scoped format/immutable-baseline diff PASS; helper100%, legacy profile96% source lines",
+        "scope_limit": "component only; whole T04 and T05 dependency gate remain pending"
+      }
     }
   },
   "integration_pr": {
