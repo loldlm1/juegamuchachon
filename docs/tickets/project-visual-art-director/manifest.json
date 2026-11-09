@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 111,
-  "phase": "all four tickets integrated and accepted; final Standards/Spec review and verification passed; PR116 ready for review; awaiting human review and separate main-merge authorization",
+  "phase": "original four tickets integrated and verified; QA1 checklist proposed; PR116 OPEN/draft awaiting owner checklist/artwork-budget approval",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/project-visual-art-director.md",
@@ -281,5 +281,14 @@
       115
     ],
     "merge_authorized": false
+  },
+  "qa1": {
+    "status": "proposed; awaiting owner approval",
+    "checklist": "../../work/spec111/qa1-art-direction-checklist.md",
+    "pr_comment": "https://github.com/loldlm1/juegamuchachon/pull/116#issuecomment-6730359836",
+    "pre_amendment_head": "8ddbdc3ab48a9e60ae7055b5d98fafc99e9cc5e9",
+    "selected_artwork_budget": null,
+    "implementation_started": false,
+    "new_images_generated": 0
   }
 }
