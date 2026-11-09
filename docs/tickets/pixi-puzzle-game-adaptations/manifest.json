@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 117,
-  "phase": "T03 locally accepted; T04 authoritative Rebulú unlocked",
+  "phase": "T03 locally accepted; T04 authoritative Rebulú/main and pure payout component in progress",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/pixi-puzzle-game-adaptations.md",
@@ -593,8 +593,12 @@
       "receipt": "../../work/spec117/issue-120.md"
     },
     "121": {
-      "state": "unlocked-next-frontier",
-      "accepted_prerequisite": 120
+      "state": "implementation-in-progress",
+      "accepted_prerequisite": 120,
+      "branch": "worker/spec117-issue121",
+      "component_branch": "worker/spec117-issue121-payout",
+      "started_from": "fb9202f",
+      "reasoning": "current model; main max, pure payout extraction xhigh"
     }
   },
   "integration_pr": {
