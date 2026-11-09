@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "scope": "QA1A historical Qué Bolas preview reuse only; static artwork/metadata/docs, no browser capture",
+  "immutableOriginalReviewBaseline": "28784a19ae3674bd3dc4279b87941b34ac2dc2f6",
+  "preservationBaseline": "4558286601c21d22370ccdcccfacbc1623b6a346",
+  "workerBranch": "worker/spec111-qa1-artifacts",
+  "workerPrecommitHead": "4558286601c21d22370ccdcccfacbc1623b6a346",
+  "integrationTipMergedBeforeHandoff": "4558286601c21d22370ccdcccfacbc1623b6a346",
+  "checkMethod": "One-off Python3 direct assertions using pathlib/hashlib/json/re/subprocess and Pillow read-only decode; git merge --no-edit spec/111-project-art-director; git diff --check. No committed test machinery.",
+  "results": {
+    "sourceAndCopyByteIdentity": "PASS",
+    "imageDecode": "PASS: PNG 1536x1024 RGB, opaque; 2468062 bytes",
+    "masterSha256": "2c05633d2d7d46cd3fb41bd9dd491371e31e39be0c1ddf92d530b15a9af5af04",
+    "sourcePromptByteIdentityAndHash": "PASS",
+    "promptSha256": "47373a9aa24be0f56f0ed68814b02c67fdf9eb8f0db30203776c98c66f1d9df0",
+    "verbatimHistoricalReview": "PASS",
+    "filteredReceiptMatchesPrivateSourceHash": "PASS",
+    "allCurrentAssetFilesHashAndBytes": {
+      "result": "PASS",
+      "count": 48
+    },
+    "previousAssetRecordsExactPreservation": {
+      "result": "PASS",
+      "count": 47
+    },
+    "otherInventoryFieldsExactPreservation": "PASS",
+    "existingTrackedMastersBytePreservation": {
+      "result": "PASS",
+      "count": 17
+    },
+    "provenancePreviousBytesExactPrefix": "PASS",
+    "markdownLocalLinks": {
+      "result": "PASS",
+      "count": 21
+    },
+    "jsonLocalArtifactAndEvidenceLinks": {
+      "result": "PASS",
+      "count": 11
+    },
+    "pendingConceptAndProductionUseFalse": "PASS",
+    "requestedVersusUnreturnedSettingsAndZeroNewCalls": "PASS",
+    "newPublicTextPrivacyAndWhitespace": "PASS: no private absolute path, credential value or machine/SDK version data copied",
+    "jsonDecode": "PASS",
+    "gitDiffCheck": "PASS",
+    "integrationAncestor": "PASS"
+  },
+  "fullSizeVisualInspection": "Actual source viewed at original detail before byte copy; inspection.md records game-specific strengths and tiny cabinet pseudo-lettering.",
+  "newQueBolasGenerationInvocations": 0,
+  "newImageEdits": 0,
+  "imageProcessing": false,
+  "redGreenRefactor": "not applicable: static byte copy/metadata/docs; ecc:tdd-workflow is the sole selected implementation/test provider",
+  "coverage": "not applicable; no executable behavior changed",
+  "remainingGates": [
+    "paired 320/288 px card and mobile proof with honest intrinsic 3:2 framing/crop labels",
+    "independent review",
+    "fresh owner reference approval for this exact preview"
+  ],
+  "notEstablished": [
+    "production/runtime approval",
+    "game availability/application integration",
+    "physical-device/performance acceptance",
+    "final-main-merge/release/deployment"
+  ]
+}

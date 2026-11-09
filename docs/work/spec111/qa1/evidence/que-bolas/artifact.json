@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "path": "design/identity/masters/que-bolas-api-reference-v2.png",
+  "sourceBasename": "que-bolas-api-preview.png",
+  "format": "PNG",
+  "width": 1536,
+  "height": 1024,
+  "mode": "RGB",
+  "alpha": "opaque RGB; no alpha channel",
+  "aspectRatio": "3:2",
+  "bytes": 2468062,
+  "sha256": "2c05633d2d7d46cd3fb41bd9dd491371e31e39be0c1ddf92d530b15a9af5af04",
+  "sourceSha256": "2c05633d2d7d46cd3fb41bd9dd491371e31e39be0c1ddf92d530b15a9af5af04",
+  "copy": "byte-identical",
+  "generationEvidence": "generation.json",
+  "productionUse": false,
+  "ownerReferenceApproval": "pending",
+  "preservedOriginals": [
+    {
+      "path": "design/identity/masters/que-bolas-concept-master-v1.png",
+      "sha256": "9a78e44bce521438591812ad846f527b29c09f38557cb9f051d4edd97a6edb3c"
+    },
+    {
+      "path": "design/identity/masters/rebulu-concept-initial-v1.png",
+      "sha256": "e01323025778d0ce15a8a9b94be276e2dd7bb8818e5303c9c41caa559823ad05"
+    }
+  ]
+}

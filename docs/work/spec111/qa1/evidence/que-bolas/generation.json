@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "specification": 111,
+  "amendment": "QA1, approved artwork budget A",
+  "purpose": "Reuse the existing API preview as additive concept-comparison evidence for ¡Qué Bolas! → Bubbo Bubbo; not an available game or production/runtime artwork.",
+  "status": "pending-independent-paired-size-and-owner-reference-review",
+  "authorization": "../../../qa1-art-direction-checklist.md",
+  "route": "Images API through the installed imagegen skill CLI; successful historical source run, not a QA1 invocation",
+  "sourcePreviewIdentifier": "codex-api-check-20261109T014329",
+  "sourceImageBasename": "que-bolas-api-preview.png",
+  "sourceReceiptSha256": "4a6f15c0ddf2632a0754c582ce7ba4b2e06a7514915c627c2acef0c0989de77d",
+  "sourceReceiptPolicy": "Public-safe allowlisted transcription; raw local receipt, absolute paths, account/credential state and machine/SDK details are not copied.",
+  "request": {
+    "modelRequested": "gpt-image-2.6-sunburst",
+    "qualityRequested": "high",
+    "sizeRequested": "1536x1024",
+    "imageCountRequested": 1,
+    "complexityExplicitlySent": false,
+    "complexityDocumentedDefault": "high",
+    "complexityDefaultEvidence": "Documented helper/API default only; omitted from the request and not returned by the CLI.",
+    "referencesAttached": [],
+    "editTargets": [],
+    "prompt": "prompt.txt",
+    "promptSha256": "47373a9aa24be0f56f0ed68814b02c67fdf9eb8f0db30203776c98c66f1d9df0",
+    "promptAugmentation": "none; exact saved source prompt",
+    "helperSha256": "b4345cf835e5b593b97df6bb2b70bda493b8a97eee4cabbc99b2fa57dba9b448"
+  },
+  "returnedSettings": {
+    "model": null,
+    "quality": null,
+    "complexity": null,
+    "reason": "The helper does not retain response-model or returned setting telemetry. Requested model/quality and documented defaults are not observed response settings."
+  },
+  "sourceHistory": {
+    "knownManualApiAttempts": 2,
+    "priorAttempt": {
+      "startedUtc": "2026-11-09T01:40:20Z",
+      "elapsedSeconds": 61.6,
+      "result": "local SDK Brotli decoder TypeError: process() takes no keyword arguments",
+      "serverCompletion": "unknown",
+      "billing": "unknown",
+      "evidenceBasis": "Coordinator handoff plus the successful receipt; this worker did not open the earlier private receipt or raw logs."
+    },
+    "repair": "Isolated Brotli>=1.2.0 corrected the local decoder before the successful retry; no application dependency or upstream helper change.",
+    "successfulAttempt": {
+      "verificationAttemptOrdinal": 2,
+      "manualGenerationInvocationsInSuccessfulVerification": 1,
+      "startedUtc": "2026-11-09T01:43:29.688613+00:00",
+      "finishedUtc": "2026-11-09T01:44:40.082730+00:00",
+      "elapsedSeconds": 70.39,
+      "cliExitCode": 0,
+      "result": "PASS-live-image-returned"
+    },
+    "sdkInternalRetries": "not captured; no count inferred",
+    "usageAndCost": "not captured by the helper; no usage, price or cost inferred",
+    "nativeFallbackUsed": false
+  },
+  "qa1Reuse": {
+    "newQueBolasGenerationInvocations": 0,
+    "newQueBolasEdits": 0,
+    "copyOperation": "byte-for-byte copy; no resize, crop, recompression or image processing",
+    "producedUnderAmendedDirectorFlow": false,
+    "newDirectorRoleClaim": false,
+    "sourceReview": "source-review.md",
+    "currentInspection": "inspection.md",
+    "master": "../../../../../../design/identity/masters/que-bolas-api-reference-v2.png"
+  },
+  "image": {
+    "format": "PNG",
+    "mode": "RGB",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2468062,
+    "sha256": "2c05633d2d7d46cd3fb41bd9dd491371e31e39be0c1ddf92d530b15a9af5af04"
+  },
+  "approval": {
+    "reuseAuthorized": true,
+    "ownerReferenceApproval": "pending for this exact reused preview",
+    "productionUse": false,
+    "previousOriginalApprovals": "unchanged; apply only to the two exact owner-kept originals"
+  },
+  "limits": [
+    "Tiny cabinet signs contain pseudo-lettering despite the no-lettering prompt.",
+    "The intrinsic 3:2 framing is retained. No 320/288 px card, mobile-browser or tighter-crop check has been performed in this reuse preparation.",
+    "Pair review, representative-size inspection, independent review and fresh owner reference approval remain pending.",
+    "This is concept preview artwork, not an implemented screen, runtime export, playable game, physical-device or performance acceptance.",
+    "Generation establishes no legal or trademark clearance."
+  ],
+  "tdd": {
+    "provider": "ecc:tdd-workflow replaces delegated Matt TDD",
+    "redGreenRefactor": "not applicable: static byte copy, metadata and documentation only",
+    "coverage": "not applicable; no executable behavior changed",
+    "checkpointCommits": "none; opt-in only"
+  }
+}
