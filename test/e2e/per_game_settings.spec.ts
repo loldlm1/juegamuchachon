@@ -1,9 +1,7 @@
 import { createHmac } from 'node:crypto';
-import {renameSync, writeFileSync} from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { expect, test } from './support/private';
 import { registerAndConfirm } from './support/player';
-import { steerButton } from './support/snake_ui';
 
 // Pinned Playwright can retain automatic ARIA error snapshots even with traces off.
 process.env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
@@ -48,7 +46,6 @@ test('owner selects snake conditions while player retains original quote and fix
   if (!['juegamuchachon_e2e_spec46_57','juegamuchachon_e2e_spec46_53','juegamuchachon_e2e_spec97_i108'].includes(database)) throw new Error('Expected the isolated settings browser database');
   const emails: string[] = [], roomIds: string[] = [];
   const context = await browser.newContext({baseURL,locale:'es-VE'});
-  const opponentContext = await browser.newContext({baseURL,locale:'es-VE'});
   try {
     const email = await registerAndConfirm(page,'future-owner'); emails.push(email);
     operator('Juegamuchachon.Admin.promote_owner(System.fetch_env!("FUTURE_OWNER_EMAIL")) |> then(fn {:ok, _} -> :ok end)',{FUTURE_OWNER_EMAIL:email});
@@ -74,20 +71,32 @@ test('owner selects snake conditions while player retains original quote and fix
     await page.getByRole('button',{name:'Guardar para nuevas ofertas'}).click();
     await expect(page.locator('#future-duration')).toHaveValue('60');
     await expect(page.locator('#flash-info')).toContainText('nuevas ofertas');
-    const output = operator('{:ok, room} = Juegamuchachon.Rooms.open_game_room("snake-primitive"); true = room.game_release == "0.5.0"; true = room.rules_version == "snake-configured-feedback-rules-v1"; IO.puts("FUTURE_ROOM:" <> room.id)');
+    const output = operator('{:ok, room} = Juegamuchachon.Rooms.open_game_room("snake-primitive"); true = room.game_release == "0.5.2"; true = room.rules_version == "snake-configured-feedback-rules-v1"; IO.puts("FUTURE_ROOM:" <> room.id)');
     const id = output.match(/FUTURE_ROOM:([0-9a-f-]{36})/)?.[1];
     if (!id) throw new Error('The configured game offer was not created.'); roomIds.push(id);
-    const player = await context.newPage(); emails.push(await registerAndConfirm(player,'future-player'));
+    const player = await context.newPage(); const playerEmail = await registerAndConfirm(player,'future-player'); emails.push(playerEmail);
     await player.goto('/saldo'); await player.locator('#recharge-amount').fill('100');
     await player.getByRole('button',{name:'Recarga simulada gratuita',exact:true}).click();
     await player.goto(`/salas/${id}`);
     await expect(player.getByRole('main')).toContainText('Duración: 60 segundos');
     await expect(player.getByRole('main')).toContainText('Comisión de prueba: 20,00%');
     await expect(player.locator('#prize-schedule-6')).toBeVisible();
-    await player.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();
+    await expect(player.getByRole('button',{name:'Reservar entrada y plaza',exact:true})).toBeDisabled();
+    // Set up a real pre-retirement held admission through the retained backend.
+    // Public commands and remembered mounts remain unavailable.
+    operator(`
+      email = System.fetch_env!("RETAINED_PLAYER")
+      true = String.match?(email, ~r/^future-player-[0-9a-f-]{36}@example\\.test$/)
+      {:ok, id} = Ecto.UUID.cast(System.fetch_env!("RETAINED_ROOM"))
+      Application.put_env(:juegamuchachon, :game_runtime_enabled, true)
+      :ok = Supervisor.terminate_child(Juegamuchachon.Supervisor, Juegamuchachon.GameRuntime.Supervisor)
+      {:ok, _} = Supervisor.restart_child(Juegamuchachon.Supervisor, Juegamuchachon.GameRuntime.Supervisor)
+      user = Juegamuchachon.Repo.get_by!(Juegamuchachon.Accounts.User, email: email)
+      {:ok, _} = Juegamuchachon.Rooms.join(Juegamuchachon.Accounts.Scope.for_user(user), id, %{"operation_id" => Ecto.UUID.generate(), "quote_id" => id})
+    `, {RETAINED_PLAYER: playerEmail, RETAINED_ROOM: id});
+    await player.reload();
     await expect(player.locator('#room-reserved')).toHaveText('25 chapitas');
-    // Keep the original room connection: leaving its last waiting connection
-    // intentionally releases the reservation under the existing lifecycle.
+    // Reading history must not acquire a lease or start this retired game.
     const discovery = await context.newPage();
     try {
       await discovery.goto('/');
@@ -124,52 +133,13 @@ test('owner selects snake conditions while player retains original quote and fix
     await page.getByRole('button',{name:'Guardar puerta de la plataforma',exact:true}).click();
     await expect(page.locator('#competition-enabled')).not.toBeChecked();
     await expect(page.locator('#admin-mode-status')).toContainText('Competición deshabilitada');
-    // The current configured offer must also mount the real snake client and
-    // keep its saved short deadline while the master admission gate drains.
-    await page.locator('#competition-enabled').check();
-    await page.getByRole('button',{name:'Guardar disponibilidad',exact:true}).click();
-    await page.locator('#maximum-players').fill('2'); await page.locator('#future-entry').fill('25');
-    await page.getByRole('button',{name:'Guardar para nuevas ofertas'}).click();
-    const playOutput = operator('{:ok, room} = Juegamuchachon.Rooms.open_game_room("snake-primitive"); true = room.game_release == "0.5.0"; true = room.rules_version == "snake-configured-feedback-rules-v1"; IO.puts("FUTURE_ROOM:" <> room.id)');
-    const playId = playOutput.match(/FUTURE_ROOM:([0-9a-f-]{36})/)?.[1];
-    if (!playId) throw new Error('The configured playable offer was not created.'); roomIds.push(playId);
-    const opponent = await opponentContext.newPage(); emails.push(await registerAndConfirm(opponent,'future-player'));
-    await opponent.goto('/saldo'); await opponent.locator('#recharge-amount').fill('100');
-    await opponent.getByRole('button',{name:'Recarga simulada gratuita',exact:true}).click();
-    for (const p of [player,opponent]) {
-      await p.goto(`/salas/${playId}`);
-      await expect(p.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-      await p.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();
-      await expect(p.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
-    }
-    for (const p of [player,opponent]) {
-      await expect(p.locator('#open-game')).toBeVisible(); await p.locator('#open-game').click();
-      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-status','running');
-      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-adapter','snake-configured-feedback-v1');
-      await expect(p.locator('#authoritative-game')).toHaveAttribute('data-game-release','0.5.0');
-      await expect(p.locator('#snake-contact-rules')).toContainText('ambas pierden una sola vez');
-      await expect(p.locator('#game-time')).toHaveText(/^Tiempo restante: (?:[12]?\d|30),\d s$/);
-      await expect(p.locator('#game-state')).toContainText('Masa ganada');
-      await steerButton(p, '#snake-east');
-    }
-    await page.locator('#platform-competition-enabled').uncheck(); await page.locator('#platform-practice-enabled').uncheck();
-    await page.getByRole('button',{name:'Guardar puerta de la plataforma',exact:true}).click();
-    await expect(player.locator('#authoritative-game')).toHaveAttribute('data-status','running');
-    await player.goto('/');
-    await player.getByRole('link',{name:'Volver a mi sala',exact:true}).click();
-    await player.locator('#open-game').click();
-    await expect(player.locator('#authoritative-game')).toHaveAttribute('data-status','running');
-    const clock = `/tmp/${database}_snake_clock`, next = `${clock}.next-${process.pid}`;
-    writeFileSync(next,'30000',{mode:0o600,flag:'wx'}); renameSync(next,clock);
-    await expect(player.locator('#authoritative-game')).toHaveAttribute('data-status',/^(pending_settlement|settled)$/,{timeout:20000});
-    await player.locator('#view-match-result').click();
-    await expect(player.locator('#match-result')).toHaveAttribute('data-status','settled');
-    await expect(player.locator('#match-entry')).toHaveText('25 chapitas');
-    await page.reload();
-    await expect(page.locator('#game-stat-settled')).toHaveText('1');
-    await expect(page.locator('#game-stat-fee_minor')).toHaveText('7,50 chapitas');
+    // The removed Canvas match/draining segment is covered independently by
+    // PerGameSettingsTest's retained configured runtime and exact receipt checks.
+    await player.goto(`/salas/${id}`);
+    await expect(player.locator('#competition-status')).toContainText('no disponible');
+    await expect(player.locator('canvas, #authoritative-game, #open-game')).toHaveCount(0);
   } finally {
-    await context.close(); await opponentContext.close();
+    await context.close();
     operator(`
       import Ecto.Query
       alias Juegamuchachon.{Repo, Rooms}

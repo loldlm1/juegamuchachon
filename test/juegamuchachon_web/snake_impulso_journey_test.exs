@@ -208,19 +208,15 @@ defmodule JuegamuchachonWeb.SnakeImpulsoJourneyTest do
     assert s["impulso"]["credit_ms"] == 200
   end
 
-  test "own availability is in the visible playing HUD outside the closed menu in both modes", %{
+  test "saved own availability does not reenable either retired presentation", %{
     conn: conn
   } do
     {match, first, _second, _a, _b} = start(conn)
 
-    for {path, root} <- [
-          {"/partidas/#{match.id}", "#authoritative-game"},
-          {"/practica/serpientes", "#snake-practice"}
-        ] do
-      page = get(first.conn, path) |> html_response(200) |> LazyHTML.from_document()
-      assert Enum.count(LazyHTML.query(page, "#{root} > header.snake-hud #snake-impulso")) == 1
-      assert Enum.count(LazyHTML.query(page, "#snake-game-menu #snake-impulso")) == 0
-    end
+    page = get(first.conn, "/partidas/#{match.id}") |> html_response(410)
+    refute page =~ "game-canvas"
+    assert page =~ "/partidas/#{match.id}/resultado"
+    assert get(first.conn, "/practica/serpientes").status == 404
   end
 
   test "foreign and revoked sessions cannot request another participant's private availability",
@@ -279,17 +275,25 @@ defmodule JuegamuchachonWeb.SnakeImpulsoJourneyTest do
           "recharge" => %{"operation_id" => Ecto.UUID.generate(), "amount" => "200"}
         })
 
-        assert post(player, "/salas/#{room.id}/entrar", %{
-                 "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
-               })
-               |> redirected_to() == "/salas/#{room.id}"
+        assert {:ok, _} =
+                 Juegamuchachon.GameFixtures.reserve_saved_snake(player, room.id, %{
+                   "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
+                 })
 
         %{user: user, conn: player}
       end
 
     [first, second] = players
 
-    for player <- players, do: assert({:ok, _, _} = live(player.conn, "/salas/#{room.id}"))
+    for player <- players,
+        do:
+          assert(
+            {:ok, _, _} =
+              live(
+                Juegamuchachon.GameFixtures.connect_saved_snake(player.conn, room.id),
+                "/salas/#{room.id}"
+              )
+          )
 
     match = Repo.get_by!(Rooms.Match, room_id: room.id)
     {match, first, second, channel(first, match.id), channel(second, match.id)}

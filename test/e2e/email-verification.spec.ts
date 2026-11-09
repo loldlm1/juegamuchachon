@@ -37,19 +37,18 @@ test('pending player practices locally, then explicitly verifies without an extr
   const snake = process.env.E2E_SNAKE_PREVIEW === '1';
   await page.goto('/');
   await expect(page.getByText('Puedes explorar y practicar.', {exact:false})).toBeVisible();
-  await page.goto(snake ? '/practica/serpientes' : '/practica/integracion');
   if (snake) {
-    await expect(page.getByRole('heading', {name:'Culebreo · Práctica local · 0.5.0', exact:true})).toBeVisible();
-    await expect(page.locator('#snake-practice')).toHaveAttribute('data-game-release', '0.5.0');
-  }
-  await page.locator('#practice-start').click();
-  await expect(page.locator(snake ? '#snake-practice' : '#local-practice')).toHaveAttribute('data-status', 'running');
-  if (!snake) {
+    expect((await page.goto('/practica/serpientes'))!.status()).toBe(404);
+    await expect(page.locator('#snake-practice')).toHaveCount(0);
+  } else {
+    await page.goto('/practica/integracion');
+    await page.locator('#practice-start').click();
+    await expect(page.locator('#local-practice')).toHaveAttribute('data-status', 'running');
     await page.locator('#practice-input').click();
     await expect(page.locator('#practice-state')).toContainText('Jugador: 1');
+    await page.locator('#practice-exit').click();
+    await expect(page.locator('#local-practice')).toHaveAttribute('data-status', 'disposed');
   }
-  await page.locator('#practice-exit').click();
-  await expect(page.locator(snake ? '#snake-practice' : '#local-practice')).toHaveAttribute('data-status', 'disposed');
   const unchangedMailbox = await context.newPage();
   await unchangedMailbox.goto('/dev/mailbox');
   await expect(unchangedMailbox.locator('#email-details__to')).toContainText(email);

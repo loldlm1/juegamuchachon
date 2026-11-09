@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {parseRunning, parseTerminal} from './protocol.ts'
-import {remainingTime} from './render.ts'
+import {remainingTime} from './state_helpers.ts'
 
 for (const seconds of [30, 60, 300]) test(`saved configured ${seconds}s snapshot and deadline retain finite bounds`, () => {
   const ids=['1','2']; const duration_ms=seconds*1000

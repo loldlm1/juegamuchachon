@@ -42,7 +42,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
               <%= if Catalog.staging_example?(game) or Catalog.snake_preview?(game) do %>
                 <p>
                   {if Catalog.snake_preview?(game),
-                    do: "Candidata #{game.game_release} en pruebas.",
+                    do: "En proyecto. Culebreo no está disponible.",
                     else: "Prueba temporal de staging."} Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.
                 </p>
                 <p>

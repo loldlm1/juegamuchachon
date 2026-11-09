@@ -35,14 +35,15 @@ defmodule Juegamuchachon.Catalog do
   def rebulu?(%Game{id: nil, slug: "rebulu"}), do: true
   def rebulu?(_), do: false
 
+  # Discovery remains visible even when the retained backend capability is disabled.
+  # A future renderer requires its own approved integration; saved contracts do not.
   def snake_preview do
-    if Integration.enabled?("snake-primitive"),
-      do: %Game{
-        slug: "serpientes-preview",
-        title: "Culebreo",
-        category: "Candidata 0.5.2",
-        game_release: "0.5.2"
-      }
+    %Game{
+      slug: "serpientes-preview",
+      title: "Culebreo",
+      category: "En proyecto",
+      game_release: "0.5.2"
+    }
   end
 
   def snake_preview?(%Game{id: nil, slug: "serpientes-preview"}), do: true
@@ -60,6 +61,9 @@ defmodule Juegamuchachon.Catalog do
   end
 
   # Persisted catalog flags never publish the future custom game or enable this fixture.
+
+  def available?(%Game{slug: "serpientes-preview"}, mode) when mode in [:competition, :practice],
+    do: false
 
   def available?(%Game{id: nil, slug: "rebulu"}, :practice),
     do: (Repo.get(Settings, 1) || %Settings{}).practice_enabled

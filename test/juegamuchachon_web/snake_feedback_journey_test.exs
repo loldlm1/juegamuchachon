@@ -73,13 +73,10 @@ defmodule JuegamuchachonWeb.SnakeFeedbackJourneyTest do
     assert match.contract["game_release"] == "0.5.2"
     assert match.contract["feedback_version"] == "encounter-v1"
 
-    for {path, root} <- [
-          {"/partidas/#{match.id}", "#authoritative-game"},
-          {"/practica/serpientes", "#snake-practice"}
-        ] do
-      page = get(first.conn, path) |> html_response(200) |> LazyHTML.from_document()
-      assert Enum.count(LazyHTML.query(page, "#{root} > header.snake-hud #snake-encounter")) == 1
-    end
+    page = get(first.conn, "/partidas/#{match.id}") |> html_response(410)
+    refute page =~ "game-canvas"
+    assert page =~ "/partidas/#{match.id}/resultado"
+    assert get(first.conn, "/practica/serpientes").status == 404
   end
 
   test "earned boundary return retains its original mass and cause across reconnect, protection and later spending",
@@ -190,7 +187,7 @@ defmodule JuegamuchachonWeb.SnakeFeedbackJourneyTest do
 
     assert finance([first, second]) == before
     Repo.update!(Ecto.Changeset.change(Repo.get!(Rooms.Match, match.id), contract: original))
-    assert get(first.conn, "/partidas/#{match.id}").status == 200
+    assert get(first.conn, "/partidas/#{match.id}").status == 410
     assert finance([first, second]) == before
   end
 
@@ -236,17 +233,25 @@ defmodule JuegamuchachonWeb.SnakeFeedbackJourneyTest do
           "recharge" => %{"operation_id" => Ecto.UUID.generate(), "amount" => "200"}
         })
 
-        assert post(player, "/salas/#{room.id}/entrar", %{
-                 "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
-               })
-               |> redirected_to() == "/salas/#{room.id}"
+        assert {:ok, _} =
+                 Juegamuchachon.GameFixtures.reserve_saved_snake(player, room.id, %{
+                   "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
+                 })
 
         %{user: user, conn: player}
       end
 
     [first, second | rest] = players
 
-    for player <- players, do: assert({:ok, _, _} = live(player.conn, "/salas/#{room.id}"))
+    for player <- players,
+        do:
+          assert(
+            {:ok, _, _} =
+              live(
+                Juegamuchachon.GameFixtures.connect_saved_snake(player.conn, room.id),
+                "/salas/#{room.id}"
+              )
+          )
 
     match = Repo.get_by!(Rooms.Match, room_id: room.id)
 

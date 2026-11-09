@@ -650,17 +650,22 @@ defmodule JuegamuchachonWeb.WeeklyRankingTest do
                })
                |> redirected_to() == "/saldo"
 
-        assert post(player, "/salas/#{room.id}/entrar", %{
-                 "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
-               })
-               |> redirected_to() == "/salas/#{room.id}"
+        assert {:ok, _} =
+                 Juegamuchachon.GameFixtures.reserve_saved_snake(player, room.id, %{
+                   "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
+                 })
 
         player
       end
 
     views =
       for player <- players do
-        {:ok, view, _} = live(player, "/salas/#{room.id}")
+        {:ok, view, _} =
+          live(
+            Juegamuchachon.GameFixtures.connect_saved_snake(player, room.id),
+            "/salas/#{room.id}"
+          )
+
         view
       end
 

@@ -151,18 +151,27 @@ defmodule JuegamuchachonWeb.SnakeFiniteCloseWireTest do
                })
                |> redirected_to() == "/saldo"
 
-        assert post(player, "/salas/#{room.id}/entrar", %{
-                 "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
-               })
-               |> redirected_to() == "/salas/#{room.id}"
+        assert {:ok, _} =
+                 Juegamuchachon.GameFixtures.reserve_saved_snake(player, room.id, %{
+                   "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
+                 })
 
         %{user: user, conn: player}
       end
 
-    for player <- players, do: assert({:ok, _, _} = live(player.conn, "/salas/#{room.id}"))
+    for player <- players,
+        do:
+          assert(
+            {:ok, _, _} =
+              live(
+                Juegamuchachon.GameFixtures.connect_saved_snake(player.conn, room.id),
+                "/salas/#{room.id}"
+              )
+          )
+
     match = Repo.get_by!(Rooms.Match, room_id: room.id)
     assert match.contract["game_release"] == "0.5.2"
-    assert get(hd(players).conn, "/partidas/#{match.id}").status == 200
+    assert get(hd(players).conn, "/partidas/#{match.id}").status == 410
     {match, players}
   end
 

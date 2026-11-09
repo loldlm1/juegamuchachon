@@ -53,7 +53,7 @@ defmodule JuegamuchachonWeb.SnakeSteeringJourneyTest do
     body = get(owner, "/admin/salas/configuracion?game=snake-primitive") |> html_response(200)
     assert body =~ "snake-configured-feedback-rules-v1"
     assert body =~ "giro según tamaño"
-    assert body =~ "Candidata 0.5.2"
+    assert body =~ "En proyecto"
     assert body =~ "future-room-settings"
   end
 
@@ -87,15 +87,24 @@ defmodule JuegamuchachonWeb.SnakeSteeringJourneyTest do
 
           join_id = Ecto.UUID.generate()
 
-          assert post(player, "/salas/#{room.id}/entrar", %{
-                   "join" => %{"operation_id" => join_id, "quote_id" => room.id}
-                 })
-                 |> redirected_to() == "/salas/#{room.id}"
+          assert {:ok, _} =
+                   Juegamuchachon.GameFixtures.reserve_saved_snake(player, room.id, %{
+                     "join" => %{"operation_id" => join_id, "quote_id" => room.id}
+                   })
 
           %{user: user, conn: player, join_id: join_id}
         end
 
-      for player <- players, do: assert({:ok, _, _} = live(player.conn, "/salas/#{room.id}"))
+      for player <- players,
+          do:
+            assert(
+              {:ok, _, _} =
+                live(
+                  Juegamuchachon.GameFixtures.connect_saved_snake(player.conn, room.id),
+                  "/salas/#{room.id}"
+                )
+            )
+
       match = Repo.get_by!(Rooms.Match, room_id: room.id)
       assert match.contract["movement_version"] == "size-aware-radius-v1"
       assert match.contract["camera"] == "own-follow-520"
@@ -196,10 +205,10 @@ defmodule JuegamuchachonWeb.SnakeSteeringJourneyTest do
                  Juegamuchachon.Money.format(row["prize_minor"] - 10_000)
                )
 
-        assert post(player.conn, "/salas/#{room.id}/entrar", %{
-                 "join" => %{"operation_id" => player.join_id, "quote_id" => room.id}
-               })
-               |> redirected_to() == "/salas/#{room.id}"
+        assert {:ok, _} =
+                 Juegamuchachon.GameFixtures.reserve_saved_snake(player.conn, room.id, %{
+                   "join" => %{"operation_id" => player.join_id, "quote_id" => room.id}
+                 })
 
         assert {:ok, %{wallet: ^wallet}} = Wallets.overview(Scope.for_user(player.user))
       end

@@ -171,19 +171,20 @@ defmodule JuegamuchachonWeb.GameDiagnosticsTest do
            |> response(202)
   end
 
-  test "practice context is user-bound and remains a client observation without a match or financial result",
+  test "retired practice context cannot authorize a public client observation",
        %{actors: [actor | _]} do
     Application.put_env(:juegamuchachon, :snake_preview_enabled, true)
     on_exit(fn -> Application.delete_env(:juegamuchachon, :snake_preview_enabled) end)
     {:ok, profile} = Juegamuchachon.Practice.snake_profile()
     %{token: token, run_id: run_id} = Diagnostics.practice_context(actor.user.id, profile)
     conn = log_in_user(build_conn(), actor.user) |> put_req_header("origin", origin())
-    assert conn |> post("/juegos/incidencias", report(token, "worker_failed")) |> response(202)
+    assert conn |> post("/juegos/incidencias", report(token, "worker_failed")) |> response(404)
     assert {:ok, events} = Diagnostics.Journal.export(run_id: run_id)
-    event = Enum.find(events, &(&1["phase"] == "worker_failed"))
-    assert event["mode"] == "practice"
-    assert event["trust"] == "client_observation"
-    refute Map.has_key?(event, "match_id")
+
+    refute Enum.any?(
+             events,
+             &(&1["phase"] == "worker_failed" and &1["trust"] == "client_observation")
+           )
   end
 
   test "revoked account proof is rechecked before a report is accepted", %{

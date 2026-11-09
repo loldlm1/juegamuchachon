@@ -73,8 +73,7 @@ defmodule JuegamuchachonWeb.SnakeSelectionJourneyTest do
         player = log_in_user(conn, user)
         assert get(player, "/") |> html_response(200) =~ "Culebreo"
 
-        assert post(player, "/juegos/serpientes-preview/competicion", %{}) |> redirected_to() ==
-                 "/salas"
+        assert post(player, "/juegos/serpientes-preview/competicion", %{}) |> response(403)
 
         assert post(player, "/saldo/recargas", %{
                  "recharge" => %{"operation_id" => Ecto.UUID.generate(), "amount" => "200"}
@@ -93,20 +92,34 @@ defmodule JuegamuchachonWeb.SnakeSelectionJourneyTest do
         attrs = %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
 
         for _ <- 1..2 do
-          assert post(player, "/salas/#{room.id}/entrar", %{"join" => attrs})
-                 |> redirected_to() == "/salas/#{room.id}"
+          assert {:ok, _} =
+                   Juegamuchachon.GameFixtures.reserve_saved_snake(player, room.id, %{
+                     "join" => attrs
+                   })
         end
 
         %{user: user, conn: player}
       end
 
     [first, second] = players
-    {:ok, lobby, _} = live(first.conn, "/salas/#{room.id}")
+
+    {:ok, lobby, _} =
+      live(
+        Juegamuchachon.GameFixtures.connect_saved_snake(first.conn, room.id),
+        "/salas/#{room.id}"
+      )
+
     assert has_element?(lobby, "#room-roster", first.user.username)
     assert has_element?(lobby, "#room-roster", second.user.username)
-    {:ok, _, _} = live(second.conn, "/salas/#{room.id}")
+
+    {:ok, _, _} =
+      live(
+        Juegamuchachon.GameFixtures.connect_saved_snake(second.conn, room.id),
+        "/salas/#{room.id}"
+      )
+
     match = Repo.get_by!(Rooms.Match, room_id: room.id)
-    assert has_element?(lobby, "#open-game[href='/partidas/#{match.id}']")
+    assert has_element?(lobby, "#retired-match-result[href='/partidas/#{match.id}/resultado']")
     assert match.contract["game_release"] == "0.5.2"
     assert match.contract["boost_quantum_ms"] == 500
 
@@ -466,15 +479,24 @@ defmodule JuegamuchachonWeb.SnakeSelectionJourneyTest do
           "recharge" => %{"operation_id" => Ecto.UUID.generate(), "amount" => "200"}
         })
 
-        assert post(player, "/salas/#{room.id}/entrar", %{
-                 "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
-               })
-               |> redirected_to() == "/salas/#{room.id}"
+        assert {:ok, _} =
+                 Juegamuchachon.GameFixtures.reserve_saved_snake(player, room.id, %{
+                   "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
+                 })
 
         %{user: user, conn: player}
       end
 
-    for player <- players, do: assert({:ok, _, _} = live(player.conn, "/salas/#{room.id}"))
+    for player <- players,
+        do:
+          assert(
+            {:ok, _, _} =
+              live(
+                Juegamuchachon.GameFixtures.connect_saved_snake(player.conn, room.id),
+                "/salas/#{room.id}"
+              )
+          )
+
     match = Repo.get_by!(Rooms.Match, room_id: room.id)
 
     channels =

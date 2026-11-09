@@ -1,7 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {parseRunning, parseTerminal} from './protocol.ts'
-import {worldPoint} from './render.ts'
 
 test('all actual adaptive rosters validate their own area and supply-derived geometry bounds', () => {
   for (let n=2;n<=12;n++) {
@@ -19,12 +18,4 @@ test('all actual adaptive rosters validate their own area and supply-derived geo
     const outcome={version:1,rules_version:'snake-adaptive-boost-rules-v1',payout_version:'snake-adaptive-v1',elapsed_ms:300000,players:players.map(p=>({user_id:p.user_id,score:0,rank:1}))}
     assert.ok(parseTerminal({status:'settled',outcome},ids))
   }
-})
-
-test('follow camera maps pointer and drawing coordinates in the same bounded viewport',()=>{
-  const canvas={getBoundingClientRect:()=>({left:10,top:20,width:440,height:440})} as HTMLCanvasElement
-  const center={x:900,y:-800}
-  assert.deepEqual(worldPoint(canvas,230,240,center),center)
-  assert.deepEqual(worldPoint(canvas,450,240,center),{x:1340,y:-800})
-  assert.deepEqual(worldPoint(canvas,230,20,center),{x:900,y:-1240})
 })
