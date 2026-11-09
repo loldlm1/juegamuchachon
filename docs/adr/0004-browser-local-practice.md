@@ -1,3 +1,5 @@
 # Run solo practice on the player's device
 
 The user accepted browser-local solo practice with bots, no wallet rewards and no use of competitive server-room capacity. Keep practice simulation off the VPS to preserve the small host's resources for shared gameplay, accepting that the first game needs a browser practice implementation instead of relying exclusively on a shared server-side simulation. Ordinary page, authentication and asset requests still use infrastructure; client-side isolation should contain ordinary practice failures without claiming immunity from every browser/device failure.
+
+**Puzzle-game clarification, 2026-11-09:** The owner selected browser-local solo practice without bots for Rebulú and ¡Qué Bolas!, using their three-minute rules and powers with local restart/exit and no competitive rooms, entries, prizes or rankings. Bots are game-specific rather than a requirement of all Práctica; the earlier Culebreo bot-practice mechanics/reference remain preserved. See the [adaptation discussion](../plans/pixi-games-backend-discussion.md).

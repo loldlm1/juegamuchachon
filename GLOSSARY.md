@@ -44,6 +44,10 @@ _Avoid_: Configuración global (como sinónimo)
 Un espacio de un juego en el que sus participantes comparten una instancia del juego al mismo tiempo.
 _Avoid_: Juego (como sinónimo de sala)
 
+**Cuenta regresiva de sala**:
+El plazo de espera restante antes del inicio automático de una partida con suficientes participantes conectados. Se distingue del tiempo de juego; el estado Listo o una sala llena pueden adelantar el inicio.
+_Avoid_: Duración de partida, tiempo de juego (como sinónimos)
+
 **Arena**:
 El espacio delimitado en el que se desplazan los participantes y aparece la comida durante una partida. Se distingue de la sala que aloja la partida.
 _Avoid_: Sala, partida (como sinónimos)
@@ -57,7 +61,7 @@ La aceleración temporal de una serpiente que consume masa ganada y reduce la pu
 _Avoid_: Boost, turbo, poder recolectable (como sinónimos)
 
 **Vista de juego**:
-La superficie visible dedicada a jugar una partida o Práctica, con la porción de la arena que observa el jugador, sus indicadores y sus controles. Se distingue de la arena completa y de la sala que aloja la partida.
+La superficie visible dedicada a jugar una partida o Práctica, con el tablero o la porción del espacio de juego que observa el jugador, sus indicadores y sus controles. Se distingue del espacio completo del juego y de la sala que aloja la partida.
 _Avoid_: Arena, sala (como sinónimos de vista de juego)
 
 **Vista previa de juego**:
@@ -73,12 +77,20 @@ El alimento procedente de la masa ganada que se pierde en una colisión. Su valo
 _Avoid_: Comida natural, premio (como sinónimos)
 
 **Práctica**:
-Modalidad de juego sin apuestas que permite entrenar a solas contra bots, sin premios ni efectos sobre el saldo.
+Modalidad de juego sin apuestas que permite entrenar a solas, con bots cuando las reglas del juego los contemplan, sin premios ni efectos sobre el saldo.
 _Avoid_: Sala con dinero (como sinónimo de práctica)
 
 **Partida**:
 Una competición finita de un juego, con participantes fijados al comenzar y un resultado al finalizar. Una sala es el espacio que la aloja.
 _Avoid_: Juego, sala (como sinónimos de partida)
+
+**Etapa de dificultad**:
+Un tramo temporal de una partida que comparte las mismas condiciones de dificultad para todos sus participantes. El paso a otra etapa conserva los tableros y la puntuación acumulada.
+_Avoid_: Nueva partida, reinicio (como sinónimos)
+
+**Línea de peligro**:
+El límite inferior del tablero de ¡Qué Bolas!, situado sobre el cañón, cuyo cruce por una bola unida al tablero termina el juego activo de ese participante. Su puntuación conservada sigue contando para la clasificación final.
+_Avoid_: Contacto con el cañón, último puesto automático (como sinónimos)
 
 **Reaparición**:
 El regreso de un participante al juego después de una colisión, dentro de la misma partida y sin aportar otra entrada. La puntuación que conserva depende de las reglas de esa partida.
@@ -87,6 +99,10 @@ _Avoid_: Nueva partida, nueva entrada, devolución de entrada (como sinónimos)
 **Puntuación de partida**:
 El resultado no monetario que determina la clasificación de un participante. En el juego de serpientes es el número entero de unidades de masa ganada que conserva al terminar, sin contar su cuerpo inicial.
 _Avoid_: Chapitas, premio, beneficio neto (como sinónimos de puntuación)
+
+**Clasificación en vivo de partida**:
+La comparación provisional de los participantes de una partida en curso, ordenados por su puntuación actual. Sus posiciones pueden cambiar hasta el resultado definitivo y se distinguen del ranking de ganancias acumuladas.
+_Avoid_: Resultado definitivo, ranking de ganancias (como sinónimos)
 
 **Empate de partida**:
 La igualdad de puntuación final entre dos o más participantes. Comparten posición y el importe conjunto de los premios correspondientes a los puestos que ocupan.
@@ -143,6 +159,10 @@ _Avoid_: Beneficio neto positivo, devolución de entrada (como sinónimos)
 **Beneficio neto de una partida**:
 La diferencia entre el premio recibido y la entrada aportada para esa partida. Es positivo únicamente si el premio supera la entrada.
 _Avoid_: Premio, importe retirado (como sinónimos de beneficio neto de una partida)
+
+**Beneficio neto provisional de partida**:
+El beneficio o la pérdida que correspondería a un participante si la partida terminara con las puntuaciones actuales y se aplicaran sus reglas de premios. Puede cambiar mientras se juega y no constituye un premio liquidado ni un saldo disponible.
+_Avoid_: Beneficio neto liquidado, saldo disponible (como sinónimos)
 
 **Recarga**:
 Una operación solicitada por un jugador para añadir a su saldo un importe positivo de chapitas enteras.

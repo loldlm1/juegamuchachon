@@ -26,15 +26,17 @@ Use a single-context layout with root `GLOSSARY.md` and `docs/adr/`. See `docs/a
 
 For every new game or game update, follow `docs/agents/games.md`: independent game versions, preserved match conditions and reuse of the platform's game/financial boundaries. Implement shared support incrementally from actual game needs.
 
-The handwritten Culebreo Canvas client is deprecated and frozen as a compatibility reference. Follow [game client boundaries](docs/agents/game-clients.md); preserve reusable mechanics, protocols, saved contracts and fixtures. The [current handoff priorities](docs/work/spec97/next-discussions.md) put PixiJS adaptations of Puzzling Potions and Bubbo Bubbo before a new Culebreo client or Phaser integration.
+The handwritten Culebreo Canvas client is deprecated. The [accepted adaptation discussion](docs/plans/pixi-games-backend-discussion.md) selects keeping Culebreo unplayable and retiring its active Canvas presentation during the future puzzle-game implementation, superseding active-client retention. Follow [game client boundaries](docs/agents/game-clients.md); preserve the immutable source reference, backend mechanics, renderer-neutral protocols, saved contracts/results and useful pure practice/fixtures. The [current handoff priorities](docs/work/spec97/next-discussions.md) put Rebulú then ¡Qué Bolas! with minimum working platform integration before the larger standalone artwork upgrade, final reviewed-design binding and a future Culebreo client. This guidance does not claim the retirement or adaptations are implemented.
 
 ### Execution records
 
-Keep one committed execution record per specification in `docs/work/spec-<number>.md`, with ticket evidence linked from that record. Reconcile its scope, original review baseline, Git/PR state and validation before resuming work. Project art-director execution: `docs/work/spec-111.md`. Backend alignment execution: `docs/work/spec-97.md`. Design 0.2.0 execution: `docs/work/spec-83.md`. Prior visual identity execution: `docs/work/spec-64.md`. Prior snake primitive execution: `docs/work/spec-46.md`. Prior QA improvement execution: `docs/work/spec-27.md`.
+Keep one committed execution record per specification in `docs/work/spec-<number>.md`, with ticket evidence linked from that record. Reconcile its scope, original review baseline, Git/PR state and validation before resuming work. Pixi puzzle-game execution: `docs/work/spec-117.md`. Project art-director execution: `docs/work/spec-111.md`. Backend alignment execution: `docs/work/spec-97.md`. Design 0.2.0 execution: `docs/work/spec-83.md`. Prior visual identity execution: `docs/work/spec-64.md`. Prior snake primitive execution: `docs/work/spec-46.md`. Prior QA improvement execution: `docs/work/spec-27.md`.
 
 ### Local verification
 
 Use [docs/agents/verification.md](docs/agents/verification.md) to select existing functional, browser and sustained-performance checks, identify each execution environment and apply the bounded diagnostic approach. Preserve the approved task's actual acceptance requirements; simulated time and host metadata alone do not prove native performance or a slowdown cause.
+
+For the selected Pixi adaptations, the [forward handoff](docs/work/spec97/next-discussions.md) separates standalone frontend mockups/assets/artwork from later actual Phoenix/frontend/backend integration. No deployment, including staging/production or remotely hosted design previews, until combined frontend/backend integration and reviewed-design binding are finalized with their local checks. Local development/design review remains allowed. Deployment still needs separate authorization after this prerequisite is met.
 
 ### Operator credential defaults
 

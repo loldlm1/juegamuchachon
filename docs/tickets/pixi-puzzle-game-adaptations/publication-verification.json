@@ -1,0 +1,281 @@
+{
+  "repository": "loldlm1/juegamuchachon",
+  "parent_issue": 117,
+  "approved_response": "Looks great, go ahead!",
+  "source_specification_sha256": "b670ae7426f4aa133bcfd3817c3c966c6f9dfe82c518d4a1008dbd6cf518253b",
+  "primary_verification": "passed",
+  "independent_verification": "passed; separate read-only live audit confirmed all published fields, native relationships, unchanged sources and parent preservation; no findings",
+  "parent_title_body_state_labels_comments_preserved": true,
+  "exact_child_set": [
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128
+  ],
+  "ticket_count": 11,
+  "acceptance_criterion_count": 102,
+  "direct_blocking_edge_count": 10,
+  "initial_frontier_issue_numbers": [
+    118,
+    119
+  ],
+  "approved_sources_unchanged": true,
+  "publication_body_transform": "Only the textual Blocked by section is omitted for tickets whose blockers are native GitHub edges; root None sections remain. Acceptance text unchanged.",
+  "tickets": [
+    {
+      "key": "T01",
+      "issue_number": 118,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/118",
+      "title": "Play Rebulú solo Práctica",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "unassigned": true,
+      "native_parent": 117,
+      "body_matches_published_file": true,
+      "approved_source_unchanged": true,
+      "published_body_sha256": "a1b09b550d736dd51a15763d3722e5c8d1580405a5713af596a18e515a0ce93d",
+      "blocked_by": [],
+      "blocking": [
+        120
+      ],
+      "criteria": 10
+    },
+    {
+      "key": "T02",
+      "issue_number": 119,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/119",
+      "title": "Retire Culebreo presentation and preserve history",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "unassigned": true,
+      "native_parent": 117,
+      "body_matches_published_file": true,
+      "approved_source_unchanged": true,
+      "published_body_sha256": "5ac0da6454a94cdad070eafd200370a54e35be42a87f5dbd69e1bc871febef85",
+      "blocked_by": [],
+      "blocking": [
+        128
+      ],
+      "criteria": 8
+    },
+    {
+      "key": "T03",
+      "issue_number": 120,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/120",
+      "title": "Complete Rebulú timed practice rules",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "unassigned": true,
+      "native_parent": 117,
+      "body_matches_published_file": true,
+      "approved_source_unchanged": true,
+      "published_body_sha256": "65856c8d6ac3ce7b3c7328a5e860e73c5b53e434f0df5eedf8a9372f4437ba1c",
+      "blocked_by": [
+        118
+      ],
+      "blocking": [
+        121
+      ],
+      "criteria": 9
+    },
+    {
+      "key": "T04",
+      "issue_number": 121,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/121",
+      "title": "Play and settle an authoritative Rebulú match",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "unassigned": true,
+      "native_parent": 117,
+      "body_matches_published_file": true,
+      "approved_source_unchanged": true,
+      "published_body_sha256": "dba2480051f08755bfaf3e6374836fc025cbc7c1b8bdc8311ab518e6cf6006c8",
+      "blocked_by": [
+        120
+      ],
+      "blocking": [
+        122
+      ],
+      "criteria": 10
+    },
+    {
+      "key": "T05",
+      "issue_number": 122,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/122",
+      "title": "Operate Rebulú rooms for two to six players",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "unassigned": true,
+      "native_parent": 117,
+      "body_matches_published_file": true,
+      "approved_source_unchanged": true,
+      "published_body_sha256": "69b83b49c4357751a346753f0481bb04d2534fffa6cbd5b3b5b2a46f5289da37",
+      "blocked_by": [
+        121
+      ],
+      "blocking": [
+        123
+      ],
+      "criteria": 9
+    },
+    {
+      "key": "T06",
+      "issue_number": 123,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/123",
+      "title": "Follow Rebulú live position and Neto provisional",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "unassigned": true,
+      "native_parent": 117,
+      "body_matches_published_file": true,
+      "approved_source_unchanged": true,
+      "published_body_sha256": "25844a40f25dacb9c5160d40b456104b62e3f588e7a73369e191f89c87d2aa79",
+      "blocked_by": [
+        122
+      ],
+      "blocking": [
+        124
+      ],
+      "criteria": 9
+    },
+    {
+      "key": "T07",
+      "issue_number": 124,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/124",
+      "title": "Recover Rebulú play and inspect settled rankings",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "unassigned": true,
+      "native_parent": 117,
+      "body_matches_published_file": true,
+      "approved_source_unchanged": true,
+      "published_body_sha256": "a2956fec2b2b9cd637824a2b2b702e925ea53b1ad69812b6892cd98da830401a",
+      "blocked_by": [
+        123
+      ],
+      "blocking": [
+        125
+      ],
+      "criteria": 9
+    },
+    {
+      "key": "T08",
+      "issue_number": 125,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/125",
+      "title": "Play ¡Qué Bolas! solo Práctica",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "unassigned": true,
+      "native_parent": 117,
+      "body_matches_published_file": true,
+      "approved_source_unchanged": true,
+      "published_body_sha256": "dec676c1521a80295e203ddf551a93d04701e9715ba3a57bd79cd940febf2907",
+      "blocked_by": [
+        124
+      ],
+      "blocking": [
+        126
+      ],
+      "criteria": 9
+    },
+    {
+      "key": "T09",
+      "issue_number": 126,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/126",
+      "title": "Complete ¡Qué Bolas! finite practice rules",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "unassigned": true,
+      "native_parent": 117,
+      "body_matches_published_file": true,
+      "approved_source_unchanged": true,
+      "published_body_sha256": "878cad702c26237cc3563495da07e4557a058036648eda9378c42dd5a182e780",
+      "blocked_by": [
+        125
+      ],
+      "blocking": [
+        127
+      ],
+      "criteria": 9
+    },
+    {
+      "key": "T10",
+      "issue_number": 127,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/127",
+      "title": "Play and settle an authoritative ¡Qué Bolas! match",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "unassigned": true,
+      "native_parent": 117,
+      "body_matches_published_file": true,
+      "approved_source_unchanged": true,
+      "published_body_sha256": "5044bf1b1b412289036f56382e97ed658412c8cbd6920090a45e50e82db99489",
+      "blocked_by": [
+        126
+      ],
+      "blocking": [
+        128
+      ],
+      "criteria": 10
+    },
+    {
+      "key": "T11",
+      "issue_number": 128,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/128",
+      "title": "Complete both game journeys and the local handoff",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "unassigned": true,
+      "native_parent": 117,
+      "body_matches_published_file": true,
+      "approved_source_unchanged": true,
+      "published_body_sha256": "6cc4d5b29d774f5b4e53ab7c325b175925d5e20ec1aa53f2c6e1c4eb817f1848",
+      "blocked_by": [
+        119,
+        127
+      ],
+      "blocking": [],
+      "criteria": 10
+    }
+  ],
+  "implementation_started": false,
+  "commits_or_prs_created": false,
+  "deployment_performed": false,
+  "final_local_validation": {
+    "markdown_documents": 32,
+    "local_links_and_anchors": 121,
+    "json_documents": 2,
+    "approved_and_published_body_hashes": "passed",
+    "whitespace": "passed",
+    "application_tests_executed": false
+  }
+}
