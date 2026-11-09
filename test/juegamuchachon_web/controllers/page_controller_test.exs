@@ -51,6 +51,11 @@ defmodule JuegamuchachonWeb.PageControllerTest do
              &Juegamuchachon.Catalog.snake_preview?/1
            )
 
+    assert Enum.any?(
+             Juegamuchachon.Catalog.list_public_games(),
+             &Juegamuchachon.Catalog.rebulu?/1
+           )
+
     assert game.slug == "personalizado"
     refute game.competition_enabled
     refute game.practice_enabled

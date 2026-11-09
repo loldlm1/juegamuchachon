@@ -32,7 +32,7 @@ The50-case covered command used these exact targets: retirement, `game_transport
 
 ## Coverage and environment
 
-The passing `cover/issue119-final.coverdata` was analyzed using the installed Mix source-line convention: discard generated line0, deduplicate source lines and count a line covered if any entry has a positive hit. These are BEAM source-line metrics, not branches/functions or overall application coverage.
+These are **pre-T01-merge T02 measurements** at the worker implementation source. The passing `cover/issue119-final.coverdata` was analyzed using the installed Mix source-line convention: discard generated line0, deduplicate source lines and count a line covered if any entry has a positive hit. These are BEAM source-line metrics, not branches/functions or overall application coverage.
 
 | Affected module | Covered / source lines | Coverage |
 | --- | --- | --- |
@@ -68,4 +68,8 @@ Full application/backend coverage, combined source-consistent whole-module80% ac
 
 ## Git handoff
 
-The worker is committing the scoped implementation before merging the newly integrated T01 tip `12a03ae645e6d101c07c5c1f7cd9fd5127b79764`. The current-source reconciliation/check outcome and final commit pointers follow after that merge; the immutable original review baseline above does not change. The coordinator owns the next combined coverage/acceptance decision.
+Implementation commit **`d8bd42c`** was followed by merge **`f919efb`** of actual integration `12a03ae645e6d101c07c5c1f7cd9fd5127b79764` (T01). Four conflicts in Catalog, PracticeController, PracticeHTML and the shared PageController test were resolved explicitly: preserve Rebulú identity/mode clauses, initialization, route, action and complete native template; retain the hard-future Snake mode denial, absent Snake practice actions/templates/routes and explicit private fixture handling. The shared catalog test independently retains one persisted custom row and both virtual identities.
+
+The owned worktree's locked `npm ci --ignore-scripts --no-audit --no-fund` passed (51 packages,8s); root installation was not reused as mutable worker output. Postmerge focused command with the owned partition and seed119117 selected `culebreo_retirement_test.exs`, `rebulu_practice_journey_test.exs`, `controllers/page_controller_test.exs` and `practice_journey_test.exs`: **19/19 PASS**,4.3s. The same actual short browser/build command above was repeated against the merged source with output `browser-merged`: **1/1 PASS**,16.5s journey /1.1min command. It again observed unavailable direct access/history, zero stale-selection Canvas/worker/game-socket work and no page error while the Rebulú client foundation was present. The actual merged launcher rebuilt app/CSS/Rebulú assets and the retained private Snake worker. No broader legacy/coverage campaign was repeated for shifted shared-module line mapping.
+
+The coordinator subsequently added only execution/manifest/agent-guide/director/PR documentation and one license EOF correction; those will be merged from actual root tip immediately before handoff and directly checked. The immutable original review baseline above remains unchanged. The coordinator owns the combined current-source whole-module coverage/acceptance gate, issue state and integration/PR evidence.
