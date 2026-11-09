@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "specification": 111,
+  "amendment": "QA1 approved budget A; director-led Rebulú and paired proof",
+  "immutableOriginalReviewBaseline": "28784a19ae3674bd3dc4279b87941b34ac2dc2f6",
+  "preservationBaseline": "51861c8a90a1596b90be80825d6cdf7bd5e08c92",
+  "original47RecordBaseline": "4558286601c21d22370ccdcccfacbc1623b6a346",
+  "workerBranch": "worker/spec111-qa1-artifacts",
+  "integrationTipMergedBeforeHandoff": "51861c8a90a1596b90be80825d6cdf7bd5e08c92",
+  "checkMethod": "One-off Python3/pathlib/hashlib/json/re/subprocess/Pillow read-only assertions; existing finite Playwright browser capture; git merge --no-edit spec/111-project-art-director; git diff --check. Helpers remain outside Git; no new testing machinery.",
+  "results": {
+    "allCurrentAssetFingerprints": {
+      "result": "PASS",
+      "count": 49
+    },
+    "localInventorySourcePaths": {
+      "result": "PASS",
+      "count": 28,
+      "historicalHttpsPointersOutsideFilesystemCheck": 3
+    },
+    "previous48AssetRecordsExactPreservation": "PASS",
+    "original47RecordsExactPreservation": "PASS",
+    "otherInventoryFieldsExactPreservation": "PASS",
+    "existingTrackedMastersExactBytePreservation": {
+      "result": "PASS",
+      "count": 18
+    },
+    "historical115EvidenceExactBytePreservation": {
+      "result": "PASS",
+      "count": 6
+    },
+    "provenanceExactPreviousPrefix": "PASS",
+    "newMasterDecode": "PASS: opaque RGB PNG, 1536×1024 (3:2), 2,753,910 bytes",
+    "newMasterSha256": "dac00af09769a1e7c2fdb012352e4d175d7e870b409413dbdc17cdda301ac664",
+    "directorRawStoredAndSubmittedPromptLineage": "PASS: stored terminal LF only; submitted text equals released director hash",
+    "rawDirectorBriefAndPortablePathOnlyNormalization": "PASS: source/portable hashes retained; public brief preserves creative text",
+    "nativeLaunchSourceHashesAndSelectedRoleMax": "PASS: coordinator-provided native launch receipt checked against actual source bytes; no per-token/model telemetry inferred",
+    "singleApiRequestAndNoFallback": "PASS: one manual helper invocation; underlying HTTP attempt count unexposed; no fallback/retry/variant",
+    "newQueBolasGenerationOrEdits": 0,
+    "pendingApprovalProductionUseFalse": "PASS",
+    "browserCapturedSourcesAndScreenshotHashes": "PASS",
+    "browserSizeFontDecodeLinksOverflow": {
+      "result": "PASS",
+      "viewports": [
+        "1280x1050",
+        "390x844"
+      ],
+      "dpr": 1,
+      "imagesPerViewport": 7,
+      "fullFrameReferenceWidths": [
+        320,
+        288
+      ],
+      "loadedLocalLinksAndResources": 9,
+      "browserErrors": 0,
+      "horizontalOverflow": false
+    },
+    "directMarkdownLocalTargets": {
+      "result": "PASS",
+      "count": 33
+    },
+    "directHtmlLocalTargets": {
+      "result": "PASS",
+      "count": 15
+    },
+    "directJsonEvidenceTargets": {
+      "result": "PASS",
+      "count": 11
+    },
+    "publicJsonDecodePrivacyNewlinesWhitespace": "PASS",
+    "gitDiffCheck": "PASS",
+    "ownedScopeOnly": "PASS",
+    "currentIntegrationAncestor": "PASS"
+  },
+  "browserDiagnosticCorrection": "Initial ratio tolerance was stricter than CSS 1/64px layout quantization: 320px-wide auto-height rounded by 0.005208 px. Corrected the external diagnostic tolerance; no image/HTML correction. This is not intended TDD RED.",
+  "actualVisualInspection": "Worker viewed actual new master and both actual captures; full/card/mobile observations and limitations retained in evidence/rebulu/inspection.md.",
+  "knownCreativeLimits": [
+    "Rebulú top scalloped rack arch clipped",
+    "Rebulú adjacent swap/falling relationship less unequivocal than matching/liquid cascade, especially at 288 px",
+    "Qué Bolas tiny cabinet pseudo-lettering and dense reduced background detail remain disclosed"
+  ],
+  "tddProvider": "ecc:tdd-workflow replaces delegated Matt TDD",
+  "redGreenRefactor": "not applicable: static art/HTML/metadata/docs only",
+  "coverage": "not applicable; no executable product behavior changed",
+  "remainingGates": [
+    "fresh independent visual/technical review after integration",
+    "fresh owner reference review of both exact QA1 concepts",
+    "separate future runtime-art approval/integration scope"
+  ],
+  "limits": [
+    "local Chromium emulation only; no physical-device/touch/performance acceptance",
+    "no new application behavior/dependencies or whole-design implementation",
+    "no final-main merge/release/deployment authorization",
+    "no extra generation or revision before owner review"
+  ]
+}
