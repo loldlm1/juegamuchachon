@@ -4,6 +4,7 @@ import { randomBytes } from 'node:crypto';
 import { constants, deflateRawSync, inflateRawSync } from 'node:zlib';
 import { expect, test, type Page } from './support/private';
 import { registerAndConfirm } from './support/player';
+import {startSourceCoverage,saveSourceCoverage} from './support/source-coverage';
 
 test.use({trace: 'off', screenshot: 'off', video: 'off'});
 test.setTimeout(120_000);
@@ -260,7 +261,11 @@ test('finite fixture freezes a durable pending-settlement result and reads it af
   try {
     const second=await context.newPage();await player(page,'game-one');await player(second,'game-two');
     await enter(page,room);await enter(second,room);await expect(page.locator('#open-game')).toBeVisible();
+    await startSourceCoverage(page);
     await page.locator('#open-game').click();
+    await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status','running');
+    await page.keyboard.press('ArrowRight');await page.keyboard.press('ArrowLeft');
+    await expect.poll(async()=>Number(await page.locator('#authoritative-game').getAttribute('data-sequence'))).toBeGreaterThan(0);
     await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status',/^(pending_settlement|settled)$/,{timeout:20000});
     await expect(page.locator('#game-status')).toHaveText(/^(Resultado guardado\. Liquidación pendiente\.|Partida liquidada una vez\. Consulta tu Premio y beneficio neto\.)$/);
     await expect(page.locator('#game-right')).toBeDisabled();
@@ -268,6 +273,7 @@ test('finite fixture freezes a durable pending-settlement result and reads it af
     expect(outcome).not.toContain('Participante ');
     expect(outcome).not.toContain('@');
     expect(outcome).toMatch(/player_[a-f0-9]+: puesto/);
+    await saveSourceCoverage(page,'fixture-phoenix');
     await page.reload();
     await expect(page.locator('#authoritative-game')).toHaveAttribute('data-status',/^(pending_settlement|settled)$/);
     await expect(page.locator('#game-state')).toHaveText(outcome!);
