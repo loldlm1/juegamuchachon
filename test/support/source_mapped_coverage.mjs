@@ -1,5 +1,6 @@
 // Evidence conversion only. The pinned converter is installed outside the app.
 // Usage: COVERAGE_TOOL_ROOT=/private/pinned/tool/tree node this-file evidence-dir
+// PHOENIX_BUNDLE_PATH may select the existing exact build in another worktree.
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {readFile,writeFile,readdir} from 'node:fs/promises'
@@ -13,19 +14,23 @@ const convert=requireTool('v8-to-istanbul'),{createCoverageMap}=requireTool('ist
 assert.equal(requireTool('v8-to-istanbul/package.json').version,'9.3.0')
 assert.equal(requireTool('istanbul-lib-coverage/package.json').version,'3.2.2')
 const digest=value=>createHash('sha256').update(value).digest('hex')
-const combined=createCoverageMap({}),sources=new Map(),captures=[]
+const sources=new Map(),captures=[],modules=[]
+const summary=file=>{
+  const result=file.toSummary().toJSON()
+  for(const metric of Object.values(result))if(metric.total===0)metric.pct=null // N/A, never default100.
+  return result
+}
 let sanity=false
 for(const filename of (await readdir(dir)).filter(name=>/-(?:native|phoenix)\.json$/.test(name)).sort()){
   const capture=JSON.parse(await readFile(join(dir,filename),'utf8'))
   if(!capture.entries)continue
-  const scoped=createCoverageMap({})
-  for(const entry of capture.entries){
+  for(const [entryIndex,entry] of capture.entries.entries()){
     assert.ok(entry.source&&entry.functions.length,'empty coverage cannot establish a module')
     const encoded=entry.source.match(/\/\/# sourceMappingURL=data:application\/json[^,]*;base64,([^\s]+)/)?.[1]
     assert.ok(encoded,`${filename}: exact captured source must contain its map`)
     const rawMap=Buffer.from(encoded,'base64').toString('utf8'),map=JSON.parse(rawMap)
-    const scriptPath=capture.scriptPath||join(root,'priv/static/assets/js/app.js')
-    if(capture.kind==='actual Phoenix browser journey')assert.equal(entry.source,await readFile(scriptPath,'utf8'),'served/captured bundle must match the exact local build')
+    const scriptPath=capture.scriptPath||process.env.PHOENIX_BUNDLE_PATH||join(root,'priv/static/assets/js/app.js')
+    if(capture.kind==='actual Phoenix browser journey')assert.ok(entry.source===await readFile(scriptPath,'utf8'),'served/captured bundle must match the exact local build')
     const converter=convert(scriptPath,0,{source:entry.source})
     await converter.load();converter.applyCoverage(entry.functions)
     const data=converter.toIstanbul(),selected={},unmeasured=[]
@@ -42,27 +47,29 @@ for(const filename of (await readdir(dir)).filter(name=>/-(?:native|phoenix)\.js
         sanity=true
         continue
       }
-      assert.equal(original,await readFile(path,'utf8'),`${path}: captured source differs from current disk`)
-      assert.ok(!sources.has(path)||sources.get(path)===hash,`${path}: captures contain different source revisions`)
-      sources.set(path,hash)
-      if(!Object.keys(file.fnMap).length||!Object.keys(file.branchMap).length){
-        unmeasured.push({path,reason:'no mapped function/branch denominator in this capture; excluded rather than default-covered'})
+      const currentPath=join(root,path.slice(path.lastIndexOf('/assets/js/')+1))
+      assert.ok(original===await readFile(currentPath,'utf8'),`${path}: captured source differs from current disk`)
+      assert.ok(!sources.has(currentPath)||sources.get(currentPath)===hash,`${path}: captures contain different source revisions`)
+      sources.set(currentPath,hash)
+      if(!Object.keys(file.fnMap).length&&!Object.keys(file.branchMap).length){
+        unmeasured.push({path:relative(root,currentPath),reason:'no mapped function or branch denominator in this entry; excluded rather than default-covered'})
         continue
       }
-      selected[path]=file
+      file.path=currentPath;selected[currentPath]=file
     }
-    scoped.merge(selected);combined.merge(selected)
-    captures.push({filename,kind:capture.kind,url:entry.url,bundleSha256:digest(entry.source),mapSha256:digest(rawMap),sourceSha256:Object.fromEntries(sources),unmeasured})
+    const scoped=createCoverageMap(selected)
+    const measured=scoped.files().map(path=>{
+      const file=scoped.fileCoverageFor(path)
+      return {path:relative(root,path),sourceSha256:sources.get(path),...summary(file),uncoveredLines:file.getUncoveredLines(),
+        uncoveredBranches:Object.entries(file.data.b).filter(([,hits])=>hits.some(hit=>hit===0)).map(([id])=>file.data.branchMap[id].loc)}
+    })
+    modules.push(...measured.map(module=>({filename,entryIndex,...module})))
+    captures.push({filename,entryIndex,kind:capture.kind,url:entry.url,bundleSha256:digest(entry.source),mapSha256:digest(rawMap),unmeasured,modules:measured})
+    await writeFile(join(dir,`${filename}.entry-${entryIndex}.istanbul.json`),JSON.stringify(scoped.toJSON()))
   }
-  await writeFile(join(dir,`${filename}.istanbul.json`),JSON.stringify(scoped.toJSON()))
 }
 assert.ok(sanity,'a source-mapped nested-zero sanity capture is required')
-assert.ok(combined.files().some(path=>path.endsWith('/rebulu/scene.ts')),'native scene must be measured')
-if(captures.some(capture=>capture.kind==='actual Phoenix browser journey'))for(const module of ['app.js','game.js'])assert.ok(combined.files().some(path=>path.endsWith(`/assets/js/${module}`)),`${module} must be measured`)
-const modules=combined.files().map(path=>{
-  const file=combined.fileCoverageFor(path)
-  return {path:relative(root,path),sourceSha256:sources.get(path),...file.toSummary().toJSON(),uncoveredLines:file.getUncoveredLines(),
-    uncoveredBranches:Object.entries(file.data.b).filter(([,hits])=>hits.some(hit=>hit===0)).map(([id])=>file.data.branchMap[id].loc)}
-})
-await writeFile(join(dir,'source-mapped-summary.json'),JSON.stringify({metric:'v8-to-istanbul 9.3.0 original-source line/branch/function metrics; V8 ranges, not AST instrumentation',sanity:'PASS: missed nested function body line3 and false branch line6 remain zero',captures,modules},null,2))
+assert.ok(modules.some(module=>module.path.endsWith('/rebulu/scene.ts')),'native scene must be measured')
+if(captures.some(capture=>capture.kind==='actual Phoenix browser journey'))for(const name of ['app.js','game.js'])assert.ok(modules.some(module=>module.path===`assets/js/${name}`),`${name} must be measured`)
+await writeFile(join(dir,'source-mapped-summary.json'),JSON.stringify({aggregation:'Independent per-entry metrics; no union of differing generated function/branch maps',mapHashConvention:'SHA256 of raw decoded inline-map UTF-8 bytes',metric:'v8-to-istanbul 9.3.0 original-source line/branch/function metrics; V8 ranges, not AST instrumentation',sanity:'PASS: missed nested function body line3 and false branch line6 remain zero',captures,modules},null,2))
 console.log(JSON.stringify(modules,null,2))
