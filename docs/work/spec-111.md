@@ -10,13 +10,17 @@ Full web/game/artwork implementation remains after priority 1 PixiJS adaptations
 
 The [confirmed discussion](../plans/project-visual-agent-discussion.md), [specification mirror](../specs/project-visual-art-director.md), [ticket manifest](../tickets/project-visual-art-director/manifest.json) and owner-confirmed validation seams own scope. Q9 confirmed understanding; “Looks great!” approved the four-ticket breakdown. ¡Qué Bolas! maps to Bubbo Bubbo; Rebulú maps to Puzzling Potions. Preserve the approved identity, other engineering skills, accessibility and existing product boundaries.
 
-The owner kept both exact original concepts unchanged in [#115 feedback](spec111/evidence/115/owner-feedback.json); zero original revisions. That reference-only approval applies to original SHA-256 `9a78e44bce521438591812ad846f527b29c09f38557cb9f051d4edd97a6edb3c` and `e01323025778d0ce15a8a9b94be276e2dd7bb8818e5303c9c41caa559823ad05`, respectively. New QA1 concepts inherit no approval.
+The owner kept both exact original concepts unchanged in [#115 feedback](spec111/evidence/115/owner-feedback.json); zero original revisions. That reference-only approval applies to original SHA-256 `9a78e44bce521438591812ad846f527b29c09f38557cb9f051d4edd97a6edb3c` and `e01323025778d0ce15a8a9b94be276e2dd7bb8818e5303c9c41caa559823ad05`, respectively. New QA1 concepts inherit no approval from those originals; their own later verdict is recorded below.
 
 The owner's 2026-11-09 answer “Yes, lets do it because the current images are still the same” approved [QA1 and recommended budget A](spec111/qa1-art-direction-checklist.md), proposed in [the same PR](https://github.com/loldlm1/juegamuchachon/pull/116#issuecomment-6730359836). No fresh ¡Qué Bolas! generation/edit or further creative revision is authorized. One new Rebulú API invocation succeeded; native fallback was unnecessary. Fallback decision cases are reviewed policy, not a live fallback trial.
+
+The owner reviewed both current QA1 PNGs in chat and answered “Thats way more better and robust. So i approve this change, thanks.” on 2026-11-09. This completes QA1 reference acceptance for the exact v2 hashes in the [new approval receipt](spec111/qa1/owner-feedback.json). No further revision or generation was requested; production/runtime-art approval remains separate.
 
 ## Authorization
 
 The owner's explicit `mattpocock-skills:implement-spec` invocation on 2026-11-08 selects `/home/loldlm/.codex/workflow/execute.md`: routine scoped commits, isolated workers, local integration, pushes, issue progress and one PR in `loldlm1/juegamuchachon`. The coordinator alone writes shared issue/PR progress. QA1 checklist approval extends only that scope under `workflow/qa.md`. Final target-branch merge, release and deployment require separate authorization. Extra ECC checkpoint commits remain opt-in.
+
+The owner subsequently granted final target authorization: “You can also squash-merge the PR and sync the story please”. This authorizes squash-merging the accepted PR116 into `main`, synchronizing its original parent/tickets and local checkout, with no release/deployment grant.
 
 ECC `tdd-workflow` is the sole meaningful-behavior RED/GREEN/refactor provider, replacing delegated Matt TDD. This static guidance/configuration/artwork amendment receives direct validation; application tests and line coverage are not applicable. No prose tests or new test machinery.
 
@@ -41,7 +45,7 @@ Original selected worker worktrees were removed after clean/ancestor checks; bra
 
 ## Phase
 
-**Current phase: awaiting user QA of both exact QA1 references.** PR #116 is OPEN/non-draft after publishing the current pair first. Readback at `42a9beab997f382a7bfd06e0ebb357fc4c88f21e` confirmed the expected main/integration branches, CLEAN merge state and no listed status checks; subsequent coordinator metadata only persists this handoff. Fresh owner review of both exact QA1 concepts remains pending. Original owner reference approvals and historical readiness are preserved; neither accepts the new pair or authorizes main merge.
+**Current phase: QA1 accepted; squash merge explicitly authorized; final acceptance-metadata checks in progress.** PR #116 is OPEN/non-draft, CLEAN and mergeable at observed head `023c9f017dc1a47d45b524faecee4afd6e7c99b4`; subsequent changes only record the exact owner acceptance and authorization. Both exact updated reference concepts are accepted. Original approvals and immutable baseline remain preserved; runtime artwork and deployment remain separate.
 
 ## Integration and validation evidence
 
@@ -57,11 +61,13 @@ Producer commit `1080e92afba0c26bd88665d0da0572224f262d3e` was normally integrat
 
 The [new paired proof](spec111/qa1/paired-proof.html), [desktop capture](spec111/qa1/desktop-proof.png) and [mobile capture](spec111/qa1/mobile-proof.png) show the richer reused ¡Qué Bolas! and new Rebulú first. Both masters are 3:2; titles use separate editable local Montserrat. Actual Chromium156.0.8078.4/Playwright1.64.1 checks at 1280×1050 and 390×844/DPR1 passed: full intrinsic frames, exact 320/288px reference widths, nine local links/resources 200, no horizontal overflow or browser errors. A CSS ratio diagnostic was corrected for 1/64px layout quantization without changing HTML/art; it was not an intended TDD RED.
 
-All 49 asset paths/bytes/SHA values and 28 local sources pass; all 48 preceding records and original 47 records remain exact, as do 18 preceding masters, six historical #115 files and the provenance prefix. Root and independent merger viewed the actual master and both captures. Rebulú's warm porcelain/brass workshop, repeated matching pieces and liquid cascade distinguish it from ¡Qué Bolas!' rooftop firing scene. Known limits remain: Qué Bolas cabinet pseudo-lettering; clipped Rebulú rack and less explicit swap/falling relationship, especially at 288px. File validity is not owner creative approval. New assets remain pending, `productionUse:false`.
+All 49 asset paths/bytes/SHA values and 28 local sources pass; all 48 preceding records and original 47 records remain exact, as do 18 preceding masters, six historical #115 files and the provenance prefix. Root and independent merger viewed the actual master and both captures. Rebulú's warm porcelain/brass workshop, repeated matching pieces and liquid cascade distinguish it from ¡Qué Bolas!' rooftop firing scene. Known limits remain: Qué Bolas cabinet pseudo-lettering; clipped Rebulú rack and less explicit swap/falling relationship, especially at 288px. File validity is not owner creative approval. At production/review time the new assets were pending; the later owner acceptance advances only their reference approval, retaining `productionUse:false`.
 
 Local static checks do not establish playable games, runtime-art approval, physical-device/touch acceptance or sustained performance. Application build/type/unit/coverage suites and staging acceptance are not applicable to this scope. Credentials were privately validated and loaded only into the image subprocess; no values or raw logs enter Git. The separate global API setup remains outside this PR.
 
 Fresh [Standards/Spec amendment review](spec111/qa1/combined-review.md) returned zero findings per axis at `9563aefc286b0cc1bc7e3a25b425b4632036d06c`. [Final local verification](spec111/qa1/final-verification.md) and [machine-readable checks](spec111/qa1/final-verification.json) passed for all 49 assets, 47 preserved records, 38 historical files, 11 changed JSON files, 208 local links, source/prompt/role contracts, privacy and whitespace. Live GitHub readback verified the five original approved issue bodies unchanged and OPEN. No technical readiness blocker remains.
+
+Owner-acceptance metadata worker `c3631f501bd6642f40137b0eadf069c0cb3330a8` was independently reviewed and normally integrated as `95f6bbb46335f10c8f29d500ba9609065a5cb0cd`, with zero findings. Direct checks passed for all 49 asset hashes/bytes, 47 preserved records, only six intended approval-field changes, exact verdict/mappings, provenance prefix, all 1811 other preceding tracked blobs, 85 local links, JSON and whitespace. Root central acceptance/authorization updates received independent review and affected direct validation. Original generation/browser/review receipts remain historical; only the two exact QA1 references advance to owner-kept reference approval, retaining `productionUse:false`. The identified clean approval-worker worktree was removed after reachability checks; branch/history remain.
 
 ## Concurrency and reasoning clarification
 
@@ -69,7 +75,7 @@ Three current active-agent slots include the parent, allowing two children. Work
 
 ## Blockers
 
-No technical readiness blocker remains. Fresh owner reference review is outstanding for ¡Qué Bolas! SHA-256 `2c05633d2d7d46cd3fb41bd9dd491371e31e39be0c1ddf92d530b15a9af5af04` and Rebulú SHA-256 `dac00af09769a1e7c2fdb012352e4d175d7e870b409413dbdc17cdda301ac664`. Earlier original acceptance does not satisfy that gate. Final target-branch merge remains unauthorized.
+No technical or owner-reference acceptance blocker remains. Both exact QA1 hashes are accepted and squash merge is explicitly authorized. Final completion still requires the actual GitHub merge and expected closure of #111–#115; do not infer completion from readiness.
 
 ## Amendment
 
@@ -77,4 +83,4 @@ QA1 budget A is approved in the [checklist](spec111/qa1-art-direction-checklist.
 
 ## Next action
 
-Obtain the owner’s keep/change verdict on both exact QA1 references shown first in PR116. Then reconcile that response on the same PR under `workflow/qa.md`; focused changes require an approved amendment and remaining budget. Preserve the original baseline and original approvals. No extra generation, watcher, main merge, release or deployment is authorized.
+After direct acceptance-metadata validation and independent integration review, squash-merge PR116 into `main` with the current reviewed-head guard, verify the actual merge and closure of parent #111 plus #112–#115, then fast-forward the clean local `main` checkout. GitHub owns final completion evidence; no postmerge completion-only commit or deployment.

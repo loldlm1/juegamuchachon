@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 111,
-  "phase": "QA1 implemented, independently reviewed, locally verified and published; awaiting owner reference review",
+  "phase": "Owner accepted QA1; final squash merge and story synchronization explicitly authorized",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/project-visual-art-director.md",
@@ -283,7 +283,7 @@
     "merge_authorized": false
   },
   "qa1": {
-    "status": "awaiting owner QA of both exact updated reference concepts",
+    "status": "owner accepted reference concepts; final premerge checks",
     "checklist": "../../work/spec111/qa1-art-direction-checklist.md",
     "pr_comment": "https://github.com/loldlm1/juegamuchachon/pull/116#issuecomment-6730359836",
     "pre_amendment_head": "8ddbdc3ab48a9e60ae7055b5d98fafc99e9cc5e9",
@@ -302,7 +302,7 @@
     "artifact_review_commit": "f345ee8d481c6f405503408aca8c27197bd942fa",
     "artifact_review": "../../work/spec111/qa1/artifact-integration-review.md",
     "paired_proof": "../../work/spec111/qa1/paired-proof.html",
-    "owner_review": "pending for both exact QA1 references; original approvals remain historical",
+    "owner_review": "approved both exact QA1 references after full-size in-chat review; reference-only",
     "reviewed_head": "9563aefc286b0cc1bc7e3a25b425b4632036d06c",
     "final_review": "../../work/spec111/qa1/combined-review.md",
     "final_verification": "../../work/spec111/qa1/final-verification.md",
@@ -319,6 +319,13 @@
       "listed_status_checks": 0,
       "current_pair_shown_first": true,
       "merge_authorized": false
-    }
+    },
+    "owner_feedback": "../../work/spec111/qa1/owner-feedback.json",
+    "owner_acceptance": "Thats way more better and robust. So i approve this change, thanks.",
+    "final_merge_authorization": "You can also squash-merge the PR and sync the story please",
+    "squash_merge_authorized": true,
+    "owner_acceptance_commit": "c3631f501bd6642f40137b0eadf069c0cb3330a8",
+    "owner_acceptance_integration": "95f6bbb46335f10c8f29d500ba9609065a5cb0cd",
+    "owner_acceptance_review": "PASS independent review; hashes/approval scope/preservation/links/JSON/whitespace; no findings"
   }
 }

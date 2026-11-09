@@ -1,10 +1,10 @@
 # QA1 approved amendment — stronger art direction and API-first generation
 
-Status: **approved budget A implemented; implemented, reviewed, verified and published; awaiting fresh owner reference review**.
+Status: **budget A implemented, reviewed, verified, published and owner accepted; squash merge authorized**.
 
-Approval source: the owner answered “Yes, lets do it because the current images are still the same” to the proposed checklist and recommended trial in the active conversation on2026-11-09. This authorizes the guidance changes, reuse of the richer ¡Qué Bolas! preview and one new Rebulú job (one API invocation, at most one native fallback after failure); it does not authorize a fresh ¡Qué Bolas! generation or whole-design implementation. Continue on [PR116](https://github.com/loldlm1/juegamuchachon/pull/116) and specification111; no new spec/tickets. Before this proposal, reviewed integration HEAD is `8ddbdc3ab48a9e60ae7055b5d98fafc99e9cc5e9`. The immutable original review baseline remains `28784a19ae3674bd3dc4279b87941b34ac2dc2f6`.
+Approval source: the owner answered “Yes, lets do it because the current images are still the same” to the proposed checklist and recommended trial in the active conversation on 2026-11-09. This authorizes the guidance changes, reuse of the richer ¡Qué Bolas! preview and one new Rebulú job (one API invocation, at most one native fallback after failure); it does not authorize a fresh ¡Qué Bolas! generation or whole-design implementation. Continue on [PR116](https://github.com/loldlm1/juegamuchachon/pull/116) and specification111; no new spec/tickets. Before this proposal, reviewed integration HEAD is `8ddbdc3ab48a9e60ae7055b5d98fafc99e9cc5e9`. The immutable original review baseline remains `28784a19ae3674bd3dc4279b87941b34ac2dc2f6`.
 
-The owner requests the recommended artwork-agent improvements, the latest image-generation API as the required first route, native generation if that route fails, and inclusion in the same PR as human-review improvements. This approved checklist preserves that direction and makes the scope/budget concrete. Implementation proceeds on the same draft PR.
+The owner requests the recommended artwork-agent improvements, the latest image-generation API as the required first route, native generation if that route fails, and inclusion in the same PR as human-review improvements. This approved checklist preserves that direction and makes the scope/budget concrete. Implementation and QA1 reference acceptance are complete on the same PR.
 
 ## Approved changes
 
@@ -34,6 +34,10 @@ The installed global `workflow/qa.md` approval gate is satisfied by the owner re
 
 ## Implementation evidence
 
-The [foundation review](qa1/foundation-review.md), [production receipt](qa1/production-receipt.md), [independent artifact integration](qa1/artifact-integration-review.md), [direct checks](qa1/production-validation.json) and [actual browser checks](qa1/browser-validation.json) cover the completed changes. The new [paired proof](qa1/paired-proof.html), [desktop](qa1/desktop-proof.png) and [mobile](qa1/mobile-proof.png) show the current pair first. One new Rebulú API invocation succeeded; zero new ¡Qué Bolas! generation/edit invocations and zero fallback/revision invocations. Card/mobile inspection is complete. New reference approval remains pending; original exact approvals are preserved.
+The [foundation review](qa1/foundation-review.md), [production receipt](qa1/production-receipt.md), [independent artifact integration](qa1/artifact-integration-review.md), [direct checks](qa1/production-validation.json) and [actual browser checks](qa1/browser-validation.json) cover the completed changes. The new [paired proof](qa1/paired-proof.html), [desktop](qa1/desktop-proof.png) and [mobile](qa1/mobile-proof.png) show the current pair first. One new Rebulú API invocation succeeded; zero new ¡Qué Bolas! generation/edit invocations and zero fallback/revision invocations. Card/mobile inspection is complete. Both current references are now owner accepted as reference concepts; original exact approvals remain preserved.
 
-[Focused Standards/Spec review](qa1/combined-review.md): zero findings per axis. [Final local verification](qa1/final-verification.md) passed; same-PR publication/readback passed at `42a9beab997f382a7bfd06e0ebb357fc4c88f21e` (OPEN/non-draft, CLEAN, no listed checks). The current pair is shown first; fresh owner reference review remains pending.
+[Focused Standards/Spec review](qa1/combined-review.md): zero findings per axis. [Final local verification](qa1/final-verification.md) passed; same-PR publication/readback passed at `42a9beab997f382a7bfd06e0ebb357fc4c88f21e` (OPEN/non-draft, CLEAN, no listed checks). The current pair is shown first; fresh owner reference review passed with the exact verdict in [owner feedback](qa1/owner-feedback.json).
+
+## Owner acceptance and final merge authorization
+
+After both full-size QA1 PNGs were shown in chat, the owner said “Thats way more better and robust. So i approve this change, thanks.” The separate instruction “You can also squash-merge the PR and sync the story please” authorizes the final squash merge into `main` and tracker/local synchronization. Reference acceptance retains `productionUse:false`; no release/deployment is authorized.
