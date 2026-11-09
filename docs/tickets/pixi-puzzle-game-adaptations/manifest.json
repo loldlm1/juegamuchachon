@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 117,
-  "phase": "T01 functional draft integration and director outputPASS; required coverage pending, T02 ongoing",
+  "phase": "Initial T01/T02 functional draft integration; required combined coverage closure before T03",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/pixi-puzzle-game-adaptations.md",
@@ -571,9 +571,15 @@
       "director_output_review": "../../work/spec117/director-output-review.md"
     },
     "119": {
-      "state": "implementation-in-progress"
+      "state": "integrated-draft-acceptance-pending",
+      "worker_commit": "6b2ebf889c49746b9f08bc5541645f8aeda68258",
+      "merge_commit": "576a970ed27e5d91f5189f168f6c22d6df67e95b",
+      "format_correction_commit": "99c433535abcaa36025c0e39a9388a9bbb3c1d8d",
+      "receipt": "../../work/spec117/issue-119.md",
+      "remaining": "focused combined affected-module/native/app/game coverage"
     },
-    "next_dependency_unlocked": false
+    "next_dependency_unlocked": false,
+    "coverage_worker": "worker/spec117-coverage"
   },
   "integration_pr": {
     "number": 129,
