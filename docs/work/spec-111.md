@@ -37,11 +37,11 @@ ECC `tdd-workflow` is the sole meaningful-behavior RED/GREEN/refactor provider, 
 | #114 | `5e475d590352954137f2bf98bd427f59c51698ef` / `0f4c413abe62bc1fbf9f407cbbd40369cc96c708` | [Implementation](spec111/issue-114.md), [review](spec111/review-114.md) |
 | #115 | `c557dee04e89754aa71eddabea6ecfa6a2a922ad` / `376e96deec5303f832d05b1bf4e5b27954e6db26` | [Implementation](spec111/issue-115.md), [review](spec111/review-115.md), [74-story map](spec111/story-evidence-115.md) |
 
-Original selected worker worktrees were removed after clean/ancestor checks; branches/history remain. QA1 workers are `worker/spec111-qa1-guidance` and `worker/spec111-qa1-artifacts`, under the operator's `spec111/qa1-*` worktree directories. Keep unrelated historical worktrees and global-profile changes untouched.
+Original selected worker worktrees were removed after clean/ancestor checks; branches/history remain. QA1 workers are `worker/spec111-qa1-guidance` and `worker/spec111-qa1-artifacts`, under the operator's `spec111/qa1-*` worktree directories. Both identified QA1 worktrees were removed after clean-tree and integrated-tip checks; branches/history remain. Unrelated historical worktrees and global-profile changes are untouched.
 
 ## Phase
 
-**Current phase: QA1 artwork integrated; final focused review and verification in progress.** PR #116 remains OPEN/draft until the amendment checks and review finish. Fresh owner review of both exact QA1 concepts remains pending. Original owner reference approvals and historical readiness are preserved; neither accepts the new pair or authorizes main merge.
+**Current phase: QA1 implementation, focused review and local verification complete; publication for owner QA next.** PR #116 remains OPEN/draft until the coordinator publishes the reviewed amendment. Fresh owner review of both exact QA1 concepts remains pending. Original owner reference approvals and historical readiness are preserved; neither accepts the new pair or authorizes main merge.
 
 ## Integration and validation evidence
 
@@ -61,13 +61,15 @@ All 49 asset paths/bytes/SHA values and 28 local sources pass; all 48 preceding 
 
 Local static checks do not establish playable games, runtime-art approval, physical-device/touch acceptance or sustained performance. Application build/type/unit/coverage suites and staging acceptance are not applicable to this scope. Credentials were privately validated and loaded only into the image subprocess; no values or raw logs enter Git. The separate global API setup remains outside this PR.
 
+Fresh [Standards/Spec amendment review](spec111/qa1/combined-review.md) returned zero findings per axis at `9563aefc286b0cc1bc7e3a25b425b4632036d06c`. [Final local verification](spec111/qa1/final-verification.md) and [machine-readable checks](spec111/qa1/final-verification.json) passed for all 49 assets,47 preserved records,38 historical files,11 changed JSON files,208 local links, source/prompt/role contracts, privacy and whitespace. Live GitHub readback verified the five original approved issue bodies unchanged and OPEN. No technical readiness blocker remains.
+
 ## Concurrency and reasoning clarification
 
 Three current active-agent slots include the parent, allowing two children. Workers have independent contexts and write isolated worktrees; integration and shared GitHub updates are serialized. The orchestrator is therefore not the only file writer. Supported launches select director `xhigh` normally or `max` for difficult directions, without pinning model/effort in its role. Previously observed saved model/default effort and coordinator Ultra metadata were configuration observations, not proof of this turn's hidden execution. Agent effort is separate from rendering quality and guarantees no visual result.
 
 ## Blockers
 
-No production blocker remains. The final scoped review/verification and same-PR publication are still required before returning QA1 for owner review. The owner must review both exact new references; earlier original acceptance does not satisfy that gate. Final target-branch merge remains unauthorized.
+No technical blocker remains. Same-PR publication is the remaining coordinator step before returning QA1 for owner review. The owner must review both exact new references; earlier original acceptance does not satisfy that gate. Final target-branch merge remains unauthorized.
 
 ## Amendment
 
@@ -75,4 +77,4 @@ QA1 budget A is approved in the [checklist](spec111/qa1-art-direction-checklist.
 
 ## Next action
 
-Finish independent amendment Standards/Spec review and affected verification, then update the same PR with the current pair first and obtain fresh owner reference review. Preserve the original baseline and exact original approvals; no extra generation, watcher, main merge, release or deployment.
+Publish the reviewed amendment on the same PR with the current pair first, then obtain fresh owner reference review. Preserve the original baseline and exact original approvals; no extra generation, watcher, main merge, release or deployment.

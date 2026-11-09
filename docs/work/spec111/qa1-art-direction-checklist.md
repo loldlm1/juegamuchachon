@@ -1,6 +1,6 @@
 # QA1 approved amendment — stronger art direction and API-first generation
 
-Status: **approved budget A implemented; final scoped review/verification in progress**.
+Status: **approved budget A implemented; local checks and both independent review axes passed; publication next**.
 
 Approval source: the owner answered “Yes, lets do it because the current images are still the same” to the proposed checklist and recommended trial in the active conversation on2026-11-09. This authorizes the guidance changes, reuse of the richer ¡Qué Bolas! preview and one new Rebulú job (one API invocation, at most one native fallback after failure); it does not authorize a fresh ¡Qué Bolas! generation or whole-design implementation. Continue on [PR116](https://github.com/loldlm1/juegamuchachon/pull/116) and specification111; no new spec/tickets. Before this proposal, reviewed integration HEAD is `8ddbdc3ab48a9e60ae7055b5d98fafc99e9cc5e9`. The immutable original review baseline remains `28784a19ae3674bd3dc4279b87941b34ac2dc2f6`.
 
@@ -35,3 +35,5 @@ The installed global `workflow/qa.md` approval gate is satisfied by the owner re
 ## Implementation evidence
 
 The [foundation review](qa1/foundation-review.md), [production receipt](qa1/production-receipt.md), [independent artifact integration](qa1/artifact-integration-review.md), [direct checks](qa1/production-validation.json) and [actual browser checks](qa1/browser-validation.json) cover the completed changes. The new [paired proof](qa1/paired-proof.html), [desktop](qa1/desktop-proof.png) and [mobile](qa1/mobile-proof.png) show the current pair first. One new Rebulú API invocation succeeded; zero new ¡Qué Bolas! generation/edit invocations and zero fallback/revision invocations. Card/mobile inspection is complete. New reference approval remains pending; original exact approvals are preserved.
+
+[Focused Standards/Spec review](qa1/combined-review.md): zero findings per axis. [Final local verification](qa1/final-verification.md) passed; same-PR publication is the remaining coordinator step before fresh owner review.

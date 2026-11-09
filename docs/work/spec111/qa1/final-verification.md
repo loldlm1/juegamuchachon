@@ -1,0 +1,24 @@
+# QA1 final local verification
+
+Reviewed amendment HEAD: `9563aefc286b0cc1bc7e3a25b425b4632036d06c`. QA1 diff anchor: `8ddbdc3ab48a9e60ae7055b5d98fafc99e9cc5e9`. The original immutable whole-spec baseline remains `28784a19ae3674bd3dc4279b87941b34ac2dc2f6`; its [earlier review](../combined-review.md) and [verification](../final-verification.md) remain historical evidence. This is the approved [QA1 budget A](../qa1-art-direction-checklist.md), on the same PR116.
+
+ECC verification-loop phases were selected for the actual static guidance/configuration/artwork scope:
+
+| Phase | Actual result |
+| --- | --- |
+| Build / types | Not applicable: no application source, runtime export, dependency, manifest or lockfile change. No application build/type suite run. |
+| Lint / contracts | PASS: installed skill-creator `quick_validate.py` returned `Skill is valid!`; Python `tomllib` parsed the role with no model/effort pin; JSON decode, local targets and `git diff --check` passed. |
+| Tests / coverage | RED/GREEN and line coverage not applicable to this static scope; no invented prose tests or broad Phoenix/game/performance suites. Actual browser checks are below. |
+| Security | PASS for scoped public evidence and documented API handling: no secret-like values/private clipboard or preview paths found, private dotenv remains outside Git/image-child-only, official endpoint and ChatGPT authentication boundaries preserved. No credential values or raw logs were read into public evidence. No new application auth/API surface. |
+| Diff | PASS: 35 files at the pinned amendment head are confined to approved guidance/configuration, additive concept art, canonical metadata and review evidence. Original issue bodies remain unchanged and OPEN. |
+| Target acceptance | Not applicable to this reference-art/configuration scope. No staging, physical-device/touch, gameplay or sustained-performance claim. Fresh owner creative review remains pending. |
+
+The coordinator's read-only Python/pathlib/hashlib/json/tomllib/subprocess checks validated all 49 asset paths/bytes/SHA-256 values; exact preservation of the 47 pre-QA records, all other registry fields, 38 historical master/evidence files and provenance prefix; 11 changed JSON files; 208 local Markdown targets; role/source/prompt fingerprints; exact attempt/approval state; scoped privacy and changed-file boundaries. [Machine-readable result](final-verification.json) pins the same head. The [independent integration review](artifact-integration-review.md) additionally checked 141 local Markdown/HTML targets and the exact 16 released producer files after normal integration.
+
+Actual [browser evidence](browser-validation.json), [desktop](desktop-proof.png) and [mobile](mobile-proof.png) were captured by the producer with existing Chromium 156.0.8078.4/Playwright 1.64.1 at 1280×1050 and 390×844/DPR1, Spanish locale and reduced motion. Full image frames, exact 320/288px card widths and separate editable local-Montserrat 900 titles passed; all nine local links/resources returned 200, with no horizontal overflow or browser errors. The producer, coordinator and fresh independent merger viewed the actual master/proofs. Source/capture fingerprints agree. No repeat capture was needed after unchanged source integration.
+
+The [native launch](evidence/rebulu/director-launch.json), [upfront brief](evidence/rebulu/brief.md) and [generation receipt](evidence/rebulu/generation.json) preserve the actual max named-role launch, finalized exact prompt before production, and successful single manual API invocation, 82.152 seconds. The request explicitly selected `gpt-image-2.6-sunburst`, rendering quality `high`, 1536×1024 opaque PNG. Complexity was omitted/documented default high. Returned model/settings, usage/cost and internal HTTP-attempt count are unexposed. No fallback, paid retry, new ¡Qué Bolas! generation/edit or creative revision. Reviewed fallback cases are policy review, not exercised live fallback.
+
+The paired result is visually richer and distinct, with recognizable firing/matching and matching/liquid-cascade ideas. Known limitations are retained: ¡Qué Bolas! has small cabinet pseudo-lettering; Rebulú clips the top rack and makes adjacent swapping/falling less clear than its cascade, particularly at 288px. Neither new reference inherits the owner's exact original approvals or runtime-art clearance. No further image job is authorized before owner review.
+
+The fresh [Standards/Spec amendment review](combined-review.md) is recorded separately by axis. Later coordinator publication/status changes receive affected link/JSON/privacy/whitespace checks; they do not change the reviewed creative or configuration sources. Overall local amendment evidence is ready for owner QA after the same PR is published; both independent review axes passed; final main merge, release and deployment remain separately unauthorized.

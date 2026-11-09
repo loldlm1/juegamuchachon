@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 111,
-  "phase": "QA1 budget A artwork integrated; final focused review/verification in progress",
+  "phase": "QA1 local checks and both focused reviews passed; same-PR owner-QA publication next",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/project-visual-art-director.md",
@@ -283,7 +283,7 @@
     "merge_authorized": false
   },
   "qa1": {
-    "status": "approved budget A implemented; final review/verification in progress",
+    "status": "implementation/review/verification complete; publication next",
     "checklist": "../../work/spec111/qa1-art-direction-checklist.md",
     "pr_comment": "https://github.com/loldlm1/juegamuchachon/pull/116#issuecomment-6730359836",
     "pre_amendment_head": "8ddbdc3ab48a9e60ae7055b5d98fafc99e9cc5e9",
@@ -302,6 +302,12 @@
     "artifact_review_commit": "f345ee8d481c6f405503408aca8c27197bd942fa",
     "artifact_review": "../../work/spec111/qa1/artifact-integration-review.md",
     "paired_proof": "../../work/spec111/qa1/paired-proof.html",
-    "owner_review": "pending for both exact QA1 references; original approvals remain historical"
+    "owner_review": "pending for both exact QA1 references; original approvals remain historical",
+    "reviewed_head": "9563aefc286b0cc1bc7e3a25b425b4632036d06c",
+    "final_review": "../../work/spec111/qa1/combined-review.md",
+    "final_verification": "../../work/spec111/qa1/final-verification.md",
+    "standards_findings": 0,
+    "spec_findings": 0,
+    "worker_worktrees": "Both identified clean integrated QA1 worktrees removed; branches/history retained."
   }
 }
