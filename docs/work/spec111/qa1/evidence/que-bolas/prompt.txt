@@ -1,0 +1,7 @@
+Create a polished original illustration for the adult arcade bubble shooter ¡Qué Bolas!, a standalone concept preview rather than an implemented game screen. Opaque 1536x1024 landscape PNG; no lettering, logos, HUD or watermark.
+
+Show a lively rooftop arcade arena at blue hour, with a distant mountain ridge and city lights. A broad suspended playfield fills the upper two thirds: forty glossy spheres in interlocking rows, grouped into cyan, cobalt, violet and restrained coral clusters. Their round silhouettes remain clear; overlaps, contact shadows and translucent edges establish tangible depth.
+
+At bottom center, a cobalt mechanical launcher sits firmly on a circular pivot, with curved coral side fins, one continuous barrel and a cyan ball leaving its muzzle. Aim diagonally toward an exposed cyan cluster. A short luminous trail and sparse aiming dots connect muzzle, projectile and target coherently; at the contact point, two cyan spheres begin separating in a crisp burst of light and small fragments. Preserve a readable firing corridor.
+
+Use confident stylized illustration with dimensional lacquer and brushed metal, broad cool upper-left lighting, consistent shadows and localized cyan impact light. Navy #080d25 and #101a3b hold the environment; electric blue #145aff and cyan #50e8e0 lead the action. Yellow stays a tiny accent. Layer foreground launcher, sharp playfield and softer architecture; keep the entire launcher and target inside frame.
