@@ -1,0 +1,45 @@
+/* Reuse canonical identity roles; no parallel palette or external font. */
+@import "../../design/identity/tokens.css";
+@font-face {
+  font-family: Montserrat;
+  src: url('/fonts/montserrat.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+.rebulu-practice {
+  box-sizing: border-box;
+  min-height: 100svh;
+  width: 100%;
+  padding: max(.75rem, env(safe-area-inset-top)) max(.375rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(.375rem, env(safe-area-inset-left));
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: .75rem;
+}
+.rebulu-header {display:flex;align-items:center;justify-content:space-between;gap:1rem;width:min(100%,35rem);position:relative}
+.rebulu-header h1 {font-size:1.5rem;font-weight:850}
+.rebulu-header h1 span {display:block;color:var(--color-muted);font-size:.8rem;font-weight:600}
+.rebulu-practice button,.rebulu-practice summary,.rebulu-actions a {min-height:44px;padding:.65rem .8rem;border:1px solid var(--color-border);border-radius:var(--radius-control);background:var(--color-surface);color:var(--color-text);font-weight:750;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.rebulu-practice button:disabled {opacity:.6;cursor:default}
+.rebulu-practice button#rebulu-start {background:var(--color-action);color:var(--color-action-ink);border-color:var(--color-action)}
+.rebulu-practice :focus-visible {outline:var(--focus-ring);outline-offset:3px}
+.rebulu-practice [hidden] {display:none}
+.rebulu-help {position:absolute;right:0;top:100%;z-index:2;background:var(--color-raised);padding:1rem;border:1px solid var(--color-border);border-radius:var(--radius-card);width:min(30rem,calc(100vw - 1.25rem));display:grid;gap:.75rem;font-size:.875rem;line-height:1.5;box-shadow:0 6px 20px #080d25}
+.rebulu-help a {text-decoration:underline;min-height:44px;display:flex;align-items:center;color:var(--color-focus)}
+.rebulu-hud {display:flex;gap:2rem;justify-content:center;background:var(--color-surface);padding:.5rem 1rem;border-radius:var(--radius-control);width:min(100%,22rem)}
+.rebulu-hud p {display:flex;flex-direction:column;font-size:.8rem;color:var(--color-muted)}
+.rebulu-hud strong {font-size:1.375rem;color:var(--color-text);font-variant-numeric:tabular-nums}
+.rebulu-board {width:min(100%,350px);aspect-ratio:7 / 9;flex:none;border:1px solid var(--color-border);border-radius:.5rem;overflow:hidden;touch-action:pan-y}
+.rebulu-canvas {display:block;width:100%;height:100%;touch-action:none}
+#rebulu-status {min-height:1.5em;max-width:35rem;font-size:.875rem;text-align:center}
+#rebulu-controls,#rebulu-cell,#rebulu-end {max-width:35rem;font-size:.8rem;line-height:1.5;text-align:center}
+#rebulu-cell {color:var(--color-muted)}
+.rebulu-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;max-width:35rem}
+@media (min-width:700px) {.rebulu-practice {padding-top:1.5rem}}
+@media (prefers-reduced-motion:reduce) {.rebulu-practice * {scroll-behavior:auto}}
+/* Solo practice keeps the complete board and actions in normal scroll flow. */
+.game-layout:has(.rebulu-practice) {position:relative;inset:auto;height:auto;min-height:100svh;overflow:visible;background:var(--color-canvas)}
