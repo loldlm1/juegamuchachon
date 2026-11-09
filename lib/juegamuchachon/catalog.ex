@@ -13,7 +13,7 @@ defmodule Juegamuchachon.Catalog do
 
   def list_public_games do
     games = Repo.all(from g in Game, where: g.public, order_by: g.id)
-    Enum.reject([snake_preview(), staging_example() | games], &is_nil/1)
+    Enum.reject([rebulu(), snake_preview(), staging_example() | games], &is_nil/1)
   end
 
   # Virtual discovery only: no row, publication switch or executable game code.
@@ -22,6 +22,18 @@ defmodule Juegamuchachon.Catalog do
       %Game{slug: "ejemplo-staging", title: "Ejemplo de staging", category: "Prueba temporal"}
     end
   end
+
+  # Development practice identity only; no competitive adapter/profile is published.
+  def rebulu,
+    do: %Game{
+      slug: "rebulu",
+      title: "Rebulú",
+      category: "Práctica en desarrollo 0.1.0",
+      game_release: "0.1.0"
+    }
+
+  def rebulu?(%Game{id: nil, slug: "rebulu"}), do: true
+  def rebulu?(_), do: false
 
   def snake_preview do
     if Integration.enabled?("snake-primitive"),
@@ -48,6 +60,11 @@ defmodule Juegamuchachon.Catalog do
   end
 
   # Persisted catalog flags never publish the future custom game or enable this fixture.
+
+  def available?(%Game{id: nil, slug: "rebulu"}, :practice),
+    do: (Repo.get(Settings, 1) || %Settings{}).practice_enabled
+
+  def available?(%Game{id: nil, slug: "rebulu"}, :competition), do: false
 
   def available?(game, mode) when mode in [:competition, :practice] do
     with {:ok, key} <- Integration.catalog_key(game), true <- Integration.enabled?(key) do

@@ -2,6 +2,8 @@ defmodule JuegamuchachonWeb.PracticeController do
   use JuegamuchachonWeb, :controller
   plug :eligible
 
+  def rebulu(conn, _params), do: render(conn, :rebulu)
+
   def show(conn, _params), do: render(conn, :show)
 
   def snake(conn, _params) do
@@ -35,9 +37,16 @@ defmodule JuegamuchachonWeb.PracticeController do
     conn = put_resp_header(conn, "cache-control", "private, no-store")
 
     available =
-      if action_name(conn) in [:snake, :snake_worker],
-        do: Juegamuchachon.Practice.available?(conn.assigns.current_scope, "snake-primitive"),
-        else: Juegamuchachon.Practice.available?(conn.assigns.current_scope)
+      case action_name(conn) do
+        :rebulu ->
+          Juegamuchachon.Practice.available?(conn.assigns.current_scope, "rebulu")
+
+        action when action in [:snake, :snake_worker] ->
+          Juegamuchachon.Practice.available?(conn.assigns.current_scope, "snake-primitive")
+
+        _ ->
+          Juegamuchachon.Practice.available?(conn.assigns.current_scope)
+      end
 
     if available,
       do: conn,

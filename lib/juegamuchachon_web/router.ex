@@ -115,6 +115,11 @@ defmodule JuegamuchachonWeb.Router do
     get "/practica/integracion/worker.js", PracticeController, :worker
   end
 
+  scope "/", JuegamuchachonWeb do
+    pipe_through [:browser, :require_authenticated_user]
+    get "/practica/rebulu", PracticeController, :rebulu
+  end
+
   ## Authentication routes
 
   scope "/", JuegamuchachonWeb do
