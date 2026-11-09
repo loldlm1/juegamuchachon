@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 117,
-  "phase": "Initial T01/T02 functional draft integration; required combined coverage closure before T03",
+  "phase": "Initial T01/T02 scoped local acceptance passed; T03 unlocked",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/pixi-puzzle-game-adaptations.md",
@@ -563,23 +563,33 @@
   "execution_authorization": "Owner explicitly invoked mattpocock-skills:implement-spec; installed hybrid routine scoped Git/issue/draft-PR authorization applies, excluding final target merge/release/deployment.",
   "execution_progress": {
     "118": {
-      "state": "integrated-draft-acceptance-pending",
+      "state": "integrated-local-scope-accepted",
       "worker_commit": "3b5672f2ba56d2a42c2567edb41d6d2b253f1b1a",
       "merge_commit": "12a03ae645e6d101c07c5c1f7cd9fd5127b79764",
       "receipt": "../../work/spec117/issue-118.md",
-      "remaining": "affected-module/native-scene coverage",
+      "remaining": "original GitHub issue stays open until complete PR event; later full-scope review/owner acceptance are separate",
       "director_output_review": "../../work/spec117/director-output-review.md"
     },
     "119": {
-      "state": "integrated-draft-acceptance-pending",
+      "state": "integrated-local-scope-accepted",
       "worker_commit": "6b2ebf889c49746b9f08bc5541645f8aeda68258",
       "merge_commit": "576a970ed27e5d91f5189f168f6c22d6df67e95b",
       "format_correction_commit": "99c433535abcaa36025c0e39a9388a9bbb3c1d8d",
       "receipt": "../../work/spec117/issue-119.md",
-      "remaining": "focused combined affected-module/native/app/game coverage"
+      "remaining": "original GitHub issue stays open until complete PR event; later full-scope review/owner acceptance are separate"
     },
-    "next_dependency_unlocked": false,
-    "coverage_worker": "worker/spec117-coverage"
+    "next_dependency_unlocked": true,
+    "coverage_worker": "worker/spec117-coverage",
+    "initial_coverage": {
+      "worker_commit": "39544960fd4c7810a50f0fbc9bc1d4f98f1c9fe7",
+      "merge_commit": "7ddc3651244475acdbd931f9c076c2d207b1e27a",
+      "receipt": "../../work/spec117/initial-coverage.md",
+      "scope": "affected source-line80% and local ticket functional acceptance; no full-app/native-capacity/deployment claim"
+    },
+    "120": {
+      "state": "unlocked-next-frontier",
+      "accepted_prerequisite": 118
+    }
   },
   "integration_pr": {
     "number": 129,
