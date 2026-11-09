@@ -20,7 +20,7 @@ defmodule JuegamuchachonWeb.PracticeHTML do
                 Práctica a solas en tu navegador. Sin entrada, premios ni cambios en tus chapitas o ranking.
               </p>
               <p>
-                Versión en desarrollo: ronda de tres minutos. Las etapas de dificultad siguen en preparación.
+                Ronda de tres minutos. Cada minuto empieza una etapa: las nuevas piezas pasan de cuatro a cinco y seis tipos. Conservas el tablero, los puntos y los poderes.
               </p>
               <p>
                 Forma líneas de tres piezas iguales. Cuatro en vertical crean un limpiafila; cuatro en horizontal, un limpiacolumna. Los cruces crean una explosión local y cinco en línea un limpiacolor. Toca un poder para activarlo.
@@ -33,6 +33,9 @@ defmodule JuegamuchachonWeb.PracticeHTML do
         <div class="rebulu-hud">
           <p>Puntos <strong id="rebulu-score">0</strong></p>
           <p>Tiempo <strong id="rebulu-time">3:00</strong></p>
+          <p aria-live="polite" aria-atomic="true">
+            Etapa de dificultad <strong id="rebulu-phase">1 de 3</strong>
+          </p>
         </div>
         <p id="rebulu-status" role="status" aria-live="polite">Preparando práctica…</p>
         <div

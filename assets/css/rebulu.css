@@ -30,7 +30,7 @@
 .rebulu-practice [hidden] {display:none}
 .rebulu-help {position:absolute;right:0;top:100%;z-index:2;background:var(--color-raised);padding:1rem;border:1px solid var(--color-border);border-radius:var(--radius-card);width:min(30rem,calc(100vw - 1.25rem));display:grid;gap:.75rem;font-size:.875rem;line-height:1.5;box-shadow:0 6px 20px #080d25}
 .rebulu-help a {text-decoration:underline;min-height:44px;display:flex;align-items:center;color:var(--color-focus)}
-.rebulu-hud {display:flex;gap:2rem;justify-content:center;background:var(--color-surface);padding:.5rem 1rem;border-radius:var(--radius-control);width:min(100%,22rem)}
+.rebulu-hud {display:flex;gap:1rem;justify-content:center;background:var(--color-surface);padding:.5rem 1rem;border-radius:var(--radius-control);width:min(100%,22rem)}
 .rebulu-hud p {display:flex;flex-direction:column;font-size:.8rem;color:var(--color-muted)}
 .rebulu-hud strong {font-size:1.375rem;color:var(--color-text);font-variant-numeric:tabular-nums}
 .rebulu-board {width:min(100%,350px);aspect-ratio:7 / 9;flex:none;border:1px solid var(--color-border);border-radius:.5rem;overflow:hidden;touch-action:pan-y}
