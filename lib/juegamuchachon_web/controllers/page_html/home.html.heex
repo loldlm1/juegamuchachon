@@ -63,28 +63,15 @@
         </p>
       </div>
       <div :if={Juegamuchachon.Catalog.snake_preview?(game)} class="space-y-3">
-        <p>Antes llamado Serpientes.</p>
-        <p>
-          Candidata {game.game_release} en pruebas: salas de 2–12 participantes según sus condiciones y cinco minutos de juego. Revisa antes de entrar la Entrada, la comisión y los premios según el plantel real. Recoge comida para ganar masa y alargar tu serpiente.
-        </p>
-        <p>
-          Las salas que ofrecen impulso permiten acelerar consumiendo masa ganada; sus condiciones explican el coste. Incluye colisiones, reaparición protegida y controles personalizables. Práctica funciona en tu dispositivo con un bot local, sin entrada ni premios.
-        </p>
-        <.form for={%{}} action={~p"/juegos/serpientes-preview/competicion"}>
-          <button
-            class="btn btn-primary"
-            disabled={!Juegamuchachon.Catalog.available?(game, :competition)}
-          >Entrar a competición</button>
-        </.form>
-        <.form for={%{}} action={~p"/juegos/serpientes-preview/practica"}>
-          <button class="btn" disabled={!Juegamuchachon.Catalog.available?(game, :practice)}>Iniciar práctica</button>
-        </.form>
-        <p :if={!Juegamuchachon.Catalog.available?(game, :competition)}>
-          Competición cerrada para nuevas entradas. Puedes volver a tu sala si ya participas.
-        </p>
-        <p :if={!Juegamuchachon.Catalog.available?(game, :practice)}>
-          Práctica cerrada para nuevos accesos.
-        </p>
+        <p>Antes llamado Serpientes. Estamos preparando una futura versión de Culebreo.</p>
+        <p>Aún no está disponible. Puedes consultar tus resultados anteriores y el ranking.</p>
+        <p>Competición: No disponible</p>
+        <p>Práctica: No disponible</p>
+        <div class="flex flex-wrap gap-3">
+          <button class="btn" disabled>Entrar a competición</button>
+          <button class="btn" disabled>Iniciar práctica</button>
+        </div>
+        <.link href={~p"/ranking"}>Consultar ranking histórico</.link>
       </div>
       <div
         :if={

@@ -7,6 +7,11 @@ defmodule JuegamuchachonWeb.GameController do
     with {:ok, identity} <- Juegamuchachon.Games.authenticate(get_session(conn, :user_token)),
          {:ok, match} <- Juegamuchachon.Games.authorize(identity, id),
          true <- Juegamuchachon.GameRuntime.enabled?() do
+      conn =
+        if JuegamuchachonWeb.GameHTML.playable?(match.contract),
+          do: conn,
+          else: put_status(conn, :gone)
+
       render(conn, :show,
         match_id: id,
         contract: match.contract,

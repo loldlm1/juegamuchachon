@@ -40,41 +40,8 @@ defmodule JuegamuchachonWeb.PageController do
     end
   end
 
-  def launch(conn, %{"slug" => "serpientes-preview", "mode" => "practica"}) do
-    cond do
-      not Catalog.available?(Catalog.snake_preview(), :practice) ->
-        conn |> put_status(:forbidden) |> html("Práctica no disponible para nuevos accesos.")
-
-      is_nil(conn.assigns.current_scope) ->
-        redirect(conn, to: ~p"/users/log-in")
-
-      true ->
-        redirect(conn, to: ~p"/practica/serpientes")
-    end
-  end
-
-  def launch(conn, %{"slug" => "serpientes-preview", "mode" => "competicion"}) do
-    scope = conn.assigns.current_scope
-
-    cond do
-      not Catalog.available?(Catalog.snake_preview(), :competition) ->
-        conn |> put_status(:forbidden) |> html("Vista previa no disponible.")
-
-      is_nil(scope) ->
-        redirect(conn, to: ~p"/users/log-in")
-
-      not User.email_verified?(scope.user) ->
-        conn |> put_status(:forbidden) |> html("Verifica tu correo antes de competir.")
-
-      not User.eligible?(scope.user) ->
-        redirect(conn, to: ~p"/users/onboarding")
-
-      not User.username_complete?(scope.user) ->
-        redirect(conn, to: ~p"/users/username")
-
-      true ->
-        redirect(conn, to: ~p"/salas")
-    end
+  def launch(conn, %{"slug" => "serpientes-preview"}) do
+    conn |> put_status(:forbidden) |> html("Culebreo no disponible. Este juego está en proyecto.")
   end
 
   def launch(conn, _params) do

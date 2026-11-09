@@ -105,7 +105,7 @@ defmodule JuegamuchachonWeb.AdminLive.Index do
               "prueba temporal de staging"
 
             Catalog.snake_preview?(game) ->
-              "candidata #{game.game_release} en pruebas"
+              "En proyecto · no disponible"
 
             true ->
               "No disponible"

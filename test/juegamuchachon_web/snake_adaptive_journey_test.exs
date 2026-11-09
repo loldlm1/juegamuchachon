@@ -224,8 +224,14 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
     assert Repo.get_by(Rooms.Match, room_id: room.id) == nil
     first = funded(conn)
     reserve(first, room)
-    {:ok, view, _} = live(first.conn, "/salas/#{room.id}")
-    view |> element("#room-ready") |> render_click()
+
+    {:ok, _view, _} =
+      live(
+        Juegamuchachon.GameFixtures.connect_saved_snake(first.conn, room.id),
+        "/salas/#{room.id}"
+      )
+
+    assert {:ok, _} = GameFixtures.ready_saved_snake(first.conn, room.id)
     assert Repo.get_by(Rooms.Match, room_id: room.id) == nil
     {:ok, _} = Rooms.cancel_fixture_room(room.id)
     %{room: running, match: match} = start(conn, [1, 0])
@@ -236,7 +242,7 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
         "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => running.id}
       })
 
-    assert redirected_to(reserve_response) == "/salas"
+    assert reserve_response.status == 403
     assert length(Games.roster(match.id)) == 2
     assert Repo.get_by(Rooms.Participation, room_id: running.id, user_id: outsider.user.id) == nil
   end
@@ -276,7 +282,12 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
     end
 
     [first | others] = players
-    {:ok, view, _} = live(first.conn, "/salas/#{room.id}")
+
+    {:ok, view, _} =
+      live(
+        Juegamuchachon.GameFixtures.connect_saved_snake(first.conn, room.id),
+        "/salas/#{room.id}"
+      )
 
     connections =
       for p <- others do
@@ -287,7 +298,7 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
       end
 
     unless Repo.get_by(Rooms.Match, room_id: room.id) do
-      view |> element("#room-ready") |> render_click()
+      assert {:ok, _} = GameFixtures.ready_saved_snake(first.conn, room.id)
 
       for {token, id} <- connections do
         {:ok, _} = Rooms.ready(token, id, %{"ready" => "true"})
@@ -347,7 +358,7 @@ defmodule JuegamuchachonWeb.SnakeAdaptiveJourneyTest do
 
   defp reserve(p, r),
     do:
-      post(p.conn, "/salas/#{r.id}/entrar", %{
+      Juegamuchachon.GameFixtures.reserve_saved_snake(p.conn, r.id, %{
         "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => r.id}
       })
 

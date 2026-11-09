@@ -29,7 +29,7 @@ defmodule JuegamuchachonWeb.SnakeViewportRenderingTest do
     assert earlier_html =~ "candidata 0.1.0"
     refute earlier_html =~ "snake-steering-rules"
 
-    for {contract, span} <- [{earlier, "880"}, {updated, "520"}] do
+    for contract <- [earlier, updated] do
       game =
         render_component(&GameHTML.show/1,
           contract: contract,
@@ -40,10 +40,9 @@ defmodule JuegamuchachonWeb.SnakeViewportRenderingTest do
           flash: %{}
         )
 
-      assert game =~ ~s(data-game-release="#{contract["game_release"]}")
-      assert game =~ ~s(data-camera-span="#{span}")
-      assert game =~ ~s(class="game-layout")
-      assert game =~ ~s(id="snake-performance")
+      assert game =~ "no disponible"
+      refute game =~ "game-canvas"
+      refute game =~ "snake-performance"
     end
   end
 end

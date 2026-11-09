@@ -42,7 +42,13 @@ defmodule JuegamuchachonWeb.PageControllerTest do
   test "catalog defaults are durable, idempotent and read from PostgreSQL", %{conn: conn} do
     Juegamuchachon.Catalog.seed_defaults!()
     Juegamuchachon.Catalog.seed_defaults!()
-    assert [game] = Juegamuchachon.Catalog.list_public_games()
+
+    assert [game] =
+             Enum.filter(
+               Juegamuchachon.Catalog.list_public_games(),
+               &(&1.slug == "personalizado")
+             )
+
     assert game.slug == "personalizado"
     refute game.competition_enabled
     refute game.practice_enabled

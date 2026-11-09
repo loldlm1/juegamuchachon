@@ -4,7 +4,6 @@ import {createPractice, advance, input, snapshot, validProfile} from './practice
 import {parseRunning, parseTerminal} from './protocol.ts'
 import {profile as coiling} from './coiling_test_profile.ts'
 import {encounterText} from './feedback.ts'
-import {createPerformanceHud} from './performance.ts'
 
 const profile = {...coiling, game_release:'0.5.0', rules_version:'snake-configured-feedback-rules-v1', feedback_version:'encounter-v1'}
 test('feedback profile preserves saved coiling and requires the exact immutable new feedback identity',()=>{
@@ -42,33 +41,6 @@ test('boundary context records retained-at-contact mass even when later score ch
  s.players[0].score=4
  assert.equal((snapshot(s) as any).encounter.retained_mass,5)
 })
-test('candidate HUD describes submitted drawing cadence and heartbeat RTT without FPS or one-way claims',()=>{
- let now=0;const output={textContent:''};let reply=()=>{}
- const hud=createPerformanceHud(output,{isConnected:()=>true,ping:callback=>{reply=callback;return true}},()=>now,true)
- hud.frame(0,false);now=85;reply()
- for(let i=1;i<=60;i++){now=i*1000/60;hud.frame(now,true)}
- assert.equal(output.textContent,'60 dibujos/s · RTT 85 ms')
- hud.dispose()
-})
-for(const release of ['0.5.0','0.5.1','0.5.2']) test(`${release} opening candidate Menu cancels a held Impulso and blocks new keyboard holds until closed`, async()=>{
- const {controls}=await import('./controls.ts')
- class Element extends EventTarget {open=false;closest(){return null}setPointerCapture(){}setAttribute(){}}
- const document=new Element(),window=new Element(),canvas=new Element(),menu=new Element()
- const root={dataset:{gameRelease:release},querySelectorAll:()=>[],querySelector:(s:string)=>s==='#snake-game-menu'?menu:null}
- const saved=['document','window','HTMLElement'].map(k=>Object.getOwnPropertyDescriptor(globalThis,k))
- Object.assign(globalThis,{document,window,HTMLElement:Element})
- const sent:boolean[]=[]
- const control=controls(root as any,canvas as any,()=>({x:0,y:0,angle:0}) as any,(_a,b)=>sent.push(!!b))
- const key=()=>document.dispatchEvent(Object.assign(new Event('keydown',{cancelable:true}),{code:'Space',key:' ',repeat:false}))
- try{
-  key();assert.equal(sent.at(-1),true)
-  menu.open=true;menu.dispatchEvent(new Event('toggle'))
-  assert.equal(sent.at(-1),false)
-  key();control.step(.1);assert.equal(sent.at(-1),false)
-  menu.open=false;menu.dispatchEvent(new Event('toggle'));key();assert.equal(sent.at(-1),true)
- }finally{control.dispose();for(const [i,k]of ['document','window','HTMLElement'].entries()){if(saved[i])Object.defineProperty(globalThis,k,saved[i]!);else delete (globalThis as any)[k]}}
-})
-
 test('visible feedback uses saved collision mass, both causes and current authoritative protection only',()=>{
  const s=createPractice(profile),own=snapshot(s).players[0]
  assert.equal(encounterText(snapshot(s),own),'')

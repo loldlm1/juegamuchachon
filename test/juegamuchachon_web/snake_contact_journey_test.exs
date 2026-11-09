@@ -312,15 +312,23 @@ defmodule JuegamuchachonWeb.SnakeContactJourneyTest do
           "recharge" => %{"operation_id" => Ecto.UUID.generate(), "amount" => "200"}
         })
 
-        assert post(player, "/salas/#{room.id}/entrar", %{
-                 "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
-               })
-               |> redirected_to() == "/salas/#{room.id}"
+        assert {:ok, _} =
+                 Juegamuchachon.GameFixtures.reserve_saved_snake(player, room.id, %{
+                   "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
+                 })
 
         %{user: user, conn: player}
       end
 
-    for player <- players, do: assert({:ok, _, _} = live(player.conn, "/salas/#{room.id}"))
+    for player <- players,
+        do:
+          assert(
+            {:ok, _, _} =
+              live(
+                Juegamuchachon.GameFixtures.connect_saved_snake(player.conn, room.id),
+                "/salas/#{room.id}"
+              )
+          )
 
     match = Repo.get_by!(Rooms.Match, room_id: room.id)
     {match, players, Enum.map(players, &channel(&1, match.id))}

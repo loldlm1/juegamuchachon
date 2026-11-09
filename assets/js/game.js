@@ -1,11 +1,16 @@
 import {Socket} from 'phoenix'
-import {mountSnake} from './snake/index.ts'
 
 // Render only server snapshots. No client-owned simulation, winner, clock or prize.
 function mountGame() {
   const root = document.getElementById('authoritative-game')
   if (!root || root.gameCleanup) return
-  if (['snake-preview-v1', 'snake-adaptive-boost-v1', 'snake-configured-v1', 'snake-configured-comeback-v1', 'snake-configured-contact-v1', 'snake-configured-steering-v1', 'snake-configured-impulso-v1', 'snake-configured-coiling-v1', 'snake-configured-feedback-v1', 'snake-comeback-v1', 'snake-contact-v1'].includes(root.dataset.gameAdapter)) {mountSnake(root, Socket); return}
+  if (root.dataset.gameKey !== 'internal-integration' || root.dataset.gameAdapter !== 'finite-fixture-v1') {
+    root.dataset.status = 'unavailable'
+    root.querySelectorAll('button').forEach(button => {button.disabled = true})
+    const status = root.querySelector('#game-status')
+    if (status) status.textContent = 'Juego no disponible. Consulta el resultado de tu partida.'
+    return
+  }
   const csrf = document.querySelector('meta[name="csrf-token"]')?.content
   const match = root.dataset.matchId
   const user = root.dataset.userId

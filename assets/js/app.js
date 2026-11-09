@@ -25,14 +25,11 @@ import {LiveSocket} from "phoenix_live_view"
 import {hooks as colocatedHooks} from "phoenix-colocated/juegamuchachon"
 import topbar from "../vendor/topbar"
 import {initPractice} from "./practice"
-import {initSnakePractice} from "./snake/practice.ts"
 import {initGame} from "./game"
 import {liveViewLocalStorage} from "./browser_storage.ts"
-import {SnakeControlSettings} from "./snake/settings.ts"
 import {initNotices} from "./notices"
 
 initPractice()
-initSnakePractice()
 initGame()
 
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
@@ -40,7 +37,7 @@ const liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
   localStorage: liveViewLocalStorage(),
   params: {_csrf_token: csrfToken},
-  hooks: {...colocatedHooks, SnakeControlSettings},
+  hooks: {...colocatedHooks},
 })
 
 initNotices(liveSocket)

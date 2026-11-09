@@ -48,22 +48,31 @@ defmodule JuegamuchachonWeb.SnakeDuelJourneyTest do
     [first, second] = players = for _ <- 1..2, do: funded_player(conn)
 
     for %{conn: player} <- players do
-      assert post(player, "/juegos/serpientes-preview/competicion", %{}) |> redirected_to() ==
-               "/salas"
+      assert post(player, "/juegos/serpientes-preview/competicion", %{}) |> response(403)
 
       quote = get(player, "/salas/#{room.id}") |> html_response(200)
       assert quote =~ "100 chapitas" and quote =~ "15,00%" and quote =~ "300 segundos"
       reserve(player, room.id)
     end
 
-    {:ok, one, _} = live(first.conn, "/salas/#{room.id}")
-    {:ok, _two, _} = live(second.conn, "/salas/#{room.id}")
+    {:ok, one, _} =
+      live(
+        Juegamuchachon.GameFixtures.connect_saved_snake(first.conn, room.id),
+        "/salas/#{room.id}"
+      )
+
+    {:ok, _two, _} =
+      live(
+        Juegamuchachon.GameFixtures.connect_saved_snake(second.conn, room.id),
+        "/salas/#{room.id}"
+      )
+
     match = Repo.get_by!(Rooms.Match, room_id: room.id)
-    assert has_element?(one, "#open-game[href='/partidas/#{match.id}']")
+    assert has_element?(one, "#retired-match-result[href='/partidas/#{match.id}/resultado']")
     assert match.contract["game_release"] == "0.1.0"
     assert match.contract["duration_ms"] == 300_000
     assert match.contract["entry_minor"] == 10_000
-    assert get(first.conn, "/partidas/#{match.id}") |> html_response(200) =~ "game-canvas"
+    refute get(first.conn, "/partidas/#{match.id}") |> html_response(410) =~ "game-canvas"
     a = channel(first, match.id)
     b = channel(second, match.id)
     steer(a, 1, 0.0)
@@ -130,8 +139,19 @@ defmodule JuegamuchachonWeb.SnakeDuelJourneyTest do
       {:ok, room} = Rooms.open_snake_preview_room()
       [first, second] = players = for _ <- 1..2, do: funded_player(conn)
       for player <- players, do: reserve(player.conn, room.id)
-      {:ok, _, _} = live(first.conn, "/salas/#{room.id}")
-      {:ok, _, _} = live(second.conn, "/salas/#{room.id}")
+
+      {:ok, _, _} =
+        live(
+          Juegamuchachon.GameFixtures.connect_saved_snake(first.conn, room.id),
+          "/salas/#{room.id}"
+        )
+
+      {:ok, _, _} =
+        live(
+          Juegamuchachon.GameFixtures.connect_saved_snake(second.conn, room.id),
+          "/salas/#{room.id}"
+        )
+
       match = Repo.get_by!(Rooms.Match, room_id: room.id)
       steer(channel(first, match.id), 1, 0.0)
       steer(channel(second, match.id), 1, :math.pi())
@@ -162,11 +182,22 @@ defmodule JuegamuchachonWeb.SnakeDuelJourneyTest do
            |> redirected_to() == "/admin/salas/configuracion"
 
     assert Repo.get!(Rooms.Room, room.id).status == "waiting"
-    assert Juegamuchachon.Catalog.available?(Juegamuchachon.Catalog.snake_preview(), :competition)
+    refute Juegamuchachon.Catalog.available?(Juegamuchachon.Catalog.snake_preview(), :competition)
     second = funded_player(conn)
     reserve(second.conn, room.id)
-    {:ok, _, _} = live(first.conn, "/salas/#{room.id}")
-    {:ok, _, _} = live(second.conn, "/salas/#{room.id}")
+
+    {:ok, _, _} =
+      live(
+        Juegamuchachon.GameFixtures.connect_saved_snake(first.conn, room.id),
+        "/salas/#{room.id}"
+      )
+
+    {:ok, _, _} =
+      live(
+        Juegamuchachon.GameFixtures.connect_saved_snake(second.conn, room.id),
+        "/salas/#{room.id}"
+      )
+
     match = Repo.get_by!(Rooms.Match, room_id: room.id)
     assert match.contract["entry_minor"] == 10_000
     assert match.contract["fee_basis_points"] == 1500
@@ -203,8 +234,19 @@ defmodule JuegamuchachonWeb.SnakeDuelJourneyTest do
     {:ok, room} = Rooms.open_snake_preview_room()
     [first, second] = players = for _ <- 1..2, do: funded_player(conn)
     for player <- players, do: reserve(player.conn, room.id)
-    {:ok, _, _} = live(first.conn, "/salas/#{room.id}")
-    {:ok, _, _} = live(second.conn, "/salas/#{room.id}")
+
+    {:ok, _, _} =
+      live(
+        Juegamuchachon.GameFixtures.connect_saved_snake(first.conn, room.id),
+        "/salas/#{room.id}"
+      )
+
+    {:ok, _, _} =
+      live(
+        Juegamuchachon.GameFixtures.connect_saved_snake(second.conn, room.id),
+        "/salas/#{room.id}"
+      )
+
     match = Repo.get_by!(Rooms.Match, room_id: room.id)
     steer(channel(first, match.id), 1, 0.0)
     steer(channel(second, match.id), 1, :math.pi() / 2)
@@ -244,7 +286,13 @@ defmodule JuegamuchachonWeb.SnakeDuelJourneyTest do
     player = funded_player(conn)
     Application.put_env(:juegamuchachon, :game_runtime_enabled, false)
     refute Juegamuchachon.Catalog.available?(Juegamuchachon.Catalog.snake_preview(), :competition)
-    {:ok, quote, _} = live(player.conn, "/salas/#{room.id}")
+
+    {:ok, quote, _} =
+      live(
+        Juegamuchachon.GameFixtures.connect_saved_snake(player.conn, room.id),
+        "/salas/#{room.id}"
+      )
+
     assert has_element?(quote, "#room-join-form button[disabled]")
 
     assert post(player.conn, "/salas/#{room.id}/entrar", %{
@@ -253,7 +301,7 @@ defmodule JuegamuchachonWeb.SnakeDuelJourneyTest do
                "quote_id" => room.id
              }
            })
-           |> redirected_to() == "/salas"
+           |> response(403)
 
     assert Repo.get!(Juegamuchachon.Wallets.Wallet, player.user.id).reserved_minor == 0
     assert Repo.get_by(Rooms.Participation, room_id: room.id, user_id: player.user.id) == nil
@@ -264,8 +312,19 @@ defmodule JuegamuchachonWeb.SnakeDuelJourneyTest do
     {:ok, room} = Rooms.open_snake_preview_room()
     [first, second] = players = for _ <- 1..2, do: funded_player(conn)
     for player <- players, do: reserve(player.conn, room.id)
-    {:ok, _, _} = live(first.conn, "/salas/#{room.id}")
-    {:ok, _, _} = live(second.conn, "/salas/#{room.id}")
+
+    {:ok, _, _} =
+      live(
+        Juegamuchachon.GameFixtures.connect_saved_snake(first.conn, room.id),
+        "/salas/#{room.id}"
+      )
+
+    {:ok, _, _} =
+      live(
+        Juegamuchachon.GameFixtures.connect_saved_snake(second.conn, room.id),
+        "/salas/#{room.id}"
+      )
+
     match = Repo.get_by!(Rooms.Match, room_id: room.id)
     steer(channel(first, match.id), 1, 0.0)
     steer(channel(second, match.id), 1, :math.pi() / 2)
@@ -288,7 +347,7 @@ defmodule JuegamuchachonWeb.SnakeDuelJourneyTest do
     for environment <- [:prod, :staging] do
       old = Application.get_env(:juegamuchachon, :environment)
       Application.put_env(:juegamuchachon, :environment, environment)
-      refute get(conn, "/") |> html_response(200) =~ "serpientes-preview"
+      assert get(conn, "/") |> html_response(200) =~ "En proyecto"
       assert {:error, :preview_disabled} = Rooms.open_snake_preview_room()
       assert post(conn, "/juegos/serpientes-preview/competicion", %{}) |> response(403)
       Application.put_env(:juegamuchachon, :environment, old)
@@ -310,11 +369,11 @@ defmodule JuegamuchachonWeb.SnakeDuelJourneyTest do
   defp reserve(conn, room) do
     attrs = %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room}
 
-    assert post(conn, "/salas/#{room}/entrar", %{"join" => attrs}) |> redirected_to() ==
-             "/salas/#{room}"
+    assert {:ok, _} =
+             Juegamuchachon.GameFixtures.reserve_saved_snake(conn, room, %{"join" => attrs})
 
-    assert post(conn, "/salas/#{room}/entrar", %{"join" => attrs}) |> redirected_to() ==
-             "/salas/#{room}"
+    assert {:ok, _} =
+             Juegamuchachon.GameFixtures.reserve_saved_snake(conn, room, %{"join" => attrs})
   end
 
   defp channel(player, id) do
