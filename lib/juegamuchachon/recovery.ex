@@ -191,7 +191,7 @@ defmodule Juegamuchachon.Recovery do
         }
 
         receipt =
-          if room.game_key in ["snake-primitive", "rebulu"],
+          if room.game_key in ["snake-primitive", "rebulu", "que-bolas"],
             do:
               Map.merge(receipt, %{
                 "game_key" => room.game_key,

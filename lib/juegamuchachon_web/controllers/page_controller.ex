@@ -24,12 +24,6 @@ defmodule JuegamuchachonWeb.PageController do
     end
   end
 
-  def launch(conn, %{"slug" => "que-bolas"}),
-    do:
-      conn
-      |> put_status(:forbidden)
-      |> html("No disponible. La competición de ¡Qué Bolas! sigue en preparación.")
-
   def launch(conn, %{"slug" => "rebulu", "mode" => "practica"}) do
     cond do
       not Catalog.available?(Catalog.rebulu(), :practice) ->
@@ -43,11 +37,15 @@ defmodule JuegamuchachonWeb.PageController do
     end
   end
 
-  def launch(conn, %{"slug" => "rebulu", "mode" => "competicion"}) do
+  def launch(conn, %{"slug" => slug, "mode" => "competicion"})
+      when slug in ["rebulu", "que-bolas"] do
     scope = conn.assigns.current_scope
 
     cond do
-      not Catalog.available?(Catalog.rebulu(), :competition) ->
+      not Catalog.available?(
+        if(slug == "que-bolas", do: Catalog.que_bolas(), else: Catalog.rebulu()),
+        :competition
+      ) ->
         conn |> put_status(:forbidden) |> html("No disponible para nuevos accesos.")
 
       is_nil(scope) ->
@@ -67,11 +65,11 @@ defmodule JuegamuchachonWeb.PageController do
     end
   end
 
-  def launch(conn, %{"slug" => "rebulu"}),
+  def launch(conn, %{"slug" => slug}) when slug in ["rebulu", "que-bolas"],
     do:
       conn
       |> put_status(:forbidden)
-      |> html("No disponible. La competición de Rebulú sigue en preparación.")
+      |> html("No disponible. Esta modalidad sigue en preparación.")
 
   def launch(conn, %{"slug" => "ejemplo-staging", "mode" => mode})
       when mode in ["competicion", "practica"] do

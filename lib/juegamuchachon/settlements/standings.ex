@@ -58,7 +58,7 @@ defmodule Juegamuchachon.Settlements.Standings do
   defp readable_game?(match, room) do
     cond do
       Games.Integration.enabled?(room) -> true
-      room.game_key not in ["snake-primitive", "rebulu"] -> false
+      room.game_key not in ["snake-primitive", "rebulu", "que-bolas"] -> false
       match.status == "interrupted" -> match?({:ok, _}, Settlements.entries(match))
       match.status == "refunded" -> true
       match.status in ["pending_settlement", "settled"] -> not is_nil(match.outcome_saved_at)
@@ -246,7 +246,7 @@ defmodule Juegamuchachon.Settlements.Standings do
 
   defp valid_receipt?(match, room, ps, expected) do
     expected =
-      if room.game_key in ["snake-primitive", "rebulu"],
+      if room.game_key in ["snake-primitive", "rebulu", "que-bolas"],
         do:
           Map.merge(expected, %{"game_key" => room.game_key, "game_release" => room.game_release}),
         else: expected
