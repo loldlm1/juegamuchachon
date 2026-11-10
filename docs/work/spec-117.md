@@ -33,7 +33,7 @@
 | T05 / #122 — Rebulú room operations | #121 | Integrated and scoped local acceptance passed: `99b111c` from `3cfde31`; [receipt](spec117/issue-122.md), [independent review](spec117/issue-122-integration-review.md). All nine actual2–6 roster/admin/replenishment criteria reviewed,35+3 fresh checks PASS, eight affected executable modules≥80%. Prior empty-offer/whitespace findings resolved; native screenshot qualification retained. |
 | T06 / #123 — Rebulú live standings | #122 | Active fresh `worker/spec117-issue123` from accepted `5486470`; T05 is independently integrated/accepted. Actual project art director/current model/`xhigh` retained [upfront functional table direction](spec117/standings-direction.md) before production; [backend/transport map](spec117/standings-backend-map.md) is preparation only. Implementation is underway; no T06 acceptance or artwork generation claimed. |
 | T07 / #124 — Rebulú recovery/rankings | #123 | Waiting for integrated prerequisite. |
-| T08 / #125 — ¡Qué Bolas! solo Práctica | #124 | Owner-selected Rebulú-first delivery gate. |
+| T08 / #125 — ¡Qué Bolas! solo Práctica | #124 | Waiting at the owner-selected Rebulú-first gate. Actual named project director/current model/`xhigh` retained [upfront native direction](spec117/bolas-direction.md) and [launch receipt](spec117/bolas-director-launch.json). Preparation only; no T08 implementation or generation. |
 | T09 / #126 — ¡Qué Bolas! timed practice | #125 | Waiting for integrated prerequisite. |
 | T10 / #127 — Authoritative ¡Qué Bolas!/result | #126 | Waiting for integrated prerequisite. |
 | T11 / #128 — Combined journeys/handoff | #127, #119 | Waiting for integrated prerequisites. |

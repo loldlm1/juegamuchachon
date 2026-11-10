@@ -665,6 +665,14 @@
       "started_from": "54864704d56fcfd1b4e1ca1cc4b0c6494bb3a265",
       "receipt": "../../work/spec117/issue-123.md",
       "worker_runtime": "fresh current-model worker spec117_issue123; actual dispatch after T05 acceptance"
+    },
+    "125": {
+      "state": "waiting-for-prerequisite",
+      "blocked_by": 124,
+      "upfront_direction": "../../work/spec117/bolas-direction.md",
+      "director_launch": "../../work/spec117/bolas-director-launch.json",
+      "direction_only": true,
+      "image_generation_budget": 0
     }
   },
   "integration_pr": {
