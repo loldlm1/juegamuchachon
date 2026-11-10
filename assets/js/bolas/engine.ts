@@ -6,6 +6,8 @@ export type {BubbleKey, RegularKey, SpecialKey} from './boardConfig.ts'
 
 export type Point = {x: number, y: number}
 export type Ball = Point & {id: number, i: number, j: number, key: BubbleKey}
+export type Phase = 1 | 2 | 3
+export type AcceptedShot = {id:number, angle:number, key:RegularKey, acceptedAt:number, phase:Phase, ordinaryRowMs:number, dueAt:number}
 export type State = {
   balls: Ball[], queue: [RegularKey, RegularKey, RegularKey], score: number,
   elapsedMs: number, remainingMs: number, status: 'playing' | 'lost' | 'finished',
@@ -13,12 +15,20 @@ export type State = {
   pressureStarted: boolean, rowElapsedMs: number, seed: number, nextId: number,
   topParity: number, spawnCount: number, heterogeneity: number, angle: number,
   typeCounts: Record<string, number>,
+  phase: Phase, rowPhase: Phase, rowDurationMs: number, rowUrgent: boolean,
+  pendingShot: AcceptedShot | null, nextShotId:number, lostAt:number | null,
 }
 export type ShotAction = {
   key: BubbleKey, path: Point[], attached: Ball, matched: Ball[], detached: Ball[],
   destroyed: Ball[], powers: SpecialKey[], scoreDelta: number, group: number,
+  phase:Phase, acceptedAt:number,
 }
 export type ShotResult = {state: State, action: ShotAction | null}
+
+export const phaseAt = (elapsedMs:number):Phase => elapsedMs < 60000 ? 1 : elapsedMs < 120000 ? 2 : 3
+export const ordinaryRowMs = (phase:Phase) => phase === 1 ? 3000 : phase === 2 ? 2500 : 2000
+// Source garbageCollectLines removes only empty bottom lines: interior holes count.
+export const logicalLineCount = (state:State) => Math.max(0,...state.balls.map(b=>b.j+1))
 
 function random(state: State) {
   let n = state.seed
@@ -43,7 +53,7 @@ export function clampAngle(angle: number) {
 }
 
 export function position(state: State, i: number, j: number): Point {
-  const offset = state.pressureStarted ? state.rowElapsedMs / C.rowDurationMs - 1 : 0
+  const offset = state.pressureStarted ? state.rowElapsedMs / state.rowDurationMs - 1 : 0
   return {x: -C.width / 2 + (i + 1) * C.diameter / 2, y: C.screenTop + (j + offset) * C.diameter}
 }
 
@@ -88,6 +98,14 @@ function addTopRow(state: State) {
   refreshPositions(state)
 }
 
+function scheduleRow(state:State) {
+  state.rowPhase=phaseAt(state.elapsedMs)
+  state.rowUrgent=logicalLineCount(state)<C.urgentMinLines
+  state.rowDurationMs=state.rowUrgent?C.urgentRowMs:ordinaryRowMs(state.rowPhase)
+  state.rowElapsedMs=0
+  addTopRow(state)
+}
+
 function nextKey(state: State, current?: RegularKey): RegularKey {
   const weights = {...state.typeCounts}
   if (current !== undefined) weights[current] = 0
@@ -101,6 +119,8 @@ export function createState(seed = 0x7f4a7c15): State {
     dropGroup: 0, groupCounts: {}, pressureStarted: false, rowElapsedMs: 0,
     seed: (seed >>> 0) || 1, nextId: 1, topParity: 0, spawnCount: 0,
     heterogeneity: C.minHeterogeneity, angle: -Math.PI/2, typeCounts: {},
+    phase:1, rowPhase:1, rowDurationMs:C.rowDurationMs, rowUrgent:false,
+    pendingShot:null, nextShotId:1, lostAt:null,
   }
   for (let j = 0; j < C.startingLines; j++) addTopRow(state)
   state.queue[0] = nextKey(state)
@@ -140,10 +160,15 @@ function danger(state: State) {
 
 /** Deterministic attachment seam used by rule fixtures and the bounded flight solver. */
 export function attach(before: State, i: number, j: number, key: BubbleKey = before.queue[0]): ShotResult {
-  if (before.status !== 'playing' || before.remainingMs <= 0 || !validSlot(before,i,j)) return {state: before, action: null}
+  if (before.status !== 'playing' || before.remainingMs <= 0 || before.pendingShot) return {state:before,action:null}
+  return resolveAttachment(before,i,j,key,{phase:phaseAt(before.elapsedMs),acceptedAt:before.elapsedMs})
+}
+
+function resolveAttachment(before:State,i:number,j:number,key:BubbleKey,accepted:{phase:Phase,acceptedAt:number},consumeQueue=true):ShotResult {
+  if (!validSlot(before,i,j)) return {state:before,action:null}
   const state = structuredClone(before), attached = createBall(state,i,j,key)
   state.balls.push(attached)
-  const action: ShotAction = {key,path:[],attached:{...attached},matched:[],detached:[],destroyed:[],powers:[],scoreDelta:0,group:state.dropGroup}
+  const action: ShotAction = {key,path:[],attached:{...attached},matched:[],detached:[],destroyed:[],powers:[],scoreDelta:0,group:state.dropGroup,...accepted}
   const cluster = clusterAt(state,attached,true)
   const specials = cluster.filter(b=>isSpecialType(b.key))
   const valid = cluster.length > 2
@@ -178,11 +203,11 @@ export function attach(before: State, i: number, j: number, key: BubbleKey = bef
     component.forEach(b=>visited.add(b.id))
     if (!component.some(b=>b.j===0)) component.forEach(b=>remove(b,true,true))
   })
-  state.queue = [state.queue[1],state.queue[2],nextKey(state,state.queue[1])]
-  if (danger(state)) state.status = 'lost'
-  if (!state.pressureStarted && state.status === 'playing') {
+  if(consumeQueue)state.queue = [state.queue[1],state.queue[2],nextKey(state,state.queue[1])]
+  if (danger(state) && state.remainingMs>0) { state.status = 'lost'; state.lostAt=state.elapsedMs }
+  if (!state.pressureStarted && state.status === 'playing' && state.remainingMs>0) {
     state.pressureStarted = true
-    addTopRow(state)
+    scheduleRow(state)
   }
   return {state,action}
 }
@@ -212,9 +237,34 @@ function snap(state: State, hit: Ball, previous: Point): {i: number,j: number} |
   return null
 }
 
-export function shoot(before: State, angle: number): ShotResult {
-  if (before.status!=='playing' || before.remainingMs<=0 || !Number.isFinite(angle)) return {state:before,action:null}
-  angle = clampAngle(angle)
+/** Accept input separately from collision. The final board belongs to continuation. */
+export function beginShot(before:State,angle:number):State {
+  if(before.status!=='playing'||before.remainingMs<=0||before.pendingShot||!Number.isFinite(angle))return before
+  const state=structuredClone(before),phase=phaseAt(before.elapsedMs)
+  state.pendingShot={id:state.nextShotId++,angle:clampAngle(angle),key:before.queue[0],acceptedAt:before.elapsedMs,
+    phase,ordinaryRowMs:ordinaryRowMs(phase),dueAt:Math.min(C.roundMs,before.elapsedMs+C.flightMs)}
+  // CannonSystem loads the next ball immediately, before any pressure draws during flight.
+  state.queue=[state.queue[1],state.queue[2],nextKey(state,state.queue[1])]
+  return state
+}
+
+/** One finite flight/snap/power pass; repeated completion is inert, including at 180000. */
+export function continueShot(before:State):ShotResult {
+  const shot=before.pendingShot
+  if(!shot)return {state:before,action:null}
+  const state=structuredClone(before);state.pendingShot=null
+  if(before.status==='lost'||before.lostAt!==null)return {state,action:null}
+  return resolveFlight(state,shot)
+}
+
+// Immediate pure fixture seam; the session uses beginShot/continueShot across time.
+export function shoot(before:State,angle:number):ShotResult {
+  const accepted=beginShot(before,angle)
+  return accepted===before?{state:before,action:null}:continueShot(accepted)
+}
+
+function resolveFlight(before:State,shot:AcceptedShot):ShotResult {
+  const angle=shot.angle
   let vx = Math.cos(angle)*C.flightStep
   const vy = Math.sin(angle)*C.flightStep
   let point = {x:Math.cos(angle)*C.muzzleOffset,y:C.cannonY+Math.sin(angle)*C.muzzleOffset}
@@ -240,7 +290,7 @@ export function shoot(before: State, angle: number): ShotResult {
     }
   }
   if (!slot) return {state:before,action:null}
-  const result = attach(before,slot.i,slot.j)
+  const result = resolveAttachment(before,slot.i,slot.j,shot.key,{phase:shot.phase,acceptedAt:shot.acceptedAt},false)
   if (result.action) {
     result.state.angle = angle
     result.action.path = [...path,{x:result.action.attached.x,y:result.action.attached.y}]
@@ -248,31 +298,27 @@ export function shoot(before: State, angle: number): ShotResult {
   return result
 }
 
-/** T08 finite local pressure. T09 separately completes captured stages/urgency/cutoff. */
+/** Finite common clock; each row keeps its scheduling-time duration and phase. */
 export function advance(before: State, deltaMs: number): State {
   if (!Number.isFinite(deltaMs) || deltaMs < 0 || before.status === 'finished') return before
   const state = structuredClone(before)
-  const dt = Math.min(deltaMs,state.remainingMs)
-  if (state.status === 'playing' && danger(state)) state.status = 'lost'
-  state.elapsedMs += dt
-  state.remainingMs = Math.max(0,C.roundMs-state.elapsedMs)
-  if (state.status === 'playing' && state.pressureStarted) {
-    let pressure = Math.max(0,dt-state.freezeMs)
-    state.freezeMs = Math.max(0,state.freezeMs-dt)
-    // Advance only finite rows, checking actual attached edges after each segment.
-    while (pressure > 0 && state.status === 'playing') {
-      const step = Math.min(pressure,C.rowDurationMs-state.rowElapsedMs)
-      state.rowElapsedMs += step
-      pressure -= step
-      refreshPositions(state)
-      if (danger(state)) { state.status = 'lost'; break }
-      if (state.rowElapsedMs >= C.rowDurationMs) {
-        state.rowElapsedMs = 0
-        state.heterogeneity += C.heterogeneityIncrement
-        addTopRow(state)
+  let remaining=Math.min(deltaMs,state.remainingMs)
+  if(state.status==='playing'&&danger(state)){state.status='lost';state.lostAt=state.elapsedMs}
+  while(remaining>0){
+    const pressure=state.status==='playing'&&state.pressureStarted&&state.freezeMs===0
+    const step=Math.min(remaining,state.freezeMs>0?state.freezeMs:pressure?state.rowDurationMs-state.rowElapsedMs:remaining)
+    state.elapsedMs+=step;remaining-=step
+    if(state.freezeMs>0)state.freezeMs=Math.max(0,state.freezeMs-step)
+    else if(pressure){
+      state.rowElapsedMs+=step;refreshPositions(state)
+      if(danger(state)){state.status='lost';state.lostAt=state.elapsedMs}
+      else if(state.rowElapsedMs>=state.rowDurationMs&&state.elapsedMs<C.roundMs){
+        state.heterogeneity+=C.heterogeneityIncrement;scheduleRow(state)
       }
     }
   }
+  state.phase=phaseAt(state.elapsedMs)
+  state.remainingMs=Math.max(0,C.roundMs-state.elapsedMs)
   if (state.remainingMs===0) state.status='finished'
   return state
 }

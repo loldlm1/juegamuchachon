@@ -14,6 +14,8 @@ export async function mountBolas(root:Root,loadScene:()=>Promise<Pick<typeof imp
   if(dead)return
   root.dataset.status=s.status;root.dataset.busy=String(s.busy);get('score').textContent=String(s.score)
   const sec=Math.ceil(s.remainingMs/1000);get('time').textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`
+  get('phase').textContent=`Etapa ${s.phase} de 3 · descenso ${s.phase===1?'3':s.phase===2?'2,5':'2'} s`
+  get('pressure').textContent=s.rowUrgent?'Relleno urgente del tablero · 0,15 s por fila.':''
   if(status.textContent!==s.message)status.textContent=s.message
   get('preview').textContent=`Actual: ${names[s.queue[0]]}. Siguientes: 1, ${names[s.queue[1]]}; 2, ${names[s.queue[2]]}.`
   get('freeze').textContent=s.freezeMs>0?`❄ Descenso congelado · ${Math.ceil(s.freezeMs/1000)} s. El reloj continúa.`:''

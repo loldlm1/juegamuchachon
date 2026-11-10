@@ -26,7 +26,7 @@ defmodule JuegamuchachonWeb.PracticeHTML do
                 Los poderes aparecen en el tablero: bomba, limpiafila y congelación del descenso de tu tablero. La congelación no añade tiempo.
               </p>
               <p>
-                El reloj local continúa al abrir este menú. Esta primera práctica es finita; las etapas exactas de dificultad siguen en preparación.
+                El reloj continúa al abrir este menú. La práctica dura tres minutos: el descenso ordinario pasa de 3 a 2,5 y 2 segundos por fila. Un tablero con pocas filas activa un relleno urgente separado.
               </p>
               <button id="bolas-resume" type="button">Volver al juego</button>
               <a href="/">Volver al catálogo</a>
@@ -37,6 +37,8 @@ defmodule JuegamuchachonWeb.PracticeHTML do
           <p>Puntos <strong id="bolas-score">0</strong></p>
           <p>Tiempo <strong id="bolas-time">3:00</strong></p>
         </div>
+        <p id="bolas-phase">Etapa 1 de 3 · descenso 3 s</p>
+        <p id="bolas-pressure"></p>
         <p id="bolas-status" role="status" aria-live="polite">Preparando práctica…</p>
         <p id="bolas-freeze" aria-live="polite"></p>
         <div
