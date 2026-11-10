@@ -606,7 +606,19 @@
         "receipt": "../../work/spec117/issue-121-payout.md",
         "validation": "fresh postmerge helper+legacy14/14; compile warnings-as-errors/scoped format/immutable-baseline diff PASS; helper100%, legacy profile96% source lines",
         "scope_limit": "component only; whole T04 and T05 dependency gate remain pending"
-      }
+      },
+      "resumed_worker": "spec117_issue121_resume",
+      "candidate_state": "preserved uncommitted isolated worktree at cedc320; no reset or duplicate implementation",
+      "reported_validation": {
+        "native": "corrected bounded1/1 PASS; original75s timeout retained; terminal display later fixed through focused Node regression, not a repeated full native campaign",
+        "backend": "153/153 PASS91.2s; four measured module coverage gaps and generated PageHTML mapping limitation remain to finish/qualify",
+        "pending": "current-byte fix/coverage/build/strict/format checks, ticket receipt, independent candidate integration review; T05 stays gated"
+      },
+      "independent_reviews": [
+        "../../work/spec117/issue-121-rules-review.md",
+        "../../work/spec117/issue-121-client-review.md",
+        "../../work/spec117/issue-121-server-review.md"
+      ]
     }
   },
   "integration_pr": {
