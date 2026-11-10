@@ -1,0 +1,18 @@
+{
+  "evidence_source": "Actual Codex collaboration.spawn_agent request/result and followup_task observed in this root conversation, not configuration parsing",
+  "request": {
+    "task_name": "spec117_standings_output",
+    "agent_type": "juegamuchachon-art-director",
+    "fork_turns": "none",
+    "reasoning_effort": "xhigh",
+    "model": "omitted; current model preserved"
+  },
+  "tool_result": {
+    "task_name": "/root/spec117_standings_output"
+  },
+  "focused_followup": "Same actual director received corrected final output through collaboration.followup_task; no effort/model switch requested",
+  "output": "standings-output-review.md",
+  "disposition": "Focused visual PASS after original-caption finding and inspected correction; not owner/game/deployment acceptance",
+  "image_generation_budget": 0,
+  "exact_launch_timestamp": "Not exposed by tool result; not inferred"
+}

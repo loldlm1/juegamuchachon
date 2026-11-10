@@ -7,7 +7,11 @@ defmodule JuegamuchachonWeb.GameHTML do
     assigns = Map.put(assigns, :playable?, playable?(assigns.contract))
 
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope}>
+    <Layouts.app
+      flash={@flash}
+      current_scope={@current_scope}
+      rebulu_competition={@playable? && @contract["adapter"] == "rebulu-authoritative-v1"}
+    >
       <%= if @playable? do %>
         <%= if @contract["adapter"] == "rebulu-authoritative-v1" do %>
           {rebulu(assigns)}
@@ -41,7 +45,7 @@ defmodule JuegamuchachonWeb.GameHTML do
     ~H"""
     <section
       id="authoritative-game"
-      class="rebulu-practice"
+      class="rebulu-practice rebulu-competition"
       data-rebulu-authoritative
       data-game-key="rebulu"
       data-game-adapter={@contract["adapter"]}
@@ -61,31 +65,66 @@ defmodule JuegamuchachonWeb.GameHTML do
           </div>
         </details>
       </header>
-      <div class="rebulu-hud">
-        <p>Puntos <strong id="rebulu-score">—</strong></p>
-        <p>Tiempo <strong id="rebulu-time">—</strong></p><p>
-          Etapa <strong id="rebulu-phase">—</strong>
+      <div class="rebulu-play-column">
+        <div class="rebulu-hud">
+          <p>Puntos <strong id="rebulu-score">—</strong></p>
+          <p>Tiempo <strong id="rebulu-time">—</strong></p><p>
+            Etapa <strong id="rebulu-phase">—</strong>
+          </p>
+        </div>
+        <p id="rebulu-status" role="status" aria-live="polite">Conectando con tu tablero…</p>
+        <div id="rebulu-own-summary" class="rebulu-own-summary" hidden>
+          <p>Si terminara ahora</p>
+          <p id="rebulu-own-position"></p>
+          <p id="rebulu-own-net"></p>
+        </div>
+        <a id="rebulu-see-standings" class="rebulu-section-link" href="#rebulu-standings-heading">Ver clasificación</a>
+        <div
+          id="rebulu-board"
+          class="rebulu-board"
+          tabindex="0"
+          role="application"
+          aria-label="Tu tablero privado de Rebulú: siete columnas y nueve filas"
+          aria-describedby="rebulu-controls rebulu-cell"
+        >
+        </div>
+        <p id="rebulu-cell" aria-live="polite">Fila 1, columna 1.</p>
+        <p id="rebulu-controls">
+          Toca dos piezas vecinas o desliza para intercambiarlas. Flechas para moverte, Enter o Espacio para elegir y Escape para cancelar. Toca un poder para activarlo.
         </p>
+        <p>El servidor valida cada jugada y conserva el reloj común. Los puntos no son chapitas.</p>
+        <div class="rebulu-actions">
+          <.link id="view-match-result" href={~p"/partidas/#{@match_id}/resultado"}>Ver puntos, Premio y Neto</.link>
+          <.link href={~p"/salas/#{@room_id}"}>Salir a mi sala</.link>
+        </div>
       </div>
-      <p id="rebulu-status" role="status" aria-live="polite">Conectando con tu tablero…</p>
-      <div
-        id="rebulu-board"
-        class="rebulu-board"
-        tabindex="0"
-        role="application"
-        aria-label="Tu tablero privado de Rebulú: siete columnas y nueve filas"
-        aria-describedby="rebulu-controls rebulu-cell"
-      >
-      </div>
-      <p id="rebulu-cell" aria-live="polite">Fila 1, columna 1.</p>
-      <p id="rebulu-controls">
-        Toca dos piezas vecinas o desliza para intercambiarlas. Flechas para moverte, Enter o Espacio para elegir y Escape para cancelar. Toca un poder para activarlo.
-      </p>
-      <p>El servidor valida cada jugada y conserva el reloj común. Los puntos no son chapitas.</p>
-      <div class="rebulu-actions">
-        <.link id="view-match-result" href={~p"/partidas/#{@match_id}/resultado"}>Ver puntos, Premio y Neto</.link>
-        <.link href={~p"/salas/#{@room_id}"}>Salir a mi sala</.link>
-      </div>
+      <section class="rebulu-standings" aria-labelledby="rebulu-standings-heading">
+        <h2 id="rebulu-standings-heading" tabindex="-1">Clasificación de esta partida</h2>
+        <p id="rebulu-standings-count"></p>
+        <p>Si la partida terminara ahora. Puede cambiar hasta el final.</p>
+        <p id="rebulu-standings-status" role="status" aria-live="polite">
+          Conectando con la clasificación…
+        </p>
+        <p id="rebulu-standings-confirmed" class="rebulu-standings-note"></p>
+        <table id="rebulu-standings-table" role="table" hidden>
+          <caption>Puntos y puestos por puntuación · Importes en chapitas de prueba.</caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th id="rebulu-heading-rank" scope="col" role="columnheader">Puesto</th>
+              <th id="rebulu-heading-player" scope="col" role="columnheader">Jugador</th>
+              <th id="rebulu-heading-score" scope="col" role="columnheader">Puntos</th>
+              <th id="rebulu-heading-prize" scope="col" role="columnheader">Premio provisional</th>
+              <th id="rebulu-heading-net" scope="col" role="columnheader">Neto provisional</th>
+            </tr>
+          </thead>
+          <tbody id="rebulu-standings-body" role="rowgroup"></tbody>
+        </table>
+        <p id="rebulu-standings-entry"></p>
+        <p class="rebulu-standings-note">
+          Neto provisional = Premio provisional − Entrada. No es saldo acreditado ni ganancia acumulada.
+        </p>
+        <a id="rebulu-return-board" class="rebulu-section-link" href="#rebulu-board">Volver a mi tablero</a>
+      </section>
     </section>
     """
   end

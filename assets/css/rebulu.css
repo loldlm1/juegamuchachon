@@ -43,3 +43,50 @@
 @media (prefers-reduced-motion:reduce) {.rebulu-practice * {scroll-behavior:auto}}
 /* Solo practice keeps the complete board and actions in normal scroll flow. */
 .game-layout:has(.rebulu-practice) {position:relative;inset:auto;height:auto;min-height:100svh;overflow:visible;background:var(--color-canvas)}
+/* Competitive-only companion sheet, directed in spec117/standings-direction.md. */
+.rebulu-competition-layout {max-width:48rem}
+.rebulu-competition {min-height:0;padding:0;align-items:stretch;gap:1.5rem}
+.rebulu-competition .rebulu-header {width:100%}
+.rebulu-play-column {min-width:0;display:flex;flex-direction:column;align-items:center;gap:.75rem}
+.rebulu-play-column>p {font-size:.875rem;line-height:1.5;text-align:center}
+.rebulu-own-summary {width:100%;padding:.75rem;background:var(--color-raised);border-left:3px solid var(--color-action);font-size:.875rem;line-height:1.6}
+#rebulu-own-position,#rebulu-own-net {font-weight:650;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.rebulu-section-link {min-height:44px;display:inline-flex;align-items:center;align-self:flex-start;color:var(--color-focus);text-decoration:underline;padding:.5rem 0;font-size:.875rem;font-weight:650}
+.rebulu-standings {min-width:0;container-type:inline-size;display:flex;flex-direction:column;gap:.75rem;font-size:.875rem;line-height:1.55}
+.rebulu-standings h2 {font-size:1.25rem;font-weight:800;line-height:1.3}
+.rebulu-standings-note,#rebulu-standings-confirmed {color:var(--color-muted)}
+.rebulu-standings table {width:100%;table-layout:fixed;border-collapse:collapse;font-size:.875rem}
+.rebulu-standings caption {text-align:left;padding:.25rem 0 .75rem;color:var(--color-muted);font-size:.875rem}
+.rebulu-standings th,.rebulu-standings td {text-align:left;padding:.65rem .4rem;border-bottom:1px solid var(--color-border);vertical-align:top;overflow-wrap:anywhere}
+.rebulu-standings thead th {font-weight:650;color:var(--color-muted);font-size:.875rem}
+.rebulu-standings thead th:nth-child(1) {width:15%}
+.rebulu-standings thead th:nth-child(2) {width:27%}
+.rebulu-standings thead th:nth-child(3) {width:14%}
+.rebulu-standings thead th:nth-child(4),.rebulu-standings thead th:nth-child(5) {width:22%}
+.rebulu-standing-value {display:block;white-space:nowrap;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.rebulu-standings td:first-child .rebulu-standing-value {white-space:normal;font-weight:650}
+.rebulu-standings td:last-child .rebulu-standing-value {font-weight:650}
+.rebulu-standing-label {display:none}
+.rebulu-standing-name {font-weight:600;font-size:.9375rem;overflow-wrap:anywhere}
+.rebulu-standing-own {display:block;font-size:.875rem;font-weight:800}
+.rebulu-standings tr[data-own="true"] {background:var(--color-raised);box-shadow:inset 3px 0 var(--color-action)}
+@container (max-width:34rem) {
+  .rebulu-standings caption {display:block;width:100%}
+  .rebulu-standings thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .rebulu-standings table,.rebulu-standings tbody {display:block}
+  .rebulu-standings tr {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.5rem .75rem;padding:.75rem;border-bottom:1px solid var(--color-border)}
+  .rebulu-standings th,.rebulu-standings td {border:0;padding:0}
+  .rebulu-standings td:first-child {grid-column:1;grid-row:1}
+  .rebulu-standing-name {grid-column:2;grid-row:1}
+  .rebulu-standing-metric {grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:.25rem .75rem;align-items:baseline}
+  .rebulu-standing-label {display:inline;color:var(--color-muted);font-size:.875rem}
+  .rebulu-standing-value {display:inline-block}
+}
+@media (min-width:1024px) {
+  .rebulu-competition-layout {max-width:64rem}
+  .rebulu-competition {display:grid;grid-template-columns:350px minmax(0,1fr);gap:1.5rem}
+  .rebulu-competition .rebulu-header {grid-column:1 / -1}
+  .rebulu-play-column {grid-column:1}
+  .rebulu-standings {grid-column:2;grid-row:2}
+  .rebulu-section-link {display:none}
+}

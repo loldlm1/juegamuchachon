@@ -96,6 +96,34 @@ defmodule Juegamuchachon.GameRuntime do
     end
   end
 
+  # Rebulú's public game transport never contains saved IDs or financial
+  # receipts. The independently authorized result page owns those details.
+  defp saved_view(%{contract: %{"adapter" => "rebulu-authoritative-v1"}} = match, identity) do
+    result =
+      if match.status in ["pending_settlement", "settled"] do
+        names = Games.public_roster(match.id)
+
+        case Games.Rebulu.Standings.saved(match.contract, names, match.outcome) do
+          {:ok, prepared} ->
+            {:ok,
+             %{
+               "status" => match.status,
+               "completed" => true,
+               "elapsed_ms" => 180_000,
+               "duration_ms" => 180_000,
+               "standings" => Games.Rebulu.Standings.personalize(prepared, identity.user_id)
+             }}
+
+          _ ->
+            {:ok, %{"status" => match.status, "completed" => false}}
+        end
+      else
+        {:ok, %{"status" => if(match.status == "refunded", do: "refunded", else: "interrupted")}}
+      end
+
+    with {:ok, _} <- Games.authorize(identity, match.id), do: result
+  end
+
   defp saved_view(%{status: "pending_settlement"} = match, _identity),
     do: {:ok, %{"status" => "pending_settlement", "outcome" => match.outcome}}
 
