@@ -770,7 +770,7 @@
       }
     },
     "130": {
-      "state": "independent-review-rejected-startup-fix-required",
+      "state": "startup-fix-active-actual-negative-red-established",
       "key": "T12",
       "source_file": "12-project-pixi-engineering-tooling.md",
       "receipt": "../../work/spec117/issue-130.md",
@@ -789,7 +789,8 @@
         "P1: Page enable/hook/navigation before actual listener ownership",
         "P2: startup polls survive timeout/signal exit; missing cancellation"
       ],
-      "startup_fix_branch": "worker/spec117-issue130-startupfix"
+      "startup_fix_branch": "worker/spec117-issue130-startupfix",
+      "startup_fix_worker": "fresh spec117_issue130_startupfix/current model/xhigh; isolatedcandidate+642c559rootmerge; actual10/10newstartupcasesFAILunchangedhelper, fixingownership/cancellation"
     }
   },
   "integration_pr": {
