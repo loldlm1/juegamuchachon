@@ -5,15 +5,16 @@ defmodule JuegamuchachonWeb.RankingLive do
   def handle_params(params, _uri, socket) do
     period = Rankings.period(params["period"])
     day = if period != :historical, do: Rankings.anchor(params["day"])
-
-    same_scope =
-      socket.assigns[:period] == period and
-        (period == :historical or (not is_nil(day) and socket.assigns[:selection_day] == day))
+    game = Rankings.game(params["game"])
+    selection = {game, period, day, owner(socket)}
+    same_scope = socket.assigns[:ranking_scope] == selection
 
     {:noreply,
      socket
+     |> assign(:game, game)
      |> assign(:period, period)
      |> assign(:selection_day, day)
+     |> assign(:ranking_scope, selection)
      |> assign(:read_state, if(same_scope, do: socket.assigns[:read_state], else: nil))
      |> assign(:result, if(same_scope, do: socket.assigns[:result], else: nil))
      |> read()}
@@ -22,56 +23,89 @@ defmodule JuegamuchachonWeb.RankingLive do
   def handle_event("refresh", _, socket), do: {:noreply, read(socket)}
 
   defp read(socket) do
+    selection =
+      {socket.assigns.game, socket.assigns.period, socket.assigns.selection_day, owner(socket)}
+
+    socket =
+      if socket.assigns.ranking_scope == selection,
+        do: socket,
+        else: assign(socket, ranking_scope: selection, result: nil, read_state: nil)
+
     case Rankings.read(
            socket.assigns.period,
            socket.assigns.current_scope,
-           socket.assigns.selection_day
+           socket.assigns.selection_day,
+           socket.assigns.game
          ) do
       {:ok, result} ->
         recovered = socket.assigns[:read_state] in [:stale, :unavailable]
+        day = if result.period != :historical, do: result.first_day
 
         assign(socket,
           result: result,
-          selection_day: if(result.period != :historical, do: result.first_day),
+          selection_day: day,
+          ranking_scope: {result.game_key, result.period, day, owner(socket)},
           read_state: if(recovered, do: :recovered, else: :complete)
         )
+
+      {:error, :unsupported_game} ->
+        assign(socket, result: nil, read_state: :unsupported)
 
       {:error, :unavailable} ->
         assign(socket, :read_state, if(socket.assigns.result, do: :stale, else: :unavailable))
     end
   end
 
+  defp owner(socket), do: socket.assigns.current_scope && socket.assigns.current_scope.user.id
+
   def render(assigns) do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <section
         id="ranking"
-        data-game="snake-primitive"
+        data-game={@game}
         data-period={@period}
         data-state={@read_state}
         class="space-y-6"
       >
-        <h1 class="text-3xl font-bold">Ranking de Culebreo</h1>
+        <h1 class="text-3xl font-bold">{title(@game)}</h1>
+        <nav aria-label="Juego del ranking" class="flex flex-wrap gap-3">
+          <.link
+            id="ranking-game-rebulu"
+            patch={~p"/ranking?#{selection("rebulu", @period, @selection_day)}"}
+            class="btn"
+            aria-current={if @game == "rebulu", do: "page"}
+          >Rebulú</.link>
+          <.link
+            id="ranking-game-culebreo"
+            patch={~p"/ranking?#{selection("snake-primitive", @period, @selection_day)}"}
+            class="btn"
+            aria-current={if @game == "snake-primitive", do: "page"}
+          >Culebreo</.link>
+        </nav>
+        <p :if={@read_state == :unsupported} id="ranking-unsupported" role="status">
+          Juego no disponible para este ranking. Elige un juego del ranking.
+        </p>
         <p>Beneficio neto acumulado: Premio menos Entrada de partidas elegibles liquidadas.</p>
         <p id="ranking-provenance">
           Chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje. No son Bs reales.
         </p>
-        <nav aria-label="Período del ranking" class="flex flex-wrap gap-3">
+        <nav :if={@game} aria-label="Período del ranking" class="flex flex-wrap gap-3">
           <.link
             id="ranking-daily"
-            patch={~p"/ranking?period=daily"}
+            patch={~p"/ranking?#{%{game: @game, period: :daily}}"}
             class="btn"
             aria-current={if (@period == :daily and @result) && is_nil(@result.next_day), do: "page"}
           >Hoy</.link>
           <.link
             id="ranking-weekly"
-            patch={~p"/ranking"}
+            patch={~p"/ranking?#{%{game: @game, period: :weekly}}"}
             class="btn"
             aria-current={if (@period == :weekly and @result) && is_nil(@result.next_day), do: "page"}
           >Esta semana</.link>
           <.link
             id="ranking-historical"
-            patch={~p"/ranking?period=historical"}
+            patch={~p"/ranking?#{%{game: @game, period: :historical}}"}
             class="btn"
             aria-current={if @period == :historical, do: "page"}
           >Histórico</.link>
@@ -113,13 +147,17 @@ defmodule JuegamuchachonWeb.RankingLive do
             <.link
               :if={@result.previous_day}
               id="ranking-previous"
-              patch={~p"/ranking?#{%{period: @period, day: Date.to_iso8601(@result.previous_day)}}"}
+              patch={
+                ~p"/ranking?#{%{game: @game, period: @period, day: Date.to_iso8601(@result.previous_day)}}"
+              }
               class="btn"
             >Período anterior</.link>
             <.link
               :if={@result.next_day}
               id="ranking-next"
-              patch={~p"/ranking?#{%{period: @period, day: Date.to_iso8601(@result.next_day)}}"}
+              patch={
+                ~p"/ranking?#{%{game: @game, period: @period, day: Date.to_iso8601(@result.next_day)}}"
+              }
               class="btn"
             >Período siguiente</.link>
           </nav>
@@ -189,6 +227,13 @@ defmodule JuegamuchachonWeb.RankingLive do
     </Layouts.app>
     """
   end
+
+  defp selection(game, period, nil), do: %{game: game, period: period}
+  defp selection(game, period, day), do: %{game: game, period: period, day: Date.to_iso8601(day)}
+
+  defp title("rebulu"), do: "Ranking de Rebulú"
+  defp title("snake-primitive"), do: "Ranking de Culebreo"
+  defp title(_), do: "Ranking de ganancias"
 
   defp date(date), do: Calendar.strftime(date, "%d/%m/%Y")
   defp timestamp(time), do: Calendar.strftime(time, "%d/%m/%Y %H:%M:%S")

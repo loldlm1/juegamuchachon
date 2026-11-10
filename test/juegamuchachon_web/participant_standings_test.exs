@@ -46,7 +46,7 @@ defmodule JuegamuchachonWeb.ParticipantStandingsTest do
 
     assert Enum.sort(Map.keys(data)) ==
              Enum.sort(
-               ~w(owner_id match_id status finality points_state players entry_minor gross_minor fee_minor fee_basis_points payout_version rules_version fee_version own refund_minor read_at)a
+               ~w(owner_id game_key match_id status finality points_state players entry_minor gross_minor fee_minor fee_basis_points payout_version rules_version fee_version own refund_minor read_at)a
              )
 
     assert length(data.players) == 2

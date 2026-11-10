@@ -1,6 +1,6 @@
 defmodule JuegamuchachonWeb.MatchResultLive do
   use JuegamuchachonWeb, :live_view
-  alias Juegamuchachon.{Money, RateLimit}
+  alias Juegamuchachon.{Money, Rankings, RateLimit}
   alias Juegamuchachon.Settlements.Standings
   alias JuegamuchachonWeb.GameComponents
 
@@ -183,6 +183,11 @@ defmodule JuegamuchachonWeb.MatchResultLive do
           </p>
         <% end %>
         <div class="flex flex-wrap gap-4">
+          <.link
+            :if={@result && Rankings.game(@result.game_key)}
+            id="result-ranking"
+            href={~p"/ranking?#{%{game: @result.game_key}}"}
+          >Ver ranking de ganancias de este juego</.link>
           <.link href={~p"/saldo"}>Ver saldo y movimientos</.link>
           <.link href={~p"/salas"}>Volver a las salas</.link>
         </div>
