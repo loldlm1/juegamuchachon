@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 117,
-  "phase": "T07 integrated and scoped locally accepted; T08 Bolas practice ready",
+  "phase": "T07 integrated and scoped locally accepted; T08 Bolas practice implementation active",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/pixi-puzzle-game-adaptations.md",
@@ -685,13 +685,17 @@
       "finding_state": "resolved and independently verified"
     },
     "125": {
-      "state": "ready-for-implementation",
+      "state": "implementation-in-progress",
       "blocked_by": 124,
       "upfront_direction": "../../work/spec117/bolas-direction.md",
       "director_launch": "../../work/spec117/bolas-director-launch.json",
-      "direction_only": true,
+      "direction_only": false,
       "image_generation_budget": 0,
-      "accepted_prerequisite": 124
+      "accepted_prerequisite": 124,
+      "branch": "worker/spec117-issue125",
+      "started_from": "eb65d6790a0f2bb0a7e6288021df6059e9860f10",
+      "receipt": "../../work/spec117/issue-125.md",
+      "worker_runtime": "fresh current-model worker spec117_issue125; dispatched after T07 acceptance"
     },
     "124": {
       "state": "integrated-local-scope-accepted",
