@@ -5,6 +5,7 @@ import {mkdir, mkdtemp, writeFile, rm, open} from 'node:fs/promises';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {once} from 'node:events';
+import {Worker} from 'node:worker_threads';
 import {setTimeout as delay} from 'node:timers/promises';
 import {state,source,reviewedSource,privateDirectory,validateTarget,ownedProcess,ownedListener,validateLease,bounded} from './guard.mjs';
 
@@ -14,7 +15,7 @@ export async function inspect(url,executable) {
  await reviewedSource();
  await mkdir(state,{recursive:true,mode:0o700});await privateDirectory(state);
  const lock=await open(join(state,'inspection.lock'),'wx',0o600);
- let profile,browser,cdp,connecting,timer,finish;
+ let profile,browser,transport,timer,finish;
  const controller=new AbortController(),{signal}=controller;
  const stopped=new Promise(resolve=>{finish=resolve;});
  const cancel=()=>{controller.abort(new Error('Owned Pixi inspection cancelled'));finish();};
@@ -33,16 +34,17 @@ export async function inspect(url,executable) {
  const poll=async(work)=>{
   for(;;){check();try{const value=await work();check();return value;}catch{check();await delay(100,undefined,{signal});}}
  };
- const close=client=>bounded(client.close(),2000).catch(()=>{});
+ const stopTransport=async()=>{
+  if(transport)await transport.terminate();
+ };
  const cleanup=async()=>{
   controller.abort(new Error('Owned Pixi inspection closed'));clearTimeout(timer);
+  // Native termination cancels every transport, including CRI's pre-client HTTP/WS setup.
+  await stopTransport();
   if(alive()){
    const exited=once(browser,'exit');browser.kill('SIGTERM');
    await bounded(exited,2000).catch(async()=>{browser.kill('SIGKILL');await bounded(exited,2000).catch(()=>{});});
   }
-  // Drain a connection already in flight; a later result also closes itself before use.
-  if(connecting)await bounded(connecting,2000).catch(()=>{});
-  if(cdp)await close(cdp);
   process.removeListener('SIGINT',cancel);process.removeListener('SIGTERM',cancel);
   if(profile)await rm(profile,{recursive:true,force:true});
   await rm(join(state,'lease.json'),{force:true});await lock.close();await rm(join(state,'inspection.lock'),{force:true});
@@ -77,21 +79,22 @@ export async function inspect(url,executable) {
    const ws=new URL(target.webSocketDebuggerUrl);assert.equal(ws.protocol,'ws:');assert.equal(ws.host,'127.0.0.1:9418');
    return target;
   };
-  const {default:CDP}=await import(pathToFileURL(join(source,'node_modules/chrome-remote-interface/index.js')).href);
   await phase(async()=>{
    const target=await poll(initialTarget);
    await poll(async()=>{
-    connecting=CDP({host:'127.0.0.1',port:9418,target:target.webSocketDebuggerUrl}).then(async client=>{
-     if(signal.aborted){await close(client);signal.throwIfAborted();}return client;
-    });
-    cdp=await connecting;
+    const env={PATH:process.env.PATH,HOME:process.env.HOME};
+    if(process.env.NODE_V8_COVERAGE)env.NODE_V8_COVERAGE=process.env.NODE_V8_COVERAGE;
+    transport=new Worker(new URL('./browser-worker.mjs',import.meta.url),{workerData:{source,target:target.webSocketDebuggerUrl,url},env});
+    // events.once observes attempt errors; retain a listener during cancellation teardown.
+    transport.on('error',()=>{});
+    try{assert.equal((await once(transport,'message',{signal}))[0],'connected');}
+    catch(error){await stopTransport();throw error;}
    });
+   transport.once('error',cancel);transport.once('exit',cancel);
    const current=await initialTarget();check();
    assert.equal(current.id,target.id);assert.equal(current.webSocketDebuggerUrl,target.webSocketDebuggerUrl);
-   await cdp.Page.enable();check();
-   // Pixi v8's documented devtools hook is supplied only to this disposable page.
-   await cdp.Page.addScriptToEvaluateOnNewDocument({source:'globalThis.__PIXI_APP_INIT__ = (app) => { globalThis.__PIXI_APP__ = app; };'});check();
-   await cdp.Page.navigate({url});check();
+   const navigated=once(transport,'message',{signal});transport.postMessage('navigate');
+   assert.equal((await navigated)[0],'navigated');check();
   });
   await phase(()=>poll(()=>validateLease(lease)));
   check();await writeFile(join(state,'lease.json'),JSON.stringify(lease),{mode:0o600,flag:'wx'});check();
