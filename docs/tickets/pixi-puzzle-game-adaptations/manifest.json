@@ -770,7 +770,7 @@
       }
     },
     "130": {
-      "state": "fresh-review-rejected-transport-and-readiness-fix-required",
+      "state": "transport-fix-active-faithful-red-confirmed",
       "key": "T12",
       "source_file": "12-project-pixi-engineering-tooling.md",
       "receipt": "../../work/spec117/issue-130.md",
@@ -795,7 +795,9 @@
       "startup_fix_validation": "Actual10intendedRED ->22/22postmergeGREEN; browsercurrent103/103lines/hash4b8022510df17b2cea124d9ed06dc4627d41be1141716654ff774550cc99d18f; onefixedhelperrealSDKfixture26.091sPASS/cleanup; no nativeModelrerun",
       "startup_review_commit": "7c84916f4a7b0139207292d611d5c3ad390a6734",
       "startup_review": "../../work/spec117/issue-130-startup-integration-review.md",
-      "transport_fix_branch": "worker/spec117-issue130-transportfix"
+      "transport_fix_branch": "worker/spec117-issue130-transportfix",
+      "transport_fix_worker": "fresh spec117_issue130_transportfix/currentmodel/xhigh; actualownedbaselineexit0/handovernatural-exitassertionFAIL6.524s beforeproductionedit",
+      "transport_strategy": "PinnedCRI0.34publicAPIhasnopreconnectcancel; selectedminimalownedNodeWorker/publicterminate cancellationboundary, guardedfixedcommands/no newdependency/rawtransportframework"
     }
   },
   "integration_pr": {
