@@ -650,7 +650,6 @@
       }
     },
     "frontier_issue_numbers": [
-      127,
       130
     ],
     "123": {
@@ -751,24 +750,36 @@
       }
     },
     "127": {
-      "state": "implementation-in-progress",
+      "state": "integrated-local-scope-accepted",
       "blocked_by": 126,
       "accepted_prerequisite": 126,
       "branch": "worker/spec117-issue127",
       "started_from": "64f45f88a90947d4d6b78f8afbbf031e6c1d5040",
       "receipt": "../../work/spec117/issue-127.md",
       "worker_runtime": "fresh current-model worker spec117_issue127; dispatched after accepted T09",
-      "scope": "Actual authoritative Bolas adapter/rules/private streams/profile, connected-only admission, safe own+terminal projections, competitive client, once-only result/settlement/refund; T11 later broader live/rejoin/rankings/combined handoff"
+      "scope": "Actual authoritative Bolas adapter/rules/private streams/profile, connected-only admission, safe own+terminal projections, competitive client, once-only result/settlement/refund; T11 later broader live/rejoin/rankings/combined handoff",
+      "worker_commit": "19442dbd9a92f1a391c882e1ffbfa91e71881517",
+      "merge_commit": "fb2be78c7e050a60896fd277c2fc53edc1aa2585",
+      "review_commit": "78ac3478f4aa72cb370529431c08299ab2077714",
+      "integration_review": "../../work/spec117/issue-127-integration-review.md",
+      "reported_validation": {
+        "fresh_postmerge": "36 server+16 Node PASS; force compiletestdev/assets/format/shell+app parse/diff/locks PASS",
+        "coverage": "18 backend modules current>=80%; independently reimported frozen136/52, Runtime same93 universe union, RoomsLive final52 only; presentation/compiler/client/native scopes separate",
+        "native": "Actual1/1 two-account admission/shot/server180000/ending/Exit/destruction PASS; current mapped JS; later desktopCSS/failed ancillary map-fetch/fresh ignored JS inequality qualifications explicit",
+        "limits": "StrictTS unavailable, PageHTML metadata nottemplatecoverage, no fresh binary equality/cause; no wholeapp/device/capacity/owner/deploy acceptance"
+      }
     },
     "130": {
-      "state": "implementation-in-progress",
+      "state": "candidate-ready-required-native-validation-pending",
       "key": "T12",
       "source_file": "12-project-pixi-engineering-tooling.md",
       "receipt": "../../work/spec117/issue-130.md",
       "scope": "Owner-approved persistent project Pixi engineering/tooling amendment; no implementation or activation claim yet",
       "branch": "worker/spec117-issue130",
       "started_from": "bd6b9e232a4d020e730d22d135d3453d0c7935c5",
-      "worker_runtime": "fresh builder spec117_issue130, native worker role/current model/xhigh; dedicated custom Pixi role itself not yet claimed active"
+      "worker_runtime": "fresh builder spec117_issue130, native worker role/current model/xhigh; dedicated custom Pixi role itself not yet claimed active",
+      "worker_commit": "d37019aca2321c1297012c1b97b30f199942fb67",
+      "remaining": "Actual named-role/routing/effective xhigh+max/current-model and model-driven MCP use plus independent review; SDK/config discovery alone not acceptance"
     }
   },
   "integration_pr": {
