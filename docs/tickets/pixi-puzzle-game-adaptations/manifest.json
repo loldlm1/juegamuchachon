@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 117,
-  "phase": "T05 integrated and scoped locally accepted; T06 ready for implementation",
+  "phase": "T05 integrated and scoped locally accepted; T06 live standings implementation active",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/pixi-puzzle-game-adaptations.md",
@@ -653,14 +653,18 @@
       123
     ],
     "123": {
-      "state": "ready-for-implementation",
+      "state": "implementation-in-progress",
       "blocked_by": 122,
       "upfront_direction": "../../work/spec117/standings-direction.md",
-      "direction_only": true,
+      "direction_only": false,
       "director_runtime": "actual project juegamuchachon-art-director role; current model preserved; xhigh",
       "image_generation_budget": 0,
       "accepted_prerequisite": 122,
-      "backend_map": "../../work/spec117/standings-backend-map.md"
+      "backend_map": "../../work/spec117/standings-backend-map.md",
+      "branch": "worker/spec117-issue123",
+      "started_from": "54864704d56fcfd1b4e1ca1cc4b0c6494bb3a265",
+      "receipt": "../../work/spec117/issue-123.md",
+      "worker_runtime": "fresh current-model worker spec117_issue123; actual dispatch after T05 acceptance"
     }
   },
   "integration_pr": {
