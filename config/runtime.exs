@@ -186,3 +186,6 @@ config :juegamuchachon,
   benchmark_fixture_enabled:
     environment in [:test, :staging] and System.get_env("BENCHMARK_FIXTURES_ENABLED") == "true",
   benchmark_run_id: System.get_env("BENCHMARK_RUN_ID")
+
+# Independent Rebulú capability; ordinary admission also obeys platform/game modes.
+config :juegamuchachon, :rebulu_enabled, System.get_env("REBULU_ENABLED") == "true"

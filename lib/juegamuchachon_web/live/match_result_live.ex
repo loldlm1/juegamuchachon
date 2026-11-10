@@ -154,11 +154,17 @@ defmodule JuegamuchachonWeb.MatchResultLive do
               </dd>
             </div>
           </dl>
-          <p :if={@result.finality != :refunded && @result.payout_version != "snake-adaptive-v1"}>
+          <p :if={
+            @result.finality != :refunded &&
+              @result.payout_version not in ["snake-adaptive-v1", "rebulu-adaptive-v1"]
+          }>
             La comisión se calcula una vez sobre el Bote con redondeo hacia abajo a la centésima de chapita. El premio disponible se distribuye según el contrato indicado; las centésimas restantes siguen el orden ascendente del identificador de las cuentas elegibles para ese reparto.
           </p>
           <p
-            :if={@result.finality != :refunded && @result.payout_version == "snake-adaptive-v1"}
+            :if={
+              @result.finality != :refunded &&
+                @result.payout_version in ["snake-adaptive-v1", "rebulu-adaptive-v1"]
+            }
             id="adaptive-result-explanation"
           >
             Las puntuaciones iguales comparten puesto y solo los premios de los puestos ocupados; el siguiente puesto salta ese bloque. Los premios ordinarios usan la precisión guardada: las unidades restantes se asignan por mayor resto y luego por mejor puesto. Las centésimas del empate siguen el orden guardado de participantes, por identificador ascendente, sin cambiar su puesto. La Comisión de la casa se calcula y cobra una sola vez sobre el Bote real; las plazas ausentes no aportan entradas.

@@ -24,6 +24,30 @@ defmodule JuegamuchachonWeb.PageController do
     end
   end
 
+  def launch(conn, %{"slug" => "rebulu", "mode" => "competicion"}) do
+    scope = conn.assigns.current_scope
+
+    cond do
+      not Catalog.available?(Catalog.rebulu(), :competition) ->
+        conn |> put_status(:forbidden) |> html("No disponible para nuevos accesos.")
+
+      is_nil(scope) ->
+        redirect(conn, to: ~p"/users/log-in")
+
+      not User.email_verified?(scope.user) ->
+        conn |> put_status(:forbidden) |> html("Verifica tu correo antes de competir.")
+
+      not User.eligible?(scope.user) ->
+        redirect(conn, to: ~p"/users/onboarding")
+
+      not User.username_complete?(scope.user) ->
+        redirect(conn, to: ~p"/users/username")
+
+      true ->
+        redirect(conn, to: ~p"/salas")
+    end
+  end
+
   def launch(conn, %{"slug" => "rebulu"}),
     do:
       conn

@@ -231,7 +231,7 @@ defmodule Juegamuchachon.Settlements.Standings do
 
   defp valid_receipt?(match, room, ps, expected) do
     expected =
-      if room.game_key == "snake-primitive",
+      if room.game_key in ["snake-primitive", "rebulu"],
         do:
           Map.merge(expected, %{"game_key" => room.game_key, "game_release" => room.game_release}),
         else: expected

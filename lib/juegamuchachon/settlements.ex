@@ -250,7 +250,7 @@ defmodule Juegamuchachon.Settlements do
     }
 
     receipt =
-      if plan.room.game_key == "snake-primitive",
+      if plan.room.game_key in ["snake-primitive", "rebulu"],
         do:
           Map.merge(receipt, %{
             "game_key" => plan.room.game_key,

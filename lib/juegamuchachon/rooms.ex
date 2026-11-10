@@ -169,7 +169,7 @@ defmodule Juegamuchachon.Rooms do
   def open_fixture_room, do: open_game_room("internal-integration")
 
   @doc "Open one future offer using this game's current validated conditions."
-  def open_game_room(key) when key in ["internal-integration", "snake-primitive"] do
+  def open_game_room(key) when key in ["internal-integration", "snake-primitive", "rebulu"] do
     if Integration.enabled?(key) do
       Repo.transact(fn ->
         gate = lock_settings!()
@@ -195,6 +195,12 @@ defmodule Juegamuchachon.Rooms do
   defp current_quote(%{game_key: "snake-primitive"} = settings),
     do:
       Juegamuchachon.Games.SnakeDisplayProfile.quote(
+        Map.take(settings, [:entry_minor, :fee_basis_points, :max_players, :duration_seconds])
+      )
+
+  defp current_quote(%{game_key: "rebulu"} = settings),
+    do:
+      Juegamuchachon.Games.RebuluProfile.quote(
         Map.take(settings, [:entry_minor, :fee_basis_points, :max_players, :duration_seconds])
       )
 
@@ -345,7 +351,8 @@ defmodule Juegamuchachon.Rooms do
         not match?({:ok, _}, Juegamuchachon.Games.Contracts.freeze(room)) ->
           {:error, :unsupported_contract}
 
-        room.game_key == "snake-primitive" and is_nil(Juegamuchachon.GameRuntime.boot_id()) ->
+        room.game_key in ["snake-primitive", "rebulu"] and
+            is_nil(Juegamuchachon.GameRuntime.boot_id()) ->
           {:error, :competition_disabled}
 
         not admission_enabled?(room.game_key) ->
@@ -825,6 +832,14 @@ defmodule Juegamuchachon.Rooms do
 
       count = connected_count(room.id)
 
+      connected =
+        if room.game_key == "rebulu",
+          do:
+            Enum.filter(remaining, fn p ->
+              Repo.exists?(from c in Connection, where: c.participation_id == ^p.id)
+            end),
+          else: remaining
+
       cond do
         count < 2 ->
           if room.countdown_deadline,
@@ -842,9 +857,13 @@ defmodule Juegamuchachon.Rooms do
                   )
                 )
 
-          if length(remaining) == room.max_players or Enum.all?(remaining, & &1.ready) or
+          if if(room.game_key == "rebulu",
+               do: count == room.max_players,
+               else: length(remaining) == room.max_players
+             ) or
+               (length(connected) == length(remaining) and Enum.all?(connected, & &1.ready)) or
                DateTime.compare(room.countdown_deadline, now) != :gt,
-             do: start_locked(room, remaining, now),
+             do: start_connected_locked(room, remaining, connected, now),
              else: room
       end
     else
@@ -852,7 +871,30 @@ defmodule Juegamuchachon.Rooms do
     end
   end
 
-  defp start_locked(room, participants, now) do
+  defp start_connected_locked(%{game_key: "rebulu"} = room, remaining, connected, now) do
+    # Capture once under the admission gate. A later process loss is recoverable;
+    # a missing birth here must never commit an unusable match or its entries.
+    with %{runtime_boot_id: boot, contract: contract} = birth when not is_nil(boot) <-
+           Juegamuchachon.GameRuntime.birth(room),
+         true <- Juegamuchachon.Games.Contracts.valid?(contract, room) do
+      Enum.each(remaining -- connected, fn p ->
+        {:ok, _} =
+          release(lock_wallet!(p.user_id), room, p, Ecto.UUID.generate(), "left", "room_release")
+      end)
+
+      start_locked(room, connected, now, birth)
+    else
+      _ -> room
+    end
+  end
+
+  defp start_connected_locked(room, remaining, _connected, now),
+    do: start_locked(room, remaining, now)
+
+  defp start_locked(room, participants, now),
+    do: start_locked(room, participants, now, Juegamuchachon.GameRuntime.birth(room))
+
+  defp start_locked(room, participants, now, birth) do
     match =
       Repo.insert!(
         struct(
@@ -863,7 +905,7 @@ defmodule Juegamuchachon.Rooms do
               started_at: now,
               capacity_minor: room.entry_minor * room.max_players
             },
-            Juegamuchachon.GameRuntime.birth(room)
+            birth
           )
         )
       )

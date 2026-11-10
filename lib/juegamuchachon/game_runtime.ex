@@ -80,7 +80,9 @@ defmodule Juegamuchachon.GameRuntime do
         terminal_read(identity, id)
 
       reply ->
-        reply
+        # A request can wait behind work while the account/session is revoked.
+        # Recheck immediately before returning an owned board or accepted reply.
+        with {:ok, _} <- Games.authorize(identity, id), do: reply
     end
   end
 
@@ -174,7 +176,15 @@ defmodule Juegamuchachon.GameRuntime do
   def input(identity, id, attrs) do
     with {:ok, %{status: "running"}} <- Games.authorize(identity, id),
          pid when is_pid(pid) <- pid(id) do
-      call(pid, {:input, identity.user_id, attrs})
+      case call(pid, {:input, identity, attrs}) do
+        {:ok, _} = reply ->
+          with {:ok, _} <- Games.authorize(identity, id), do: reply
+
+        error ->
+          # Preserve legacy finite-close errors. The Channel separately reads
+          # a fresh authorized terminal result; an error contains no own board.
+          error
+      end
     else
       _ -> {:error, :unauthorized}
     end

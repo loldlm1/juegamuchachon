@@ -373,7 +373,10 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
 
     for game <- Catalog.list_public_games() do
       refute Catalog.available?(game, :competition)
-      refute Catalog.available?(game, :practice)
+
+      if Catalog.rebulu?(game),
+        do: assert(Catalog.available?(game, :practice)),
+        else: refute(Catalog.available?(game, :practice))
     end
   end
 

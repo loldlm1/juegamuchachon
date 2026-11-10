@@ -25,12 +25,14 @@ import {LiveSocket} from "phoenix_live_view"
 import {hooks as colocatedHooks} from "phoenix-colocated/juegamuchachon"
 import topbar from "../vendor/topbar"
 import {initRebuluPractice} from "./rebulu/practice.ts"
+import {initRebuluCompetition} from "./rebulu/competitive.ts"
 import {initPractice} from "./practice"
 import {initGame} from "./game"
 import {liveViewLocalStorage} from "./browser_storage.ts"
 import {initNotices} from "./notices"
 
 initRebuluPractice()
+initRebuluCompetition()
 initPractice()
 initGame()
 
