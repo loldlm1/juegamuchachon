@@ -770,16 +770,19 @@
       }
     },
     "130": {
-      "state": "candidate-ready-required-native-validation-pending",
+      "state": "native-approval-descriptor-correction-active",
       "key": "T12",
       "source_file": "12-project-pixi-engineering-tooling.md",
       "receipt": "../../work/spec117/issue-130.md",
-      "scope": "Owner-approved persistent project Pixi engineering/tooling amendment; no implementation or activation claim yet",
+      "scope": "Owner-approved persistent project Pixi engineering/tooling; ordinary native automatic named-role/current-model/xhigh proven, model scene gate pending",
       "branch": "worker/spec117-issue130",
       "started_from": "bd6b9e232a4d020e730d22d135d3453d0c7935c5",
       "worker_runtime": "fresh builder spec117_issue130, native worker role/current model/xhigh; dedicated custom Pixi role itself not yet claimed active",
-      "worker_commit": "d37019aca2321c1297012c1b97b30f199942fb67",
-      "remaining": "Actual named-role/routing/effective xhigh+max/current-model and model-driven MCP use plus independent review; SDK/config discovery alone not acceptance"
+      "worker_commit": "edbf249ee312e6404df9e20317733c9a09631524",
+      "remaining": "FocusedcorrectionRED/GREEN, freshsupportedmax/currentmodel/successfulmodelMCP andindependentreview; nativeapproval/trustnotbypassed",
+      "native_routing_evidence": "Ordinary parent01a1c6e3-8c0b-73e3-ad33-e473df0f0c67 -> actual named child01a1c6e4-4fb0-7541-871a-2e95790d5b55; session_meta role and turn_context currentgpt-6.1-sol/xhigh; nativeMCPfirstcallapprovalrefused, no scenePASS",
+      "correction_branch": "worker/spec117-issue130-nativefix",
+      "correction_worker": "fresh spec117_issue130_nativefix/current model/xhigh; isolatededbf249; truthfuldescriptor+serverwritespolicy only"
     }
   },
   "integration_pr": {
