@@ -825,7 +825,7 @@
       "remaining": "AC3/8 partial, AC7 absent; one1a caseFAIL2.9min beforeReturnchildbudget. Reviewedequivalentfourstartup/captureconsolidation ONLY beforefurtherfullrun",
       "worker_commit": "c9413271897062c1ab4759abbd0e633d62ae859c",
       "correction_branch": "worker/spec117-issue128-start",
-      "correction_worker": "ContinuingactualnativePixi/currentgpt-6.1-sol/MAX spec117_t11_start_max ownsminimaltestfixture/captureconsolidation+focusedcontract/directchecks; no newfullcaseauthorized",
+      "correction_worker": "FreshactualnativePixi/currentgpt-6.1-sol/effectiveXHIGH spec117_t11_consolidation_impl implementssettledplan inSAMEclean21fworktree; priorMAXstoppedbeforeedits/runtime; no newfullcase",
       "reported_validation": {
         "backend": "29/29 PASS; changed rankings136/137 and rankinglive100/101",
         "client_clock": "25/25 Node plus3/3 paired-clock PASS",
@@ -844,7 +844,8 @@
       "bounds_commit": "9c3f6549898a2cfeb61a6a7563caf589afbd6803",
       "combined_attempt_commit": "9d1927b460e7828c32d4a3180730e14c1f9b58a8",
       "keyboard_commit": "1a95f0db892b09f0d81beb4234d12f84caebeb0d",
-      "keyboard_combined_failure_commit": "21f31124d14bcbaa4e47226975bbc329a74ce24c"
+      "keyboard_combined_failure_commit": "21f31124d14bcbaa4e47226975bbc329a74ce24c",
+      "implementation_native_thread": "01a1c7df-56db-7bf1-9ae6-68c3a63da387"
     }
   },
   "integration_pr": {
