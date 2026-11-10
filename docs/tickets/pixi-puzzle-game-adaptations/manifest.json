@@ -650,7 +650,7 @@
       }
     },
     "frontier_issue_numbers": [
-      125
+      126
     ],
     "123": {
       "state": "integrated-local-scope-accepted",
@@ -685,7 +685,7 @@
       "finding_state": "resolved and independently verified"
     },
     "125": {
-      "state": "implementation-in-progress",
+      "state": "integrated-local-scope-accepted",
       "blocked_by": 124,
       "upfront_direction": "../../work/spec117/bolas-direction.md",
       "director_launch": "../../work/spec117/bolas-director-launch.json",
@@ -695,7 +695,19 @@
       "branch": "worker/spec117-issue125",
       "started_from": "eb65d6790a0f2bb0a7e6288021df6059e9860f10",
       "receipt": "../../work/spec117/issue-125.md",
-      "worker_runtime": "fresh current-model worker spec117_issue125; dispatched after T07 acceptance"
+      "worker_runtime": "fresh current-model worker spec117_issue125; dispatched after T07 acceptance",
+      "worker_commit": "70d0a35381c9776c14e2a776d4eca749fb9f41f8",
+      "merge_commit": "ea5903a65092eb8ca904fc3200e3ec8787104a4d",
+      "review_commit": "358897c0824b9429f2424e9cc62eb07dccceeba0",
+      "integration_review": "../../work/spec117/issue-125-integration-review.md",
+      "director_output_review": "../../work/spec117/issue-125-director-output-review.md",
+      "typography_resolution": "../../work/spec117/issue-125-typography-resolution.md",
+      "reported_validation": {
+        "fresh_postmerge": "15 Node +1 app ESM +1 actual scene cadence +3 backend HTTP PASS; converter/test+dev compile/assets/eight-source format/parse/diff/locks PASS",
+        "coverage": "All measurable current affected modules>=80%; scene96/112,Router50/61; unchanged successful92-case export independently reimported; PageHTML0/1 metadata qualified by compiler/freshHTTP, not templatecoverage",
+        "native": "Inherited full native oldscene/practice; menu currentpractice/oldscene; fresh cadence finalscene; final14px three-view output/served-source equality independently checked",
+        "limits": "No strict TypeScript/whole-app/device/capacity/owner/deploy acceptance; failed90s/deletedPNGs/stale exports excluded; issues remainOPEN until expected completePR event"
+      }
     },
     "124": {
       "state": "integrated-local-scope-accepted",
