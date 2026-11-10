@@ -6,11 +6,12 @@ defmodule Juegamuchachon.Rankings do
   alias Juegamuchachon.Wallets.Operation
 
   @default_game "snake-primitive"
-  @games ["snake-primitive", "rebulu"]
+  @games ["snake-primitive", "rebulu", "que-bolas"]
   @cohort "simulated-chapitas-v1"
   @eligibility %{
     "snake-primitive" => "saved-culebreo-settlement-v1",
-    "rebulu" => "saved-rebulu-settlement-v1"
+    "rebulu" => "saved-rebulu-settlement-v1",
+    "que-bolas" => "saved-bolas-settlement-v1"
   }
 
   def game(nil), do: @default_game

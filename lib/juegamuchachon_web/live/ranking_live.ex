@@ -77,6 +77,12 @@ defmodule JuegamuchachonWeb.RankingLive do
             aria-current={if @game == "rebulu", do: "page"}
           >Rebulú</.link>
           <.link
+            id="ranking-game-bolas"
+            patch={~p"/ranking?#{selection("que-bolas", @period, @selection_day)}"}
+            class="btn"
+            aria-current={if @game == "que-bolas", do: "page"}
+          >¡Qué Bolas!</.link>
+          <.link
             id="ranking-game-culebreo"
             patch={~p"/ranking?#{selection("snake-primitive", @period, @selection_day)}"}
             class="btn"
@@ -231,6 +237,7 @@ defmodule JuegamuchachonWeb.RankingLive do
   defp selection(game, period, nil), do: %{game: game, period: period}
   defp selection(game, period, day), do: %{game: game, period: period, day: Date.to_iso8601(day)}
 
+  defp title("que-bolas"), do: "Ranking de ¡Qué Bolas!"
   defp title("rebulu"), do: "Ranking de Rebulú"
   defp title("snake-primitive"), do: "Ranking de Culebreo"
   defp title(_), do: "Ranking de ganancias"
