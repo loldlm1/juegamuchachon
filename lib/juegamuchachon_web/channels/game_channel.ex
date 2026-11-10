@@ -33,6 +33,7 @@ defmodule JuegamuchachonWeb.GameChannel do
          match_id: id,
          identity: identity,
          diagnostic: diagnostic,
+         rebulu_standings: Map.has_key?(reply, "standings"),
          window: now(),
          requests: 0
        )}
@@ -125,6 +126,7 @@ defmodule JuegamuchachonWeb.GameChannel do
         {:stop, :normal, socket}
 
       _ ->
+        deny_standings(socket)
         {:stop, :normal, socket}
     end
   end
@@ -146,10 +148,13 @@ defmodule JuegamuchachonWeb.GameChannel do
             else: {:stop, :normal, socket}
 
         _ ->
+          deny_standings(socket)
           {:stop, :normal, socket}
       end
     else
-      _ -> {:stop, :normal, socket}
+      _ ->
+        deny_standings(socket)
+        {:stop, :normal, socket}
     end
   end
 
@@ -165,10 +170,19 @@ defmodule JuegamuchachonWeb.GameChannel do
       {:stop, :normal, {:error, %{reason: "finished"}}, socket}
     else
       _ ->
-        if fallback == :unavailable,
-          do: {:reply, {:error, %{reason: "unavailable"}}, socket},
-          else: {:stop, :normal, {:error, %{reason: "unauthorized"}}, socket}
+        if fallback == :unavailable do
+          {:reply, {:error, %{reason: "unavailable"}}, socket}
+        else
+          deny_standings(socket)
+          {:stop, :normal, {:error, %{reason: "unauthorized"}}, socket}
+        end
     end
+  end
+
+  # This notification carries no game data. Transport loss stays reconnectable;
+  # a known denial clears the participant's retained table before normal close.
+  defp deny_standings(socket) do
+    if socket.assigns[:rebulu_standings], do: push(socket, "access", %{"status" => "denied"})
   end
 
   defp durable_terminal?(socket) do

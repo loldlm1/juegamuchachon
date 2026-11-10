@@ -1,20 +1,27 @@
 import type {Frame,Position,Round} from './engine.ts'
 import type {BoardView} from './session.ts'
+import {createStandingsView,validStandings,type Standings} from './standings.ts'
 
 type Reply={receive:(event:string,callback:(value:any)=>void)=>Reply}
 type Channel={on:(event:string,callback:(value:any)=>void)=>void;onError:(callback:()=>void)=>void;onClose:(callback:()=>void)=>void;
   join:()=>Reply;push:(event:string,payload:unknown)=>Reply;leave:()=>unknown}
-type Transport={channel:Channel;connect:()=>void;disconnect:()=>void}
+type Transport={channel:Channel;connect:()=>void;disconnect:()=>void;onDisconnect:(callback:()=>void)=>void;authorize:(signal:AbortSignal)=>Promise<boolean|undefined>}
 type Root=HTMLElement&{gameCleanup?:()=>void}
-type Own={status:'running';board:number[][];score:number;phase:1|2|3;elapsed_ms:number;duration_ms:number;sequences:Record<string,number>}
+type Own={status:'running';board:number[][];score:number;phase:1|2|3;elapsed_ms:number;duration_ms:number;sequences:Record<string,number>;revision:number;standings:Standings}
 type Loader=()=>Promise<{createBoardView:(host:HTMLElement,callbacks:{choose:(p:Position)=>void;tick:()=>void})=>Promise<BoardView>;
-  createTransport:(match:string,csrf:string)=>Transport}>
+  createTransport:(match:string,csrf:string,user:string)=>Transport}>
 
 const load:Loader=async()=>{
   const [{createBoardView},{Socket}]=await Promise.all([import('./scene.ts'),import('phoenix')])
-  return {createBoardView,createTransport:(match,csrf)=>{
+  return {createBoardView,createTransport:(match,csrf,user)=>{
     const socket=new Socket('/game',{params:{_csrf_token:csrf},reconnectAfterMs:(n:number)=>Math.min(n*1000,5000)})
-    return {channel:socket.channel(`game:${match}`,{}),connect:()=>socket.connect(),disconnect:()=>socket.disconnect()}
+    return {channel:socket.channel(`game:${match}`,{}),connect:()=>socket.connect(),disconnect:()=>socket.disconnect(),
+      onDisconnect:callback=>{socket.onError(callback);socket.onClose(callback)},
+      authorize:async signal=>{
+        const response=await fetch(`/partidas/${encodeURIComponent(match)}/acceso?user=${encodeURIComponent(user)}`,
+          {signal,credentials:'same-origin',cache:'no-store',redirect:'error'})
+        return response.status===204?true:response.status===404?false:undefined
+      }}
   }}
 }
 const pieceNames=['','diamante','hexágono','cuadrado con equis','círculo','triángulo','cruz','explosión','limpiafila','limpiacolumna','limpiacolor']
@@ -32,12 +39,26 @@ export function validPresentationFrames(frames:any):frames is Frame[]{
     (f.moves===undefined||(Array.isArray(f.moves)&&f.moves.length<=63&&f.moves.every((m:any)=>Array.isArray(m)&&m.length===2&&m.every(validPosition))))&&
     (f.spawned===undefined||(Array.isArray(f.spawned)&&f.spawned.length<=63&&f.spawned.every(validPosition))))&&JSON.stringify(frames).length<=2000000
 }
+const exactKeys=(value:any,required:string[],optional:string[]=[])=>!!value&&typeof value==='object'&&!Array.isArray(value)&&
+  required.every(k=>Object.hasOwn(value,k))&&Object.keys(value).every(k=>required.includes(k)||optional.includes(k))
+const revision=(n:any)=>Number.isSafeInteger(n)&&n>=0
 function ownState(value:any,user:string):value is Own {
-  return value?.status==='running'&&value.duration_ms===180000&&Number.isInteger(value.elapsed_ms)&&value.elapsed_ms>=0&&value.elapsed_ms<=180000&&
-    Number.isSafeInteger(value.score)&&value.score>=0&&[1,2,3].includes(value.phase)&&
+  return exactKeys(value,['status','board','duration_ms','elapsed_ms','phase','score','sequences','revision','standings'])&&
+    value.status==='running'&&value.duration_ms===180000&&Number.isInteger(value.elapsed_ms)&&value.elapsed_ms>=0&&value.elapsed_ms<=180000&&
+    Number.isSafeInteger(value.score)&&value.score>=0&&value.score<=5760000000&&[1,2,3].includes(value.phase)&&revision(value.revision)&&
     Number.isInteger(value.sequences?.[user])&&value.sequences[user]>=0&&value.sequences[user]<=1000000&&
-    Object.keys(value.sequences).length===1&&grid(value.board)
+    Object.keys(value.sequences).length===1&&grid(value.board)&&validStandings(value.standings)&&
+    value.standings.rows.find((r:any)=>r.own)?.score===value.score
 }
+function terminalState(value:any){
+  if(['interrupted','refunded'].includes(value?.status))return exactKeys(value,['status'])
+  if(!['pending_settlement','settled'].includes(value?.status))return false
+  if(value.completed===false)return exactKeys(value,['status','completed'])
+  return exactKeys(value,['status','completed','duration_ms','elapsed_ms','standings'],['revision'])&&value.completed===true&&
+    value.duration_ms===180000&&value.elapsed_ms===180000&&validStandings(value.standings)&&
+    (value.revision===undefined||revision(value.revision))
+}
+const deniedReply=(reply:any)=>['unauthorized','forbidden','expired','revoked','not_found'].includes(reply?.reason)
 const round=(s:Own):Round=>({grid:s.board,score:s.score,phase:s.phase,remainingMs:180000-s.elapsed_ms,
   ordinaryTypes:Array.from({length:s.phase+3},(_,i)=>i+1),status:'playing',seed:0})
 
@@ -49,6 +70,10 @@ export async function mountCompetitive(root:Root,loader:Loader=load){
   const host=root.querySelector<HTMLElement>('#rebulu-board')!,status=root.querySelector<HTMLElement>('#rebulu-status')!
   const score=root.querySelector<HTMLElement>('#rebulu-score')!,time=root.querySelector<HTMLElement>('#rebulu-time')!
   const phase=root.querySelector<HTMLElement>('#rebulu-phase')!,cell=root.querySelector<HTMLElement>('#rebulu-cell')!
+  const statusText=(value:string)=>{if(status.textContent!==value)status.textContent=value}
+  const standingsView=createStandingsView(root)
+  let denied=false,probeGeneration=0,nextProbeAt=0,probe:AbortController|undefined
+  const cancelProbe=()=>{probeGeneration++;probe?.abort();probe=undefined}
   let disposed=false,terminal=false,busy=false,joined=false,epoch=0,connection=0,sequence=0,own:Own|undefined,view:BoardView|undefined,transport:Transport|undefined
   let cursor:Position={row:0,column:0},selected:Position|null=null
   const listeners:[EventTarget,string,EventListener][]=[]
@@ -57,50 +82,78 @@ export async function mountCompetitive(root:Root,loader:Loader=load){
   const describe=()=>{cell.textContent=`Fila ${cursor.row+1}, columna ${cursor.column+1}${own?`: ${pieceNames[own.board[cursor.row][cursor.column]]}`:''}.`;view?.select(cursor,selected)}
   function cleanup(){
     if(disposed)return
-    disposed=true;epoch++;busy=false;listeners.forEach(([node,event,callback])=>node.removeEventListener(event,callback))
-    view?.destroy();transport?.channel.leave();transport?.disconnect();root.dataset.status='disposed';disabled();delete root.gameCleanup
+    disposed=true;cancelProbe();epoch++;busy=false;listeners.forEach(([node,event,callback])=>node.removeEventListener(event,callback))
+    own=undefined;standingsView.clear('disposed');view?.destroy();transport?.channel.leave();transport?.disconnect();root.dataset.status='disposed';disabled();delete root.gameCleanup
   }
   root.gameCleanup=cleanup
   on(window,'pagehide',cleanup);on(window,'phx:page-loading-start',cleanup)
+  for(const [link,target] of [['#rebulu-see-standings','#rebulu-standings-heading'],['#rebulu-return-board','#rebulu-board']]){
+    const control=root.querySelector<HTMLElement>(link),destination=root.querySelector<HTMLElement>(target)
+    if(control&&destination)on(control,'click',event=>{event.preventDefault();destination.focus()})
+  }
   disabled()
+  function deny(){
+    if(disposed||denied)return
+    denied=true;cancelProbe();epoch++;connection++;joined=false;busy=false;selected=null;own=undefined;view?.cancel?.()
+    standingsView.clear('denied');root.dataset.status='denied';statusText('Acceso no disponible. Confirma tu sesión y participación.')
+    transport?.channel.leave();transport?.disconnect();disabled()
+  }
   function render(state:any){
-    if(disposed||terminal)return
+    if(disposed||terminal||denied)return
+    if(deniedReply(state)){deny();return}
     if(ownState(state,user!)){
-      if(state.sequences[user!]<sequence||(own&&state.elapsed_ms<own.elapsed_ms))return
+      if(state.sequences[user!]<sequence||(own&&(state.elapsed_ms<own.elapsed_ms||state.revision<own.revision)))return
       if(busy&&state.sequences[user!]>sequence){view?.cancel?.();view?.draw(round(state))}
       own=state;sequence=state.sequences[user!];root.dataset.status='running';root.dataset.sequence=String(sequence)
+      root.dataset.revision=String(state.revision);standingsView.show(state.standings,state.elapsed_ms,'running')
       root.dataset.elapsed=String(state.elapsed_ms);score.textContent=String(state.score);phase.textContent=`${state.phase} de 3`
       const seconds=Math.ceil((180000-state.elapsed_ms)/1000);time.textContent=`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`
-      if(!busy){view?.draw(round(state));status.textContent='Partida en curso. Tu tablero es privado.'}
+      if(!busy){view?.draw(round(state));statusText('Partida en curso. Tu tablero es privado.')}
       describe();disabled()
-    }else if(['pending_settlement','settled','refunded','interrupted'].includes(state?.status)){
-      terminal=true;epoch++;busy=false;selected=null;view?.cancel?.();root.dataset.status=state.status
-      const complete=['pending_settlement','settled'].includes(state.status)&&state.outcome?.elapsed_ms===180000
+    }else if(terminalState(state)){
+      terminal=true;cancelProbe();epoch++;busy=false;selected=null;view?.cancel?.();root.dataset.status=state.status
+      const complete=state.completed===true
       time.textContent=complete?'0:00':'Sin confirmar';phase.textContent=complete?'3 de 3':'Sin confirmar'
-      const points=Array.isArray(state.outcome?.players)?state.outcome.players.find((p:any)=>String(p?.user_id)===user)?.score:undefined
+      const points=complete?state.standings.rows.find((row:any)=>row.own).score:undefined
+      if(complete)standingsView.show(state.standings,180000,state.status)
+      else standingsView.clear(state.status)
       if(complete&&Number.isSafeInteger(points)&&points>=0&&points<=5760000000)score.textContent=String(points)
-      status.textContent=state.status==='pending_settlement'?'Resultado guardado. Liquidación pendiente.':
+      statusText(state.status==='pending_settlement'?'Resultado guardado. Liquidación pendiente.':
         state.status==='settled'?'Partida liquidada una vez. Consulta tu Premio y Neto.':
-          state.status==='refunded'?'Partida anulada. Entrada reintegrada completa, sin comisión.':'Partida interrumpida. Revisión pendiente.'
+          state.status==='refunded'?'Partida anulada. Entrada reintegrada completa, sin comisión.':'Partida interrumpida. Revisión pendiente.')
       transport?.channel.leave();transport?.disconnect();disabled()
-    }
+    }else standingsView.stale(false)
   }
   function disconnected(){
-    if(disposed||terminal)return
+    if(disposed||terminal||denied)return
     epoch++;connection++;joined=false;busy=false;selected=null;view?.cancel?.();root.dataset.status='connecting'
-    status.textContent='Conexión interrumpida. Recuperando tu tablero; el reloj sigue.';disabled()
+    standingsView.stale(true);statusText('Conexión interrumpida. Recuperando tu tablero; el reloj sigue.');disabled()
+  }
+  // A refused socket handshake never reaches Channel.join. Recheck only after
+  // transport failures, using an empty exact-room/current-owner authorization
+  // response. Network failure is unknown and preserves the last complete read.
+  function checkAccess(){
+    if(disposed||terminal||denied||probe||root.dataset.matchId!==match||root.dataset.userId!==user||performance.now()<nextProbeAt)return
+    nextProbeAt=performance.now()+1000
+    const request=new AbortController(),generation=probeGeneration
+    probe=request
+    const timeout=setTimeout(()=>request.abort(),5000)
+    void transport!.authorize(request.signal).then(allowed=>{
+      if(!request.signal.aborted&&!disposed&&!terminal&&!denied&&generation===probeGeneration&&
+        root.dataset.matchId===match&&root.dataset.userId===user&&allowed===false)deny()
+    }).catch(()=>{}).finally(()=>{clearTimeout(timeout);if(probe===request)probe=undefined})
   }
   function resync(){
-    if(!joined||disposed||terminal)return
+    if(!joined||disposed||terminal||denied)return
     const generation=epoch,birth=connection
     const current=()=>joined&&!disposed&&!terminal&&epoch===generation&&connection===birth
-    root.dataset.status='connecting';disabled()
+    root.dataset.status='connecting';standingsView.stale(false);disabled()
     transport?.channel.push('snapshot',{}).receive('ok',state=>{if(current())render(state)})
-      .receive('error',()=>{if(current())disconnected()}).receive('timeout',()=>{if(current())disconnected()})
+      .receive('error',reply=>{if(current()){if(deniedReply(reply))deny();else disconnected()}}).receive('timeout',()=>{if(current())disconnected()})
   }
   function input(action:unknown){
     if(disposed||terminal||busy||!joined||!own||root.dataset.status!=='running')return
-    busy=true;const generation=++epoch,before=round(own),requested=sequence+1;disabled();status.textContent='Terminando la jugada…'
+    busy=true;const generation=++epoch,before=round(own),requested=sequence+1;disabled();statusText('Terminando la jugada…')
     transport!.channel.push('input',{seq:requested,action}).receive('ok',async reply=>{
       if(disposed||terminal||generation!==epoch)return
       if(!Number.isInteger(reply?.seq)||reply.seq!==requested||!ownState(reply.snapshot,user!)||!validPresentationFrames(reply.frames)){busy=false;resync();return}
@@ -111,11 +164,12 @@ export async function mountCompetitive(root:Root,loader:Loader=load){
       }catch{view?.cancel?.()}
       if(disposed||terminal||generation!==epoch)return
       busy=false
-      render(own&&(own.sequences[user!]>=reply.seq||own.elapsed_ms>reply.snapshot.elapsed_ms)?own:reply.snapshot)
-      status.textContent='Combinación resuelta.';disabled()
+      render(own&&own.revision>=reply.snapshot.revision?own:reply.snapshot)
+      statusText('Combinación resuelta.');disabled()
     }).receive('error',reply=>{
       if(disposed||terminal||generation!==epoch)return
-      busy=false;selected=null;describe();status.textContent=reply?.reason==='illegal_action'?'Ese intercambio no forma una combinación.':'La jugada no fue aceptada. Actualizando tablero…';disabled();resync()
+      if(deniedReply(reply)){deny();return}
+      busy=false;selected=null;describe();statusText(reply?.reason==='illegal_action'?'Ese intercambio no forma una combinación.':'La jugada no fue aceptada. Actualizando tablero…');disabled();resync()
     }).receive('timeout',disconnected)
   }
   function choose(p:Position){
@@ -137,13 +191,15 @@ export async function mountCompetitive(root:Root,loader:Loader=load){
       else if(event.key==='Enter'||event.key===' '){event.preventDefault();choose(cursor)}
       else if(event.key==='Escape'){event.preventDefault();selected=null;describe()}
     }) as EventListener)
-    transport=modules.createTransport(match,csrf)
+    transport=modules.createTransport(match,csrf,user)
+    transport.onDisconnect(()=>{disconnected();checkAccess()})
+    transport.channel.on('access',value=>{if(value?.status==='denied')deny()});
     transport.channel.on('state',state=>{if(joined)render(state)});transport.channel.onError(disconnected);transport.channel.onClose(disconnected)
-    transport.channel.join().receive('ok',state=>{if(!disposed&&!terminal){joined=true;render(state)}}).receive('error',()=>{if(!disposed){joined=false;root.dataset.status='denied';status.textContent='Acceso no disponible. Confirma tu sesión y participación.';disabled()}}).receive('timeout',disconnected)
+    transport.channel.join().receive('ok',state=>{if(!disposed&&!terminal&&!denied){cancelProbe();joined=true;render(state)}}).receive('error',deny).receive('timeout',disconnected)
     transport.connect()
   }catch{
     if(disposed)return
-    view?.destroy();view=undefined;transport?.disconnect();root.dataset.status='error';status.textContent='No pudimos mostrar tu tablero. Vuelve a tu sala para reintentar; el reloj sigue.';disabled()
+    view?.destroy();view=undefined;transport?.disconnect();standingsView.stale(false);root.dataset.status='error';statusText('No pudimos mostrar tu tablero. Vuelve a tu sala para reintentar; el reloj sigue.');disabled()
   }
 }
 

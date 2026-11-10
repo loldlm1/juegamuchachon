@@ -3,6 +3,7 @@ defmodule Juegamuchachon.GameRuntime.Session do
   use GenServer, restart: :temporary
   alias Juegamuchachon.{GameRuntime, Games}
   alias GameRuntime.Clock
+  alias Games.Rebulu.Standings
 
   def start_link(match),
     do:
@@ -28,10 +29,14 @@ defmodule Juegamuchachon.GameRuntime.Session do
       subscribers: %{},
       last_sent: now,
       terminal: nil,
+      revision: 0,
+      public_names: if(adapter == Games.Rebulu, do: Games.public_roster(match.id), else: nil),
+      standings: nil,
       last_tick_ms: now,
       tick_due_ms: nil
     }
 
+    state = refresh_standings(state)
     metric(:started, %{at_ms: now}, state)
 
     Juegamuchachon.Diagnostics.record(
@@ -152,7 +157,14 @@ defmodule Juegamuchachon.GameRuntime.Session do
 
         case apply_input(state, user, input, now) do
           {:ok, simulation, details} ->
-            state = %{state | simulation: simulation, seq: Map.put(state.seq, user, attrs["seq"])}
+            state = %{
+              state
+              | simulation: simulation,
+                seq: Map.put(state.seq, user, attrs["seq"]),
+                revision: state.revision + 1
+            }
+
+            state = refresh_standings(state)
             metric(:input, %{count: 1}, state)
 
             reply =
@@ -308,7 +320,8 @@ defmodule Juegamuchachon.GameRuntime.Session do
 
   defp step(state) do
     simulation = state.adapter.tick(state.simulation, Clock.now())
-    state = %{state | simulation: simulation}
+    revision = state.revision + if(simulation == state.simulation, do: 0, else: 1)
+    state = %{state | simulation: simulation, revision: revision}
 
     if state.adapter.finished?(simulation) do
       outcome = state.adapter.outcome(simulation)
@@ -333,11 +346,33 @@ defmodule Juegamuchachon.GameRuntime.Session do
     end
   end
 
+  defp refresh_standings(%{adapter: Games.Rebulu} = state) do
+    scores = Map.new(state.simulation.players, fn {id, player} -> {id, player.score} end)
+    {:ok, prepared} = Standings.prepare(state.match.contract, state.public_names, scores)
+    %{state | standings: prepared}
+  end
+
+  defp refresh_standings(state), do: state
+
+  defp snapshot(%{adapter: Games.Rebulu, terminal: terminal} = state) when not is_nil(terminal),
+    do: %{
+      "status" => "pending_settlement",
+      "completed" => true,
+      "duration_ms" => 180_000,
+      "elapsed_ms" => 180_000,
+      "revision" => state.revision
+    }
+
   defp snapshot(%{terminal: terminal}) when not is_nil(terminal),
     do: %{"status" => "pending_settlement", "outcome" => terminal}
 
   defp snapshot(state) do
     payload = state.adapter.snapshot(state.simulation) |> Map.put("status", "running")
+
+    payload =
+      if state.adapter == Games.Rebulu,
+        do: Map.put(payload, "revision", state.revision),
+        else: payload
 
     if function_exported?(state.adapter, :own_snapshot, 2),
       do: payload,
@@ -354,6 +389,18 @@ defmodule Juegamuchachon.GameRuntime.Session do
 
   defp own_projection(%{terminal: nil, adapter: Juegamuchachon.Games.SnakeBoost} = state, user),
     do: Juegamuchachon.Games.Snake.own_impulso(state.simulation, user)
+
+  defp own_projection(%{adapter: Games.Rebulu} = state, user) do
+    shared = %{"standings" => Standings.personalize(state.standings, user)}
+
+    if is_nil(state.terminal) do
+      state.adapter.own_snapshot(state.simulation, user)
+      |> Map.put("sequences", %{Integer.to_string(user) => Map.fetch!(state.seq, user)})
+      |> Map.merge(shared)
+    else
+      shared
+    end
+  end
 
   defp own_projection(%{terminal: nil} = state, user) do
     if function_exported?(state.adapter, :own_snapshot, 2),
@@ -417,12 +464,14 @@ defmodule Juegamuchachon.GameRuntime.Session do
           {:message_queue_len, size} when size < 4 ->
             own = own_projection(state, user)
             own_payload = Map.merge(payload, own)
-            # Disjoint root keys: retain the exact largest recipient size without
-            # repeatedly encoding the shared geometry for every subscriber.
+            # Rebulú measures the actual object, including personalized rows.
+            # Retain legacy shared-geometry accounting for other adapters.
             own_bytes =
-              if map_size(own) == 0,
-                do: public_bytes,
-                else: public_bytes + byte_size(Jason.encode!(own)) - 1
+              cond do
+                state.adapter == Games.Rebulu -> byte_size(Jason.encode!(own_payload))
+                map_size(own) == 0 -> public_bytes
+                true -> public_bytes + byte_size(Jason.encode!(own)) - 1
+              end
 
             message =
               if measured?,

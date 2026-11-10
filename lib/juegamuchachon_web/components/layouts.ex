@@ -5,6 +5,7 @@ defmodule JuegamuchachonWeb.Layouts do
   attr :flash, :map, required: true
   attr :current_scope, :map, default: nil
   attr :immersive, :boolean, default: false
+  attr :rebulu_competition, :boolean, default: false
   slot :inner_block, required: true
 
   def app(assigns) do
@@ -44,7 +45,16 @@ defmodule JuegamuchachonWeb.Layouts do
       id="main-content"
       tabindex="-1"
       class={
-        if @immersive, do: "game-layout", else: "mx-auto min-w-0 max-w-3xl px-4 py-8 sm:px-6 sm:py-10"
+        cond do
+          @immersive ->
+            "game-layout"
+
+          @rebulu_competition ->
+            "rebulu-competition-layout mx-auto min-w-0 px-4 py-8 sm:px-6 sm:py-10"
+
+          true ->
+            "mx-auto min-w-0 max-w-3xl px-4 py-8 sm:px-6 sm:py-10"
+        end
       }
     >
       <.flash_group flash={@flash} />
