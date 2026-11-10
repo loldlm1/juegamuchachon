@@ -809,7 +809,7 @@
       "independent_acceptance": "All8ACPASS/zerofindings; exactcandidate/mergetree;fresh25+postmerge25;39successmaps/63entries currenthelper106/Worker19/guard87/proxy39all100line; directchecksPASS; old-helpernativeproof+new-helpernegative/SDKcompositionexplicit"
     },
     "128": {
-      "state": "partial-candidate-start-inspection-active",
+      "state": "partial-candidate-independent-harness-review",
       "accepted_prerequisites": [
         127,
         119,
@@ -822,7 +822,7 @@
       "native_parent_thread": "01a1c741-20a1-7a52-915c-7cb55073521b",
       "native_worker_thread": "01a1c742-3fd0-76c3-8936-853c0be77618",
       "receipt": "../../work/spec117/issue-128.md",
-      "remaining": "AC3/8 partial; AC7 absent. Small actual return passes; finalcombinedfails before competition at newlybounded5s practiceStart. Smaller actualscene/event characterization before further acceptance",
+      "remaining": "AC3/8 partial; AC7 missing. Independent correctedharnessreview before one requiredcombinedacceptance; no productiondelta",
       "worker_commit": "c9413271897062c1ab4759abbd0e633d62ae859c",
       "correction_branch": "worker/spec117-issue128-start",
       "correction_worker": "Fresh actual native juegamuchachon-pixi-engineer spec117_t11_start_max/currentgpt-6.1-sol/effectivemax, rawmetadataindependentlyverified",
@@ -830,11 +830,14 @@
         "backend": "29/29 PASS; changed rankings136/137 and rankinglive100/101",
         "client_clock": "25/25 Node plus3/3 paired-clock PASS",
         "native": "HistoricalwholeFAIL plus one finalcombinedFAIL beforecompetition atBolasStart5sclick; no acceptedwholecombined/nativecoverage; causeunknown. NarrowreturnPASS distinct; no productioncodechanged",
-        "return_probe": "ActualDTOallvalid; persistedChannelJSON1/1PASS10.1s; Node20/20PASS0.909s; narrowactualnative1/1PASS, source/rendererlimitations explicit"
+        "return_probe": "ActualDTOallvalid; persistedChannelJSON1/1PASS10.1s; Node20/20PASS0.909s; narrowactualnative1/1PASS, source/rendererlimitations explicit",
+        "start_inspection": "Actualsource noDB pointerdriver4272ms/handler56ms andnativefocus1841+Enter940/handler36 PASS; native modelMCP3callsPASS, stage/ticker/WebGL395nodes;5Node+1collection/directchecksPASS; fixtureV8/sourceidentitynotacceptancecoverage"
       },
       "return_correction_branch": "worker/spec117-issue128-return",
       "return_correction_commit": "9f67675cd4a79be3c7385debea12e74862b9fdf8",
-      "correction_native_thread": "01a1c78c-7e48-71d0-9667-9f72370c9864"
+      "correction_native_thread": "01a1c78c-7e48-71d0-9667-9f72370c9864",
+      "start_inspection_commit": "bfe92264d3dfb2212046d922e680c1764f4273eb",
+      "harness_reviewer": "Fresh actual native project Pixi engineer/currentmodel/effectivexhigh spec117_t11_acceptance_harness_review"
     }
   },
   "integration_pr": {
