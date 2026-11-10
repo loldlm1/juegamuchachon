@@ -728,6 +728,16 @@
         "native": "Actual1/1 two-account normal return/reconnect→120prize+20net→Rebulúranking; coherent controlled chronology,187/188current sources plus1blankline qualification; captured/current bundle hash mismatch and unavailable captured bytes explicit",
         "limits": "Failed48/49 export excluded, automatic-recovery scheduling cause qualified, sandbox diagnostic identity/session rows verified0; no whole-spec/device/capacity/owner/deploy acceptance"
       }
+    },
+    "126": {
+      "state": "implementation-in-progress",
+      "blocked_by": 125,
+      "accepted_prerequisite": 125,
+      "branch": "worker/spec117-issue126",
+      "started_from": "70f979a1cbac284e4315c55eaeabf271e7d3f250",
+      "receipt": "../../work/spec117/issue-126.md",
+      "worker_runtime": "fresh current-model worker spec117_issue126; dispatched after accepted T08",
+      "scope": "Browser-local exact finite Bolas rules, independent source-derived parity fixtures and focused native timing/loss/freeze feedback; no competitive registration beforeT10"
     }
   },
   "integration_pr": {
