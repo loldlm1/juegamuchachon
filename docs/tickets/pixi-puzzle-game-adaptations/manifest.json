@@ -770,7 +770,7 @@
       }
     },
     "130": {
-      "state": "startup-fix-active-actual-negative-red-established",
+      "state": "startup-correction-candidate-required-independent-review",
       "key": "T12",
       "source_file": "12-project-pixi-engineering-tooling.md",
       "receipt": "../../work/spec117/issue-130.md",
@@ -779,7 +779,7 @@
       "started_from": "bd6b9e232a4d020e730d22d135d3453d0c7935c5",
       "worker_runtime": "fresh builder spec117_issue130, native worker role/current model/xhigh; dedicated custom Pixi role itself not yet claimed active",
       "worker_commit": "dac71c165eace400c0c5af44f6dcc3be99e303bc",
-      "remaining": "FreshECCsoleTDDstartupownership/cancellationfixes,currenthelpercoverage/affectedtinyfixture, independentreview/rootacceptance; T11stillgated",
+      "remaining": "Freshindependentall8ACreviewofcorrectedhelperandexplicitprior-native/changed-helperproofcomposition; integrate/rootacceptthenT11",
       "native_routing_evidence": "Ordinary actualnamedrole/currentgpt-6.1-sol/xhigh; fresh actualnamedrole/current/max plus sixsuccessfulmodelMCPcalls; independentrawmetadata/outputverificationPASS. Firstapprovalrefusalretained, server-scopedreadonlycorrectionresolved.",
       "correction_branch": "worker/spec117-issue130-nativefix",
       "correction_worker": "fresh spec117_issue130_nativefix/current model/xhigh; isolatededbf249; truthfuldescriptor+serverwritespolicy only",
@@ -790,7 +790,9 @@
         "P2: startup polls survive timeout/signal exit; missing cancellation"
       ],
       "startup_fix_branch": "worker/spec117-issue130-startupfix",
-      "startup_fix_worker": "fresh spec117_issue130_startupfix/current model/xhigh; isolatedcandidate+642c559rootmerge; actual10/10newstartupcasesFAILunchangedhelper, fixingownership/cancellation"
+      "startup_fix_worker": "fresh spec117_issue130_startupfix/current model/xhigh; isolatedcandidate+642c559rootmerge; actual10/10newstartupcasesFAILunchangedhelper, fixingownership/cancellation",
+      "startup_fix_commit": "f19e58cdcbec3794d730662341f041cf92544ffb",
+      "startup_fix_validation": "Actual10intendedRED ->22/22postmergeGREEN; browsercurrent103/103lines/hash4b8022510df17b2cea124d9ed06dc4627d41be1141716654ff774550cc99d18f; onefixedhelperrealSDKfixture26.091sPASS/cleanup; no nativeModelrerun"
     }
   },
   "integration_pr": {
