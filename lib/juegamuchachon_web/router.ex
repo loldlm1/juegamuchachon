@@ -116,6 +116,7 @@ defmodule JuegamuchachonWeb.Router do
 
   scope "/", JuegamuchachonWeb do
     pipe_through [:browser, :require_authenticated_user]
+    get "/practica/que-bolas", PracticeController, :bolas
     get "/practica/rebulu", PracticeController, :rebulu
   end
 
