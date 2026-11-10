@@ -809,7 +809,7 @@
       "independent_acceptance": "All8ACPASS/zerofindings; exactcandidate/mergetree;fresh25+postmerge25;39successmaps/63entries currenthelper106/Worker19/guard87/proxy39all100line; directchecksPASS; old-helpernativeproof+new-helpernegative/SDKcompositionexplicit"
     },
     "128": {
-      "state": "partial-candidate-keyboard-combined-acceptance-authorized",
+      "state": "partial-candidate-inspection-consolidation",
       "accepted_prerequisites": [
         127,
         119,
@@ -822,10 +822,10 @@
       "native_parent_thread": "01a1c741-20a1-7a52-915c-7cb55073521b",
       "native_worker_thread": "01a1c742-3fd0-76c3-8936-853c0be77618",
       "receipt": "../../work/spec117/issue-128.md",
-      "remaining": "AC3/8 partial; AC7 absent. ONEfrozen1a keyboardcombined authorizedaftertinyfullpractice/defaultlogin4/4/independentzero-actionable, no execution/resultclaimyet",
+      "remaining": "AC3/8 partial, AC7 absent; one1a caseFAIL2.9min beforeReturnchildbudget. Reviewedequivalentfourstartup/captureconsolidation ONLY beforefurtherfullrun",
       "worker_commit": "c9413271897062c1ab4759abbd0e633d62ae859c",
       "correction_branch": "worker/spec117-issue128-start",
-      "correction_worker": "ContinuingactualnativePixi/currentgpt-6.1-sol/MAX spec117_t11_start_max ownsONEseparatecombinedacceptance, no source/oracle/cap/inputchanges/retries",
+      "correction_worker": "ContinuingactualnativePixi/currentgpt-6.1-sol/MAX spec117_t11_start_max ownsminimaltestfixture/captureconsolidation+focusedcontract/directchecks; no newfullcaseauthorized",
       "reported_validation": {
         "backend": "29/29 PASS; changed rankings136/137 and rankinglive100/101",
         "client_clock": "25/25 Node plus3/3 paired-clock PASS",
@@ -833,7 +833,8 @@
         "return_probe": "ActualDTOallvalid; persistedChannelJSON1/1PASS10.1s; Node20/20PASS0.909s; narrowactualnative1/1PASS, source/rendererlimitations explicit",
         "start_inspection": "Actualsource noDB pointerdriver4272ms/handler56ms andnativefocus1841+Enter940/handler36 PASS; native modelMCP3callsPASS, stage/ticker/WebGL395nodes;5Node+1collection/directchecksPASS; fixtureV8/sourceidentitynotacceptancecoverage",
         "bounds": "ActualharnessRED1/4->GREEN4/4; exacthelper14/14lines1/1func6/6branch; independentreviewbothP2resolved/zero newactionable",
-        "coherent_keyboard": "Actualsource/tiny fullpractice nativeStart-fire-summary-Restart-Exit trustedclick/reset/focus/directpre-navigationresourcecleanup+hrefnavGREEN; actualimportedlogincompat4/4; onecollection/source226+5/private/diffPASS; independentzero-actionable. No nativecoverage/historicalcause/pointerequivalence/Taborder/freshreadclaim."
+        "coherent_keyboard": "Actualsource/tiny fullpractice nativeStart-fire-summary-Restart-Exit trustedclick/reset/focus/directpre-navigationresourcecleanup+hrefnavGREEN; actualimportedlogincompat4/4; onecollection/source226+5/private/diffPASS; independentzero-actionable. No nativecoverage/historicalcause/pointerequivalence/Taborder/freshreadclaim.",
+        "keyboard_combined": "One1aFAIL2.9min; bothpractice/isolation+2playeradmitReady/shot/Exitpassed; no Return/result/rank.71states/1connection/latestplaying35057ms/164balls/queue3/0pageerrors.4nonemptyentries+2emptyexcluded/18currentbindings/2260mismatch, zero acceptancecov/fetchedJS/CSS; exactchildcostunknown."
       },
       "return_correction_branch": "worker/spec117-issue128-return",
       "return_correction_commit": "9f67675cd4a79be3c7385debea12e74862b9fdf8",
@@ -842,7 +843,8 @@
       "harness_reviewer": "Fresh actual native project Pixi engineer/currentmodel/effectivexhigh spec117_t11_acceptance_harness_review",
       "bounds_commit": "9c3f6549898a2cfeb61a6a7563caf589afbd6803",
       "combined_attempt_commit": "9d1927b460e7828c32d4a3180730e14c1f9b58a8",
-      "keyboard_commit": "1a95f0db892b09f0d81beb4234d12f84caebeb0d"
+      "keyboard_commit": "1a95f0db892b09f0d81beb4234d12f84caebeb0d",
+      "keyboard_combined_failure_commit": "21f31124d14bcbaa4e47226975bbc329a74ce24c"
     }
   },
   "integration_pr": {
