@@ -1,6 +1,6 @@
 # T10 / #127 — authoritative ¡Qué Bolas!
 
-Locally verified candidate for all ten [T10 criteria](../../tickets/pixi-puzzle-game-adaptations/10-que-bolas-authoritative-match.md), after accepted T09. Root owns independent integration/acceptance, the shared record, manifest and GitHub. Original whole-spec review baseline remains `fd99041df35790d87107f0240b1e9cd1f1a6a899`; this isolated task began at accepted `64f45f88a90947d4d6b78f8afbbf031e6c1d5040` and merged current integration `bd6b9e232a4d020e730d22d135d3453d0c7935c5`, including its root-owned T12 tooling selection. T10 scope is unchanged. No main merge, release, issue closure, deployment or hosted preview is included.
+Locally verified candidate for all ten [T10 criteria](../../tickets/pixi-puzzle-game-adaptations/10-que-bolas-authoritative-match.md), after accepted T09. Root owns independent integration/acceptance, the shared record, manifest and GitHub. Original whole-spec review baseline remains `fd99041df35790d87107f0240b1e9cd1f1a6a899`; this isolated task began at accepted `64f45f88a90947d4d6b78f8afbbf031e6c1d5040` and merged current integration `90d10675e25d89d093a10c891ffc95021873c6a4`, including its root-owned T12 tooling dispatch. T10 scope is unchanged. No main merge, release, issue closure, deployment or hosted preview is included.
 
 ## Implemented boundaries
 
