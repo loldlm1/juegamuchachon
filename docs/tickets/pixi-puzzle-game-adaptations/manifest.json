@@ -761,11 +761,14 @@
       "scope": "Actual authoritative Bolas adapter/rules/private streams/profile, connected-only admission, safe own+terminal projections, competitive client, once-only result/settlement/refund; T11 later broader live/rejoin/rankings/combined handoff"
     },
     "130": {
-      "state": "ready-for-implementation",
+      "state": "implementation-in-progress",
       "key": "T12",
       "source_file": "12-project-pixi-engineering-tooling.md",
       "receipt": "../../work/spec117/issue-130.md",
-      "scope": "Owner-approved persistent project Pixi engineering/tooling amendment; no implementation or activation claim yet"
+      "scope": "Owner-approved persistent project Pixi engineering/tooling amendment; no implementation or activation claim yet",
+      "branch": "worker/spec117-issue130",
+      "started_from": "bd6b9e232a4d020e730d22d135d3453d0c7935c5",
+      "worker_runtime": "fresh builder spec117_issue130, native worker role/current model/xhigh; dedicated custom Pixi role itself not yet claimed active"
     }
   },
   "integration_pr": {
