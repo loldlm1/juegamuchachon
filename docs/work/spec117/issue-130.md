@@ -47,3 +47,20 @@ Private logs/schema/discovery/audit/native V8 evidence are under `/home/loldlm/.
 4. Independent forward-test/review of the skill, role/routing, boundary guards and all eight criteria; owner acceptance remains a later separate fact.
 
 Root owns the shared record/PR/GitHub update. Any missing native proof blocks T12 acceptance and T11's T12 prerequisite; a clean candidate/static PASS is not completion. No deployment/hosted preview, main merge or release is authorized or performed.
+
+## Candidate integration/verification boundary
+
+Implementation commit `ec13658`; merged actual integration **`fb2be78c7e050a60896fd277c2fc53edc1aa2585`** without conflicts as **`3a5f3bc`**, preserving T10's integrated game work and root's record/manifest. The ticket diff against that integration is exactly the13 scoped files above. The existing art-director SHA256 remains `8c17df03d9a081ac5eabe4265987166a2c0a6798cd72484f995364101055cb1d`; package manifests/locks and existing launchers are unchanged by T12.
+
+Postmerge affected guard10/10, native strict-config check, skill validator, TOML/YAML/local links, JS syntax, scoped diff and secret/boundary review PASS. External locked MCP build/typecheck is the applicable build; there is no separate JS linter in this repository. Whole application/backend/browser campaigns are inapplicable to this tooling-only diff and were not run. Native startup/debug/model commands were read-only configuration/discovery operations; no model work, trust/auth/hook edits or nested agent launch occurred. No CDP9418 listener, owned browser/profile/lease/lock or fixture HTTP process remains. Private state/cache mode checks pass0700 and evidence logs0600. The known unchanged upstream audit advisories and required native runtime/independent-review gates remain explicit.
+
+| Ticket criterion | Candidate evidence / remaining gate |
+| --- | --- |
+|1 Native role/current model/xhigh/max | Native discovery and actual advertised controls PASS; real routed named-role/current-model/effective-effort launches PENDING. |
+|2 Implicit concise Pixi skill/canonical links | Skill validator, native enabled repository discovery, official/local links PASS; independent forward-test PENDING. |
+|3 Automatic routing/creative/ECC/boundaries | Project/skill/native role routing configured; art role unchanged and boundaries reviewed; actual automatic routed turn PENDING. |
+|4 Native project MCP/reproducible pin | Automatic config discovery, exact source/lock/build pins and explicit retained advisory limits PASS. |
+|5 Owned loopback/lifetime/cleanup | Guard unit and real tiny fixture/refusal/cleanup PASS; Linux-only and same-user race limitations retained. |
+|6 Real native role/routing/escalation/MCP use | Selectability and MCP SDK configured-command use PASS; actual routed native role/effort/model-tool proof PENDING. |
+|7 Proportional validation/TDD/no expansion | Actual guard RED/GREEN,10 tests, one tiny fixture with affected reruns, source-bound coverage/direct validation PASS; independent review PENDING. |
+|8 Exact receipt/same-PR/handoff/no deployment | This receipt and operator guide identify files, versions, observed facts and remaining native gate; root owns shared record/PR publication. Owner acceptance remains separate. |
