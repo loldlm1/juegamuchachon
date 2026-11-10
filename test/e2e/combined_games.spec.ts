@@ -1,16 +1,16 @@
-import {execFileSync} from 'node:child_process'
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {createHash} from 'node:crypto'
+import {performance} from 'node:perf_hooks'
 import {test,expect} from './support/private'
 import {passwordLogin} from './support/player'
+import {runCombinedFixture} from './support/combined_fixture.mjs'
 
 test.skip(process.env.E2E_BOLAS!=='1'||process.env.E2E_BOLAS_DOMAIN_CLOCK!=='1'||process.env.E2E_DATABASE!=='juegamuchachon_e2e_spec117_i128','Requires the owned paired-clock T11 combined harness.')
-const fixture=(code:string,marker='BOLAS_RECOVERY')=>{
- const output=execFileSync('bin/e2e-mix',['run','-r','test/support/fixtures/accounts_fixtures.ex','-r','test/e2e/support/bolas_fixture.exs','-e',code],{encoding:'utf8',stdio:['ignore','pipe','pipe']})
- const match=output.match(new RegExp(`${marker}:(\\{[^\\n]+\\})`));if(!match)throw Error('Missing private fixture receipt')
- return JSON.parse(match[1])
-}
+// Start conservatively before test-scoped setup, rather than granting each
+// synchronous fixture a fresh whole-case budget after earlier work has elapsed.
+let fixtureDeadline=0
+test.beforeAll(()=>{fixtureDeadline=performance.now()+180000})
 const sha=(bytes:Buffer|string)=>createHash('sha256').update(bytes).digest('hex')
 
 test('both actual Pixi practices isolate restart/exit, then Bolas returns to its saved result and independent ranking',async({page,browser,baseURL})=>{
@@ -22,6 +22,13 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
  const errors:string[]=[],states:any[]=[],artifacts:any[]=[],practiceTraffic:string[]=[],lifecycle:any[]=[],archives:any[]=[],phases:any[]=[]
  let practicing=false,phase='setup',connection=0
  const mark=(value:string)=>{phase=value;phases.push({phase,at:Date.now()});writeFileSync(join(directory,'phases.json'),JSON.stringify(phases),{mode:0o600})}
+ const fixture=(name:string,code:string,marker='BOLAS_RECOVERY')=>{
+  const phase=`fixture:${name}`;mark(phase)
+  // Leave room for the existing 3s diagnostic and 3s secondary-context close.
+  const output=runCombinedFixture('bin/e2e-mix',['run','-r','test/support/fixtures/accounts_fixtures.ex','-r','test/e2e/support/bolas_fixture.exs','-e',code],{phase,deadline:fixtureDeadline-7000})
+  const match=output.match(new RegExp(`${marker}:(\\{[^\\n]+\\})`));if(!match)throw Error(`Missing private fixture receipt: ${phase}`)
+  return JSON.parse(match[1])
+ }
  const bounded=async<T>(name:string,promise:Promise<T>,ms=10000)=>{
   mark(name);let timer:ReturnType<typeof setTimeout>|undefined
   try{return await Promise.race([promise,new Promise<never>((_,reject)=>{timer=setTimeout(()=>reject(Error(`Bounded operation timed out: ${name}`)),ms)})])}
@@ -42,8 +49,8 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
    route.send(message)
   })
  })
- const seed=fixture('Juegamuchachon.BolasBrowserFixture.seed()','BOLAS_NATIVE')
- const account=()=>fixture(`IO.puts("BOLAS_ACCOUNT:" <> Jason.encode!(Juegamuchachon.BolasBrowserFixture.account_proof("${seed.users[0]}")))`,'BOLAS_ACCOUNT')
+ const seed=fixture('seed','Juegamuchachon.BolasBrowserFixture.seed()','BOLAS_NATIVE')
+ const account=(name:string)=>fixture(`account:${name}`,`IO.puts("BOLAS_ACCOUNT:" <> Jason.encode!(Juegamuchachon.BolasBrowserFixture.account_proof("${seed.users[0]}")))`,'BOLAS_ACCOUNT')
  const archive=async(name:string)=>{
   // Stop the collector before Exit destroys/navigates away from this actual scene.
   const entries=(await bounded(`coverage-stop:${name}`,page.coverage.stopJSCoverage())).filter(e=>new URL(e.url).pathname==='/assets/js/app.js')
@@ -85,7 +92,7 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
   expect(absentOrDisposed).toBe(true)
   lifecycle.push({id,destinationCanvases:0,previousAppAbsentOrDisposed:true})
  }
- await passwordLogin(page,seed.users[0]);const before=account()
+ await passwordLogin(page,seed.users[0]);const before=account('before-practice')
  for(const [key,prefix] of [['rebulu','rebulu'],['que-bolas','bolas']]){
   practicing=true
   await page.coverage.startJSCoverage({resetOnNavigation:false})
@@ -109,19 +116,22 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
   await exit(`#${prefix}-exit`);await expect(page).toHaveURL(/\/$/);await expect(page.locator('canvas')).toHaveCount(0)
   practicing=false
  }
- expect(practiceTraffic).toEqual([]);expect(account()).toEqual(before)
+ expect(practiceTraffic).toEqual([]);expect(account('after-practice')).toEqual(before)
  const otherContext=await browser.newContext({baseURL,locale:'es-VE',reducedMotion:'reduce'}),other=await otherContext.newPage()
+ other.setDefaultTimeout(5000);other.setDefaultNavigationTimeout(10000)
  try{
   for(const [index,actor] of [page,other].entries()){
-   if(index)await passwordLogin(actor,seed.users[index])
+   if(index){mark('secondary:login');await passwordLogin(actor,seed.users[index])}
+   mark(`${index?'secondary':'primary'}:room`)
    await actor.goto(`/salas/${seed.room}`);await expect(actor.locator('[data-phx-main]')).toHaveClass(/phx-connected/)
+   mark(`${index?'secondary':'primary'}:reserve`)
    await actor.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();await expect(actor.locator('#room-ready')).toBeEnabled()
   }
-  for(const actor of [page,other])await actor.locator('#room-ready').click()
+  for(const [index,actor] of [page,other].entries()){mark(`${index?'secondary':'primary'}:ready`);await actor.locator('#room-ready').click()}
   await expect(page.locator('#match-started')).toBeVisible()
   const href=await page.locator('#open-game').getAttribute('href');if(!href)throw Error('Missing actual match link')
-  const match=href.split('/').at(-1)!,proof=()=>fixture(`Juegamuchachon.BolasBrowserFixture.recovery_proof("${match}", "${seed.users[0]}")`)
-  const frozen=proof();expect(frozen.entries).toBe(2);expect(frozen.runtime_started_at).toBeTruthy()
+  const match=href.split('/').at(-1)!,proof=(name:string)=>fixture(`proof:${name}`,`Juegamuchachon.BolasBrowserFixture.recovery_proof("${match}", "${seed.users[0]}")`)
+  const frozen=proof('frozen');expect(frozen.entries).toBe(2);expect(frozen.runtime_started_at).toBeTruthy()
   await page.coverage.startJSCoverage({resetOnNavigation:false});await page.goto(href)
   const root=page.locator('#authoritative-game'),host=page.locator('#bolas-board')
   await expect(root).toHaveAttribute('data-status','running');await expect(host.locator('canvas')).toHaveCount(1)
@@ -132,7 +142,7 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
   const played=states.find(s=>s.lastAction!==null);expect(played.lastAction.path.length).toBeGreaterThan(1)
   expect(await page.locator('#bolas-restart').count()).toBe(0)
   await archive('bolas-playing');await exit('#bolas-exit');await expect(page.locator('#open-game')).toHaveAttribute('href',href)
-  expect(proof()).toEqual(frozen)
+  expect(proof('before-return')).toEqual(frozen)
   writeFileSync(`/tmp/${process.env.E2E_DATABASE}_bolas_clock`,'30000',{mode:0o600})
   const beforeReturn=states.length,priorConnection=connection
   await page.coverage.startJSCoverage({resetOnNavigation:false});mark('return:before-open');await page.locator('#open-game').click({timeout:5000});mark('return:after-open')
@@ -140,7 +150,7 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
   await expect(host.locator('canvas')).toHaveCount(1);await expect(page.locator('#rebulu-standings-body tr')).toHaveCount(2)
   await expect.poll(()=>states.slice(beforeReturn).some(s=>s.connection>priorConnection&&s.elapsed_ms>=30000)).toBe(true)
   const returned=states.slice(beforeReturn).find(s=>s.connection>priorConnection&&s.elapsed_ms>=30000);expect(returned.score).toBe(played.score);expect(returned.queue).toEqual(played.queue)
-  await expect(page.locator('#bolas-score')).toHaveText(String(returned.score));expect(proof()).toEqual(frozen)
+  await expect(page.locator('#bolas-score')).toHaveText(String(returned.score));expect(proof('returned')).toEqual(frozen)
   const native=await bounded('return:board-projection',page.evaluate(()=>{
    const app=(window as any).__combinedApps.at(-1),root=document.querySelector<HTMLElement>('#authoritative-game')!,field=app.stage.getChildByLabel('bolas-field',true)
    return {rendererType:app.renderer.type,browser:navigator.userAgent,elapsed:Number(root.dataset.elapsed),revision:Number(root.dataset.revision),freezeText:document.querySelector('#bolas-freeze')?.textContent,balls:field.children.map((b:any)=>({label:b.label,x:b.x,y:b.y})),overflow:document.documentElement.scrollWidth>innerWidth,canvasCount:document.querySelectorAll('#bolas-board canvas').length,buttons:Array.from(document.querySelectorAll('.bolas-aim-controls button')).map(e=>e.getBoundingClientRect().height)}
@@ -159,10 +169,10 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
   await page.locator('#ranking-historical').click();await page.locator('#ranking-daily').click();await page.locator('#ranking-refresh').click();await expect(page.locator('#ranking-own')).toBeVisible()
   await page.locator('#ranking-game-rebulu').click();await expect(page.locator('#ranking-counts')).toContainText('0 de 0');await expect(page.locator('#ranking-own-empty')).toBeVisible()
   mark('settlement:final-proof')
-  const settled=proof();expect(settled.net_minor).toBe(expectedNet);expect(settled.prize_minor).toBe(expectedPrize);expect(settled.settlement_operations).toBe(1);expect(settled.frozen_sha256).toBe(frozen.frozen_sha256)
+  const settled=proof('settled');expect(settled.net_minor).toBe(expectedNet);expect(settled.prize_minor).toBe(expectedPrize);expect(settled.settlement_operations).toBe(1);expect(settled.frozen_sha256).toBe(frozen.frozen_sha256)
   expect(errors).toEqual([])
   await flushArchives()
-  const sourceFiles=['assets/js/app.js','assets/js/bolas/competitive.ts','assets/js/bolas/scene.ts','assets/js/bolas/practice.ts','assets/js/rebulu/scene.ts','assets/js/rebulu/practice.ts','assets/css/bolas.css','lib/juegamuchachon/rankings.ex','lib/juegamuchachon_web/live/ranking_live.ex','test/e2e/support/bolas_harness.ex','test/e2e/combined_games.spec.ts']
+  const sourceFiles=['assets/js/app.js','assets/js/bolas/competitive.ts','assets/js/bolas/scene.ts','assets/js/bolas/practice.ts','assets/js/rebulu/scene.ts','assets/js/rebulu/practice.ts','assets/css/bolas.css','lib/juegamuchachon/rankings.ex','lib/juegamuchachon_web/live/ranking_live.ex','test/e2e/support/bolas_harness.ex','test/e2e/support/combined_fixture.mjs','test/e2e/combined_games.spec.ts']
   writeFileSync(join(directory,'runtime.json'),JSON.stringify({browser:browser.version(),native,practiceGames:2,practiceTraffic:0,practiceAccountUnchanged:true,lifecycle,actualShots:1,actualParticipants:2,returnedElapsedMs:returned.elapsed_ms,returnedScore:returned.score,frozen,settled,artifacts,sourceHashes:Object.fromEntries(sourceFiles.map(path=>[path,sha(readFileSync(path))])),ordinaryBrowserTime:true,pairedControlledServerClock:true},null,2),{mode:0o600})
  }finally{
   const latest=states.at(-1)
