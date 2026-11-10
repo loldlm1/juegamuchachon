@@ -770,7 +770,7 @@
       }
     },
     "130": {
-      "state": "transport-candidate-required-independent-review",
+      "state": "integrated-local-scope-accepted",
       "key": "T12",
       "source_file": "12-project-pixi-engineering-tooling.md",
       "receipt": "../../work/spec117/issue-130.md",
@@ -778,13 +778,13 @@
       "branch": "worker/spec117-issue130",
       "started_from": "bd6b9e232a4d020e730d22d135d3453d0c7935c5",
       "worker_runtime": "fresh builder spec117_issue130, native worker role/current model/xhigh; dedicated custom Pixi role itself not yet claimed active",
-      "worker_commit": "dac71c165eace400c0c5af44f6dcc3be99e303bc",
-      "remaining": "Freshindependentall8ACreview/currentWorker-transportboundary/source-qualifiednativeproofcomposition; integrate/rootacceptthenT11",
+      "worker_commit": "071506d57a74c6f9620db93aa33a021eb53ed52b",
+      "remaining": "Owneracceptance/whole-specQAremain; T12prerequisiteisnowacceptedforT11",
       "native_routing_evidence": "Ordinary actualnamedrole/currentgpt-6.1-sol/xhigh; fresh actualnamedrole/current/max plus sixsuccessfulmodelMCPcalls; independentrawmetadata/outputverificationPASS. Firstapprovalrefusalretained, server-scopedreadonlycorrectionresolved.",
       "correction_branch": "worker/spec117-issue130-nativefix",
       "correction_worker": "fresh spec117_issue130_nativefix/current model/xhigh; isolatededbf249; truthfuldescriptor+serverwritespolicy only",
-      "integration_review": "../../work/spec117/issue-130-integration-review.md",
-      "review_commit": "425445b5da1f59a0862f50f08b37ba7c006ce321",
+      "integration_review": "../../work/spec117/issue-130-transport-integration-review.md",
+      "review_commit": "64c334921d8b303d66d78bb26cae045a5b523a18",
       "startup_findings": [
         "P1: Page enable/hook/navigation before actual listener ownership",
         "P2: startup polls survive timeout/signal exit; missing cancellation"
@@ -799,7 +799,23 @@
       "transport_fix_worker": "fresh spec117_issue130_transportfix/currentmodel/xhigh; actualownedbaselineexit0/handovernatural-exitassertionFAIL6.524s beforeproductionedit",
       "transport_strategy": "PinnedCRI0.34publicAPIhasnopreconnectcancel; selectedminimalownedNodeWorker/publicterminate cancellationboundary, guardedfixedcommands/no newdependency/rawtransportframework",
       "transport_fix_commit": "d67bdc44145bb41d0bedead463dcd4a68bf8599a",
-      "transport_validation": "FaithfulproductionRED ->final25/25GREEN33.795s; oneSDK1/1PASS21.110s/no correction; currenthelper106/worker19/guard87/proxy39all100line ONLY39finalsuccess+SDKmaps; foreignFIN/alivePID/zeroPagecommands/naturalexit"
+      "transport_validation": "FaithfulproductionRED ->final25/25GREEN33.795s; oneSDK1/1PASS21.110s/no correction; currenthelper106/worker19/guard87/proxy39all100line ONLY39finalsuccess+SDKmaps; foreignFIN/alivePID/zeroPagecommands/naturalexit",
+      "tested_source_commit": "d67bdc44145bb41d0bedead463dcd4a68bf8599a",
+      "merge_commit": "fa4defa4c96877d54e987238b0c4a32c5eb94044",
+      "rejected_reviews_retained": [
+        "425445b5da1f59a0862f50f08b37ba7c006ce321",
+        "7c84916f4a7b0139207292d611d5c3ad390a6734"
+      ],
+      "independent_acceptance": "All8ACPASS/zerofindings; exactcandidate/mergetree;fresh25+postmerge25;39successmaps/63entries currenthelper106/Worker19/guard87/proxy39all100line; directchecksPASS; old-helpernativeproof+new-helpernegative/SDKcompositionexplicit"
+    },
+    "128": {
+      "state": "ready-accepted-prerequisites",
+      "accepted_prerequisites": [
+        127,
+        119,
+        130
+      ],
+      "scope": "RemainingBolasscopedrankingadmission/selector, actualbroaderlive-return-recovery-ranking/coexistence/combinedjourney/handoff; freshactualnativePixiengineerdispatchnext"
     }
   },
   "integration_pr": {
