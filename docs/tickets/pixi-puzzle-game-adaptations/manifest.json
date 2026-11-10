@@ -809,7 +809,7 @@
       "independent_acceptance": "All8ACPASS/zerofindings; exactcandidate/mergetree;fresh25+postmerge25;39successmaps/63entries currenthelper106/Worker19/guard87/proxy39all100line; directchecksPASS; old-helpernativeproof+new-helpernegative/SDKcompositionexplicit"
     },
     "128": {
-      "state": "partial-candidate-coherent-keyboard-characterization",
+      "state": "partial-candidate-keyboard-combined-acceptance-authorized",
       "accepted_prerequisites": [
         127,
         119,
@@ -822,17 +822,18 @@
       "native_parent_thread": "01a1c741-20a1-7a52-915c-7cb55073521b",
       "native_worker_thread": "01a1c742-3fd0-76c3-8936-853c0be77618",
       "receipt": "../../work/spec117/issue-128.md",
-      "remaining": "AC3/8 partial; AC7 absent. One9c combinedFAILED atRestartbeforecompetition; consistentnativekeyboardpath/tinyactualpracticeflow beforefurtheracceptancedecision",
+      "remaining": "AC3/8 partial; AC7 absent. ONEfrozen1a keyboardcombined authorizedaftertinyfullpractice/defaultlogin4/4/independentzero-actionable, no execution/resultclaimyet",
       "worker_commit": "c9413271897062c1ab4759abbd0e633d62ae859c",
       "correction_branch": "worker/spec117-issue128-start",
-      "correction_worker": "Continuing actualnative projectPixiengineer/currentgpt-6.1-sol/effectivemax; coherentkeyboardharness andONEtinyactualnoDBflow only, NO furtherfullrunyet",
+      "correction_worker": "ContinuingactualnativePixi/currentgpt-6.1-sol/MAX spec117_t11_start_max ownsONEseparatecombinedacceptance, no source/oracle/cap/inputchanges/retries",
       "reported_validation": {
         "backend": "29/29 PASS; changed rankings136/137 and rankinglive100/101",
         "client_clock": "25/25 Node plus3/3 paired-clock PASS",
         "native": "One frozen9c selectedcaseFAIL1.2min atBolasRestartpointerclick5s beforecompetition; nativekeyboardStart/initialplaypassed. OnevalidRebuluV8map+emptyexcluded/18sources/226frozenidentity, no fetchedJS/CSSbinding/newnativeacceptancecoverage. Historicalcauseunknown.",
         "return_probe": "ActualDTOallvalid; persistedChannelJSON1/1PASS10.1s; Node20/20PASS0.909s; narrowactualnative1/1PASS, source/rendererlimitations explicit",
         "start_inspection": "Actualsource noDB pointerdriver4272ms/handler56ms andnativefocus1841+Enter940/handler36 PASS; native modelMCP3callsPASS, stage/ticker/WebGL395nodes;5Node+1collection/directchecksPASS; fixtureV8/sourceidentitynotacceptancecoverage",
-        "bounds": "ActualharnessRED1/4->GREEN4/4; exacthelper14/14lines1/1func6/6branch; independentreviewbothP2resolved/zero newactionable"
+        "bounds": "ActualharnessRED1/4->GREEN4/4; exacthelper14/14lines1/1func6/6branch; independentreviewbothP2resolved/zero newactionable",
+        "coherent_keyboard": "Actualsource/tiny fullpractice nativeStart-fire-summary-Restart-Exit trustedclick/reset/focus/directpre-navigationresourcecleanup+hrefnavGREEN; actualimportedlogincompat4/4; onecollection/source226+5/private/diffPASS; independentzero-actionable. No nativecoverage/historicalcause/pointerequivalence/Taborder/freshreadclaim."
       },
       "return_correction_branch": "worker/spec117-issue128-return",
       "return_correction_commit": "9f67675cd4a79be3c7385debea12e74862b9fdf8",
@@ -840,7 +841,8 @@
       "start_inspection_commit": "bfe92264d3dfb2212046d922e680c1764f4273eb",
       "harness_reviewer": "Fresh actual native project Pixi engineer/currentmodel/effectivexhigh spec117_t11_acceptance_harness_review",
       "bounds_commit": "9c3f6549898a2cfeb61a6a7563caf589afbd6803",
-      "combined_attempt_commit": "9d1927b460e7828c32d4a3180730e14c1f9b58a8"
+      "combined_attempt_commit": "9d1927b460e7828c32d4a3180730e14c1f9b58a8",
+      "keyboard_commit": "1a95f0db892b09f0d81beb4234d12f84caebeb0d"
     }
   },
   "integration_pr": {
