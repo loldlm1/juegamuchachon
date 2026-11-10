@@ -40,6 +40,10 @@ The unchanged lock currently reports **10 audit advisories: 1 critical, 6 high, 
 
 The configured MCP starts a small read-only stdio proxy, **no browser**. It advertises seven inspection tools and refuses calls until an explicit private lease exists. It never exposes upstream `eval`, input, scene mutation, screenshot or ticker-control tools. Existing global tools retain their native settings. MCP startup needs the reviewed cache; after first setup, use the client's ordinary MCP restart/reload or a fresh session if startup previously failed.
 
+After filtering to those exact seven tools, the proxy advertises `readOnlyHint: true`, `destructiveHint: false` and `openWorldHint: false`, preserving their input schemas and descriptions. It makes no `idempotentHint` guarantee for changing scene/ticker snapshots. These annotations describe the guarded observation surface; they are metadata, not security enforcement. The allowlist, per-call ownership/lease/target checks, serialization and deadlines enforce the boundary.
+
+This server alone selects `default_tools_approval_mode = "writes"`. The [official MCP documentation](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) states that `writes` prompts for tools not marked read-only; the [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference) and [official schema](https://learn.chatgpt.com/docs/config-schema.json) support this server-scoped setting. The explicit seven-tool allowlist remains in place. This changes no global approval policy or native trust/reviewer setting. A fresh native session must still demonstrate actual scene use; complete any ordinary trust/reload review it presents. Do not substitute blanket `approve` or edit trust to resolve a refusal. Omitted/`auto` behavior is not inferred from this explicit policy.
+
 Choose an already owned local practice application (no paid match), or the isolated tooling fixture. Start the browser helper from this checkout only when a scene question needs inspection:
 
 ```sh
@@ -61,8 +65,10 @@ Stop after **ten minutes or one setup correction**, preserving the existing proj
 Directly validate native schema/discovery, the skill validator and links. Executable guards use the existing Node native test runner:
 
 ```sh
-node --test --experimental-test-coverage --test-coverage-include=scripts/pixi-tooling/guard.mjs scripts/pixi-tooling/guard.test.mjs
+node --test --experimental-test-coverage --test-coverage-include=scripts/pixi-tooling/guard.mjs --test-coverage-include=scripts/pixi-tooling/mcp.mjs scripts/pixi-tooling/guard.test.mjs scripts/pixi-tooling/mcp.test.mjs
 ```
+
+The descriptor check uses the actual MCP `listTools` response without a browser: exactly seven truthful read-only descriptors, unchanged upstream schemas/descriptions, forbidden mutation rejection and no-lease refusal. An MCP SDK result establishes this contract, not native model/tool consumption.
 
 The single tiny real-Pixi fixture verifies lazy refusal, read-only exposure, useful labelled-node bounds and cleanup. It needs the reviewed external cache, an already installed Chromium and the project's existing Pixi bundle. It runs no gameplay, PostgreSQL or performance campaign. Serialize its browser with the specification's `verification.lock`:
 

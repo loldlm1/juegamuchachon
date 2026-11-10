@@ -6,4 +6,5 @@ args = ["-c", 'exec node "$(git rev-parse --show-toplevel)/scripts/pixi-tooling/
 enabled = true
 startup_timeout_sec = 15
 tool_timeout_sec = 10
+default_tools_approval_mode = "writes"
 enabled_tools = ["check_connection", "get_app_info", "get_ticker", "count_nodes", "get_scene_tree", "get_node", "find_nodes"]

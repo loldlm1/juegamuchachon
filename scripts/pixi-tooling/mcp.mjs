@@ -17,7 +17,8 @@ export async function serve() {
   try{return await bounded((async()=>{await client.connect(transport);return action(client);})());}
   finally{await client.close();active=null;}
  }
- const tools=(await upstream(c=>c.listTools())).tools.filter(t=>READ_TOOLS.includes(t.name));
+ const tools=(await upstream(c=>c.listTools())).tools.filter(t=>READ_TOOLS.includes(t.name))
+  .map(t=>({...t,annotations:{...t.annotations,readOnlyHint:true,destructiveHint:false,openWorldHint:false}}));
  const server=new Server({name:'juegamuchachon-pixi',version:'1.0.0'},{capabilities:{tools:{}}});
  server.setRequestHandler(types.ListToolsRequestSchema,async()=>({tools}));
  let busy=false;
