@@ -19,14 +19,17 @@ defmodule Juegamuchachon.Rooms.GameSettings do
     timestamps(type: :utc_datetime)
   end
 
-  def keys, do: ["internal-integration", "snake-primitive"]
+  def keys, do: ["internal-integration", "snake-primitive", "rebulu"]
   def supported?(key), do: key in keys()
   def title("internal-integration"), do: "Ejemplo de staging"
   def title("snake-primitive"), do: "Culebreo · En proyecto"
+  def title("rebulu"), do: "Rebulú"
   def rules("internal-integration"), do: Juegamuchachon.Games.InternalFixture.supported_rules()
   def rules("snake-primitive"), do: ["snake-configured-feedback-rules-v1"]
+  def rules("rebulu"), do: ["rebulu-source-batches-fifo-v1"]
   def fee_version("internal-integration"), do: "fixture-fee-v1"
   def fee_version("snake-primitive"), do: "snake-adaptive-fee-v1"
+  def fee_version("rebulu"), do: "rebulu-adaptive-fee-v1"
 
   # Read fallbacks never initialize configuration while rendering discovery/history.
   def get(key, gate \\ nil) do
@@ -65,6 +68,16 @@ defmodule Juegamuchachon.Rooms.GameSettings do
       duration_seconds: 300
     }
 
+  defp defaults("rebulu", _gate),
+    do: %__MODULE__{
+      game_key: "rebulu",
+      max_players: 6,
+      entry_minor: 10_000,
+      fee_version: "rebulu-adaptive-fee-v1",
+      rules_version: "rebulu-source-batches-fifo-v1",
+      duration_seconds: 180
+    }
+
   def fixture_duration("fixture-rules-short-v1"), do: 10
   def fixture_duration(_), do: 90
 
@@ -93,8 +106,35 @@ defmodule Juegamuchachon.Rooms.GameSettings do
   defp duration(cs, "internal-integration"),
     do: put_change(cs, :duration_seconds, fixture_duration(get_field(cs, :rules_version)))
 
+  defp duration(cs, "rebulu"),
+    do:
+      cs
+      |> validate_inclusion(:duration_seconds, [180])
+      |> validate_number(:max_players, less_than_or_equal_to: 6)
+
   defp feasible(%{valid?: false} = cs, _), do: cs
   defp feasible(cs, "internal-integration"), do: cs
+
+  defp feasible(cs, "rebulu") do
+    case Juegamuchachon.Games.RebuluProfile.quote(
+           Map.take(apply_changes(cs), [
+             :entry_minor,
+             :fee_basis_points,
+             :max_players,
+             :duration_seconds
+           ])
+         ) do
+      {:ok, _} ->
+        cs
+
+      _ ->
+        add_error(
+          cs,
+          :fee_basis_points,
+          "no permite los premios positivos guardados para planteles de 2 a 6"
+        )
+    end
+  end
 
   defp feasible(cs, "snake-primitive") do
     attrs =

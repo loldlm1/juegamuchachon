@@ -23,12 +23,12 @@ defmodule Juegamuchachon.Catalog do
     end
   end
 
-  # Development practice identity only; no competitive adapter/profile is published.
+  # Independent release; executable competition is separately capability/mode gated.
   def rebulu,
     do: %Game{
       slug: "rebulu",
       title: "Rebulú",
-      category: "Práctica en desarrollo 0.1.0",
+      category: "Piezas y cascadas · 0.1.0",
       game_release: "0.1.0"
     }
 
@@ -67,8 +67,6 @@ defmodule Juegamuchachon.Catalog do
 
   def available?(%Game{id: nil, slug: "rebulu"}, :practice),
     do: (Repo.get(Settings, 1) || %Settings{}).practice_enabled
-
-  def available?(%Game{id: nil, slug: "rebulu"}, :competition), do: false
 
   def available?(game, mode) when mode in [:competition, :practice] do
     with {:ok, key} <- Integration.catalog_key(game), true <- Integration.enabled?(key) do

@@ -156,7 +156,8 @@ defmodule JuegamuchachonWeb.RoomsLive do
 
             nil ->
               Juegamuchachon.Games.SnakePreview.enabled?() and
-                not Juegamuchachon.Games.InternalFixture.enabled?()
+                not Juegamuchachon.Games.InternalFixture.enabled?() and
+                not Juegamuchachon.Games.Rebulu.enabled?()
 
             _ ->
               false
@@ -285,14 +286,21 @@ defmodule JuegamuchachonWeb.RoomsLive do
   def render(assigns) do
     release =
       case assigns[:room] do
-        %{game_key: "snake-primitive", game_release: value} ->
+        %{game_key: key, game_release: value} when key in ["snake-primitive", "rebulu"] ->
           value
 
         _ ->
           nil
       end
 
-    assigns = assign(assigns, :display_release, release)
+    assigns =
+      assigns
+      |> assign(:display_release, release)
+      |> assign(
+        :rebulu_view,
+        match?(%{game_key: "rebulu"}, assigns[:room]) or
+          (is_nil(assigns[:room]) and Juegamuchachon.Games.Rebulu.enabled?())
+      )
 
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
@@ -308,14 +316,19 @@ defmodule JuegamuchachonWeb.RoomsLive do
         <h1 class="text-3xl font-bold">
           {if @snake_preview_view,
             do: "Culebreo · En proyecto",
-            else: "Salas del ejemplo de staging"}
+            else: if(@rebulu_view, do: "Salas de Rebulú", else: "Salas del ejemplo de staging")}
         </h1>
         <p>
           {if @snake_preview_view,
             do:
               "Culebreo no está disponible. Las condiciones y los resultados anteriores se conservan.",
             else:
-              "Juego temporal para probar partidas con otros jugadores. Elige una sala y revisa sus condiciones antes de entrar."}
+              if(@rebulu_view,
+                do:
+                  "Rebulú: partidas de tres minutos con tableros privados. Revisa las condiciones antes de reservar tu Entrada.",
+                else:
+                  "Juego temporal para probar partidas con otros jugadores. Elige una sala y revisa sus condiciones antes de entrar."
+              )}
         </p>
         <p>
           Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje. Compites con otros jugadores, sin bots.
@@ -428,7 +441,10 @@ defmodule JuegamuchachonWeb.RoomsLive do
             <p :if={!@game_contract}>
               Estas condiciones no permiten iniciar el ejemplo. No se admiten nuevas entradas.
             </p>
-            <p :if={@game_contract && @game_contract["payout_version"] != "snake-adaptive-v1"}>
+            <p :if={
+              @game_contract &&
+                @game_contract["payout_version"] not in ["snake-adaptive-v1", "rebulu-adaptive-v1"]
+            }>
               La comisión se calcula una vez sobre el bote, redondeada hacia abajo a la centésima de chapita. Las centésimas restantes del premio se asignan entre quienes reciben el reparto por número de cuenta, de menor a mayor.
             </p>
             <p>

@@ -9,7 +9,11 @@ defmodule JuegamuchachonWeb.GameHTML do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <%= if @playable? do %>
-        {fixture(assigns)}
+        <%= if @contract["adapter"] == "rebulu-authoritative-v1" do %>
+          {rebulu(assigns)}
+        <% else %>
+          {fixture(assigns)}
+        <% end %>
       <% else %>
         <section id="game-unavailable" class="space-y-4">
           <h1 class="text-3xl font-bold">Juego no disponible</h1>
@@ -28,7 +32,63 @@ defmodule JuegamuchachonWeb.GameHTML do
   def playable?(%{"adapter" => "finite-fixture-v1"} = contract),
     do: Map.get(contract, "game_key", "internal-integration") == "internal-integration"
 
+  def playable?(%{"adapter" => "rebulu-authoritative-v1"} = contract),
+    do: Juegamuchachon.Games.RebuluProfile.valid_contract?(contract)
+
   def playable?(_), do: false
+
+  defp rebulu(assigns) do
+    ~H"""
+    <section
+      id="authoritative-game"
+      class="rebulu-practice"
+      data-rebulu-authoritative
+      data-game-key="rebulu"
+      data-game-adapter={@contract["adapter"]}
+      data-game-release={@contract["game_release"]}
+      data-match-id={@match_id}
+      data-user-id={@user_id}
+      data-status="connecting"
+    >
+      <header class="rebulu-header">
+        <h1>Rebulú <span>Partida · {@contract["game_release"]}</span></h1>
+        <details>
+          <summary>Menú</summary><div class="rebulu-help">
+            <GameComponents.instructions contract={@contract} roster_count={map_size(@player_names)} />
+            <p>
+              Desconectarte no pausa el reloj ni devuelve la Entrada. Vuelve a esta Partida para continuar.
+            </p>
+          </div>
+        </details>
+      </header>
+      <div class="rebulu-hud">
+        <p>Puntos <strong id="rebulu-score">—</strong></p>
+        <p>Tiempo <strong id="rebulu-time">—</strong></p><p>
+          Etapa <strong id="rebulu-phase">—</strong>
+        </p>
+      </div>
+      <p id="rebulu-status" role="status" aria-live="polite">Conectando con tu tablero…</p>
+      <div
+        id="rebulu-board"
+        class="rebulu-board"
+        tabindex="0"
+        role="application"
+        aria-label="Tu tablero privado de Rebulú: siete columnas y nueve filas"
+        aria-describedby="rebulu-controls rebulu-cell"
+      >
+      </div>
+      <p id="rebulu-cell" aria-live="polite">Fila 1, columna 1.</p>
+      <p id="rebulu-controls">
+        Toca dos piezas vecinas o desliza para intercambiarlas. Flechas para moverte, Enter o Espacio para elegir y Escape para cancelar. Toca un poder para activarlo.
+      </p>
+      <p>El servidor valida cada jugada y conserva el reloj común. Los puntos no son chapitas.</p>
+      <div class="rebulu-actions">
+        <.link id="view-match-result" href={~p"/partidas/#{@match_id}/resultado"}>Ver puntos, Premio y Neto</.link>
+        <.link href={~p"/salas/#{@room_id}"}>Salir a mi sala</.link>
+      </div>
+    </section>
+    """
+  end
 
   defp fixture(assigns) do
     ~H"""

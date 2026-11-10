@@ -7,4 +7,8 @@ defmodule Juegamuchachon.Games.Adapter do
   @callback finished?(map()) :: boolean()
   @callback snapshot(map()) :: map()
   @callback outcome(map()) :: map()
+  @callback accept_input(map(), integer(), term(), integer()) ::
+              {:ok, map(), map()} | {:error, atom()}
+  @callback own_snapshot(map(), integer()) :: map()
+  @optional_callbacks accept_input: 4, own_snapshot: 2
 end

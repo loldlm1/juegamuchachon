@@ -4,6 +4,7 @@ import {Socket} from 'phoenix'
 function mountGame() {
   const root = document.getElementById('authoritative-game')
   if (!root || root.gameCleanup) return
+  if (root.dataset.gameKey === 'rebulu' && root.dataset.gameAdapter === 'rebulu-authoritative-v1') return
   if (root.dataset.gameKey !== 'internal-integration' || root.dataset.gameAdapter !== 'finite-fixture-v1') {
     root.dataset.status = 'unavailable'
     root.querySelectorAll('button').forEach(button => {button.disabled = true})

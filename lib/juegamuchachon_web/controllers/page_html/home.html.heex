@@ -41,8 +41,16 @@
         <p>
           Práctica a solas en tu navegador. Sin entrada, premios ni cambios en tus chapitas o ranking.
         </p>
-        <p>Versión inicial en desarrollo. Las etapas de dificultad siguen en preparación.</p>
-        <p>Competición: No disponible</p>
+        <p>Tres minutos, tres etapas de dificultad y tableros privados en competición.</p>
+        <.form for={%{}} action={~p"/juegos/rebulu/competicion"}>
+          <button
+            class="btn btn-primary"
+            disabled={!Juegamuchachon.Catalog.available?(game, :competition)}
+          >Ver salas de Rebulú</button>
+        </.form>
+        <p :if={!Juegamuchachon.Catalog.available?(game, :competition)}>
+          Competición: No disponible para nuevas entradas.
+        </p>
         <.form for={%{}} action={~p"/juegos/rebulu/practica"}>
           <button
             class="btn btn-primary"

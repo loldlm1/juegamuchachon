@@ -106,7 +106,8 @@ defmodule Juegamuchachon.GameRuntime.Session do
     end
   end
 
-  defp call({:input, user, attrs}, _from, state, measured?) do
+  defp call({:input, identity, attrs}, _from, state, measured?) do
+    user = identity.user_id
     state = call_step(state, :input, measured?)
     now = Clock.now()
     {window, count} = Map.get(state.rates, user, {now, 0})
@@ -117,8 +118,17 @@ defmodule Juegamuchachon.GameRuntime.Session do
 
     result =
       cond do
+        state.adapter == Juegamuchachon.Games.Rebulu and
+            not match?({:ok, %{status: "running"}}, Games.authorize(identity, state.match.id)) ->
+          {:error, :unauthorized}
+
         state.terminal ->
           {:error, :finished}
+
+        state.adapter == Juegamuchachon.Games.Rebulu and
+            elem(Process.info(self(), :message_queue_len), 1) >
+              state.match.contract["max_pending_commands"] ->
+          {:error, :rate_limited}
 
         count >= 20 ->
           {:error, :rate_limited}
@@ -140,14 +150,22 @@ defmodule Juegamuchachon.GameRuntime.Session do
       :ok ->
         {:ok, input} = command
 
-        state = %{
-          state
-          | simulation: state.adapter.input(state.simulation, user, input, now),
-            seq: Map.put(state.seq, user, attrs["seq"])
-        }
+        case apply_input(state, user, input, now) do
+          {:ok, simulation, details} ->
+            state = %{state | simulation: simulation, seq: Map.put(state.seq, user, attrs["seq"])}
+            metric(:input, %{count: 1}, state)
 
-        metric(:input, %{count: 1}, state)
-        {:reply, {:ok, %{"seq" => attrs["seq"]}}, state}
+            reply =
+              if function_exported?(state.adapter, :own_snapshot, 2),
+                do: Map.put(details, "snapshot", own_snapshot(state, user)),
+                else: details
+
+            {:reply, {:ok, Map.put(reply, "seq", attrs["seq"])}, state}
+
+          error ->
+            metric(:rejected, %{count: 1}, state)
+            {:reply, error, state}
+        end
 
       error ->
         metric(:rejected, %{count: 1}, state)
@@ -158,6 +176,12 @@ defmodule Juegamuchachon.GameRuntime.Session do
   defp call(:advance, _from, state, measured?) do
     state = call_step(state, :advance, measured?)
     {:reply, {:ok, snapshot(state)}, state}
+  end
+
+  defp apply_input(state, user, input, now) do
+    if function_exported?(state.adapter, :accept_input, 4),
+      do: state.adapter.accept_input(state.simulation, user, input, now),
+      else: {:ok, state.adapter.input(state.simulation, user, input, now), %{}}
   end
 
   defp call_source({:snapshot, _}), do: :snapshot
@@ -312,13 +336,18 @@ defmodule Juegamuchachon.GameRuntime.Session do
   defp snapshot(%{terminal: terminal}) when not is_nil(terminal),
     do: %{"status" => "pending_settlement", "outcome" => terminal}
 
-  defp snapshot(state),
-    do:
-      state.adapter.snapshot(state.simulation)
-      |> Map.merge(%{
-        "status" => "running",
-        "sequences" => Map.new(state.seq, fn {id, seq} -> {Integer.to_string(id), seq} end)
-      })
+  defp snapshot(state) do
+    payload = state.adapter.snapshot(state.simulation) |> Map.put("status", "running")
+
+    if function_exported?(state.adapter, :own_snapshot, 2),
+      do: payload,
+      else:
+        Map.put(
+          payload,
+          "sequences",
+          Map.new(state.seq, fn {id, seq} -> {Integer.to_string(id), seq} end)
+        )
+  end
 
   defp own_snapshot(state, user), do: snapshot(state) |> personalize(state, user)
   defp personalize(payload, state, user), do: Map.merge(payload, own_projection(state, user))
@@ -326,7 +355,48 @@ defmodule Juegamuchachon.GameRuntime.Session do
   defp own_projection(%{terminal: nil, adapter: Juegamuchachon.Games.SnakeBoost} = state, user),
     do: Juegamuchachon.Games.Snake.own_impulso(state.simulation, user)
 
+  defp own_projection(%{terminal: nil} = state, user) do
+    if function_exported?(state.adapter, :own_snapshot, 2),
+      do:
+        Map.put(state.adapter.own_snapshot(state.simulation, user), "sequences", %{
+          Integer.to_string(user) => Map.fetch!(state.seq, user)
+        }),
+      else: %{}
+  end
+
   defp own_projection(_, _), do: %{}
+
+  # OTP can report the last input, failure payload and debug history as well as
+  # state. Keep only aggregate context; all other values may contain credentials
+  # or private game data. Preserve exactly the keys supplied by OTP.
+  @impl true
+  def format_status(status) do
+    Map.new(status, fn
+      {:state,
+       %{
+         match: %{id: id},
+         adapter: adapter,
+         seq: seq,
+         subscribers: subscribers,
+         terminal: terminal
+       }}
+      when is_binary(id) and is_atom(adapter) and is_map(seq) and is_map(subscribers) ->
+        {:state,
+         %{
+           match_id: id,
+           adapter: adapter,
+           participants: map_size(seq),
+           connections: map_size(subscribers),
+           terminal?: not is_nil(terminal)
+         }}
+
+      {:log, _} ->
+        {:log, []}
+
+      {key, _} ->
+        {key, :redacted}
+    end)
+  end
 
   defp broadcast(state) do
     Juegamuchachon.Diagnostics.trace(

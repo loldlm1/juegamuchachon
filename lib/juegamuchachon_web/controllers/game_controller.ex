@@ -14,6 +14,7 @@ defmodule JuegamuchachonWeb.GameController do
 
       render(conn, :show,
         match_id: id,
+        room_id: match.room_id,
         contract: match.contract,
         user_id: identity.user_id,
         diagnostic: Juegamuchachon.Diagnostics.browser_context(identity.user_id, match),
