@@ -748,6 +748,16 @@
         "native": "All three WHOLEtimed E2E attempts FAILED; finaltarget NOTRERUN after isolatedcollector guard2/2PASS. Independently source-bound actual state/ending/restart/Exit observations adequate for scoped AC9, no whole-casePASS or failedraw acceptancecoverage",
         "limits": "No strictTS/wholeapp/device/capacity/owner/deploy acceptance; all originalissues remainOPEN until expected completePR event"
       }
+    },
+    "127": {
+      "state": "implementation-in-progress",
+      "blocked_by": 126,
+      "accepted_prerequisite": 126,
+      "branch": "worker/spec117-issue127",
+      "started_from": "64f45f88a90947d4d6b78f8afbbf031e6c1d5040",
+      "receipt": "../../work/spec117/issue-127.md",
+      "worker_runtime": "fresh current-model worker spec117_issue127; dispatched after accepted T09",
+      "scope": "Actual authoritative Bolas adapter/rules/private streams/profile, connected-only admission, safe own+terminal projections, competitive client, once-only result/settlement/refund; T11 later broader live/rejoin/rankings/combined handoff"
     }
   },
   "integration_pr": {
