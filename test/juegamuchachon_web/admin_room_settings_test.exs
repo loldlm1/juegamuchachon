@@ -62,7 +62,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
 
     assert document
            |> LazyHTML.query("#capacity-settings #room-count")
-           |> LazyHTML.attribute("max") == ["2"]
+           |> LazyHTML.attribute("max") == ["4"]
 
     assert document
            |> LazyHTML.query("#amount-settings #future-entry")
@@ -218,7 +218,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
     before = settings()
 
     edits = [
-      {"max_active_rooms", "3"},
+      {"max_active_rooms", "5"},
       {"max_active_rooms", "0"},
       {"min_players", "3"},
       {"max_players", "1"},

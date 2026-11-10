@@ -10,7 +10,7 @@ defmodule Juegamuchachon.Rooms.GameSettings do
     field :practice_enabled, :boolean, default: true
     field :competition_enabled, :boolean, default: true
     field :min_players, :integer, default: 2
-    field :max_players, :integer, default: 12
+    field :max_players, :integer, default: 6
     field :entry_minor, :integer
     field :fee_basis_points, :integer, default: 1500
     field :fee_version, :string
@@ -20,6 +20,9 @@ defmodule Juegamuchachon.Rooms.GameSettings do
   end
 
   def keys, do: ["internal-integration", "snake-primitive", "rebulu"]
+  # Extend only when another actual public competition is integrated. Private
+  # fixtures and retired games consume occupancy, not advertised allocations.
+  def public_keys, do: ["rebulu"]
   def supported?(key), do: key in keys()
   def title("internal-integration"), do: "Ejemplo de staging"
   def title("snake-primitive"), do: "Culebreo · En proyecto"
@@ -54,6 +57,7 @@ defmodule Juegamuchachon.Rooms.GameSettings do
       __MODULE__,
       Map.merge(attrs, %{
         game_key: "internal-integration",
+        max_active_rooms: 2,
         duration_seconds: fixture_duration(gate.rules_version)
       })
     )
@@ -83,7 +87,7 @@ defmodule Juegamuchachon.Rooms.GameSettings do
 
   def changeset(settings, attrs) do
     settings
-    |> Settings.changeset(attrs)
+    |> Settings.future_changeset(attrs)
     |> cast(attrs, [:duration_seconds])
     |> validate_required([:duration_seconds])
     |> validate_inclusion(:rules_version, rules(settings.game_key),

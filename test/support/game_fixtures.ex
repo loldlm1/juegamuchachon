@@ -83,14 +83,14 @@ defmodule Juegamuchachon.GameFixtures do
       end)
 
     {:ok, _} =
-      Rooms.configure_fixture(%{
+      Rooms.configure_legacy_fixture(%{
         "max_players" => Keyword.get(opts, :max, 2),
         "rules_version" => Keyword.get(opts, :rules, "fixture-rules-short-v1"),
         "entry_minor" => Keyword.get(opts, :entry_minor, 1000),
         "fee_basis_points" => Keyword.get(opts, :fee_basis_points, 1500)
       })
 
-    {:ok, room} = Rooms.open_fixture_room()
+    {:ok, room} = Rooms.open_legacy_fixture_room()
 
     actors =
       for user <- users do

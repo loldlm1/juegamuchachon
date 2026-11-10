@@ -13,6 +13,22 @@ environment =
   end
 
 config :juegamuchachon, :environment, environment
+# Nonsecret operator ceiling, independent from administrator allocations.
+# An explicit lower ceiling is preserved and reported, never raised to a default.
+rooms_capacity_limit =
+  case System.get_env("ROOMS_CAPACITY_LIMIT") do
+    nil ->
+      4
+
+    value ->
+      case Integer.parse(value) do
+        {limit, ""} when limit in 1..100 -> limit
+        _ -> raise ArgumentError, "ROOMS_CAPACITY_LIMIT must be an integer from 1 to 100"
+      end
+  end
+
+config :juegamuchachon, :rooms_capacity_limit, rooms_capacity_limit
+
 config :juegamuchachon, :release_revision, System.get_env("SOURCE_REVISION", "development")
 
 # Diagnostics are independent of benchmark and game availability flags. A missing
