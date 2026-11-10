@@ -18,19 +18,27 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
  const directory=process.env.COMBINED_COVERAGE_DIR
  if(!directory)throw Error('COMBINED_COVERAGE_DIR must retain exact served runtime evidence')
  mkdirSync(directory,{recursive:true,mode:0o700})
- const errors:string[]=[],states:any[]=[],artifacts:any[]=[],practiceTraffic:string[]=[],lifecycle:any[]=[]
- let practicing=false
+ page.setDefaultTimeout(5000);page.setDefaultNavigationTimeout(10000)
+ const errors:string[]=[],states:any[]=[],artifacts:any[]=[],practiceTraffic:string[]=[],lifecycle:any[]=[],archives:any[]=[],phases:any[]=[]
+ let practicing=false,phase='setup',connection=0
+ const mark=(value:string)=>{phase=value;phases.push({phase,at:Date.now()});writeFileSync(join(directory,'phases.json'),JSON.stringify(phases),{mode:0o600})}
+ const bounded=async<T>(name:string,promise:Promise<T>,ms=10000)=>{
+  mark(name);let timer:ReturnType<typeof setTimeout>|undefined
+  try{return await Promise.race([promise,new Promise<never>((_,reject)=>{timer=setTimeout(()=>reject(Error(`Bounded operation timed out: ${name}`)),ms)})])}
+  finally{clearTimeout(timer)}
+ }
  page.on('pageerror',e=>errors.push(e.message))
  page.on('request',r=>{if(practicing&&/\/game(?:\?|\/)|\/salas\/.*\/(entrar|salir)/.test(r.url()))practiceTraffic.push(new URL(r.url()).pathname)})
  await page.addInitScript(()=>{(window as any).__combinedApps=[];(window as any).__PIXI_APP_INIT__=(app:any)=>(window as any).__combinedApps.push(app)})
  await page.emulateMedia({reducedMotion:'reduce'})
  await page.setViewportSize({width:390,height:844})
  await page.routeWebSocket('**/game/websocket**',route=>{
+  const identity=++connection
   const server=route.connectToServer()
   server.onMessage(message=>{
    const parsed=JSON.parse(String(message)),response=parsed[3]==='phx_reply'?parsed[4]?.response:parsed[3]==='state'?parsed[4]:undefined
    const value=response?.snapshot||response
-   if(value?.balls)states.push(structuredClone(value))
+   if(value?.balls)states.push({...structuredClone(value),connection:identity})
    route.send(message)
   })
  })
@@ -38,30 +46,42 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
  const account=()=>fixture(`IO.puts("BOLAS_ACCOUNT:" <> Jason.encode!(Juegamuchachon.BolasBrowserFixture.account_proof("${seed.users[0]}")))`,'BOLAS_ACCOUNT')
  const archive=async(name:string)=>{
   // Stop the collector before Exit destroys/navigates away from this actual scene.
-  const entries=(await page.coverage.stopJSCoverage()).filter(e=>new URL(e.url).pathname==='/assets/js/app.js')
+  const entries=(await bounded(`coverage-stop:${name}`,page.coverage.stopJSCoverage())).filter(e=>new URL(e.url).pathname==='/assets/js/app.js')
   expect(entries.some(e=>e.source&&e.functions.length)).toBe(true)
+  // Retain raw entries now; defer source-map parsing, duplicate writes and HTTP
+  // archives until the critical return/result/ranking proof is complete.
+  archives.push({name,entries})
   writeFileSync(join(directory,`${name}-v8.json`),JSON.stringify({kind:'actual Phoenix browser journey',entries}),{mode:0o600})
+ }
+ const flushArchives=async()=>{
+  const served:Record<string,Buffer>={}
+  for(const [url,kind] of [['/assets/js/app.js','js'],['/assets/css/app.css','css']]){
+   const response=await bounded(`served:${kind}`,page.request.get(url));expect(response.ok()).toBe(true)
+   served[kind]=await response.body()
+  }
+  for(const {name,entries} of archives){
   for(const [i,entry] of entries.entries()){
    if(!entry.source||!entry.functions.length){artifacts.push({name,index:i,unmeasured:'empty source/range entry retained raw and excluded; never default100'});continue}
+   expect(sha(entry.source!)).toBe(sha(served.js))
    writeFileSync(join(directory,`${name}-${i}.js`),entry.source!,{mode:0o600})
    const inline=entry.source!.match(/sourceMappingURL=data:application\/json(?:;charset=[^;]+)?;base64,([^\s]+)/)
    if(inline){const map=Buffer.from(inline[1],'base64');writeFileSync(join(directory,`${name}-${i}.map`),map,{mode:0o600});artifacts.push({name,index:i,bundleSha256:sha(entry.source!),mapSha256:sha(map)})}
    else throw Error('The actual watcher bundle has no retained source map')
   }
-  for(const [url,kind] of [['/assets/js/app.js','js'],['/assets/css/app.css','css']]){
-   const response=await page.request.get(url);expect(response.ok()).toBe(true)
-   const bytes=await response.body();writeFileSync(join(directory,`${name}-served.${kind}`),bytes,{mode:0o600});artifacts.push({name,kind,sha256:sha(bytes)})
+  for(const kind of ['js','css']){
+   const bytes=served[kind];writeFileSync(join(directory,`${name}-served.${kind}`),bytes,{mode:0o600});artifacts.push({name,kind,sha256:sha(bytes)})
+  }
   }
  }
  const exit=async(id:string)=>{
   // Use the accepted navigation seam. Object teardown itself is verified by
   // source-bound scene/client tests; navigation can discard its JS context.
-  await page.locator(id).click()
+  mark(`exit:${id}`);await page.locator(id).click({timeout:5000})
   await expect(page.locator('canvas')).toHaveCount(0)
-  const absentOrDisposed=await page.evaluate(()=>{
+  const absentOrDisposed=await bounded(`exit-observation:${id}`,page.evaluate(()=>{
    const app=(window as any).__combinedApps?.at(-1)
    return !app||(!app.stage&&!app.renderer&&!app.ticker)
-  })
+  }),3000)
   expect(absentOrDisposed).toBe(true)
   lifecycle.push({id,destinationCanvases:0,previousAppAbsentOrDisposed:true})
  }
@@ -79,7 +99,7 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
   await page.locator(`#${prefix}-restart`).click();await expect(root).toHaveAttribute('data-status','playing');await expect(page.locator(`#${prefix}-score`)).toHaveText('0')
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
   await expect(page.locator(`#${prefix}-status`)).not.toBeEmpty()
-  await page.screenshot({path:join(directory,`${prefix}-practice.png`),fullPage:true})
+  await bounded(`screenshot:${prefix}`,page.screenshot({path:join(directory,`${prefix}-practice.png`),fullPage:true}))
   await archive(`${prefix}-practice`)
   await exit(`#${prefix}-exit`);await expect(page).toHaveURL(/\/$/);await expect(page.locator('canvas')).toHaveCount(0)
   practicing=false
@@ -96,7 +116,7 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
   await expect(page.locator('#match-started')).toBeVisible()
   const href=await page.locator('#open-game').getAttribute('href');if(!href)throw Error('Missing actual match link')
   const match=href.split('/').at(-1)!,proof=()=>fixture(`Juegamuchachon.BolasBrowserFixture.recovery_proof("${match}", "${seed.users[0]}")`)
-  const frozen=proof();expect(frozen.entries).toBe(2)
+  const frozen=proof();expect(frozen.entries).toBe(2);expect(frozen.runtime_started_at).toBeTruthy()
   await page.coverage.startJSCoverage({resetOnNavigation:false});await page.goto(href)
   const root=page.locator('#authoritative-game'),host=page.locator('#bolas-board')
   await expect(root).toHaveAttribute('data-status','running');await expect(host.locator('canvas')).toHaveCount(1)
@@ -106,38 +126,45 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
   await expect(page.locator('#bolas-fire')).toBeEnabled()
   const played=states.find(s=>s.lastAction!==null);expect(played.lastAction.path.length).toBeGreaterThan(1)
   expect(await page.locator('#bolas-restart').count()).toBe(0)
-  await page.screenshot({path:join(directory,'bolas-live.png'),fullPage:true})
   await archive('bolas-playing');await exit('#bolas-exit');await expect(page.locator('#open-game')).toHaveAttribute('href',href)
   expect(proof()).toEqual(frozen)
   writeFileSync(`/tmp/${process.env.E2E_DATABASE}_bolas_clock`,'30000',{mode:0o600})
-  await page.coverage.startJSCoverage({resetOnNavigation:false});await page.locator('#open-game').click()
+  const beforeReturn=states.length,priorConnection=connection
+  await page.coverage.startJSCoverage({resetOnNavigation:false});mark('return:before-open');await page.locator('#open-game').click({timeout:5000});mark('return:after-open')
   await expect(root).toHaveAttribute('data-status','running',{timeout:15000});await expect(root).toHaveAttribute('data-sequence','1')
   await expect(host.locator('canvas')).toHaveCount(1);await expect(page.locator('#rebulu-standings-body tr')).toHaveCount(2)
-  await expect.poll(()=>states.at(-1)?.elapsed_ms).toBeGreaterThanOrEqual(30000)
-  const returned=states.at(-1);expect(returned.score).toBe(played.score);expect(returned.queue).toEqual(played.queue)
+  await expect.poll(()=>states.slice(beforeReturn).some(s=>s.connection>priorConnection&&s.elapsed_ms>=30000)).toBe(true)
+  const returned=states.slice(beforeReturn).find(s=>s.connection>priorConnection&&s.elapsed_ms>=30000);expect(returned.score).toBe(played.score);expect(returned.queue).toEqual(played.queue)
   await expect(page.locator('#bolas-score')).toHaveText(String(returned.score));expect(proof()).toEqual(frozen)
-  const native=await page.evaluate(()=>{
-   const app=(window as any).__combinedApps.at(-1),gl=app.renderer.gl,debug=gl.getExtension('WEBGL_debug_renderer_info')
-   return {rendererType:app.renderer.type,renderer:gl.getParameter(debug?debug.UNMASKED_RENDERER_WEBGL:gl.RENDERER),browser:navigator.userAgent,overflow:document.documentElement.scrollWidth>innerWidth,canvasCount:document.querySelectorAll('#bolas-board canvas').length,buttons:Array.from(document.querySelectorAll('.bolas-aim-controls button')).map(e=>e.getBoundingClientRect().height)}
-  })
+  const native=await bounded('return:board-projection',page.evaluate(()=>{
+   const app=(window as any).__combinedApps.at(-1),root=document.querySelector<HTMLElement>('#authoritative-game')!,field=app.stage.getChildByLabel('bolas-field',true)
+   return {rendererType:app.renderer.type,browser:navigator.userAgent,elapsed:Number(root.dataset.elapsed),revision:Number(root.dataset.revision),freezeText:document.querySelector('#bolas-freeze')?.textContent,balls:field.children.map((b:any)=>({label:b.label,x:b.x,y:b.y})),overflow:document.documentElement.scrollWidth>innerWidth,canvasCount:document.querySelectorAll('#bolas-board canvas').length,buttons:Array.from(document.querySelectorAll('.bolas-aim-controls button')).map(e=>e.getBoundingClientRect().height)}
+  }),5000)
+  const drawn=states.slice(beforeReturn).find(s=>s.connection>priorConnection&&s.elapsed_ms===native.elapsed&&s.revision===native.revision)
+  expect(drawn).toBeTruthy();expect(native.balls).toEqual(drawn.balls.map((b:any)=>({label:`ball-${b.id}-${b.key}`,x:b.x,y:b.y})))
+  expect(native.freezeText).toBe(drawn.freezeMs>0?`❄ Descenso congelado · ${Math.ceil(drawn.freezeMs/1000)} s. El reloj continúa.`:'')
   expect(native.overflow).toBe(false);expect(native.buttons.every(h=>h>=44)).toBe(true)
-  await page.screenshot({path:join(directory,'bolas-returned.png'),fullPage:true});await archive('bolas-returned')
+  await archive('bolas-returned')
   writeFileSync(`/tmp/${process.env.E2E_DATABASE}_bolas_clock`,'180000',{mode:0o600})
-  await page.locator('#view-match-result').click();await expect(page.locator('#result-status')).toContainText('liquidada una vez',{timeout:15000})
+  mark('result:before-open');await page.locator('#view-match-result').click({timeout:5000});mark('result:after-open');await expect(page.locator('#result-status')).toContainText('liquidada una vez',{timeout:15000})
   const expectedNet=played.score>0?2000:-1500,expectedPrize=expectedNet+10000
   await expect(page.locator('#match-prize')).toContainText(expectedPrize===12000?'120 chapitas':'85 chapitas')
   await page.locator('#result-ranking').click();await expect(page.locator('#ranking')).toHaveAttribute('data-game','que-bolas')
   await expect(page.locator('#ranking-own')).toBeVisible();await expect(page.locator('#ranking-counts')).toContainText(expectedNet>0?'1 de 2':'0 de 2')
   await page.locator('#ranking-historical').click();await page.locator('#ranking-daily').click();await page.locator('#ranking-refresh').click();await expect(page.locator('#ranking-own')).toBeVisible()
   await page.locator('#ranking-game-rebulu').click();await expect(page.locator('#ranking-counts')).toContainText('0 de 0');await expect(page.locator('#ranking-own-empty')).toBeVisible()
+  mark('settlement:final-proof')
   const settled=proof();expect(settled.net_minor).toBe(expectedNet);expect(settled.prize_minor).toBe(expectedPrize);expect(settled.settlement_operations).toBe(1);expect(settled.frozen_sha256).toBe(frozen.frozen_sha256)
   expect(errors).toEqual([])
+  await flushArchives()
   const sourceFiles=['assets/js/app.js','assets/js/bolas/competitive.ts','assets/js/bolas/scene.ts','assets/js/bolas/practice.ts','assets/js/rebulu/scene.ts','assets/js/rebulu/practice.ts','assets/css/bolas.css','lib/juegamuchachon/rankings.ex','lib/juegamuchachon_web/live/ranking_live.ex','test/e2e/support/bolas_harness.ex','test/e2e/combined_games.spec.ts']
   writeFileSync(join(directory,'runtime.json'),JSON.stringify({browser:browser.version(),native,practiceGames:2,practiceTraffic:0,practiceAccountUnchanged:true,lifecycle,actualShots:1,actualParticipants:2,returnedElapsedMs:returned.elapsed_ms,returnedScore:returned.score,frozen,settled,artifacts,sourceHashes:Object.fromEntries(sourceFiles.map(path=>[path,sha(readFileSync(path))])),ordinaryBrowserTime:true,pairedControlledServerClock:true},null,2),{mode:0o600})
  }finally{
   const latest=states.at(-1)
-  const ui=await page.evaluate(()=>document.querySelector<HTMLElement>('#authoritative-game')?.dataset.status||null).catch(()=>null)
-  writeFileSync(join(directory,'state-diagnostic.json'),JSON.stringify({receivedStates:states.length,uiStatus:ui,latestStatus:latest?.status,latestRunStatus:latest?.runStatus,latestElapsedMs:latest?.elapsed_ms,ballCount:latest?.balls?.length,queueCount:latest?.queue?.length,pageErrorCount:errors.length}),{mode:0o600})
-  await otherContext.close()
+  writeFileSync(join(directory,'own-states.json'),JSON.stringify(states),{mode:0o600})
+  const ui=await Promise.race([page.evaluate(()=>document.querySelector<HTMLElement>('#authoritative-game')?.dataset.status||null).catch(()=>null),new Promise(resolve=>setTimeout(()=>resolve('diagnostic-timeout'),3000))])
+  writeFileSync(join(directory,'state-diagnostic.json'),JSON.stringify({phase,receivedStates:states.length,connections:connection,uiStatus:ui,latestStatus:latest?.status,latestRunStatus:latest?.runStatus,latestElapsedMs:latest?.elapsed_ms,ballCount:latest?.balls?.length,queueCount:latest?.queue?.length,pageErrorCount:errors.length}),{mode:0o600})
+  const closed=await Promise.race([otherContext.close().then(()=>true,()=>false),new Promise(resolve=>setTimeout(()=>resolve(false),3000))])
+  writeFileSync(join(directory,'secondary-context-cleanup.json'),JSON.stringify({closed}),{mode:0o600})
  }
 })

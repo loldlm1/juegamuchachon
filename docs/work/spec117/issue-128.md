@@ -1,5 +1,7 @@
 # T11 / #128 — combined games and forward handoff
 
+**Current follow-up:** [focused return investigation](issue-128-return.md). Ordinary native return passed with the production client unchanged; the one final combined attempt failed at the Bolas practice Start click. AC7 remains blocked. The original candidate evidence and failed-attempt history below are preserved.
+
 **The ranking change and focused checks are complete; required combined native evidence is blocked. This is not a scoped-acceptance candidate.** Evidence for the [ten T11 criteria](../../tickets/pixi-puzzle-game-adaptations/11-combined-games-and-handoff.md). Root owns independent integration/acceptance, the shared execution record/manifest/GitHub, final all-twelve Standards/Spec review and owner QA. Original whole-spec baseline remains `fd99041df35790d87107f0240b1e9cd1f1a6a899`; this isolated branch starts at accepted dispatch `ca5778d9034e5e7561120d6390dd23b5be50690d`. T01–T10 and T12 were already integrated/scoped accepted. Current integration `106ce204f4fd619e6da735421ae39c4afb5938f9` was merged by fast-forward; its only additions are root-owned record/manifest metadata. No final main merge, issue closure, release, deployment or hosted preview is included.
 
 ## Implemented change and scope

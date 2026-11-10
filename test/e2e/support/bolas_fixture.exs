@@ -91,6 +91,7 @@ defmodule Juegamuchachon.BolasBrowserFixture do
           ),
           :count
         ),
+      runtime_started_at: match.runtime_started_at,
       status: match.status
     }
 

@@ -424,6 +424,54 @@ defmodule JuegamuchachonWeb.BolasAuthoritativeJourneyTest do
      Repo.aggregate(Wallets.Entry, :count)}
   end
 
+  test "actual Channel JSON remains acceptable to the client after an ordinary thirty-second return",
+       %{actors: [a | _] = actors} do
+    {room, match, rooms} = pair(actors)
+    assert {:ok, opening, socket} = channel(a, match)
+    shot(socket, 1)
+    BolasFixtures.Clock.advance(260)
+    assert {:ok, _} = GameRuntime.advance(match.id)
+    assert {:ok, played} = GameRuntime.view(identity(a), match.id)
+    assert played["lastAction"] != nil
+    facts = financial_facts()
+    for view <- rooms, do: GenServer.stop(view.pid)
+    Process.unlink(socket.channel_pid)
+    GenServer.stop(socket.channel_pid)
+    BolasFixtures.Clock.advance(30_000)
+    assert {:ok, _} = GameRuntime.advance(match.id)
+    assert {:ok, returned_room, _} = live(a.conn, "/salas/#{room.id}")
+    assert has_element?(returned_room, "#open-game[href='/partidas/#{match.id}']")
+    GenServer.stop(returned_room.pid)
+    assert {:ok, returned, returned_socket} = channel(a, match)
+    assert returned["elapsed_ms"] == 30_260
+    assert returned["score"] == played["score"]
+    assert returned["queue"] == played["queue"]
+    assert financial_facts() == facts
+
+    script = """
+    import assert from 'node:assert/strict';
+    import {validOwnState} from './assets/js/bolas/competitive.ts';
+    const [user, wire] = process.argv.slice(1);
+    for (const state of JSON.parse(wire)) assert.equal(validOwnState(state, user), true);
+    """
+
+    assert {_, 0} =
+             System.cmd(
+               "node",
+               [
+                 "--input-type=module",
+                 "--eval",
+                 script,
+                 Integer.to_string(a.user.id),
+                 Jason.encode!([opening, played, returned])
+               ],
+               stderr_to_stdout: true
+             )
+
+    Process.unlink(returned_socket.channel_pid)
+    GenServer.stop(returned_socket.channel_pid)
+  end
+
   test "same Bolas return restores earned power and frozen seat then durable recovery reaches its exact ranking",
        %{actors: [a, b | _] = actors} do
     {room, match, rooms} = pair(actors)
