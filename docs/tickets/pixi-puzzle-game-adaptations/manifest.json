@@ -631,9 +631,12 @@
       ]
     },
     "122": {
-      "state": "ready-for-implementation",
+      "state": "implementation-in-progress",
       "accepted_prerequisite": 121,
-      "planned_branch": "worker/spec117-issue122"
+      "branch": "worker/spec117-issue122",
+      "started_from": "db7c9fb5de757099170d35aa53e61210c103cea7",
+      "reasoning": "current model; xhigh",
+      "receipt": "../../work/spec117/issue-122.md"
     },
     "frontier_issue_numbers": [
       122
