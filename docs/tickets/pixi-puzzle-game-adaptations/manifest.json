@@ -650,7 +650,7 @@
       }
     },
     "frontier_issue_numbers": [
-      126
+      127
     ],
     "123": {
       "state": "integrated-local-scope-accepted",
@@ -730,14 +730,24 @@
       }
     },
     "126": {
-      "state": "implementation-in-progress",
+      "state": "integrated-local-scope-accepted",
       "blocked_by": 125,
       "accepted_prerequisite": 125,
       "branch": "worker/spec117-issue126",
       "started_from": "70f979a1cbac284e4315c55eaeabf271e7d3f250",
       "receipt": "../../work/spec117/issue-126.md",
       "worker_runtime": "fresh current-model worker spec117_issue126; dispatched after accepted T08",
-      "scope": "Browser-local exact finite Bolas rules, independent source-derived parity fixtures and focused native timing/loss/freeze feedback; no competitive registration beforeT10"
+      "scope": "Browser-local exact finite Bolas rules, independent source-derived parity fixtures and focused native timing/loss/freeze feedback; no competitive registration beforeT10",
+      "worker_commit": "d0f637b4338a8c04b6b7b2136c315dcc2665a0bc",
+      "merge_commit": "a3666189070869865db3ed0b98b85a2ad8fef4b7",
+      "review_commit": "2e23e7395813b8fbcf16529754b42cd940bb01d8",
+      "integration_review": "../../work/spec117/issue-126-integration-review.md",
+      "reported_validation": {
+        "fresh_postmerge": "31 Node +2 isolatedcollector +4 HTTP PASS; compiletestdev/assets/format/parse/diff/locks PASS",
+        "coverage": "Five current changed modules88.89–100%; config23/23,engine324/324,session59/60,practice62/65,PracticeHTML8/9 identical-source/universe union+fresh export; accepted unchanged scene/app inherited",
+        "native": "All three WHOLEtimed E2E attempts FAILED; finaltarget NOTRERUN after isolatedcollector guard2/2PASS. Independently source-bound actual state/ending/restart/Exit observations adequate for scoped AC9, no whole-casePASS or failedraw acceptancecoverage",
+        "limits": "No strictTS/wholeapp/device/capacity/owner/deploy acceptance; all originalissues remainOPEN until expected completePR event"
+      }
     }
   },
   "integration_pr": {
