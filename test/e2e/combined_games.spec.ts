@@ -92,7 +92,12 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
   await page.goto(`/practica/${key}`)
   const root=page.locator(`#${prefix}-practice`),host=page.locator(`#${prefix}-board`)
   await expect(page.locator(`#${prefix}-start`)).toBeEnabled();await expect(host.locator('canvas')).toHaveCount(1)
-  await page.locator(`#${prefix}-start`).click();await expect(root).toHaveAttribute('data-status','playing')
+  mark(`practice:${prefix}:start`)
+  if(prefix==='bolas'){
+   await bounded('practice:bolas:start-focus',page.locator('#bolas-start').focus(),5000)
+   await bounded('practice:bolas:start-enter',page.keyboard.press('Enter'),5000)
+  }else await page.locator(`#${prefix}-start`).click()
+  await expect(root).toHaveAttribute('data-status','playing');mark(`practice:${prefix}:playing`)
   await expect(host).toBeFocused();await page.keyboard.press('ArrowRight')
   if(prefix==='bolas'){await page.keyboard.press('Enter');await expect(root).toHaveAttribute('data-busy','false')}
   else await expect(page.locator('#rebulu-cell')).toContainText('columna')
