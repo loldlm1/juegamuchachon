@@ -1,6 +1,82 @@
 defmodule JuegamuchachonWeb.PracticeHTML do
   use JuegamuchachonWeb, :html
 
+  def bolas(assigns) do
+    ~H"""
+    <Layouts.app flash={@flash} current_scope={@current_scope} immersive>
+      <section
+        id="bolas-practice"
+        class="bolas-practice"
+        data-game-key="que-bolas"
+        data-game-release="0.1.0"
+        data-status="loading"
+      >
+        <header class="bolas-header">
+          <h1>¡Qué Bolas! <span>Práctica · 0.1.0</span></h1>
+          <details id="bolas-menu">
+            <summary>Menú</summary>
+            <div class="bolas-help">
+              <p>
+                Práctica a solas en tu navegador. Sin entrada, premios ni cambios en tus chapitas o ranking.
+              </p>
+              <p>
+                Apunta y dispara para unir tres o más bolas iguales. Al retirar un apoyo, los grupos que cuelgan se desprenden.
+              </p>
+              <p>
+                Los poderes aparecen en el tablero: bomba, limpiafila y congelación del descenso de tu tablero. La congelación no añade tiempo.
+              </p>
+              <p>
+                El reloj local continúa al abrir este menú. Esta primera práctica es finita; las etapas exactas de dificultad siguen en preparación.
+              </p>
+              <button id="bolas-resume" type="button">Volver al juego</button>
+              <a href="/">Volver al catálogo</a>
+            </div>
+          </details>
+        </header>
+        <div class="bolas-hud">
+          <p>Puntos <strong id="bolas-score">0</strong></p>
+          <p>Tiempo <strong id="bolas-time">3:00</strong></p>
+        </div>
+        <p id="bolas-status" role="status" aria-live="polite">Preparando práctica…</p>
+        <p id="bolas-freeze" aria-live="polite"></p>
+        <div
+          id="bolas-board"
+          class="bolas-board"
+          tabindex="0"
+          role="application"
+          aria-label="Campo de ¡Qué Bolas!: apunta y dispara"
+          aria-describedby="bolas-controls bolas-danger bolas-preview"
+        >
+        </div>
+        <p id="bolas-danger">
+          Línea de peligro: la línea coral sobre el cañón marca el límite del tablero.
+        </p>
+        <p id="bolas-preview">Actual y dos bolas siguientes.</p>
+        <div class="bolas-aim-controls" role="group" aria-label="Puntería y disparo">
+          <button id="bolas-left" type="button" disabled aria-label="Apuntar a la izquierda">← Izquierda</button>
+          <button id="bolas-fire" type="button" disabled>Disparar</button>
+          <button id="bolas-right" type="button" disabled aria-label="Apuntar a la derecha">Derecha →</button>
+        </div>
+        <p id="bolas-controls">
+          Mueve el puntero para apuntar y toca el campo para disparar. Con teclado: enfoca el campo, usa Izquierda o Derecha y Enter o Espacio. Un gesto de desplazamiento cancela el disparo.
+        </p>
+        <p class="bolas-legend">
+          Poderes: explosión con mecha, Bomba · flecha doble horizontal, Limpiafila · copo de nieve, Congelación.
+        </p>
+        <div class="bolas-actions" role="group" aria-label="Acciones de práctica">
+          <button id="bolas-start" type="button" disabled>Empezar práctica</button>
+          <button id="bolas-restart" type="button" disabled>Volver a practicar</button>
+          <a id="bolas-exit" href="/">Salir de práctica</a>
+        </div>
+        <p id="bolas-end" hidden>
+          Tu puntuación permanece solo en esta práctica. Puedes volver a practicar gratis o salir.
+        </p>
+        <a class="bolas-notice" href="/licenses/que-bolas.txt">Código y licencias</a>
+      </section>
+    </Layouts.app>
+    """
+  end
+
   def rebulu(assigns) do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope} immersive>

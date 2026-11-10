@@ -11,6 +11,25 @@ defmodule JuegamuchachonWeb.PageController do
 
   def terms(conn, _params), do: render(conn, :terms)
 
+  def launch(conn, %{"slug" => "que-bolas", "mode" => "practica"}) do
+    cond do
+      not Catalog.available?(Catalog.que_bolas(), :practice) ->
+        conn |> put_status(:forbidden) |> html("No disponible para nuevos accesos.")
+
+      is_nil(conn.assigns.current_scope) ->
+        redirect(conn, to: ~p"/users/log-in")
+
+      true ->
+        redirect(conn, to: ~p"/practica/que-bolas")
+    end
+  end
+
+  def launch(conn, %{"slug" => "que-bolas"}),
+    do:
+      conn
+      |> put_status(:forbidden)
+      |> html("No disponible. La competición de ¡Qué Bolas! sigue en preparación.")
+
   def launch(conn, %{"slug" => "rebulu", "mode" => "practica"}) do
     cond do
       not Catalog.available?(Catalog.rebulu(), :practice) ->

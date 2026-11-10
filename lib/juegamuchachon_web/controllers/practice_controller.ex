@@ -2,6 +2,8 @@ defmodule JuegamuchachonWeb.PracticeController do
   use JuegamuchachonWeb, :controller
   plug :eligible
 
+  def bolas(conn, _params), do: render(conn, :bolas)
+
   def rebulu(conn, _params), do: render(conn, :rebulu)
 
   def show(conn, _params), do: render(conn, :show)
@@ -16,6 +18,9 @@ defmodule JuegamuchachonWeb.PracticeController do
 
     available =
       case action_name(conn) do
+        :bolas ->
+          Juegamuchachon.Practice.available?(conn.assigns.current_scope, "que-bolas")
+
         :rebulu ->
           Juegamuchachon.Practice.available?(conn.assigns.current_scope, "rebulu")
 
