@@ -131,7 +131,7 @@ defmodule JuegamuchachonWeb.WeeklyRankingTest do
     assert Rankings.standings(:weekly, Scope.for_user(user_fixture())).own == nil
 
     {:ok, view, html} =
-      live(log_in_user(conn, own), "/ranking?user_id=#{sink.id}&game=internal-integration")
+      live(log_in_user(conn, own), "/ranking?user_id=#{sink.id}")
 
     assert has_element?(view, "#ranking[data-game='snake-primitive'][data-period='weekly']")
     assert has_element?(view, "#ranking-counts", "13 de 17")

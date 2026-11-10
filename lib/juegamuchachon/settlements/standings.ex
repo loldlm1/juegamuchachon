@@ -8,7 +8,7 @@ defmodule Juegamuchachon.Settlements.Standings do
   @states ~w(running interrupted pending_settlement settled refunded)
 
   def read(token, id) do
-    with true <- Settlements.enabled?(), {:ok, id} <- Ecto.UUID.cast(id) do
+    with {:ok, id} <- Ecto.UUID.cast(id) do
       Repo.transact(fn ->
         # Follow the existing gate/account/session order. Settlement and refund
         # take the gate exclusively; save_outcome takes the match exclusively.
@@ -32,7 +32,7 @@ defmodule Juegamuchachon.Settlements.Standings do
                Repo.one(from(m in Rooms.Match, where: m.id == ^id, lock: "FOR SHARE"), opts()),
              true <- match.status in @states,
              %Rooms.Room{} = room <- Repo.get(Rooms.Room, match.room_id, opts()),
-             true <- Games.Integration.enabled?(room),
+             true <- readable_game?(match, room),
              true <- match.status == "refunded" or Games.Contracts.valid?(match.contract, room),
              rows <- participants(match),
              true <-
@@ -50,6 +50,20 @@ defmodule Juegamuchachon.Settlements.Standings do
     end
   rescue
     _ in [DBConnection.ConnectionError, Postgrex.Error] -> {:error, :unavailable}
+  end
+
+  # Disabling new play must not erase supported saved participant history.
+  # Private fixtures retain their explicit execution gate; this never starts,
+  # settles or refunds a match. Projection below still validates saved evidence.
+  defp readable_game?(match, room) do
+    cond do
+      Games.Integration.enabled?(room) -> true
+      room.game_key not in ["snake-primitive", "rebulu"] -> false
+      match.status == "interrupted" -> match?({:ok, _}, Settlements.entries(match))
+      match.status == "refunded" -> true
+      match.status in ["pending_settlement", "settled"] -> not is_nil(match.outcome_saved_at)
+      true -> false
+    end
   end
 
   defp identity(token) when is_binary(token) and byte_size(token) == 32 do
@@ -124,6 +138,7 @@ defmodule Juegamuchachon.Settlements.Standings do
 
     %{
       owner_id: owner,
+      game_key: room.game_key,
       match_id: match.id,
       status: match.status,
       finality: finality,

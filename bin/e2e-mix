@@ -18,6 +18,14 @@ case "${E2E_REBULU:-0}" in
     [[ ${E2E_SNAKE_PREVIEW:-0} == 0 && ${E2E_INTERNAL_FIXTURE:-0} == 0 ]] || { echo "Select one isolated game harness." >&2; exit 1; }
     export E2E_REBULU_CLOCK_FILE="/tmp/${PGDATABASE}_rebulu_clock"
     rebulu_setup='Application.put_env(:juegamuchachon, :environment, :test); Application.put_env(:juegamuchachon, :rebulu_enabled, true); Application.put_env(:juegamuchachon, :rooms_fixture_enabled, false); Application.put_env(:juegamuchachon, :snake_preview_enabled, false); Application.put_env(:juegamuchachon, :snake_staging_enabled, false); Application.put_env(:juegamuchachon, :game_clock, Juegamuchachon.RebuluBrowserHarness.Clock)'
+    case "${E2E_REBULU_DOMAIN_CLOCK:-0}" in
+      0) ;;
+      1)
+        [[ $PGDATABASE == juegamuchachon_e2e_spec117_i124 ]] || { echo "Paired Rebulú clocks require the owned T07 database." >&2; exit 1; }
+        rebulu_setup+='; Application.put_env(:juegamuchachon, :clock, Juegamuchachon.RebuluBrowserHarness.Clock)'
+        ;;
+      *) echo "E2E_REBULU_DOMAIN_CLOCK must be0 or1." >&2; exit 1 ;;
+    esac
     case "${1:-}" in
       phx.server)
         shift
