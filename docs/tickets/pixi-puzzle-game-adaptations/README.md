@@ -1,5 +1,7 @@
 # Core PixiJS adaptation tickets
 
+Current execution includes an additional owner-approved **T12 / [#130](https://github.com/loldlm1/juegamuchachon/issues/130)** for the persistent Pixi engineering agent/skill/MCP workflow. The original publication evidence below is historical; follow the [execution record](../../work/spec-117.md) for current scope and acceptance.
+
 Status: **owner-approved tickets published; primary and independent live verification passed**. The owner approved the concrete eleven-ticket granularity and ten blocking edges with "Looks great, go ahead!" after explicitly selecting `mattpocock-skills:to-tickets` for [specification #117](https://github.com/loldlm1/juegamuchachon/issues/117). Its [local mirror](../../specs/pixi-puzzle-game-adaptations.md) still matches the unchanged parent body. Issues #118–#128 are native sub-issues, OPEN/unassigned and solely `ready-for-agent`. Publication does not select implementation. Parent title/body/state/labels/comments remain unchanged; the approved native child links are the structural additions.
 
 ## Published complete slices
@@ -47,3 +49,13 @@ The owner approved the granularity, genuine blockers and merge/split review with
 Independent read-only live audit passed with no findings, confirming every published body/title/label, exact parent/child set, all direct/reverse edges, unchanged source hashes, the #118/#119 frontier and preserved parent content/state/comments. Ticket publication is complete. Follow the owner's separately selected next stage. The owner subsequently selected `mattpocock-skills:implement-spec`; follow [the execution record](../../work/spec-117.md). Routine scoped Git/issue/draft-PR work is authorized by that stage; final target merge, release and deployment remain separate. #117 remains OPEN and its content is not rewritten to track progress.
 
 The subsequent design/artwork upgrade remains a separate standalone mockup/local-preview/asset package. Actual reviewed-design application binding follows it. No staging, production or hosted-preview deployment until the full frontend/backend integration and reviewed-design binding are finalized locally, with separate deployment authorization afterward.
+
+## Approved project-tooling amendment — T12
+
+On 2026-11-10 the owner explicitly required a persistent project-specific Pixi engineering agent and guidance, automatically selected when relevant, with `xhigh` normally and supported `max` escalation. The successful MCP trial becomes the qualification step for usable project-scoped tooling. The owner authorized recording and implementing this through the existing GitHub workflow. [Approval/scope record](https://github.com/loldlm1/juegamuchachon/issues/117#issuecomment-6775506011).
+
+| Ticket | Issue | Prerequisites | Outcome |
+| --- | --- | --- | --- |
+| [T12 — Project Pixi engineering/tooling](12-project-pixi-engineering-tooling.md) | [#130](https://github.com/loldlm1/juegamuchachon/issues/130) | None | Native dedicated agent, automatically discoverable skill/routing, reproducible project MCP setup, bounded owned inspection and actual activation/effort/tool evidence. |
+
+T11/#128 now additionally depends on #130; its active native prerequisites are #127, #119 and #130. The original eleven ticket bodies/hashes and ten-edge publication receipt remain preserved as their original approved snapshot. This amendment adds one ticket and one native edge: current execution selects twelve tickets and eleven direct edges. It supersedes earlier optional-permanent-agent wording while preserving the current model, project art-director authority, ECC-only TDD, focused local QA and deployment restrictions. Global tool/authentication/trust changes and shipped debug access are outside scope.

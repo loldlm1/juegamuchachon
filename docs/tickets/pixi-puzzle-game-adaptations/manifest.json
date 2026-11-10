@@ -650,7 +650,8 @@
       }
     },
     "frontier_issue_numbers": [
-      127
+      127,
+      130
     ],
     "123": {
       "state": "integrated-local-scope-accepted",
@@ -758,6 +759,13 @@
       "receipt": "../../work/spec117/issue-127.md",
       "worker_runtime": "fresh current-model worker spec117_issue127; dispatched after accepted T09",
       "scope": "Actual authoritative Bolas adapter/rules/private streams/profile, connected-only admission, safe own+terminal projections, competitive client, once-only result/settlement/refund; T11 later broader live/rejoin/rankings/combined handoff"
+    },
+    "130": {
+      "state": "ready-for-implementation",
+      "key": "T12",
+      "source_file": "12-project-pixi-engineering-tooling.md",
+      "receipt": "../../work/spec117/issue-130.md",
+      "scope": "Owner-approved persistent project Pixi engineering/tooling amendment; no implementation or activation claim yet"
     }
   },
   "integration_pr": {
@@ -767,5 +775,42 @@
     "draft": true,
     "base": "main",
     "head": "spec/117-pixi-puzzle-adaptations"
-  }
+  },
+  "approved_execution_amendments": [
+    {
+      "key": "T12",
+      "issue_number": 130,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/130",
+      "title": "Enable the project Pixi engineering agent, skill and MCP workflow",
+      "source_file": "12-project-pixi-engineering-tooling.md",
+      "source_sha256": "a40f0463b272a7576f5f62d6b4deb75325b953c19039a86d076b7966d067913a",
+      "published_body_sha256": "a40f0463b272a7576f5f62d6b4deb75325b953c19039a86d076b7966d067913a",
+      "acceptance_criterion_count": 8,
+      "approval_source": "Current owner clarification requiring a robust dedicated project Pixi agent/guidance, automatic relevant routing and xhigh/max, followed by explicit GitHub story/ticket workflow authorization and continue",
+      "approval_record": "https://github.com/loldlm1/juegamuchachon/issues/117#issuecomment-6775506011",
+      "native_parent": 117,
+      "blocked_by": [],
+      "blocks": [
+        128
+      ],
+      "scope": "Persistent native project agent, implicitly discoverable skill/automatic routing, reproducible project MCP workflow and actual activation/effort/tool evidence; preserve global config/auth/trust and all game/financial/deployment boundaries"
+    }
+  ],
+  "current_execution_ticket_count": 12,
+  "current_execution_direct_edge_count": 11,
+  "execution_dependency_amendments": [
+    {
+      "blocked_issue": 128,
+      "added_blocker": 130,
+      "original_blockers": [
+        127,
+        119
+      ],
+      "verified_native_blockers": [
+        127,
+        119,
+        130
+      ]
+    }
+  ]
 }
