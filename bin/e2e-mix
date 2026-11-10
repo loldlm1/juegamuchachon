@@ -12,6 +12,32 @@ export PORT="${E2E_PORT:-4003}"
 [[ $PGDATABASE =~ ^juegamuchachon_e2e[A-Za-z0-9_]*$ ]] || { echo "E2E requires an owned juegamuchachon_e2e database." >&2; exit 1; }
 # Never inherit the operator's real owner identity into the owned browser DB.
 export OWNER_EMAIL="${E2E_OWNER_EMAIL:-browser-configured-owner@example.test}"
+case "${E2E_BOLAS:-0}" in
+  0) ;;
+  1)
+    [[ $PGDATABASE == juegamuchachon_e2e_spec117_i127 && $PORT == 4127 ]] || { echo "Bolas requires the owned T10 database and port." >&2; exit 1; }
+    [[ ${E2E_REBULU:-0} == 0 && ${E2E_SNAKE_PREVIEW:-0} == 0 && ${E2E_INTERNAL_FIXTURE:-0} == 0 ]] || { echo "Select one isolated game harness." >&2; exit 1; }
+    export E2E_BOLAS_CLOCK_FILE="/tmp/${PGDATABASE}_bolas_clock"
+    bolas_setup='Application.put_env(:juegamuchachon, :environment, :test); Application.put_env(:juegamuchachon, :bolas_enabled, true); Application.put_env(:juegamuchachon, :rebulu_enabled, false); Application.put_env(:juegamuchachon, :rooms_fixture_enabled, false); Application.put_env(:juegamuchachon, :snake_preview_enabled, false); Application.put_env(:juegamuchachon, :snake_staging_enabled, false); Application.put_env(:juegamuchachon, :game_clock, Juegamuchachon.BolasBrowserHarness.Clock)'
+    case "${1:-}" in
+      phx.server)
+        shift
+        [[ $# == 0 ]] || { echo "Unexpected E2E server arguments." >&2; exit 1; }
+        printf '0' > "$E2E_BOLAS_CLOCK_FILE"
+        chmod 600 "$E2E_BOLAS_CLOCK_FILE"
+        export PHX_SERVER=true
+        exec mix run --no-start --no-halt -r test/e2e/support/bolas_harness.ex -e "$bolas_setup; Application.put_env(:juegamuchachon, :rooms_runtime_enabled, true); Application.put_env(:juegamuchachon, :game_runtime_enabled, true); Application.put_env(:juegamuchachon, :settlement_worker_enabled, true); Application.put_env(:juegamuchachon, :game_recovery_enabled, true); {:ok, _} = Application.ensure_all_started(:juegamuchachon)"
+        ;;
+      run)
+        shift
+        export PHX_SERVER=false
+        exec mix run --no-start -r test/e2e/support/bolas_harness.ex -e "$bolas_setup; Application.put_env(:juegamuchachon, :rooms_runtime_enabled, false); Application.put_env(:juegamuchachon, :game_runtime_enabled, false); Application.put_env(:juegamuchachon, :game_recovery_enabled, false); Application.put_env(:juegamuchachon, :settlement_worker_enabled, false); Application.put_env(:juegamuchachon, :payment_worker_enabled, false); {:ok, _} = Application.ensure_all_started(:juegamuchachon)" "$@"
+        ;;
+      *) exec mix "$@" ;;
+    esac
+    ;;
+  *) echo "E2E_BOLAS must be0 or1." >&2; exit 1 ;;
+esac
 case "${E2E_REBULU:-0}" in
   0) ;;
   1)

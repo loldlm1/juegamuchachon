@@ -3,6 +3,8 @@ defmodule Juegamuchachon.Games.Integration do
   alias Juegamuchachon.Catalog.Game
 
   alias Juegamuchachon.Games.{
+    Bolas,
+    BolasProfile,
     FiniteFixture,
     FixtureProfile,
     InternalFixture,
@@ -25,22 +27,33 @@ defmodule Juegamuchachon.Games.Integration do
   }
 
   def enabled?,
-    do: enabled?("internal-integration") or enabled?("snake-primitive") or enabled?("rebulu")
+    do:
+      enabled?("internal-integration") or enabled?("snake-primitive") or enabled?("rebulu") or
+        enabled?("que-bolas")
 
   def enabled?(%{game_key: key}), do: enabled?(key)
   def enabled?("internal-integration"), do: InternalFixture.enabled?()
   def enabled?("snake-primitive"), do: SnakePreview.enabled?()
   def enabled?("rebulu"), do: Rebulu.enabled?()
+  def enabled?("que-bolas"), do: Bolas.enabled?()
   def enabled?(_), do: false
 
   def catalog_key(%Game{id: nil, slug: "ejemplo-staging"}), do: {:ok, "internal-integration"}
   def catalog_key(%Game{id: nil, slug: "serpientes-preview"}), do: {:ok, "snake-primitive"}
   def catalog_key(%Game{id: nil, slug: "rebulu"}), do: {:ok, "rebulu"}
+  def catalog_key(%Game{id: nil, slug: "que-bolas"}), do: {:ok, "que-bolas"}
   def catalog_key(_), do: {:error, :unsupported_game}
 
   # Static readers remain available for supported saved contracts even when
   # execution is disabled. Callers separately enforce the game's environment.
   def profile(%{game_key: "internal-integration"}), do: {:ok, FixtureProfile}
+
+  def profile(%{
+        game_key: "que-bolas",
+        game_release: "0.1.0",
+        rules_version: "bolas-source-logical-drop-groups-finite-pressure-v1"
+      }),
+      do: {:ok, BolasProfile}
 
   def profile(%{
         game_key: "rebulu",
@@ -102,6 +115,7 @@ defmodule Juegamuchachon.Games.Integration do
   def profile(_), do: {:error, :unsupported_contract}
 
   def contract_profile(%{"adapter" => "finite-fixture-v1"}), do: {:ok, FixtureProfile}
+  def contract_profile(%{"adapter" => "bolas-authoritative-v1"}), do: {:ok, BolasProfile}
   def contract_profile(%{"adapter" => "rebulu-authoritative-v1"}), do: {:ok, RebuluProfile}
   def contract_profile(%{"adapter" => "snake-preview-v1"}), do: {:ok, SnakeProfile}
   def contract_profile(%{"adapter" => "snake-adaptive-boost-v1"}), do: {:ok, SnakeAdaptiveProfile}
@@ -135,6 +149,12 @@ defmodule Juegamuchachon.Games.Integration do
   def contract_profile(%{"adapter" => "snake-comeback-v1"}), do: {:ok, SnakeComebackProfile}
   def contract_profile(%{"adapter" => "snake-contact-v1"}), do: {:ok, SnakeContactProfile}
   def contract_profile(_), do: {:error, :unsupported_contract}
+
+  def adapter(%{"adapter" => "bolas-authoritative-v1"} = contract) do
+    if BolasProfile.valid_contract?(contract),
+      do: {:ok, Bolas},
+      else: {:error, :unsupported_contract}
+  end
 
   def adapter(%{"adapter" => "rebulu-authoritative-v1"} = contract) do
     if RebuluProfile.valid_contract?(contract),

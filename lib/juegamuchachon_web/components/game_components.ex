@@ -5,7 +5,10 @@ defmodule JuegamuchachonWeb.GameComponents do
 
   attr :roster_count, :integer, default: nil
 
-  def instructions(%{contract: %{"adapter" => "rebulu-authoritative-v1"}} = assigns) do
+  def instructions(%{contract: %{"adapter" => adapter}} = assigns)
+      when adapter in ["rebulu-authoritative-v1", "bolas-authoritative-v1"] do
+    assigns = assign(assigns, :bolas?, adapter == "bolas-authoritative-v1")
+
     assigns =
       assign(
         assigns,
@@ -19,15 +22,18 @@ defmodule JuegamuchachonWeb.GameComponents do
     ~H"""
     <div id="game-instructions" class="space-y-2" data-payout-version={@contract["payout_version"]}>
       <p>
-        Rebulú · condiciones guardadas {@contract["game_release"]}. Duración: 180 segundos. Entrada: {Juegamuchachon.Money.format(
-          @contract["entry_minor"]
-        )} chapitas de prueba gratuitas, sin valor monetario ni canje.
+        {if @bolas?, do: "¡Qué Bolas!", else: "Rebulú"} · condiciones guardadas {@contract[
+          "game_release"
+        ]}. Duración: 180 segundos. Entrada: {Juegamuchachon.Money.format(@contract["entry_minor"])} chapitas de prueba gratuitas, sin valor monetario ni canje.
       </p>
       <p>
         La cuenta regresiva común de 60 segundos empieza con la segunda cuenta conectada. Comienza antes si todas las reservas siguen conectadas y Listo, o hay seis cuentas conectadas. Al comenzar se liberan reservas sin conexión y se fija el plantel real de dos a seis.
       </p>
-      <p>
+      <p :if={!@bolas?}>
         Intercambia piezas vecinas para formar líneas de tres. Cuatro en vertical crean un limpiafila; cuatro en horizontal, un limpiacolumna. Los cruces crean una explosión local; cinco o más en línea, un limpiacolor. Toca un poder para activarlo. Cada minuto las nuevas piezas pasan de cuatro a cinco y seis tipos.
+      </p>
+      <p :if={@bolas?}>
+        Apunta y dispara para unir tres o más bolas del mismo color. Los grupos sin soporte caen y suman puntos una sola vez. Bomba, limpiafila y congelación conservan sus efectos; congelar detiene el descenso, no el reloj. Cada minuto el descenso ordinario pasa de 3 a 2,5 y 2 segundos; el relleno urgente es independiente. Cruzar la línea de peligro termina tu juego y fija tus puntos. La partida sigue hasta 0:00, sin reinicio ni otra Entrada.
       </p>
       <p>
         Tu tablero es privado. Compartes la apertura y el reloj con los participantes; las jugadas y los futuros rellenos pueden divergir. El menú y las animaciones no pausan ni amplían el tiempo.
@@ -214,11 +220,11 @@ defmodule JuegamuchachonWeb.GameComponents do
 
   defp rebulu_schedule_text(c, n),
     do:
-      Juegamuchachon.Games.RebuluProfile.schedule(c, n)
+      Juegamuchachon.Games.AdaptivePayout.schedule(c, n)
       |> Enum.map(&Juegamuchachon.Money.format/1)
       |> Enum.join(" / ")
 
-  def payout_rule("rebulu-adaptive-v1"),
+  def payout_rule(version) when version in ["rebulu-adaptive-v1", "bolas-adaptive-v1"],
     do:
       "La Puntuación de partida decide el puesto. El Premio usa el reparto adaptativo guardado y el plantel real; los empates comparten los premios de los puestos ocupados. La Comisión de la casa se cobra una sola vez sobre el Bote: 15% en las condiciones iniciales."
 

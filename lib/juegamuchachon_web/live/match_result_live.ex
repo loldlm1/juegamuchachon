@@ -156,14 +156,22 @@ defmodule JuegamuchachonWeb.MatchResultLive do
           </dl>
           <p :if={
             @result.finality != :refunded &&
-              @result.payout_version not in ["snake-adaptive-v1", "rebulu-adaptive-v1"]
+              @result.payout_version not in [
+                "snake-adaptive-v1",
+                "rebulu-adaptive-v1",
+                "bolas-adaptive-v1"
+              ]
           }>
             La comisión se calcula una vez sobre el Bote con redondeo hacia abajo a la centésima de chapita. El premio disponible se distribuye según el contrato indicado; las centésimas restantes siguen el orden ascendente del identificador de las cuentas elegibles para ese reparto.
           </p>
           <p
             :if={
               @result.finality != :refunded &&
-                @result.payout_version in ["snake-adaptive-v1", "rebulu-adaptive-v1"]
+                @result.payout_version in [
+                  "snake-adaptive-v1",
+                  "rebulu-adaptive-v1",
+                  "bolas-adaptive-v1"
+                ]
             }
             id="adaptive-result-explanation"
           >

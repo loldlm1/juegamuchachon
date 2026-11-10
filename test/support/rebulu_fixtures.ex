@@ -14,6 +14,7 @@ defmodule Juegamuchachon.RebuluFixtures do
     # Do not use GameFixtures.runtime_setup: it enables the old private fixture.
     keys = [
       rebulu_enabled: true,
+      bolas_enabled: false,
       snake_preview_enabled: false,
       snake_staging_enabled: false,
       rooms_fixture_enabled: false,

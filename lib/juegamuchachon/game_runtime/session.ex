@@ -30,7 +30,8 @@ defmodule Juegamuchachon.GameRuntime.Session do
       last_sent: now,
       terminal: nil,
       revision: 0,
-      public_names: if(adapter == Games.Rebulu, do: Games.public_roster(match.id), else: nil),
+      public_names:
+        if(adapter in [Games.Rebulu, Games.Bolas], do: Games.public_roster(match.id), else: nil),
       standings: nil,
       last_tick_ms: now,
       tick_due_ms: nil
@@ -123,14 +124,14 @@ defmodule Juegamuchachon.GameRuntime.Session do
 
     result =
       cond do
-        state.adapter == Juegamuchachon.Games.Rebulu and
+        state.adapter in [Games.Rebulu, Games.Bolas] and
             not match?({:ok, %{status: "running"}}, Games.authorize(identity, state.match.id)) ->
           {:error, :unauthorized}
 
         state.terminal ->
           {:error, :finished}
 
-        state.adapter == Juegamuchachon.Games.Rebulu and
+        state.adapter in [Games.Rebulu, Games.Bolas] and
             elem(Process.info(self(), :message_queue_len), 1) >
               state.match.contract["max_pending_commands"] ->
           {:error, :rate_limited}
@@ -321,7 +322,7 @@ defmodule Juegamuchachon.GameRuntime.Session do
   defp step(state) do
     simulation = state.adapter.tick(state.simulation, Clock.now())
     revision = state.revision + if(simulation == state.simulation, do: 0, else: 1)
-    state = %{state | simulation: simulation, revision: revision}
+    state = %{state | simulation: simulation, revision: revision} |> refresh_standings()
 
     if state.adapter.finished?(simulation) do
       outcome = state.adapter.outcome(simulation)
@@ -346,7 +347,8 @@ defmodule Juegamuchachon.GameRuntime.Session do
     end
   end
 
-  defp refresh_standings(%{adapter: Games.Rebulu} = state) do
+  defp refresh_standings(%{adapter: adapter} = state)
+       when adapter in [Games.Rebulu, Games.Bolas] do
     scores = Map.new(state.simulation.players, fn {id, player} -> {id, player.score} end)
     {:ok, prepared} = Standings.prepare(state.match.contract, state.public_names, scores)
     %{state | standings: prepared}
@@ -354,14 +356,15 @@ defmodule Juegamuchachon.GameRuntime.Session do
 
   defp refresh_standings(state), do: state
 
-  defp snapshot(%{adapter: Games.Rebulu, terminal: terminal} = state) when not is_nil(terminal),
-    do: %{
-      "status" => "pending_settlement",
-      "completed" => true,
-      "duration_ms" => 180_000,
-      "elapsed_ms" => 180_000,
-      "revision" => state.revision
-    }
+  defp snapshot(%{adapter: adapter, terminal: terminal} = state)
+       when adapter in [Games.Rebulu, Games.Bolas] and not is_nil(terminal),
+       do: %{
+         "status" => "pending_settlement",
+         "completed" => true,
+         "duration_ms" => 180_000,
+         "elapsed_ms" => 180_000,
+         "revision" => state.revision
+       }
 
   defp snapshot(%{terminal: terminal}) when not is_nil(terminal),
     do: %{"status" => "pending_settlement", "outcome" => terminal}
@@ -370,7 +373,7 @@ defmodule Juegamuchachon.GameRuntime.Session do
     payload = state.adapter.snapshot(state.simulation) |> Map.put("status", "running")
 
     payload =
-      if state.adapter == Games.Rebulu,
+      if state.adapter in [Games.Rebulu, Games.Bolas],
         do: Map.put(payload, "revision", state.revision),
         else: payload
 
@@ -390,7 +393,8 @@ defmodule Juegamuchachon.GameRuntime.Session do
   defp own_projection(%{terminal: nil, adapter: Juegamuchachon.Games.SnakeBoost} = state, user),
     do: Juegamuchachon.Games.Snake.own_impulso(state.simulation, user)
 
-  defp own_projection(%{adapter: Games.Rebulu} = state, user) do
+  defp own_projection(%{adapter: adapter} = state, user)
+       when adapter in [Games.Rebulu, Games.Bolas] do
     shared = %{"standings" => Standings.personalize(state.standings, user)}
 
     if is_nil(state.terminal) do
@@ -468,9 +472,14 @@ defmodule Juegamuchachon.GameRuntime.Session do
             # Retain legacy shared-geometry accounting for other adapters.
             own_bytes =
               cond do
-                state.adapter == Games.Rebulu -> byte_size(Jason.encode!(own_payload))
-                map_size(own) == 0 -> public_bytes
-                true -> public_bytes + byte_size(Jason.encode!(own)) - 1
+                state.adapter in [Games.Rebulu, Games.Bolas] ->
+                  byte_size(Jason.encode!(own_payload))
+
+                map_size(own) == 0 ->
+                  public_bytes
+
+                true ->
+                  public_bytes + byte_size(Jason.encode!(own)) - 1
               end
 
             message =
