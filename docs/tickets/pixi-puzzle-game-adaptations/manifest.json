@@ -631,13 +631,26 @@
       ]
     },
     "122": {
-      "state": "ready-for-implementation",
+      "state": "implementation-in-progress",
       "accepted_prerequisite": 121,
-      "planned_branch": "worker/spec117-issue122"
+      "branch": "worker/spec117-issue122",
+      "started_from": "db7c9fb5de757099170d35aa53e61210c103cea7",
+      "reasoning": "current model; xhigh",
+      "receipt": "../../work/spec117/issue-122.md",
+      "early_review": "../../work/spec117/issue-122-early-review.md",
+      "scope_clarification": "Allocation coherence uses actual registered public games only (Rebulú now); no future Bolas ledger/config/offer. T10/T11 must extend and verify3+2>=5 when actual Bolas registers. Actual all-game occupancy remains counted."
     },
     "frontier_issue_numbers": [
       122
-    ]
+    ],
+    "123": {
+      "state": "waiting-for-prerequisite",
+      "blocked_by": 122,
+      "upfront_direction": "../../work/spec117/standings-direction.md",
+      "direction_only": true,
+      "director_runtime": "actual project juegamuchachon-art-director role; current model preserved; xhigh",
+      "image_generation_budget": 0
+    }
   },
   "integration_pr": {
     "number": 129,
