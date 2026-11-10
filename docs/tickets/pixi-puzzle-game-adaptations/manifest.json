@@ -809,13 +809,20 @@
       "independent_acceptance": "All8ACPASS/zerofindings; exactcandidate/mergetree;fresh25+postmerge25;39successmaps/63entries currenthelper106/Worker19/guard87/proxy39all100line; directchecksPASS; old-helpernativeproof+new-helpernegative/SDKcompositionexplicit"
     },
     "128": {
-      "state": "ready-accepted-prerequisites",
+      "state": "active",
       "accepted_prerequisites": [
         127,
         119,
         130
       ],
-      "scope": "RemainingBolasscopedrankingadmission/selector, actualbroaderlive-return-recovery-ranking/coexistence/combinedjourney/handoff; freshactualnativePixiengineerdispatchnext"
+      "scope": "RemainingBolasscopedrankingadmission/selector, actualbroaderlive-return-recovery-ranking/coexistence/combinedjourney/handoff; freshactualnativePixiengineerdispatchnext",
+      "branch": "worker/spec117-issue128",
+      "started_from": "ca5778d9034e5e7561120d6390dd23b5be50690d",
+      "worker_runtime": "Actualnativejuegamuchachon-pixi-engineer/currentgpt-6.1-sol/effectivexhigh; rawsession_meta+turn_contextverified",
+      "native_parent_thread": "01a1c741-20a1-7a52-915c-7cb55073521b",
+      "native_worker_thread": "01a1c742-3fd0-76c3-8936-853c0be77618",
+      "receipt": "../../work/spec117/issue-128.md",
+      "remaining": "All10ACimplementation/focusedcurrentchecks/combinedjourney/forwardhandoff/independentacceptance; finalwhole-spec12reviewafterwards"
     }
   },
   "integration_pr": {
