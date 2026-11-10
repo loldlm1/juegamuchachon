@@ -157,7 +157,8 @@ defmodule JuegamuchachonWeb.RoomsLive do
             nil ->
               Juegamuchachon.Games.SnakePreview.enabled?() and
                 not Juegamuchachon.Games.InternalFixture.enabled?() and
-                not Juegamuchachon.Games.Rebulu.enabled?()
+                not Juegamuchachon.Games.Rebulu.enabled?() and
+                not Juegamuchachon.Games.Bolas.enabled?()
 
             _ ->
               false
@@ -286,7 +287,8 @@ defmodule JuegamuchachonWeb.RoomsLive do
   def render(assigns) do
     release =
       case assigns[:room] do
-        %{game_key: key, game_release: value} when key in ["snake-primitive", "rebulu"] ->
+        %{game_key: key, game_release: value}
+        when key in ["snake-primitive", "rebulu", "que-bolas"] ->
           value
 
         _ ->
@@ -295,11 +297,13 @@ defmodule JuegamuchachonWeb.RoomsLive do
 
     assigns =
       assigns
+      |> assign(:bolas_view, match?(%{game_key: "que-bolas"}, assigns[:room]))
       |> assign(:display_release, release)
       |> assign(
         :rebulu_view,
         match?(%{game_key: "rebulu"}, assigns[:room]) or
-          (is_nil(assigns[:room]) and Juegamuchachon.Games.Rebulu.enabled?())
+          (is_nil(assigns[:room]) and Juegamuchachon.Games.Rebulu.enabled?() and
+             not Juegamuchachon.Games.Bolas.enabled?())
       )
 
     ~H"""
@@ -316,7 +320,11 @@ defmodule JuegamuchachonWeb.RoomsLive do
         <h1 class="text-3xl font-bold">
           {if @snake_preview_view,
             do: "Culebreo · En proyecto",
-            else: if(@rebulu_view, do: "Salas de Rebulú", else: "Salas del ejemplo de staging")}
+            else:
+              if(@bolas_view,
+                do: "Salas de ¡Qué Bolas!",
+                else: if(@rebulu_view, do: "Salas de Rebulú", else: "Salas de juegos")
+              )}
         </h1>
         <p>
           {if @snake_preview_view,
@@ -327,7 +335,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
                 do:
                   "Rebulú: partidas de tres minutos con tableros privados. Revisa las condiciones antes de reservar tu Entrada.",
                 else:
-                  "Juego temporal para probar partidas con otros jugadores. Elige una sala y revisa sus condiciones antes de entrar."
+                  "Partidas de tres minutos con tableros privados. Elige una sala y revisa sus condiciones antes de entrar."
               )}
         </p>
         <p>
@@ -379,7 +387,8 @@ defmodule JuegamuchachonWeb.RoomsLive do
             No hay salas disponibles ahora. Vuelve al catálogo o consulta más tarde.
           </p>
           <article :for={item <- @rooms} id={"room-#{item.room.id}"} class="card bg-base-200 p-5 mb-4">
-            <h2 class="font-bold">Sala · {item.room.id}</h2>
+            <h2 class="font-bold">{game_title(item.room.game_key)} · {item.room.game_release}</h2>
+            <p>Sala · {item.room.id}</p>
             <p>Ocupación: {item.occupancy}/{item.room.max_players} · {phase(item.room.status)}</p>
             <p :if={item.occupancy >= item.room.max_players}>Sala llena</p>
             <p>Entrada: {Money.format(item.room.entry_minor)}</p>
@@ -425,6 +434,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
           <button id="room-refresh" class="btn min-h-11" phx-click="refresh_roster">Actualizar sala</button>
           <div id="room-conditions" class="space-y-3">
             <h2 class="text-xl font-bold">Condiciones de la sala</h2>
+            <p>{game_title(@room.game_key)} · {@display_release}</p>
             <p>Ocupación: {@occupancy}/{@room.max_players} · {phase(@room.status)}</p>
             <p>
               Entrada: <strong>{Money.format(@room.entry_minor)}</strong>. Se reserva junto con tu plaza.
@@ -443,7 +453,11 @@ defmodule JuegamuchachonWeb.RoomsLive do
             </p>
             <p :if={
               @game_contract &&
-                @game_contract["payout_version"] not in ["snake-adaptive-v1", "rebulu-adaptive-v1"]
+                @game_contract["payout_version"] not in [
+                  "snake-adaptive-v1",
+                  "rebulu-adaptive-v1",
+                  "bolas-adaptive-v1"
+                ]
             }>
               La comisión se calcula una vez sobre el bote, redondeada hacia abajo a la centésima de chapita. Las centésimas restantes del premio se asignan entre quienes reciben el reparto por número de cuenta, de menor a mayor.
             </p>
@@ -590,6 +604,12 @@ defmodule JuegamuchachonWeb.RoomsLive do
       </section>
     </Layouts.app>
     """
+  end
+
+  defp game_title(key) do
+    if Juegamuchachon.Rooms.GameSettings.supported?(key),
+      do: Juegamuchachon.Rooms.GameSettings.title(key),
+      else: "Juego"
   end
 
   defp phase("waiting"), do: "En espera"

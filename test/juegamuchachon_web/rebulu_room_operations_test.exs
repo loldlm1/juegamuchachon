@@ -214,7 +214,9 @@ defmodule JuegamuchachonWeb.RebuluRoomOperationsTest do
     doc = LazyHTML.from_document(page)
     assert LazyHTML.query(doc, "#aggregate-room-count") |> LazyHTML.attribute("value") == ["4"]
     assert LazyHTML.query(doc, "#maximum-players") |> LazyHTML.attribute("max") == ["6"]
-    assert {:ok, _} = Admin.RoomSettings.update(owner.session, terms("3"), "rebulu")
+
+    assert {:error, %Ecto.Changeset{}} =
+             Admin.RoomSettings.update(owner.session, terms("3"), "rebulu")
 
     assert {:error, %Ecto.Changeset{}} =
              Admin.RoomSettings.update(owner.session, terms("5"), "rebulu")
@@ -252,9 +254,9 @@ defmodule JuegamuchachonWeb.RebuluRoomOperationsTest do
       })
 
     assert response.status == 302
-    assert {:ok, _} = Admin.RoomSettings.update(owner.session, terms("5"), "rebulu")
+    assert {:ok, _} = Admin.RoomSettings.update(owner.session, terms("3"), "rebulu")
     assert {:ok, rooms} = Rooms.replenish_offers()
-    assert length(rooms) == 5 and Enum.all?(rooms, &(&1.max_players == 6))
+    assert length(rooms) == 3 and Enum.all?(rooms, &(&1.max_players == 6))
 
     assert {:error, _} =
              Admin.RoomSettings.update_admission(
@@ -276,7 +278,7 @@ defmodule JuegamuchachonWeb.RebuluRoomOperationsTest do
 
     assert LazyHTML.query(conflict, "#capacity-conflict") |> LazyHTML.text() =~ "5"
     assert Repo.get!(Settings, 1).max_active_rooms == 5
-    assert GameSettings.get("rebulu").max_active_rooms == 5
+    assert GameSettings.get("rebulu").max_active_rooms == 3
     bad = terms() |> Map.put("max_players", "7")
     assert {:error, %Ecto.Changeset{}} = Admin.RoomSettings.update(owner.session, bad, "rebulu")
 
@@ -576,6 +578,15 @@ defmodule JuegamuchachonWeb.RebuluRoomOperationsTest do
     conn: conn
   } do
     owner = Juegamuchachon.AdminFixtures.mfa_owner(conn)
+    Application.put_env(:juegamuchachon, :rooms_capacity_limit, 6)
+
+    assert {:ok, _} =
+             Admin.RoomSettings.update_admission(owner.session, %{
+               "competition_enabled" => "true",
+               "practice_enabled" => "true",
+               "max_active_rooms" => "6"
+             })
+
     assert {:ok, _} = Admin.RoomSettings.update(owner.session, terms("4"), "rebulu")
     assert {:ok, rooms} = Rooms.replenish_offers()
     assert length(rooms) == 4

@@ -123,7 +123,7 @@ defmodule Juegamuchachon.Admin.RoomSettings do
     # conflicts; a changed allocation must explain and resolve the conflict.
     if key in GameSettings.public_keys() and Map.has_key?(changeset.changes, :max_active_rooms) and
          allocation_total(gate, key, Ecto.Changeset.get_field(changeset, :max_active_rooms)) >
-           gate.max_active_rooms do
+           min(gate.max_active_rooms, capacity_limit()) do
       Ecto.Changeset.add_error(
         changeset,
         :max_active_rooms,

@@ -1,11 +1,13 @@
 defmodule Juegamuchachon.Games.Rebulu.Standings do
-  @moduledoc "Pure provisional standings from frozen public labels, saved terms and current points."
-  alias Juegamuchachon.Games.{Contracts, RebuluProfile}
+  @moduledoc "Pure standings shared by the two actual private puzzle games; saved profiles retain their own validation."
+  alias Juegamuchachon.Games.{Contracts, Integration, RebuluProfile, BolasProfile}
 
   # IDs remain private in the prepared projection. Every wire recipient receives
   # only the explicit public row allowlist below; no terminal outcome is invented.
   def prepare(contract, names, scores) when is_map(names) and is_map(scores) do
-    with true <- RebuluProfile.valid_contract?(contract),
+    with {:ok, profile} <- Integration.contract_profile(contract),
+         true <- profile in [RebuluProfile, BolasProfile],
+         true <- profile.valid_contract?(contract),
          n when n in 2..6 <- map_size(names),
          true <- n <= contract["max_players"],
          true <- map_size(scores) == n,
@@ -20,7 +22,7 @@ defmodule Juegamuchachon.Games.Rebulu.Standings do
              is_integer(score) and score >= 0 and
                score <= contract["max_actions"] * contract["max_score_per_action"]
            end) do
-      ranked = RebuluProfile.ranked(Map.to_list(scores))
+      ranked = profile.ranked(Map.to_list(scores))
       participants = names |> Map.keys() |> Enum.sort() |> Enum.map(&%{user_id: &1})
       entry = contract["entry_minor"]
       gross = n * entry
@@ -62,8 +64,10 @@ defmodule Juegamuchachon.Games.Rebulu.Standings do
   def prepare(_, _, _), do: {:error, :invalid_standings}
 
   def saved(contract, names, outcome) when is_map(names) do
-    with true <- RebuluProfile.valid_contract?(contract),
-         :ok <- RebuluProfile.validate_outcome(outcome, contract, Map.keys(names)) do
+    with {:ok, profile} <- Integration.contract_profile(contract),
+         true <- profile in [RebuluProfile, BolasProfile],
+         true <- profile.valid_contract?(contract),
+         :ok <- profile.validate_outcome(outcome, contract, Map.keys(names)) do
       prepare(contract, names, Map.new(outcome["players"], &{&1["user_id"], &1["score"]}))
     else
       _ -> {:error, :invalid_standings}

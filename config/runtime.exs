@@ -205,3 +205,6 @@ config :juegamuchachon,
 
 # Independent Rebulú capability; ordinary admission also obeys platform/game modes.
 config :juegamuchachon, :rebulu_enabled, System.get_env("REBULU_ENABLED") == "true"
+
+# Independent ¡Qué Bolas! capability; admission also obeys platform/game modes.
+config :juegamuchachon, :bolas_enabled, System.get_env("BOLAS_ENABLED") == "true"

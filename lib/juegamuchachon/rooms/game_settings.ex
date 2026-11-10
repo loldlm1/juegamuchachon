@@ -19,20 +19,23 @@ defmodule Juegamuchachon.Rooms.GameSettings do
     timestamps(type: :utc_datetime)
   end
 
-  def keys, do: ["internal-integration", "snake-primitive", "rebulu"]
+  def keys, do: ["internal-integration", "snake-primitive", "rebulu", "que-bolas"]
   # Extend only when another actual public competition is integrated. Private
   # fixtures and retired games consume occupancy, not advertised allocations.
-  def public_keys, do: ["rebulu"]
+  def public_keys, do: ["rebulu", "que-bolas"]
   def supported?(key), do: key in keys()
   def title("internal-integration"), do: "Ejemplo de staging"
   def title("snake-primitive"), do: "Culebreo · En proyecto"
   def title("rebulu"), do: "Rebulú"
+  def title("que-bolas"), do: "¡Qué Bolas!"
   def rules("internal-integration"), do: Juegamuchachon.Games.InternalFixture.supported_rules()
   def rules("snake-primitive"), do: ["snake-configured-feedback-rules-v1"]
   def rules("rebulu"), do: ["rebulu-source-batches-fifo-v1"]
+  def rules("que-bolas"), do: ["bolas-source-logical-drop-groups-finite-pressure-v1"]
   def fee_version("internal-integration"), do: "fixture-fee-v1"
   def fee_version("snake-primitive"), do: "snake-adaptive-fee-v1"
   def fee_version("rebulu"), do: "rebulu-adaptive-fee-v1"
+  def fee_version("que-bolas"), do: "bolas-adaptive-fee-v1"
 
   # Read fallbacks never initialize configuration while rendering discovery/history.
   def get(key, gate \\ nil) do
@@ -82,6 +85,16 @@ defmodule Juegamuchachon.Rooms.GameSettings do
       duration_seconds: 180
     }
 
+  defp defaults("que-bolas", _gate),
+    do: %__MODULE__{
+      game_key: "que-bolas",
+      max_players: 6,
+      entry_minor: 10_000,
+      fee_version: "bolas-adaptive-fee-v1",
+      rules_version: "bolas-source-logical-drop-groups-finite-pressure-v1",
+      duration_seconds: 180
+    }
+
   def fixture_duration("fixture-rules-short-v1"), do: 10
   def fixture_duration(_), do: 90
 
@@ -110,7 +123,7 @@ defmodule Juegamuchachon.Rooms.GameSettings do
   defp duration(cs, "internal-integration"),
     do: put_change(cs, :duration_seconds, fixture_duration(get_field(cs, :rules_version)))
 
-  defp duration(cs, "rebulu"),
+  defp duration(cs, key) when key in ["rebulu", "que-bolas"],
     do:
       cs
       |> validate_inclusion(:duration_seconds, [180])
@@ -121,6 +134,27 @@ defmodule Juegamuchachon.Rooms.GameSettings do
 
   defp feasible(cs, "rebulu") do
     case Juegamuchachon.Games.RebuluProfile.quote(
+           Map.take(apply_changes(cs), [
+             :entry_minor,
+             :fee_basis_points,
+             :max_players,
+             :duration_seconds
+           ])
+         ) do
+      {:ok, _} ->
+        cs
+
+      _ ->
+        add_error(
+          cs,
+          :fee_basis_points,
+          "no permite los premios positivos guardados para planteles de 2 a 6"
+        )
+    end
+  end
+
+  defp feasible(cs, "que-bolas") do
+    case Juegamuchachon.Games.BolasProfile.quote(
            Map.take(apply_changes(cs), [
              :entry_minor,
              :fee_basis_points,

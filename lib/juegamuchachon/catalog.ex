@@ -32,7 +32,7 @@ defmodule Juegamuchachon.Catalog do
       game_release: "0.1.0"
     }
 
-  # Browser-local identity only; paid registration belongs to the later adapter.
+  # Independent practice and registered competitive release.
   def que_bolas,
     do: %Game{
       slug: "que-bolas",
@@ -76,8 +76,6 @@ defmodule Juegamuchachon.Catalog do
 
   def available?(%Game{slug: "serpientes-preview"}, mode) when mode in [:competition, :practice],
     do: false
-
-  def available?(%Game{id: nil, slug: "que-bolas"}, :competition), do: false
 
   def available?(%Game{id: nil, slug: "que-bolas"}, :practice),
     do: (Repo.get(Settings, 1) || %Settings{}).practice_enabled

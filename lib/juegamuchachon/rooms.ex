@@ -194,7 +194,8 @@ defmodule Juegamuchachon.Rooms do
   end
 
   @doc "Open one future offer using this game's current validated conditions."
-  def open_game_room(key) when key in ["internal-integration", "snake-primitive", "rebulu"] do
+  def open_game_room(key)
+      when key in ["internal-integration", "snake-primitive", "rebulu", "que-bolas"] do
     if Integration.enabled?(key) do
       Repo.transact(fn ->
         gate = lock_settings!()
@@ -246,26 +247,41 @@ defmodule Juegamuchachon.Rooms do
       room.min_players == 2 and room.max_players in 2..6 and
         match?({:ok, _}, Juegamuchachon.Games.Contracts.freeze(room))
 
-  @doc "Bounded current Rebulú offers, serialized with starts, policy and financial finality."
+  @doc "Bounded current public-game offers, serialized with starts, policy and financial finality."
   def replenish_offers do
-    # Deliberately not GameSettings.keys/0 or Integration.enabled?/0: those also
-    # contain private fixtures and the retired Snake. No future game is offered.
-    if Integration.enabled?("rebulu") and not is_nil(Juegamuchachon.GameRuntime.boot_id()) do
+    # Only actually registered public games may replenish, never private fixtures
+    # or retired games. Each insertion rechecks all-game occupancy under row 1.
+    keys = Enum.filter(GameSettings.public_keys(), &Integration.enabled?/1)
+
+    if keys != [] and not is_nil(Juegamuchachon.GameRuntime.boot_id()) do
       result =
         Repo.transact(fn ->
           gate = lock_settings!()
           {users, policy_changed?} = enforce_policy_report!(gate, nil)
-          settings = GameSettings.get("rebulu", gate)
+          settings = Enum.map(keys, &GameSettings.get(&1, gate))
 
           offers =
             if not availability().draining do
               Enum.reduce_while(1..min(aggregate_limit(gate), 10), [], fn _, offers ->
-                with :ok <- admission_capacity(gate, settings),
-                     {:ok, quote} <- future_quote(settings),
-                     {:ok, room} <- Repo.insert(struct(Room, quote)) do
-                  {:cont, [room | offers]}
-                else
-                  _ -> {:halt, offers}
+                candidate =
+                  Enum.find_value(settings, fn game ->
+                    with :ok <- admission_capacity(gate, game),
+                         {:ok, quote} <- future_quote(game) do
+                      {:quote, quote}
+                    else
+                      _ -> nil
+                    end
+                  end)
+
+                case candidate do
+                  {:quote, quote} ->
+                    case Repo.insert(struct(Room, quote)) do
+                      {:ok, room} -> {:cont, [room | offers]}
+                      _ -> {:halt, offers}
+                    end
+
+                  _ ->
+                    {:halt, offers}
                 end
               end)
             else
@@ -300,6 +316,12 @@ defmodule Juegamuchachon.Rooms do
   defp current_quote(%{game_key: "rebulu"} = settings),
     do:
       Juegamuchachon.Games.RebuluProfile.quote(
+        Map.take(settings, [:entry_minor, :fee_basis_points, :max_players, :duration_seconds])
+      )
+
+  defp current_quote(%{game_key: "que-bolas"} = settings),
+    do:
+      Juegamuchachon.Games.BolasProfile.quote(
         Map.take(settings, [:entry_minor, :fee_basis_points, :max_players, :duration_seconds])
       )
 
@@ -450,7 +472,7 @@ defmodule Juegamuchachon.Rooms do
         not match?({:ok, _}, Juegamuchachon.Games.Contracts.freeze(room)) ->
           {:error, :unsupported_contract}
 
-        room.game_key in ["snake-primitive", "rebulu"] and
+        room.game_key in ["snake-primitive", "rebulu", "que-bolas"] and
             is_nil(Juegamuchachon.GameRuntime.boot_id()) ->
           {:error, :competition_disabled}
 
@@ -932,7 +954,7 @@ defmodule Juegamuchachon.Rooms do
       count = connected_count(room.id)
 
       connected =
-        if room.game_key == "rebulu",
+        if room.game_key in ["rebulu", "que-bolas"],
           do:
             Enum.filter(remaining, fn p ->
               Repo.exists?(from c in Connection, where: c.participation_id == ^p.id)
@@ -956,7 +978,7 @@ defmodule Juegamuchachon.Rooms do
                   )
                 )
 
-          if if(room.game_key == "rebulu",
+          if if(room.game_key in ["rebulu", "que-bolas"],
                do: count == room.max_players,
                else: length(remaining) == room.max_players
              ) or
@@ -970,7 +992,8 @@ defmodule Juegamuchachon.Rooms do
     end
   end
 
-  defp start_connected_locked(%{game_key: "rebulu"} = room, remaining, connected, now) do
+  defp start_connected_locked(%{game_key: key} = room, remaining, connected, now)
+       when key in ["rebulu", "que-bolas"] do
     # Capture once under the admission gate. A later process loss is recoverable;
     # a missing birth here must never commit an unusable match or its entries.
     with %{runtime_boot_id: boot, contract: contract} = birth when not is_nil(boot) <-
