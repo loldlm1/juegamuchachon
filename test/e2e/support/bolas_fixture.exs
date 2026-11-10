@@ -47,7 +47,17 @@ defmodule Juegamuchachon.BolasBrowserFixture do
           limit: 1
       )
 
-    IO.puts("BOLAS_NATIVE:" <> Jason.encode!(%{room: room.id, users: users}))
+    receipt = %{room: room.id, users: users}
+
+    receipt =
+      if System.fetch_env!("PGDATABASE") == "juegamuchachon_e2e_spec117_i128" and
+           System.get_env("E2E_BOLAS_DOMAIN_CLOCK") == "1" do
+        Map.put(receipt, :financial_baseline, account_proof(hd(users)))
+      else
+        receipt
+      end
+
+    IO.puts("BOLAS_NATIVE:" <> Jason.encode!(receipt))
   end
 
   def account_proof(username) do
