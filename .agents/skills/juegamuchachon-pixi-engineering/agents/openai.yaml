@@ -1,0 +1,6 @@
+interface:
+  display_name: "Juegamuchachón Pixi engineering"
+  short_description: "Project Pixi scenes, lifecycle and client boundaries"
+  default_prompt: "Use $juegamuchachon-pixi-engineering to implement or diagnose this project's Pixi game client."
+policy:
+  allow_implicit_invocation: true
