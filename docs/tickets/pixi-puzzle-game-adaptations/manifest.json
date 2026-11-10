@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 117,
-  "phase": "T06 integrated and scoped locally accepted; T07 ready for implementation",
+  "phase": "T06 integrated and scoped locally accepted; T07 recovery and rankings implementation active",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/pixi-puzzle-game-adaptations.md",
@@ -693,10 +693,14 @@
       "image_generation_budget": 0
     },
     "124": {
-      "state": "ready-for-implementation",
+      "state": "implementation-in-progress",
       "accepted_prerequisite": 123,
       "ranking_map": "../../work/spec117/ranking-scope-map.md",
-      "recovery_clock_map": "../../work/spec117/recovery-ui-map.md"
+      "recovery_clock_map": "../../work/spec117/recovery-ui-map.md",
+      "branch": "worker/spec117-issue124",
+      "started_from": "6445c0a9ff093215ae4ca588feae3fd91dc7b287",
+      "receipt": "../../work/spec117/issue-124.md",
+      "worker_runtime": "fresh current-model worker spec117_issue124; dispatched after T06 acceptance"
     }
   },
   "integration_pr": {
