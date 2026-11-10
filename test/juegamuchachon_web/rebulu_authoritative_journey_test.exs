@@ -96,6 +96,22 @@ defmodule JuegamuchachonWeb.RebuluAuthoritativeJourneyTest do
     {room, Repo.get_by!(Rooms.Match, room_id: room.id), views}
   end
 
+  defp assert_public_rows(standings, actor) do
+    assert standings["entry_minor"] == 10_000
+
+    for row <- standings["rows"] do
+      assert Enum.sort(Map.keys(row)) == ~w(net_minor own prize_minor rank score username)
+      assert row["own"] == (row["username"] == actor.user.username)
+    end
+
+    assert Enum.count(standings["rows"], & &1["own"]) == 1
+  end
+
+  defp financial_facts do
+    {Repo.all(Wallets.Wallet), Repo.aggregate(Wallets.Operation, :count),
+     Repo.aggregate(Wallets.Entry, :count), Repo.all(Rooms.Participation)}
+  end
+
   defp wallet(a), do: Repo.get!(Wallets.Wallet, a.user.id)
 
   test "real two-account HTTP/LiveView/Channel private action, durable points and exact once-only settlement",
@@ -118,11 +134,35 @@ defmodule JuegamuchachonWeb.RebuluAuthoritativeJourneyTest do
     assert sb["sequences"] == %{to_string(b.user.id) => 0}
 
     assert Enum.sort(Map.keys(sa)) ==
-             ~w(board duration_ms elapsed_ms phase score sequences status)
+             ~w(board duration_ms elapsed_ms phase revision score sequences standings status)
+
+    assert Enum.map(sa["standings"]["rows"], & &1["rank"]) == [1, 1]
+
+    assert Enum.all?(
+             sa["standings"]["rows"],
+             &(&1["prize_minor"] == 8500 and &1["net_minor"] == -1500)
+           )
+
+    assert_public_rows(sa["standings"], a)
+    assert_public_rows(sb["standings"], b)
+    facts = financial_facts()
+
+    assert {:ok, %{eligible_count: 0, top: []}} =
+             Juegamuchachon.Rankings.read(:historical, Accounts.Scope.for_user(a.user))
 
     input = %{"seq" => 1, "action" => swap(sa["board"])}
     ref = Phoenix.ChannelTest.push(ca, "input", input)
-    assert_reply ref, :ok, %{"seq" => 1}
+    assert_reply ref, :ok, %{"seq" => 1, "snapshot" => ack}
+    assert ack["revision"] > sa["revision"]
+    assert hd(ack["standings"]["rows"])["own"]
+    assert hd(ack["standings"]["rows"])["score"] > 0
+    projected = ack["standings"]["rows"]
+    assert Enum.map(projected, & &1["prize_minor"]) == [12_000, 5000]
+    assert financial_facts() == facts
+
+    assert {:ok, %{eligible_count: 0, top: []}} =
+             Juegamuchachon.Rankings.read(:historical, Accounts.Scope.for_user(a.user))
+
     ref = Phoenix.ChannelTest.push(ca, "snapshot", %{})
     assert_reply ref, :ok, %{"board" => board, "score" => points, "sequences" => sequences}
     assert points > 0 and board != sa["board"]
@@ -130,11 +170,21 @@ defmodule JuegamuchachonWeb.RebuluAuthoritativeJourneyTest do
     {:ok, bi} = Games.authenticate(b.token)
     assert {:ok, still_b} = GameRuntime.view(bi, match.id)
     assert still_b["board"] == sb["board"] and still_b["score"] == 0
+    assert Enum.map(still_b["standings"]["rows"], & &1["rank"]) == [1, 2]
+    refute hd(still_b["standings"]["rows"])["own"]
+    assert List.last(still_b["standings"]["rows"])["own"]
+    assert financial_facts() == facts
     assert {:ok, %{status: "running"}} = Recovery.recover(match.id)
     RebuluFixtures.Clock.advance(180_000)
     assert {:ok, %{"status" => "pending_settlement"}} = GameRuntime.advance(match.id)
     saved = Repo.get!(Rooms.Match, match.id)
     assert saved.status == "pending_settlement"
+    assert {:ok, pending} = GameRuntime.view(bi, match.id)
+    assert pending["completed"] and pending["elapsed_ms"] == 180_000
+    assert_public_rows(pending["standings"], b)
+    refute Map.has_key?(pending, "outcome")
+    refute Map.has_key?(pending, "receipt")
+    assert pending["standings"]["rows"] == still_b["standings"]["rows"]
     assert Enum.find(saved.outcome["players"], &(&1["user_id"] == a.user.id))["score"] == points
     assert get(a.conn, "/partidas/#{match.id}/resultado") |> html_response(200) =~ "pendiente"
     assert wallet(a).available_minor == 20_000
@@ -154,6 +204,23 @@ defmodule JuegamuchachonWeb.RebuluAuthoritativeJourneyTest do
     assert {:ok, result} =
              Settlements.result(Juegamuchachon.Accounts.Scope.for_user(a.user), match.id)
 
+    assert {:ok, settled_wire} = GameRuntime.view(bi, match.id)
+    assert settled_wire["standings"] == pending["standings"]
+    assert settled_wire["status"] == "settled" and settled_wire["completed"]
+    refute Map.has_key?(settled_wire, "outcome")
+    refute Map.has_key?(settled_wire, "receipt")
+
+    for row <- projected do
+      receipt_row =
+        Enum.find(saved.outcome["players"], fn p ->
+          Games.public_roster(match.id)[p["user_id"]] == row["username"]
+        end)
+
+      assert receipt_row["score"] == row["score"] and receipt_row["rank"] == row["rank"]
+    end
+
+    assert result.receipt["prize_minor"] == hd(projected)["prize_minor"]
+    assert result.receipt["net_minor"] == hd(projected)["net_minor"]
     assert result.receipt["game_key"] == "rebulu"
     assert result.receipt["prize_minor"] == 12_000 and result.receipt["net_minor"] == 2_000
     body = get(b.conn, "/partidas/#{match.id}/resultado") |> html_response(200)
@@ -342,10 +409,8 @@ defmodule JuegamuchachonWeb.RebuluAuthoritativeJourneyTest do
     assert {:error, _} = Settlements.settle(match.id)
     assert {:ok, identity} = Games.authenticate(a.token)
 
-    assert {:ok, %{"status" => "refunded", "receipt" => receipt}} =
-             GameRuntime.view(identity, match.id)
-
-    assert receipt["game_key"] == "rebulu" and receipt["fee_minor"] == 0
+    assert {:ok, %{"status" => "refunded"} = view} = GameRuntime.view(identity, match.id)
+    assert Map.keys(view) == ["status"]
   end
 
   test "queued private read rechecks authority after waiting for a runtime reply", %{
@@ -379,6 +444,376 @@ defmodule JuegamuchachonWeb.RebuluAuthoritativeJourneyTest do
       assert {:error, :unauthorized} = Task.await(task)
     after
       if Process.alive?(pid), do: :sys.resume(pid)
+    end
+  end
+
+  test "queued subscription rechecks authority after accepting the initial exact-room session", %{
+    actors: [a | _] = actors
+  } do
+    {_room, match, _} = start_pair(actors)
+    {:ok, identity} = Games.authenticate(a.token)
+    pid = GameRuntime.pid(match.id)
+    :sys.suspend(pid)
+
+    try do
+      owner = self()
+      task = Task.async(fn -> GameRuntime.subscribe(identity, match.id, owner) end)
+
+      assert Enum.reduce_while(1..100, false, fn _, _ ->
+               {:messages, messages} = Process.info(pid, :messages)
+
+               if Enum.any?(messages, fn
+                    {_, _, {:subscribe, _, _}} -> true
+                    _ -> false
+                  end),
+                  do: {:halt, true},
+                  else:
+                    (
+                      Process.sleep(1)
+                      {:cont, false}
+                    )
+             end)
+
+      Repo.delete_all(from t in Accounts.UserToken, where: t.id == ^identity.session_id)
+      :sys.resume(pid)
+      assert {:error, :unauthorized} = Task.await(task)
+    after
+      if Process.alive?(pid), do: :sys.resume(pid)
+    end
+  end
+
+  test "frozen labels load once and live reads/ticks neither query finance/rankings nor write them",
+       %{actors: [a, _b | _] = actors} do
+    parent = self()
+    handler = "rebulu-live-queries-#{Ecto.UUID.generate()}"
+
+    :telemetry.attach(
+      handler,
+      [:juegamuchachon, :repo, :query],
+      fn _, _, metadata, _ ->
+        send(parent, {:query, self(), metadata.query})
+      end,
+      nil
+    )
+
+    try do
+      {_room, match, _} = start_pair(actors)
+      pid = GameRuntime.pid(match.id)
+      queries = drain_queries()
+
+      assert Enum.count(queries, fn {process, query} ->
+               process == pid and String.starts_with?(query, ~s(SELECT u1."id", u1."username"))
+             end) == 1
+
+      frozen_names = :sys.get_state(pid).public_names
+      {:ok, identity} = Games.authenticate(a.token)
+      facts = financial_facts()
+      drain_queries()
+      receiver = spawn(fn -> forward_states(parent) end)
+      assert {:ok, _} = GameRuntime.subscribe(identity, match.id, receiver)
+      assert {:ok, before} = GameRuntime.view(identity, match.id)
+
+      assert {:ok, _} =
+               GameRuntime.input(identity, match.id, %{
+                 "seq" => 1,
+                 "action" => swap(before["board"])
+               })
+
+      RebuluFixtures.Clock.advance(250)
+      send(pid, :tick)
+      assert_receive {:observed, delivered}, 1000
+      assert_public_rows(delivered["standings"], a)
+      assert delivered["elapsed_ms"] == 250
+      assert :sys.get_state(pid).public_names == frozen_names
+      queries = drain_queries()
+      send(receiver, :stop)
+
+      refute Enum.any?(queries, fn {_, query} ->
+               String.starts_with?(query, ~s(SELECT u1."id", u1."username")) or
+                 Enum.any?(
+                   ~w(wallets wallet_operations ledger_entries pg_current_snapshot),
+                   &String.contains?(query, &1)
+                 )
+             end)
+
+      assert financial_facts() == facts
+    after
+      :telemetry.detach(handler)
+    end
+  end
+
+  test "snapshot telemetry measures the exact largest personalized wire object", %{
+    actors: [a, b | _] = actors
+  } do
+    {_room, match, _} = start_pair(actors)
+    {:ok, ai} = Games.authenticate(a.token)
+    {:ok, bi} = Games.authenticate(b.token)
+    parent = self()
+    receiver = spawn(fn -> forward_states(parent) end)
+
+    other =
+      spawn(fn ->
+        receive do
+          :stop -> :ok
+        end
+      end)
+
+    assert {:ok, _} = GameRuntime.subscribe(ai, match.id, receiver)
+    assert {:ok, _} = GameRuntime.subscribe(bi, match.id, other)
+    handler = "rebulu-wire-#{Ecto.UUID.generate()}"
+    parent = self()
+
+    :telemetry.attach(
+      handler,
+      [:juegamuchachon, :game, :snapshot],
+      fn _, measurements, _, _ -> send(parent, {:bytes, measurements.bytes}) end,
+      nil
+    )
+
+    try do
+      RebuluFixtures.Clock.advance(250)
+      pid = GameRuntime.pid(match.id)
+      send(pid, :tick)
+      assert_receive {:observed, first}, 1000
+      assert_receive {:bytes, bytes}, 1000
+      assert {:ok, second} = GameRuntime.view(bi, match.id)
+      assert bytes == max(byte_size(Jason.encode!(first)), byte_size(Jason.encode!(second)))
+    after
+      :telemetry.detach(handler)
+      send(other, :stop)
+      send(receiver, :stop)
+    end
+  end
+
+  test "known running denial removes authority before queued shared delivery", %{
+    actors: [a | _] = actors
+  } do
+    {_room, match, _} = start_pair(actors)
+    {:ok, snapshot, socket} = channel(a, match)
+    {:ok, identity} = Games.authenticate(a.token)
+    channel_pid = socket.channel_pid
+    Process.unlink(channel_pid)
+    monitor = Process.monitor(channel_pid)
+    :sys.suspend(channel_pid)
+    send(channel_pid, {:game_state, snapshot})
+    Repo.delete_all(from t in Accounts.UserToken, where: t.id == ^identity.session_id)
+    :sys.resume(channel_pid)
+    assert_push "access", %{"status" => "denied"}
+    assert_receive {:DOWN, ^monitor, :process, ^channel_pid, :normal}, 1000
+    refute_push "state", %{"standings" => _}
+    assert {:error, :unauthorized} = GameRuntime.subscribe(identity, match.id, self())
+    assert {:error, :unauthorized} = GameRuntime.view(identity, match.id)
+  end
+
+  test "periodic and terminal queued disclosures report known denial without cached rows", %{
+    actors: [a, b | _] = actors
+  } do
+    {_room, match, _} = start_pair(actors)
+    {:ok, _, first} = channel(a, match)
+    Process.unlink(first.channel_pid)
+    first_monitor = Process.monitor(first.channel_pid)
+    {:ok, ai} = Games.authenticate(a.token)
+    Repo.delete_all(from t in Accounts.UserToken, where: t.id == ^ai.session_id)
+    send(first.channel_pid, :authorize)
+    assert_push "access", %{"status" => "denied"}
+    assert_receive {:DOWN, ^first_monitor, :process, _, :normal}, 1000
+    refute_push "state", %{"standings" => _}
+
+    {:ok, _, second} = channel(b, match)
+    {:ok, bi} = Games.authenticate(b.token)
+    Process.unlink(second.channel_pid)
+    second_monitor = Process.monitor(second.channel_pid)
+    :sys.suspend(second.channel_pid)
+    session = GameRuntime.pid(match.id)
+    session_monitor = Process.monitor(session)
+    RebuluFixtures.Clock.advance(180_000)
+    send(session, :tick)
+    assert_receive {:DOWN, ^session_monitor, :process, ^session, :normal}, 2000
+    # Its terminal game_state is already queued behind the suspended Channel.
+    Repo.delete_all(from t in Accounts.UserToken, where: t.id == ^bi.session_id)
+    :sys.resume(second.channel_pid)
+    assert_push "access", %{"status" => "denied"}
+    assert_receive {:DOWN, ^second_monitor, :process, _, :normal}, 1000
+    refute_push "state", %{"standings" => _}
+  end
+
+  test "queued terminal routes and late saved reads redact IDs and reject revoked/foreign/cross-room authority",
+       %{actors: [a, b, outsider, other] = actors} do
+    {_room, match, _} = start_pair(actors)
+    {:ok, ai} = Games.authenticate(a.token)
+    {:ok, bi} = Games.authenticate(b.token)
+    {:ok, oi} = Games.authenticate(outsider.token)
+    assert {:error, :unauthorized} = GameRuntime.view(oi, match.id)
+    assert {:error, :unauthorized} = GameRuntime.subscribe(oi, match.id, self())
+    {_other_room, other_match, _} = start_pair([outsider, other])
+    assert {:error, :unauthorized} = GameRuntime.view(ai, other_match.id)
+    assert {:error, :unauthorized} = GameRuntime.subscribe(ai, other_match.id, self())
+    assert get(build_conn(), "/partidas/#{match.id}").status in [302, 403, 404]
+    assert {:ok, running, socket} = channel(a, match)
+    session = GameRuntime.pid(match.id)
+    channel_pid = socket.channel_pid
+    Process.unlink(channel_pid)
+    :sys.suspend(channel_pid)
+    monitor = Process.monitor(session)
+    RebuluFixtures.Clock.advance(180_000)
+    send(session, :tick)
+    assert_receive {:DOWN, ^monitor, :process, ^session, :normal}, 2000
+    send(channel_pid, {:game_state, running})
+    :sys.resume(channel_pid)
+
+    assert_push "state", %{
+      "status" => "pending_settlement",
+      "completed" => true,
+      "standings" => terminal
+    }
+
+    assert_public_rows(terminal, a)
+    assert {:ok, saved} = GameRuntime.view(bi, match.id)
+    assert Enum.sort(Map.keys(saved)) == ~w(completed duration_ms elapsed_ms standings status)
+    assert {:ok, subscribed} = GameRuntime.subscribe(bi, match.id, self())
+    assert subscribed["standings"] == saved["standings"]
+    assert subscribed["status"] in ["pending_settlement", "settled"]
+    assert {:error, :unauthorized} = GameRuntime.view(oi, match.id)
+    Repo.delete_all(from t in Accounts.UserToken, where: t.id == ^bi.session_id)
+    assert {:error, :unauthorized} = GameRuntime.view(bi, match.id)
+    assert {:error, :unauthorized} = GameRuntime.subscribe(bi, match.id, self())
+    assert {:error, _} = channel(b, match)
+    assert {:ok, _} = GameRuntime.view(ai, match.id)
+
+    Repo.update!(
+      Ecto.Changeset.change(a.user,
+        email_verified_at: nil,
+        email_verified_address: nil,
+        email_verification_source: nil
+      )
+    )
+
+    assert {:error, :unauthorized} = GameRuntime.view(ai, match.id)
+  end
+
+  test "terminal label-query waits reauthorize before returning through view and subscribe", %{
+    actors: [a, b | _] = actors
+  } do
+    {_room, match, _} = start_pair(actors)
+    session = GameRuntime.pid(match.id)
+    monitor = Process.monitor(session)
+    RebuluFixtures.Clock.advance(180_000)
+    send(session, :tick)
+    assert_receive {:DOWN, ^monitor, :process, ^session, :normal}, 2000
+    parent = self()
+    handler = "rebulu-terminal-read-#{Ecto.UUID.generate()}"
+
+    :telemetry.attach(
+      handler,
+      [:juegamuchachon, :repo, :query],
+      fn _, _, metadata, _ ->
+        if String.starts_with?(metadata.query, ~s(SELECT u1."id", u1."username")) do
+          send(parent, {:label_read, self()})
+
+          receive do
+            :release_labels -> :ok
+          after
+            3000 -> :ok
+          end
+        end
+      end,
+      nil
+    )
+
+    try do
+      for {actor, method} <- [{a, :view}, {b, :subscribe}] do
+        {:ok, identity} = Games.authenticate(actor.token)
+
+        task =
+          Task.async(fn ->
+            case method do
+              :view -> GameRuntime.view(identity, match.id)
+              :subscribe -> GameRuntime.subscribe(identity, match.id, self())
+            end
+          end)
+
+        assert_receive {:label_read, reader}, 1000
+        Repo.delete_all(from t in Accounts.UserToken, where: t.id == ^identity.session_id)
+        send(reader, :release_labels)
+        assert {:error, :unauthorized} = Task.await(task)
+      end
+    after
+      :telemetry.detach(handler)
+    end
+  end
+
+  test "measured queued Channel delivery preserves the same authorized public projection", %{
+    actors: [a | _] = actors
+  } do
+    {_room, match, _} = start_pair(actors)
+    {:ok, snapshot, socket} = channel(a, match)
+    parent = self()
+    handler = "rebulu-measured-delivery-#{Ecto.UUID.generate()}"
+
+    :telemetry.attach(
+      handler,
+      [:juegamuchachon, :game, :channel_delivery],
+      fn _, measurements, metadata, _ ->
+        send(parent, {:delivery_measurement, measurements, metadata.match_id})
+      end,
+      nil
+    )
+
+    try do
+      send(socket.channel_pid, {:game_state, snapshot, System.monotonic_time()})
+      assert_push "state", %{"standings" => rows}
+      assert_public_rows(rows, a)
+      assert_receive {:delivery_measurement, %{duration: duration, queue_delay: delay}, id}, 1000
+      assert id == match.id and duration >= 0 and delay >= 0
+    after
+      :telemetry.detach(handler)
+    end
+  end
+
+  test "invalid saved terminal evidence cannot disclose raw outcome or fabricate confirmed money",
+       %{actors: [a | _] = actors} do
+    # Isolate reader validation from recovery's valid refund of corrupt evidence.
+    Application.put_env(:juegamuchachon, :game_recovery_enabled, false)
+    {_room, match, _} = start_pair(actors)
+    {:ok, identity} = Games.authenticate(a.token)
+    session = GameRuntime.pid(match.id)
+    monitor = Process.monitor(session)
+    RebuluFixtures.Clock.advance(180_000)
+    send(session, :tick)
+    assert_receive {:DOWN, ^monitor, :process, ^session, :normal}, 2000
+    saved = Repo.get!(Rooms.Match, match.id)
+
+    Repo.update!(
+      Ecto.Changeset.change(saved,
+        outcome: Map.put(saved.outcome, "private_seed", "synthetic-private")
+      )
+    )
+
+    assert {:ok, view} = GameRuntime.view(identity, match.id)
+    assert view["status"] in ["pending_settlement", "settled"]
+    assert Map.delete(view, "status") == %{"completed" => false}
+  end
+
+  defp forward_states(parent) do
+    receive do
+      {:game_state, state} ->
+        send(parent, {:observed, state})
+        forward_states(parent)
+
+      {:game_state, state, _} ->
+        send(parent, {:observed, state})
+        forward_states(parent)
+
+      :stop ->
+        :ok
+    end
+  end
+
+  defp drain_queries(queries \\ []) do
+    receive do
+      {:query, process, query} -> drain_queries([{process, query} | queries])
+    after
+      0 -> queries
     end
   end
 
