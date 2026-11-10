@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 117,
-  "phase": "T06 candidate unmerged; fresh session-revocation fix is the frontier",
+  "phase": "T06 unmerged candidate; fresh session-revocation fix implementation active",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/pixi-puzzle-game-adaptations.md",
@@ -653,7 +653,7 @@
       123
     ],
     "123": {
-      "state": "changes-requested",
+      "state": "fix-in-progress",
       "blocked_by": 122,
       "upfront_direction": "../../work/spec117/standings-direction.md",
       "direction_only": false,
@@ -674,7 +674,9 @@
         "candidate": "51/51 +34/34 backend;16/16 Node; all eight affected executable modules>=80%; compile/assets/types/format PASS",
         "native": "Final1/1 actual6participants/onePixiscene/action/124prize+24net plus explicitincomingdisplayfixtures; actualdirectorvisualPASS; earliersetupfailure/120spartialremount retained",
         "limits": "Candidate UNMERGED; actualsocketrevocation-cache-clearing regression required, no postmergeacceptance; T07 remains gated"
-      }
+      },
+      "fix_started_from": "f2241c9c8c9b03bcadbcbe79a9be52172f718352",
+      "fix_runtime": "fresh current-model worker spec117_issue123_revocation; dispatched after independent P2 review"
     },
     "125": {
       "state": "waiting-for-prerequisite",
