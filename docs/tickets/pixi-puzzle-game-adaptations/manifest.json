@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 117,
-  "phase": "T06 integrated and scoped locally accepted; T07 recovery and rankings implementation active",
+  "phase": "T07 integrated and scoped locally accepted; T08 Bolas practice ready",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/pixi-puzzle-game-adaptations.md",
@@ -650,7 +650,7 @@
       }
     },
     "frontier_issue_numbers": [
-      124
+      125
     ],
     "123": {
       "state": "integrated-local-scope-accepted",
@@ -685,22 +685,33 @@
       "finding_state": "resolved and independently verified"
     },
     "125": {
-      "state": "waiting-for-prerequisite",
+      "state": "ready-for-implementation",
       "blocked_by": 124,
       "upfront_direction": "../../work/spec117/bolas-direction.md",
       "director_launch": "../../work/spec117/bolas-director-launch.json",
       "direction_only": true,
-      "image_generation_budget": 0
+      "image_generation_budget": 0,
+      "accepted_prerequisite": 124
     },
     "124": {
-      "state": "implementation-in-progress",
+      "state": "integrated-local-scope-accepted",
       "accepted_prerequisite": 123,
       "ranking_map": "../../work/spec117/ranking-scope-map.md",
       "recovery_clock_map": "../../work/spec117/recovery-ui-map.md",
       "branch": "worker/spec117-issue124",
       "started_from": "6445c0a9ff093215ae4ca588feae3fd91dc7b287",
       "receipt": "../../work/spec117/issue-124.md",
-      "worker_runtime": "fresh current-model worker spec117_issue124; dispatched after T06 acceptance"
+      "worker_runtime": "fresh current-model worker spec117_issue124; dispatched after T06 acceptance",
+      "worker_commit": "294d8545d74ce71f844acb85006db66c51ea96f4",
+      "merge_commit": "f2b692a6732485e56e7f5e03df4688d8e1a5d7b6",
+      "integration_review": "../../work/spec117/issue-124-integration-review.md",
+      "review_commit": "1bfef0eb007b90173b4776bc6e0b687e160b2447",
+      "reported_validation": {
+        "fresh_postmerge": "15/15 backend;19/19 Node;test/devcompile,rootassets,12-sourceformat,Bash,diff,189sourceequality PASS",
+        "coverage": "Five changed production modules current source lines: Rankings100%,Standings98.74%,RankingLive98.97%,MatchResultLive95.95%,RoomsAccess100%; no failed/stale/layerunion",
+        "native": "Actual1/1 two-account normal return/reconnect→120prize+20net→Rebulúranking; coherent controlled chronology,187/188current sources plus1blankline qualification; captured/current bundle hash mismatch and unavailable captured bytes explicit",
+        "limits": "Failed48/49 export excluded, automatic-recovery scheduling cause qualified, sandbox diagnostic identity/session rows verified0; no whole-spec/device/capacity/owner/deploy acceptance"
+      }
     }
   },
   "integration_pr": {
