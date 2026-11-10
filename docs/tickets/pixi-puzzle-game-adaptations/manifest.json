@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 117,
-  "phase": "T06 unmerged candidate; fresh session-revocation fix implementation active",
+  "phase": "T06 integrated and scoped locally accepted; T07 ready for implementation",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/pixi-puzzle-game-adaptations.md",
@@ -650,10 +650,10 @@
       }
     },
     "frontier_issue_numbers": [
-      123
+      124
     ],
     "123": {
-      "state": "fix-in-progress",
+      "state": "integrated-local-scope-accepted",
       "blocked_by": 122,
       "upfront_direction": "../../work/spec117/standings-direction.md",
       "direction_only": false,
@@ -665,18 +665,24 @@
       "started_from": "54864704d56fcfd1b4e1ca1cc4b0c6494bb3a265",
       "receipt": "../../work/spec117/issue-123.md",
       "worker_runtime": "fresh current-model worker spec117_issue123; actual dispatch after T05 acceptance",
-      "worker_commit": "48cc103b2dfd6d13a5433c137cc57859be9018e2",
-      "integration_review": "../../work/spec117/issue-123-integration-review.md",
-      "review_commit": "a61eaf87850f73f7d72b95b9732a38f7f781c3e1",
+      "worker_commit": "95b77612d5f765d80f17a949df38a143a984bbc4",
+      "integration_review": "../../work/spec117/issue-123-revocation-integration-review.md",
+      "review_commit": "97f79bb241e3115fbe2464d2bf6d1cdb6ab02fb2",
       "fix_branch": "worker/spec117-issue123-revocation",
       "finding": "P2 AC6: real session disconnect bypasses Channel access-denied; revoked handshake fails before join, leaving stale table/summary retained. No new unauthorized server disclosure.",
       "reported_validation": {
-        "candidate": "51/51 +34/34 backend;16/16 Node; all eight affected executable modules>=80%; compile/assets/types/format PASS",
-        "native": "Final1/1 actual6participants/onePixiscene/action/124prize+24net plus explicitincomingdisplayfixtures; actualdirectorvisualPASS; earliersetupfailure/120spartialremount retained",
-        "limits": "Candidate UNMERGED; actualsocketrevocation-cache-clearing regression required, no postmergeacceptance; T07 remains gated"
+        "fresh_postmerge": "20/20 backend;19/19 Node;test/dev compile,12-source format,diff,180-file source equality PASS",
+        "coverage": "All10 current affected executable modules>=80%; fresh controller96%,Router80%,competitive90.43%,standings100%, six inherited BEAM hashes unchanged; no failed/stale/cross-layer union",
+        "native": "Original6participant/oneaction/124prize+24net native1/1 plus corrected actuallogout/refused-handshake native1/1; director focused visualPASS; source/artifact qualifications and earlier120s partial remount retained",
+        "limits": "No perpetual watcher after intentional terminal disconnect; fresh/queued disclosures reauthorize and learned denial clears; no T07actualreturn/ranking/nativecapacity/deployment/owner acceptance"
       },
       "fix_started_from": "f2241c9c8c9b03bcadbcbe79a9be52172f718352",
-      "fix_runtime": "fresh current-model worker spec117_issue123_revocation; dispatched after independent P2 review"
+      "fix_runtime": "fresh current-model worker spec117_issue123_revocation; dispatched after independent P2 review",
+      "original_worker_commit": "48cc103b2dfd6d13a5433c137cc57859be9018e2",
+      "merge_commit": "c5d711d7cb2aefa9c853c75a1212edee255af515",
+      "initial_integration_review": "../../work/spec117/issue-123-integration-review.md",
+      "fix_receipt": "../../work/spec117/issue-123-revocation.md",
+      "finding_state": "resolved and independently verified"
     },
     "125": {
       "state": "waiting-for-prerequisite",
@@ -685,6 +691,12 @@
       "director_launch": "../../work/spec117/bolas-director-launch.json",
       "direction_only": true,
       "image_generation_budget": 0
+    },
+    "124": {
+      "state": "ready-for-implementation",
+      "accepted_prerequisite": 123,
+      "ranking_map": "../../work/spec117/ranking-scope-map.md",
+      "recovery_clock_map": "../../work/spec117/recovery-ui-map.md"
     }
   },
   "integration_pr": {
