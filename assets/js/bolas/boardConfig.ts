@@ -13,7 +13,7 @@ export const boardConfig = {
   startingLines: 10, maxBubbleIndex: 24, roundMs: 180000,
   minHeterogeneity: 0.5, heterogeneityIncrement: 0.01,
   specialEvery: 3, specialChance: 0.01, blastRadius: 2, freezeMs: 5000,
-  scoreIncrement: 10, rowDurationMs: 3000,
+  scoreIncrement: 10, rowDurationMs: 3000, urgentMinLines: 8, urgentRowMs: 150, flightMs: 260,
   minAngle: -Math.PI + 0.15, maxAngle: -0.15,
   muzzleOffset: 80, flightStep: 12, flightLimit: 512, snapLimit: 96,
 } as const
