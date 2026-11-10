@@ -71,6 +71,11 @@ defmodule Juegamuchachon.Rooms do
 
   @doc false
   def enforce_policy!(gate, game_settings \\ nil) do
+    {users, _changed?} = enforce_policy_report!(gate, game_settings)
+    users
+  end
+
+  defp enforce_policy_report!(gate, game_settings) do
     unless Repo.in_transaction?(), do: raise("Room policy requires the settings transaction")
 
     if enabled?() do
@@ -100,7 +105,7 @@ defmodule Juegamuchachon.Rooms do
 
           allowed =
             gate.competition_enabled and policy.competition_enabled and
-              active_for_game < policy.max_active_rooms and
+              compatible_waiting_offer?(room) and active_for_game < policy.max_active_rooms and
               length(kept) + running < aggregate_limit(gate)
 
           if allowed,
@@ -126,9 +131,9 @@ defmodule Juegamuchachon.Rooms do
 
       Enum.each(users, &lock_wallet!/1)
       Enum.each(cancelled, fn room -> {:ok, _} = cancel_waiting_locked(room) end)
-      users
+      {users, cancelled != []}
     else
-      []
+      {[], false}
     end
   end
 
@@ -143,15 +148,22 @@ defmodule Juegamuchachon.Rooms do
   end
 
   # Operator/test integration boundary, deliberately absent from public/admin HTTP.
-  def configure_fixture(attrs) when is_map(attrs) do
+  def configure_fixture(attrs) when is_map(attrs),
+    do: configure_fixture_with(attrs, &Settings.future_changeset/2)
+
+  @doc false
+  def configure_legacy_fixture(attrs) when is_map(attrs),
+    do: configure_fixture_with(attrs, &Settings.changeset/2)
+
+  defp configure_fixture_with(attrs, changeset_fun) do
     gated_fixture(fn ->
       Repo.transact(fn ->
         gate = lock_settings!()
 
-        with {:ok, gate} <- gate |> Settings.changeset(attrs) |> Repo.update() do
+        with {:ok, gate} <- gate |> changeset_fun.(attrs) |> Repo.update() do
           settings = GameSettings.ensure!("internal-integration", gate)
           # Compatibility operator seam, not a second effective fixture store.
-          changeset = Settings.changeset(settings, attrs)
+          changeset = changeset_fun.(settings, attrs)
 
           changeset =
             Ecto.Changeset.put_change(
@@ -168,6 +180,19 @@ defmodule Juegamuchachon.Rooms do
 
   def open_fixture_room, do: open_game_room("internal-integration")
 
+  @doc false
+  def open_legacy_fixture_room do
+    gated_fixture(fn ->
+      Repo.transact(fn ->
+        gate = lock_settings!()
+        settings = GameSettings.get("internal-integration", gate)
+
+        with :ok <- admission_capacity(gate, settings),
+             do: Repo.insert(struct(Room, InternalFixture.quote(settings)))
+      end)
+    end)
+  end
+
   @doc "Open one future offer using this game's current validated conditions."
   def open_game_room(key) when key in ["internal-integration", "snake-primitive", "rebulu"] do
     if Integration.enabled?(key) do
@@ -176,7 +201,7 @@ defmodule Juegamuchachon.Rooms do
         settings = GameSettings.get(key, gate)
 
         with :ok <- admission_capacity(gate, settings),
-             {:ok, quote} <- current_quote(settings) do
+             {:ok, quote} <- future_quote(settings) do
           Repo.insert(struct(Room, quote))
         end
       end)
@@ -188,6 +213,80 @@ defmodule Juegamuchachon.Rooms do
   end
 
   def open_game_room(_), do: {:error, :unsupported_game}
+
+  # Backward-compatible private operator protocol. The unchanged operator uses
+  # this call for retained twelve-seat policies; ordinary/public future offers
+  # never inherit that exception. Match exactly its existing safety guards.
+  defp future_quote(%{game_key: "snake-primitive"} = settings) do
+    adapter = Application.get_env(:juegamuchachon, Juegamuchachon.Mailer)[:adapter]
+
+    legacy? =
+      Juegamuchachon.Benchmarks.fixtures_enabled?() and
+        adapter in [Swoosh.Adapters.Local, Swoosh.Adapters.Test] and
+        Application.get_env(:juegamuchachon, :payment_adapter, Juegamuchachon.Payments.Mock) ==
+          Juegamuchachon.Payments.Mock
+
+    if legacy?, do: current_quote(settings), else: six_seat_quote(settings)
+  end
+
+  defp future_quote(settings), do: six_seat_quote(settings)
+
+  defp six_seat_quote(settings) do
+    with true <- settings.min_players == 2 and settings.max_players in 2..6,
+         {:ok, quote} <- current_quote(settings) do
+      {:ok, quote}
+    else
+      false -> {:error, :incompatible_offer}
+      error -> error
+    end
+  end
+
+  defp compatible_waiting_offer?(room),
+    do:
+      room.min_players == 2 and room.max_players in 2..6 and
+        match?({:ok, _}, Juegamuchachon.Games.Contracts.freeze(room))
+
+  @doc "Bounded current Rebulú offers, serialized with starts, policy and financial finality."
+  def replenish_offers do
+    # Deliberately not GameSettings.keys/0 or Integration.enabled?/0: those also
+    # contain private fixtures and the retired Snake. No future game is offered.
+    if Integration.enabled?("rebulu") and not is_nil(Juegamuchachon.GameRuntime.boot_id()) do
+      result =
+        Repo.transact(fn ->
+          gate = lock_settings!()
+          {users, policy_changed?} = enforce_policy_report!(gate, nil)
+          settings = GameSettings.get("rebulu", gate)
+
+          offers =
+            if not availability().draining do
+              Enum.reduce_while(1..min(aggregate_limit(gate), 10), [], fn _, offers ->
+                with :ok <- admission_capacity(gate, settings),
+                     {:ok, quote} <- future_quote(settings),
+                     {:ok, room} <- Repo.insert(struct(Room, quote)) do
+                  {:cont, [room | offers]}
+                else
+                  _ -> {:halt, offers}
+                end
+              end)
+            else
+              []
+            end
+
+          {:ok, {Enum.reverse(offers), users, policy_changed?}}
+        end)
+
+      case result do
+        {:ok, {offers, users, policy_changed?}} ->
+          if offers != [] or policy_changed?, do: notify_policy(users)
+          {:ok, offers}
+
+        error ->
+          error
+      end
+    else
+      {:ok, []}
+    end
+  end
 
   defp current_quote(%{game_key: "internal-integration"} = settings),
     do: {:ok, InternalFixture.quote(settings)}

@@ -84,6 +84,30 @@ defmodule Juegamuchachon.RoomsRuntimeTest do
            ) == 1
   end
 
+  test "repeated tracking and a poll retain the active lease and one death monitor", %{
+    token: token,
+    room: room,
+    user: user
+  } do
+    pid = client(token, room.id)
+    [connection] = Repo.all(Rooms.Connection)
+    before = Process.info(Process.whereis(Runtime), :monitors)
+    assert :ok = Runtime.track(connection.id, pid)
+    assert Process.info(Process.whereis(Runtime), :monitors) == before
+    send(Runtime, :poll)
+    _ = :sys.get_state(Runtime)
+    assert monitored?(pid)
+    assert {:ok, _} = Rooms.heartbeat(token, connection.id)
+    assert Repo.get!(Wallet, user.id).reserved_minor == 1000
+    send(pid, :stop)
+    await(fn -> Repo.get!(Wallet, user.id).reserved_minor == 0 end)
+
+    assert Repo.aggregate(
+             from(o in Operation, where: o.user_id == ^user.id and o.kind == "room_release"),
+             :count
+           ) == 1
+  end
+
   test "the supervised poller uses controlled time to expire abandoned HTTP admission", %{
     user: user
   } do

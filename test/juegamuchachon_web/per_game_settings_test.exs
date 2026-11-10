@@ -44,7 +44,14 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
     {:ok, fixture} = Rooms.open_fixture_room()
     response = post(owner, @path, %{"game" => "snake-primitive", "settings" => snake()})
     assert redirected_to(response) == @path <> "?game=snake-primitive"
-    assert Repo.get!(Room, old.id) == old
+    # Twelve-seat waiting legacy policy is incompatible with new ordinary
+    # admission, so cancel it without rewriting its saved financial conditions.
+    assert Repo.get!(Room, old.id).status == "cancelled"
+
+    assert Map.drop(Repo.get!(Room, old.id), [:status, :updated_at]) ==
+             Map.drop(old, [:status, :updated_at])
+
+    assert old.max_players == 12
     assert Repo.get!(Room, fixture.id) == fixture
     assert Repo.get!(Settings, 1).entry_minor == 1000
     {:ok, _} = Rooms.cancel_fixture_room(old.id)

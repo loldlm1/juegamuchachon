@@ -3,11 +3,11 @@ defmodule Juegamuchachon.Rooms.Settings do
   import Ecto.Changeset
   @primary_key {:id, :integer, autogenerate: false}
   schema "room_settings" do
-    field :max_active_rooms, :integer, default: 2
+    field :max_active_rooms, :integer, default: 4
     field :practice_enabled, :boolean, default: true
     field :competition_enabled, :boolean, default: true
     field :min_players, :integer, default: 2
-    field :max_players, :integer, default: 12
+    field :max_players, :integer, default: 6
     field :entry_minor, :integer, default: 1000
     field :fee_basis_points, :integer, default: 1500
     field :fee_version, :string, default: "fixture-fee-v1"
@@ -19,6 +19,23 @@ defmodule Juegamuchachon.Rooms.Settings do
     settings
     |> cast(attrs, [:competition_enabled, :practice_enabled])
     |> validate_required([:competition_enabled, :practice_enabled])
+  end
+
+  # Saved/private legacy contracts retain twelve-seat precision. Only future
+  # ordinary policy uses the selected six-seat ceiling.
+  def future_changeset(settings, attrs),
+    do: settings |> changeset(attrs) |> validate_number(:max_players, less_than_or_equal_to: 6)
+
+  def admission_changeset(settings, attrs) do
+    settings
+    |> modes_changeset(attrs)
+    |> cast(attrs, [:max_active_rooms])
+    |> validate_required([:max_active_rooms])
+    |> validate_count_input(attrs)
+    |> validate_number(:max_active_rooms,
+      greater_than: 0,
+      less_than_or_equal_to: Juegamuchachon.Admin.RoomSettings.capacity_limit()
+    )
   end
 
   def changeset(settings, attrs) do
@@ -43,8 +60,7 @@ defmodule Juegamuchachon.Rooms.Settings do
     ])
     |> validate_number(:max_active_rooms,
       greater_than: 0,
-      less_than_or_equal_to:
-        min(Application.get_env(:juegamuchachon, :rooms_capacity_limit, 2), 100)
+      less_than_or_equal_to: Juegamuchachon.Admin.RoomSettings.capacity_limit()
     )
     |> validate_inclusion(:min_players, [2])
     |> validate_number(:max_players,
@@ -66,5 +82,16 @@ defmodule Juegamuchachon.Rooms.Settings do
     )
     |> validate_format(:fee_version, ~r/\A[a-zA-Z0-9._-]{1,64}\z/)
     |> validate_format(:rules_version, ~r/\A[a-zA-Z0-9._-]{1,64}\z/)
+    |> validate_count_input(attrs)
+  end
+
+  defp validate_count_input(changeset, attrs) do
+    # Ecto replaces empty values with schema defaults. An explicit empty
+    # administrator count must be an error, never an implicit allocation edit.
+    value = Map.get(attrs, "max_active_rooms", Map.get(attrs, :max_active_rooms, :omitted))
+
+    if is_nil(value) or (is_binary(value) and String.trim(value) == ""),
+      do: add_error(changeset, :max_active_rooms, "no puede estar vacío"),
+      else: changeset
   end
 end

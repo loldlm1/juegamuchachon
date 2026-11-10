@@ -114,6 +114,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsController do
         values: RoomSettings.values(settings, attrs),
         errors: errors,
         capacity_limit: RoomSettings.capacity_limit(),
+        capacity_status: RoomSettings.capacity_status(admission),
         games: Catalog.list_public_games(),
         availability: Juegamuchachon.Rooms.availability(key),
         game_modes: settings,
