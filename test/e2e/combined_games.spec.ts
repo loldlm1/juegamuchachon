@@ -5,6 +5,7 @@ import {performance} from 'node:perf_hooks'
 import {test,expect} from './support/private'
 import {passwordLogin} from './support/player'
 import {runCombinedFixture} from './support/combined_fixture.mjs'
+import type {Page,Locator} from '@playwright/test'
 
 test.skip(process.env.E2E_BOLAS!=='1'||process.env.E2E_BOLAS_DOMAIN_CLOCK!=='1'||process.env.E2E_DATABASE!=='juegamuchachon_e2e_spec117_i128','Requires the owned paired-clock T11 combined harness.')
 // Start conservatively before test-scoped setup, rather than granting each
@@ -33,6 +34,11 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
   mark(name);let timer:ReturnType<typeof setTimeout>|undefined
   try{return await Promise.race([promise,new Promise<never>((_,reject)=>{timer=setTimeout(()=>reject(Error(`Bounded operation timed out: ${name}`)),ms)})])}
   finally{clearTimeout(timer)}
+ }
+ const activate=async(actor:Page,control:Locator,name:string)=>{
+  mark(`${name}:ready`);await expect(control).toBeVisible();await expect(control).toBeEnabled()
+  await bounded(`${name}:focus`,control.focus(),5000);await expect(control).toBeFocused()
+  await bounded(`${name}:enter`,actor.keyboard.press('Enter'),5000);mark(`${name}:activated`)
  }
  page.on('pageerror',e=>errors.push(e.message))
  page.on('request',r=>{if(practicing&&/\/game(?:\?|\/)|\/salas\/.*\/(entrar|salir)/.test(r.url()))practiceTraffic.push(new URL(r.url()).pathname)})
@@ -83,7 +89,7 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
  const exit=async(id:string)=>{
   // Use the accepted navigation seam. Object teardown itself is verified by
   // source-bound scene/client tests; navigation can discard its JS context.
-  mark(`exit:${id}`);await page.locator(id).click({timeout:5000})
+  await activate(page,page.locator(id),`exit:${id}`)
   await expect(page.locator('canvas')).toHaveCount(0)
   const absentOrDisposed=await bounded(`exit-observation:${id}`,page.evaluate(()=>{
    const app=(window as any).__combinedApps?.at(-1)
@@ -92,23 +98,22 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
   expect(absentOrDisposed).toBe(true)
   lifecycle.push({id,destinationCanvases:0,previousAppAbsentOrDisposed:true})
  }
- await passwordLogin(page,seed.users[0]);const before=account('before-practice')
+ await passwordLogin(page,seed.users[0],undefined,submit=>activate(page,submit,'primary:login-submit'));const before=account('before-practice')
  for(const [key,prefix] of [['rebulu','rebulu'],['que-bolas','bolas']]){
   practicing=true
   await page.coverage.startJSCoverage({resetOnNavigation:false})
   await page.goto(`/practica/${key}`)
   const root=page.locator(`#${prefix}-practice`),host=page.locator(`#${prefix}-board`)
   await expect(page.locator(`#${prefix}-start`)).toBeEnabled();await expect(host.locator('canvas')).toHaveCount(1)
-  mark(`practice:${prefix}:start`)
-  if(prefix==='bolas'){
-   await bounded('practice:bolas:start-focus',page.locator('#bolas-start').focus(),5000)
-   await bounded('practice:bolas:start-enter',page.keyboard.press('Enter'),5000)
-  }else await page.locator(`#${prefix}-start`).click()
+  await activate(page,page.locator(`#${prefix}-start`),`practice:${prefix}:start`)
   await expect(root).toHaveAttribute('data-status','playing');mark(`practice:${prefix}:playing`)
-  await expect(host).toBeFocused();await page.keyboard.press('ArrowRight')
-  if(prefix==='bolas'){await page.keyboard.press('Enter');await expect(root).toHaveAttribute('data-busy','false')}
+  await expect(host).toBeFocused();await bounded(`practice:${prefix}:aim`,page.keyboard.press('ArrowRight'),5000)
+  if(prefix==='bolas'){await activate(page,page.locator('#bolas-fire'),'practice:bolas:fire');await expect(root).toHaveAttribute('data-busy','false')}
   else await expect(page.locator('#rebulu-cell')).toContainText('columna')
-  await page.locator(`#${prefix}-restart`).click();await expect(root).toHaveAttribute('data-status','playing');await expect(page.locator(`#${prefix}-score`)).toHaveText('0')
+  const menu=page.locator(`#${prefix}-menu`)
+  await activate(page,menu.locator('summary'),`practice:${prefix}:menu-open`);await expect(menu).toHaveAttribute('open','')
+  await activate(page,menu.locator('summary'),`practice:${prefix}:menu-close`);await expect(menu).not.toHaveAttribute('open','')
+  await activate(page,page.locator(`#${prefix}-restart`),`practice:${prefix}:restart`);await expect(root).toHaveAttribute('data-status','playing');await expect(page.locator(`#${prefix}-score`)).toHaveText('0');await expect(host).toBeFocused()
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
   await expect(page.locator(`#${prefix}-status`)).not.toBeEmpty()
   await bounded(`screenshot:${prefix}`,page.screenshot({path:join(directory,`${prefix}-practice.png`),fullPage:true}))
@@ -121,22 +126,25 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
  other.setDefaultTimeout(5000);other.setDefaultNavigationTimeout(10000)
  try{
   for(const [index,actor] of [page,other].entries()){
-   if(index){mark('secondary:login');await passwordLogin(actor,seed.users[index])}
+   if(index){mark('secondary:login');await passwordLogin(actor,seed.users[index],undefined,submit=>activate(actor,submit,'secondary:login-submit'))}
    mark(`${index?'secondary':'primary'}:room`)
    await actor.goto(`/salas/${seed.room}`);await expect(actor.locator('[data-phx-main]')).toHaveClass(/phx-connected/)
    mark(`${index?'secondary':'primary'}:reserve`)
-   await actor.getByRole('button',{name:'Reservar entrada y plaza',exact:true}).click();await expect(actor.locator('#room-ready')).toBeEnabled()
+   await activate(actor,actor.getByRole('button',{name:'Reservar entrada y plaza',exact:true}),`${index?'secondary':'primary'}:reserve`);await expect(actor).toHaveURL(new URL(`/salas/${seed.room}`,baseURL).href);await expect(actor.locator('#room-ready')).toBeEnabled()
   }
-  for(const [index,actor] of [page,other].entries()){mark(`${index?'secondary':'primary'}:ready`);await actor.locator('#room-ready').click()}
+  for(const [index,actor] of [page,other].entries()){
+   await activate(actor,actor.locator('#room-ready'),`${index?'secondary':'primary'}:ready`)
+   if(!index)await expect(actor.locator('#room-ready-status')).toHaveText('Listo')
+  }
   await expect(page.locator('#match-started')).toBeVisible()
   const href=await page.locator('#open-game').getAttribute('href');if(!href)throw Error('Missing actual match link')
   const match=href.split('/').at(-1)!,proof=(name:string)=>fixture(`proof:${name}`,`Juegamuchachon.BolasBrowserFixture.recovery_proof("${match}", "${seed.users[0]}")`)
   const frozen=proof('frozen');expect(frozen.entries).toBe(2);expect(frozen.runtime_started_at).toBeTruthy()
-  await page.coverage.startJSCoverage({resetOnNavigation:false});await page.goto(href)
+  await page.coverage.startJSCoverage({resetOnNavigation:false});await activate(page,page.locator('#open-game'),'primary:open-game');await expect(page).toHaveURL(new URL(href,baseURL).href)
   const root=page.locator('#authoritative-game'),host=page.locator('#bolas-board')
   await expect(root).toHaveAttribute('data-status','running');await expect(host.locator('canvas')).toHaveCount(1)
   await expect(page.locator('#rebulu-standings-body tr')).toHaveCount(2);await expect(page.locator('#bolas-fire')).toBeEnabled()
-  await host.focus();await page.keyboard.press('ArrowRight');await page.keyboard.press('Enter')
+  await bounded('competition:board-focus',host.focus(),5000);await expect(host).toBeFocused();await bounded('competition:aim',page.keyboard.press('ArrowRight'),5000);await activate(page,page.locator('#bolas-fire'),'competition:fire')
   await expect(root).toHaveAttribute('data-sequence','1');await expect.poll(()=>states.some(s=>s.lastAction!==null)).toBe(true)
   await expect(page.locator('#bolas-fire')).toBeEnabled()
   const played=states.find(s=>s.lastAction!==null);expect(played.lastAction.path.length).toBeGreaterThan(1)
@@ -145,7 +153,7 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
   expect(proof('before-return')).toEqual(frozen)
   writeFileSync(`/tmp/${process.env.E2E_DATABASE}_bolas_clock`,'30000',{mode:0o600})
   const beforeReturn=states.length,priorConnection=connection
-  await page.coverage.startJSCoverage({resetOnNavigation:false});mark('return:before-open');await page.locator('#open-game').click({timeout:5000});mark('return:after-open')
+  await page.coverage.startJSCoverage({resetOnNavigation:false});mark('return:before-open');await activate(page,page.locator('#open-game'),'return:open-game');await expect(page).toHaveURL(new URL(href,baseURL).href);mark('return:after-open')
   await expect(root).toHaveAttribute('data-status','running',{timeout:15000});await expect(root).toHaveAttribute('data-sequence','1')
   await expect(host.locator('canvas')).toHaveCount(1);await expect(page.locator('#rebulu-standings-body tr')).toHaveCount(2)
   await expect.poll(()=>states.slice(beforeReturn).some(s=>s.connection>priorConnection&&s.elapsed_ms>=30000)).toBe(true)
@@ -161,18 +169,20 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
   expect(native.overflow).toBe(false);expect(native.buttons.every(h=>h>=44)).toBe(true)
   await archive('bolas-returned')
   writeFileSync(`/tmp/${process.env.E2E_DATABASE}_bolas_clock`,'180000',{mode:0o600})
-  mark('result:before-open');await page.locator('#view-match-result').click({timeout:5000});mark('result:after-open');await expect(page.locator('#result-status')).toContainText('liquidada una vez',{timeout:15000})
+  mark('result:before-open');await activate(page,page.locator('#view-match-result'),'result:open');await expect(page).toHaveURL(new URL(`${href}/resultado`,baseURL).href);mark('result:after-open');await expect(page.locator('#result-status')).toContainText('liquidada una vez',{timeout:15000})
   const expectedNet=played.score>0?2000:-1500,expectedPrize=expectedNet+10000
   await expect(page.locator('#match-prize')).toContainText(expectedPrize===12000?'120 chapitas':'85 chapitas')
-  await page.locator('#result-ranking').click();await expect(page.locator('#ranking')).toHaveAttribute('data-game','que-bolas')
+  await activate(page,page.locator('#result-ranking'),'ranking:open');await expect(page.locator('#ranking')).toHaveAttribute('data-game','que-bolas')
   await expect(page.locator('#ranking-own')).toBeVisible();await expect(page.locator('#ranking-counts')).toContainText(expectedNet>0?'1 de 2':'0 de 2')
-  await page.locator('#ranking-historical').click();await page.locator('#ranking-daily').click();await page.locator('#ranking-refresh').click();await expect(page.locator('#ranking-own')).toBeVisible()
-  await page.locator('#ranking-game-rebulu').click();await expect(page.locator('#ranking-counts')).toContainText('0 de 0');await expect(page.locator('#ranking-own-empty')).toBeVisible()
+  await activate(page,page.locator('#ranking-historical'),'ranking:historical');await expect(page.locator('#ranking')).toHaveAttribute('data-period','historical')
+  await activate(page,page.locator('#ranking-daily'),'ranking:daily');await expect(page.locator('#ranking')).toHaveAttribute('data-period','daily')
+  await activate(page,page.locator('#ranking-refresh'),'ranking:refresh');await expect(page.locator('#ranking-refresh')).toBeEnabled();await expect(page.locator('#ranking-own')).toBeVisible()
+  await activate(page,page.locator('#ranking-game-rebulu'),'ranking:rebulu');await expect(page.locator('#ranking')).toHaveAttribute('data-game','rebulu');await expect(page.locator('#ranking')).toHaveAttribute('data-period','daily');await expect(page.locator('#ranking-counts')).toContainText('0 de 0');await expect(page.locator('#ranking-own-empty')).toBeVisible()
   mark('settlement:final-proof')
   const settled=proof('settled');expect(settled.net_minor).toBe(expectedNet);expect(settled.prize_minor).toBe(expectedPrize);expect(settled.settlement_operations).toBe(1);expect(settled.frozen_sha256).toBe(frozen.frozen_sha256)
   expect(errors).toEqual([])
   await flushArchives()
-  const sourceFiles=['assets/js/app.js','assets/js/bolas/competitive.ts','assets/js/bolas/scene.ts','assets/js/bolas/practice.ts','assets/js/rebulu/scene.ts','assets/js/rebulu/practice.ts','assets/css/bolas.css','lib/juegamuchachon/rankings.ex','lib/juegamuchachon_web/live/ranking_live.ex','test/e2e/support/bolas_harness.ex','test/e2e/support/combined_fixture.mjs','test/e2e/combined_games.spec.ts']
+  const sourceFiles=['assets/js/app.js','assets/js/bolas/competitive.ts','assets/js/bolas/scene.ts','assets/js/bolas/practice.ts','assets/js/rebulu/scene.ts','assets/js/rebulu/practice.ts','assets/css/bolas.css','lib/juegamuchachon/rankings.ex','lib/juegamuchachon_web/live/ranking_live.ex','test/e2e/support/bolas_harness.ex','test/e2e/support/combined_fixture.mjs','test/e2e/support/player.ts','test/e2e/combined_games.spec.ts']
   writeFileSync(join(directory,'runtime.json'),JSON.stringify({browser:browser.version(),native,practiceGames:2,practiceTraffic:0,practiceAccountUnchanged:true,lifecycle,actualShots:1,actualParticipants:2,returnedElapsedMs:returned.elapsed_ms,returnedScore:returned.score,frozen,settled,artifacts,sourceHashes:Object.fromEntries(sourceFiles.map(path=>[path,sha(readFileSync(path))])),ordinaryBrowserTime:true,pairedControlledServerClock:true},null,2),{mode:0o600})
  }finally{
   const latest=states.at(-1)

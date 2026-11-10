@@ -1,15 +1,17 @@
 import { randomUUID } from 'node:crypto';
-import { expect, type Page } from '@playwright/test';
+import { expect, type Page, type Locator } from '@playwright/test';
 
 export const fixturePassword = 'synthetic player password 2026';
 
-export async function passwordLogin(page: Page, identifier: string, password = fixturePassword) {
+export async function passwordLogin(page: Page, identifier: string, password = fixturePassword, activate?: (submit: Locator) => Promise<void>) {
   await page.goto('/users/log-in');
   await expect(page.locator('[data-phx-main]')).toHaveClass(/phx-connected/);
   const form = page.locator('#login_form_password');
   await form.getByLabel('Usuario o correo', {exact: true}).fill(identifier);
   await form.getByLabel('Contraseña', {exact: true}).fill(password);
-  await form.getByRole('button', {name: 'Iniciar sesión', exact: true}).click();
+  const submit = form.getByRole('button', {name: 'Iniciar sesión', exact: true});
+  if (activate) await activate(submit);
+  else await submit.click();
   await expect(page.locator('a[href="/users/settings"]')).toBeVisible();
 }
 

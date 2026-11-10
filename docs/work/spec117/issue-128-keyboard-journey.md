@@ -1,0 +1,40 @@
+# T11 / #128 — coherent native keyboard journey
+
+**Focused characterization GREEN; complete combined acceptance remains absent.** This test-only continuation starts at `9d1927b460e7828c32d4a3180730e14c1f9b58a8`, preserving the [failed frozen attempt](issue-128-combined-acceptance.md) and its all-ten-criterion matrix. Root approved the coherent native keyboard route after independent actual-DOM/AC7 scope review. Current integration `832f7c0` was merged; immutable review baseline remains `fd99041df35790d87107f0240b1e9cd1f1a6a899`. Root owns integration, the shared record/manifest, GitHub, final all-twelve review and owner QA. T11 is still unaccepted: AC3/8 partial, AC7 missing; eleven of twelve tickets remain accepted locally.
+
+## Scoped test change
+
+The local `activate(actor, control, phase)` in [combined_games.spec.ts](../../../test/e2e/combined_games.spec.ts) records safe phases, requires a visible/enabled control, bounds its native focus, verifies focus and bounds native Enter. The same helper handles both actors' actual login-submit/reservation/Ready controls and primary practice Start/Fire/Restart/actual Exit IDs, summary open/close, original open-game links, result and ranking controls. Practice Exit links remain outside the menus. Native summaries open/close their real details and their `open` state is awaited; no catalog-link substitution or focus on a noninteractive wrapper occurs.
+
+The optional fourth callback in [passwordLogin](../../../test/e2e/support/player.ts) selects this activation only for the combined case. Existing two-/three-argument callers retain their default password/explicit password and native pointer-submit branch. The real form/LiveView submission path, fields and destination-readiness check remain; no direct submit, DOM click, synthetic event dispatch or programmatic game state was added.
+
+Keyboard command completion is followed by explicit real destination/status waits. Ranking historical and daily patches await actual `data-period`, refresh awaits its enabled response, and the Rebulú switch awaits its actual game/period before the original empty-own/count assertions. Original practice/account/no-traffic, frozen entry/runtime start, new connection/frame/revision/elapsed/rendered board/freeze/points/queue, exact net/prize/once-only settlement and game-scoped ranking oracles remain. Both actors retain 5 s action/10 s navigation defaults; 15 s return, 180 s whole case, conservative fixture deadline/SIGKILL/sanitized errors and 7 s cleanup reserve are unchanged. The login support source joins the final runtime hash list.
+
+## Actual focused checks
+
+| Check | Actual result and limit |
+| --- | --- |
+| ONE tiny actual Bolas no-DB native keyboard fixture | PASS/exit 0. Exact PracticeHTML section, current modules, tokens/CSS/local Montserrat and the current activation helper body verbatim. Start→aim→actual Fire→native summary open/close→Restart→actual Exit. Each control produced a trusted native click. Busy history was false→true→false, pending flight cleared; Restart drew elapsed 0/remaining 180000/score 0/no pending shot/125 balls and restored host focus. No clock, seed, rules or score mutation. |
+| Actual Exit cleanup and navigation | PASS. A fixture-only synchronous Exit click-bubble observer, after the actual handler and before normal href navigation, stored metadata in its disposable same-origin sessionStorage: disposed root, 0 canvases, 1 view destroy, cleanup hook removed and actual app stage/renderer/ticker disposed. Destination navigation then passed with 0 canvases. This is a direct pre-navigation observation in this tiny fixture, separately scoped from the combined destination-absence oracle; no pagehide/console/polling repair loop. |
+| Actual login helper, controlled Node module-mock seam | 4/4 PASS, 0 failed, 0.728 s. Existing two-/three-argument defaults, optional actual-submit locator callback once, retained destination-readiness wait and callback-error propagation without pointer fallback. This checks the actual imported helper against fake page/locator boundaries; it is not an authentication/LiveView browser journey. Existing experimental/type-module warnings retained. |
+| Final Playwright collection/direct review | PASS: exactly the existing one Chromium combined case. Local links, diff, unchanged production/dependencies/bounded-child helper, source/runtime binding, private modes and cleanup pass. No whole combined case, Phoenix, PostgreSQL, competition or MCP run occurred in this continuation. |
+
+ECC `tdd-workflow` remained the sole selected implementation cycle, explicitly replacing delegated Matt TDD. These are small test-support changes and characterizations that were GREEN at their first valid execution; no production regression RED, historical timeout cause or new product fix is invented. No new dependency, test framework or application code/CSS/rule/financial/privacy change was made. Native Enter/focus proves neither full Tab order nor pointer equivalence. Earlier pointer/lifecycle evidence remains separately attributed to [T08](issue-125.md), [T09](issue-126.md) and [Start inspection](issue-128-start-inspection.md).
+
+## Source, runtime and delivery limits
+
+Private 0700/0600 evidence is under `/home/loldlm/.local/state/juegamuchachon/spec117/issue128/coherent-keyboard/`: actual driver/extracted helper, phases/result/raw V8/served bundle/map, compatibility target/log, collection, environment, source bindings, command/direct checks and cleanup. Actual V8 source equals the retained served fixture bundle and all five original Bolas map contents equal current disk. All 226 frozen sources still match. V8 stopped before Exit; the subsequent cleanup observation supplies no Exit coverage percentage. No new native percentage, full-application coverage, acceptance coverage or cross-run union is claimed.
+
+| Exact current source | SHA256 |
+| --- | --- |
+| combined harness | `e86429195d9f2d3063509aa44f4aedf497b431ef51b60b8cc52477f16f0e9ae4` |
+| login helper | `01edef5ce4e067f2d68095ed072c08dd8d86af867ff07457bb5a30c88b1c1bce` |
+| actual fixture bundle | `cb3641b63271469077e4b66d0762d7fd16446ff16efa26212ae9601d15d4823a` |
+
+Unchanged exact-source measurements remain inherited: Rankings 136/137 (99.27%), RankingLive 100/101 (99.01%), competitive 139/151 (92.05%), shared standings 77/77; the bounded child helper retains 14/14 lines, 1/1 functions, 6/6 branches with its existing direct-V8 qualification. Full missing sets and native/template limits remain in the earlier receipts. No percentage was measured for the new local activation or login callback, and strict TypeScript remains unavailable.
+
+Root independently verified the continuing actual native `juegamuchachon-pixi-engineer`/current `gpt-6.1-sol`/effective `max`, child `01a1c78c-7e48-71d0-9667-9f72370c9864`, follow-up 23:03:49.087Z in `issue128/coherent-keyboard-runtime.json`. This is continuation evidence, not a fresh launch or owner acceptance. Project Pixi/identity guidance was applied directly; no recursive agent, excluded ECC skill, new visual direction or MCP trial was used.
+
+The tiny browser was Chromium 156.0.8078.4/WebGLRenderer, 390×844/DPR 1, reduced motion, with zero page errors; Node 24.16.0/npm 11.13.0 ran on the existing Linux AMD A8 four-CPU driver. Cgroup ancestry/browser acceleration limits remain incomplete. Natural clocks and this short functional observation establish no native performance, physical-device, capacity or historical slowdown claim. Browser/context/server/temp files closed; final cleanup found 0 owned jobs/profiles, its fixture port free and no T11 clock. No database, owner/staging/amigo identity or existing clock was touched.
+
+**Next action:** root independently reviews this candidate and its preserved oracles before deciding any further combined acceptance. None was authorized or run here. Final all-twelve Standards/Spec review and owner QA remain; standalone frontend/artwork/assets still precede reviewed Phoenix/frontend/backend binding, with no hosted preview/deployment/final main merge/release authorized.
