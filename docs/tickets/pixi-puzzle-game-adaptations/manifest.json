@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 117,
-  "phase": "T03 locally accepted; T04 authoritative Rebulú/main and pure payout component in progress",
+  "phase": "T05 integrated and scoped locally accepted; T06 ready for implementation",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/pixi-puzzle-game-adaptations.md",
@@ -631,25 +631,36 @@
       ]
     },
     "122": {
-      "state": "implementation-in-progress",
+      "state": "integrated-local-scope-accepted",
       "accepted_prerequisite": 121,
       "branch": "worker/spec117-issue122",
       "started_from": "db7c9fb5de757099170d35aa53e61210c103cea7",
       "reasoning": "current model; xhigh",
       "receipt": "../../work/spec117/issue-122.md",
       "early_review": "../../work/spec117/issue-122-early-review.md",
-      "scope_clarification": "Allocation coherence uses actual registered public games only (Rebulú now); no future Bolas ledger/config/offer. T10/T11 must extend and verify3+2>=5 when actual Bolas registers. Actual all-game occupancy remains counted."
+      "scope_clarification": "Allocation coherence uses actual registered public games only (Rebulú now); no future Bolas ledger/config/offer. T10/T11 must extend and verify3+2>=5 when actual Bolas registers. Actual all-game occupancy remains counted.",
+      "worker_commit": "3cfde31f241f0de86cb7a86a78b108b63b4b64c3",
+      "merge_commit": "99b111ccd21c917787450414319bd7d75ed4bcff",
+      "integration_review": "../../work/spec117/issue-122-integration-review.md",
+      "review_commit": "0a78bd5ac73b8973c1ce22c76e6a02457370a3dd",
+      "reported_validation": {
+        "fresh_postmerge": "35/35 actual room/race/Runtime plus3/3 selected admin-access; test/dev compile,20-source format,diff,372-file source equality PASS",
+        "coverage": "All eight current affected executable modules>=80%; source-qualified175/84/5/15 evidence and exact Runtime47/58 same-source-line union independently verified",
+        "limits": "Prior native lobby1/1 inherited; screenshot predates final copy-only tie paragraph; no whole-app/native-capacity/deployment/owner acceptance; original issue staysOPEN until expected completePR event"
+      }
     },
     "frontier_issue_numbers": [
-      122
+      123
     ],
     "123": {
-      "state": "waiting-for-prerequisite",
+      "state": "ready-for-implementation",
       "blocked_by": 122,
       "upfront_direction": "../../work/spec117/standings-direction.md",
       "direction_only": true,
       "director_runtime": "actual project juegamuchachon-art-director role; current model preserved; xhigh",
-      "image_generation_budget": 0
+      "image_generation_budget": 0,
+      "accepted_prerequisite": 122,
+      "backend_map": "../../work/spec117/standings-backend-map.md"
     }
   },
   "integration_pr": {
