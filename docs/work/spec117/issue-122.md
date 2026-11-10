@@ -71,6 +71,7 @@ Only `rooms.ex` and `rooms/settings.ex` changed after the175-case freeze. The fr
 | Admin.RoomSettings |91/102 ·89.22%|175-case export; source unchanged|
 | AdminRoomSettingsController |49/58 ·84.48%|175-case export; source unchanged|
 | AdminRoomSettingsHTML |85/92 ·92.39%|175-case export; source unchanged|
+| GameComponents |52/59 ·88.14%|Fresh15-case copy-follow-up export|
 
 Runtime's exact source SHA256 is `54db6e5818e6af9a25e82f9d67eeffb8d08b006f60df20f7ff8a17809686e907` in both successful exports. Independently imported175-case45/58 and5-case46/58 results have the identical58-source-line universe. Their explicit covered-line union is47/58; neither counters, functions, branches, other modules nor browser layers are combined. Remaining Runtime gaps are21,34,42,48,71,72,73,104,113,123,129 (exceptional/unavailable/retry/connection-limit paths). `coverage-{175,reviewed,runtime}-parsed.json` retains raw line sets/source hashes; `coverage-qualified.json` records each selected source/export and the Runtime union. Current Rooms SHA is `424bd57b97d452cc8f40ecd6161dbcadad9dc7bf6ebabbc96cd16e0b26f82beb`; Settings is `f1566de041fdaf70a0513100dcca4dd0ea153788ab78deea56d5721c14c9cdac`. Stale175 data for these two modules is excluded. This is affected-module line coverage, not whole-application or exhaustive-path coverage. Config/migration code receives direct boot/schema validation rather than invented module coverage. Benchmarks.Operator is byte-identical to the accepted base.
 
@@ -97,6 +98,14 @@ env -u DISPLAY -u WAYLAND_DISPLAY ERL_FLAGS='+S 4:4' E2E_REBULU=1 \
 ```
 
 The first attempt stopped on a fixture Ecto named-binding compile error; it is setup failure, not product RED. After that correction, the check reached the actual one-player lobby and found that its correct countdown element is absent, rather than present with another label. The assertion was corrected; the final run passes. It observes no countdown with one connected account, the visible countdown after the rival connects, both public names/connection/readiness, no premature first-Listo start, no390px overflow and the same frozen match link in both tabs. The inspected private390×3517 full-page capture shows connected2/Listo1 and59 seconds remaining, readable wrapped terms/payouts and ordinary controls. This is functional existing presentation, not the later full design binding.
+
+## Final financial-copy correction
+
+The earlier390px capture exposed an ambiguous inherited example: “two equal scores” does not always pay85 in a room with more participants. The final paragraph now explicitly says **all participants tie**, including zero points, under the **initial Entrada100/commission15%**. Only that paragraph changes; the saved-contract-dependent room/prize table, payout math and gameplay remain intact. This copy-only correction uses direct validation, without prose assertion tests or a native rerun.
+
+The fresh current-byte selection `test/juegamuchachon_web/{rebulu_authoritative_journey,snake_viewport_rendering,rooms_journey}_test.exs --seed 122117 --cover --export-coverage spec117-i122-copy` passes **15/15**,17.9s, with matching372-file before/after manifests. Newly affected `GameComponents` is **52/59 source lines =88.14%**, SHA256 `e5c26400f01833f47270386ebe960622dfb3e76dd15692dc77a49221d941ea95`; its older T04/175 coverage is not reused. Test compilation with warnings as errors, scoped formatting and diff checks pass. Current rendered HTML confirms the explicit all-participant/100/15% example and all five dynamic2–6 prize rows, including124/109/96/81/60/40 for six. Raw direct-render output and its small extraction-helper setup corrections stay private in the same evidence directory.
+
+The prior native screenshot predates this final paragraph change; it remains the recorded lobby functional check, not a current-byte screenshot claim. The seven earlier covered production modules are byte-identical and keep their accepted evidence; `coverage-qualified.json` now selects all eight affected executable modules, each≥80%.
 
 ## Limits and handoff
 

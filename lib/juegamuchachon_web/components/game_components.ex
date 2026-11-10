@@ -60,7 +60,7 @@ defmodule JuegamuchachonWeb.GameComponents do
         </table>
       </div>
       <p>
-        En un empate se comparten solo los premios de los puestos ocupados; las centésimas restantes siguen el identificador de cuenta ascendente guardado. Con dos puntuaciones iguales, incluso cero, corresponden 85 chapitas por cuenta en las condiciones iniciales. Neto = Premio menos Entrada; un Premio menor que la Entrada representa pérdida neta.
+        En un empate se comparten solo los premios de los puestos ocupados; las centésimas restantes siguen el identificador de cuenta ascendente guardado. Si todos los participantes empatan, incluso con cero puntos, corresponden 85 chapitas por cuenta con la Entrada inicial de 100 chapitas y la comisión inicial de 15%. Neto = Premio menos Entrada; un Premio menor que la Entrada representa pérdida neta.
       </p>
     </div>
     """
