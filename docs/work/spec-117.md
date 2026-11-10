@@ -31,7 +31,7 @@
 | T03 / #120 — Rebulú timed practice | #118 | Scoped local acceptance passed: `0c1aeb2` from `1db194a`; [receipt](spec117/issue-120.md), source-derived parity fixtures and current native feedback verified. |
 | T04 / #121 — Authoritative Rebulú/result | #120 | Integrated and scoped local acceptance passed: `c099b5b` from `0b3805c`; [receipt](spec117/issue-121.md), [independent review](spec117/issue-121-integration-review.md). Real private-board→durable-outcome→exact-settlement/refund, diagnostic privacy and all ten criteria verified. Fresh58/58 backend,12/12 client/dispatch,6/6 ESM plus15 checks PASS;19 executable server modules≥80%, qualified template/native limits retained. |
 | T05 / #122 — Rebulú room operations | #121 | Prerequisite independently integrated/accepted; isolated `worker/spec117-issue122` active from `db7c9fb`. All nine real2–6 roster/admin/replenishment criteria remain required. |
-| T06 / #123 — Rebulú live standings | #122 | Waiting for integrated prerequisite. |
+| T06 / #123 — Rebulú live standings | #122 | Waiting for integrated T05 acceptance. Actual project art director/current model/`xhigh` retained [upfront functional table direction](spec117/standings-direction.md) before production; preparation only, no T06 implementation or artwork generation. |
 | T07 / #124 — Rebulú recovery/rankings | #123 | Waiting for integrated prerequisite. |
 | T08 / #125 — ¡Qué Bolas! solo Práctica | #124 | Owner-selected Rebulú-first delivery gate. |
 | T09 / #126 — ¡Qué Bolas! timed practice | #125 | Waiting for integrated prerequisite. |

@@ -640,7 +640,15 @@
     },
     "frontier_issue_numbers": [
       122
-    ]
+    ],
+    "123": {
+      "state": "waiting-for-prerequisite",
+      "blocked_by": 122,
+      "upfront_direction": "../../work/spec117/standings-direction.md",
+      "direction_only": true,
+      "director_runtime": "actual project juegamuchachon-art-director role; current model preserved; xhigh",
+      "image_generation_budget": 0
+    }
   },
   "integration_pr": {
     "number": 129,
