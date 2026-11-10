@@ -617,8 +617,11 @@
       "independent_reviews": [
         "../../work/spec117/issue-121-rules-review.md",
         "../../work/spec117/issue-121-client-review.md",
-        "../../work/spec117/issue-121-server-review.md"
-      ]
+        "../../work/spec117/issue-121-server-review.md",
+        "../../work/spec117/issue-121-source-coverage-review.md",
+        "../../work/spec117/issue-121-followup-review.md"
+      ],
+      "continuation_packet": "/home/loldlm/.local/state/juegamuchachon/spec117/issue121/continuation.md"
     }
   },
   "integration_pr": {
