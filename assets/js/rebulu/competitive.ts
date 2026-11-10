@@ -5,17 +5,23 @@ import {createStandingsView,validStandings,type Standings} from './standings.ts'
 type Reply={receive:(event:string,callback:(value:any)=>void)=>Reply}
 type Channel={on:(event:string,callback:(value:any)=>void)=>void;onError:(callback:()=>void)=>void;onClose:(callback:()=>void)=>void;
   join:()=>Reply;push:(event:string,payload:unknown)=>Reply;leave:()=>unknown}
-type Transport={channel:Channel;connect:()=>void;disconnect:()=>void}
+type Transport={channel:Channel;connect:()=>void;disconnect:()=>void;onDisconnect:(callback:()=>void)=>void;authorize:(signal:AbortSignal)=>Promise<boolean|undefined>}
 type Root=HTMLElement&{gameCleanup?:()=>void}
 type Own={status:'running';board:number[][];score:number;phase:1|2|3;elapsed_ms:number;duration_ms:number;sequences:Record<string,number>;revision:number;standings:Standings}
 type Loader=()=>Promise<{createBoardView:(host:HTMLElement,callbacks:{choose:(p:Position)=>void;tick:()=>void})=>Promise<BoardView>;
-  createTransport:(match:string,csrf:string)=>Transport}>
+  createTransport:(match:string,csrf:string,user:string)=>Transport}>
 
 const load:Loader=async()=>{
   const [{createBoardView},{Socket}]=await Promise.all([import('./scene.ts'),import('phoenix')])
-  return {createBoardView,createTransport:(match,csrf)=>{
+  return {createBoardView,createTransport:(match,csrf,user)=>{
     const socket=new Socket('/game',{params:{_csrf_token:csrf},reconnectAfterMs:(n:number)=>Math.min(n*1000,5000)})
-    return {channel:socket.channel(`game:${match}`,{}),connect:()=>socket.connect(),disconnect:()=>socket.disconnect()}
+    return {channel:socket.channel(`game:${match}`,{}),connect:()=>socket.connect(),disconnect:()=>socket.disconnect(),
+      onDisconnect:callback=>{socket.onError(callback);socket.onClose(callback)},
+      authorize:async signal=>{
+        const response=await fetch(`/partidas/${encodeURIComponent(match)}/acceso?user=${encodeURIComponent(user)}`,
+          {signal,credentials:'same-origin',cache:'no-store',redirect:'error'})
+        return response.status===204?true:response.status===404?false:undefined
+      }}
   }}
 }
 const pieceNames=['','diamante','hexágono','cuadrado con equis','círculo','triángulo','cruz','explosión','limpiafila','limpiacolumna','limpiacolor']
@@ -66,7 +72,8 @@ export async function mountCompetitive(root:Root,loader:Loader=load){
   const phase=root.querySelector<HTMLElement>('#rebulu-phase')!,cell=root.querySelector<HTMLElement>('#rebulu-cell')!
   const statusText=(value:string)=>{if(status.textContent!==value)status.textContent=value}
   const standingsView=createStandingsView(root)
-  let denied=false
+  let denied=false,probeGeneration=0,nextProbeAt=0,probe:AbortController|undefined
+  const cancelProbe=()=>{probeGeneration++;probe?.abort();probe=undefined}
   let disposed=false,terminal=false,busy=false,joined=false,epoch=0,connection=0,sequence=0,own:Own|undefined,view:BoardView|undefined,transport:Transport|undefined
   let cursor:Position={row:0,column:0},selected:Position|null=null
   const listeners:[EventTarget,string,EventListener][]=[]
@@ -75,7 +82,7 @@ export async function mountCompetitive(root:Root,loader:Loader=load){
   const describe=()=>{cell.textContent=`Fila ${cursor.row+1}, columna ${cursor.column+1}${own?`: ${pieceNames[own.board[cursor.row][cursor.column]]}`:''}.`;view?.select(cursor,selected)}
   function cleanup(){
     if(disposed)return
-    disposed=true;epoch++;busy=false;listeners.forEach(([node,event,callback])=>node.removeEventListener(event,callback))
+    disposed=true;cancelProbe();epoch++;busy=false;listeners.forEach(([node,event,callback])=>node.removeEventListener(event,callback))
     own=undefined;standingsView.clear('disposed');view?.destroy();transport?.channel.leave();transport?.disconnect();root.dataset.status='disposed';disabled();delete root.gameCleanup
   }
   root.gameCleanup=cleanup
@@ -87,7 +94,7 @@ export async function mountCompetitive(root:Root,loader:Loader=load){
   disabled()
   function deny(){
     if(disposed||denied)return
-    denied=true;epoch++;connection++;joined=false;busy=false;selected=null;own=undefined;view?.cancel?.()
+    denied=true;cancelProbe();epoch++;connection++;joined=false;busy=false;selected=null;own=undefined;view?.cancel?.()
     standingsView.clear('denied');root.dataset.status='denied';statusText('Acceso no disponible. Confirma tu sesión y participación.')
     transport?.channel.leave();transport?.disconnect();disabled()
   }
@@ -104,7 +111,7 @@ export async function mountCompetitive(root:Root,loader:Loader=load){
       if(!busy){view?.draw(round(state));statusText('Partida en curso. Tu tablero es privado.')}
       describe();disabled()
     }else if(terminalState(state)){
-      terminal=true;epoch++;busy=false;selected=null;view?.cancel?.();root.dataset.status=state.status
+      terminal=true;cancelProbe();epoch++;busy=false;selected=null;view?.cancel?.();root.dataset.status=state.status
       const complete=state.completed===true
       time.textContent=complete?'0:00':'Sin confirmar';phase.textContent=complete?'3 de 3':'Sin confirmar'
       const points=complete?state.standings.rows.find((row:any)=>row.own).score:undefined
@@ -121,6 +128,20 @@ export async function mountCompetitive(root:Root,loader:Loader=load){
     if(disposed||terminal||denied)return
     epoch++;connection++;joined=false;busy=false;selected=null;view?.cancel?.();root.dataset.status='connecting'
     standingsView.stale(true);statusText('Conexión interrumpida. Recuperando tu tablero; el reloj sigue.');disabled()
+  }
+  // A refused socket handshake never reaches Channel.join. Recheck only after
+  // transport failures, using an empty exact-room/current-owner authorization
+  // response. Network failure is unknown and preserves the last complete read.
+  function checkAccess(){
+    if(disposed||terminal||denied||probe||root.dataset.matchId!==match||root.dataset.userId!==user||performance.now()<nextProbeAt)return
+    nextProbeAt=performance.now()+1000
+    const request=new AbortController(),generation=probeGeneration
+    probe=request
+    const timeout=setTimeout(()=>request.abort(),5000)
+    void transport!.authorize(request.signal).then(allowed=>{
+      if(!request.signal.aborted&&!disposed&&!terminal&&!denied&&generation===probeGeneration&&
+        root.dataset.matchId===match&&root.dataset.userId===user&&allowed===false)deny()
+    }).catch(()=>{}).finally(()=>{clearTimeout(timeout);if(probe===request)probe=undefined})
   }
   function resync(){
     if(!joined||disposed||terminal||denied)return
@@ -170,10 +191,11 @@ export async function mountCompetitive(root:Root,loader:Loader=load){
       else if(event.key==='Enter'||event.key===' '){event.preventDefault();choose(cursor)}
       else if(event.key==='Escape'){event.preventDefault();selected=null;describe()}
     }) as EventListener)
-    transport=modules.createTransport(match,csrf)
+    transport=modules.createTransport(match,csrf,user)
+    transport.onDisconnect(()=>{disconnected();checkAccess()})
     transport.channel.on('access',value=>{if(value?.status==='denied')deny()});
     transport.channel.on('state',state=>{if(joined)render(state)});transport.channel.onError(disconnected);transport.channel.onClose(disconnected)
-    transport.channel.join().receive('ok',state=>{if(!disposed&&!terminal&&!denied){joined=true;render(state)}}).receive('error',deny).receive('timeout',disconnected)
+    transport.channel.join().receive('ok',state=>{if(!disposed&&!terminal&&!denied){cancelProbe();joined=true;render(state)}}).receive('error',deny).receive('timeout',disconnected)
     transport.connect()
   }catch{
     if(disposed)return

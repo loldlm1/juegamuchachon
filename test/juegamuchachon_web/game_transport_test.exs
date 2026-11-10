@@ -294,7 +294,19 @@ defmodule JuegamuchachonWeb.GameTransportTest do
       |> JuegamuchachonWeb.UserAuth.log_out_user()
 
     assert redirected_to(conn) == "/"
-    assert_receive %Phoenix.Socket.Broadcast{event: "disconnect"}
+    assert_receive %Phoenix.Socket.Broadcast{event: "disconnect"} = broadcast
+
+    assert {:stop, {:shutdown, :disconnected}, :transport_state} =
+             GameSocket.handle_info(broadcast, :transport_state)
+
+    assert {:stop, {:shutdown, :restart}, :transport_state} =
+             GameSocket.handle_info(:socket_drain, :transport_state)
+
+    assert :error =
+             Phoenix.ChannelTest.connect(GameSocket, %{},
+               connect_info: %{session: %{"user_token" => actor.token}}
+             )
+
     refute Games.valid_session?(actor.user.id, actor.identity.session_id)
   end
 

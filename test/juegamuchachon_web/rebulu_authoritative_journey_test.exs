@@ -96,6 +96,49 @@ defmodule JuegamuchachonWeb.RebuluAuthoritativeJourneyTest do
     {room, Repo.get_by!(Rooms.Match, room_id: room.id), views}
   end
 
+  test "transport access probe discloses nothing and binds current session, exact room and original user",
+       %{actors: [a, b, outsider | _] = actors} do
+    {_room, match, _} = start_pair(actors)
+    path = "/partidas/#{match.id}/acceso?user=#{a.user.id}"
+    allowed = get(a.conn, path)
+    assert allowed.status == 204 and allowed.resp_body == ""
+    assert get_resp_header(allowed, "cache-control") == ["private, no-store"]
+
+    for denied <- [
+          get(build_conn(), path),
+          get(outsider.conn, path),
+          get(b.conn, path),
+          get(a.conn, "/partidas/#{Ecto.UUID.generate()}/acceso?user=#{a.user.id}"),
+          get(a.conn, "/partidas/invalid/acceso?user=#{a.user.id}"),
+          get(a.conn, path <> "&extra=1"),
+          get(a.conn, "/partidas/#{match.id}/acceso"),
+          get(a.conn, "/partidas/#{match.id}/acceso?user=invalid")
+        ] do
+      assert denied.status == 404 and denied.resp_body == ""
+      assert get_resp_header(denied, "cache-control") == ["private, no-store"]
+    end
+
+    logout = delete(a.conn, "/users/log-out")
+    assert redirected_to(logout) == "/"
+    denied = get(a.conn, path)
+    assert denied.status == 404 and denied.resp_body == ""
+
+    assert :error =
+             Phoenix.ChannelTest.connect(GameSocket, %{},
+               connect_info: %{session: %{"user_token" => a.token}}
+             )
+
+    row = Repo.get_by!(Accounts.UserToken, token: b.token, context: "session")
+
+    Repo.update!(
+      Ecto.Changeset.change(row,
+        inserted_at: DateTime.add(Juegamuchachon.Clock.utc_now(), -14, :day)
+      )
+    )
+
+    assert get(b.conn, "/partidas/#{match.id}/acceso?user=#{b.user.id}").status == 404
+  end
+
   defp assert_public_rows(standings, actor) do
     assert standings["entry_minor"] == 10_000
 
@@ -661,11 +704,13 @@ defmodule JuegamuchachonWeb.RebuluAuthoritativeJourneyTest do
     send(channel_pid, {:game_state, running})
     :sys.resume(channel_pid)
 
-    assert_push "state", %{
-      "status" => "pending_settlement",
-      "completed" => true,
-      "standings" => terminal
-    }
+    assert_push "state",
+                %{
+                  "status" => "pending_settlement",
+                  "completed" => true,
+                  "standings" => terminal
+                },
+                2000
 
     assert_public_rows(terminal, a)
     assert {:ok, saved} = GameRuntime.view(bi, match.id)

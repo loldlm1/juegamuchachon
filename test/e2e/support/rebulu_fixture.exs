@@ -1,6 +1,11 @@
 defmodule Juegamuchachon.RebuluBrowserHarness do
   def seed do
-    true = System.fetch_env!("PGDATABASE") == "juegamuchachon_e2e_spec117_i123"
+    true =
+      System.fetch_env!("PGDATABASE") in [
+        "juegamuchachon_e2e_spec117_i123",
+        "juegamuchachon_e2e_spec117_i123rev"
+      ]
+
     true = System.get_env("E2E_REBULU") == "1"
     false = Juegamuchachon.Games.InternalFixture.enabled?()
     false = Juegamuchachon.Games.SnakePreview.enabled?()

@@ -1,6 +1,23 @@
 defmodule JuegamuchachonWeb.GameController do
   use JuegamuchachonWeb, :controller
 
+  # No standings or account data: a failed socket handshake cannot report a
+  # Channel denial. Keep the view bound to its original user after cookie changes.
+  def access(conn, params) do
+    conn = put_resp_header(conn, "cache-control", "private, no-store")
+
+    with ["id", "user"] <- Enum.sort(Map.keys(params)),
+         {:ok, _} <- Ecto.UUID.cast(params["id"]),
+         {:ok, identity} <- Juegamuchachon.Games.authenticate(get_session(conn, :user_token)),
+         true <- Integer.to_string(identity.user_id) == params["user"],
+         {:ok, _} <- Juegamuchachon.Games.authorize(identity, params["id"]),
+         true <- Juegamuchachon.GameRuntime.enabled?() do
+      send_resp(conn, :no_content, "")
+    else
+      _ -> send_resp(conn, :not_found, "")
+    end
+  end
+
   def show(conn, %{"id" => id}) do
     conn = put_resp_header(conn, "cache-control", "private, no-store")
 

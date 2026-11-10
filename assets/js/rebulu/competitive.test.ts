@@ -23,10 +23,10 @@ function harness(){
   const channel={events:{} as any,joined:new Reply(),pushes:[] as any[],leaves:0,
     on(t:string,f:any){this.events[t]=f},onError(f:any){this.events.error=f},onClose(f:any){this.events.close=f},
     join(){return this.joined},push(event:string,payload:any){const reply=new Reply();this.pushes.push({event,payload,reply});return reply},leave(){this.leaves++}}
-  let callbacks:any,destroyed=0,cancelled=0,drawn:any,connected=0,disconnected=0
+  let callbacks:any,destroyed=0,cancelled=0,drawn:any,connected=0,disconnected=0,loss:any,probe:(signal:AbortSignal)=>Promise<boolean|undefined>=async()=>undefined
   const view={draw(s:any){drawn=s},select(){},animate:async()=>{},cancel(){cancelled++},destroy(){destroyed++}}
-  const loader=async()=>({createBoardView:async(_:any,c:any)=>{callbacks=c;return view},createTransport:()=>({channel,connect(){connected++},disconnect(){disconnected++}})})
-  return {channel,view,loader,get callbacks(){return callbacks},get destroyed(){return destroyed},get connected(){return connected},get disconnected(){return disconnected},get drawn(){return drawn},get cancelled(){return cancelled}}
+  const loader=async()=>({createBoardView:async(_:any,c:any)=>{callbacks=c;return view},createTransport:()=>({channel,onDisconnect(f:any){loss=f},authorize(signal:AbortSignal){return probe(signal)},connect(){connected++},disconnect(){disconnected++}})})
+  return {channel,view,loader,lose:(code?:number)=>loss?.(code),probe:(f:typeof probe)=>{probe=f},get callbacks(){return callbacks},get destroyed(){return destroyed},get connected(){return connected},get disconnected(){return disconnected},get drawn(){return drawn},get cancelled(){return cancelled}}
 }
 test('only authoritative own snapshots enable one outstanding source action; no local time/score authority',async()=>{
   const prior=(globalThis as any).window;(globalThis as any).window=new EventTarget()
@@ -198,9 +198,10 @@ test('same-own-sequence and elapsed rival revision beats an older ACK and resync
 test('known access denial, input denial and snapshot denial clear rows and reject all late callbacks',async()=>{
   const prior=(globalThis as any).window;(globalThis as any).window=new EventTarget()
   try{
-    for(const route of ['access','input','snapshot']){
+    for(const route of ['access','terminal','input','snapshot']){
       const root=new Element(),h=harness();await mountCompetitive(root as any,h.loader as any);h.channel.joined.reply('ok',state())
-      if(route==='access')h.channel.events.access({status:'denied'})
+      if(route==='terminal')h.channel.events.state({status:'settled',completed:true,elapsed_ms:180000,duration_ms:180000,standings:state().standings})
+      if(route==='access'||route==='terminal')h.channel.events.access({status:'denied'})
       else{
         h.callbacks.choose({row:0,column:0});h.callbacks.choose({row:0,column:1})
         if(route==='input')h.channel.pushes.at(-1).reply.reply('error',{reason:'unauthorized'})
@@ -233,6 +234,69 @@ test('malformed partial/private snapshots and old raw terminal results cannot re
     }
     h.channel.events.state({status:'pending_settlement',completed:false})
     assert.equal(root.querySelector('#rebulu-time').textContent,'Sin confirmar')
+    assert.equal(root.querySelector('#rebulu-standings-body').children.length,0)
+    root.gameCleanup!()
+  }finally{(globalThis as any).window=prior}
+})
+
+// Socket failures continue after a revoked handshake without any Channel join reply.
+test('session disconnect and failed socket reauthentication clear without a Channel join error',async()=>{
+  const prior=(globalThis as any).window;(globalThis as any).window=new EventTarget()
+  try{
+    for(const code of [1000,1006]){
+      const root=new Element(),h=harness();let resolve:(value:boolean)=>void=()=>{},requests=0
+      h.probe(async()=>{requests++;return new Promise(r=>{resolve=r})})
+      await mountCompetitive(root as any,h.loader as any);h.channel.joined.reply('ok',state())
+      h.callbacks.choose({row:0,column:0});h.callbacks.choose({row:0,column:1})
+      const ack=h.channel.pushes.at(-1)
+      h.channel.events.error();h.lose(code)
+      {
+        h.lose();assert.equal(requests,1);assert.equal(root.dataset.status,'connecting')
+        assert.equal(root.querySelector('#rebulu-standings-body').children.length,2)
+        resolve(false);await new Promise(r=>setImmediate(r))
+      }
+      assert.equal(root.dataset.status,'denied')
+      assert.equal(root.querySelector('#rebulu-standings-body').children.length,0)
+      assert.equal(root.querySelector('#rebulu-own-summary').hidden,true)
+      await ack.reply.reply('ok',{seq:1,snapshot:state(1),frames:[]})
+      h.channel.events.state(state());h.channel.joined.reply('ok',state());h.lose()
+      assert.equal(root.dataset.status,'denied');root.gameCleanup!()
+    }
+  }finally{(globalThis as any).window=prior}
+})
+test('temporary transport loss retains last complete rows; obsolete access probes cannot deny a new join, changed room or disposed view',async()=>{
+  const prior=(globalThis as any).window;(globalThis as any).window=new EventTarget()
+  try{
+    for(const boundary of ['authorized','unavailable','throw','rejoined','room','disposed']){
+      const root=new Element(),h=harness();let resolve:(value:boolean|undefined)=>void=()=>{},signal:AbortSignal|undefined
+      h.probe(async s=>{signal=s;if(boundary==='throw')throw Error('offline');return new Promise(r=>{resolve=r})})
+      await mountCompetitive(root as any,h.loader as any);h.channel.joined.reply('ok',state())
+      h.lose(1000)
+      assert.equal(root.querySelector('#rebulu-standings-body').children.length,2)
+      if(boundary==='rejoined')h.channel.joined.reply('ok',state())
+      if(boundary==='room')root.dataset.matchId='another-room'
+      if(boundary==='disposed')root.gameCleanup!()
+      resolve(boundary==='authorized'?true:boundary==='unavailable'?undefined:false)
+      await new Promise(r=>setImmediate(r))
+      assert.notEqual(root.dataset.status,'denied')
+      if(boundary==='rejoined'||boundary==='disposed')assert.equal(signal?.aborted,true)
+      if(boundary!=='disposed'){assert.equal(root.querySelector('#rebulu-standings-body').children.length,2);root.gameCleanup!()}
+    }
+  }finally{(globalThis as any).window=prior}
+})
+
+test('an initial allowed logout-race probe is rechecked on the next refused socket handshake',async()=>{
+  const prior=(globalThis as any).window;(globalThis as any).window=new EventTarget()
+  const root=new Element(),h=harness();let requests=0
+  h.probe(async()=>++requests===1?true:false)
+  try{
+    await mountCompetitive(root as any,h.loader as any);h.channel.joined.reply('ok',state())
+    h.lose();await new Promise(r=>setImmediate(r))
+    assert.equal(requests,1);assert.equal(root.dataset.status,'connecting')
+    h.lose();assert.equal(requests,1) // duplicate close/error is bounded
+    await new Promise(r=>setTimeout(r,1050))
+    h.lose();await new Promise(r=>setImmediate(r)) // failed handshake, no channel callback
+    assert.equal(requests,2);assert.equal(root.dataset.status,'denied')
     assert.equal(root.querySelector('#rebulu-standings-body').children.length,0)
     root.gameCleanup!()
   }finally{(globalThis as any).window=prior}

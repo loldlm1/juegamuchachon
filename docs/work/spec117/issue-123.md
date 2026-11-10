@@ -105,3 +105,7 @@ No whole-app, physical-device, native three-minute scheduling/capacity, expanded
 ## Candidate handoff
 
 Merged the actual current integration tip `4255f9feaff67f9d14668c713b1ab5bd38fd2ba1` by fast-forward before the task commit. Its changes were documentation/manifest only. All six qualified BEAM sources and the final browser CSS/JS/template manifest still match current bytes; current E2E strict types and diff checks pass. All nine T06 criteria have scoped local implementation/evidence and the actual director's focused visual PASS. Next: root performs fresh independent integration/review and affected acceptance checks, updates its shared execution record/manifest/GitHub, then decides whether T07 is unlocked. No main merge, release or deployment.
+
+## Session-revocation correction
+
+The independent review subsequently rejected the candidate's real logout/reset cache-clearing path; the earlier local handoff above is historical and does not establish acceptance. The [focused correction receipt](issue-123-revocation.md) records socket-level failed-reauth handling, a data-free exact-room/original-user authorization probe, fresh RED/GREEN/current-source coverage and one actual logout/reconnect native case. It preserves ordinary unknown network loss, known-denial invalidation and the existing terminal-view boundary. Root still owns fresh independent integration review and T06 acceptance; T07 is not unlocked by this worker receipt.
