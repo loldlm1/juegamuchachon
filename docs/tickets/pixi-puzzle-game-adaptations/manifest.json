@@ -593,7 +593,7 @@
       "receipt": "../../work/spec117/issue-120.md"
     },
     "121": {
-      "state": "implementation-in-progress",
+      "state": "integrated-local-scope-accepted",
       "accepted_prerequisite": 120,
       "branch": "worker/spec117-issue121",
       "component_branch": "worker/spec117-issue121-payout",
@@ -607,12 +607,11 @@
         "validation": "fresh postmerge helper+legacy14/14; compile warnings-as-errors/scoped format/immutable-baseline diff PASS; helper100%, legacy profile96% source lines",
         "scope_limit": "component only; whole T04 and T05 dependency gate remain pending"
       },
-      "resumed_worker": "spec117_issue121_resume",
-      "candidate_state": "preserved uncommitted isolated worktree at cedc320; no reset or duplicate implementation",
       "reported_validation": {
-        "native": "corrected bounded1/1 PASS; original75s timeout retained; terminal display later fixed through focused Node regression, not a repeated full native campaign",
-        "backend": "153/153 PASS91.2s; four measured module coverage gaps and generated PageHTML mapping limitation remain to finish/qualify",
-        "pending": "current-byte fix/coverage/build/strict/format checks, ticket receipt, independent candidate integration review; T05 stays gated"
+        "worker": "PostgreSQL208/208 plus31/31 source-bound follow-up; Node64/64 and actual ESM6/6;19 executable affected BEAM modules>=80%",
+        "fresh_postmerge": "PostgreSQL58/58; client/dispatch12/12; actual ESM6/6; all15 compile/assets/strict/format/parse/diff checks PASS",
+        "limits": "PageHTML generated raw0/1 N/A with compiler/HTTP proof; app90.62 manual source-line proof/functions+branchesN/A; invalid/stale native rows excluded; native1/1 retained with firsttimeout/oldlabel qualified; no sustained capacity/deployment/owner acceptance",
+        "remaining": "Original issue staysOPEN until completePR event; later whole-scope Standards/Spec review and owner acceptance remain separate"
       },
       "independent_reviews": [
         "../../work/spec117/issue-121-rules-review.md",
@@ -621,8 +620,24 @@
         "../../work/spec117/issue-121-source-coverage-review.md",
         "../../work/spec117/issue-121-followup-review.md"
       ],
-      "continuation_packet": "/home/loldlm/.local/state/juegamuchachon/spec117/issue121/continuation.md"
-    }
+      "continuation_packet": "/home/loldlm/.local/state/juegamuchachon/spec117/issue121/continuation.md",
+      "worker_commit": "0b3805c520b304508631804cbf01becb6bf4c5e4",
+      "merge_commit": "c099b5b8f6246514fdb3f99f3ac777bcecbdcab6",
+      "receipt": "../../work/spec117/issue-121.md",
+      "integration_review": "../../work/spec117/issue-121-integration-review.md",
+      "resumed_workers": [
+        "spec117_issue121_resume",
+        "spec117_issue121_finish"
+      ]
+    },
+    "122": {
+      "state": "ready-for-implementation",
+      "accepted_prerequisite": 121,
+      "planned_branch": "worker/spec117-issue122"
+    },
+    "frontier_issue_numbers": [
+      122
+    ]
   },
   "integration_pr": {
     "number": 129,
