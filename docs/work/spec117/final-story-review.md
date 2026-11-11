@@ -1,6 +1,6 @@
 # Spec 117 final story review
 
-All twelve selected tickets, including the approved T12/#130 amendment, were reviewed at `4ff3e304bcb1d7d77f838edfc5629c7c5e56fa04` against the immutable original baseline `fd99041df35790d87107f0240b1e9cd1f1a6a899`. Two fresh independent native project Pixi engineers at `xhigh` reviewed the whole diff, read-only. Actual session metadata confirms current `gpt-6.1-sol` and effective `xhigh`: Standards thread `01a1c807-235a-7440-b704-35dfc7a112f3`, Spec thread `01a1c807-5cd3-7510-a234-79a6b6ea0c1a`. The axes remain separate. These are the initial findings; focused fixes and their subsequent review will be appended below.
+All twelve selected tickets, including the approved T12/#130 amendment, were reviewed at `4ff3e304bcb1d7d77f838edfc5629c7c5e56fa04` against the immutable original baseline `fd99041df35790d87107f0240b1e9cd1f1a6a899`. Two fresh independent native project Pixi engineers at `xhigh` reviewed the whole diff, read-only. Actual session metadata confirms current `gpt-6.1-sol` and effective `xhigh`: Standards thread `01a1c807-235a-7440-b704-35dfc7a112f3`, Spec thread `01a1c807-5cd3-7510-a234-79a6b6ea0c1a`. The axes remain separate. The initial findings are preserved below, followed by the integrated corrections and affected recheck.
 
 ## Standards
 
@@ -25,4 +25,44 @@ Standards: two required P2 findings and one optional P3 heuristic; worst require
 - `worker/spec117-final-catalog`: independent practice gates, truthful administrator states/help, focused persisted HTTP/render tests and current coverage.
 - `worker/spec117-final-lobby`: puzzle early-start threshold, persisted lower-capacity/readiness/deadline tests and current coverage.
 
-Both use ECC as the sole RED/GREEN/refactor provider. Shared execution record, integration and GitHub updates remain coordinator-owned. Owner QA is blocked until corrections, affected checks and review pass. No final main merge, release, deployment or hosted preview is authorized.
+Both use ECC as the sole RED/GREEN/refactor provider. Shared execution record, integration and GitHub updates remain coordinator-owned. Owner QA was held until corrections, affected checks and review passed; that gate is now satisfied below. No final main merge, release, deployment or hosted preview is authorized.
+
+## Integrated corrections and canonical checks
+
+Both clean worker candidates were merged on the same integration branch: lobby `b858c08521112034dfedbc68ae56fad2245b1d1c` and practice/admin `13fa62e0ff5a7adf24cb60f063abfeae74ad429b`. Their [lobby receipt](final-lobby-fix.md) and [practice/admin receipt](final-catalog-fixes.md) preserve actual intended RED, failed setup/fix attempts separately, final83/83 and47/47 GREEN, merged-tip8/8 and explicit source/coverage gaps.
+
+On frozen `de6404b50b0078129dd9e9cca127b3fe8921b390`, the coordinator's actual canonical integrated run passed **28/28 new persisted regressions**, test and development compilation with `--warnings-as-errors`, six-file formatting and diff checks. Seed117117, max-cases1, owned `_spec117_final_integrated` PostgreSQL partition, Erlang `+S 4:4`, shared verification lock. Tests took61.356s; compilation8.954s/9.154s and formatting4.002s are execution observations, not performance qualification. All five commands exited0. No browser or new native campaign ran.
+
+The coordinator independently verified current source digests and disjoint covered/uncovered line sets: Catalog25/25(100%), AdminRoomSettingsHTML88/99(88.89%), AdminLive32/34(94.12%), Rooms412/470(87.66%). No stale-source union, branch/function or whole-application/native coverage is claimed. Template compiler and retained legacy/error-path gaps remain explicit. Narrow credential-pattern scan of315 changed text files found0 findings; this is not a vulnerability audit. Scoped security review preserves authenticated admission, server-owned leases/readiness, transactional wallet locks, once-only commitments, escaped administrator content and private authoritative state. No new dependencies, credentials, input surface or financial format was introduced.
+
+Exactly four server modules now differ from T11's executed63b5935 source. Game JS/CSS/assets/dependencies are unchanged, so earlier client/build evidence remains qualified and reusable. T11's226-file equality remains point-in-time evidence; no current whole-tree equality or new native proof is claimed. Strict TypeScript remains unavailable locally (PATH and local binary rechecked); no TS changed. Prior assets build passes apply to unchanged build/client sources. GitHub reports no PR checks on PR129.
+
+## Standards — affected recheck
+
+**PASS for the affected repairs at `de6404b`.** No documented-standard violations or introduced regressions found. The immutable `fd99041` baseline remains unchanged; `4ff3e30` served only to locate repair hunks.
+
+The earlier required findings are resolved:
+
+- `Catalog.available?/2` now honors global and independent per-game switches while preserving signed-in, unverified browser-local practice when competitive capabilities/runtime are disabled. This follows ADR0004, ADR0008 and ADR0009.
+- Both administrator pages report actual mode availability. The selected-game banner uses catalog gates; Bolas settings have their supported rule label; LiveView refresh assigns availability booleans so persisted changes trigger rendering. Spanish state/help text preserves the identity skill's truthful-availability and simulated-credit requirements.
+- Lobby starts require six connected players for the unready shortcut. Lower capacities retain readiness/deadline behavior; runtime-birth validation, frozen conditions and once-only financial paths remain intact.
+
+Optional smells: no new actionable smell identified in these repairs. Previously deferred transport duplication remains optional.
+
+Root receipts report28/28 regressions, test/dev warnings-as-errors compilation, formatting and diff PASS. Current coverage is87.66%/100%/88.89%/94.12% with documented legacy/error/template gaps. This was read-only source/evidence review; no tests, browser/MCP workload or file changes. Client assets/dependencies remain unchanged; no new native performance/device evidence. Owner QA remains pending.
+
+Actual independent native project Pixi engineer/current `gpt-6.1-sol`/effective `xhigh`: thread `01a1c828-b09c-7cf2-af9d-d7bc0626983e`, verified from session metadata.
+
+## Spec — affected recheck
+
+No missing/partial requirement, unrequested behavior, or implemented-but-wrong requirement remains in the affected repairs at `de6404b`. Original baseline remains `fd99041`; `4ff3e30` was only the repair locator.
+
+- **Independent practice:** fulfills spec line17, “Keep per-game settings independent.” Both direct GET and launch POST use global plus persisted per-game gates. Closing one practice preserves the other; signed-in unverified eligibility and operation with competitive capability/runtime disabled remain intact.
+- **Honest administration:** fulfills spec line35, “game availability and enabled modes reported honestly.” Both admin pages identify both puzzles and report effective competition/practice gates. Selected-game status, runtime/capability closures, connected refresh and the Bolas rules selector are covered.
+- **Lobby:** fulfills T05 line13, “six connected players start regardless of Listo,” and spec line180's readiness/deadline conditions. Configured2–5 unready rooms wait until the deadline; complete readiness starts early; six connected starts immediately. Pending reservations cannot prolong the deadline. Connected-only commitment, reservation release, frozen terms and once-only starts remain preserved. The legacy branch is unchanged.
+
+Coordinator results are complete:28/28 focused tests, test/dev warnings-as-errors compilation, formatting and diff PASS. Current coverage87.66%/100%/88.89%/94.12% retains legacy/exceptional gaps; HEEx line coverage does not establish every template branch. This review made no changes or runtime checks. Earlier native proof retains its bounded scope; owner QA remains pending and full-duration native, sustained capacity and physical devices remain unmeasured. No Spec blocker to owner QA.
+
+Actual independent native project Pixi engineer/current `gpt-6.1-sol`/effective `xhigh`: thread `01a1c828-eb17-7e52-a59b-043be282de3a`, verified from session metadata.
+
+Standards: zero required findings remaining; one previously deferred optional transport heuristic. Spec: zero required gaps remaining. Owner local QA is next. This does not authorize final main merge, release or deployment.
