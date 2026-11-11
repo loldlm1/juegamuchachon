@@ -26,7 +26,7 @@
     "estimated_task_charges_usd": null,
     "estimate_basis": "Official selected-dimension/high-quality calculator output estimates; exclude all input, retry and billing adjustments. Total actual task charge remains unknown.",
     "helper_usage_telemetry": "Inspected helper saves image output and duration; no response usage/billing is exposed. Retain estimates and unknown completion/billing separately.",
-    "estimated_image_output_total_usd": 0.35232,
+    "estimated_image_output_total_usd": 0.43464,
     "planned_additional_six_board_output_estimate_usd": 0.24696,
     "planned_estimate_limits": "Six selected concept boards at1536x1024/high; output-only planning, excludes all reference/prompt input, retries and adjustments. Four game prompts not released/submitted yet; actual charge/balance unknown."
   },
@@ -83,7 +83,7 @@
           1024
         ]
       },
-      "placement_note": "Preserve original full square registration;6–8CSSpx breathing room in display box. Apparent raw-view aura is invisible RGB outside alpha; no threshold/trim/edit.",
+      "placement_note": "Preserve original full square registration;6\u20138CSSpx breathing room in display box. Apparent raw-view aura is invisible RGB outside alpha; no threshold/trim/edit.",
       "prompt_file_sha256": "4667354b046bbfc91ba54a045b45f62be37f16142048a27dad02fd060bb2b7a5",
       "submitted_prompt_sha256": "35f1373215d886da15bcf6fa3a1226868b74e5a229d89989655215ed0f18602c",
       "helper_reported_generation_seconds": 53.8,
@@ -439,7 +439,7 @@
     {
       "id": "t06-patio-web-identity-board-v1",
       "ticket": 138,
-      "status": "prepared-not-submitted",
+      "status": "succeeded",
       "reason": "Owner clarified whole identity boards with typography/palette/desktop/mobile are required for image-first direction review; earlier platform originals were hosts only.",
       "director_handoff": "docs/work/spec132/t06-identity-board-direction-web-release.md",
       "director_handoff_sha256": "56d9a2d7a163f660a28cfb94acc1f62b906a3594cbb4b0c4a4b5ed4f5401150d",
@@ -449,49 +449,49 @@
       "route": "installed-imagegen-cli-api",
       "operation": "edit",
       "intent": "New identity board composed from ordered references; no original overwrite/edit target",
-      "manual_invocations": 0,
+      "manual_invocations": 1,
       "input_images": [
         {
           "index": 1,
           "path": "references/spec132/board-input-patio-catalog-1280.png",
           "sha256": "32f0271d35af96af4e1dc88cf876b7cc0bae29c964f027b0271a8c99e3c90514",
           "role": "Desktop discovery, continuity/composition reference",
-          "dimensions": "1280×1822"
+          "dimensions": "1280\u00d71822"
         },
         {
           "index": 2,
           "path": "references/spec132/board-input-patio-catalog-390.png",
           "sha256": "99dc4432a4144d81165c2424a792e7164195eb8b2aeeaf9606973526c0e67d10",
           "role": "Mobile discovery, continuity/responsive reference",
-          "dimensions": "390×2286"
+          "dimensions": "390\u00d72286"
         },
         {
           "index": 3,
           "path": "masters/spec132/patio-host-master-v1.png",
           "sha256": "86e07b584889618df71ecc00fb715fed4df3ef22188781c43decc74b1810995a",
           "role": "Original host continuity",
-          "dimensions": "1024×1024"
+          "dimensions": "1024\u00d71024"
         },
         {
           "index": 4,
           "path": "references/spec132/board-input-native-platform-marks.png",
           "sha256": "e1325bfa95fc4c2d33b35c9ad3734b9e8bdcf890711cf9c4e9c09b4cc4a546e8",
           "role": "Native marks/type; selected candidate panel ONLY",
-          "dimensions": "1000×1040"
+          "dimensions": "1000\u00d71040"
         },
         {
           "index": 5,
           "path": "references/spec132/board-input-patio-account-390.png",
           "sha256": "d9e84dbf068ad0e0a30cd4768830010deb0cf5e2a33d70a3741b5bb6b050b498",
           "role": "Composed field/error/focus grammar",
-          "dimensions": "390×1338"
+          "dimensions": "390\u00d71338"
         },
         {
           "index": 6,
           "path": "references/spec132/board-input-patio-financial-320.png",
           "sha256": "2b11c6e3deb074f39090c22bc166f149a4187689c5a1ad6a616e2b73186a51c6",
           "role": "Calm exact-number/data grammar",
-          "dimensions": "320×1858"
+          "dimensions": "320\u00d71858"
         }
       ],
       "edit_targets": [],
@@ -509,13 +509,26 @@
       "actual_usage": null,
       "actual_charge_usd": null,
       "fallback_invocations": 0,
-      "review_status": "not generated; director and independent output review plus owner selection pending",
-      "dry_run_sha256": "165b874a946a923188bac9967da9d5629136cc2ad6eb219f0a8239962221932a"
+      "review_status": "Root inspected original; director and independent output review pending; owner selection pending",
+      "dry_run_sha256": "165b874a946a923188bac9967da9d5629136cc2ad6eb219f0a8239962221932a",
+      "submitted_at_utc": "2026-11-11T19:10:30.810403+00:00",
+      "completion": "Local CLI terminal0 and full PNG decode verified; original retained; response usage/billing unexposed",
+      "completed_at_utc": "2026-11-11T19:13:20.741186+00:00",
+      "output_sha256": "a30c389367d76b306a0c9ff06ec67d7e562aab0ae701c7901dd8fe8765a24252",
+      "output_bytes": 1932765,
+      "decoded_header": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB"
+      },
+      "png_full_decode_verified": true,
+      "helper_reported_generation_seconds": 57.2,
+      "observed_terminal_exit": 0
     },
     {
       "id": "t06-umbral-web-identity-board-v1",
       "ticket": 138,
-      "status": "prepared-not-submitted",
+      "status": "succeeded",
       "reason": "Owner clarified whole identity boards with typography/palette/desktop/mobile are required for image-first direction review; earlier platform originals were hosts only.",
       "director_handoff": "docs/work/spec132/t06-identity-board-direction-web-release.md",
       "director_handoff_sha256": "56d9a2d7a163f660a28cfb94acc1f62b906a3594cbb4b0c4a4b5ed4f5401150d",
@@ -525,49 +538,49 @@
       "route": "installed-imagegen-cli-api",
       "operation": "edit",
       "intent": "New identity board composed from ordered references; no original overwrite/edit target",
-      "manual_invocations": 0,
+      "manual_invocations": 1,
       "input_images": [
         {
           "index": 1,
           "path": "references/spec132/board-input-umbral-catalog-1280.png",
           "sha256": "4fc21823d8f7ce3475856910fc632deeea96adc9c74c7abc2af31c2f82fddfc3",
           "role": "Desktop discovery, continuity/composition reference",
-          "dimensions": "1280×2834"
+          "dimensions": "1280\u00d72834"
         },
         {
           "index": 2,
           "path": "references/spec132/board-input-umbral-catalog-390.png",
           "sha256": "67353c6c9c504da80619aecbe6c462535a1dc6c10cda1464e30b129051096add",
           "role": "Mobile discovery, continuity/responsive reference",
-          "dimensions": "390×2363"
+          "dimensions": "390\u00d72363"
         },
         {
           "index": 3,
           "path": "masters/spec132/umbral-host-master-v1.png",
           "sha256": "a54d0b247763fc149fdc233fcb682799f92c731dc48ac875f683e115c39d6152",
           "role": "Original host continuity",
-          "dimensions": "1024×1024"
+          "dimensions": "1024\u00d71024"
         },
         {
           "index": 4,
           "path": "references/spec132/board-input-native-platform-marks.png",
           "sha256": "e1325bfa95fc4c2d33b35c9ad3734b9e8bdcf890711cf9c4e9c09b4cc4a546e8",
           "role": "Native marks/type; selected candidate panel ONLY",
-          "dimensions": "1000×1040"
+          "dimensions": "1000\u00d71040"
         },
         {
           "index": 5,
           "path": "references/spec132/board-input-umbral-account-390.png",
           "sha256": "db006e25af9cadbe709ea1126f89169e3ad6aab945af8841dd146ac3a1337098",
           "role": "Composed field/error/focus grammar",
-          "dimensions": "390×1376"
+          "dimensions": "390\u00d71376"
         },
         {
           "index": 6,
           "path": "references/spec132/board-input-umbral-financial-320.png",
           "sha256": "128d8ab83f169722fbd4d2a989760786c6974fed94a9eb7e8a63f9313e95204f",
           "role": "Calm exact-number/data grammar",
-          "dimensions": "320×1936"
+          "dimensions": "320\u00d71936"
         }
       ],
       "edit_targets": [],
@@ -585,8 +598,145 @@
       "actual_usage": null,
       "actual_charge_usd": null,
       "fallback_invocations": 0,
+      "review_status": "Root inspected original; director and independent output review pending; owner selection pending",
+      "dry_run_sha256": "8aafb3f26f53e92ee7443af36576bf4b60b57a841e1faefd1284045b23670c6d",
+      "submitted_at_utc": "2026-11-11T19:10:30.810403+00:00",
+      "completion": "Local CLI terminal0 and full PNG decode verified; original retained; response usage/billing unexposed",
+      "completed_at_utc": "2026-11-11T19:13:20.779558+00:00",
+      "output_sha256": "c0a60a167650fccab6f3db47d9d18b7a2e6c79b529c276cf3653db1c87c3f674",
+      "output_bytes": 1801998,
+      "decoded_header": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB"
+      },
+      "png_full_decode_verified": true,
+      "helper_reported_generation_seconds": 59.8,
+      "observed_terminal_exit": 0
+    },
+    {
+      "id": "t06-patio-rebulu-identity-board-v1",
+      "ticket": 138,
+      "status": "prepared-not-submitted",
+      "reason": "Owner requests whole game identity direction images with type/palette/pieces/effects/desktop/mobile before further mockup finalization",
+      "director_handoff": "docs/work/spec132/t06-identity-board-direction-rebulu-release.md",
+      "director_handoff_sha256": "f888013bd8f47c77e2f668478a31189cfb8b5b4ae3f99c8c7bb8082c5d030e58",
+      "prompt_file": "docs/work/spec132/t06-board-prompts/rebulu-patio.txt",
+      "prompt_file_sha256": "b591bc0e49c6cfe40bade4943fd67964b1f610d392f33d63c2e012ccb2edb749",
+      "submitted_prompt_sha256": "76ee5c9709a9f4a33ec9ce0aa7fecb47d94b15fbb31c77cb73494c5d963d3dba",
+      "route": "installed-imagegen-cli-api",
+      "operation": "edit",
+      "intent": "New identity board composed from ordered references; no original overwrite/edit target",
+      "manual_invocations": 0,
+      "input_images": [
+        {
+          "index": 1,
+          "path": "masters/spec132/patio-rebulu-master-v1.png",
+          "sha256": "1801b5089f14114a30af7b11b5db019adffcbbe8c5dd79d60757ea89452e1294",
+          "role": "Whole world/action/material key art",
+          "dimensions": "1536\u00d71024"
+        },
+        {
+          "index": 2,
+          "path": "references/spec132/board-input-patio-rebulu-1280.png",
+          "sha256": "fa394f28248a269c025e8a33bca359d21a2d4b0d805c5dc07cd08405384a5b7e",
+          "role": "Actual desktop geometry/HUD/control reference",
+          "dimensions": "1280\u00d71386"
+        },
+        {
+          "index": 3,
+          "path": "references/spec132/board-input-patio-rebulu-normal.png",
+          "sha256": "078b3c0791fe7a210e0bad15b4bdbc045eecc09d73da17088fa8f18817be3f92",
+          "role": "Actual portrait geometry/special-row/control reference",
+          "dimensions": "390\u00d71524"
+        },
+        {
+          "index": 4,
+          "path": "references/spec132/board-input-patio-rebulu-native.png",
+          "sha256": "d65755bc00084277c94e0b84ee71767ff3685df594aa467792f3c6d863f1dfac",
+          "role": "Native silhouettes/six custom/four functional/title/frame reference",
+          "dimensions": "900\u00d71657"
+        }
+      ],
+      "edit_targets": [],
+      "model": "gpt-image-2.6-sunburst",
+      "quality": "high",
+      "complexity": "omitted; documented API default high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "output_format": "png",
+      "n": 1,
+      "prompt_augmentation": false,
+      "input_fidelity": "omitted per current model guidance",
+      "output": "design/identity/masters/spec132/patio-rebulu-identity-board-v1.png",
+      "estimated_image_output_usd": 0.04116,
+      "actual_usage": null,
+      "actual_charge_usd": null,
+      "fallback_invocations": 0,
       "review_status": "not generated; director and independent output review plus owner selection pending",
-      "dry_run_sha256": "8aafb3f26f53e92ee7443af36576bf4b60b57a841e1faefd1284045b23670c6d"
+      "dry_run_sha256": "bd87cdba207f9c19d8400541ab90fe7206cbea430de7ba7d333794b54fae1d2a"
+    },
+    {
+      "id": "t06-umbral-rebulu-identity-board-v1",
+      "ticket": 138,
+      "status": "prepared-not-submitted",
+      "reason": "Owner requests whole game identity direction images with type/palette/pieces/effects/desktop/mobile before further mockup finalization",
+      "director_handoff": "docs/work/spec132/t06-identity-board-direction-rebulu-release.md",
+      "director_handoff_sha256": "f888013bd8f47c77e2f668478a31189cfb8b5b4ae3f99c8c7bb8082c5d030e58",
+      "prompt_file": "docs/work/spec132/t06-board-prompts/rebulu-umbral.txt",
+      "prompt_file_sha256": "4d23d53dc63e7d4d0d887867c7fe304befedd47134d2b253f96a2a1d4ec134ad",
+      "submitted_prompt_sha256": "eb18ecf9892eb055c250da5bf24610f0d24c30315646bd41416930cb6b539274",
+      "route": "installed-imagegen-cli-api",
+      "operation": "edit",
+      "intent": "New identity board composed from ordered references; no original overwrite/edit target",
+      "manual_invocations": 0,
+      "input_images": [
+        {
+          "index": 1,
+          "path": "masters/spec132/umbral-rebulu-master-v1.png",
+          "sha256": "3118eb824afb242fa05499d9df5d74a35680f15f71f275bd69f4355ca19a7cce",
+          "role": "Whole world/action/material key art",
+          "dimensions": "1536\u00d71024"
+        },
+        {
+          "index": 2,
+          "path": "references/spec132/board-input-umbral-rebulu-1280.png",
+          "sha256": "982b79507511ffeb2488fcdd7ab71fd4d73eb15c78406a94d9ac8c8b68bf206d",
+          "role": "Actual desktop geometry/HUD/control reference",
+          "dimensions": "1280\u00d71404"
+        },
+        {
+          "index": 3,
+          "path": "references/spec132/board-input-umbral-rebulu-normal.png",
+          "sha256": "4efc832df455073ef1c2accc64fd74def2cca78d15cd7edba557ec28a3d231a0",
+          "role": "Actual portrait geometry/special-row/control reference",
+          "dimensions": "390\u00d71523"
+        },
+        {
+          "index": 4,
+          "path": "references/spec132/board-input-umbral-rebulu-native.png",
+          "sha256": "43e32ea4c683712120720de004fe544fdf9779cd51425bfe5f48a8920c288772",
+          "role": "Native silhouettes/six custom/four functional/title/frame reference",
+          "dimensions": "900\u00d71660"
+        }
+      ],
+      "edit_targets": [],
+      "model": "gpt-image-2.6-sunburst",
+      "quality": "high",
+      "complexity": "omitted; documented API default high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "output_format": "png",
+      "n": 1,
+      "prompt_augmentation": false,
+      "input_fidelity": "omitted per current model guidance",
+      "output": "design/identity/masters/spec132/umbral-rebulu-identity-board-v1.png",
+      "estimated_image_output_usd": 0.04116,
+      "actual_usage": null,
+      "actual_charge_usd": null,
+      "fallback_invocations": 0,
+      "review_status": "not generated; director and independent output review plus owner selection pending",
+      "dry_run_sha256": "680dd3f1bee83020c64061c866cc86cceb948c2ef5fd61d192bbc689566cd2c6"
     }
   ],
   "official_support_verified": {
