@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 117,
-  "phase": "Awaiting owner local QA; all12 integrated; final required corrections/checks/Standards+Spec recheck pass",
+  "phase": "Owner manual QA accepted; squash merge authorized; canonical final delivery/closure evidence is GitHubPR129",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/pixi-puzzle-game-adaptations.md",
@@ -906,7 +906,7 @@
     "standards_required": 2,
     "standards_optional": 1,
     "spec_required": 3,
-    "state": "awaiting-owner-local-qa",
+    "state": "owner-qa-accepted-squash-authorized",
     "optional_transport_refactor": "deferred nonblocking; no current correctness finding",
     "correction_commits": [
       "b858c08521112034dfedbc68ae56fad2245b1d1c",
@@ -917,5 +917,13 @@
     "remaining_spec_required": 0,
     "canonical_regressions_passed": 28,
     "report": "docs/work/spec117/final-story-review.md"
+  },
+  "owner_acceptance": {
+    "source": "https://github.com/loldlm1/juegamuchachon/pull/129#issuecomment-6784362965",
+    "accepted_source_head": "08379ee220d2d87511c14b4a063f8595fbf2cc49",
+    "manual_qa": "owner reports success",
+    "merge_method": "squash",
+    "target": "main",
+    "deployment_authorized": false
   }
 }

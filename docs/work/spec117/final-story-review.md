@@ -66,3 +66,7 @@ Coordinator results are complete:28/28 focused tests, test/dev warnings-as-error
 Actual independent native project Pixi engineer/current `gpt-6.1-sol`/effective `xhigh`: thread `01a1c828-eb17-7e52-a59b-043be282de3a`, verified from session metadata.
 
 Standards: zero required findings remaining; one previously deferred optional transport heuristic. Spec: zero required gaps remaining. Owner local QA is next. This does not authorize final main merge, release or deployment.
+
+## Owner acceptance and authorized delivery
+
+After the review/QA handoff, the owner confirmed successful manual QA and explicitly selected squash-merging PR129 into main and syncing the story. [Acceptance and merge-grant record](https://github.com/loldlm1/juegamuchachon/pull/129#issuecomment-6784362965). Accepted source08379ee remains unchanged; this update only records acceptance. GitHub PR129 owns actual merge/closure evidence. No new runtime tests, performance/device proof, release, deployment or hosted preview is claimed or authorized.
