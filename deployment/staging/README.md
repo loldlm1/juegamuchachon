@@ -200,12 +200,13 @@ New configuration starts with aggregate allowance 4, two rooms per actual public
 game, and at most six seats per ordinary offer. Existing administrator values,
 including an aggregate 2, are preserved by forward migration. Conflicts with an
 explicit lower operator ceiling are displayed; they are never silently raised.
-Only Rebulú currently replenishes offers (up to its own allocation, initially 2)
-through the existing one-second room poll. ¡Qué Bolas! remains unavailable until
-its actual integration. Its later registration must extend the public allocation
-sum: Rebulú 3 plus ¡Qué Bolas! 2 requires aggregate allowance and operator ceiling
-at least 5. Four rooms/24 places describes the initial two-game allocation, not a
-limit on registered accounts, browsing, local Práctica or all logged-in visitors.
+Rebulú and ¡Qué Bolas! replenish offers (up to each game's allocation, initially 2)
+through the existing one-second room poll when their integrations, competitive
+runtime and platform/per-game competitive modes are enabled and capacity is free.
+Both games count toward the public allocation sum: Rebulú 3 plus ¡Qué Bolas! 2
+requires aggregate allowance and operator ceiling at least 5. Four rooms/24 places
+describes the initial two-game allocation, not a limit on registered accounts,
+browsing, local Práctica or all logged-in visitors.
 Pending settlement/refund retains room capacity. Only committed settlement,
 refund or waiting cancellation releases it; replacement copies current validated
 terms, while offered/running/historical conditions keep their saved meaning.

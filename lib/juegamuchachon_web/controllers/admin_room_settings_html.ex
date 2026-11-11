@@ -1,8 +1,14 @@
 defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
   use JuegamuchachonWeb, :html
   alias Juegamuchachon.Catalog
+  alias Juegamuchachon.Games.Integration
 
   def edit(assigns) do
+    selected_game =
+      Enum.find(assigns.games, &(Integration.catalog_key(&1) == {:ok, assigns.selected_game}))
+
+    assigns = Map.put(assigns, :selected_catalog_game, selected_game)
+
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <div class="space-y-6">
@@ -39,11 +45,13 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
               class="rounded-box border border-base-300 p-4 space-y-2"
             >
               <h3 class="font-semibold">{game.title}</h3>
-              <%= if Catalog.staging_example?(game) or Catalog.snake_preview?(game) do %>
+              <%= if Catalog.staging_example?(game) or Catalog.snake_preview?(game) or Catalog.rebulu?(game) or Catalog.que_bolas?(game) do %>
                 <p>
-                  {if Catalog.snake_preview?(game),
-                    do: "En proyecto. Culebreo no está disponible.",
-                    else: "Prueba temporal de staging."} Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.
+                  {cond do
+                    Catalog.snake_preview?(game) -> "En proyecto. Culebreo no está disponible."
+                    Catalog.staging_example?(game) -> "Prueba temporal de staging."
+                    true -> game.category
+                  end} Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.
                 </p>
                 <p>
                   {if Catalog.available?(game, :competition),
@@ -61,7 +69,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
             </li>
           </ul>
           <p class="text-sm">
-            La disponibilidad depende del juego y de los permisos de entrada. Los ajustes no publican juegos; las ofertas de Rebulú se reponen automáticamente cuando su integración está habilitada y hay capacidad.
+            La disponibilidad depende del juego y de los permisos de entrada. Los ajustes no publican juegos; las ofertas de Rebulú y ¡Qué Bolas! se reponen automáticamente cuando sus integraciones y modos competitivos están habilitados y hay capacidad.
           </p>
         </section>
 
@@ -118,7 +126,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
               required
             />
             <p id="aggregate-capacity-help" class="text-sm">
-              Asignación inicial: dos salas por juego y cuatro en total, hasta 24 plazas competitivas cuando ambos juegos estén disponibles. Ahora solo Rebulú tiene integración competitiva. No limita cuentas registradas, visitas ni Práctica. El techo del operador es de {@capacity_limit} salas; un ajuste existente que lo supere requiere revisión del operador.
+              Asignación inicial: dos salas por juego y cuatro en total para Rebulú y ¡Qué Bolas!, hasta 24 plazas competitivas cuando ambos juegos estén disponibles. No limita cuentas registradas, visitas ni Práctica. El techo del operador es de {@capacity_limit} salas; un ajuste existente que lo supere requiere revisión del operador.
             </p>
             <.button>Guardar puerta de la plataforma</.button>
           </.form>
@@ -136,7 +144,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
           </p>
           <div id="admin-mode-status" role="status" class="space-y-2">
             <p>
-              {if @availability.competition_enabled,
+              {if Catalog.available?(@selected_catalog_game, :competition),
                 do: "Competición habilitada para nuevas entradas.",
                 else: "Competición deshabilitada para nuevas entradas."}
             </p>
@@ -150,7 +158,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
               Partidas en curso: {@availability.running_count}. Salas en espera: {@availability.waiting_count}.
             </p>
             <p>
-              {if @availability.practice_enabled,
+              {if Catalog.available?(@selected_catalog_game, :practice),
                 do: "Práctica habilitada para nuevas solicitudes.",
                 else: "Práctica deshabilitada para nuevas solicitudes."}
             </p>
@@ -404,6 +412,9 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
 
   defp rule_label("rebulu-source-batches-fifo-v1"),
     do: "Rebulú · combinaciones, cascadas y premios adaptativos · 180 segundos"
+
+  defp rule_label("bolas-source-logical-drop-groups-finite-pressure-v1"),
+    do: "¡Qué Bolas! · puntería, grupos y premios adaptativos · 180 segundos"
 
   defp rule_label("fixture-rules-v1"), do: "Partida estándar · 90 segundos"
   defp rule_label("fixture-rules-short-v1"), do: "Partida breve · 10 segundos"

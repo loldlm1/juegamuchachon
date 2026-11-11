@@ -21,8 +21,16 @@ defmodule JuegamuchachonWeb.AdminLive.Index do
 
   defp load(socket) do
     case Inspection.summary(socket.assigns.admin_session_id) do
-      {:ok, summary} -> assign(socket, summary: summary, games: Catalog.list_public_games())
-      {:error, _} -> redirect(socket, to: ~p"/admin")
+      {:ok, summary} ->
+        games =
+          for game <- Catalog.list_public_games() do
+            {game, Catalog.available?(game, :competition), Catalog.available?(game, :practice)}
+          end
+
+        assign(socket, summary: summary, games: games)
+
+      {:error, _} ->
+        redirect(socket, to: ~p"/admin")
     end
   end
 
@@ -99,7 +107,7 @@ defmodule JuegamuchachonWeb.AdminLive.Index do
       <.link href={~p"/admin/salas/configuracion"} class="link">Configurar futuras salas</.link>
       <h2 class="text-xl font-semibold mt-4">Estado del catálogo</h2>
       <ul>
-        <li :for={game <- @games}>
+        <li :for={{game, competition, practice} <- @games}>
           {game.title}: {cond do
             Catalog.staging_example?(game) ->
               "prueba temporal de staging"
@@ -107,18 +115,21 @@ defmodule JuegamuchachonWeb.AdminLive.Index do
             Catalog.snake_preview?(game) ->
               "En proyecto · no disponible"
 
+            Catalog.rebulu?(game) or Catalog.que_bolas?(game) ->
+              game.category
+
             true ->
               "No disponible"
           end}
-          <span :if={Catalog.staging_example?(game) or Catalog.snake_preview?(game)}>
-            · Competición {if Catalog.available?(game, :competition),
+          <span :if={
+            Catalog.staging_example?(game) or Catalog.snake_preview?(game) or Catalog.rebulu?(game) or
+              Catalog.que_bolas?(game)
+          }>
+            · Competición {if competition,
               do: "habilitada",
-              else: "cerrada para nuevas entradas"} · Práctica {if Catalog.available?(
-                                                                     game,
-                                                                     :practice
-                                                                   ),
-                                                                   do: "habilitada",
-                                                                   else: "cerrada para nuevos accesos"}
+              else: "cerrada para nuevas entradas"} · Práctica {if practice,
+              do: "habilitada",
+              else: "cerrada para nuevos accesos"}
           </span>
         </li>
       </ul>

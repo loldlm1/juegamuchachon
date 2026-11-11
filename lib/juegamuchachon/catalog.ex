@@ -77,11 +77,10 @@ defmodule Juegamuchachon.Catalog do
   def available?(%Game{slug: "serpientes-preview"}, mode) when mode in [:competition, :practice],
     do: false
 
-  def available?(%Game{id: nil, slug: "que-bolas"}, :practice),
-    do: (Repo.get(Settings, 1) || %Settings{}).practice_enabled
-
-  def available?(%Game{id: nil, slug: "rebulu"}, :practice),
-    do: (Repo.get(Settings, 1) || %Settings{}).practice_enabled
+  def available?(%Game{id: nil, slug: key}, :practice) when key in ["rebulu", "que-bolas"] do
+    gate = Repo.get(Settings, 1) || %Settings{}
+    gate.practice_enabled and GameSettings.get(key, gate).practice_enabled
+  end
 
   def available?(game, mode) when mode in [:competition, :practice] do
     with {:ok, key} <- Integration.catalog_key(game), true <- Integration.enabled?(key) do
