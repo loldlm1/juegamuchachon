@@ -5,6 +5,7 @@ import {performance} from 'node:perf_hooks'
 import {test,expect} from './support/private'
 import {passwordLogin} from './support/player'
 import {runCombinedFixture} from './support/combined_fixture.mjs'
+import {createResourceCapture,retainedResourceBodies} from './support/resource_capture.mjs'
 import type {Page,Locator,Response} from '@playwright/test'
 
 test.skip(process.env.E2E_BOLAS!=='1'||process.env.E2E_BOLAS_DOMAIN_CLOCK!=='1'||process.env.E2E_DATABASE!=='juegamuchachon_e2e_spec117_i128','Requires the owned paired-clock T11 combined harness.')
@@ -20,7 +21,7 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
  if(!directory)throw Error('COMBINED_COVERAGE_DIR must retain exact served runtime evidence')
  mkdirSync(directory,{recursive:true,mode:0o700})
  page.setDefaultTimeout(5000);page.setDefaultNavigationTimeout(10000)
- const errors:string[]=[],states:any[]=[],artifacts:any[]=[],practiceTraffic:string[]=[],lifecycle:any[]=[],phases:any[]=[],documents:any[]=[],resources=new Map<string,any>()
+ const errors:string[]=[],states:any[]=[],artifacts:any[]=[],practiceTraffic:string[]=[],lifecycle:any[]=[],phases:any[]=[],documents:any[]=[]
  let practicing=false,phase='setup',connection=0,documentId=0
  const mark=(value:string)=>{phase=value;phases.push({phase,at:Date.now()});writeFileSync(join(directory,'phases.json'),JSON.stringify(phases),{mode:0o600})}
  const fixture=(name:string,code:string,marker='BOLAS_RECOVERY')=>{
@@ -45,22 +46,14 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
   return {url:`${url.origin}${url.pathname.replace(/^\/users\/.*/, '/users/[private]')}`,querySha256:url.search?sha(url.search):null}
  }
  page.on('framenavigated',frame=>{if(frame===page.mainFrame())documents.push({id:++documentId,...safeURL(frame.url()),phase})})
+ const resourceCapture=createResourceCapture(()=>documents.at(-1)||null)
+ page.on('request',resourceCapture.onRequest)
  const captureResponse=(response:Response)=>{
   const request=response.request(),url=new URL(response.url()),type=request.resourceType()
   if(url.origin!==new URL(baseURL!).origin||!url.pathname.startsWith('/assets/')||!['script','stylesheet'].includes(type)||response.frame()!==page.mainFrame())return
   const headers=response.headers(),kind=type==='script'?'js':'css',mime=(headers['content-type']||'').split(';')[0]
   const identity={...safeURL(response.url()),kind,status:response.status(),mime,cacheIdentity:{etag:headers.etag||null,lastModified:headers['last-modified']||null},fromServiceWorker:response.fromServiceWorker()}
-  const key=JSON.stringify(identity)
-  if(!resources.has(key)){
-   const entry:any={...identity,documents:[],cacheValidatorMissing:!identity.cacheIdentity.etag&&!identity.cacheIdentity.lastModified}
-   resources.set(key,entry)
-   if(response.ok()&&(kind==='js'?/^(application|text)\/(x-)?(java|ecma)script$/.test(mime):mime==='text/css')){
-    // Begin retaining the actual browser response before navigation discards it.
-    entry.pending=response.body().then(bytes=>{entry.bytes=bytes},()=>{entry.error='response body unavailable before document disposal'})
-   }else entry.error='unexpected response status or MIME; body excluded'
-  }
-  const entry=resources.get(key)
-  if(!entry.documents.includes(documentId))entry.documents.push(documentId)
+  resourceCapture.onResponse(request,{...identity,cacheValidatorMissing:!identity.cacheIdentity.etag&&!identity.cacheIdentity.lastModified},()=>response.body())
  }
  page.on('response',captureResponse)
  page.on('pageerror',e=>errors.push(e.message))
@@ -81,33 +74,30 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
  const seed=fixture('seed','Juegamuchachon.BolasBrowserFixture.seed()','BOLAS_NATIVE')
  const account=(name:string)=>fixture(`account:${name}`,`IO.puts("BOLAS_ACCOUNT:" <> Jason.encode!(Juegamuchachon.BolasBrowserFixture.account_proof("${seed.users[0]}")))`,'BOLAS_ACCOUNT')
  const flushResources=async()=>{
-  page.off('response',captureResponse)
-  const retained=[...resources.values()]
-  try{await bounded('served:response-bodies',Promise.all(retained.map(entry=>entry.pending)))}
+  page.off('response',captureResponse);page.off('request',resourceCapture.onRequest)
+  try{await bounded('served:response-bodies',Promise.all(resourceCapture.entries.map(entry=>entry.pending)))}
   catch{artifacts.push({error:'response bodies incomplete at final artifact deadline'})}
-  for(const [index,entry] of retained.entries()){
-   const {pending,bytes,...receipt}=entry
-   if(bytes){
-    receipt.sha256=sha(bytes);receipt.byteLength=bytes.byteLength;receipt.bodyFile=`resource-${index}.${entry.kind}`
-    writeFileSync(join(directory,receipt.bodyFile),bytes,{mode:0o600})
-    const inline=bytes.toString().match(/sourceMappingURL=data:application\/json(?:;charset=[^;]+)?;base64,([^\s]+)/)
-    if(inline){
-     const mapBytes=Buffer.from(inline[1],'base64');receipt.mapSha256=sha(mapBytes)
-     writeFileSync(join(directory,`resource-${index}.map`),mapBytes,{mode:0o600})
-     try{
-      const map=JSON.parse(mapBytes.toString())
-      receipt.ownedSources=map.sources.flatMap((source:string,i:number)=>{
-       const path=relative(process.cwd(),resolve(`priv/static/assets/${entry.kind}`,map.sourceRoot||'',source))
-       if(!/^assets\/(js|css)\//.test(path))return []
-       const embedded=map.sourcesContent?.[i],current=existsSync(path)?sha(readFileSync(path)):null
-       return [{path,currentSha256:current,embeddedSha256:typeof embedded==='string'?sha(embedded):null,matches:typeof embedded==='string'&&sha(embedded)===current}]
-      })
-     }catch{receipt.error='source map could not be parsed'}
-    }else if(entry.kind==='js')receipt.error='response has no inline source map'
-   }else receipt.error=entry.error||'response body incomplete at final artifact deadline'
+  const {observations,bodies}=retainedResourceBodies(resourceCapture.entries)
+  for(const {bytes,...receipt} of bodies){
+   receipt.byteLength=bytes.byteLength;receipt.bodyFile=`resource-${receipt.sha256}.${receipt.kind}`
+   writeFileSync(join(directory,receipt.bodyFile),bytes,{mode:0o600})
+   const inline=bytes.toString().match(/sourceMappingURL=data:application\/json(?:;charset=[^;]+)?;base64,([^\s]+)/)
+   if(inline){
+    const mapBytes=Buffer.from(inline[1],'base64');receipt.mapSha256=sha(mapBytes)
+    writeFileSync(join(directory,`resource-${receipt.sha256}.map`),mapBytes,{mode:0o600})
+    try{
+     const map=JSON.parse(mapBytes.toString())
+     receipt.ownedSources=map.sources.flatMap((source:string,i:number)=>{
+      const path=relative(process.cwd(),resolve(`priv/static/assets/${receipt.kind}`,map.sourceRoot||'',source))
+      if(!/^assets\/(js|css)\//.test(path))return []
+      const embedded=map.sourcesContent?.[i],current=existsSync(path)?sha(readFileSync(path)):null
+      return [{path,currentSha256:current,embeddedSha256:typeof embedded==='string'?sha(embedded):null,matches:typeof embedded==='string'&&sha(embedded)===current}]
+     })
+    }catch{receipt.error='source map could not be parsed'}
+   }else if(receipt.kind==='js')receipt.error='response has no inline source map'
    artifacts.push(receipt)
   }
-  writeFileSync(join(directory,'served-resources.json'),JSON.stringify({kind:'actual primary-page JS/CSS served-resource/source binding; no V8 execution or coverage claim',documents,artifacts},null,2),{mode:0o600})
+  writeFileSync(join(directory,'served-resources.json'),JSON.stringify({kind:'actual primary-page JS/CSS served-resource/source binding; no V8 execution or coverage claim',documents,observations,artifacts},null,2),{mode:0o600})
   expect(artifacts.every(entry=>!entry.error)).toBe(true)
   for(const kind of ['js','css'])expect(artifacts.some(entry=>entry.kind===kind&&entry.sha256)).toBe(true)
   const bindings=artifacts.flatMap(entry=>entry.ownedSources||[])
@@ -203,7 +193,7 @@ test('both actual Pixi practices isolate restart/exit, then Bolas returns to its
   const settled=proof('settled');expect(settled.net_minor).toBe(expectedNet);expect(settled.prize_minor).toBe(expectedPrize);expect(settled.settlement_operations).toBe(1);expect(settled.status).toBe('settled');expect(settled.frozen_sha256).toBe(frozen.frozen_sha256);expect(settled.entries).toBe(2);expect(settled.runtime_started_at).toBe(frozen.runtime_started_at)
   expect(errors).toEqual([])
   await flushResources()
-  const sourceFiles=['assets/js/app.js','assets/js/bolas/competitive.ts','assets/js/bolas/scene.ts','assets/js/bolas/practice.ts','assets/js/rebulu/scene.ts','assets/js/rebulu/practice.ts','assets/css/bolas.css','lib/juegamuchachon/rankings.ex','lib/juegamuchachon_web/live/ranking_live.ex','test/e2e/support/bolas_harness.ex','test/e2e/support/combined_fixture.mjs','test/e2e/support/player.ts','test/e2e/combined_games.spec.ts']
+  const sourceFiles=['assets/js/app.js','assets/js/bolas/competitive.ts','assets/js/bolas/scene.ts','assets/js/bolas/practice.ts','assets/js/rebulu/scene.ts','assets/js/rebulu/practice.ts','assets/css/bolas.css','lib/juegamuchachon/rankings.ex','lib/juegamuchachon_web/live/ranking_live.ex','test/e2e/support/bolas_harness.ex','test/e2e/support/combined_fixture.mjs','test/e2e/support/resource_capture.mjs','test/e2e/support/player.ts','test/e2e/combined_games.spec.ts']
   writeFileSync(join(directory,'runtime.json'),JSON.stringify({browser:browser.version(),native,practiceGames:2,practiceTraffic:0,practiceAccountUnchanged:true,lifecycle,actualShots:1,actualParticipants:2,returnedElapsedMs:returned.elapsed_ms,returnedScore:returned.score,frozen,settled,artifacts,sourceHashes:Object.fromEntries(sourceFiles.map(path=>[path,sha(readFileSync(path))])),ordinaryBrowserTime:true,pairedControlledServerClock:true},null,2),{mode:0o600})
  }finally{
   const latest=states.at(-1)
