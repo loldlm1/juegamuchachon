@@ -2,14 +2,15 @@
 export type CandidateId='patio'|'umbral'
 export type GameId='rebulu'|'que-bolas'|'culebreo'
 export type ArtworkFixture='natural'|'loading'|'failure'
-export type PresentationRoute='catalog'|'culebreo'|'practice'|'account'|'recovery'|'financial'|'admin'
+export type PresentationRoute='catalog'|'culebreo'|'practice'|'bolas-practice'|'account'|'recovery'|'financial'|'admin'
 export type AudioEvent=
-  |{type:'select'|'swap-accepted'|'swap-rejected'|'shot'|'round-start'|'round-end'}
+  |{type:'select'|'swap-accepted'|'swap-rejected'|'shot'|'placement'|'round-start'|'round-end'}
   |{type:'match';count:number}
   |{type:'cascade';depth:number}
   |{type:'special';kind:string}
   |{type:'phase';phase:number}
   |{type:'fall';count:number}
+  |{type:'drop';count:number}
 export interface PresentationContext {
   readonly candidate:CandidateId
   readonly game:GameId
@@ -27,6 +28,7 @@ export function readRoute(hash:string,current:PresentationRoute='catalog'):Prese
   if(hash==='#chapitas-muestra')return 'financial'
   if(hash==='#administracion')return 'admin'
   if(hash==='#practica/rebulu')return 'practice'
+  if(hash==='#practica/que-bolas')return 'bolas-practice'
   if(hash==='#juego/culebreo')return 'culebreo'
   if(hash==='#catalogo'||hash==='')return 'catalog'
   return current // In-page anchors preserve the mounted view and native skip-link focus.

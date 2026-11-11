@@ -116,3 +116,17 @@
   --rebulu-special:#14383C; --rebulu-stamp:#EAF4ED; --rebulu-dark:#081D22;
   --rebulu-light:#EAF4ED; --rebulu-warm:#B89A6C; --rebulu-selection:#59D8C4; --rebulu-error:#FF8062;
 }
+
+/* T04: explicit dark-field roles scoped to the game root; platform/page roles retain their candidate. */
+:root[data-candidate="patio"] .bolas-practice {
+  --bolas-field:#103C3D;
+  --bolas-danger:#F29A83;
+  --bolas-guide:#FFFAEF;
+  --bolas-contact:#FFFAEF;
+}
+:root[data-candidate="umbral"] .bolas-practice {
+  --bolas-field:#081D22;
+  --bolas-danger:#FF8B97;
+  --bolas-guide:#59D8C4;
+  --bolas-contact:#D8E8DC;
+}
