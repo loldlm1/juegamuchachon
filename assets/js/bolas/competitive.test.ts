@@ -102,3 +102,45 @@ test('reconnection cancels presentation and immediately redraws its fresh confir
  h.channel.events.error();h.channel.joined.reply('ok',{...state(1,10,2),lastAction:action(),elapsed_ms:60000,elapsedMs:60000,remainingMs:120000,phase:2})
  assert.equal(h.drawn.elapsedMs,60000);root.gameCleanup!()
 }))
+
+test('temporary transport loss retains last complete rows; obsolete access probes cannot deny a new join, changed room or disposed view',async()=>{
+  const prior=(globalThis as any).window;(globalThis as any).window=new EventTarget()
+  try{
+    for(const boundary of ['authorized','unavailable','throw','rejoined','room','user','disposed']){
+      const root=new Element(),h=harness();let resolve:(value:boolean|undefined)=>void=()=>{},signal:AbortSignal|undefined
+      h.probe(async s=>{signal=s;if(boundary==='throw')throw Error('offline');return new Promise(r=>{resolve=r})})
+      await mountBolasCompetition(root as any,h.loader as any);h.channel.joined.reply('ok',state())
+      h.lose()
+      assert.equal(root.querySelector('#rebulu-standings-body').children.length,2)
+      if(boundary==='rejoined')h.channel.joined.reply('ok',state())
+      if(boundary==='room')root.dataset.matchId='another-room'
+      if(boundary==='user')root.dataset.userId='another-user'
+      if(boundary==='disposed')root.gameCleanup!()
+      resolve(boundary==='authorized'?true:boundary==='unavailable'?undefined:false)
+      await new Promise(r=>setImmediate(r))
+      assert.notEqual(root.dataset.status,'denied')
+      if(boundary==='rejoined'||boundary==='disposed')assert.equal(signal?.aborted,true)
+      if(boundary!=='disposed'){assert.equal(root.querySelector('#rebulu-standings-body').children.length,2);root.gameCleanup!()}
+    }
+  }finally{(globalThis as any).window=prior}
+})
+
+
+test('learned input and snapshot denial erase private state and reject delayed acknowledgements',()=>windowFor(async()=>{
+ for(const route of ['input','snapshot']){
+  const root=new Element(),h=harness();await mountBolasCompetition(root as any,h.loader as any);h.channel.joined.reply('ok',state())
+  h.callbacks.fire();const ack=h.channel.pushes.at(-1)
+  if(route==='input')ack.reply.reply('error',{reason:'unauthorized'})
+  else{ack.reply.reply('error',{reason:'illegal_action'});h.channel.pushes.at(-1).reply.reply('error',{reason:'revoked'})}
+  assert.equal(root.dataset.status,'denied');assert.equal(h.destroyed,1);assert.equal(root.querySelector('#rebulu-standings-body').children.length,0)
+  ack.reply.reply('ok',{seq:1,snapshot:state(1)});h.channel.events.state(state(1));h.channel.joined.reply('ok',state(1))
+  assert.equal(root.dataset.status,'denied');root.gameCleanup!()
+ }
+}))
+test('intentional terminal disconnect never probes, rejoins or changes the saved clock',()=>windowFor(async()=>{
+ const root=new Element(),h=harness();let probes=0;h.probe(async()=>{probes++;return false})
+ await mountBolasCompetition(root as any,h.loader as any);h.channel.joined.reply('ok',state())
+ h.channel.events.state({status:'settled',completed:true,duration_ms:180000,elapsed_ms:180000,revision:1,standings:standings()})
+ const connections=h.connected;h.lose();h.channel.events.error();h.channel.events.close();h.channel.joined.reply('ok',state(10))
+ await new Promise(r=>setImmediate(r));assert.equal(probes,0);assert.equal(h.connected,connections);assert.equal(root.dataset.status,'settled');assert.equal(root.querySelector('#bolas-time').textContent,'0:00');root.gameCleanup!()
+}))

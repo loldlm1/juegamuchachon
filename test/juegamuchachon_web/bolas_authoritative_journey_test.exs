@@ -375,4 +375,304 @@ defmodule JuegamuchachonWeb.BolasAuthoritativeJourneyTest do
     delete(a.conn, "/users/log-out")
     assert {:error, _} = GameRuntime.view(%{user_id: a.user.id, token: a.token}, m.id)
   end
+
+  test "transport access probe discloses nothing and binds current session, exact room and original user",
+       %{actors: [a, b, outsider | _] = actors} do
+    {_room, match, _} = pair(actors)
+    path = "/partidas/#{match.id}/acceso?user=#{a.user.id}"
+    allowed = get(a.conn, path)
+    assert allowed.status == 204 and allowed.resp_body == ""
+    assert get_resp_header(allowed, "cache-control") == ["private, no-store"]
+
+    for denied <- [
+          get(build_conn(), path),
+          get(outsider.conn, path),
+          get(b.conn, path),
+          get(a.conn, "/partidas/#{Ecto.UUID.generate()}/acceso?user=#{a.user.id}"),
+          get(a.conn, "/partidas/invalid/acceso?user=#{a.user.id}"),
+          get(a.conn, path <> "&extra=1"),
+          get(a.conn, "/partidas/#{match.id}/acceso"),
+          get(a.conn, "/partidas/#{match.id}/acceso?user=invalid")
+        ] do
+      assert denied.status == 404 and denied.resp_body == ""
+      assert get_resp_header(denied, "cache-control") == ["private, no-store"]
+    end
+
+    logout = delete(a.conn, "/users/log-out")
+    assert redirected_to(logout) == "/"
+    denied = get(a.conn, path)
+    assert denied.status == 404 and denied.resp_body == ""
+
+    assert :error =
+             Phoenix.ChannelTest.connect(GameSocket, %{},
+               connect_info: %{session: %{"user_token" => a.token}}
+             )
+
+    row = Repo.get_by!(Accounts.UserToken, token: b.token, context: "session")
+
+    Repo.update!(
+      Ecto.Changeset.change(row,
+        inserted_at: DateTime.add(Juegamuchachon.Clock.utc_now(), -14, :day)
+      )
+    )
+
+    assert get(b.conn, "/partidas/#{match.id}/acceso?user=#{b.user.id}").status == 404
+  end
+
+  defp financial_facts do
+    {Repo.all(Wallets.Wallet), Repo.aggregate(Wallets.Operation, :count),
+     Repo.aggregate(Wallets.Entry, :count)}
+  end
+
+  test "actual Channel JSON remains acceptable to the client after an ordinary thirty-second return",
+       %{actors: [a | _] = actors} do
+    {room, match, rooms} = pair(actors)
+    assert {:ok, opening, socket} = channel(a, match)
+    shot(socket, 1)
+    BolasFixtures.Clock.advance(260)
+    assert {:ok, _} = GameRuntime.advance(match.id)
+    assert {:ok, played} = GameRuntime.view(identity(a), match.id)
+    assert played["lastAction"] != nil
+    facts = financial_facts()
+    for view <- rooms, do: GenServer.stop(view.pid)
+    Process.unlink(socket.channel_pid)
+    GenServer.stop(socket.channel_pid)
+    BolasFixtures.Clock.advance(30_000)
+    assert {:ok, _} = GameRuntime.advance(match.id)
+    assert {:ok, returned_room, _} = live(a.conn, "/salas/#{room.id}")
+    assert has_element?(returned_room, "#open-game[href='/partidas/#{match.id}']")
+    GenServer.stop(returned_room.pid)
+    assert {:ok, returned, returned_socket} = channel(a, match)
+    assert returned["elapsed_ms"] == 30_260
+    assert returned["score"] == played["score"]
+    assert returned["queue"] == played["queue"]
+    assert financial_facts() == facts
+
+    script = """
+    import assert from 'node:assert/strict';
+    import {validOwnState} from './assets/js/bolas/competitive.ts';
+    const [user, wire] = process.argv.slice(1);
+    for (const state of JSON.parse(wire)) assert.equal(validOwnState(state, user), true);
+    """
+
+    assert {_, 0} =
+             System.cmd(
+               "node",
+               [
+                 "--input-type=module",
+                 "--eval",
+                 script,
+                 Integer.to_string(a.user.id),
+                 Jason.encode!([opening, played, returned])
+               ],
+               stderr_to_stdout: true
+             )
+
+    Process.unlink(returned_socket.channel_pid)
+    GenServer.stop(returned_socket.channel_pid)
+  end
+
+  test "same Bolas return restores earned power and frozen seat then durable recovery reaches its exact ranking",
+       %{actors: [a, b | _] = actors} do
+    {room, match, rooms} = pair(actors)
+    assert {:ok, opening, socket} = channel(a, match)
+    assert Enum.map(opening["standings"]["rows"], & &1["rank"]) == [1, 1]
+    assert Enum.all?(opening["standings"]["rows"], &(&1["net_minor"] == -1500))
+    facts = financial_facts()
+    board(match, a.user.id, [[12, 0, "timer"], [20, 0, "green"]])
+    shot(socket, 1)
+    BolasFixtures.Clock.advance(260)
+    assert {:ok, _} = GameRuntime.advance(match.id)
+    assert {:ok, played} = GameRuntime.view(identity(a), match.id)
+    assert played["score"] == 10 and played["freezeMs"] == 5000
+    assert Enum.map(played["standings"]["rows"], & &1["net_minor"]) == [2000, -5000]
+    assert financial_facts() == facts
+
+    assert {:ok, %{eligible_count: 0}} =
+             Juegamuchachon.Rankings.read(
+               :historical,
+               Accounts.Scope.for_user(a.user),
+               nil,
+               "que-bolas"
+             )
+
+    participations =
+      Repo.all(from p in Rooms.Participation, where: p.match_id == ^match.id, order_by: p.user_id)
+
+    for view <- rooms, do: GenServer.stop(view.pid)
+    Process.unlink(socket.channel_pid)
+    GenServer.stop(socket.channel_pid)
+    BolasFixtures.Clock.advance(100)
+    assert {:ok, _} = GameRuntime.advance(match.id)
+    assert {:ok, returned_room, _} = live(a.conn, "/salas/#{room.id}")
+    assert has_element?(returned_room, "#open-game[href='/partidas/#{match.id}']")
+    GenServer.stop(returned_room.pid)
+    assert {:ok, resumed, resumed_socket} = channel(a, match)
+    for key <- ~w(balls queue score sequences standings), do: assert(resumed[key] == played[key])
+    assert resumed["elapsed_ms"] == 360 and resumed["freezeMs"] == 4900
+    assert financial_facts() == facts
+    assert Repo.get!(Rooms.Match, match.id).runtime_started_at == match.runtime_started_at
+
+    assert Repo.all(
+             from p in Rooms.Participation, where: p.match_id == ^match.id, order_by: p.user_id
+           ) == participations
+
+    assert {:ok, result_view, _} = live(a.conn, "/partidas/#{match.id}/resultado")
+    assert has_element?(result_view, "#result-status", "Todavía no hay liquidación")
+    assert has_element?(result_view, "#match-prize", "Sin confirmar")
+    BolasFixtures.Clock.advance(179_640)
+    assert {:ok, %{"status" => "pending_settlement"}} = GameRuntime.advance(match.id)
+    send(result_view.pid, :match_updated)
+    assert has_element?(result_view, "#result-points-status", "Puntos y puestos guardados")
+    assert has_element?(result_view, "#match-prize", "Sin confirmar")
+    saved = Repo.get!(Rooms.Match, match.id)
+    Juegamuchachon.GameFixtures.restart()
+    assert {:ok, %{status: "settled"}} = Recovery.recover(match.id)
+    assert {:ok, _} = Games.save_outcome(match.id, saved.runtime_instance_id, saved.outcome)
+    assert {:ok, %{status: "settled"}} = Recovery.recover(match.id)
+    assert {:ok, %{status: "settled"}} = Settlements.settle(match.id)
+    send(result_view.pid, :match_updated)
+    assert has_element?(result_view, "#match-prize", "120 chapitas")
+    assert has_element?(result_view, "#match-net", "20 chapitas")
+    assert has_element?(result_view, "#result-ranking[href='/ranking?game=que-bolas']")
+    assert wallet(a).available_minor == 32_000 and wallet(b).available_minor == 25_000
+    assert {:ok, ranking, _} = live(a.conn, "/ranking?game=que-bolas&period=historical")
+    assert has_element?(ranking, "#ranking-own", "20 chapitas")
+    assert has_element?(ranking, "#ranking-counts", "1 de 2")
+
+    assert {:ok, %{eligible_count: 0}} =
+             Juegamuchachon.Rankings.read(:historical, nil, nil, "rebulu")
+
+    assert {:ok, %{eligible_count: 0}} = Juegamuchachon.Rankings.read(:historical, nil)
+    Application.put_env(:juegamuchachon, :bolas_enabled, false)
+    assert {:ok, %{finality: :settled}} = Settlements.Standings.read(a.token, match.id)
+    assert get(a.conn, "/partidas/#{match.id}").status == 404
+    assert get(a.conn, "/partidas/#{match.id}/resultado").status == 200
+    Process.unlink(resumed_socket.channel_pid)
+    if Process.alive?(resumed_socket.channel_pid), do: GenServer.stop(resumed_socket.channel_pid)
+  end
+
+  @tag :manual_recovery
+  test "platform interruption without durable result refunds full entries once and cannot later award",
+       %{actors: [a, b, outsider | _] = actors} do
+    {_room, match, _} = pair(actors)
+    assert {:ok, %{status: "running"}} = Recovery.recover(match.id)
+    Process.exit(GameRuntime.pid(match.id), :kill)
+
+    assert Enum.reduce_while(1..100, false, fn _, _ ->
+             if Repo.get!(Rooms.Match, match.id).status == "interrupted",
+               do: {:halt, true},
+               else:
+                 (
+                   Process.sleep(10)
+                   {:cont, false}
+                 )
+           end)
+
+    interrupted = Repo.get!(Rooms.Match, match.id)
+    assert interrupted.outcome_saved_at == nil
+    facts = financial_facts()
+    Application.put_env(:juegamuchachon, :bolas_enabled, false)
+
+    assert {:ok,
+            %{
+              finality: :review,
+              points_state: :unavailable,
+              own: nil,
+              players: [],
+              gross_minor: nil,
+              fee_minor: nil
+            }} =
+             Settlements.Standings.read(a.token, match.id)
+
+    assert {:error, :not_found} = Settlements.Standings.read(outsider.token, match.id)
+    assert {:error, :ineligible} = Settlements.Standings.read(nil, match.id)
+    assert {:ok, reviewing, _} = live(a.conn, "/partidas/#{match.id}/resultado")
+    assert has_element?(reviewing, "#result-status", "pendiente de revisión")
+    assert has_element?(reviewing, "#match-prize", "Sin confirmar")
+    assert has_element?(reviewing, "#result-points-status", "Sin resultado final")
+    assert financial_facts() == facts
+    original_contract = interrupted.contract
+
+    Repo.update!(
+      Ecto.Changeset.change(interrupted,
+        contract: Map.put(original_contract, "game_release", "unsupported")
+      )
+    )
+
+    assert {:error, :not_found} = Settlements.Standings.read(a.token, match.id)
+
+    Repo.update!(
+      Ecto.Changeset.change(Repo.get!(Rooms.Match, match.id), contract: original_contract)
+    )
+
+    participation = Repo.get_by!(Rooms.Participation, match_id: match.id, user_id: a.user.id)
+    commit = Repo.get!(Wallets.Operation, participation.commit_operation_id)
+    Repo.update!(Ecto.Changeset.change(commit, status: "failed"))
+    assert {:error, :not_found} = Settlements.Standings.read(a.token, match.id)
+
+    Repo.update!(
+      Ecto.Changeset.change(Repo.get!(Wallets.Operation, commit.id), status: "completed")
+    )
+
+    Application.put_env(:juegamuchachon, :bolas_enabled, true)
+    GenServer.stop(reviewing.pid)
+    assert {:ok, %{status: "refunded"}} = Recovery.recover(match.id)
+    assert {:ok, %{status: "refunded"}} = Recovery.recover(match.id)
+    assert wallet(a).available_minor == 30_000 and wallet(b).available_minor == 30_000
+    assert {:error, _} = Settlements.settle(match.id)
+    assert {:ok, identity} = Games.authenticate(a.token)
+
+    assert {:ok, %{"status" => "refunded"} = view} = GameRuntime.view(identity, match.id)
+    assert Map.keys(view) == ["status"]
+    assert {:ok, result, _} = live(a.conn, "/partidas/#{match.id}/resultado")
+    assert has_element?(result, "#result-status", "Reembolso completo acreditado una vez")
+    assert has_element?(result, "#match-refund", "100 chapitas")
+    assert has_element?(result, "#match-fee", "0 chapitas")
+    assert has_element?(result, "#result-points-status", "Sin resultado final")
+    result |> element("#result-refresh") |> render_click()
+    assert {:ok, ranking, _} = live(a.conn, "/ranking?game=que-bolas&period=historical")
+    assert has_element?(ranking, "#ranking-counts", "0 de 0")
+    refute has_element?(ranking, "#ranking-top")
+  end
+
+  test "unknown result read retains only this mount while learned revoked authority clears it",
+       %{actors: [a | _] = actors} do
+    {_room, match, _} = pair(actors)
+
+    socket = %Phoenix.LiveView.Socket{
+      assigns: %{__changed__: %{}, current_scope: Accounts.Scope.for_user(a.user), flash: %{}}
+    }
+
+    assert {:ok, complete} =
+             JuegamuchachonWeb.MatchResultLive.mount(
+               %{"id" => match.id},
+               %{"user_token" => a.token},
+               socket
+             )
+
+    assert complete.assigns.result.game_key == "que-bolas"
+    Repo.query!("ALTER TABLE matches RENAME TO result_temporarily_unavailable")
+
+    assert {:noreply, stale} =
+             JuegamuchachonWeb.MatchResultLive.handle_event("result_refresh", %{}, complete)
+
+    assert stale.assigns.read_state == :stale and stale.assigns.result == complete.assigns.result
+    Repo.query!("ALTER TABLE result_temporarily_unavailable RENAME TO matches")
+
+    assert {:noreply, recovered} =
+             JuegamuchachonWeb.MatchResultLive.handle_event("result_refresh", %{}, stale)
+
+    assert recovered.assigns.read_state == :confirmed
+
+    Repo.delete_all(
+      from t in Accounts.UserToken, where: t.token == ^a.token and t.context == "session"
+    )
+
+    assert {:noreply, denied} =
+             JuegamuchachonWeb.MatchResultLive.handle_event("result_refresh", %{}, recovered)
+
+    assert denied.assigns.result == nil
+    assert denied.redirected != nil
+  end
 end

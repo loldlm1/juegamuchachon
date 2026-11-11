@@ -15,10 +15,17 @@ export OWNER_EMAIL="${E2E_OWNER_EMAIL:-browser-configured-owner@example.test}"
 case "${E2E_BOLAS:-0}" in
   0) ;;
   1)
-    [[ $PGDATABASE == juegamuchachon_e2e_spec117_i127 && $PORT == 4127 ]] || { echo "Bolas requires the owned T10 database and port." >&2; exit 1; }
+    case "${E2E_BOLAS_DOMAIN_CLOCK:-0}" in
+      0) [[ $PGDATABASE == juegamuchachon_e2e_spec117_i127 && $PORT == 4127 ]] || { echo "Bolas requires the owned T10 database and port." >&2; exit 1; } ;;
+      1) [[ $PGDATABASE == juegamuchachon_e2e_spec117_i128 && $PORT == 4128 ]] || { echo "Paired Bolas clocks require the owned T11 database and port." >&2; exit 1; } ;;
+      *) echo "E2E_BOLAS_DOMAIN_CLOCK must be0 or1." >&2; exit 1 ;;
+    esac
     [[ ${E2E_REBULU:-0} == 0 && ${E2E_SNAKE_PREVIEW:-0} == 0 && ${E2E_INTERNAL_FIXTURE:-0} == 0 ]] || { echo "Select one isolated game harness." >&2; exit 1; }
     export E2E_BOLAS_CLOCK_FILE="/tmp/${PGDATABASE}_bolas_clock"
     bolas_setup='Application.put_env(:juegamuchachon, :environment, :test); Application.put_env(:juegamuchachon, :bolas_enabled, true); Application.put_env(:juegamuchachon, :rebulu_enabled, false); Application.put_env(:juegamuchachon, :rooms_fixture_enabled, false); Application.put_env(:juegamuchachon, :snake_preview_enabled, false); Application.put_env(:juegamuchachon, :snake_staging_enabled, false); Application.put_env(:juegamuchachon, :game_clock, Juegamuchachon.BolasBrowserHarness.Clock)'
+    if [[ ${E2E_BOLAS_DOMAIN_CLOCK:-0} == 1 ]]; then
+      bolas_setup+='; Application.put_env(:juegamuchachon, :clock, Juegamuchachon.BolasBrowserHarness.Clock); Application.put_env(:juegamuchachon, :rebulu_enabled, true)'
+    fi
     case "${1:-}" in
       phx.server)
         shift
