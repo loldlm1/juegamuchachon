@@ -14,12 +14,14 @@
   <main id="main" tabindex="-1"></main>
   <aside class="review-tools" aria-label="Herramientas de revisión">
     <details><summary>Revisar estados</summary>
-      <p>Dos propuestas en desarrollo para una única revisión conjunta. Rebulú conserva aquí su presentación funcional actual hasta la siguiente etapa de diseño del juego. No son una identidad aprobada. Elige antes de entrar a Práctica.</p>
+      <p>Dos propuestas en desarrollo para una única revisión conjunta. Puedes comparar sus presentaciones de Rebulú. Aún no son una identidad elegida.</p>
       <label for="identity-candidate">Propuesta de identidad</label><select id="identity-candidate" class="select"></select>
       <label for="art-fixture">Estado de las ilustraciones</label><select id="art-fixture" class="select"><option value="natural">Carga real</option><option value="loading">Carga fija para revisión</option><option value="failure">Ilustración no disponible</option></select>
       <div class="mark-proof" aria-label="Símbolo a tamaño pequeño"><img data-compact-symbol alt="Símbolo de la propuesta, 32 píxeles" width="32" height="32"><img data-compact-symbol alt="Símbolo de la propuesta, 24 píxeles" width="24" height="24"><img data-compact-symbol alt="Símbolo de la propuesta, 16 píxeles" width="16" height="16"><span>32 px · 24 px · 16 px</span></div>
+      <p class="resource-note">Muestra de piezas propias: rombo, hexágono, cuadrado, círculo, explosión y fila. Las otras cuatro conservan el dibujo funcional.</p>
+      <p>Escucha la secuencia de efectos: <a data-sfx-sample download>Descargar muestra WAV</a>. Inicio, selección, intercambio válido, rechazo, combinación, cascadas ×2/×3, explosión, fila y final; 7 segundos. Sin música.</p>
       <label for="practice-fixture">Escenario local de Rebulú</label><select id="practice-fixture" class="select"></select>
-      <p>El tablero repetible comienza siempre igual. Intercambia la segunda pieza de la primera fila con la de abajo: 24 puntos y cascada ×3.</p>
+      <p data-practice-fixture-help aria-live="polite">Elige el escenario local que quieres revisar.</p>
     </details>
   </aside>
   <footer class="preview-footer">Muestra local: sin sesión, servicios ni guardado. Licencias: <a href="./licenses/rebulu.txt">Rebulú</a> · <a href="./fonts/OFL.txt">Montserrat</a> · <a href="./fonts/spec132/fraunces/OFL.txt">Fraunces</a> · <a href="./fonts/spec132/sourcesans3/OFL.txt">Source Sans 3</a> · <a href="./fonts/spec132/archivo/OFL.txt">Archivo</a></footer>
@@ -29,7 +31,7 @@
         <figure class="art-frame host-art" data-art="host"><img alt="" width="1024" height="1024"><figcaption data-art-status role="status">Preparando ilustración…</figcaption></figure>
       </div>
       <div class="game-list"><h2 class="game-list-heading">Escoge tu juego</h2><div class="game-grid">
-        <article class="game-card rebulu-card"><div class="game-intro"><span class="game-number" aria-hidden="true">01</span><p class="eyebrow">Combina · encadena</p><h2>Rebulú</h2><p class="world-name" data-world="rebulu"></p></div><p>Intercambia piezas. Forma combinaciones y encadena cascadas.</p><p class="mode-note">Práctica local · tres minutos. Sin entrada, premios ni cambios en tus chapitas o ranking.</p><a class="btn primary-action" href="#practica/rebulu">Practicar Rebulú</a><figure class="art-frame game-vignette" data-art="rebulu-vignette"><img alt="Un intercambio forma tres piezas iguales y abre una cascada" width="600" height="400"><figcaption data-art-status role="status">Preparando ilustración…</figcaption></figure></article>
+        <article class="game-card rebulu-card"><div class="game-intro"><span class="game-number" aria-hidden="true">01</span><p class="eyebrow">Combina · encadena</p><h2>Rebulú</h2><p class="world-name" data-world="rebulu"></p></div><p>Intercambia piezas. Forma combinaciones y encadena cascadas.</p><p class="mode-note">Práctica local · tres minutos. Sin entrada, premios ni cambios en tus chapitas o ranking.</p><a class="btn primary-action" href="#practica/rebulu">Practicar Rebulú</a><figure class="art-frame game-vignette" data-art="rebulu-cover"><img alt="Ilustración conceptual de un intercambio y una cascada de Rebulú" width="1536" height="1024"><figcaption data-art-status role="status">Preparando ilustración…</figcaption></figure></article>
         <article class="game-card bolas-card"><div class="game-intro"><span class="game-number" aria-hidden="true">02</span><p class="eyebrow">Apunta · dispara</p><h2>¡Qué Bolas!</h2><p class="world-name" data-world="bolas"></p></div><p>Apunta, dispara y reúne bolas del mismo color.</p><p class="mode-note">La muestra interactiva de esta propuesta está en preparación.</p><button class="btn" type="button" disabled>Práctica en preparación</button><figure class="art-frame game-vignette" data-art="bolas-vignette"><img alt="Un disparo conecta con un grupo de bolas iguales y desprende otras" width="600" height="400"><figcaption data-art-status role="status">Preparando ilustración…</figcaption></figure></article>
         <article class="future-card"><figure class="art-frame culebreo-art" data-art="culebreo"><img alt="Ilustración conceptual de Culebreo, juego futuro" width="1536" height="1024"><figcaption data-art-status role="status">Preparando ilustración…</figcaption></figure><div class="future-copy"><p class="eyebrow">Próximamente · En proyecto</p><h2>Culebreo</h2><p>El juego de serpientes de Juegamuchachón. Sigue en proyecto y aún no se puede jugar.</p><a class="text-action" href="#juego/culebreo">Conocer Culebreo <span aria-hidden="true">↗</span></a></div></article>
       </div></div>
@@ -40,7 +42,7 @@
   </template>
   <template id="practice-template">
     <section id="rebulu-practice" class="rebulu-practice" data-game-key="rebulu" data-game-release="0.1.0" data-status="loading">
-      <header class="rebulu-header"><h1 tabindex="-1">Rebulú <span>Práctica · 0.1.0</span></h1>
+      <header class="rebulu-header"><h1 tabindex="-1"><span class="visually-hidden">Rebulú</span><img data-rebulu-title alt="" width="260" height="110"><span>Práctica · 0.1.0</span></h1>
         <details id="rebulu-menu"><summary>Menú</summary><div class="rebulu-help">
           <p>Práctica a solas en tu navegador. Sin entrada, premios ni cambios en tus chapitas o ranking.</p>
           <p>Ronda de tres minutos. Cada minuto empieza una etapa: las nuevas piezas pasan de cuatro a cinco y seis tipos. Conservas el tablero, los puntos y los poderes.</p>
@@ -49,13 +51,17 @@
           <a href="#catalogo">Volver al catálogo</a>
         </div></details>
       </header>
-      <div class="rebulu-hud"><p>Puntos <strong id="rebulu-score">0</strong></p><p>Tiempo <strong id="rebulu-time">3:00</strong></p><p aria-live="polite" aria-atomic="true">Etapa de dificultad <strong id="rebulu-phase">1 de 3</strong></p></div>
+      <p id="rebulu-comparison-note" class="comparison-note">Comparación local: cambiar de propuesta reinicia la práctica. Sin guardar puntos.</p>
+      <div class="rebulu-layout"><aside class="rebulu-identity"><p class="eyebrow" data-world="rebulu"></p><details class="rebulu-art-details"><summary>Ver la ilustración del juego</summary><figure class="art-frame" data-art="rebulu-cover"><img alt="Ilustración conceptual de Rebulú" width="1536" height="1024"><figcaption data-art-status role="status">Preparando ilustración…</figcaption></figure></details><p>Intercambia. Combina. Sigue la cascada.</p><p>Una buena jugada abre espacio para la siguiente.</p></aside><div class="rebulu-play"><div class="rebulu-hud"><p>Puntos <strong id="rebulu-score">0</strong></p><p>Tiempo <strong id="rebulu-time">3:00</strong></p><p aria-live="polite" aria-atomic="true">Etapa de dificultad <strong id="rebulu-phase">1 de 3</strong></p></div>
       <p id="rebulu-status" role="status" aria-live="polite">Preparando práctica…</p>
-      <div id="rebulu-board" class="rebulu-board" role="application" tabindex="0" aria-label="Tablero de Rebulú: siete columnas y nueve filas" aria-describedby="rebulu-controls rebulu-cell"></div>
+      <p id="rebulu-feedback" data-game-feedback class="rebulu-feedback" aria-live="polite">Elige piezas para probar sus efectos.</p>
+      <div class="rebulu-board-frame"><div id="rebulu-board" class="rebulu-board" role="application" tabindex="0" aria-label="Tablero de Rebulú: siete columnas y nueve filas" aria-describedby="rebulu-controls rebulu-cell"></div></div>
       <p id="rebulu-cell" aria-live="polite">Fila 1, columna 1.</p>
       <p id="rebulu-controls">Toca dos piezas vecinas o desliza para intercambiarlas. Con teclado: flechas para moverte, Enter o Espacio para elegir, Escape para cancelar.</p>
       <div class="rebulu-actions" role="group" aria-label="Acciones de práctica"><button id="rebulu-start" type="button" disabled>Empezar práctica</button><button id="rebulu-restart" type="button" disabled>Volver a practicar</button><a id="rebulu-exit" href="#catalogo">Salir de práctica</a></div>
-      <p id="rebulu-end" hidden>Práctica terminada. Tu puntuación permanece solo en este navegador.</p>
+      <div class="sound-controls" role="group" aria-label="Sonido"><button type="button" data-sound-mute aria-pressed="false">Silenciar sonido</button><label>Volumen <input data-sound-volume type="range" min="0" max="100" value="45"></label><p>Efectos al empezar. Puedes jugar en silencio.</p></div>
+
+      <p id="rebulu-end" hidden>Práctica terminada. Tu puntuación permanece solo en este navegador.</p></div></div>
     </section>
   </template>
 </body>

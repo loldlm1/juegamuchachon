@@ -1,7 +1,7 @@
 // Native adaptation of Open Games Match3Board/Match3Piece/GameScreen foundations.
 // Copyright 2025 PixiJS, MIT. New geometry follows the retained spec117 art direction.
 import {Application,Container,Graphics} from 'pixi.js'
-import type {Frame,Position,Round} from './engine.ts'
+import type {Action,Frame,Position,Round} from './engine.ts'
 import type {BoardView} from './session.ts'
 import {SPECIAL} from './engine.ts'
 
@@ -12,11 +12,11 @@ const faces=['cyan','blue','danger','text','muted','border']
 const polygon=(sides:number,r:number,angle:number)=>Array.from({length:sides},(_,i)=>{
   const a=angle+i*Math.PI*2/sides;return [Math.cos(a)*r,Math.sin(a)*r]
 }).flat()
-function counter(type:number):Container {
+export function functionalCounter(type:number,roles?:(name:string)=>string):Container {
   const group=new Container(),g=new Graphics(),stamp=new Graphics()
   group.addChild(g,stamp)
-  const dark=ink(),white=token('text'),special=type>=7
-  const colour=special?dark:token(faces[type-1])
+  const colourToken=roles??token,dark=colourToken('action-ink'),white=colourToken('text'),special=type>=7
+  const colour=special?dark:colourToken(faces[type-1])
   if(type===1)g.poly([0,-21,21,0,0,21,-21,0],true)
   else if(type===2)g.poly(polygon(6,21,-Math.PI/2),true)
   else if(type===3)g.roundRect(-19,-19,38,38,7)
@@ -48,11 +48,25 @@ function counter(type:number):Container {
   return group
 }
 
-export async function createBoardView(host:HTMLElement, callbacks:{choose:(p:Position)=>void;tick:()=>void}):Promise<BoardView> {
+export interface ScenePresentation {
+  background:string
+  counter:(type:number)=>Container
+  wells:()=>Container
+  focus:string
+  selectionInk:string
+  selectionAccent:string
+  frame?:(frame:Frame)=>void
+  effect?:(frame:Frame)=>Container|undefined
+  select?:(graphics:Graphics,cursor:Position,selected:Position|null)=>void
+  action?:(accepted:boolean,action:Action)=>Container|undefined
+  dispose?:()=>void
+}
+export async function createBoardView(host:HTMLElement, callbacks:{choose:(p:Position)=>void;tick:()=>void},presentation?:ScenePresentation):Promise<BoardView> {
   const app=new Application()
   let ownedCanvas:HTMLCanvasElement|undefined
+  let removeOwnedListeners=()=>{}
   try {
-  await app.init({width:WIDTH,height:HEIGHT,background:token('canvas'),antialias:true,
+  await app.init({width:WIDTH,height:HEIGHT,background:presentation?.background??token('canvas'),antialias:true,
     autoDensity:true,resolution:Math.min(devicePixelRatio||1,2),sharedTicker:false,preference:'webgl'})
   const canvas=app.canvas
   ownedCanvas=canvas
@@ -64,9 +78,10 @@ export async function createBoardView(host:HTMLElement, callbacks:{choose:(p:Pos
   host.append(canvas)
   const board=new Container({label:'rebulu-board'}),pieces=new Container({label:'rebulu-pieces'}),selection=new Graphics({label:'rebulu-selection'})
   app.stage.label='rebulu-practice-stage';app.stage.addChild(board)
-  const wells=new Graphics({label:'rebulu-wells'})
-  for(let r=0;r<9;r++)for(let c=0;c<7;c++)wells.roundRect(c*CELL+2,r*CELL+2,46,46,6).fill(token('surface'))
-  board.addChild(wells,pieces,selection)
+  const wells=presentation?.wells()??new Graphics({label:'rebulu-wells'})
+  if(!presentation)for(let r=0;r<9;r++)for(let c=0;c<7;c++)(wells as Graphics).roundRect(c*CELL+2,r*CELL+2,46,46,6).fill(token('surface'))
+  const effects=new Container({label:'rebulu-effects'}),retained=new Container({label:'rebulu-static-feedback'}),counter=presentation?.counter??functionalCounter
+  board.addChild(wells,pieces,effects,retained,selection)
   let sprites:Container[][]=[],dead=false,epoch=0,selected:Position|null=null,cursor:Position={row:0,column:0}
   const pending=new Set<()=>void>(),reduced=matchMedia('(prefers-reduced-motion: reduce)')
   function clearPieces(){pieces.removeChildren().forEach(child=>child.destroy({children:true}));sprites=[]}
@@ -82,11 +97,12 @@ export async function createBoardView(host:HTMLElement, callbacks:{choose:(p:Pos
   function select(next:Position,current:Position|null){
     if(dead)return
     cursor=next;selected=current;selection.clear()
+    if(presentation?.select){presentation.select(selection,cursor,selected);return}
     // Thin cursor and persistent double selection remain distinct with motion disabled.
-    selection.roundRect(cursor.column*CELL+1,cursor.row*CELL+1,48,48,5).stroke({color:token('focus'),width:1})
+    selection.roundRect(cursor.column*CELL+1,cursor.row*CELL+1,48,48,5).stroke({color:presentation?.focus??token('focus'),width:1})
     if(selected){const x=selected.column*CELL,y=selected.row*CELL
-      selection.roundRect(x+2,y+2,46,46,5).stroke({color:ink(),width:5})
-        .roundRect(x+2,y+2,46,46,5).stroke({color:token('action'),width:2})
+      selection.roundRect(x+2,y+2,46,46,5).stroke({color:presentation?.selectionInk??ink(),width:5})
+        .roundRect(x+2,y+2,46,46,5).stroke({color:presentation?.selectionAccent??token('action'),width:2})
     }
   }
   // Source's thresholded pointer action is retained at board scale. Two taps also swap.
@@ -122,11 +138,22 @@ export async function createBoardView(host:HTMLElement, callbacks:{choose:(p:Pos
       pending.add(finish);app.ticker.add(step)
     })
   }
-  function cancel(){epoch++;for(const finish of [...pending])finish();press=null}
+  function clearEffects(){effects.removeChildren().forEach(child=>child.destroy({children:true}))}
+  function retain(effect:Container){
+    retained.addChild(effect);const start=performance.now()
+    const finish=()=>{app.ticker.remove(step);pending.delete(finish);effect.destroy({children:true})}
+    const step=()=>{if(performance.now()-start>=120)finish()};pending.add(finish);app.ticker.add(step)
+  }
+  function cancel(){epoch++;for(const finish of [...pending])finish();press=null;clearEffects();retained.removeChildren().forEach(child=>child.destroy({children:true}))}
+  const hidden=()=>{if(document.hidden)cancel()};document.addEventListener('visibilitychange',hidden)
+  removeOwnedListeners=()=>{document.removeEventListener('visibilitychange',hidden);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',cancelPress)}
   async function animate(frames:Frame[],before:Round){
     const version=++epoch;draw(before)
     for(const frame of frames){
       if(dead||version!==epoch)return
+      // Hooks receive confirmed stages only and cannot alter engine state.
+      try{presentation?.frame?.(structuredClone(frame))}catch{}
+      const effect=presentation?.effect?.(frame);if(effect){if(reduced.matches)retain(effect);else effects.addChild(effect)}
       if(frame.kind==='swap'&&frame.from&&frame.to){
         const a=sprites[frame.from.row]?.[frame.from.column],b=sprites[frame.to.row]?.[frame.to.column]
         const from=frame.from,to=frame.to
@@ -135,7 +162,7 @@ export async function createBoardView(host:HTMLElement, callbacks:{choose:(p:Pos
           if(b)b.position.set((to.column+(from.column-to.column)*p)*CELL+25,(to.row+(from.row-to.row)*p)*CELL+25)
         })
       }else if(frame.kind==='clear'){
-        await tween(100,p=>{for(const pop of frame.popped){const s=sprites[pop.position.row]?.[pop.position.column];if(s)s.alpha=1-p}})
+        await tween(100,p=>{if(effect)effect.alpha=1-p*.65;for(const pop of frame.popped){const s=sprites[pop.position.row]?.[pop.position.column];if(s)s.alpha=1-p}})
       }else if(frame.kind==='fall'){
         const moving=(frame.moves||[]).map(([from,to])=>({sprite:sprites[from.row]?.[from.column],from,to})).filter(x=>x.sprite)
         // Retain source gravity/refill staging. New pieces enter above their destination.
@@ -143,24 +170,28 @@ export async function createBoardView(host:HTMLElement, callbacks:{choose:(p:Pos
         await tween(220,p=>{for(const {sprite,from,to} of moving)if(sprite)sprite.position.set(to.column*CELL+25,(from.row+(to.row-from.row)*p)*CELL+25)})
       }
       if(dead||version!==epoch)return
+      clearEffects()
       draw({...before,grid:frame.grid,score:frame.score})
     }
     select(cursor,selected)
   }
   app.ticker.maxFPS=60
   app.ticker.add(callbacks.tick)
-  return {draw,select,animate,cancel,destroy(){
+  return {draw,select,animate,cancel,action(accepted,action){const graphic=presentation?.action?.(accepted,action);if(graphic)retain(graphic)},destroy(){
     if(dead)return
     cancel();dead=true
-    canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',cancelPress)
+    removeOwnedListeners()
     app.ticker.remove(callbacks.tick);app.stop();app.destroy(true,{children:true})
+    presentation?.dispose?.()
   }}
   } catch(error) {
+    removeOwnedListeners()
     // init may fail before plugins or renderer exist; each owned part is best-effort.
     try { app.ticker?.stop();app.ticker?.destroy() } catch {}
     try { app.stage?.destroy({children:true}) } catch {}
     try { app.renderer?.destroy(true) } catch {}
     ownedCanvas?.remove()
+    presentation?.dispose?.()
     throw error
   }
 }

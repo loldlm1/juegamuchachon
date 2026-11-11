@@ -101,25 +101,18 @@
   --radius-control: 4px;
   --radius-card: 6px;
 }
-/* Temporary T02 adapter: existing game art retains its proven functional palette.
-   T03 must provide an explicit candidate game palette/presentation adapter. */
-:root[data-candidate][data-game-presentation="functional"] {
-  color-scheme: dark;
-  --color-canvas: #080d25;
-  --color-surface: #101a3b;
-  --color-raised: #17264c;
-  --color-text: #f7f9ff;
-  --color-muted: #b9c5e5;
-  --color-action: #ffd629;
-  --color-action-hover: #ffe56d;
-  --color-action-ink: #10132d;
-  --color-blue: #145aff;
-  --color-cyan: #50e8e0;
-  --color-danger: #ff4966;
-  --color-focus: #91f5ff;
-  --color-border: #6077a6;
-  --font-ui: Montserrat, Arial, sans-serif;
-  --font-display: Montserrat, Arial, sans-serif;
-  --radius-control: .625rem;
-  --radius-card: 1.25rem;
+/* T03 explicit game roles. These are selected on the game root independently of web identity. */
+[data-presentation="patio"] {
+  --rebulu-field:#153D34; --rebulu-well:#234B40; --rebulu-rail:#A88358;
+  --rebulu-cut:#D9C49C; --rebulu-side:#453C2E; --rebulu-rim:#273B35;
+  --rebulu-one:#197C75; --rebulu-two:#355186; --rebulu-three:#A63D2B; --rebulu-four:#F5EDDA;
+  --rebulu-special:#F1DFB3; --rebulu-stamp:#FFFAEF; --rebulu-dark:#273B35;
+  --rebulu-light:#FFFAEF; --rebulu-warm:#D9C49C; --rebulu-selection:#F5EDDA; --rebulu-error:#A63D2B;
+}
+[data-presentation="umbral"] {
+  --rebulu-field:#081D22; --rebulu-well:#102B30; --rebulu-rail:#38565B;
+  --rebulu-cut:#B4C9C3; --rebulu-side:#081D22; --rebulu-rim:#A7C0BB;
+  --rebulu-one:#59D8C4; --rebulu-two:#7696FF; --rebulu-three:#FF8062; --rebulu-four:#EAF4ED;
+  --rebulu-special:#14383C; --rebulu-stamp:#EAF4ED; --rebulu-dark:#081D22;
+  --rebulu-light:#EAF4ED; --rebulu-warm:#B89A6C; --rebulu-selection:#59D8C4; --rebulu-error:#FF8062;
 }

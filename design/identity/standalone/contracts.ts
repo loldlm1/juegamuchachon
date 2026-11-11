@@ -4,10 +4,12 @@ export type GameId='rebulu'|'que-bolas'|'culebreo'
 export type ArtworkFixture='natural'|'loading'|'failure'
 export type PresentationRoute='catalog'|'culebreo'|'practice'
 export type AudioEvent=
-  |{type:'select'|'swap-rejected'|'shot'|'round-start'|'round-end'}
+  |{type:'select'|'swap-accepted'|'swap-rejected'|'shot'|'round-start'|'round-end'}
   |{type:'match';count:number}
   |{type:'cascade';depth:number}
   |{type:'special';kind:string}
+  |{type:'phase';phase:number}
+  |{type:'fall';count:number}
 export interface PresentationContext {
   readonly candidate:CandidateId
   readonly game:GameId

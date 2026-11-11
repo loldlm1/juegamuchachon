@@ -1,0 +1,131 @@
+import {test,expect,type Page} from '@playwright/test'
+import {mkdirSync,writeFileSync,readdirSync} from 'node:fs'
+import {resolve} from 'node:path'
+import {newRound,act} from '../../assets/js/rebulu/engine.ts'
+test.skip(process.env.STANDALONE_REVIEW!=='1','Owned standalone Rebulú comparison only')
+if(process.env.STANDALONE_REVIEW==='1'&&!process.env.BASE_URL)throw Error('Owned BASE_URL required')
+const coverageDirectory=process.env.STANDALONE_COVERAGE_DIR
+test.beforeEach(async({page})=>{if(coverageDirectory)await page.coverage.startJSCoverage({resetOnNavigation:false})})
+test.afterEach(async({page},info)=>{if(!coverageDirectory)return;const entries=await page.coverage.stopJSCoverage();mkdirSync(coverageDirectory,{recursive:true,mode:0o700});writeFileSync(resolve(coverageDirectory,`${info.title.replace(/[^a-z0-9]+/gi,'-')}.json`),JSON.stringify({status:info.status,entries}),{mode:0o600})})
+async function cell(page:Page,row:number,column:number){const canvas=page.locator('#rebulu-board canvas'),box=await canvas.boundingBox();if(!box)throw Error('Native board missing');await canvas.click({position:{x:(column+.5)*box.width/7,y:(row+.5)*box.height/9}})}
+async function enter(page:Page,fixture='repeatable'){
+  await page.goto('/');await page.getByText('Revisar estados',{exact:true}).click()
+  await page.getByLabel('Escenario local de Rebulú',{exact:true}).selectOption(fixture)
+  await page.getByRole('link',{name:'Practicar Rebulú',exact:true}).click()
+  await expect(page.locator('#rebulu-start')).toBeEnabled()
+}
+test('reviewer fixture instructions follow the selected actual-engine sample',async({page})=>{
+  await page.goto('/');await page.getByText('Revisar estados',{exact:true}).click()
+  const fixture=page.getByLabel('Escenario local de Rebulú',{exact:true}),help=page.locator('#practice-fixture + p')
+  await fixture.selectOption('specials');await expect(help).toContainText('fila 5, columna 4');await expect(help).not.toContainText('24 puntos')
+  await fixture.selectOption('ending');await expect(help).toContainText('un segundo')
+  await fixture.selectOption('repeatable');await expect(help).toContainText('24 puntos')
+  await fixture.selectOption('natural');await expect(help).toContainText('aleatorio')
+})
+test('optional presentation preserves the default compiled renderer input, all functional identities and finite cleanup',async({page})=>{
+  await page.addInitScript(()=>{(window as any).__apps=[];(window as any).__PIXI_APP_INIT__=(app:any)=>(window as any).__apps.push(app)})
+  await page.goto('/')
+  const before=newRound(7),working=structuredClone(before),frames=act(working,{kind:'swap',from:{row:0,column:1},to:{row:1,column:1}}).frames
+  const scene='/'+readdirSync(resolve('design/identity/standalone/dist')).find(name=>/^scene-.*\.js$/.test(name))
+  const renderer='/'+readdirSync(resolve('design/identity/standalone/dist')).find(name=>/^renderer-.*\.js$/.test(name))
+  await page.evaluate(async({scene,renderer,before,frames})=>{
+    // Owned test-only default-scene fixture. Nothing is added to the shipped entry.
+    await import(renderer)
+    const {createBoardView}=await import(scene)
+    document.documentElement.removeAttribute('data-candidate')
+    const host=document.createElement('div');host.style.width='350px';document.body.append(host)
+    const choices:any[]=[],view=await createBoardView(host,{choose:(at:any)=>choices.push(at),tick:()=>{}})
+    ;(window as any).__defaultFixture={host,view,choices}
+    const specimen=structuredClone(before);specimen.grid=Array.from({length:9},(_,r)=>Array.from({length:7},(_,c)=>(r*7+c)%10+1))
+    view.draw(specimen);view.select({row:8,column:6},{row:0,column:0})
+    await view.animate(frames,before)
+    const pending=view.animate(frames,before);view.cancel();await pending
+    view.draw(specimen)
+  },{scene,renderer,before,frames})
+  const canvas=page.locator('canvas'),box=await canvas.boundingBox();expect(box?.width).toBe(350)
+  await canvas.click({position:{x:25,y:25}})
+  const visibleBox=await canvas.boundingBox()
+  await page.mouse.move(visibleBox!.x+25,visibleBox!.y+25);await page.mouse.down();await page.mouse.move(visibleBox!.x+25,visibleBox!.y+90);await page.mouse.up()
+  expect(await page.evaluate(()=>(window as any).__defaultFixture.choices)).toEqual([{row:0,column:0},{row:0,column:0},{row:1,column:0}])
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.evaluate(async({before,frames,renderer})=>{
+    const {view,host}=(window as any).__defaultFixture;await view.animate(frames,before)
+    host.querySelector('canvas').dispatchEvent(new PointerEvent('pointercancel',{pointerId:44}))
+    document.dispatchEvent(new Event('visibilitychange'))
+    view.destroy();view.destroy();view.draw(before);view.select({row:0,column:0},null);await view.animate(frames,before);host.remove()
+    // The same fixture also verifies the optional path leaves logical geometry and disposal intact.
+    const candidateHost=document.createElement('div');candidateHost.dataset.presentation='patio';candidateHost.style.width='350px';document.body.append(candidateHost)
+    const {createCandidateBoard}=await import(renderer),candidate=await createCandidateBoard(candidateHost,{choose:()=>{},tick:()=>{}},{candidate:'patio',game:'rebulu',reducedMotion:true})
+    candidate.draw(before);candidate.select({row:0,column:0},{row:0,column:0});await candidate.animate(frames,before)
+    if(candidateHost.querySelector('canvas')!.getBoundingClientRect().width!==350)throw Error('Presentation altered logical board display')
+    candidate.destroy();candidateHost.remove()
+  },{before,frames,renderer})
+  await expect(canvas).toHaveCount(0)
+  // An actual async Application.init followed by an append failure must clean partial ownership.
+  expect(await page.evaluate(async scene=>{const {createBoardView}=await import(scene),host=document.createElement('div');host.append=()=>{throw Error('Owned fixture append failure')};try{await createBoardView(host,{choose:()=>{},tick:()=>{}});return false}catch{return true}},scene)).toBe(true)
+  expect(await page.evaluate(()=>{const apps=(window as any).__apps,last=apps.at(-1);return apps.slice(0,-1).every((app:any)=>!app.stage&&!app.renderer&&!app.ticker)&&last.stage.destroyed&&!last.ticker.started&&last.renderer.renderPipes===null})).toBe(true)
+})
+test('candidate switch resets only local practice and disposes observed effects, renderer and old startup',async({page})=>{
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message))
+  await page.addInitScript(()=>{
+    const Native=window.AudioContext;(window as any).__audio=[];(window as any).__apps=[]
+    window.AudioContext=class extends Native {constructor(){super();(window as any).__audio.push(this)}}
+    ;(window as any).__PIXI_APP_INIT__=(app:any)=>(window as any).__apps.push(app)
+  })
+  await enter(page)
+  const candidate=page.getByLabel('Propuesta de identidad',{exact:true})
+  await expect(candidate).toBeEnabled()
+  await page.getByRole('button',{name:'Empezar práctica',exact:true}).click()
+  await cell(page,0,0);await cell(page,0,1)
+  await expect(page.locator('#rebulu-status')).toHaveText('Ese intercambio no forma una combinación.')
+  await expect(page.locator('#rebulu-score')).toHaveText('0')
+  await cell(page,0,1);await cell(page,1,1)
+  await expect(page.locator('#rebulu-score')).toHaveText('24')
+  await expect(page.locator('#rebulu-feedback')).toContainText('Cascada')
+  await page.getByRole('button',{name:'Silenciar sonido',exact:true}).click()
+  await expect(page.getByRole('button',{name:'Activar sonido',exact:true})).toHaveAttribute('aria-pressed','true')
+  await page.getByLabel('Volumen',{exact:true}).fill('0')
+  await candidate.selectOption('umbral')
+  await expect(page.locator('#rebulu-practice')).toHaveAttribute('data-presentation','umbral')
+  await expect(page.locator('#rebulu-status')).toContainText('Pulsa Empezar')
+  await expect(page.locator('#rebulu-comparison-note')).toContainText('reinicia')
+  await expect(page.locator('canvas')).toHaveCount(1)
+  expect(await page.evaluate(()=>(window as any).__apps[0].stage===null||(window as any).__apps[0].stage===undefined)).toBe(true)
+  expect(await page.evaluate(()=>(window as any).__audio[0].state)).toBe('closed')
+  await page.getByRole('button',{name:'Empezar práctica',exact:true}).click()
+  await cell(page,0,1);await cell(page,1,1)
+  await page.getByRole('button',{name:'Volver a practicar',exact:true}).click()
+  await expect(page.locator('#rebulu-score')).toHaveText('0')
+  await page.getByRole('link',{name:'Salir de práctica',exact:true}).click()
+  await expect(page.locator('html')).toHaveAttribute('data-candidate','umbral')
+  await expect(page.locator('canvas')).toHaveCount(0)
+  expect(await page.evaluate(()=>(window as any).__audio.every((c:AudioContext)=>c.state==='closed'))).toBe(true)
+  expect(errors).toEqual([])
+})
+for(const [width,height] of [[1280,800],[390,844],[320,844],[844,390]])test(`two Rebulú presentations retain real special outcomes and containment at ${width}x${height}`,async({page})=>{
+  await page.setViewportSize({width,height});await page.emulateMedia({reducedMotion:'reduce'});await page.clock.install()
+  await enter(page,'specials')
+  for(const candidate of ['patio','umbral']){
+    await page.getByLabel('Propuesta de identidad',{exact:true}).selectOption(candidate)
+    await expect(page.locator('#rebulu-practice')).toHaveAttribute('data-presentation',candidate)
+    await page.getByRole('button',{name:'Empezar práctica',exact:true}).click()
+    await cell(page,0,0)
+    await page.screenshot({path:test.info().outputPath(`${candidate}-opening-selection-${width}.png`),fullPage:true})
+    await page.locator('#rebulu-board').press('Escape')
+    await cell(page,4,3)
+    await expect(page.locator('#rebulu-practice')).toHaveAttribute('data-busy','false')
+    expect(Number(await page.locator('#rebulu-score').textContent())).toBeGreaterThan(0)
+    await expect(page.locator('#rebulu-feedback')).toContainText('Explosión')
+    expect(await page.evaluate(()=>{const c=document.querySelector('canvas')!.getBoundingClientRect(),h=document.querySelector('#rebulu-board')!.getBoundingClientRect();return c.width<=h.width+.5&&c.right<=innerWidth&&document.documentElement.scrollWidth<=innerWidth})).toBe(true)
+    await page.screenshot({path:test.info().outputPath(`${candidate}-special-${width}.png`),fullPage:true})
+    await page.getByRole('link',{name:'Salir de práctica',exact:true}).click()
+    await page.getByLabel('Escenario local de Rebulú',{exact:true}).selectOption('ending')
+    await page.getByRole('link',{name:'Practicar Rebulú',exact:true}).click();await expect(page.locator('#rebulu-start')).toBeEnabled()
+    await page.getByRole('button',{name:'Empezar práctica',exact:true}).click();await page.clock.fastForward(1200)
+    await expect(page.locator('#rebulu-end')).toBeVisible()
+    await expect(page.locator('#rebulu-time')).toHaveText('0:00')
+    await page.getByRole('link',{name:'Salir de práctica',exact:true}).click()
+    await page.getByLabel('Escenario local de Rebulú',{exact:true}).selectOption('specials')
+    await page.getByRole('link',{name:'Practicar Rebulú',exact:true}).click();await expect(page.locator('#rebulu-start')).toBeEnabled()
+  }
+})

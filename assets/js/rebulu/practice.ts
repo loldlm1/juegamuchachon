@@ -1,10 +1,10 @@
 import {createSession} from './session.ts'
-import type {LocalState} from './session.ts'
-import type {Position} from './engine.ts'
+import type {LocalState,PresentationEvent} from './session.ts'
+import type {Position,Round} from './engine.ts'
 
 const names=['','diamante','hexágono','cuadrado con equis','círculo','triángulo','cruz','explosión','limpiafila','limpiacolumna','limpiacolor']
 export type PracticeRoot=HTMLElement & {rebuluCleanup?:()=>void}
-export type PracticeOptions={seed?:()=>number}
+export type PracticeOptions={seed?:()=>number;createRound?:(seed:number)=>Round;observe?:(event:PresentationEvent)=>void;gesture?:()=>void;reset?:()=>void}
 
 export async function mountRebulu(root:PracticeRoot, loadScene:()=>Promise<Pick<typeof import('./scene.ts'),'createBoardView'>>=()=>import('./scene.ts'), options:PracticeOptions={}) {
   if(root.rebuluCleanup) return
@@ -20,7 +20,7 @@ export async function mountRebulu(root:PracticeRoot, loadScene:()=>Promise<Pick<
   const describe=(at:Position)=>{
     const state=session?.snapshot();cell.textContent=`Fila ${at.row+1}, columna ${at.column+1}${state?`: ${names[state.grid[at.row][at.column]]}`:''}.`
   }
-  const choose=(p:Position)=>{if(session){void session.choose(p);describe(session.current())}}
+  const choose=(p:Position)=>{if(session){options.gesture?.();void session.choose(p);describe(session.current())}}
   const update=(state:LocalState)=>{
     if(disposed)return
     root.dataset.status=state.status;root.dataset.busy=String(state.busy)
@@ -50,10 +50,11 @@ export async function mountRebulu(root:PracticeRoot, loadScene:()=>Promise<Pick<
     const view=await createBoardView(host,{choose,tick:()=>session?.tick()})
     // Application.init is async: navigation may have disposed this mount meanwhile.
     if(disposed||!root.isConnected){view.destroy();cleanup();return}
-    session=createSession(view,{now:()=>performance.now(),seed:options.seed??(()=>crypto.getRandomValues(new Uint32Array(1))[0]),change:update})
+    session=createSession(view,{now:()=>performance.now(),seed:options.seed??(()=>crypto.getRandomValues(new Uint32Array(1))[0]),change:update,observe:options.observe,createRound:options.createRound})
     view.draw(session.snapshot())
-    on(start,'click',()=>{session?.start();host.focus();describe({row:0,column:0})})
-    on(restart,'click',()=>{session?.start();host.focus();describe({row:0,column:0})})
+    const begin=()=>{options.reset?.();options.gesture?.();session?.start();host.focus();describe({row:0,column:0})}
+    on(start,'click',begin)
+    on(restart,'click',begin)
     on(host,'keydown',((event:KeyboardEvent)=>{
       if(event.repeat)return
       const directions:Record<string,[number,number]>={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}
