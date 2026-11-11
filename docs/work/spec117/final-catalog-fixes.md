@@ -103,6 +103,15 @@ directory above. Only this final export measures the current template.
 | `lib/juegamuchachon_web/controllers/admin_room_settings_html.ex` | `c21aecb17e26c5a5a691d4755a162b7e31d00c3ee944ace74170986a59e74031` |
 | `lib/juegamuchachon_web/live/admin_live/index.ex` | `e04fc0e40afd933565dc1aa1111a09fe5a1b47f09c0797fa2558d4fa8a629eb8` |
 
+Scoped implementation/receipt commit: `87e0117bb4b7ba4fe3a2e17864c9c1f8998413d1`.
+The coordinator-confirmed integration tip
+`2b102c75edaa1a96c163255953ba2bbac7771ea8` was merged as
+`360dcaf0a8b8ab0b583a0d28b71fddeefded2cdd` without conflicts. The same focused
+eight-case target then passed **8/8** (9.2 seconds), and all four frozen
+source/test hashes still match the final coverage source. This synchronization
+adds only the coordinator's review documentation; current production coverage
+remains the single successful final export above.
+
 This is a focused persisted HTTP/LiveView/backend fix. The native project Pixi
 role was selected by the coordinator; actual current-model/xhigh launch evidence
 remains with that launch record, separate from repository configuration. The
@@ -113,3 +122,7 @@ physical-device, sustained-capacity or target/deployment acceptance is claimed.
 The coordinator owns shared record, integration, PR publication and the final
 independent Standards/Spec review. No final main merge, release or deployment is
 authorized by this receipt.
+
+Next action: the coordinator integrates this candidate and the separately owned
+lobby correction, then repeats the affected independent Standards/Spec review
+before owner QA.
