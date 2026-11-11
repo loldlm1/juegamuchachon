@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @import "../../../assets/css/rebulu.css";
+@import "./utility.css";
 @source "./index.html";
 @plugin "daisyui" { themes: false; logs: false; }
 
@@ -140,3 +141,7 @@ h1 {font-size:3.25rem;line-height:1.08}
   .host-art,[data-candidate="umbral"] .host-art {width:104px}
   .brand {width:218px}
 }
+
+/* Utility titles deliberately override discovery display rules. */
+.utility-page h1 {font-size:2rem}
+@media(max-width:719px){.utility-page h1{font-size:1.875rem}}
