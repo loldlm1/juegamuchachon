@@ -1145,5 +1145,47 @@
       "path": "spec-132/t06-focus-f1/binding.json",
       "sha256": "215533db51ee2057d18098efcdb8175b36a01aab599d2c0c7aa89dfddea71c9d"
     }
+  },
+  "finalReconciliation": {
+    "rootCommit": "24ecaa88557b790a07e1ed5b24240f1efc7e8dea",
+    "taskFixCommit": "54ca3de93a345ebf481c1d73d7203e4f5b71dbfc",
+    "canonicalRecords": 261,
+    "rootRecordsPreservedExactly": 230,
+    "taskReviewRecordsPreservedExactly": 31,
+    "old198OrderAndObjectsPreserved": true,
+    "rootNewNonruntimeRecords": 32,
+    "runtimeResources": 107,
+    "buildFingerprint": "f24be7f2eb43c429182c99a9b6c50bccbd68db0a25ab21d4dfc4c5cd921c662a",
+    "buildFingerprintAlgorithm": "SHA256 of compact UTF-8 JSON in supplied f1-manifest member order; all165individual members match reviewed54ca",
+    "all165BuildMembersEqualReviewed54ca": true,
+    "maps": {
+      "matched": 49,
+      "absentVendor": 410
+    },
+    "provenanceAppendicesByteExact": true,
+    "independentFocusConfirmation": {
+      "path": "research/t06-independent-technical-focus-confirmation.md",
+      "sha256": "08f770347ce090c5ea352f11c99bb408bd631e2551c2a675c08f937d3f6d56f4"
+    },
+    "checks": {
+      "strictType": "PASS",
+      "build": "PASS",
+      "directArtifactSource": "PASS",
+      "browserCampaign": "Not repeated: all runtime source and165compiled bytes equal independently confirmed54ca",
+      "historicalScope": "Old229-record capture/F1 audits keep their original revisions/counts; this union261 is separately bound",
+      "ownerChoices": "PENDING",
+      "subjectiveListening": "UNPERFORMED/UNWAIVED",
+      "initialAuditSetup": "Initial Node git-show binary capture exceeded default buffer; this stdlib audit reads bounded actual blobs without that cap; no product change"
+    },
+    "cleanup": {
+      "newOwnedServerOrBrowser": "None started for reconciliation",
+      "priorF1OwnedProcesses": "Already stopped and verified in F1 receipt; no listener/profile borrowed"
+    },
+    "buildMemberCount": 165,
+    "sourcesEqualFocusFix": true,
+    "bindingFile": {
+      "path": "spec-132/t06-final-reconciliation/binding.json",
+      "sha256": "325a1893748d26bbbaab3a58cd2b277b516ea8b614984f084318b3dfa30835ae"
+    }
   }
 }
