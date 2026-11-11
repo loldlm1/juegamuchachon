@@ -1,20 +1,27 @@
 import {act, advance, newRound, isSpecial} from './engine.ts'
-import type {Frame, Position, Round} from './engine.ts'
+import type {Action,Frame, Position, Round} from './engine.ts'
 export type LocalState = Omit<Round, 'status'> & {status: 'playing'|'ending'|'ended'|'idle'|'disposed'; busy:boolean; message:string}
 export interface BoardView {
   draw(state:Round):void
   animate(frames:Frame[], before:Round):Promise<void>
   select(cursor:Position, selected:Position|null):void
+  action?:(accepted:boolean,action:Action)=>void
   cancel?():void
   destroy():void
 }
-export function createSession(view:BoardView, options:{now:()=>number;seed:()=>number;change:(s:LocalState)=>void}) {
-  let state=newRound(options.seed()), status:LocalState['status']='idle', selected:Position|null=null
+export type PresentationEvent={type:'select'|'swap-accepted'|'swap-rejected'|'round-start'|'round-end'}|{type:'phase';phase:number}
+export interface SessionOptions {now:()=>number;seed:()=>number;change:(s:LocalState)=>void;observe?:(event:PresentationEvent)=>void;createRound?:(seed:number)=>Round}
+export function createSession(view:BoardView, options:SessionOptions) {
+  const makeRound=()=> (options.createRound??newRound)(options.seed())
+  let state=makeRound(), status:LocalState['status']='idle', selected:Position|null=null,endedNotified=false
   let cursor={row:0,column:0}, busy=false, disposed=false, generation=0, last=0, message='Pulsa Empezar práctica.'
-  const emit=()=>options.change({...state,status,busy,message})
+  // Presentation is optional and cannot veto input, rules, time or outcomes.
+  const observe=(event:PresentationEvent)=>{try{options.observe?.(event)}catch{}}
+  const emit=()=>{if(status==='ended'&&!endedNotified){endedNotified=true;observe({type:'round-end'})};options.change({...state,status,busy,message})}
   const tick=()=>{
     if(disposed||status!=='playing') return
     const now=options.now(),phase=state.phase; advance(state,Math.max(0,now-last));last=now
+    if(state.phase!==phase)observe({type:'phase',phase:state.phase})
     if(state.phase!==phase&&!busy)message=`Etapa ${state.phase} de 3 · Las nuevas piezas usan ${state.ordinaryTypes.length} tipos.`
     if(state.status==='ended'){
       status=busy?'ending':'ended';selected=null
@@ -24,9 +31,9 @@ export function createSession(view:BoardView, options:{now:()=>number;seed:()=>n
   }
   function start(){
     if(disposed) return
-    generation++; view.cancel?.();state=newRound(options.seed());selected=null;cursor={row:0,column:0}
+    generation++; view.cancel?.();state=makeRound();selected=null;cursor={row:0,column:0};endedNotified=false
     last=options.now();status='playing';busy=false;message='Forma combinaciones de tres o más.'
-    view.draw(state);view.select(cursor,selected);emit()
+    view.draw(state);view.select(cursor,selected);observe({type:'round-start'});emit()
   }
   async function choose(at:Position){
     if(disposed||status!=='playing'||busy||!Number.isInteger(at.row)||!Number.isInteger(at.column)||
@@ -34,11 +41,13 @@ export function createSession(view:BoardView, options:{now:()=>number;seed:()=>n
     tick();if(status!=='playing') return
     cursor=at
     const special=isSpecial(state.grid[at.row][at.column])
-    if(!selected&&!special){selected={...at};view.select(cursor,selected);emit();return}
+    if(!selected&&!special){selected={...at};view.select(cursor,selected);observe({type:'select'});emit();return}
     const previous=selected;selected=null;view.select(cursor,null)
     const before=structuredClone(state)
-    const action=previous?{kind:'swap',from:previous,to:at}:{kind:'tap',at}
+    const action:Action=previous?{kind:'swap',from:previous,to:at}:{kind:'tap',at}
     const result=act(state,action)
+    try{view.action?.(result.accepted,action)}catch{}
+    if(previous)observe({type:result.accepted?'swap-accepted':'swap-rejected'})
     if(!result.accepted){
       message='Ese intercambio no forma una combinación.'
       if(!previous||Math.abs(previous.row-at.row)+Math.abs(previous.column-at.column)!==1){emit();return}

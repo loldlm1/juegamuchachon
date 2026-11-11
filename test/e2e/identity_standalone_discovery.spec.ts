@@ -90,7 +90,7 @@ test('art loading and failure retain discovery, unavailable meaning and usable r
   await expect(page.locator('[data-art-state="ready"]')).toHaveCount(1)
 })
 
-test('selected identity survives functional practice without recolouring an already mounted native scene',async({page})=>{
+test('selected identity supplies explicit Rebulú treatment and returns to matching discovery roles',async({page})=>{
   await page.goto('/')
   await page.getByText('Revisar estados',{exact:true}).click()
   const candidate=page.getByLabel('Propuesta de identidad',{exact:true})
@@ -99,8 +99,9 @@ test('selected identity survives functional practice without recolouring an alre
     const canvasColor=await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--color-canvas'))
     await page.getByRole('link',{name:'Practicar Rebulú',exact:true}).click()
     await expect(page.locator('#rebulu-start')).toBeEnabled()
-    await expect(page.locator('html')).toHaveAttribute('data-game-presentation','functional')
-    await expect(candidate).toBeDisabled()
+    await expect(page.locator('#rebulu-practice')).toHaveAttribute('data-presentation',id)
+    await expect(candidate).toBeEnabled()
+    expect(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--color-canvas'))).toBe(canvasColor)
     await page.getByRole('link',{name:'Salir de práctica',exact:true}).click()
     await expect(page.locator('canvas')).toHaveCount(0)
     await expect(page.locator('html')).not.toHaveAttribute('data-game-presentation','functional')

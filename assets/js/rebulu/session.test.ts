@@ -2,6 +2,40 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {createSession} from './session.ts'
 
+test('presentation observes confirmed selection, swap acceptance, phase and one finite ending without driving rules',async()=>{
+  let now=0
+  const events:any[]=[]
+  const session=createSession({draw:()=>{},select:()=>{},animate:async()=>{},destroy:()=>{}},
+    {now:()=>now,seed:()=>7,change:()=>{},observe:(event:any)=>events.push(event)} as any)
+  assert.deepEqual(events,[])
+  session.start();session.move(0,1);session.cancel()
+  await session.choose({row:0,column:0});await session.choose({row:0,column:1})
+  assert.deepEqual(events.map(e=>e.type),['round-start','select','swap-rejected'])
+  await session.choose({row:0,column:1});await session.choose({row:1,column:1})
+  assert.equal(session.snapshot().score,24)
+  assert.equal(events.filter(e=>e.type==='swap-accepted').length,1)
+  now=60000;session.tick();session.tick()
+  assert.deepEqual(events.filter(e=>e.type==='phase'),[{type:'phase',phase:2}])
+  now=180000;session.tick();session.tick()
+  assert.equal(events.filter(e=>e.type==='round-end').length,1)
+  session.start();now=360000;session.tick()
+  assert.equal(events.filter(e=>e.type==='round-start').length,2)
+  assert.equal(events.filter(e=>e.type==='round-end').length,2)
+  session.dispose();const count=events.length;session.start();session.tick()
+  assert.equal(events.length,count)
+})
+
+test('local reviewer round factory is reused on restart and presentation failures cannot change mechanics',async()=>{
+  const {newRound,SPECIAL}=await import('./engine.ts')
+  let calls=0
+  const session=createSession({draw:()=>{},select:()=>{},animate:async()=>{},destroy:()=>{}},
+    {now:()=>0,seed:()=>7,change:()=>{},createRound:(seed:number)=>{calls++;const round=newRound(seed);round.grid[4][3]=SPECIAL.blast;return round},observe:()=>{throw Error('audio unavailable')}} as any)
+  session.start();assert.equal(session.snapshot().grid[4][3],SPECIAL.blast)
+  await session.choose({row:4,column:3});assert.ok(session.snapshot().score>0)
+  session.start();assert.equal(session.snapshot().grid[4][3],SPECIAL.blast);assert.equal(calls,3)
+  session.dispose()
+})
+
 test('deadline during animation closes input, then reveals the fixed ending; restart cancels it',async()=>{
   let now=0,current:any,release=()=>{},draws=0,cancelled=0
   const session=createSession({draw:()=>{draws++},select:()=>{},animate:()=>new Promise<void>(r=>{release=r}),

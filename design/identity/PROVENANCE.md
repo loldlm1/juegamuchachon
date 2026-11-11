@@ -319,6 +319,35 @@ The [T02 receipt](../../docs/work/spec132/issue-134.md) records actual RED/GREEN
 
 Independent T02 review and its focused caption confirmation are now complete at the [integration receipt](../../docs/work/spec132/t02-integration-review.md). The coordinator advanced only candidate review metadata after verified merge `c96f262`; all49 resource bytes,26-runtime allowlist and executable source remain unchanged. Both proposals still await the single combined T06 owner selection. Earlier worker/reviewer pending statements retain their original stage.
 
+
+<a id="specification132-t03-representative-rebulu-comparisons"></a>
+
+## Specification132 T03 representative Rebulú comparisons
+
+[Upfront director handoff and later raster inspection](../../docs/work/spec132/t03-direction.md) owns the tile-table / light-gallery concepts, exact prompts, representative roster, native geometry/material/title recipe and separate accepted concept variances. [T03 technical receipt](../../docs/work/spec132/issue-135.md) records source/build/check evidence. All new resources are proposed, representative and pending the single combined T06 owner checkpoint; final selected ten-piece production belongs to T08. Earlier approvals and T02 resource records remain unchanged.
+
+The coordinator produced two new original opaque1536×1024 RGB PNG key-art masters through the installed Images API/CLI, exact released prompts with no attached images or edit target, model `gpt-image-2.6-sunburst`, high quality,n1. Complexity was omitted, not submitted as a custom setting. See the single [production ledger](../../docs/work/spec132/image-production.json) for exact prompt/hash/settings and qualified completion facts. Patio master SHA256 `1801b5089f14114a30af7b11b5db019adffcbbe8c5dd79d60757ea89452e1294`; Umbral `3118eb824afb242fa05499d9df5d74a35680f15f71f275bd69f4355ca19a7cce`. Patio succeeded normally; Umbral's helper wrote a valid full-decode image before the parent execution ended143 for an unestablished reason. The output was recovered, with no manual retry/fallback or invented clean parent exit. The ledger owns unexposed usage/billing uncertainty.
+
+Both originals and full-frame288/320/600px proofs were director-reviewed as conceptual local key art. Patio's ring-without-dot and peripheral bowl, and Umbral's conceptual contour/stamp variations, were explicitly accepted only in illustration. Native runtime keeps the precise ring+dot, contour/stamp roster and unchanged mechanics. WebP derivatives retain the complete3:2 composition at1200×800 quality88 and768×512 quality86 using Pillow13 LANCZOS/method6. No cover is scenery behind live cells, a runtime screenshot, sprite atlas or editable vector.
+
+`standalone/rebulu-model.ts` is original editable native geometry for types1–4,7/8. The `rebulu-art.ts` Pixi adapter uses shared GraphicsContexts and explicit game-root roles in canonical `tokens.css`; its contexts, static reduced-motion effects and private tickers are disposed through the existing scene lifetime. Generated `{candidate}-rebulu-pieces.svg` proofs and transparent50×50 per-piece SVG exports come from that same model, with fixed cell-centre anchor25,25 and no tight crop. The proof is an inspectable editable SVG derivative, not renderer code or a traced bitmap. Types5/6/9/10 retain the explicitly isolated functional drawings/palette; no complete-final-family claim. Native374×474 frames have an actual transparent350×450 hole at12,12; frame appearance never defines hit testing.
+
+The title source pairs preserve live per-glyph text versus outlined font paths separately. Both use the previously retained font sources/notices: Patio Fraunces800/SOFT80/WONK1/opsz72, Umbral Archivo800/wdth75,72-unit em. Patio's neighbouring u/l baselines differ by2units; finalú returns to the main baseline. Original accented source glyphs remain in defs before separate native acute replacements. Umbral's separate mint rule has a6-unit aperture beneathB/U and3units clear space below the lowest glyph. Opposite-surface monochrome proof variants reuse those paths. Runtime SVGs have no live text, embedded raster, external fonts or scripts.
+
+Original effects are deterministic Web Audio synthesis from `standalone/audio.ts`, reused by the generic `sound-controls.ts` lifetime and actual observed local session/frame events. Independent seeded noise belongs only to sound and never consumes the game's RNG. Selection/cursor semantics, exact accepted/rejected action reports, one clear-or-cascade body per confirmed clear, single batch special accent, round/phase transitions, silent visual feedback, gesture-only startup, mute/volume, six-source cap and disposal retain their precise meanings in the receipt. No music, voice, upstream audio, paid audio provider or second game reducer is supplied.
+
+`tools/render-spec132-sfx.mjs` renders the exact graph in an owned offline Chromium context, writing two7-second mono48kHz PCM16 WAV audition sequences. Sequence at0.2+0.65×index seconds: start,select,accepted swap,rejected swap,clear,cascade2,cascade3,blast,row,end. Full-volume measured peaks Patio0.112826 / Umbral0.125076 and finite samples establish signal rendering without clipping; they are not listening approval, native audio-device output or game-performance evidence. Listening remains explicitly pending independent/owner review unless a later receipt names actual audition.
+
+Reproduction uses the existing root-locked Node/esbuild/Playwright and isolated export tools, without changing the application dependency tree:
+
+```sh
+node design/identity/tools/export-spec132-rebulu.mjs
+uv run --no-project --with fonttools==4.68.0 --with brotli==1.2.1 --with pillow==13.0.0 python design/identity/tools/export-spec132-rebulu.py
+node design/identity/tools/render-spec132-sfx.mjs
+```
+
+These recipes resize or deterministically synthesize retained/local sources; none calls an image/audio service or modifies original PNG/font bytes. Refresh only T03 inventory hashes after intentional model/source/export changes. Use the specification's shared local verification lock for browser/export work. Actual native/page independent visual review and listening, T06 selection, later backend binding and physical-device/sustained-performance evidence remain distinct gates.
+
 ## Specification132 T05 — native utility/admin composition
 
 The [actual upfront native director handoff](../../docs/work/spec132/t05-direction.md) directs Patio/Umbral’s editable utility forms, exact financial fragment and read-only administrator sample in `standalone/utility.ts` / `utility.css`. Reused T02 compact marks, local fonts and canonical roles preserve their existing inventory/source/export hashes and proposed status. No raster/audio generation, native art export, new font, resource registry or image spend occurs here. [The T05 receipt](../../docs/work/spec132/issue-137.md) retains actual compiled checks and the pending director/independent output review boundary; the single T06 owner selection and later application binding remain separate.

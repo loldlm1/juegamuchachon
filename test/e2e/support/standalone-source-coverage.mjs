@@ -13,6 +13,7 @@ assert.equal(requireTool('istanbul-lib-coverage/package.json').version,'3.2.2')
 const root=resolve('.'),directory=resolve(process.argv[2]),built=join(root,'design/identity/standalone/dist')
 const hash=source=>createHash('sha256').update(source).digest('hex')
 const modules=[],unmeasured=[]
+const selectedSource=/standalone\/(app|fixtures|renderer|candidates|contracts|artwork|audio|sound-controls|rebulu-art|rebulu-model|rebulu-events|utility|utility-fixtures)\.ts$|rebulu\/(practice|scene|session)\.ts$/
 for(const filename of (await readdir(directory)).filter(name=>name.endsWith('.json')&&name!=='summary.json')){
   const capture=JSON.parse(await readFile(join(directory,filename),'utf8'))
   if(!capture.entries)continue
@@ -22,12 +23,12 @@ for(const filename of (await readdir(directory)).filter(name=>name.endsWith('.js
     const script=join(built,basename(new URL(entry.url).pathname))
     if(!script.endsWith('.js'))continue
     const map=JSON.parse(await readFile(`${script}.map`,'utf8'))
-    if(!map.sources.some(source=>/standalone\/(app|fixtures|renderer|candidates|contracts|artwork|utility|utility-fixtures)\.ts|rebulu\/practice\.ts/.test(source)))continue
+    if(!map.sources.some(source=>selectedSource.test(resolve(dirname(script),map.sourceRoot??'',source))))continue
     assert.equal(entry.source,await readFile(script,'utf8'),'served bundle differs from the current build')
     const converter=convert(script,0,{source:entry.source,sourceMap:{sourcemap:map}})
     await converter.load();converter.applyCoverage(entry.functions)
     for(const [path,data] of Object.entries(converter.toIstanbul())){
-      if(!/standalone\/(app|fixtures|renderer|candidates|contracts|artwork|utility|utility-fixtures)\.ts$|rebulu\/practice\.ts$/.test(path))continue
+      if(!selectedSource.test(path))continue
       const index=map.sources.findIndex(source=>resolve(dirname(script),map.sourceRoot??'',source)===path)
       assert.ok(index>=0,'mapped source ownership is required')
       assert.equal(map.sourcesContent[index],await readFile(path,'utf8'),'captured source differs from source checkout')
