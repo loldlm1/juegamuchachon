@@ -23,9 +23,251 @@
   },
   "billing": {
     "exact_task_charges_usd": null,
-    "estimated_task_charges_usd": 0,
-    "estimate_basis": "No generation/edit job has been requested in this execution. No account balance or billing endpoint was checked.",
-    "helper_usage_telemetry": "Inspected helper saves image output and duration; no response usage/billing is exposed. Retain estimates and unknown completion/billing separately."
+    "estimated_task_charges_usd": null,
+    "estimate_basis": "Official selected-dimension/high-quality calculator output estimates; exclude all input, retry and billing adjustments. Total actual task charge remains unknown.",
+    "helper_usage_telemetry": "Inspected helper saves image output and duration; no response usage/billing is exposed. Retain estimates and unknown completion/billing separately.",
+    "estimated_image_output_total_usd": 0.18768
   },
-  "jobs": []
+  "jobs": [
+    {
+      "id": "t02-patio-host-v1",
+      "ticket": 134,
+      "status": "succeeded",
+      "submitted_at_utc": "2026-11-11T14:03:07.817994+00:00",
+      "director_handoff": "docs/work/spec132/t02-direction.md",
+      "prompt_file": "docs/work/spec132/t02-prompts/initial-patio-host.txt",
+      "route": "installed-imagegen-cli-api",
+      "operation": "generate",
+      "manual_invocations": 1,
+      "input_images": [],
+      "edit_targets": [],
+      "model": "gpt-image-2.6-sunburst",
+      "quality": "high",
+      "complexity": "omitted; documented API default high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "output_format": "png",
+      "n": 1,
+      "prompt_augmentation": false,
+      "output": "design/identity/masters/spec132/patio-host-master-v1.png",
+      "estimated_image_output_usd": 0.05268,
+      "actual_usage": null,
+      "actual_charge_usd": null,
+      "completion": "local CLI exited0 and master recovered; server usage/billing unexposed",
+      "fallback_invocations": 0,
+      "completed_at_utc": "2026-11-11T14:04:21.645268+00:00",
+      "output_sha256": "86e07b584889618df71ecc00fb715fed4df3ef22188781c43decc74b1810995a",
+      "output_bytes": 1610865,
+      "decoded_header": {
+        "width": 1024,
+        "height": 1024,
+        "bit_depth": 8,
+        "png_colour_type": 6
+      },
+      "review_status": "Director inspected actual original and cream/dark/checker composites at1024/128/64; released v1 for proposed standalone use, independent and T06 still pending.",
+      "alpha_observation": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparent_fraction": 0.5196475982666016,
+        "partial_fraction": 0.48035240173339844,
+        "opaque_fraction": 0,
+        "all_corner_alpha_zero": true,
+        "nonzero_bbox": [
+          0,
+          16,
+          1008,
+          1024
+        ]
+      },
+      "placement_note": "Preserve original full square registration;6\u20138CSSpx breathing room in display box. Apparent raw-view aura is invisible RGB outside alpha; no threshold/trim/edit.",
+      "prompt_file_sha256": "4667354b046bbfc91ba54a045b45f62be37f16142048a27dad02fd060bb2b7a5",
+      "submitted_prompt_sha256": "35f1373215d886da15bcf6fa3a1226868b74e5a229d89989655215ed0f18602c",
+      "helper_reported_generation_seconds": 53.8
+    },
+    {
+      "id": "t02-umbral-host-v1",
+      "ticket": 134,
+      "status": "succeeded",
+      "submitted_at_utc": "2026-11-11T14:04:58.270806+00:00",
+      "director_handoff": "docs/work/spec132/t02-direction.md",
+      "prompt_file": "docs/work/spec132/t02-prompts/initial-umbral-host.txt",
+      "route": "installed-imagegen-cli-api",
+      "operation": "generate",
+      "manual_invocations": 1,
+      "input_images": [],
+      "edit_targets": [],
+      "model": "gpt-image-2.6-sunburst",
+      "quality": "high",
+      "complexity": "omitted; documented API default high",
+      "size": "1024x1024",
+      "background": "transparent",
+      "output_format": "png",
+      "n": 1,
+      "prompt_augmentation": false,
+      "output": "design/identity/masters/spec132/umbral-host-master-v1.png",
+      "estimated_image_output_usd": 0.05268,
+      "actual_usage": null,
+      "actual_charge_usd": null,
+      "completion": "local CLI exited0 and master recovered; server usage/billing unexposed",
+      "fallback_invocations": 0,
+      "completed_at_utc": "2026-11-11T14:06:20.910762+00:00",
+      "output_sha256": "a54d0b247763fc149fdc233fcb682799f92c731dc48ac875f683e115c39d6152",
+      "output_bytes": 1295119,
+      "decoded_header": {
+        "width": 1024,
+        "height": 1024,
+        "mode": "RGBA"
+      },
+      "alpha_observation": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparent_fraction": 0.6445798873901367,
+        "partial_fraction": 0.3554201126098633,
+        "opaque_fraction": 0.0,
+        "corner_alpha": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "nonzero_bbox": [
+          0,
+          15,
+          1012,
+          1024
+        ]
+      },
+      "review_status": "Director inspected original/composites at1024/128/64; released v1 for proposed standalone use, independent and T06 still pending.",
+      "directed_variance": "Director accepts front tips as two-pronged nonhuman appendages despite palm-like appearance; welcoming pose preserves cocuyo identity. Exact original no-human-hands prompt retained unchanged.",
+      "prompt_file_sha256": "dfdab020ffc14d731dfdb95516b3e1ca7b0f21b6af3555f84a32b0706138dade",
+      "submitted_prompt_sha256": "847007d3d6be0b412f3b5af4dbfc4c9f7da7535edcc8dccb613547767b842077",
+      "helper_reported_generation_seconds": 63.0
+    },
+    {
+      "id": "t02-patio-culebreo-v1",
+      "ticket": 134,
+      "status": "succeeded",
+      "submitted_at_utc": "2026-11-11T14:07:41.352170+00:00",
+      "director_handoff": "docs/work/spec132/t02-direction.md",
+      "prompt_file": "docs/work/spec132/t02-prompts/initial-patio-culebreo.txt",
+      "route": "installed-imagegen-cli-api",
+      "operation": "generate",
+      "manual_invocations": 1,
+      "input_images": [],
+      "edit_targets": [],
+      "model": "gpt-image-2.6-sunburst",
+      "quality": "high",
+      "complexity": "omitted; documented API default high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "output_format": "png",
+      "n": 1,
+      "prompt_augmentation": false,
+      "output": "design/identity/masters/spec132/patio-culebreo-master-v1.png",
+      "estimated_image_output_usd": 0.04116,
+      "actual_usage": null,
+      "actual_charge_usd": null,
+      "completion": "local CLI exited0 and master recovered; server usage/billing unexposed",
+      "fallback_invocations": 0,
+      "completed_at_utc": "2026-11-11T14:08:59.415111+00:00",
+      "output_sha256": "f7c89eb934e342850742b7a58175944e3957e8a7c7768e0b297a919ee30b08e6",
+      "output_bytes": 3077904,
+      "decoded_header": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB"
+      },
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "review_status": "Director inspected original and actual288/320/600px proofs; released v1 for proposed standalone use, independent/T06 pending.",
+      "prompt_file_sha256": "fdacea51c8c36c1fcb564a8f373e7636b65628bc1753f89922cf76c07e9c1a06",
+      "submitted_prompt_sha256": "6c6b1247e114e93bfc0ba8f359468711047b69b7f607eac3daf625a00904ca84",
+      "helper_reported_generation_seconds": 48.3
+    },
+    {
+      "id": "t02-umbral-culebreo-v1",
+      "ticket": 134,
+      "status": "succeeded",
+      "submitted_at_utc": "2026-11-11T14:09:23.652337+00:00",
+      "director_handoff": "docs/work/spec132/t02-direction.md",
+      "prompt_file": "docs/work/spec132/t02-prompts/initial-umbral-culebreo.txt",
+      "route": "installed-imagegen-cli-api",
+      "operation": "generate",
+      "manual_invocations": 1,
+      "input_images": [],
+      "edit_targets": [],
+      "model": "gpt-image-2.6-sunburst",
+      "quality": "high",
+      "complexity": "omitted; documented API default high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "output_format": "png",
+      "n": 1,
+      "prompt_augmentation": false,
+      "output": "design/identity/masters/spec132/umbral-culebreo-master-v1.png",
+      "estimated_image_output_usd": 0.04116,
+      "actual_usage": null,
+      "actual_charge_usd": null,
+      "completion": "local CLI exited0 and master recovered; server usage/billing unexposed",
+      "fallback_invocations": 0,
+      "prompt_file_sha256": "734dc70be6e44c1bfcec27600dd9f947241cc9ecba138a2b64192990e00828c8",
+      "submitted_prompt_sha256": "b640397ba512f426dc82c294e1cc06e93337f22d4807508ca10d7c281cf67402",
+      "helper_reported_generation_seconds": 56.7,
+      "completed_at_utc": "2026-11-11T14:10:49.205780+00:00",
+      "output_sha256": "018bbdbc0efee8d93c011eb3637d4ec59bac48df9f7a86c1c747e50db3b73d93",
+      "output_bytes": 2551600,
+      "decoded_header": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB"
+      },
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "review_status": "Director inspected original and actual288/320/600px proofs with Patio pair; released v1 for proposed standalone use, independent/T06 pending.",
+      "directed_variance": "Director accepts rounder/larger head-eye and glossier scale highlights than satin wording: friendly small-size recognition preserved, with no neon/plastic/aggressive-armour treatment. Exact original prompt unchanged."
+    }
+  ],
+  "official_support_verified": {
+    "date": "2026-11-11",
+    "model": "gpt-image-2.6-sunburst",
+    "purpose": "Current documented detailed visual generation/editing model; transparency supported.",
+    "model_source": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst",
+    "controls_source": "https://developers.openai.com/api/docs/guides/image-prompting",
+    "pricing_source": "https://developers.openai.com/api/docs/pricing",
+    "calculator_source": "https://developers.openai.com/api/docs/guides/image-generation#calculating-costs",
+    "usd_per_million_tokens": {
+      "text_input": 5,
+      "image_input": 8,
+      "image_output": 30
+    },
+    "high_output_estimates": [
+      {
+        "size": "1024x1024",
+        "tokens": 1756,
+        "usd": 0.05268
+      },
+      {
+        "size": "1536x1024",
+        "tokens": 1372,
+        "usd": 0.04116
+      }
+    ],
+    "estimate_limits": "Derived from the official page calculator implementation with explicit high quality and dimensions. Planning image-output estimates only, excluding prompt/reference input, internal retries, streaming partials and any billing adjustments; neither response usage nor actual charges are available through the installed helper.",
+    "helper_controls": "Explicit model/high/n1/PNG; dimensions from director. complexity omitted (documented API default high); helper exposes neither complexity nor xhigh/max quality."
+  },
+  "helper_integrity": {
+    "script": "Active Codex-home skills/.system/imagegen/scripts/image_gen.py",
+    "sha256": "b4345cf835e5b593b97df6bb2b70bda493b8a97eee4cabbc99b2fa57dba9b448",
+    "modified": false,
+    "sdk_runtime": "isolated uv; openai3.49.0/brotli1.2.1 observed in startup preflight; no application dependency added",
+    "single_call_retry_control": "unexposed; SDK internal attempts not counted as measured manual invocations"
+  }
 }
