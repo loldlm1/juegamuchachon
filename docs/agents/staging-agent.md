@@ -71,11 +71,14 @@ Actual account provisioning and initial enrollment occur only after the
 approved artifact reaches staging.
 
 If that default's ancestor is itself a Git repository, retain the helper's
-outside-Git rejection and select an explicit private `statePath`. On the current
-operator host the active Codex home is Git tracked, so the project instruction
-selects `/home/loldlm/.local/state/juegamuchachon/staging-agent.json` with a0700
-parent and0600 file. Pass that path to `withStagingAgent`, its lock and writer;
-no default-policy or login bypass is needed.
+outside-Git rejection and select an explicit private `statePath`, for example
+`${XDG_STATE_HOME:-$HOME/.local/state}/juegamuchachon/staging-agent.json`, only
+after verifying that the selected location is private and outside every Git
+checkout. Preserve an existing authorized private state location. Its parent
+must be current-user0700 and the regular file current-user0600; no path may
+contain symlinks. Pass the same selected path to `withStagingAgent`, its lock
+and writer; no default-policy or login bypass is needed. Do not copy, merge or
+migrate credential files to synchronize machines.
 
 The private state schema is `jm-staging-agent-v1`. Bind its `environment` to
 `staging`, `origin` to `https://juegamuchachon-staging.duckdns.org`, `email` and
@@ -116,3 +119,22 @@ Missing credentials or denied access require checking this dedicated identity
 and configuration. Do not reset the owner or fabricate proof/MFA to recover.
 Credential presence does not authorize deployment, SMTP, production, real cash
 or a final main merge.
+
+## Coordinate access across machines
+
+The same staging account and its consumed TOTP periods are remote shared state.
+The helper's adjacent file lock serializes only operations using that local
+file; an independent lock on a desktop or VPS cannot coordinate the other
+machine. Select one operator/browser session for this identity across all
+machines, and keep its authoritative private state, including `lastStep`, with
+that operator for the authorized operation. Do not run concurrent logins from
+separate private copies.
+
+Before switching the operating machine, coordinate an authorized access handoff
+that preserves the account identity and current consumed TOTP state. If that
+access and authoritative state cannot be established, leave operations with the
+existing operator and resolve the access requirement before another login. Do
+not copy/merge secrets, reset the owner or staging identity, replay an old state
+file, or infer a credential-transfer/provisioning grant from permission to work
+on source. Keep the separate `amigo01`–`amigo12` player QA cohort and its existing
+private access material intact until its separately authorized cleanup.
