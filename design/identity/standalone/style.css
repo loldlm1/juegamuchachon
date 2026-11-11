@@ -2,6 +2,7 @@
 @import "../../../assets/css/rebulu.css";
 @import "./utility.css";
 @import "./bolas.css";
+@import "./review.css";
 @source "./index.html";
 @plugin "daisyui" { themes: false; logs: false; }
 

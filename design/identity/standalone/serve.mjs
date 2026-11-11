@@ -18,6 +18,7 @@ const server=createServer(async(request,response)=>{
     if(!file.startsWith(root)){response.writeHead(404);response.end();return}
     const body=await readFile(file)
     response.setHeader('Content-Type',types[extname(file)]??'application/octet-stream')
+    response.setHeader('Content-Length',body.length)
     response.writeHead(200);response.end(request.method==='HEAD'?undefined:body)
   }catch{response.writeHead(404);response.end()}
 })
