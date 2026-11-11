@@ -362,7 +362,7 @@
       "actual_usage": null,
       "actual_charge_usd": null,
       "fallback_invocations": 0,
-      "review_status": "Director-reviewed conceptual proposed local use; independent/native/page review and T06 selection pending",
+      "review_status": "Director and independent conceptual/native/composed visual review complete for proposed local use; T06 owner selection pending. Required sound listening remains separately pending.",
       "completed_at_utc": "2026-11-11T16:09:42.387785+00:00",
       "output_sha256": "b3cd719e3c5bad2f5fca0a8dbfc31299f82cd27dfc142d272d358fbafcca1a52",
       "output_bytes": 3144611,
@@ -381,7 +381,8 @@
       "completion": "Local CLI exited0 and full PNG decode verified; response usage/billing unexposed.",
       "director_review_evidence": "docs/work/spec132/t04-output-review.md",
       "director_review_evidence_sha256": "47d5f8d95e39f9b0284a4db99329f32f6d047044d1e8bc347604fd10ca457738",
-      "directed_variance": "Larger connected green group accepted conceptually; no exact-three engine screenshot claim."
+      "directed_variance": "Larger connected green group accepted conceptually; no exact-three engine screenshot claim.",
+      "independent_review_evidence": "docs/work/spec132/t04-integration-review.md"
     },
     {
       "id": "t04-umbral-bolas-v1",
@@ -411,7 +412,7 @@
       "actual_usage": null,
       "actual_charge_usd": null,
       "fallback_invocations": 0,
-      "review_status": "Director-reviewed conceptual proposed local use; independent/native/page review and T06 selection pending",
+      "review_status": "Director and independent conceptual/native/composed visual review complete for proposed local use; T06 owner selection pending. Required sound listening remains separately pending.",
       "completed_at_utc": "2026-11-11T16:12:06.975939+00:00",
       "output_sha256": "ab5b880246893966418f34be7ed58de54059ee1e8d2a5285ab9ac8ef3e3792c8",
       "output_bytes": 2563705,
@@ -430,7 +431,8 @@
       "completion": "Local CLI exited0 and full PNG decode verified; response usage/billing unexposed.",
       "director_review_evidence": "docs/work/spec132/t04-output-review.md",
       "director_review_evidence_sha256": "47d5f8d95e39f9b0284a4db99329f32f6d047044d1e8bc347604fd10ca457738",
-      "directed_variance": "Illustrated contact instant accepted; guide-to-junction action without singled-out airborne projectile."
+      "directed_variance": "Illustrated contact instant accepted; guide-to-junction action without singled-out airborne projectile.",
+      "independent_review_evidence": "docs/work/spec132/t04-integration-review.md"
     }
   ],
   "official_support_verified": {
