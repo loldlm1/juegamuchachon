@@ -68,3 +68,19 @@ T02 supplies the shared candidate/presentation/fixture/lifetime seams and intend
 The small final shared-contract changes are semantic and explicitly recorded: `GameId` uses existing public `que-bolas` (observed in `game_html.ex:155`) rather than the engine-directory shorthand `bolas`; the asset mapping explicitly consumes the director’s `favicon` role instead of its byte-identical compact-mark alias; the native resource-role test now includes favicon and both already authored vignette roles. No old uncommitted byte diff is invented. All49 resource bytes remained unchanged through these code/state corrections.
 
 Final caption proof directory: `test-results/identity_standalone_discov-1fa80-ne-sizes-in-both-candidates-chromium/`, files `{patio,umbral}-host-{loading,failure}-{320,390}.png`. These are the actual104/112px frames, not resized mockups; text-Range containment is asserted. The final page/style/source fingerprints were sent to the coordinator for focused visual confirmation and fresh named-role technical rereview. The independent visual reviewer’s completed comparison found the artwork/marks/fonts/crops/coherence acceptable for T02, accepted the actual Faro-frame correction and left only compact-state confirmation open. Its private report is `research/t02-independent-visual-review.md` in the coordinator’s specification state. It is separate from the producer/director and final owner selection.
+
+## Final review binding and source-notice exception
+
+The fresh native Pixi technical rereview returned **no findings** after inspecting the exact history/artwork/state changes, all25 current source hashes, all49 unchanged resource bytes and all eight complete/unclipped caption crops. Its actual private report is `research/t02-history-artwork-rereview.md` in the coordinator’s specification state. The independent visual reviewer’s final focused caption confirmation remains coordinator-owned; the complete earlier creative comparison and Faro-frame correction are already accepted for proposed T02 use. No raster revision or additional owner checkpoint is required.
+
+The final staged whitespace audit reports **only byte-preserved upstream font notices**: Fraunces/Archivo `OFL.txt:21` retain their original trailing space, and Source Sans3 `OFL.txt` retains upstream CRLF/trailing whitespace. These exact immutable source bytes are intentionally preserved and hash-validated, rather than silently normalised after claiming original-file fidelity. The full authored-source diff check passes when those three named upstream notices are explicitly excluded. This is a recorded source-preservation exception; the raw `git diff --check` result is not represented as an unconditional pass.
+
+Final rendered source/bundle binding:
+
+| File | SHA-256 |
+| --- | --- |
+| `standalone/app.ts` | `45bff6db9c5d6bcf3c5baff7df6f75951b93f75e1f9a3ac56c4e058504489029` |
+| `standalone/artwork.ts` | `a38d5b228f699b4df63c9fe015389f8c215fa651ad5574c59fd6717ecc0c548e` |
+| `standalone/style.css` | `9682cbd886924dc04d4a69b60e79c84bc0132454ace0410971202fbb51f75697` |
+| generated `dist/app.js` | `e3033103ab860c7e02d0d8d1c244808955bbf0dd8f63a06dde4a082719549d2b` |
+| generated `dist/style.css` | `23e010be2111f397e259eb954ef2c3c9c5fae1f95fd722c54eea5b7be290bcd8` |
