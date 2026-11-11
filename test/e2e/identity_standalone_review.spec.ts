@@ -103,4 +103,9 @@ test('same literal skip hash across different saved views cannot leave a stale t
   await page.evaluate(()=>history.go(-2));await expect(page.locator('#rebulu-start')).toBeEnabled()
   await page.getByRole('link',{name:'Comparar las dos propuestas',exact:true}).click();await expect(page.locator('#review-title')).toBeVisible()
   await skip();await expect(page.locator('#review-title')).toBeVisible();await expect(page.locator('canvas')).toHaveCount(0)
+  await page.getByRole('navigation',{name:'Secciones de comparación'}).getByRole('link',{name:'Rebulú',exact:true}).click()
+  await page.locator('#rebulu [data-review-family=umbral]').getByRole('link',{name:'Probar explosión y fila',exact:true}).click()
+  await expect(page.locator('#rebulu-start')).toBeEnabled();await expect(page.locator('#practice-fixture')).toHaveValue('specials')
+  await page.goBack();await expect(page).toHaveURL(/#rebulu$/);await expect(page.locator('#rebulu')).toBeFocused();await expect(page.locator('canvas')).toHaveCount(0)
+  if(proofs){mkdirSync(proofs,{recursive:true,mode:0o700});await page.screenshot({path:resolve(proofs,'composed-section-back-focus.png')})}
 })

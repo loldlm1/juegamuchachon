@@ -2,6 +2,8 @@
 
 The local `/#comparar` packet is implemented for the existing single owner checkpoint. **T06 acceptance, all three owner choices and required subjective listening remain pending.** T03/T04 are not declared fully complete; T07+ stays blocked. This receipt covers packet preparation and local engineering evidence, not the remaining human decision.
 
+The original packet evidence below retains commit33f9813/build02bd scope. The later focused F1 repair and its current source/build/proof binding are recorded at the end; historical images are not relabelled as that new whole binary. Root separately owns the owner's image-first review boards and shared execution record.
+
 Scope: approved [T06 ticket](../../tickets/standalone-design-artwork-upgrade/06-combined-identity-checkpoint.md), [specification](../../specs/standalone-design-artwork-upgrade.md), immutable original main `73935f299c68518887ecb8fcfe2179e5761c1948`, same draft PR147. The root-authorized preparation starts from33c13e1 and includes the later document-only integration53264ee. Root owns shared execution record, image ledger, GitHub and final integration. Actual native Pixi engineer `/root/spec132_t06`, current model/fresh xhigh, applies the project identity/Pixi skills; ECC supplies the sole TDD/e2e/security/verification workflow. No excluded frontend/design/framework/motion guidance, new dependency or delegated Matt TDD was used.
 
 ## Packet behavior
@@ -55,3 +57,25 @@ Final private evidence under this operator’s `spec-132/t06/` state directory:
 The [verification manifest](t06-verification.json) provides the portable detailed bindings. Source/export recipes reuse locked application tools plus isolated pinned Pillow. No image/API job, paid service or credit estimate changed. Root’s eight-job/output-only planning estimate$0.35232 excludes input/retries/billing adjustments; actual charges/balance remain unknown from the reported$30.
 
 **Next action:** root completes independent clean-tip output/technical integration review, then persists the actual owner wait for all three family choices, amendments and required listening/verification disposition at this same checkpoint. No extra aesthetic approval stage, T06 acceptance, T07+ unlock, physical-device/native-performance claim, Phoenix/backend binding, deployment, final main merge or release is established here.
+
+## Independent F1 — composed native Back section focus
+
+The independent native engineer's report `research/t06-independent-technical-review.md`, SHA256 `760471d7790218cc196af444837bdca15f7bce69bd70ede90a2a4b382a6f174d`, withheld technical PASS for a real composition beyond the earlier fifth-case assertions. After the saved same-literal#main journey successfully returns to review/canvas0, entering Rebulú's section, opening Umbral's specials practice and using Back restored URL/context#rebulu but left H1#review-title focused. The permitted focusable SECTION#rebulu should receive focus. Roota37093e was merged before this scoped repair; its image-first steering remains unchanged. Later root board production is advancing separately; this ordinary fix/capture intentionally waits for one stable root tip before final reconciliation.
+
+The fifth browser case now includes that exact additional journey. **Intended RED:** SECTION#rebulu existed with the correct URL/view but `toBeFocused()` failed after5seconds. **GREEN:** the same case passes after an eight-line application-only fix. After processing each popstate/hashchange snapshot, the app explicitly focuses the permitted review section within main. It uses the already validated event context; canonical#comparar and native#main keep their existing behavior. No later location/history value, new registry, user/financial/round data, storage, renderer ownership or audio lifetime is introduced.
+
+The initial retained-server GREEN attempt failed with `ERR_CONNECTION_REFUSED`; another affected media check later recorded the same refused Umbral WAV request after the first clip succeeded. Those interrupted setup results and failed captures remain private and are excluded from acceptance coverage. The replacement finite check owns its4198server, Node checks, three browser cases and exact-child cleanup in one awaited shell; no product workaround or weakened assertion was used.
+
+| Executed current F1 check | Result |
+| --- | --- |
+| Strict TypeScript / build | PASS / PASS |
+| Contracts + review controls, Node native runner |7/7 PASS, exit0; controller lines/branches/functions100/92.59/100 |
+| Extended fifth journey + authored context/history + real clip lifecycle |3/3 PASS in finite owned-server run; includes new composed focus and the existing same-literal/no-canvas guarantee |
+| Current source-bound coverage |70independent mapped rows; connected app100/85.07/87.5. The extended-case-only app90.9/73.72/56.25 remains a separate partial capture, with no incompatible-map union or invented overall denominator. |
+| Focused native proof |`proofs-finite/composed-section-back-focus.png`,1280×720pixels, SHA256 `43e3941e61171431fffc3594bd96c03e6cde1eec341b4f0100e7a2bc932debf8`; passing case asserts URL#rebulu, section focus and canvas0 after the specials practice return |
+| Source/build/resource qualification |165members; only app.js/app.js.map differ from33f/02bd. All229registered resources,107runtime resources, CSS, markup and native game modules remain byte-identical.49available source-map originals match;410vendor originals remain unavailable without repair. |
+| Cleanup |Both owned4186/4198listeners closed; finite trap stopped/waited its exact owned server. All owned Playwright contexts/browsers closed; no saved identity/profile or MCP browser borrowed. |
+
+Current F1 app SHA256: `8db59f0536bb568b436f56b8eb9cd6bade883345e4c5be6e2392c65f28f17a2d`. Current build fingerprint: **`f24be7f2eb43c429182c99a9b6c50bccbd68db0a25ab21d4dfc4c5cd921c662a`**, using the same compact UTF-8 supplied-member-order serialization. The selected-view DOM/native-mount body remains byte-identical, SHA256 `12346b68332baff4673558f87f857cc37889ddc6901321c33514382eb3a3fafd`; the changed focus state is covered by the new proof. The previous22appearance proofs, public capture manifest and director verdict retain their33f/02bd scopes. No historical whole-build hash or image is presented as newly captured.
+
+Private current source/build/proof/check bindings are in `spec-132/t06-focus-f1/binding.json`, indexed by the [verification manifest](t06-verification.json). Root's final independent confirmation remains required; this engineering repair grants no identity choice, subjective audition/waiver, owner acceptance, selected-family unlock, new mockup direction, artwork production, external publication or deployment.

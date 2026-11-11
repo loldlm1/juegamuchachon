@@ -161,17 +161,25 @@ document.addEventListener('click',event=>{
   render(false,true,hash,context)
 })
 const traversalSnapshots:{hash:string;context:ReviewContext}[]=[]
+function restoreReviewSectionFocus(context?:ReviewContext){
+  if(context?.route!=='review'||!context.hash||context.hash===routeHashes.review||context.hash==='#main')return
+  // The context is allowlisted from this traversal's event, never a later location/history value.
+  const target=document.getElementById(context.hash.slice(1))
+  if(target&&main.contains(target))target.focus()
+}
 window.addEventListener('popstate',event=>{
   const context=readReviewContext(event.state?.standaloneReview)
   if(!context)return
   const hash=context.hash??routeHashes[context.route]
   if(hash!==currentHash)traversalSnapshots.push({hash,context})
   render(false,true,hash,context)
+  restoreReviewSectionFocus(context)
 })
 window.addEventListener('hashchange',event=>{
   const hash=new URL(event.newURL).hash,index=traversalSnapshots.findIndex(snapshot=>snapshot.hash===hash)
   const context=index<0?undefined:traversalSnapshots.splice(index,1)[0].context
   render(false,true,hash,context)
+  restoreReviewSectionFocus(context)
 })
 window.addEventListener('pagehide',dispose)
 window.addEventListener('pageshow',event=>{if(event.persisted)render(true)})
