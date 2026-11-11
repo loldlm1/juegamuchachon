@@ -1,14 +1,14 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 117,
-  "phase": "All12integrated/scoped checkpoints; final whole-story review3required gaps under focused correction, ownerQAblocked",
+  "phase": "All12 integrated; required final-review corrections integrated, canonical checks and affected independent review in progress",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/pixi-puzzle-game-adaptations.md",
   "source_sha256": "b670ae7426f4aa133bcfd3817c3c966c6f9dfe82c518d4a1008dbd6cf518253b",
   "source_user_story_count": 140,
   "parent_snapshot": {
-    "title": "Build core Rebulú and ¡Qué Bolas! PixiJS adaptations",
+    "title": "Build core Rebul\u00fa and \u00a1Qu\u00e9 Bolas! PixiJS adaptations",
     "state": "OPEN",
     "labels": [
       "ready-for-agent"
@@ -20,7 +20,7 @@
   "tickets": [
     {
       "key": "T01",
-      "title": "Play Rebulú solo Práctica",
+      "title": "Play Rebul\u00fa solo Pr\u00e1ctica",
       "source_file": "01-rebulu-solo-practice.md",
       "blocked_by": [],
       "source_user_stories": [
@@ -98,7 +98,7 @@
     },
     {
       "key": "T03",
-      "title": "Complete Rebulú timed practice rules",
+      "title": "Complete Rebul\u00fa timed practice rules",
       "source_file": "03-rebulu-timed-practice.md",
       "blocked_by": [
         "T01"
@@ -144,7 +144,7 @@
     },
     {
       "key": "T04",
-      "title": "Play and settle an authoritative Rebulú match",
+      "title": "Play and settle an authoritative Rebul\u00fa match",
       "source_file": "04-rebulu-authoritative-match.md",
       "blocked_by": [
         "T03"
@@ -204,7 +204,7 @@
     },
     {
       "key": "T05",
-      "title": "Operate Rebulú rooms for two to six players",
+      "title": "Operate Rebul\u00fa rooms for two to six players",
       "source_file": "05-rebulu-room-operations.md",
       "blocked_by": [
         "T04"
@@ -272,7 +272,7 @@
     },
     {
       "key": "T06",
-      "title": "Follow Rebulú live position and Neto provisional",
+      "title": "Follow Rebul\u00fa live position and Neto provisional",
       "source_file": "06-rebulu-live-standings.md",
       "blocked_by": [
         "T05"
@@ -317,7 +317,7 @@
     },
     {
       "key": "T07",
-      "title": "Recover Rebulú play and inspect settled rankings",
+      "title": "Recover Rebul\u00fa play and inspect settled rankings",
       "source_file": "07-rebulu-recovery-rankings.md",
       "blocked_by": [
         "T06"
@@ -361,7 +361,7 @@
     },
     {
       "key": "T08",
-      "title": "Play ¡Qué Bolas! solo Práctica",
+      "title": "Play \u00a1Qu\u00e9 Bolas! solo Pr\u00e1ctica",
       "source_file": "08-que-bolas-solo-practice.md",
       "blocked_by": [
         "T07"
@@ -400,7 +400,7 @@
     },
     {
       "key": "T09",
-      "title": "Complete ¡Qué Bolas! finite practice rules",
+      "title": "Complete \u00a1Qu\u00e9 Bolas! finite practice rules",
       "source_file": "09-que-bolas-timed-practice.md",
       "blocked_by": [
         "T08"
@@ -444,7 +444,7 @@
     },
     {
       "key": "T10",
-      "title": "Play and settle an authoritative ¡Qué Bolas! match",
+      "title": "Play and settle an authoritative \u00a1Qu\u00e9 Bolas! match",
       "source_file": "10-que-bolas-authoritative-match.md",
       "blocked_by": [
         "T09"
@@ -638,7 +638,7 @@
       "reasoning": "current model; xhigh",
       "receipt": "../../work/spec117/issue-122.md",
       "early_review": "../../work/spec117/issue-122-early-review.md",
-      "scope_clarification": "Allocation coherence uses actual registered public games only (Rebulú now); no future Bolas ledger/config/offer. T10/T11 must extend and verify3+2>=5 when actual Bolas registers. Actual all-game occupancy remains counted.",
+      "scope_clarification": "Allocation coherence uses actual registered public games only (Rebul\u00fa now); no future Bolas ledger/config/offer. T10/T11 must extend and verify3+2>=5 when actual Bolas registers. Actual all-game occupancy remains counted.",
       "worker_commit": "3cfde31f241f0de86cb7a86a78b108b63b4b64c3",
       "merge_commit": "99b111ccd21c917787450414319bd7d75ed4bcff",
       "integration_review": "../../work/spec117/issue-122-integration-review.md",
@@ -725,7 +725,7 @@
       "reported_validation": {
         "fresh_postmerge": "15/15 backend;19/19 Node;test/devcompile,rootassets,12-sourceformat,Bash,diff,189sourceequality PASS",
         "coverage": "Five changed production modules current source lines: Rankings100%,Standings98.74%,RankingLive98.97%,MatchResultLive95.95%,RoomsAccess100%; no failed/stale/layerunion",
-        "native": "Actual1/1 two-account normal return/reconnect→120prize+20net→Rebulúranking; coherent controlled chronology,187/188current sources plus1blankline qualification; captured/current bundle hash mismatch and unavailable captured bytes explicit",
+        "native": "Actual1/1 two-account normal return/reconnect\u2192120prize+20net\u2192Rebul\u00faranking; coherent controlled chronology,187/188current sources plus1blankline qualification; captured/current bundle hash mismatch and unavailable captured bytes explicit",
         "limits": "Failed48/49 export excluded, automatic-recovery scheduling cause qualified, sandbox diagnostic identity/session rows verified0; no whole-spec/device/capacity/owner/deploy acceptance"
       }
     },
@@ -744,7 +744,7 @@
       "integration_review": "../../work/spec117/issue-126-integration-review.md",
       "reported_validation": {
         "fresh_postmerge": "31 Node +2 isolatedcollector +4 HTTP PASS; compiletestdev/assets/format/parse/diff/locks PASS",
-        "coverage": "Five current changed modules88.89–100%; config23/23,engine324/324,session59/60,practice62/65,PracticeHTML8/9 identical-source/universe union+fresh export; accepted unchanged scene/app inherited",
+        "coverage": "Five current changed modules88.89\u2013100%; config23/23,engine324/324,session59/60,practice62/65,PracticeHTML8/9 identical-source/universe union+fresh export; accepted unchanged scene/app inherited",
         "native": "All three WHOLEtimed E2E attempts FAILED; finaltarget NOTRERUN after isolatedcollector guard2/2PASS. Independently source-bound actual state/ending/restart/Exit observations adequate for scoped AC9, no whole-casePASS or failedraw acceptancecoverage",
         "limits": "No strictTS/wholeapp/device/capacity/owner/deploy acceptance; all originalissues remainOPEN until expected completePR event"
       }
@@ -906,7 +906,11 @@
     "standards_required": 2,
     "standards_optional": 1,
     "spec_required": 3,
-    "state": "focused-required-fixes",
-    "optional_transport_refactor": "deferred nonblocking; no current correctness finding"
+    "state": "corrections-integrated-awaiting-checks-review",
+    "optional_transport_refactor": "deferred nonblocking; no current correctness finding",
+    "correction_commits": [
+      "b858c08521112034dfedbc68ae56fad2245b1d1c",
+      "13fa62e0ff5a7adf24cb60f063abfeae74ad429b"
+    ]
   }
 }
