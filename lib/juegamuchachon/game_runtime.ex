@@ -80,7 +80,9 @@ defmodule Juegamuchachon.GameRuntime do
         terminal_read(identity, id)
 
       reply ->
-        reply
+        # A request can wait behind work while the account/session is revoked.
+        # Recheck immediately before returning an owned board or accepted reply.
+        with {:ok, _} <- Games.authorize(identity, id), do: reply
     end
   end
 
@@ -92,6 +94,35 @@ defmodule Juegamuchachon.GameRuntime do
       false -> running_reply
       error -> error
     end
+  end
+
+  # Rebulú's public game transport never contains saved IDs or financial
+  # receipts. The independently authorized result page owns those details.
+  defp saved_view(%{contract: %{"adapter" => adapter}} = match, identity)
+       when adapter in ["rebulu-authoritative-v1", "bolas-authoritative-v1"] do
+    result =
+      if match.status in ["pending_settlement", "settled"] do
+        names = Games.public_roster(match.id)
+
+        case Games.Rebulu.Standings.saved(match.contract, names, match.outcome) do
+          {:ok, prepared} ->
+            {:ok,
+             %{
+               "status" => match.status,
+               "completed" => true,
+               "elapsed_ms" => 180_000,
+               "duration_ms" => 180_000,
+               "standings" => Games.Rebulu.Standings.personalize(prepared, identity.user_id)
+             }}
+
+          _ ->
+            {:ok, %{"status" => match.status, "completed" => false}}
+        end
+      else
+        {:ok, %{"status" => if(match.status == "refunded", do: "refunded", else: "interrupted")}}
+      end
+
+    with {:ok, _} <- Games.authorize(identity, match.id), do: result
   end
 
   defp saved_view(%{status: "pending_settlement"} = match, _identity),
@@ -174,7 +205,15 @@ defmodule Juegamuchachon.GameRuntime do
   def input(identity, id, attrs) do
     with {:ok, %{status: "running"}} <- Games.authorize(identity, id),
          pid when is_pid(pid) <- pid(id) do
-      call(pid, {:input, identity.user_id, attrs})
+      case call(pid, {:input, identity, attrs}) do
+        {:ok, _} = reply ->
+          with {:ok, _} <- Games.authorize(identity, id), do: reply
+
+        error ->
+          # Preserve legacy finite-close errors. The Channel separately reads
+          # a fresh authorized terminal result; an error contains no own board.
+          error
+      end
     else
       _ -> {:error, :unauthorized}
     end

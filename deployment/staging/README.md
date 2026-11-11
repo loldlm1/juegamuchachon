@@ -186,3 +186,27 @@ Never enable distribution, a public debug route or extra privileges for this.
 Reporting is best-effort: a 256-message queue, 250-events/second journal budget,
 HTTP 100/second plus 30/minute per account and browser 20/minute/60 per mounted
 reporter bound overload. A reporting failure is never retried recursively.
+
+### Room operator ceiling
+
+`ROOMS_CAPACITY_LIMIT` is a nonsecret server setting: an integer from 1 to 100,
+default `4`. It bounds administrator aggregate and per-game room allowances;
+invalid values stop configuration loading. Set a deliberate override through the
+selected environment's normal app configuration, never through the owner/SMTP
+credential-default helper. A higher value enables configuration, not a claim of
+measured game capacity. No deployed environment is changed by this documentation.
+
+New configuration starts with aggregate allowance 4, two rooms per actual public
+game, and at most six seats per ordinary offer. Existing administrator values,
+including an aggregate 2, are preserved by forward migration. Conflicts with an
+explicit lower operator ceiling are displayed; they are never silently raised.
+Rebulú and ¡Qué Bolas! replenish offers (up to each game's allocation, initially 2)
+through the existing one-second room poll when their integrations, competitive
+runtime and platform/per-game competitive modes are enabled and capacity is free.
+Both games count toward the public allocation sum: Rebulú 3 plus ¡Qué Bolas! 2
+requires aggregate allowance and operator ceiling at least 5. Four rooms/24 places
+describes the initial two-game allocation, not a limit on registered accounts,
+browsing, local Práctica or all logged-in visitors.
+Pending settlement/refund retains room capacity. Only committed settlement,
+refund or waiting cancellation releases it; replacement copies current validated
+terms, while offered/running/historical conditions keep their saved meaning.

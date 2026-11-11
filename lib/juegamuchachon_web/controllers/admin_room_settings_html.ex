@@ -1,8 +1,14 @@
 defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
   use JuegamuchachonWeb, :html
   alias Juegamuchachon.Catalog
+  alias Juegamuchachon.Games.Integration
 
   def edit(assigns) do
+    selected_game =
+      Enum.find(assigns.games, &(Integration.catalog_key(&1) == {:ok, assigns.selected_game}))
+
+    assigns = Map.put(assigns, :selected_catalog_game, selected_game)
+
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
       <div class="space-y-6">
@@ -39,11 +45,13 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
               class="rounded-box border border-base-300 p-4 space-y-2"
             >
               <h3 class="font-semibold">{game.title}</h3>
-              <%= if Catalog.staging_example?(game) or Catalog.snake_preview?(game) do %>
+              <%= if Catalog.staging_example?(game) or Catalog.snake_preview?(game) or Catalog.rebulu?(game) or Catalog.que_bolas?(game) do %>
                 <p>
-                  {if Catalog.snake_preview?(game),
-                    do: "Candidata #{game.game_release} en pruebas.",
-                    else: "Prueba temporal de staging."} Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.
+                  {cond do
+                    Catalog.snake_preview?(game) -> "En proyecto. Culebreo no está disponible."
+                    Catalog.staging_example?(game) -> "Prueba temporal de staging."
+                    true -> game.category
+                  end} Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.
                 </p>
                 <p>
                   {if Catalog.available?(game, :competition),
@@ -61,7 +69,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
             </li>
           </ul>
           <p class="text-sm">
-            La disponibilidad depende del juego y de los permisos de entrada. Guardar estos ajustes no publica juegos ni crea salas.
+            La disponibilidad depende del juego y de los permisos de entrada. Los ajustes no publican juegos; las ofertas de Rebulú y ¡Qué Bolas! se reponen automáticamente cuando sus integraciones y modos competitivos están habilitados y hay capacidad.
           </p>
         </section>
 
@@ -77,6 +85,11 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
           </p>
           <p>
             Abrirla permite únicamente los modos habilitados de cada juego con integración disponible. No modifica los ajustes de ningún juego.
+          </p>
+          <p :if={@capacity_status.conflict} id="capacity-conflict" role="alert" class="text-error">
+            Configuración en conflicto: {@capacity_status.allocated} salas asignadas a juegos públicos,
+            total guardado de {@capacity_status.aggregate} y techo del operador de {@capacity_status.operator}.
+            Se conservan los valores guardados; ajusta las asignaciones y el total, o solicita al operador revisar el techo.
           </p>
           <.form
             for={%{}}
@@ -100,6 +113,21 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
               checked={@admission.practice_enabled}
               label="Abrir puerta de Práctica de la plataforma"
             />
+            <.input
+              type="number"
+              id="aggregate-room-count"
+              name="admission[max_active_rooms]"
+              value={@admission.max_active_rooms}
+              label="Total de salas de la plataforma"
+              min="1"
+              max={@capacity_limit}
+              errors={Map.get(@errors, :max_active_rooms, [])}
+              aria-describedby="aggregate-capacity-help"
+              required
+            />
+            <p id="aggregate-capacity-help" class="text-sm">
+              Asignación inicial: dos salas por juego y cuatro en total para Rebulú y ¡Qué Bolas!, hasta 24 plazas competitivas cuando ambos juegos estén disponibles. No limita cuentas registradas, visitas ni Práctica. El techo del operador es de {@capacity_limit} salas; un ajuste existente que lo supere requiere revisión del operador.
+            </p>
             <.button>Guardar puerta de la plataforma</.button>
           </.form>
         </section>
@@ -116,7 +144,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
           </p>
           <div id="admin-mode-status" role="status" class="space-y-2">
             <p>
-              {if @availability.competition_enabled,
+              {if Catalog.available?(@selected_catalog_game, :competition),
                 do: "Competición habilitada para nuevas entradas.",
                 else: "Competición deshabilitada para nuevas entradas."}
             </p>
@@ -130,7 +158,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
               Partidas en curso: {@availability.running_count}. Salas en espera: {@availability.waiting_count}.
             </p>
             <p>
-              {if @availability.practice_enabled,
+              {if Catalog.available?(@selected_catalog_game, :practice),
                 do: "Práctica habilitada para nuevas solicitudes.",
                 else: "Práctica deshabilitada para nuevas solicitudes."}
             </p>
@@ -191,7 +219,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
                 Límite operativo autorizado: {@capacity_limit} salas. Un aumento requiere validación operativa previa; este límite no representa capacidad medida del Juego público.
               </p>
               <p id="capacity-help" class="text-sm">
-                Los máximos de cada juego comparten el límite agregado autorizado; no suman capacidad. Reducir el número de salas cancela las salas en espera excedentes y libera sus reservas. Las partidas en curso continúan; no se crean nuevas salas hasta respetar el límite.
+                La suma de las asignaciones de los juegos públicos debe caber en el total de la plataforma. Para ampliarla, aumenta primero el total dentro del techo del operador. Reducir el número de salas cancela las salas en espera excedentes y libera sus reservas. Las partidas en curso continúan; no se crean nuevas salas hasta respetar el límite.
               </p>
               <.input
                 type="number"
@@ -222,7 +250,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
                   value={@values["max_players"]}
                   label="Participantes máximos"
                   min="2"
-                  max="12"
+                  max="6"
                   errors={Map.get(@errors, :max_players, [])}
                   required
                 />
@@ -381,6 +409,12 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsHTML do
 
   defp rule_label("snake-configured-rules-v1"),
     do: "Culebreo · premios adaptativos e impulso · duración configurable"
+
+  defp rule_label("rebulu-source-batches-fifo-v1"),
+    do: "Rebulú · combinaciones, cascadas y premios adaptativos · 180 segundos"
+
+  defp rule_label("bolas-source-logical-drop-groups-finite-pressure-v1"),
+    do: "¡Qué Bolas! · puntería, grupos y premios adaptativos · 180 segundos"
 
   defp rule_label("fixture-rules-v1"), do: "Partida estándar · 90 segundos"
   defp rule_label("fixture-rules-short-v1"), do: "Partida breve · 10 segundos"

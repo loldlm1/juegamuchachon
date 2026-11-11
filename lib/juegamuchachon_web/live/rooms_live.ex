@@ -63,6 +63,10 @@ defmodule JuegamuchachonWeb.RoomsLive do
       else: {:noreply, put_flash(socket, :error, "Demasiados intentos. Intenta más tarde.")}
   end
 
+  def handle_event("ready", _params, %{assigns: %{room: %{game_key: "snake-primitive"}}} = socket) do
+    {:noreply, put_flash(socket, :error, "Culebreo no disponible. No se inició una partida.")}
+  end
+
   def handle_event("ready", params, socket) do
     # Phoenix includes an empty native button value in ordinary click metadata.
     params =
@@ -152,7 +156,9 @@ defmodule JuegamuchachonWeb.RoomsLive do
 
             nil ->
               Juegamuchachon.Games.SnakePreview.enabled?() and
-                not Juegamuchachon.Games.InternalFixture.enabled?()
+                not Juegamuchachon.Games.InternalFixture.enabled?() and
+                not Juegamuchachon.Games.Rebulu.enabled?() and
+                not Juegamuchachon.Games.Bolas.enabled?()
 
             _ ->
               false
@@ -209,6 +215,9 @@ defmodule JuegamuchachonWeb.RoomsLive do
     p = socket.assigns.participation
 
     cond do
+      match?(%{game_key: "snake-primitive"}, socket.assigns[:room]) ->
+        clear_connection(socket)
+
       is_nil(socket.assigns.room_id) or not connected?(socket) ->
         socket
 
@@ -278,17 +287,24 @@ defmodule JuegamuchachonWeb.RoomsLive do
   def render(assigns) do
     release =
       case assigns[:room] do
-        %{game_key: "snake-primitive", game_release: value} ->
+        %{game_key: key, game_release: value}
+        when key in ["snake-primitive", "rebulu", "que-bolas"] ->
           value
 
         _ ->
-          case Juegamuchachon.Catalog.snake_preview() do
-            %{game_release: value} -> value
-            _ -> "0.1.0"
-          end
+          nil
       end
 
-    assigns = assign(assigns, :display_release, release)
+    assigns =
+      assigns
+      |> assign(:bolas_view, match?(%{game_key: "que-bolas"}, assigns[:room]))
+      |> assign(:display_release, release)
+      |> assign(
+        :rebulu_view,
+        match?(%{game_key: "rebulu"}, assigns[:room]) or
+          (is_nil(assigns[:room]) and Juegamuchachon.Games.Rebulu.enabled?() and
+             not Juegamuchachon.Games.Bolas.enabled?())
+      )
 
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope}>
@@ -303,28 +319,35 @@ defmodule JuegamuchachonWeb.RoomsLive do
       <section :if={@room_read_state != :unavailable} class="space-y-5">
         <h1 class="text-3xl font-bold">
           {if @snake_preview_view,
-            do: "Culebreo · candidata #{@display_release}",
-            else: "Salas del ejemplo de staging"}
+            do: "Culebreo · En proyecto",
+            else:
+              if(@bolas_view,
+                do: "Salas de ¡Qué Bolas!",
+                else: if(@rebulu_view, do: "Salas de Rebulú", else: "Salas de juegos")
+              )}
         </h1>
         <p>
           {if @snake_preview_view,
             do:
-              "Candidata #{@display_release} en pruebas para 2–12 jugadores. Elige una sala y revisa sus condiciones antes de entrar.",
+              "Culebreo no está disponible. Las condiciones y los resultados anteriores se conservan.",
             else:
-              "Juego temporal para probar partidas con otros jugadores. Elige una sala y revisa sus condiciones antes de entrar."}
+              if(@rebulu_view,
+                do:
+                  "Rebulú: partidas de tres minutos con tableros privados. Revisa las condiciones antes de reservar tu Entrada.",
+                else:
+                  "Partidas de tres minutos con tableros privados. Elige una sala y revisa sus condiciones antes de entrar."
+              )}
         </p>
         <p>
           Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje. Compites con otros jugadores, sin bots.
         </p>
         <p id="competition-status" role="status">
           {cond do
+            @snake_preview_view ->
+              "Competición no disponible. Culebreo está en proyecto."
+
             !@availability.competition_enabled ->
               "Competición deshabilitada para nuevas entradas."
-
-            @snake_preview_view &&
-                (!Juegamuchachon.Games.SnakePreview.enabled?() ||
-                   is_nil(Juegamuchachon.GameRuntime.boot_id())) ->
-              "Competición temporalmente no disponible para nuevas entradas."
 
             true ->
               "Competición habilitada para nuevas entradas."
@@ -337,11 +360,12 @@ defmodule JuegamuchachonWeb.RoomsLive do
           Reducción de capacidad en curso; no se crearán nuevas salas hasta respetar el límite.
         </p>
         <p id="practice-status" role="status">
-          {if @availability.practice_enabled,
-            do: "Práctica habilitada para nuevas solicitudes.",
-            else: "Práctica deshabilitada para nuevas solicitudes."}
+          {cond do
+            @snake_preview_view -> "Práctica no disponible. Culebreo está en proyecto."
+            @availability.practice_enabled -> "Práctica habilitada para nuevas solicitudes."
+            true -> "Práctica deshabilitada para nuevas solicitudes."
+          end}
         </p>
-        <JuegamuchachonWeb.SnakeControls.settings :if={@snake_preview_view} />
         <p :if={@room_id && @room.status == "cancelled"} id="room-cancelled">
           Sala cancelada. Las reservas de entrada de esta sala se liberaron sin comisión; otras operaciones reservadas conservan su estado.
         </p>
@@ -363,7 +387,8 @@ defmodule JuegamuchachonWeb.RoomsLive do
             No hay salas disponibles ahora. Vuelve al catálogo o consulta más tarde.
           </p>
           <article :for={item <- @rooms} id={"room-#{item.room.id}"} class="card bg-base-200 p-5 mb-4">
-            <h2 class="font-bold">Sala · {item.room.id}</h2>
+            <h2 class="font-bold">{game_title(item.room.game_key)} · {item.room.game_release}</h2>
+            <p>Sala · {item.room.id}</p>
             <p>Ocupación: {item.occupancy}/{item.room.max_players} · {phase(item.room.status)}</p>
             <p :if={item.occupancy >= item.room.max_players}>Sala llena</p>
             <p>Entrada: {Money.format(item.room.entry_minor)}</p>
@@ -409,6 +434,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
           <button id="room-refresh" class="btn min-h-11" phx-click="refresh_roster">Actualizar sala</button>
           <div id="room-conditions" class="space-y-3">
             <h2 class="text-xl font-bold">Condiciones de la sala</h2>
+            <p>{game_title(@room.game_key)} · {@display_release}</p>
             <p>Ocupación: {@occupancy}/{@room.max_players} · {phase(@room.status)}</p>
             <p>
               Entrada: <strong>{Money.format(@room.entry_minor)}</strong>. Se reserva junto con tu plaza.
@@ -425,7 +451,14 @@ defmodule JuegamuchachonWeb.RoomsLive do
             <p :if={!@game_contract}>
               Estas condiciones no permiten iniciar el ejemplo. No se admiten nuevas entradas.
             </p>
-            <p :if={@game_contract && @game_contract["payout_version"] != "snake-adaptive-v1"}>
+            <p :if={
+              @game_contract &&
+                @game_contract["payout_version"] not in [
+                  "snake-adaptive-v1",
+                  "rebulu-adaptive-v1",
+                  "bolas-adaptive-v1"
+                ]
+            }>
               La comisión se calcula una vez sobre el bote, redondeada hacia abajo a la centésima de chapita. Las centésimas restantes del premio se asignan entre quienes reciben el reparto por número de cuenta, de menor a mayor.
             </p>
             <p>
@@ -497,7 +530,7 @@ defmodule JuegamuchachonWeb.RoomsLive do
               class="btn min-h-11"
               phx-click="ready"
               phx-value-ready={if @participation.ready, do: "false", else: "true"}
-              disabled={!@room_connected or @room_read_state == :stale}
+              disabled={@snake_preview_view or !@room_connected or @room_read_state == :stale}
             >{if @participation.ready, do: "Quitar Listo", else: "Marcar Listo"}</button>
             <.link
               :if={!@room_connected}
@@ -512,10 +545,15 @@ defmodule JuegamuchachonWeb.RoomsLive do
             </p>
             <p id="match-roster-size">Participantes fijados: {@roster_size}</p>
             <.link
-              :if={@participation && @participation.match_id}
+              :if={!@snake_preview_view && @participation && @participation.match_id}
               id="open-game"
               href={~p"/partidas/#{@participation.match_id}"}
             >Abrir partida</.link>
+            <.link
+              :if={@snake_preview_view && @participation && @participation.match_id}
+              id="retired-match-result"
+              href={~p"/partidas/#{@participation.match_id}/resultado"}
+            >Consultar resultado de la partida</.link>
           </div>
           <div
             :if={@room.status == "finished" && @participation && @participation.match_id}
@@ -540,9 +578,8 @@ defmodule JuegamuchachonWeb.RoomsLive do
             <button
               class="btn btn-primary"
               disabled={
-                is_nil(@game_contract) or
+                @snake_preview_view or is_nil(@game_contract) or
                   @room_read_state == :stale or
-                  (@snake_preview_view && is_nil(Juegamuchachon.GameRuntime.boot_id())) or
                   @room.status != "waiting" or @occupancy >= @room.max_players or
                   @current_participation != nil
               }
@@ -567,6 +604,12 @@ defmodule JuegamuchachonWeb.RoomsLive do
       </section>
     </Layouts.app>
     """
+  end
+
+  defp game_title(key) do
+    if Juegamuchachon.Rooms.GameSettings.supported?(key),
+      do: Juegamuchachon.Rooms.GameSettings.title(key),
+      else: "Juego"
   end
 
   defp phase("waiting"), do: "En espera"

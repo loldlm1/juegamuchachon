@@ -62,7 +62,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
 
     assert document
            |> LazyHTML.query("#capacity-settings #room-count")
-           |> LazyHTML.attribute("max") == ["2"]
+           |> LazyHTML.attribute("max") == ["4"]
 
     assert document
            |> LazyHTML.query("#amount-settings #future-entry")
@@ -218,7 +218,7 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
     before = settings()
 
     edits = [
-      {"max_active_rooms", "3"},
+      {"max_active_rooms", "5"},
       {"max_active_rooms", "0"},
       {"min_players", "3"},
       {"max_players", "1"},
@@ -373,7 +373,10 @@ defmodule JuegamuchachonWeb.AdminRoomSettingsTest do
 
     for game <- Catalog.list_public_games() do
       refute Catalog.available?(game, :competition)
-      refute Catalog.available?(game, :practice)
+
+      if Catalog.rebulu?(game) or Catalog.que_bolas?(game),
+        do: assert(Catalog.available?(game, :practice)),
+        else: refute(Catalog.available?(game, :practice))
     end
   end
 

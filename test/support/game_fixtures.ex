@@ -40,6 +40,37 @@ defmodule Juegamuchachon.GameFixtures do
     :ok
   end
 
+  # Explicit retained-mechanics seams. Public Culebreo admission/mounts are retired;
+  # these fixtures still exercise the real wallet, admission, lease and runtime code.
+  def reserve_saved_snake(conn, room_id, %{"join" => attrs}) do
+    %Rooms.Room{game_key: "snake-primitive"} = Repo.get!(Rooms.Room, room_id)
+    {user, _} = Accounts.get_user_by_session_token(Plug.Conn.get_session(conn, :user_token))
+    Rooms.join(Scope.for_user(user), room_id, attrs)
+  end
+
+  def connect_saved_snake(conn, room_id) do
+    token = Plug.Conn.get_session(conn, :user_token)
+    {:ok, data} = Rooms.snapshot(token, room_id)
+
+    case data do
+      %{room: %{game_key: "snake-primitive"}, participation: %{status: status}}
+      when status in ["waiting", "running"] ->
+        {:ok, _} = Rooms.connect(token, room_id)
+
+      _ ->
+        :ok
+    end
+
+    conn
+  end
+
+  def ready_saved_snake(conn, room_id, params \\ %{"ready" => "true"}) do
+    token = Plug.Conn.get_session(conn, :user_token)
+    {:ok, data} = Rooms.snapshot(token, room_id)
+    connection = Repo.get_by!(Rooms.Connection, participation_id: data.participation.id)
+    Rooms.ready(token, connection.id, params)
+  end
+
   def restart do
     :ok = Supervisor.terminate_child(Juegamuchachon.Supervisor, GameRuntime.Supervisor)
     {:ok, _} = Supervisor.restart_child(Juegamuchachon.Supervisor, GameRuntime.Supervisor)
@@ -52,14 +83,14 @@ defmodule Juegamuchachon.GameFixtures do
       end)
 
     {:ok, _} =
-      Rooms.configure_fixture(%{
+      Rooms.configure_legacy_fixture(%{
         "max_players" => Keyword.get(opts, :max, 2),
         "rules_version" => Keyword.get(opts, :rules, "fixture-rules-short-v1"),
         "entry_minor" => Keyword.get(opts, :entry_minor, 1000),
         "fee_basis_points" => Keyword.get(opts, :fee_basis_points, 1500)
       })
 
-    {:ok, room} = Rooms.open_fixture_room()
+    {:ok, room} = Rooms.open_legacy_fixture_room()
 
     actors =
       for user <- users do

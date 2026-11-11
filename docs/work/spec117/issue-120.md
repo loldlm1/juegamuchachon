@@ -1,0 +1,82 @@
+# T03 / #120 — timed Rebulú solo practice
+
+Worker branch `worker/spec117-issue120`, isolated tree `spec117/issue120`, clean initial tip `c20ea06330cb8101666b87db027a53dd2c099f8b`. Original review baseline remains `fd99041df35790d87107f0240b1e9cd1f1a6a899`. T01/T02 prerequisites are integrated and locally accepted at `7ddc365`; their open issues do not block this frontier. Root owns the shared record, GitHub and PR129. Routine scoped commits/local integration are authorized by the owner's explicit hybrid invocation; checkpoint commits, publication, final merge and deployment are excluded here.
+
+The sole implementation cycle is `ecc:tdd-workflow`, replacing the delegated Matt TDD call. Existing npm/Node24 native TypeScript, Phoenix/esbuild and Playwright runners are retained. Relevant ECC security/e2e/verification guidance and the project identity/native direction apply; no new artwork, dependencies, frontend skill or MCP trial.
+
+## Implementation and rule contract
+
+Rebulú remains browser-local0.1.0 practice. The clock selects four/five/six future refill identities at elapsed0/60000/120000ms, preserving board/points/powers. Acceptance captures the phase in a finite logical continuation; a continuation may finish after expiry, while new actions at180000ms are rejected. Practice drains logical work before rendering. The DOM exposes Spanish time, phase, points, resolving/cascade/recovery/ending feedback; restart and exit invalidate pending animation generations. Existing native graphics, accessible input/focus and reduced motion are reused without a new visual direction.
+
+Source interpretation `rebulu-source-batches-fifo-v1` preserves sibling-batch clearing before powers, all original match bonuses before handlers, B→R→C→K redetection, reverse/sequential R/C/K groups and first-encounter B crossings. FIFO effect requests replace unspecified GSAP completion races. This deliberately does not claim preservation of arbitrary competing animation races. See [source provenance/bounds](../../../assets/js/rebulu/THIRD_PARTY.md), the [source audit](source-rule-oracles.md) and the [integration guide](../../agents/pixi-games.md).
+
+Each action allows at most64 cascade stages. Each pop queue has no spawning and removes an occupied cell once. Source fresh-board generation consumes at most3 draws/cell with4–6 identities, because each failed selection excludes a preceding-run type and at most two such types exist. Even one/no refill holes generate a full temporary9×7 board. Recovery tries32 deterministic permutations, then a known playable ordinary pattern, with no points/time and preserved phase/powers. The finite fallback may replace ordinary identities, while retaining specials at their coordinates. If an adversarial special arrangement still cannot be stabilized, it preserves the earned board/points and ends with a restartable local error. Ordinary deadboards always continue; any present special, including colour with no ordinary target, prevents ordinary deadboard recovery.
+
+## RED / GREEN / refactor
+
+- Initial intended RED: `node --test assets/js/rebulu/timed.test.ts` executed all five new tests, **0/5 pass**. Missing phase yielded `undefined !== 1`; source-stage/continuation/recovery seams were absent. The smallest implementation made the new rules and existing suite **20/20 GREEN**.
+- Presentation RED: session/DOM target **7/9 pass**, failing missing phase text and premature `ended` during a pending animation. Added the phase HUD and finite `ending`/completion behavior; the combined target became **21/21 GREEN**.
+- Independent parity additions/refactoring retained GREEN. A further source-order RED explicitly observed first popped `(6,0)` versus original `(2,3)` for two separated crosses. The B handler now uses first occurrence rather than second occurrence from vertical scanning. Final focused target **52/52 GREEN**, including that reproducer. No broken setup is called intended RED.
+- Two browser expectation corrections remain recorded: stage3's single crossed match is `Combinación resuelta.`, while stage2 has `Cascada ×2`; a post-expiry pointer must be dispatched with the test runner's force option because the application correctly has `aria-disabled=true`. First attempts failed36.1s/at the60s bound respectively; the final same case passed45.0s. Neither correction changed product behavior or widened QA.
+
+Private logs/evidence are under `/home/loldlm/.local/state/juegamuchachon/spec117/issue120/`: `rules-red.log`, `presentation-red.log`, `first-green.log`, `blast-order-red.log`, `coverage.log`, `compile.log`, `build.log`, `pg.log`, `browser{,-green,-final}.log` and the coverage exports/summaries. No secrets, authenticated HTML or raw captures are committed.
+
+## Independent parity fixture handoff
+
+[test/fixtures/rebulu-rules.json](../../../test/fixtures/rebulu-rules.json) is language-neutral, pinned to original Open Games `83b46762a5572430a94c01091353d0fa3d9909a4`; `parity.test.ts` consumes its frozen source/manual expectations. T04 may consume the opening grid without adopting practice's xorshift32 as competitive randomness. Future private-stream design remains [separate](private-rng-seam.md).
+
+- Original utility, executed independently with a local xorshift callback substituted for `Math.random`, gives seed7's exact opening after67 draws, state2173120272. Its next one-hole refill consumes66 draws and places4 at(0,0), ending seed1848234072. These values were not generated by the candidate engine.
+- The original utility plus manual ordinary-pop/bonus arithmetic gives an exact three-stage ordinary swap: cumulative **7→15→24**, seed4223466810,267 total draws and a frozen final9×7 board. The timed scene sequence independently gives **15** in stage2 (7+8), then **30** after stage3's crossed3/3 (10 bonus+5 unique pops).
+- Cross3/3 **15**, cross4/5 **21**, disjoint fours **20**, disjoint fives **24**, mixed4/5 **22**, six/seven-run centers and two-cross first-encounter **38** freeze source stage arithmetic/creation. Per-match bonuses overlap; unique pops do not.
+- R,R,R,1,2,3,4 scores **19** before refill; the original K/R row-batch oracle scores **13** and preserves the two outside1s. The original3×3/5×5 cases are explicitly labelled and embedded in9×7 with a zero border for reusable stage oracles. A small isolated3×3 helper test remains explicitly a pre-refill source stage, never a playable opening.
+- Origin-first two-C swap scores **25** and leaves the destination C; same-row two-R scores **19**. Blast interior/corner gives **37/16**; row/column **19/25**. Colour ties choose the last row-major occurrence among tied counts; empty ordinary targets still permit activation.
+- Nine immediately-before/at/after minute/expiry oracles, captured continuation across phase/deadline, deadboard/special exceptions,32-attempt fallback and the final permitted cascade continuation freeze selected temporal/bounded adaptations. The cap test starts at continuation63 and executes stage64; it does not claim a natural64-stage random cascade or replay the prior63 stages.
+
+## Acceptance mapping
+
+| T03 criterion | Evidence |
+| --- | --- |
+|1 ·3:00→0:00 and minute stages without reset | `timed.test.ts`, nine `parity.test.ts` boundaries, DOM phase assertions and actual Pixi case |
+|2 · source swaps/gravity/refills/cascades/powers/scoring | Frozen opening/full three-cascade board;13 source stages; sibling/K/batch/swap geometry oracles; retained utility |
+|3 · accepted action captures phase | Separate acceptance/continuation seam; clock advances before continuation; all spawned/frame conditions remain captured; next action uses new phase |
+|4 · bounded deadboard recovery | Deterministic shuffle,32-identity-draw fallback, score/time/phase/power invariants, all-special exception and explicit impossible-special error |
+|5 · expiry and work bounds |179999/180000/180001ms rejection, after-expiry continuation/freeze, stage64 recovery and pending-animation input cutoff |
+|6 · reusable independent fixtures | Committed language-neutral JSON with source pin, exact source/manual expectations, adaptation invariants and stage scope labels |
+|7 · loaded Pixi feedback/accessibility | One short actual case, native63 pieces, stages5/6, source scores15/30, cascade2, deadline, reduced motion; screenshot inspected; retained keyboard/focus/session checks |
+|8 · local restart/exit/financial isolation | Pending-animation restart/dispose tests, native teardown/remount/exit,0 competitive traffic/page errors and real PostgreSQL forged completion/access cases |
+|9 · checks/evidence/coverage/limits | Actual commands/results below; no native scheduling, capacity or target-device acceptance claim |
+
+## Local validation and coverage
+
+All substantive jobs use the existing shared `verification.lock`. Real test partition `_spec117_i120`, seed120120, Erlang `+S 4:4`; E2E database `juegamuchachon_e2e_spec117_i120`, port4120, existing trusted `bin/e2e-server`/`bin/e2e-mix` runner. Trusted launchers alone read the ignored private development configuration. No dependency/lockfile/framework/CI/hook change, transport, owner/staging credential work, public write, MCP rerun, raster job or deployment.
+
+| Check | Actual result |
+| --- | --- |
+| `node --test --experimental-test-coverage --test-coverage-include='assets/js/rebulu/*.ts' --test-coverage-exclude='**/*.test.ts' assets/js/rebulu/*.test.ts` | **52/52 PASS**,0 skipped,3.716s; footprint95.35% lines/97.06% V8 branches/91.86% functions |
+| Strict production TypeScript5.9.3, existing external compiler, `--noEmit --strict --target es2022 --module esnext --moduleResolution bundler --allowImportingTsExtensions --lib es2022,dom --types @webgpu/types` on engine/session/practice/scene | **PASS**; explicit browser/WebGPU ambient selection, no `skipLibCheck` or app compiler dependency |
+| `bin/mix-local compile --warnings-as-errors`, `assets.build`, scoped `format --check-formatted` | **PASS**; final browser launcher also built the final rule code |
+| Real PostgreSQL `rebulu_practice_journey_test.exs --seed 120120` | **3/3 PASS**,1.0s; coverage export rerun3/3,1.5s |
+| Fresh template coverage: same Rebulú target plus existing `practice_journey_test.exs:25`, `--cover --export-coverage spec117-i120-final` | **4/4 PASS**,1.6s,4 ordinary line-selection exclusions; changed PracticeHTML **6/7=85.71%** source lines; unchanged PracticeController13/13 |
+| `npm run test:e2e -- test/e2e/rebulu_timed_practice.spec.ts` | **1/1 PASS**,45.0s case/1.4min including setup; controlled `fastForward` clocks, reduced motion, no prolonged RAF loop |
+| Scoped input/transport/secret review and diff whitespace | **PASS**; no new fetch/storage/socket/output/HTML interpolation path; practice still has no score-save API |
+
+Affected Node source coverage: engine **100/100/100%**, session **100/90.91/100%**, practice **95.95/90/81.25%** (lines/V8 branches/functions). Retained utility **91.67/100/80.95%**. This is the actual Node runner convention with nonempty exercised modules, not exhaustive AST coverage or whole-app/native-scene coverage. Remaining source gaps are utility formatting/conversion helpers and practice startup event registration lines72–74; session defensive presentation branches remain. Native scene is unchanged: SHA256 `8c89785629cc92a048f071c9ca86239d564e36ecb6e5b59698a663bff8d13c6f`, so its accepted [mapped evidence](initial-coverage.md) of166/166 source lines,19/19 functions and106/115 branches is reused without another profile.
+
+Fresh BEAM source-line evidence for the changed HTML template uses the four-case successful `cover/spec117-i120-final.coverdata` export and established `affected_module_coverage.exs` helper against the same compiled source. PracticeHTML misses only generated module line1. The initial three-case-only export measured2/7 HTML lines because it intentionally omitted that module's unchanged `show` function; the added existing fixture case closes that denominator. No old shifted export is unioned into it. Unchanged server modules have narrower/zero coverage in this targeted four-case workload; their earlier broader accepted evidence remains attributed separately, not replaced by or unioned with this export. `beam-coverage-final.json` retains all helper output honestly.
+
+One unconstrained final `tsc` invocation auto-included the unrelated `@types/css-font-loading-module` globals and failed four duplicate modern-DOM declaration checks. Explicitly selecting the browser's actual WebGPU ambient types removes that unused ambient package; the full strict source and referenced declarations pass, with no skipped library checks, suppressed source errors or dependency edits. Final source parse/scoped format checks also pass. Existing Node typeless-package and npm color-environment warnings remain; no project-wide module setting was changed.
+
+Verification driver is this local Linux7.2.15 host, AMD A8-3850,4 logical/available CPUs, Node24.16.0, kernel-visible RAM7,263,068,160 bytes. Ancestor cgroup/physical RAM/database-process limits and concurrent background load remain unknown. Browser: Chromium156.0.8078.4 through Playwright1.64.1,1280×720/DPR1; actual WebGL renderer **ANGLE/Vulkan SwiftShader Device(Subzero)**. The desktop emulation UA reports Windows while execution is this Linux host. Controlled clocks, screenshot and one functional case establish no native scheduling, hardware/device comfort, sustained capacity, slowdown cause, deployment or owner acceptance. The prior four-layout/font/source-scene evidence is reused; no repeated layout campaign.
+
+## Integration and handoff
+
+Before delivery, integration `428e5539178ecfd068f09c4e1b3c8e4506a42ed1` was fast-forward merged into this worker, preserving root's shared record/manifest edits; its post-sync focused Node/dispatcher target passed **57/57**,0 skipped,2.474s. Root then advanced by a documentation-only authoritative-entrypoint research commit; final synchronization with that actual latest tip and affected recheck are recorded below. Root owns independent review/integration, shared record/tracker updates and T04 unlock; the original issues remain open until the expected PR completion event. No final target merge or whole-spec completion is claimed.
+
+Final actual branch merge: `git merge --ff-only spec/117-pixi-puzzle-adaptations` advanced the worker to **`dbae916bbddb4357f11f6bd893369bc4a02076d1`**. A fresh post-sync Node/dispatcher run passed **57/57**,0 skipped,2.518s; strict production types with the explicit browser/WebGPU ambient selection, scoped Elixir formatting, five changed-source/test parse checks and `git diff --check` pass. No executable source changed after its final52-case coverage or successful native case; the newer integration commit is documentation only. Original baseline and all root-owned records remain preserved.
+
+Final phase3 screenshot (inspected after the passing run): `/home/loldlm/.local/share/codex-worktrees/juegamuchachon/spec117/issue120/test-results/rebulu_timed_practice-time-0a3f8-d-cleanly-restarts-remounts-chromium/rebulu-stage-three.png`. It shows30 points, `Etapa de dificultad3 de3`, the full9×7 board, separate triangle/cross identities, earned blast, readable Spanish feedback and reachable restart/exit. Private final source hashes and metadata are `final-source.sha256`, `post-final-sync-environment.json` beside the logs. T03's nine criteria are locally evidenced; next action is root's independent review/integration and resulting T04 frontier decision.
+
+
+## Coordinator independent integration
+
+Fresh independent merger reviewed all nine criteria, source-derived fixture scope, sibling/FIFO ordering, captured conditions/deadline continuations, finite fallback and lifecycle/isolation. Worker `1db194aceff6de8f4db6bc9d68cbeef2060db96f` merged without required finding as `0c1aeb244e7d1fbcba9fb208ea22661f8d60caf2`. Fresh root checks under the shared lock: Node57/57 (2.625s), real PostgreSQL Rebulú3/3 (1.6s, `_spec117_m120`, seed120117), compile warnings-as-errors, assets.build, scoped Elixir format, strict explicit browser/WebGPU TypeScript, six parse checks and immutable-baseline diff PASS. Existing worker source-consistent coverage and45-second native case are reused; native Scene source fingerprint is unchanged. Root independently inspected the phase-three capture: full7×9, readable timer/phase/score, types5/6 and earned blast are clear. This closes T03 local scope, not competition, whole-spec/owner/device/capacity or deployment acceptance.

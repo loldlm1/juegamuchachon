@@ -39,7 +39,10 @@ defmodule Juegamuchachon.Benchmarks.SnakeCohortTest do
         settings = Rooms.GameSettings.ensure!("snake-primitive", gate)
 
         settings
-        |> Ecto.Changeset.change(rules_version: "snake-configured-steering-rules-v1")
+        |> Ecto.Changeset.change(
+          max_players: 12,
+          rules_version: "snake-configured-steering-rules-v1"
+        )
         |> Repo.update()
       end)
 

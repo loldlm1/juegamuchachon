@@ -60,6 +60,7 @@ defmodule JuegamuchachonWeb.Router do
 
     get "/", PageController, :home
     get "/health", HealthController, :show
+    get "/partidas/:id/acceso", GameController, :access
     get "/terminos", PageController, :terms
     post "/juegos/incidencias", GameDiagnosticController, :create
     post "/juegos/:slug/:mode", PageController, :launch
@@ -109,10 +110,14 @@ defmodule JuegamuchachonWeb.Router do
 
   scope "/", JuegamuchachonWeb do
     pipe_through [:browser, :rooms_integration, :require_authenticated_user]
-    get "/practica/serpientes", PracticeController, :snake
-    get "/practica/serpientes/worker.js", PracticeController, :snake_worker
     get "/practica/integracion", PracticeController, :show
     get "/practica/integracion/worker.js", PracticeController, :worker
+  end
+
+  scope "/", JuegamuchachonWeb do
+    pipe_through [:browser, :require_authenticated_user]
+    get "/practica/que-bolas", PracticeController, :bolas
+    get "/practica/rebulu", PracticeController, :rebulu
   end
 
   ## Authentication routes

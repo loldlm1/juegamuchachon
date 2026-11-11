@@ -1,113 +1,142 @@
 defmodule JuegamuchachonWeb.PracticeHTML do
   use JuegamuchachonWeb, :html
 
-  def snake(assigns) do
-    assigns = Map.put_new(assigns, :diagnostic, %{token: nil})
-
+  def bolas(assigns) do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope} immersive>
       <section
-        id="snake-practice"
-        data-diagnostic-context={@diagnostic.token}
-        data-game-release={@profile["game_release"]}
-        class="snake-game snake-practice-game"
-        data-worker-src={~p"/practica/serpientes/worker.js"}
-        data-profile={Jason.encode!(@profile)}
-        data-status="idle"
+        id="bolas-practice"
+        class="bolas-practice"
+        data-game-key="que-bolas"
+        data-game-release="0.1.0"
+        data-status="loading"
       >
-        <canvas
-          id="practice-canvas"
-          width="880"
-          height="880"
-          data-viewport="immersive"
-          data-camera-mode="own"
-          data-camera-span={if @profile["camera"] == "own-follow-520", do: "520", else: "880"}
-          aria-label="Arena de práctica con tu serpiente, un bot y comida"
-          aria-describedby="snake-controls-help practice-state"
-        />
-        <header class="snake-hud">
-          <h1>Culebreo · Práctica local · {@profile["game_release"]}</h1>
-          <p id="practice-status" role="status" aria-live="polite">Práctica detenida.</p>
-          <p id="practice-time">Tiempo de práctica: {div(@profile["duration_ms"], 1000)} segundos.</p>
-          <p id="snake-score">Masa ganada: 0 puntos</p>
-          <p
-            :if={
-              @profile["rules_version"] in [
-                "snake-configured-impulso-rules-v1",
-                "snake-configured-coiling-rules-v1",
-                "snake-configured-feedback-rules-v1"
-              ]
-            }
-            id="snake-impulso"
-            aria-live="off"
-          >
-            Impulso sin confirmar.
-          </p>
-          <p
-            :if={@profile["feedback_version"] == "encounter-v1"}
-            id="snake-encounter"
-            aria-live="polite"
-          >
-          </p>
+        <header class="bolas-header">
+          <h1>¡Qué Bolas! <span>Práctica · 0.1.0</span></h1>
+          <details id="bolas-menu">
+            <summary>Menú</summary>
+            <div class="bolas-help">
+              <p>
+                Práctica a solas en tu navegador. Sin entrada, premios ni cambios en tus chapitas o ranking.
+              </p>
+              <p>
+                Apunta y dispara para unir tres o más bolas iguales. Al retirar un apoyo, los grupos que cuelgan se desprenden.
+              </p>
+              <p>
+                Los poderes aparecen en el tablero: bomba, limpiafila y congelación del descenso de tu tablero. La congelación no añade tiempo.
+              </p>
+              <p>
+                El reloj continúa al abrir este menú. La práctica dura tres minutos: el descenso ordinario pasa de 3 a 2,5 y 2 segundos por fila. Un tablero con pocas filas activa un relleno urgente separado.
+              </p>
+              <button id="bolas-resume" type="button">Volver al juego</button>
+              <a href="/">Volver al catálogo</a>
+            </div>
+          </details>
         </header>
-        <output
-          id="snake-performance"
-          class={[
-            "snake-performance",
-            @profile["feedback_version"] == "encounter-v1" && "snake-performance-precise"
-          ]}
-          aria-label={
-            if @profile["feedback_version"] == "encounter-v1",
-              do: "Dibujos enviados por segundo en práctica local",
-              else: "Rendimiento del juego"
-          }
-          aria-live="off"
-        >{if @profile["feedback_version"] == "encounter-v1",
-          do: "— dibujos/s · Local",
-          else: "— FPS · Local"}</output>
-        <details id="snake-game-menu" class="snake-game-menu" open>
-          <summary class="btn btn-sm">Menú</summary>
-          <div class="snake-game-panel">
-            <p>
-              Entrena con un bot local. Sin entrada, sin premios ni movimientos de saldo o ranking.
-            </p>
-            <p>
-              Recoge comida para ganar masa; el impulso consume masa ganada. El borde y las otras serpientes provocan pérdida y reaparición protegida durante dos segundos. Tu propio cuerpo puede cruzarse.
-            </p>
-            <p>
-              Usa la duración y las reglas actuales de Culebreo. La práctica funciona en tu dispositivo, sin reservar plazas competitivas.
-            </p>
-            <p id="practice-state" aria-live="off">Masa ganada: 0 puntos · Bot local: 0 puntos</p>
-            <p id="snake-controls-help">
-              Apunta con el ratón o usa las flechas; mantén Espacio para el impulso. En táctil, arrastra la palanca.
-            </p>
-            <p id="snake-controls-feedback">Impulso suelto. Conservas la última dirección.</p>
-            <JuegamuchachonWeb.SnakeControls.settings />
-            <.link href={~p"/"}>Volver al catálogo</.link>
-          </div>
-        </details>
-        <div class="snake-touch-controls" role="group" aria-label="Controles táctiles">
-          <button
-            id="snake-joystick"
-            type="button"
-            class="snake-joystick btn touch-none"
-            aria-label="Palanca de dirección: arrastra hacia donde quieres ir; también puedes usar las flechas"
-            aria-describedby="snake-controls-help"
-            disabled
-          ><span aria-hidden="true">↑<br />← Dirigir →<br />↓</span></button>
-          <button
-            id="snake-boost"
-            type="button"
-            class="snake-touch-boost btn touch-none"
-            aria-pressed="false"
-            disabled
-          >Mantener impulso</button>
+        <div class="bolas-hud">
+          <p>Puntos <strong id="bolas-score">0</strong></p>
+          <p>Tiempo <strong id="bolas-time">3:00</strong></p>
         </div>
-        <div class="snake-practice-actions" role="group" aria-label="Acciones de práctica">
-          <button id="practice-start" class="btn btn-primary">Iniciar práctica</button>
-          <button id="practice-reset" class="btn">Reiniciar</button>
-          <button id="practice-exit" class="btn">Salir de práctica</button>
+        <p id="bolas-phase">Etapa 1 de 3 · descenso 3 s</p>
+        <p id="bolas-pressure"></p>
+        <p id="bolas-status" role="status" aria-live="polite">Preparando práctica…</p>
+        <p id="bolas-freeze" aria-live="polite"></p>
+        <div
+          id="bolas-board"
+          class="bolas-board"
+          tabindex="0"
+          role="application"
+          aria-label="Campo de ¡Qué Bolas!: apunta y dispara"
+          aria-describedby="bolas-controls bolas-danger bolas-preview"
+        >
         </div>
+        <p id="bolas-danger">
+          Línea de peligro: la línea coral sobre el cañón marca el límite del tablero.
+        </p>
+        <p id="bolas-preview">Actual y dos bolas siguientes.</p>
+        <div class="bolas-aim-controls" role="group" aria-label="Puntería y disparo">
+          <button id="bolas-left" type="button" disabled aria-label="Apuntar a la izquierda">← Izquierda</button>
+          <button id="bolas-fire" type="button" disabled>Disparar</button>
+          <button id="bolas-right" type="button" disabled aria-label="Apuntar a la derecha">Derecha →</button>
+        </div>
+        <p id="bolas-controls">
+          Mueve el puntero para apuntar y toca el campo para disparar. Con teclado: enfoca el campo, usa Izquierda o Derecha y Enter o Espacio. Un gesto de desplazamiento cancela el disparo.
+        </p>
+        <p class="bolas-legend">
+          Poderes: explosión con mecha, Bomba · flecha doble horizontal, Limpiafila · copo de nieve, Congelación.
+        </p>
+        <div class="bolas-actions" role="group" aria-label="Acciones de práctica">
+          <button id="bolas-start" type="button" disabled>Empezar práctica</button>
+          <button id="bolas-restart" type="button" disabled>Volver a practicar</button>
+          <a id="bolas-exit" href="/">Salir de práctica</a>
+        </div>
+        <p id="bolas-end" hidden>
+          Tu puntuación permanece solo en esta práctica. Puedes volver a practicar gratis o salir.
+        </p>
+        <a class="bolas-notice" href="/licenses/que-bolas.txt">Código y licencias</a>
+      </section>
+    </Layouts.app>
+    """
+  end
+
+  def rebulu(assigns) do
+    ~H"""
+    <Layouts.app flash={@flash} current_scope={@current_scope} immersive>
+      <section
+        id="rebulu-practice"
+        class="rebulu-practice"
+        data-game-key="rebulu"
+        data-game-release="0.1.0"
+        data-status="loading"
+      >
+        <header class="rebulu-header">
+          <h1>Rebulú <span>Práctica · 0.1.0</span></h1>
+          <details id="rebulu-menu">
+            <summary>Menú</summary>
+            <div class="rebulu-help">
+              <p>
+                Práctica a solas en tu navegador. Sin entrada, premios ni cambios en tus chapitas o ranking.
+              </p>
+              <p>
+                Ronda de tres minutos. Cada minuto empieza una etapa: las nuevas piezas pasan de cuatro a cinco y seis tipos. Conservas el tablero, los puntos y los poderes.
+              </p>
+              <p>
+                Forma líneas de tres piezas iguales. Cuatro en vertical crean un limpiafila; cuatro en horizontal, un limpiacolumna. Los cruces crean una explosión local y cinco en línea un limpiacolor. Toca un poder para activarlo.
+              </p>
+              <p>El reloj local continúa al abrir este menú.</p>
+              <a href="/">Volver al catálogo</a>
+            </div>
+          </details>
+        </header>
+        <div class="rebulu-hud">
+          <p>Puntos <strong id="rebulu-score">0</strong></p>
+          <p>Tiempo <strong id="rebulu-time">3:00</strong></p>
+          <p aria-live="polite" aria-atomic="true">
+            Etapa de dificultad <strong id="rebulu-phase">1 de 3</strong>
+          </p>
+        </div>
+        <p id="rebulu-status" role="status" aria-live="polite">Preparando práctica…</p>
+        <div
+          id="rebulu-board"
+          class="rebulu-board"
+          role="application"
+          tabindex="0"
+          aria-label="Tablero de Rebulú: siete columnas y nueve filas"
+          aria-describedby="rebulu-controls rebulu-cell"
+        >
+        </div>
+        <p id="rebulu-cell" aria-live="polite">Fila 1, columna 1.</p>
+        <p id="rebulu-controls">
+          Toca dos piezas vecinas o desliza para intercambiarlas. Con teclado: flechas para moverte, Enter o Espacio para elegir, Escape para cancelar.
+        </p>
+        <div class="rebulu-actions" role="group" aria-label="Acciones de práctica">
+          <button id="rebulu-start" type="button" disabled>Empezar práctica</button>
+          <button id="rebulu-restart" type="button" disabled>Volver a practicar</button>
+          <a id="rebulu-exit" href="/">Salir de práctica</a>
+        </div>
+        <p id="rebulu-end" hidden>
+          Práctica terminada. Tu puntuación permanece solo en este navegador.
+        </p>
       </section>
     </Layouts.app>
     """

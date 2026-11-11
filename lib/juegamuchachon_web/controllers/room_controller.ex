@@ -16,7 +16,7 @@ defmodule JuegamuchachonWeb.RoomController do
 
   defp perform(conn, id, action, attrs) do
     if RateLimit.allow?({:room_command, conn.assigns.current_scope.user.id}, 60) do
-      case apply(Rooms, action, [conn.assigns.current_scope, id, attrs]) do
+      case command(conn, id, action, attrs) do
         {:ok, %{participation: participation}} ->
           message =
             cond do
@@ -37,6 +37,13 @@ defmodule JuegamuchachonWeb.RoomController do
           |> put_flash(:info, message)
           |> redirect(to: if(action == :join, do: ~p"/salas/#{id}", else: ~p"/salas"))
 
+        {:error, :presentation_retired} ->
+          conn
+          |> put_status(:forbidden)
+          |> text(
+            "Culebreo no disponible. Puedes consultar tu historial o liberar una reserva anterior."
+          )
+
         {:error, :username_required} ->
           conn
           |> put_flash(:error, "Elige tu nombre de usuario para competir.")
@@ -49,6 +56,31 @@ defmodule JuegamuchachonWeb.RoomController do
       conn |> put_status(:too_many_requests) |> text("Demasiados intentos. Intenta más tarde.")
     end
   end
+
+  # Keep denied entries inside the existing budget. Reuse the bounded read's
+  # session/UUID checks and database-unavailable handling without admitting or
+  # acquiring a lease. Leave commands retain their ordinary domain path.
+  defp command(conn, id, :join, attrs) do
+    case Rooms.snapshot(get_session(conn, :user_token), id) do
+      {:ok, %{room: %{game_key: "snake-primitive"}}} ->
+        {:error, :presentation_retired}
+
+      {:error, :temporarily_unavailable} ->
+        {:error, :room_unavailable}
+
+      {:ok, _} ->
+        Rooms.join(conn.assigns.current_scope, id, attrs)
+
+      {:error, reason} when reason in [:not_found, :invalid_state] ->
+        {:error, :room_unavailable}
+
+      {:error, reason} ->
+        {:error, reason}
+    end
+  end
+
+  defp command(conn, id, action, attrs),
+    do: apply(Rooms, action, [conn.assigns.current_scope, id, attrs])
 
   defp invalid(conn), do: conn |> put_status(:unprocessable_entity) |> text("Solicitud inválida.")
 

@@ -48,55 +48,9 @@ defmodule JuegamuchachonWeb.SnakePaidVisibleSemanticsTest do
          %{conn: conn} do
       assert_paid_reboost(conn, @profile, @release, @quantum)
     end
-
-    @tag :legacy_canvas
-    test "#{profile} actual prepaid reboost qualifies paid pixels while preserving the strict net-score metric",
-         %{
-           conn: conn
-         } do
-      fixture = assert_paid_reboost(conn, @profile, @release, @quantum)
-
-      directory = Path.join(System.tmp_dir!(), "snake-paid-visible-#{Ecto.UUID.generate()}")
-      File.mkdir!(directory)
-      File.chmod!(directory, 0o700)
-      on_exit(fn -> File.rm_rf!(directory) end)
-      path = Path.join(directory, "public-states.json")
-      File.write!(path, Jason.encode!(fixture))
-      File.chmod!(path, 0o600)
-
-      {output, status} =
-        System.cmd("node", ["test/benchmark/snake_paid_runtime_canvas.mjs", path],
-          env: [{"DISPLAY", nil}, {"WAYLAND_DISPLAY", nil}]
-        )
-
-      assert status == 0, "actual-runtime Canvas bridge failed before semantic assertion"
-      proof = Jason.decode!(output)
-      assert proof["changed_halo_pixels"] >= 3
-      assert proof["strict_pending"] == 1
-      assert proof["paid_samples"] == 1
-      assert proof["paid_pending"] == 0
-      assert proof["paid_histogram"]["count"] == 1
-      assert proof["boosted_score"] == proof["baseline_score"]
-
-      if target = System.get_env("SNAKE_PAID_VISIBLE_OBSERVATION") do
-        artifact = %{
-          release: @release,
-          quantum_ms: @quantum,
-          public_states: fixture,
-          canvas: proof,
-          scope:
-            "real PostgreSQL HTTP/LiveView/Channel current runtime; accelerated game clock; normalized public-state replay into actual Chromium Canvas and additive paid observer preserving the old endpoint, not network or quality timing"
-        }
-
-        File.write!(target <> ".#{@release}.json", Jason.encode!(artifact, pretty: true))
-        File.chmod!(target <> ".#{@release}.json", 0o600)
-      end
-
-      assert proof["strict_samples"] == 0
-    end
   end
 
-  # Shared by the always-active backend cases and opt-in legacy Canvas references.
+  # Retained backend assertions use actual paid credit, movement, points and finance.
   defp assert_paid_reboost(conn, profile, release, quantum) do
     {match, players, channel} = start(conn, profile)
     assert match.contract["game_release"] == release
@@ -179,15 +133,24 @@ defmodule JuegamuchachonWeb.SnakePaidVisibleSemanticsTest do
           "recharge" => %{"operation_id" => Ecto.UUID.generate(), "amount" => "200"}
         })
 
-        assert post(conn, "/salas/#{room.id}/entrar", %{
-                 "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
-               })
-               |> redirected_to() == "/salas/#{room.id}"
+        assert {:ok, _} =
+                 Juegamuchachon.GameFixtures.reserve_saved_snake(conn, room.id, %{
+                   "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
+                 })
 
         %{user: user, conn: conn}
       end
 
-    for player <- players, do: assert({:ok, _, _} = live(player.conn, "/salas/#{room.id}"))
+    for player <- players,
+        do:
+          assert(
+            {:ok, _, _} =
+              live(
+                Juegamuchachon.GameFixtures.connect_saved_snake(player.conn, room.id),
+                "/salas/#{room.id}"
+              )
+          )
+
     match = Repo.get_by!(Rooms.Match, room_id: room.id)
     [first | _] = players
 

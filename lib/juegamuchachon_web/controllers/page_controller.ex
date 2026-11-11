@@ -11,6 +11,66 @@ defmodule JuegamuchachonWeb.PageController do
 
   def terms(conn, _params), do: render(conn, :terms)
 
+  def launch(conn, %{"slug" => "que-bolas", "mode" => "practica"}) do
+    cond do
+      not Catalog.available?(Catalog.que_bolas(), :practice) ->
+        conn |> put_status(:forbidden) |> html("No disponible para nuevos accesos.")
+
+      is_nil(conn.assigns.current_scope) ->
+        redirect(conn, to: ~p"/users/log-in")
+
+      true ->
+        redirect(conn, to: ~p"/practica/que-bolas")
+    end
+  end
+
+  def launch(conn, %{"slug" => "rebulu", "mode" => "practica"}) do
+    cond do
+      not Catalog.available?(Catalog.rebulu(), :practice) ->
+        conn |> put_status(:forbidden) |> html("No disponible para nuevos accesos.")
+
+      is_nil(conn.assigns.current_scope) ->
+        redirect(conn, to: ~p"/users/log-in")
+
+      true ->
+        redirect(conn, to: ~p"/practica/rebulu")
+    end
+  end
+
+  def launch(conn, %{"slug" => slug, "mode" => "competicion"})
+      when slug in ["rebulu", "que-bolas"] do
+    scope = conn.assigns.current_scope
+
+    cond do
+      not Catalog.available?(
+        if(slug == "que-bolas", do: Catalog.que_bolas(), else: Catalog.rebulu()),
+        :competition
+      ) ->
+        conn |> put_status(:forbidden) |> html("No disponible para nuevos accesos.")
+
+      is_nil(scope) ->
+        redirect(conn, to: ~p"/users/log-in")
+
+      not User.email_verified?(scope.user) ->
+        conn |> put_status(:forbidden) |> html("Verifica tu correo antes de competir.")
+
+      not User.eligible?(scope.user) ->
+        redirect(conn, to: ~p"/users/onboarding")
+
+      not User.username_complete?(scope.user) ->
+        redirect(conn, to: ~p"/users/username")
+
+      true ->
+        redirect(conn, to: ~p"/salas")
+    end
+  end
+
+  def launch(conn, %{"slug" => slug}) when slug in ["rebulu", "que-bolas"],
+    do:
+      conn
+      |> put_status(:forbidden)
+      |> html("No disponible. Esta modalidad sigue en preparación.")
+
   def launch(conn, %{"slug" => "ejemplo-staging", "mode" => mode})
       when mode in ["competicion", "practica"] do
     selected = if mode == "competicion", do: :competition, else: :practice
@@ -40,41 +100,8 @@ defmodule JuegamuchachonWeb.PageController do
     end
   end
 
-  def launch(conn, %{"slug" => "serpientes-preview", "mode" => "practica"}) do
-    cond do
-      not Catalog.available?(Catalog.snake_preview(), :practice) ->
-        conn |> put_status(:forbidden) |> html("Práctica no disponible para nuevos accesos.")
-
-      is_nil(conn.assigns.current_scope) ->
-        redirect(conn, to: ~p"/users/log-in")
-
-      true ->
-        redirect(conn, to: ~p"/practica/serpientes")
-    end
-  end
-
-  def launch(conn, %{"slug" => "serpientes-preview", "mode" => "competicion"}) do
-    scope = conn.assigns.current_scope
-
-    cond do
-      not Catalog.available?(Catalog.snake_preview(), :competition) ->
-        conn |> put_status(:forbidden) |> html("Vista previa no disponible.")
-
-      is_nil(scope) ->
-        redirect(conn, to: ~p"/users/log-in")
-
-      not User.email_verified?(scope.user) ->
-        conn |> put_status(:forbidden) |> html("Verifica tu correo antes de competir.")
-
-      not User.eligible?(scope.user) ->
-        redirect(conn, to: ~p"/users/onboarding")
-
-      not User.username_complete?(scope.user) ->
-        redirect(conn, to: ~p"/users/username")
-
-      true ->
-        redirect(conn, to: ~p"/salas")
-    end
+  def launch(conn, %{"slug" => "serpientes-preview"}) do
+    conn |> put_status(:forbidden) |> html("Culebreo no disponible. Este juego está en proyecto.")
   end
 
   def launch(conn, _params) do

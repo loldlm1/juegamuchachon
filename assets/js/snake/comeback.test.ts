@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {parseRunning, parseTerminal} from './protocol.ts'
-import {interpolate, draw} from './render.ts'
+import {interpolate} from './state_helpers.ts'
 
 function state() {
   return {status: 'running', elapsed_ms: 150000, duration_ms: 300000, arena_radius: 400,
@@ -32,16 +32,4 @@ test('return discontinuities do not interpolate a snake through the arena', () =
   before.players[0].deaths = 0; before.players[0].x = 390
   after.players[0].x = 0
   assert.equal(interpolate(before as any, after as any, 0.5).players[0].x, 0)
-})
-test('Canvas distinguishes protected actors and exact multi-point collision food', () => {
-  const labels: string[] = [], arcs: number[] = []
-  const context = Object.fromEntries(['clearRect', 'save', 'fillRect', 'translate', 'scale', 'beginPath',
-    'fill', 'stroke', 'moveTo', 'lineTo', 'restore', 'setLineDash'].map(name => [name, () => {}]))
-  context.arc = (_x: number, _y: number, r: number) => arcs.push(r)
-  context.fillText = (text: string) => labels.push(text)
-  const canvas = {width: 880, dataset: {}, getContext: () => context}
-  draw(canvas as any, state() as any, '1', {'1': 'Uno', '2': 'Dos'})
-  assert.ok(labels.includes('4'))
-  assert.ok(arcs.includes(17))
-  assert.deepEqual(canvas.dataset, {cameraX: '20', cameraY: '0'})
 })

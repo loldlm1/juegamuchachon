@@ -1,6 +1,6 @@
 # Choose the smallest adequate verification
 
-Use this guide with the approved specification and its existing execution record. Matt coordinates scope and final Standards/Spec review; ECC is the sole RED/GREEN/refactor provider. Preserve saved game conditions, financial authority, privacy, coverage and applicable quality evidence. See [ADR0014](../adr/0014-layered-verification-and-execution-environments.md), the [historical faster-verification decisions](../plans/fast-verification-discussion.md) and the [final owner disposition](../plans/backend-only-phaser-amendment.md#final-owner-disposition). The handwritten Canvas client, old timing/envelope qualification and comparative Q9 speedup proof are retired. Backend diagnosis and future framework/game diagnosis use separate appropriate seams; no comparative speedup experiment is required for story closure.
+Use this guide with the approved specification and its existing execution record. Matt coordinates scope and final Standards/Spec review; ECC is the sole RED/GREEN/refactor provider. Preserve saved game conditions, financial authority, privacy, coverage and applicable quality evidence. See [ADR0014](../adr/0014-layered-verification-and-execution-environments.md), the [historical faster-verification decisions](../plans/fast-verification-discussion.md) and the [final owner disposition](../plans/backend-only-phaser-amendment.md#final-owner-disposition). The active handwritten Canvas presentation, old timing/envelope qualification and comparative Q9 speedup proof are retired. Retained non-rendering Snake mechanics/worker checks are independent of public play availability. Backend diagnosis and future framework/game diagnosis use separate appropriate seams; no comparative speedup experiment is required for story closure.
 
 ## Identify the claim first
 
@@ -34,7 +34,7 @@ The paid-credit cases now run through the actual PostgreSQL/Channel runtime with
 ERL_FLAGS='+S 4:4' MIX_TEST_PARTITION=_verification_local bin/mix-local test test/juegamuchachon_web/snake_paid_visible_semantics_test.exs --seed 107107
 ```
 
-Three server cases retain saved0.2.0, saved0.5.0 and selected0.5.2 credit, movement, score, food, death and protection assertions. The original three Canvas bridges remain under `:legacy_canvas`, excluded by default. To inspect their opt-in selection without rendering, add `--only legacy_canvas --dry-run`; omit `--dry-run` only for explicitly selected legacy reference work. The default full backend suite excludes only that tag. Keep relevant pure practice/parity/protocol checks active.
+Three server cases retain saved0.2.0, saved0.5.0 and selected0.5.2 credit, movement, score, food, death and protection assertions. The three obsolete Canvas bridges and their renderer helper are retired with the active presentation; their exact evidence remains in Git history. The backend suite has no Canvas exclusion. Keep relevant pure practice/parity/protocol checks active.
 
 Pure snapshot-age replay remains available without game rendering:
 
@@ -72,14 +72,13 @@ env -u DISPLAY -u WAYLAND_DISPLAY node --test --test-concurrency=1 test/benchmar
 
 The browser cases use the real reporter with an owned HTTPS fixture: delayed accepted headers across disposal/navigation, and eight accepted responses whose bodies stay open until released. They caught two actual defects without game rendering or PostgreSQL. Keep raw cancellations and the strict same-request prior202 classification; a route name or another request's status cannot supply missing evidence. See the [navigation](../work/spec97/issue-107-incident-navigation.md) and [body-release](../work/spec97/issue-107-incident-body-release.md) counterexamples. The [30-second current-game example](../work/spec97/issue-107-short-current-browser.md) adds native admission, control, finality and finance, with its full-case failure and corrected-rerun gap retained; use it only when those broader claims are required.
 
-For explicitly selected legacy mouse-button reference work, the retained actual-module browser case precedes a full application journey:
+The removed Canvas mount/input/render tests are historical references at the immutable source listed in [game client boundaries](game-clients.md). The retained protocol, pure steering/interpolation, practice engine/worker and parity tests run without mounting Canvas:
 
 ```sh
-node --test assets/js/snake/controls.test.ts
-env -u DISPLAY -u WAYLAND_DISPLAY node --test --test-concurrency=1 test/benchmark/snake_mouse.test.mjs
+node --test assets/js/snake/*.test.ts assets/js/game_dispatch.test.mjs
 ```
 
-Keep both outside **release** and outside **acquisition** cases, held movement after reset/configuration, fresh-press recovery, remapped/disabled buttons and independent keyboard holds. The [held-out pilot](../work/spec97/issue-107-heldout-b1.md) initially missed acquisition boundaries despite passing its first cases and review. A small seam needs independent negative cases. Native-module proof covers client intent/DOM; use the existing persisted journeys for authoritative paid-credit claims. Reuse the scaffold's default browser launch. In this pilot, the installed headless browser worked while the normal executable metadata path was absent; do not force a different executable merely to obtain metadata.
+Do not run archived Canvas mouse, pixel or timing campaigns against the retired presentation. Existing persisted authority, financial and recovery journeys use explicit saved-Snake backend fixture setup; public room commands and mounts cannot create a new playable Snake session. Public retirement checks are in `test/juegamuchachon_web/culebreo_retirement_test.exs` and the short local `test/e2e/culebreo_retirement.spec.ts`.
 
 ## Record the executing environment
 

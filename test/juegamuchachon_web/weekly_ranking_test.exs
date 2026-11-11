@@ -131,7 +131,7 @@ defmodule JuegamuchachonWeb.WeeklyRankingTest do
     assert Rankings.standings(:weekly, Scope.for_user(user_fixture())).own == nil
 
     {:ok, view, html} =
-      live(log_in_user(conn, own), "/ranking?user_id=#{sink.id}&game=internal-integration")
+      live(log_in_user(conn, own), "/ranking?user_id=#{sink.id}")
 
     assert has_element?(view, "#ranking[data-game='snake-primitive'][data-period='weekly']")
     assert has_element?(view, "#ranking-counts", "13 de 17")
@@ -650,17 +650,22 @@ defmodule JuegamuchachonWeb.WeeklyRankingTest do
                })
                |> redirected_to() == "/saldo"
 
-        assert post(player, "/salas/#{room.id}/entrar", %{
-                 "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
-               })
-               |> redirected_to() == "/salas/#{room.id}"
+        assert {:ok, _} =
+                 Juegamuchachon.GameFixtures.reserve_saved_snake(player, room.id, %{
+                   "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
+                 })
 
         player
       end
 
     views =
       for player <- players do
-        {:ok, view, _} = live(player, "/salas/#{room.id}")
+        {:ok, view, _} =
+          live(
+            Juegamuchachon.GameFixtures.connect_saved_snake(player, room.id),
+            "/salas/#{room.id}"
+          )
+
         view
       end
 

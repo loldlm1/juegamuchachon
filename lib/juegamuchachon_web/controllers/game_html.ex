@@ -4,122 +4,214 @@ defmodule JuegamuchachonWeb.GameHTML do
 
   def show(assigns) do
     assigns = Map.put_new(assigns, :diagnostic, %{token: nil})
-    assigns = Map.put(assigns, :snake?, assigns.contract["game_key"] == "snake-primitive")
+    assigns = Map.put(assigns, :playable?, playable?(assigns.contract))
 
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope} immersive={@snake?}>
-      {if @snake?, do: snake(assigns), else: fixture(assigns)}
+    <Layouts.app
+      flash={@flash}
+      current_scope={@current_scope}
+      rebulu_competition={@playable? && @contract["adapter"] == "rebulu-authoritative-v1"}
+    >
+      <%= if @playable? do %>
+        <%= if @contract["adapter"] == "bolas-authoritative-v1" do %>
+          {bolas(assigns)}
+        <% else %>
+          <%= if @contract["adapter"] == "rebulu-authoritative-v1" do %>
+            {rebulu(assigns)}
+          <% else %>
+            {fixture(assigns)}
+          <% end %>
+        <% end %>
+      <% else %>
+        <section id="game-unavailable" class="space-y-4">
+          <h1 class="text-3xl font-bold">Juego no disponible</h1>
+          <p>
+            Esta presentación ya no está disponible. Puedes consultar el resultado conservado de tu partida.
+          </p>
+          <.link href={~p"/partidas/#{@match_id}/resultado"}>Consultar resultado de la partida</.link>
+          <.link href={~p"/"}>Volver al catálogo</.link>
+        </section>
+      <% end %>
     </Layouts.app>
     """
   end
 
-  defp snake(assigns) do
+  # Keep the private fixture explicit: unknown and retired adapters never use it.
+  def playable?(%{"adapter" => "finite-fixture-v1"} = contract),
+    do: Map.get(contract, "game_key", "internal-integration") == "internal-integration"
+
+  def playable?(%{"adapter" => "rebulu-authoritative-v1"} = contract),
+    do: Juegamuchachon.Games.RebuluProfile.valid_contract?(contract)
+
+  def playable?(%{"adapter" => "bolas-authoritative-v1"} = contract),
+    do: Juegamuchachon.Games.BolasProfile.valid_contract?(contract)
+
+  def playable?(_), do: false
+
+  defp rebulu(assigns) do
     ~H"""
     <section
       id="authoritative-game"
-      class="snake-game"
-      data-match-id={@match_id}
-      data-diagnostic-context={@diagnostic.token}
+      class="rebulu-practice rebulu-competition"
+      data-rebulu-authoritative
+      data-game-key="rebulu"
       data-game-adapter={@contract["adapter"]}
       data-game-release={@contract["game_release"]}
+      data-match-id={@match_id}
       data-user-id={@user_id}
-      data-player-names={Jason.encode!(@player_names)}
       data-status="connecting"
     >
-      <canvas
-        id="game-canvas"
-        width="880"
-        height="880"
-        data-viewport="immersive"
-        data-camera-mode={if @contract["camera"] == "arena-fit", do: "arena", else: "own"}
-        data-camera-span={if @contract["camera"] == "own-follow-520", do: "520", else: "880"}
-        aria-label="Arena circular con serpientes y comida; la lista muestra la masa ganada de cada jugador"
-        aria-describedby="game-instructions game-roster"
-      />
-      <header class="snake-hud">
-        <h1>Culebreo · candidata {@contract["game_release"]}</h1>
-        <p id="game-status" role="status" aria-live="polite">Conectando con la partida…</p>
-        <p id="game-time"></p>
-        <p id="snake-score">Masa ganada: 0 puntos</p>
-        <p
-          :if={
-            @contract["rules_version"] in [
-              "snake-configured-impulso-rules-v1",
-              "snake-configured-coiling-rules-v1",
-              "snake-configured-feedback-rules-v1"
-            ]
-          }
-          id="snake-impulso"
-          aria-live="off"
-        >
-          Impulso sin confirmar.
-        </p>
-        <p
-          :if={@contract["feedback_version"] == "encounter-v1"}
-          id="snake-encounter"
-          aria-live="polite"
-        >
-        </p>
-      </header>
-      <output
-        id="snake-performance"
-        class={[
-          "snake-performance",
-          @contract["feedback_version"] == "encounter-v1" && "snake-performance-precise"
-        ]}
-        aria-label={
-          if @contract["feedback_version"] == "encounter-v1",
-            do: "Dibujos enviados por segundo y tiempo de ida y vuelta al servidor",
-            else: "Rendimiento del juego"
-        }
-        aria-live="off"
-      >{if @contract["feedback_version"] == "encounter-v1",
-        do: "— dibujos/s · RTT — ms",
-        else: "— FPS · — ms"}</output>
-      <details id="snake-game-menu" class="snake-game-menu">
-        <summary class="btn btn-sm">Menú</summary>
-        <div class="snake-game-panel">
-          <p>Chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.</p>
-          <p>
-            Desconectarte no pausa la partida ni devuelve la entrada. Vuelve para continuar. No hay reemplazos ni bots en competición.
-          </p>
-          <GameComponents.instructions contract={@contract} roster_count={map_size(@player_names)} />
-          <p id="game-state" aria-live="off"></p>
-          <p id="snake-controls-help">
-            Apunta con el ratón o usa las flechas. Configura tus controles en el lobby.
-          </p>
-          <p id="snake-controls-feedback">Impulso suelto. Conservas la última dirección.</p>
-          <div class="flex flex-wrap gap-2" role="group" aria-label="Dirección de la serpiente">
-            <button id="snake-north" data-snake-angle={-:math.pi() / 2} class="btn min-h-12" disabled>Arriba</button>
-            <button id="snake-west" data-snake-angle={:math.pi()} class="btn min-h-12" disabled>Izquierda</button>
-            <button id="snake-south" data-snake-angle={:math.pi() / 2} class="btn min-h-12" disabled>Abajo</button>
-            <button id="snake-east" data-snake-angle="0" class="btn min-h-12" disabled>Derecha</button>
+      <header class="rebulu-header">
+        <h1>Rebulú <span>Partida · {@contract["game_release"]}</span></h1>
+        <details>
+          <summary>Menú</summary><div class="rebulu-help">
+            <GameComponents.instructions contract={@contract} roster_count={map_size(@player_names)} />
+            <p>
+              Desconectarte no pausa el reloj ni devuelve la Entrada. Vuelve a esta Partida para continuar.
+            </p>
           </div>
-          <ul id="game-roster" aria-label="Jugadores">
-            <li :for={{_id, name} <- Enum.sort(@player_names)}>{name}</li>
-          </ul>
-          <.link id="view-match-result" href={~p"/partidas/#{@match_id}/resultado"}>Ver Premio, Entrada y beneficio neto</.link>
-          <.link href={~p"/salas"}>Volver a las salas</.link>
+        </details>
+      </header>
+      <div class="rebulu-play-column">
+        <div class="rebulu-hud">
+          <p>Puntos <strong id="rebulu-score">—</strong></p>
+          <p>Tiempo <strong id="rebulu-time">—</strong></p><p>
+            Etapa <strong id="rebulu-phase">—</strong>
+          </p>
         </div>
-      </details>
-      <div class="snake-touch-controls" role="group" aria-label="Controles táctiles">
-        <button
-          id="snake-joystick"
-          type="button"
-          class="snake-joystick btn touch-none"
-          aria-label="Palanca de dirección: arrastra hacia donde quieres ir; también puedes usar las flechas"
-          aria-describedby="snake-controls-help"
-          disabled
-        ><span aria-hidden="true">↑<br />← Dirigir →<br />↓</span></button>
-        <button
-          :if={@contract["boost_quantum_ms"]}
-          id="snake-boost"
-          type="button"
-          class="snake-touch-boost btn touch-none"
-          aria-pressed="false"
-          disabled
-        >Mantener impulso</button>
+        <p id="rebulu-status" role="status" aria-live="polite">Conectando con tu tablero…</p>
+        <div id="rebulu-own-summary" class="rebulu-own-summary" hidden>
+          <p>Si terminara ahora</p>
+          <p id="rebulu-own-position"></p>
+          <p id="rebulu-own-net"></p>
+        </div>
+        <a id="rebulu-see-standings" class="rebulu-section-link" href="#rebulu-standings-heading">Ver clasificación</a>
+        <div
+          id="rebulu-board"
+          class="rebulu-board"
+          tabindex="0"
+          role="application"
+          aria-label="Tu tablero privado de Rebulú: siete columnas y nueve filas"
+          aria-describedby="rebulu-controls rebulu-cell"
+        >
+        </div>
+        <p id="rebulu-cell" aria-live="polite">Fila 1, columna 1.</p>
+        <p id="rebulu-controls">
+          Toca dos piezas vecinas o desliza para intercambiarlas. Flechas para moverte, Enter o Espacio para elegir y Escape para cancelar. Toca un poder para activarlo.
+        </p>
+        <p>El servidor valida cada jugada y conserva el reloj común. Los puntos no son chapitas.</p>
+        <div class="rebulu-actions">
+          <.link id="view-match-result" href={~p"/partidas/#{@match_id}/resultado"}>Ver puntos, Premio y Neto</.link>
+          <.link href={~p"/salas/#{@room_id}"}>Salir a mi sala</.link>
+        </div>
       </div>
+      {standings(assigns)}
+    </section>
+    """
+  end
+
+  defp standings(assigns) do
+    assigns = Map.put_new(assigns, :board_target, "#rebulu-board")
+
+    ~H"""
+    <section class="rebulu-standings" aria-labelledby="rebulu-standings-heading">
+      <h2 id="rebulu-standings-heading" tabindex="-1">Clasificación de esta partida</h2>
+      <p id="rebulu-standings-count"></p>
+      <p>Si la partida terminara ahora. Puede cambiar hasta el final.</p>
+      <p id="rebulu-standings-status" role="status" aria-live="polite">
+        Conectando con la clasificación…
+      </p>
+      <p id="rebulu-standings-confirmed" class="rebulu-standings-note"></p>
+      <table id="rebulu-standings-table" role="table" hidden>
+        <caption>Puntos y puestos por puntuación · Importes en chapitas de prueba.</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th id="rebulu-heading-rank" scope="col" role="columnheader">Puesto</th>
+            <th id="rebulu-heading-player" scope="col" role="columnheader">Jugador</th>
+            <th id="rebulu-heading-score" scope="col" role="columnheader">Puntos</th>
+            <th id="rebulu-heading-prize" scope="col" role="columnheader">Premio provisional</th>
+            <th id="rebulu-heading-net" scope="col" role="columnheader">Neto provisional</th>
+          </tr>
+        </thead>
+        <tbody id="rebulu-standings-body" role="rowgroup"></tbody>
+      </table>
+      <p id="rebulu-standings-entry"></p>
+      <p class="rebulu-standings-note">
+        Neto provisional = Premio provisional − Entrada. No es saldo acreditado ni ganancia acumulada.
+      </p>
+      <a id="rebulu-return-board" class="rebulu-section-link" href={@board_target}>Volver a mi tablero</a>
+    </section>
+    """
+  end
+
+  defp bolas(assigns) do
+    assigns = Map.put(assigns, :board_target, "#bolas-board")
+
+    ~H"""
+    <section
+      id="authoritative-game"
+      class="bolas-practice bolas-competition"
+      data-bolas-authoritative
+      data-game-key="que-bolas"
+      data-game-adapter={@contract["adapter"]}
+      data-game-release={@contract["game_release"]}
+      data-match-id={@match_id}
+      data-user-id={@user_id}
+      data-status="connecting"
+    >
+      <header class="bolas-header">
+        <h1>¡Qué Bolas! <span>Partida · {@contract["game_release"]}</span></h1>
+        <details id="bolas-menu">
+          <summary>Menú</summary><div class="bolas-help">
+            <GameComponents.instructions contract={@contract} roster_count={map_size(@player_names)} />
+            <p>El menú y la desconexión no pausan el reloj ni devuelven la Entrada.</p>
+            <button id="bolas-resume" type="button">Volver al juego</button>
+          </div>
+        </details>
+      </header>
+      <div class="bolas-hud">
+        <p>Puntos <strong id="bolas-score">—</strong></p><p>
+          Tiempo <strong id="bolas-time">—</strong>
+        </p>
+      </div>
+      <p id="bolas-phase">Etapa sin confirmar</p><p id="bolas-pressure"></p>
+      <p id="bolas-status" role="status" aria-live="polite">Conectando con tu tablero…</p>
+      <p id="bolas-freeze" aria-live="polite"></p>
+      <div id="rebulu-own-summary" class="rebulu-own-summary" hidden>
+        <p>Si terminara ahora</p><p id="rebulu-own-position"></p><p id="rebulu-own-net"></p>
+      </div>
+      <a id="rebulu-see-standings" class="rebulu-section-link" href="#rebulu-standings-heading">Ver clasificación</a>
+      <div
+        id="bolas-board"
+        class="bolas-board"
+        tabindex="0"
+        role="application"
+        aria-label="Tu campo privado de ¡Qué Bolas!: apunta y dispara"
+        aria-describedby="bolas-controls bolas-danger bolas-preview"
+      >
+      </div>
+      <p id="bolas-danger">
+        Línea de peligro: la línea coral sobre el cañón marca el límite del tablero.
+      </p>
+      <p id="bolas-preview">Actual y dos bolas siguientes, sin confirmar.</p>
+      <div class="bolas-aim-controls" role="group" aria-label="Puntería y disparo">
+        <button id="bolas-left" type="button" disabled aria-label="Apuntar a la izquierda">← Izquierda</button>
+        <button id="bolas-fire" type="button" disabled>Disparar</button>
+        <button id="bolas-right" type="button" disabled aria-label="Apuntar a la derecha">Derecha →</button>
+      </div>
+      <p id="bolas-controls">
+        Mueve el puntero para apuntar y toca el campo para disparar. Con teclado: enfoca el campo, usa Izquierda o Derecha y Enter o Espacio. Un gesto de desplazamiento cancela el disparo.
+      </p>
+      <p class="bolas-legend">
+        Poderes: explosión con mecha, Bomba · flecha doble horizontal, Limpiafila · copo de nieve, Congelación.
+      </p>
+      <p>El servidor conserva el reloj, los puntos y los disparos. Los puntos no son chapitas.</p>
+      <div class="bolas-actions" role="group" aria-label="Acciones de partida">
+        <.link id="view-match-result" href={~p"/partidas/#{@match_id}/resultado"}>Ver puntos, Premio y Neto</.link>
+        <.link id="bolas-exit" href={~p"/salas/#{@room_id}"}>Salir a mi sala</.link>
+      </div>
+      {standings(assigns)}
+      <a class="bolas-notice" href="/licenses/que-bolas.txt">Código y licencias</a>
     </section>
     """
   end
@@ -130,6 +222,7 @@ defmodule JuegamuchachonWeb.GameHTML do
       id="authoritative-game"
       data-match-id={@match_id}
       data-diagnostic-context={@diagnostic.token}
+      data-game-key="internal-integration"
       data-game-adapter={@contract["adapter"]}
       data-game-release={@contract["game_release"]}
       data-user-id={@user_id}

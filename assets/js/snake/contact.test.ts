@@ -1,7 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {parseRunning, parseTerminal} from './protocol.ts'
-import {interpolate, draw} from './render.ts'
 
 function state() {
   return {status: 'running', elapsed_ms: 150000, duration_ms: 300000, arena_radius: 400,

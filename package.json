@@ -17,5 +17,8 @@
   "engines": {
     "node": ">=22 <27"
   },
-  "packageManager": "npm@11.13.0"
+  "packageManager": "npm@11.13.0",
+  "dependencies": {
+    "pixi.js": "8.14.1"
+  }
 }

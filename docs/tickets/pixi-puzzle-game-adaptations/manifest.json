@@ -1,0 +1,929 @@
+{
+  "repository": "loldlm1/juegamuchachon",
+  "parent_issue": 117,
+  "phase": "Owner manual QA accepted; squash merge authorized; canonical final delivery/closure evidence is GitHubPR129",
+  "publication_authorized": true,
+  "execution_selected": true,
+  "source_specification": "../../specs/pixi-puzzle-game-adaptations.md",
+  "source_sha256": "b670ae7426f4aa133bcfd3817c3c966c6f9dfe82c518d4a1008dbd6cf518253b",
+  "source_user_story_count": 140,
+  "parent_snapshot": {
+    "title": "Build core Rebul\u00fa and \u00a1Qu\u00e9 Bolas! PixiJS adaptations",
+    "state": "OPEN",
+    "labels": [
+      "ready-for-agent"
+    ],
+    "body_sha256": "b670ae7426f4aa133bcfd3817c3c966c6f9dfe82c518d4a1008dbd6cf518253b",
+    "comments": [],
+    "native_subissue_numbers": []
+  },
+  "tickets": [
+    {
+      "key": "T01",
+      "title": "Play Rebul\u00fa solo Pr\u00e1ctica",
+      "source_file": "01-rebulu-solo-practice.md",
+      "blocked_by": [],
+      "source_user_stories": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        132,
+        133,
+        134,
+        135
+      ],
+      "planned_label": "ready-for-agent",
+      "source_sha256": "a1b09b550d736dd51a15763d3722e5c8d1580405a5713af596a18e515a0ce93d",
+      "approved_source_sha256": "a1b09b550d736dd51a15763d3722e5c8d1580405a5713af596a18e515a0ce93d",
+      "published_body_file": "published-bodies/01-rebulu-solo-practice.md",
+      "planned_published_body_sha256": "a1b09b550d736dd51a15763d3722e5c8d1580405a5713af596a18e515a0ce93d",
+      "creation_attempted": true,
+      "published_blocker_numbers": [],
+      "creation_exit_code": 0,
+      "issue_number": 118,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/118",
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_body_sha256": "a1b09b550d736dd51a15763d3722e5c8d1580405a5713af596a18e515a0ce93d",
+      "verified_blocker_numbers": [],
+      "published_blocking_numbers": [
+        120
+      ]
+    },
+    {
+      "key": "T02",
+      "title": "Retire Culebreo presentation and preserve history",
+      "source_file": "02-retire-culebreo-presentation.md",
+      "blocked_by": [],
+      "source_user_stories": [
+        129,
+        130,
+        131
+      ],
+      "planned_label": "ready-for-agent",
+      "source_sha256": "5ac0da6454a94cdad070eafd200370a54e35be42a87f5dbd69e1bc871febef85",
+      "approved_source_sha256": "5ac0da6454a94cdad070eafd200370a54e35be42a87f5dbd69e1bc871febef85",
+      "published_body_file": "published-bodies/02-retire-culebreo-presentation.md",
+      "planned_published_body_sha256": "5ac0da6454a94cdad070eafd200370a54e35be42a87f5dbd69e1bc871febef85",
+      "creation_attempted": true,
+      "published_blocker_numbers": [],
+      "creation_exit_code": 0,
+      "issue_number": 119,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/119",
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_body_sha256": "5ac0da6454a94cdad070eafd200370a54e35be42a87f5dbd69e1bc871febef85",
+      "verified_blocker_numbers": [],
+      "published_blocking_numbers": [
+        128
+      ]
+    },
+    {
+      "key": "T03",
+      "title": "Complete Rebul\u00fa timed practice rules",
+      "source_file": "03-rebulu-timed-practice.md",
+      "blocked_by": [
+        "T01"
+      ],
+      "source_user_stories": [
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "planned_label": "ready-for-agent",
+      "source_sha256": "afadd0fb31a45b5edc7b8bbf01243cba9855140f8debd612de1a53bfabd3bedc",
+      "approved_source_sha256": "afadd0fb31a45b5edc7b8bbf01243cba9855140f8debd612de1a53bfabd3bedc",
+      "published_body_file": "published-bodies/03-rebulu-timed-practice.md",
+      "planned_published_body_sha256": "65856c8d6ac3ce7b3c7328a5e860e73c5b53e434f0df5eedf8a9372f4437ba1c",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        118
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 120,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/120",
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_body_sha256": "65856c8d6ac3ce7b3c7328a5e860e73c5b53e434f0df5eedf8a9372f4437ba1c",
+      "verified_blocker_numbers": [
+        118
+      ],
+      "published_blocking_numbers": [
+        121
+      ]
+    },
+    {
+      "key": "T04",
+      "title": "Play and settle an authoritative Rebul\u00fa match",
+      "source_file": "04-rebulu-authoritative-match.md",
+      "blocked_by": [
+        "T03"
+      ],
+      "source_user_stories": [
+        10,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        102,
+        103,
+        104,
+        105,
+        107,
+        108,
+        110,
+        111
+      ],
+      "planned_label": "ready-for-agent",
+      "source_sha256": "3ae1e60eafd00086b5033e554b727b03ecd31607d85653fb45a30aec1ec3ff46",
+      "approved_source_sha256": "3ae1e60eafd00086b5033e554b727b03ecd31607d85653fb45a30aec1ec3ff46",
+      "published_body_file": "published-bodies/04-rebulu-authoritative-match.md",
+      "planned_published_body_sha256": "dba2480051f08755bfaf3e6374836fc025cbc7c1b8bdc8311ab518e6cf6006c8",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        120
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 121,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/121",
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_body_sha256": "dba2480051f08755bfaf3e6374836fc025cbc7c1b8bdc8311ab518e6cf6006c8",
+      "verified_blocker_numbers": [
+        120
+      ],
+      "published_blocking_numbers": [
+        122
+      ]
+    },
+    {
+      "key": "T05",
+      "title": "Operate Rebul\u00fa rooms for two to six players",
+      "source_file": "05-rebulu-room-operations.md",
+      "blocked_by": [
+        "T04"
+      ],
+      "source_user_stories": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "planned_label": "ready-for-agent",
+      "source_sha256": "df2c9db023db3daed33719792bbbff1f946be77d527c659f0efe9f6135acaa1e",
+      "approved_source_sha256": "df2c9db023db3daed33719792bbbff1f946be77d527c659f0efe9f6135acaa1e",
+      "published_body_file": "published-bodies/05-rebulu-room-operations.md",
+      "planned_published_body_sha256": "69b83b49c4357751a346753f0481bb04d2534fffa6cbd5b3b5b2a46f5289da37",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        121
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 122,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/122",
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_body_sha256": "69b83b49c4357751a346753f0481bb04d2534fffa6cbd5b3b5b2a46f5289da37",
+      "verified_blocker_numbers": [
+        121
+      ],
+      "published_blocking_numbers": [
+        123
+      ]
+    },
+    {
+      "key": "T06",
+      "title": "Follow Rebul\u00fa live position and Neto provisional",
+      "source_file": "06-rebulu-live-standings.md",
+      "blocked_by": [
+        "T05"
+      ],
+      "source_user_stories": [
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        106,
+        109
+      ],
+      "planned_label": "ready-for-agent",
+      "source_sha256": "b2e9bcd253c095ae0c47ac31669a23d7bc3bebf6eeab9c532a26c9648a6a8739",
+      "approved_source_sha256": "b2e9bcd253c095ae0c47ac31669a23d7bc3bebf6eeab9c532a26c9648a6a8739",
+      "published_body_file": "published-bodies/06-rebulu-live-standings.md",
+      "planned_published_body_sha256": "25844a40f25dacb9c5160d40b456104b62e3f588e7a73369e191f89c87d2aa79",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        122
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 123,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/123",
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_body_sha256": "25844a40f25dacb9c5160d40b456104b62e3f588e7a73369e191f89c87d2aa79",
+      "verified_blocker_numbers": [
+        122
+      ],
+      "published_blocking_numbers": [
+        124
+      ]
+    },
+    {
+      "key": "T07",
+      "title": "Recover Rebul\u00fa play and inspect settled rankings",
+      "source_file": "07-rebulu-recovery-rankings.md",
+      "blocked_by": [
+        "T06"
+      ],
+      "source_user_stories": [
+        101,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "planned_label": "ready-for-agent",
+      "source_sha256": "b274689607137c7fda0ca74dec22787582348b28292828113ac023855f65068d",
+      "approved_source_sha256": "b274689607137c7fda0ca74dec22787582348b28292828113ac023855f65068d",
+      "published_body_file": "published-bodies/07-rebulu-recovery-rankings.md",
+      "planned_published_body_sha256": "a2956fec2b2b9cd637824a2b2b702e925ea53b1ad69812b6892cd98da830401a",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        123
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 124,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/124",
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_body_sha256": "a2956fec2b2b9cd637824a2b2b702e925ea53b1ad69812b6892cd98da830401a",
+      "verified_blocker_numbers": [
+        123
+      ],
+      "published_blocking_numbers": [
+        125
+      ]
+    },
+    {
+      "key": "T08",
+      "title": "Play \u00a1Qu\u00e9 Bolas! solo Pr\u00e1ctica",
+      "source_file": "08-que-bolas-solo-practice.md",
+      "blocked_by": [
+        "T07"
+      ],
+      "source_user_stories": [
+        2,
+        75,
+        76,
+        82,
+        86
+      ],
+      "planned_label": "ready-for-agent",
+      "source_sha256": "2e0551237afa390d2b251cdcbbc912ebd539e18b03da3d49dbde280ca1737156",
+      "approved_source_sha256": "2e0551237afa390d2b251cdcbbc912ebd539e18b03da3d49dbde280ca1737156",
+      "published_body_file": "published-bodies/08-que-bolas-solo-practice.md",
+      "planned_published_body_sha256": "dec676c1521a80295e203ddf551a93d04701e9715ba3a57bd79cd940febf2907",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        124
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 125,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/125",
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_body_sha256": "dec676c1521a80295e203ddf551a93d04701e9715ba3a57bd79cd940febf2907",
+      "verified_blocker_numbers": [
+        124
+      ],
+      "published_blocking_numbers": [
+        126
+      ]
+    },
+    {
+      "key": "T09",
+      "title": "Complete \u00a1Qu\u00e9 Bolas! finite practice rules",
+      "source_file": "09-que-bolas-timed-practice.md",
+      "blocked_by": [
+        "T08"
+      ],
+      "source_user_stories": [
+        77,
+        78,
+        79,
+        80,
+        81,
+        83,
+        84,
+        87,
+        88,
+        121
+      ],
+      "planned_label": "ready-for-agent",
+      "source_sha256": "9958ec9e42909f2016dfc26fb9177fd1fb36d1e153f98e790b390591d42fc4c2",
+      "approved_source_sha256": "9958ec9e42909f2016dfc26fb9177fd1fb36d1e153f98e790b390591d42fc4c2",
+      "published_body_file": "published-bodies/09-que-bolas-timed-practice.md",
+      "planned_published_body_sha256": "878cad702c26237cc3563495da07e4557a058036648eda9378c42dd5a182e780",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        125
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 126,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/126",
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_body_sha256": "878cad702c26237cc3563495da07e4557a058036648eda9378c42dd5a182e780",
+      "verified_blocker_numbers": [
+        125
+      ],
+      "published_blocking_numbers": [
+        127
+      ]
+    },
+    {
+      "key": "T10",
+      "title": "Play and settle an authoritative \u00a1Qu\u00e9 Bolas! match",
+      "source_file": "10-que-bolas-authoritative-match.md",
+      "blocked_by": [
+        "T09"
+      ],
+      "source_user_stories": [
+        85,
+        89,
+        91
+      ],
+      "planned_label": "ready-for-agent",
+      "source_sha256": "1cbe65850e9ebfdbb14d52c8171470f05f7cae2213e65d7529268831041cae28",
+      "approved_source_sha256": "1cbe65850e9ebfdbb14d52c8171470f05f7cae2213e65d7529268831041cae28",
+      "published_body_file": "published-bodies/10-que-bolas-authoritative-match.md",
+      "planned_published_body_sha256": "5044bf1b1b412289036f56382e97ed658412c8cbd6920090a45e50e82db99489",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        126
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 127,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/127",
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_body_sha256": "5044bf1b1b412289036f56382e97ed658412c8cbd6920090a45e50e82db99489",
+      "verified_blocker_numbers": [
+        126
+      ],
+      "published_blocking_numbers": [
+        128
+      ]
+    },
+    {
+      "key": "T11",
+      "title": "Complete both game journeys and the local handoff",
+      "source_file": "11-combined-games-and-handoff.md",
+      "blocked_by": [
+        "T10",
+        "T02"
+      ],
+      "source_user_stories": [
+        11,
+        90,
+        136,
+        137,
+        138,
+        139,
+        140
+      ],
+      "planned_label": "ready-for-agent",
+      "source_sha256": "ac2e2bbee3a3751016dcf446feb7a700f6e71ab7dc18c5e3807614541266383c",
+      "approved_source_sha256": "ac2e2bbee3a3751016dcf446feb7a700f6e71ab7dc18c5e3807614541266383c",
+      "published_body_file": "published-bodies/11-combined-games-and-handoff.md",
+      "planned_published_body_sha256": "6cc4d5b29d774f5b4e53ab7c325b175925d5e20ec1aa53f2c6e1c4eb817f1848",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        127,
+        119
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 128,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/128",
+      "native_parent_verified": true,
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_body_sha256": "6cc4d5b29d774f5b4e53ab7c325b175925d5e20ec1aa53f2c6e1c4eb817f1848",
+      "verified_blocker_numbers": [
+        119,
+        127
+      ],
+      "published_blocking_numbers": []
+    }
+  ],
+  "direct_blocking_edge_count": 10,
+  "initial_frontier": [
+    "T01",
+    "T02"
+  ],
+  "crosscutting_scope": "All applicable shared requirements remain mandatory for both games and every affected mode. Primary story ownership does not defer the same requirement in the second game or move safety checks to the final handoff.",
+  "approval": {
+    "owner_response": "Looks great, go ahead!",
+    "source": "Current conversation approving the concrete eleven-ticket granularity and ten blocking edges",
+    "scope": "Publish these eleven native sub-issues of #117 with ready-for-agent and their ten native blocking edges. Preserve parent content/state/comments; no implementation, commits, PRs or deployment."
+  },
+  "draft_verification": {
+    "ticket_count": 11,
+    "acceptance_criterion_count": 102,
+    "story_count": 140,
+    "single_primary_owner_per_story": true,
+    "direct_blocking_edge_count": 10,
+    "acyclic": true,
+    "initial_frontier": [
+      "T01",
+      "T02"
+    ],
+    "template_body_hash_and_path_checks": "passed",
+    "independent_graph_review": "passed; ten genuine direct edges and initial frontier T01/T02",
+    "publication_performed": true,
+    "application_implementation_or_tests_performed": false,
+    "independent_ticket_body_and_story_review": "passed after revocation/practice-restart/ranking-exclusion wording corrections; no material remaining issue",
+    "local_links_and_formatting": "passed; 50 local links/anchors"
+  },
+  "publication_verification": "publication-verification.json",
+  "initial_frontier_issue_numbers": [
+    118,
+    119
+  ],
+  "independent_verification": "passed; separate read-only live audit found no issues in bodies, labels, exact child set, native parent/forward/reverse edges, approved hashes or preserved parent",
+  "execution_record": "../../work/spec-117.md",
+  "integration_branch": "spec/117-pixi-puzzle-adaptations",
+  "review_baseline": "fd99041df35790d87107f0240b1e9cd1f1a6a899",
+  "execution_authorization": "Owner explicitly invoked mattpocock-skills:implement-spec; installed hybrid routine scoped Git/issue/draft-PR authorization applies, excluding final target merge/release/deployment.",
+  "execution_progress": {
+    "118": {
+      "state": "integrated-local-scope-accepted",
+      "worker_commit": "3b5672f2ba56d2a42c2567edb41d6d2b253f1b1a",
+      "merge_commit": "12a03ae645e6d101c07c5c1f7cd9fd5127b79764",
+      "receipt": "../../work/spec117/issue-118.md",
+      "remaining": "original GitHub issue stays open until complete PR event; later full-scope review/owner acceptance are separate",
+      "director_output_review": "../../work/spec117/director-output-review.md"
+    },
+    "119": {
+      "state": "integrated-local-scope-accepted",
+      "worker_commit": "6b2ebf889c49746b9f08bc5541645f8aeda68258",
+      "merge_commit": "576a970ed27e5d91f5189f168f6c22d6df67e95b",
+      "format_correction_commit": "99c433535abcaa36025c0e39a9388a9bbb3c1d8d",
+      "receipt": "../../work/spec117/issue-119.md",
+      "remaining": "original GitHub issue stays open until complete PR event; later full-scope review/owner acceptance are separate"
+    },
+    "next_dependency_unlocked": true,
+    "coverage_worker": "worker/spec117-coverage",
+    "initial_coverage": {
+      "worker_commit": "39544960fd4c7810a50f0fbc9bc1d4f98f1c9fe7",
+      "merge_commit": "7ddc3651244475acdbd931f9c076c2d207b1e27a",
+      "receipt": "../../work/spec117/initial-coverage.md",
+      "scope": "affected source-line80% and local ticket functional acceptance; no full-app/native-capacity/deployment claim"
+    },
+    "120": {
+      "state": "integrated-local-scope-accepted",
+      "worker_commit": "1db194aceff6de8f4db6bc9d68cbeef2060db96f",
+      "merge_commit": "0c1aeb244e7d1fbcba9fb208ea22661f8d60caf2",
+      "receipt": "../../work/spec117/issue-120.md"
+    },
+    "121": {
+      "state": "integrated-local-scope-accepted",
+      "accepted_prerequisite": 120,
+      "branch": "worker/spec117-issue121",
+      "component_branch": "worker/spec117-issue121-payout",
+      "started_from": "fb9202f",
+      "reasoning": "current model; main max, pure payout extraction xhigh",
+      "payout_component": {
+        "state": "independently-integrated-component",
+        "worker_commit": "c959425145b9b075104c3c765fdebb459276e601",
+        "merge_commit": "cedc32069e48e9783d24f8e12ee62c5328fd78bb",
+        "receipt": "../../work/spec117/issue-121-payout.md",
+        "validation": "fresh postmerge helper+legacy14/14; compile warnings-as-errors/scoped format/immutable-baseline diff PASS; helper100%, legacy profile96% source lines",
+        "scope_limit": "component only; whole T04 and T05 dependency gate remain pending"
+      },
+      "reported_validation": {
+        "worker": "PostgreSQL208/208 plus31/31 source-bound follow-up; Node64/64 and actual ESM6/6;19 executable affected BEAM modules>=80%",
+        "fresh_postmerge": "PostgreSQL58/58; client/dispatch12/12; actual ESM6/6; all15 compile/assets/strict/format/parse/diff checks PASS",
+        "limits": "PageHTML generated raw0/1 N/A with compiler/HTTP proof; app90.62 manual source-line proof/functions+branchesN/A; invalid/stale native rows excluded; native1/1 retained with firsttimeout/oldlabel qualified; no sustained capacity/deployment/owner acceptance",
+        "remaining": "Original issue staysOPEN until completePR event; later whole-scope Standards/Spec review and owner acceptance remain separate"
+      },
+      "independent_reviews": [
+        "../../work/spec117/issue-121-rules-review.md",
+        "../../work/spec117/issue-121-client-review.md",
+        "../../work/spec117/issue-121-server-review.md",
+        "../../work/spec117/issue-121-source-coverage-review.md",
+        "../../work/spec117/issue-121-followup-review.md"
+      ],
+      "continuation_packet": "/home/loldlm/.local/state/juegamuchachon/spec117/issue121/continuation.md",
+      "worker_commit": "0b3805c520b304508631804cbf01becb6bf4c5e4",
+      "merge_commit": "c099b5b8f6246514fdb3f99f3ac777bcecbdcab6",
+      "receipt": "../../work/spec117/issue-121.md",
+      "integration_review": "../../work/spec117/issue-121-integration-review.md",
+      "resumed_workers": [
+        "spec117_issue121_resume",
+        "spec117_issue121_finish"
+      ]
+    },
+    "122": {
+      "state": "integrated-local-scope-accepted",
+      "accepted_prerequisite": 121,
+      "branch": "worker/spec117-issue122",
+      "started_from": "db7c9fb5de757099170d35aa53e61210c103cea7",
+      "reasoning": "current model; xhigh",
+      "receipt": "../../work/spec117/issue-122.md",
+      "early_review": "../../work/spec117/issue-122-early-review.md",
+      "scope_clarification": "Allocation coherence uses actual registered public games only (Rebul\u00fa now); no future Bolas ledger/config/offer. T10/T11 must extend and verify3+2>=5 when actual Bolas registers. Actual all-game occupancy remains counted.",
+      "worker_commit": "3cfde31f241f0de86cb7a86a78b108b63b4b64c3",
+      "merge_commit": "99b111ccd21c917787450414319bd7d75ed4bcff",
+      "integration_review": "../../work/spec117/issue-122-integration-review.md",
+      "review_commit": "0a78bd5ac73b8973c1ce22c76e6a02457370a3dd",
+      "reported_validation": {
+        "fresh_postmerge": "35/35 actual room/race/Runtime plus3/3 selected admin-access; test/dev compile,20-source format,diff,372-file source equality PASS",
+        "coverage": "All eight current affected executable modules>=80%; source-qualified175/84/5/15 evidence and exact Runtime47/58 same-source-line union independently verified",
+        "limits": "Prior native lobby1/1 inherited; screenshot predates final copy-only tie paragraph; no whole-app/native-capacity/deployment/owner acceptance; original issue staysOPEN until expected completePR event"
+      }
+    },
+    "frontier_issue_numbers": [
+      130
+    ],
+    "123": {
+      "state": "integrated-local-scope-accepted",
+      "blocked_by": 122,
+      "upfront_direction": "../../work/spec117/standings-direction.md",
+      "direction_only": false,
+      "director_runtime": "actual project juegamuchachon-art-director role; current model preserved; xhigh",
+      "image_generation_budget": 0,
+      "accepted_prerequisite": 122,
+      "backend_map": "../../work/spec117/standings-backend-map.md",
+      "branch": "worker/spec117-issue123",
+      "started_from": "54864704d56fcfd1b4e1ca1cc4b0c6494bb3a265",
+      "receipt": "../../work/spec117/issue-123.md",
+      "worker_runtime": "fresh current-model worker spec117_issue123; actual dispatch after T05 acceptance",
+      "worker_commit": "95b77612d5f765d80f17a949df38a143a984bbc4",
+      "integration_review": "../../work/spec117/issue-123-revocation-integration-review.md",
+      "review_commit": "97f79bb241e3115fbe2464d2bf6d1cdb6ab02fb2",
+      "fix_branch": "worker/spec117-issue123-revocation",
+      "finding": "P2 AC6: real session disconnect bypasses Channel access-denied; revoked handshake fails before join, leaving stale table/summary retained. No new unauthorized server disclosure.",
+      "reported_validation": {
+        "fresh_postmerge": "20/20 backend;19/19 Node;test/dev compile,12-source format,diff,180-file source equality PASS",
+        "coverage": "All10 current affected executable modules>=80%; fresh controller96%,Router80%,competitive90.43%,standings100%, six inherited BEAM hashes unchanged; no failed/stale/cross-layer union",
+        "native": "Original6participant/oneaction/124prize+24net native1/1 plus corrected actuallogout/refused-handshake native1/1; director focused visualPASS; source/artifact qualifications and earlier120s partial remount retained",
+        "limits": "No perpetual watcher after intentional terminal disconnect; fresh/queued disclosures reauthorize and learned denial clears; no T07actualreturn/ranking/nativecapacity/deployment/owner acceptance"
+      },
+      "fix_started_from": "f2241c9c8c9b03bcadbcbe79a9be52172f718352",
+      "fix_runtime": "fresh current-model worker spec117_issue123_revocation; dispatched after independent P2 review",
+      "original_worker_commit": "48cc103b2dfd6d13a5433c137cc57859be9018e2",
+      "merge_commit": "c5d711d7cb2aefa9c853c75a1212edee255af515",
+      "initial_integration_review": "../../work/spec117/issue-123-integration-review.md",
+      "fix_receipt": "../../work/spec117/issue-123-revocation.md",
+      "finding_state": "resolved and independently verified"
+    },
+    "125": {
+      "state": "integrated-local-scope-accepted",
+      "blocked_by": 124,
+      "upfront_direction": "../../work/spec117/bolas-direction.md",
+      "director_launch": "../../work/spec117/bolas-director-launch.json",
+      "direction_only": false,
+      "image_generation_budget": 0,
+      "accepted_prerequisite": 124,
+      "branch": "worker/spec117-issue125",
+      "started_from": "eb65d6790a0f2bb0a7e6288021df6059e9860f10",
+      "receipt": "../../work/spec117/issue-125.md",
+      "worker_runtime": "fresh current-model worker spec117_issue125; dispatched after T07 acceptance",
+      "worker_commit": "70d0a35381c9776c14e2a776d4eca749fb9f41f8",
+      "merge_commit": "ea5903a65092eb8ca904fc3200e3ec8787104a4d",
+      "review_commit": "358897c0824b9429f2424e9cc62eb07dccceeba0",
+      "integration_review": "../../work/spec117/issue-125-integration-review.md",
+      "director_output_review": "../../work/spec117/issue-125-director-output-review.md",
+      "typography_resolution": "../../work/spec117/issue-125-typography-resolution.md",
+      "reported_validation": {
+        "fresh_postmerge": "15 Node +1 app ESM +1 actual scene cadence +3 backend HTTP PASS; converter/test+dev compile/assets/eight-source format/parse/diff/locks PASS",
+        "coverage": "All measurable current affected modules>=80%; scene96/112,Router50/61; unchanged successful92-case export independently reimported; PageHTML0/1 metadata qualified by compiler/freshHTTP, not templatecoverage",
+        "native": "Inherited full native oldscene/practice; menu currentpractice/oldscene; fresh cadence finalscene; final14px three-view output/served-source equality independently checked",
+        "limits": "No strict TypeScript/whole-app/device/capacity/owner/deploy acceptance; failed90s/deletedPNGs/stale exports excluded; issues remainOPEN until expected completePR event"
+      }
+    },
+    "124": {
+      "state": "integrated-local-scope-accepted",
+      "accepted_prerequisite": 123,
+      "ranking_map": "../../work/spec117/ranking-scope-map.md",
+      "recovery_clock_map": "../../work/spec117/recovery-ui-map.md",
+      "branch": "worker/spec117-issue124",
+      "started_from": "6445c0a9ff093215ae4ca588feae3fd91dc7b287",
+      "receipt": "../../work/spec117/issue-124.md",
+      "worker_runtime": "fresh current-model worker spec117_issue124; dispatched after T06 acceptance",
+      "worker_commit": "294d8545d74ce71f844acb85006db66c51ea96f4",
+      "merge_commit": "f2b692a6732485e56e7f5e03df4688d8e1a5d7b6",
+      "integration_review": "../../work/spec117/issue-124-integration-review.md",
+      "review_commit": "1bfef0eb007b90173b4776bc6e0b687e160b2447",
+      "reported_validation": {
+        "fresh_postmerge": "15/15 backend;19/19 Node;test/devcompile,rootassets,12-sourceformat,Bash,diff,189sourceequality PASS",
+        "coverage": "Five changed production modules current source lines: Rankings100%,Standings98.74%,RankingLive98.97%,MatchResultLive95.95%,RoomsAccess100%; no failed/stale/layerunion",
+        "native": "Actual1/1 two-account normal return/reconnect\u2192120prize+20net\u2192Rebul\u00faranking; coherent controlled chronology,187/188current sources plus1blankline qualification; captured/current bundle hash mismatch and unavailable captured bytes explicit",
+        "limits": "Failed48/49 export excluded, automatic-recovery scheduling cause qualified, sandbox diagnostic identity/session rows verified0; no whole-spec/device/capacity/owner/deploy acceptance"
+      }
+    },
+    "126": {
+      "state": "integrated-local-scope-accepted",
+      "blocked_by": 125,
+      "accepted_prerequisite": 125,
+      "branch": "worker/spec117-issue126",
+      "started_from": "70f979a1cbac284e4315c55eaeabf271e7d3f250",
+      "receipt": "../../work/spec117/issue-126.md",
+      "worker_runtime": "fresh current-model worker spec117_issue126; dispatched after accepted T08",
+      "scope": "Browser-local exact finite Bolas rules, independent source-derived parity fixtures and focused native timing/loss/freeze feedback; no competitive registration beforeT10",
+      "worker_commit": "d0f637b4338a8c04b6b7b2136c315dcc2665a0bc",
+      "merge_commit": "a3666189070869865db3ed0b98b85a2ad8fef4b7",
+      "review_commit": "2e23e7395813b8fbcf16529754b42cd940bb01d8",
+      "integration_review": "../../work/spec117/issue-126-integration-review.md",
+      "reported_validation": {
+        "fresh_postmerge": "31 Node +2 isolatedcollector +4 HTTP PASS; compiletestdev/assets/format/parse/diff/locks PASS",
+        "coverage": "Five current changed modules88.89\u2013100%; config23/23,engine324/324,session59/60,practice62/65,PracticeHTML8/9 identical-source/universe union+fresh export; accepted unchanged scene/app inherited",
+        "native": "All three WHOLEtimed E2E attempts FAILED; finaltarget NOTRERUN after isolatedcollector guard2/2PASS. Independently source-bound actual state/ending/restart/Exit observations adequate for scoped AC9, no whole-casePASS or failedraw acceptancecoverage",
+        "limits": "No strictTS/wholeapp/device/capacity/owner/deploy acceptance; all originalissues remainOPEN until expected completePR event"
+      }
+    },
+    "127": {
+      "state": "integrated-local-scope-accepted",
+      "blocked_by": 126,
+      "accepted_prerequisite": 126,
+      "branch": "worker/spec117-issue127",
+      "started_from": "64f45f88a90947d4d6b78f8afbbf031e6c1d5040",
+      "receipt": "../../work/spec117/issue-127.md",
+      "worker_runtime": "fresh current-model worker spec117_issue127; dispatched after accepted T09",
+      "scope": "Actual authoritative Bolas adapter/rules/private streams/profile, connected-only admission, safe own+terminal projections, competitive client, once-only result/settlement/refund; T11 later broader live/rejoin/rankings/combined handoff",
+      "worker_commit": "19442dbd9a92f1a391c882e1ffbfa91e71881517",
+      "merge_commit": "fb2be78c7e050a60896fd277c2fc53edc1aa2585",
+      "review_commit": "78ac3478f4aa72cb370529431c08299ab2077714",
+      "integration_review": "../../work/spec117/issue-127-integration-review.md",
+      "reported_validation": {
+        "fresh_postmerge": "36 server+16 Node PASS; force compiletestdev/assets/format/shell+app parse/diff/locks PASS",
+        "coverage": "18 backend modules current>=80%; independently reimported frozen136/52, Runtime same93 universe union, RoomsLive final52 only; presentation/compiler/client/native scopes separate",
+        "native": "Actual1/1 two-account admission/shot/server180000/ending/Exit/destruction PASS; current mapped JS; later desktopCSS/failed ancillary map-fetch/fresh ignored JS inequality qualifications explicit",
+        "limits": "StrictTS unavailable, PageHTML metadata nottemplatecoverage, no fresh binary equality/cause; no wholeapp/device/capacity/owner/deploy acceptance"
+      }
+    },
+    "130": {
+      "state": "integrated-local-scope-accepted",
+      "key": "T12",
+      "source_file": "12-project-pixi-engineering-tooling.md",
+      "receipt": "../../work/spec117/issue-130.md",
+      "scope": "Owner-approved persistent project Pixi engineering/tooling; all8 criteria accepted with qualified native/transport/source evidence",
+      "branch": "worker/spec117-issue130",
+      "started_from": "bd6b9e232a4d020e730d22d135d3453d0c7935c5",
+      "worker_runtime": "Accepted actual ordinary native named-role/current model/xhigh and fresh max; original builder and corrections retained below",
+      "worker_commit": "071506d57a74c6f9620db93aa33a021eb53ed52b",
+      "remaining": "Owneracceptance/whole-specQAremain; T12prerequisiteisnowacceptedforT11",
+      "native_routing_evidence": "Ordinary actualnamedrole/currentgpt-6.1-sol/xhigh; fresh actualnamedrole/current/max plus sixsuccessfulmodelMCPcalls; independentrawmetadata/outputverificationPASS. Firstapprovalrefusalretained, server-scopedreadonlycorrectionresolved.",
+      "correction_branch": "worker/spec117-issue130-nativefix",
+      "correction_worker": "fresh spec117_issue130_nativefix/current model/xhigh; isolatededbf249; truthfuldescriptor+serverwritespolicy only",
+      "integration_review": "../../work/spec117/issue-130-transport-integration-review.md",
+      "review_commit": "64c334921d8b303d66d78bb26cae045a5b523a18",
+      "startup_findings": [
+        "P1: Page enable/hook/navigation before actual listener ownership",
+        "P2: startup polls survive timeout/signal exit; missing cancellation"
+      ],
+      "startup_fix_branch": "worker/spec117-issue130-startupfix",
+      "startup_fix_worker": "fresh spec117_issue130_startupfix/current model/xhigh; isolatedcandidate+642c559rootmerge; actual10/10newstartupcasesFAILunchangedhelper, fixingownership/cancellation",
+      "startup_fix_commit": "a9663a72a3d3d5ece7ec1dee9b9be9f4f8ba9c20",
+      "startup_fix_validation": "Actual10intendedRED ->22/22postmergeGREEN; browsercurrent103/103lines/hash4b8022510df17b2cea124d9ed06dc4627d41be1141716654ff774550cc99d18f; onefixedhelperrealSDKfixture26.091sPASS/cleanup; no nativeModelrerun",
+      "startup_review_commit": "7c84916f4a7b0139207292d611d5c3ad390a6734",
+      "startup_review": "../../work/spec117/issue-130-startup-integration-review.md",
+      "transport_fix_branch": "worker/spec117-issue130-transportfix",
+      "transport_fix_worker": "fresh spec117_issue130_transportfix/currentmodel/xhigh; actualownedbaselineexit0/handovernatural-exitassertionFAIL6.524s beforeproductionedit",
+      "transport_strategy": "PinnedCRI0.34publicAPIhasnopreconnectcancel; selectedminimalownedNodeWorker/publicterminate cancellationboundary, guardedfixedcommands/no newdependency/rawtransportframework",
+      "transport_fix_commit": "d67bdc44145bb41d0bedead463dcd4a68bf8599a",
+      "transport_validation": "FaithfulproductionRED ->final25/25GREEN33.795s; oneSDK1/1PASS21.110s/no correction; currenthelper106/worker19/guard87/proxy39all100line ONLY39finalsuccess+SDKmaps; foreignFIN/alivePID/zeroPagecommands/naturalexit",
+      "tested_source_commit": "d67bdc44145bb41d0bedead463dcd4a68bf8599a",
+      "merge_commit": "fa4defa4c96877d54e987238b0c4a32c5eb94044",
+      "rejected_reviews_retained": [
+        "425445b5da1f59a0862f50f08b37ba7c006ce321",
+        "7c84916f4a7b0139207292d611d5c3ad390a6734"
+      ],
+      "independent_acceptance": "All8ACPASS/zerofindings; exactcandidate/mergetree;fresh25+postmerge25;39successmaps/63entries currenthelper106/Worker19/guard87/proxy39all100line; directchecksPASS; old-helpernativeproof+new-helpernegative/SDKcompositionexplicit"
+    },
+    "128": {
+      "state": "integrated-local-scope-accepted",
+      "accepted_prerequisites": [
+        127,
+        119,
+        130
+      ],
+      "scope": "Completed selectedBolasranking/live/return/recovery/coexistence/combinedlocaljourney/handoff with qualified source/native evidence",
+      "branch": "worker/spec117-issue128",
+      "started_from": "ca5778d9034e5e7561120d6390dd23b5be50690d",
+      "worker_runtime": "Actualnativejuegamuchachon-pixi-engineer/currentgpt-6.1-sol/effectivexhigh; rawsession_meta+turn_contextverified",
+      "native_parent_thread": "01a1c741-20a1-7a52-915c-7cb55073521b",
+      "native_worker_thread": "01a1c742-3fd0-76c3-8936-853c0be77618",
+      "receipt": "../../work/spec117/issue-128.md",
+      "remaining": "AllT11criteria accepted locally; finalALL12Standards/Spec/affectedfixes/ownerQA remain, no finalmerge/deploy",
+      "worker_commit": "1830c1d4138e0c8da0492cb25447a745b24e9b2b",
+      "correction_branch": "worker/spec117-issue128-start",
+      "correction_worker": "Completed actualnativePixi/currentgpt-6.1-sol/XHIGH spec117_t11_consolidation_impl; ownershipreleased/cleanupverified",
+      "reported_validation": {
+        "backend": "29/29 PASS; changed rankings136/137 and rankinglive100/101",
+        "client_clock": "25/25 Node plus3/3 paired-clock PASS",
+        "native": "Actualreduced63combined1/1PASS; 2bytebodybindingsdoc1+24explicit304nonbyte/0unknownDocs/18mapped+226frozen source equality; NO V8execution/nativecoverage/cacheinference. Allhistoricalfailedattempts preserved.",
+        "return_probe": "ActualDTOallvalid; persistedChannelJSON1/1PASS10.1s; Node20/20PASS0.909s; narrowactualnative1/1PASS, source/rendererlimitations explicit",
+        "start_inspection": "Actualsource noDB pointerdriver4272ms/handler56ms andnativefocus1841+Enter940/handler36 PASS; native modelMCP3callsPASS, stage/ticker/WebGL395nodes;5Node+1collection/directchecksPASS; fixtureV8/sourceidentitynotacceptancecoverage",
+        "bounds": "ActualharnessRED1/4->GREEN4/4; exacthelper14/14lines1/1func6/6branch; independentreviewbothP2resolved/zero newactionable",
+        "coherent_keyboard": "Actualsource/tiny fullpractice nativeStart-fire-summary-Restart-Exit trustedclick/reset/focus/directpre-navigationresourcecleanup+hrefnavGREEN; actualimportedlogincompat4/4; onecollection/source226+5/private/diffPASS; independentzero-actionable. No nativecoverage/historicalcause/pointerequivalence/Taborder/freshreadclaim.",
+        "keyboard_combined": "One1aFAIL2.9min; bothpractice/isolation+2playeradmitReady/shot/Exitpassed; no Return/result/rank.71states/1connection/latestplaying35057ms/164balls/queue3/0pageerrors.4nonemptyentries+2emptyexcluded/18currentbindings/2260mismatch, zero acceptancecov/fetchedJS/CSS; exactchildcostunknown.",
+        "consolidation": "SeedcontractREDmissingbaseline->GREEN1/1,guard4/4; exactfinancialconsolidationapproved. ResourceRED4assertions->GREEN6/6,nonemptyhelpercoverage100%line/branch/function. IndependentbothP2resolved/zeroactionable; no browser/DBinresourcecorrection/no nativecoverageclaim.",
+        "accepted": "Independentall10PASS/zeroactionable; native1/1PASS2.5min/total3.3; tieprize8500/net-1500/entries2/start/hash/settlement1; postmerge7ranking+10helper/compiletestdev/assets/format/syntax/diffPASS; sourcequalifications retained"
+      },
+      "return_correction_branch": "worker/spec117-issue128-return",
+      "return_correction_commit": "9f67675cd4a79be3c7385debea12e74862b9fdf8",
+      "correction_native_thread": "01a1c78c-7e48-71d0-9667-9f72370c9864",
+      "start_inspection_commit": "bfe92264d3dfb2212046d922e680c1764f4273eb",
+      "harness_reviewer": "Fresh actual native project Pixi engineer/currentmodel/effectivexhigh spec117_t11_acceptance_harness_review",
+      "bounds_commit": "9c3f6549898a2cfeb61a6a7563caf589afbd6803",
+      "combined_attempt_commit": "9d1927b460e7828c32d4a3180730e14c1f9b58a8",
+      "keyboard_commit": "1a95f0db892b09f0d81beb4234d12f84caebeb0d",
+      "keyboard_combined_failure_commit": "21f31124d14bcbaa4e47226975bbc329a74ce24c",
+      "implementation_native_thread": "01a1c7df-56db-7bf1-9ae6-68c3a63da387",
+      "consolidation_commit": "9c0e83d59d99a759a2796f19364177f9fc23d874",
+      "resource_identity_commit": "63b5935707b800161c6ba1119b90ffe297b37811",
+      "merge_commit": "f145f32c7bf2aaa692adfceef37a4fb50c638846",
+      "merge_tree": "a3bc60665a0bd6daa51ac1e405a99c6be8cd0204",
+      "integration_review": "../../work/spec117/issue-128-integration-review.md"
+    }
+  },
+  "integration_pr": {
+    "number": 129,
+    "url": "https://github.com/loldlm1/juegamuchachon/pull/129",
+    "state": "OPEN",
+    "draft": true,
+    "base": "main",
+    "head": "spec/117-pixi-puzzle-adaptations"
+  },
+  "approved_execution_amendments": [
+    {
+      "key": "T12",
+      "issue_number": 130,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/130",
+      "title": "Enable the project Pixi engineering agent, skill and MCP workflow",
+      "source_file": "12-project-pixi-engineering-tooling.md",
+      "source_sha256": "a40f0463b272a7576f5f62d6b4deb75325b953c19039a86d076b7966d067913a",
+      "published_body_sha256": "a40f0463b272a7576f5f62d6b4deb75325b953c19039a86d076b7966d067913a",
+      "acceptance_criterion_count": 8,
+      "approval_source": "Current owner clarification requiring a robust dedicated project Pixi agent/guidance, automatic relevant routing and xhigh/max, followed by explicit GitHub story/ticket workflow authorization and continue",
+      "approval_record": "https://github.com/loldlm1/juegamuchachon/issues/117#issuecomment-6775506011",
+      "native_parent": 117,
+      "blocked_by": [],
+      "blocks": [
+        128
+      ],
+      "scope": "Persistent native project agent, implicitly discoverable skill/automatic routing, reproducible project MCP workflow and actual activation/effort/tool evidence; preserve global config/auth/trust and all game/financial/deployment boundaries"
+    }
+  ],
+  "current_execution_ticket_count": 12,
+  "current_execution_direct_edge_count": 11,
+  "execution_dependency_amendments": [
+    {
+      "blocked_issue": 128,
+      "added_blocker": 130,
+      "original_blockers": [
+        127,
+        119
+      ],
+      "verified_native_blockers": [
+        127,
+        119,
+        130
+      ]
+    }
+  ],
+  "final_review": {
+    "baseline": "fd99041df35790d87107f0240b1e9cd1f1a6a899",
+    "initial_tip": "4ff3e304bcb1d7d77f838edfc5629c7c5e56fa04",
+    "standards_required": 2,
+    "standards_optional": 1,
+    "spec_required": 3,
+    "state": "owner-qa-accepted-squash-authorized",
+    "optional_transport_refactor": "deferred nonblocking; no current correctness finding",
+    "correction_commits": [
+      "b858c08521112034dfedbc68ae56fad2245b1d1c",
+      "13fa62e0ff5a7adf24cb60f063abfeae74ad429b"
+    ],
+    "reviewed_tip": "de6404b50b0078129dd9e9cca127b3fe8921b390",
+    "remaining_standards_required": 0,
+    "remaining_spec_required": 0,
+    "canonical_regressions_passed": 28,
+    "report": "docs/work/spec117/final-story-review.md"
+  },
+  "owner_acceptance": {
+    "source": "https://github.com/loldlm1/juegamuchachon/pull/129#issuecomment-6784362965",
+    "accepted_source_head": "08379ee220d2d87511c14b4a063f8595fbf2cc49",
+    "manual_qa": "owner reports success",
+    "merge_method": "squash",
+    "target": "main",
+    "deployment_authorized": false
+  }
+}

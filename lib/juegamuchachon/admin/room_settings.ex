@@ -10,9 +10,9 @@ defmodule Juegamuchachon.Admin.RoomSettings do
   def fee_version, do: @fee_version
 
   def capacity_limit do
-    case Application.get_env(:juegamuchachon, :rooms_capacity_limit, 2) do
+    case Application.get_env(:juegamuchachon, :rooms_capacity_limit, 4) do
       limit when is_integer(limit) and limit in 1..100 -> limit
-      _ -> 2
+      _ -> 4
     end
   end
 
@@ -39,6 +39,7 @@ defmodule Juegamuchachon.Admin.RoomSettings do
           |> Ecto.Changeset.validate_number(:max_active_rooms,
             less_than_or_equal_to: capacity_limit()
           )
+          |> coherent_allocation(settings.game_key, Repo.get!(Settings, 1))
           |> add_amount_error(:entry_minor, entry_error)
           |> add_amount_error(:fee_basis_points, fee_error)
 
@@ -64,11 +65,26 @@ defmodule Juegamuchachon.Admin.RoomSettings do
 
   def update_admission(session_id, attrs) do
     authorized_gate(session_id, fn gate ->
-      if is_map(attrs) and Enum.sort(Map.keys(attrs)) == ~w(competition_enabled practice_enabled) and
-           Enum.all?(Map.values(attrs), &(&1 in ["true", "false"])) do
+      fields = if is_map(attrs), do: Enum.sort(Map.keys(attrs)), else: []
+
+      if fields in [
+           ~w(competition_enabled practice_enabled),
+           ~w(competition_enabled max_active_rooms practice_enabled)
+         ] and
+           Enum.all?(
+             Map.take(attrs, ~w(competition_enabled practice_enabled)) |> Map.values(),
+             &(&1 in ["true", "false"])
+           ) and
+           (not Map.has_key?(attrs, "max_active_rooms") or
+              (is_binary(attrs["max_active_rooms"]) and byte_size(attrs["max_active_rooms"]) <= 3)) do
         Enum.each(GameSettings.keys(), &GameSettings.ensure!(&1, gate))
 
-        with {:ok, gate} <- gate |> Settings.modes_changeset(attrs) |> Repo.update() do
+        changeset =
+          gate
+          |> Settings.admission_changeset(attrs)
+          |> coherent_aggregate(gate)
+
+        with {:ok, gate} <- Repo.update(changeset) do
           {:ok, {gate, Rooms.enforce_policy!(gate)}}
         end
       else
@@ -76,6 +92,61 @@ defmodule Juegamuchachon.Admin.RoomSettings do
       end
     end)
     |> finish_policy()
+  end
+
+  defp allocation_total(gate, selected \\ nil, proposed \\ nil) do
+    Enum.sum(
+      for key <- GameSettings.public_keys() do
+        if key == selected, do: proposed, else: GameSettings.get(key, gate).max_active_rooms
+      end
+    )
+  end
+
+  def capacity_status(gate) do
+    allocated = allocation_total(gate)
+    operator = capacity_limit()
+
+    %{
+      allocated: allocated,
+      aggregate: gate.max_active_rooms,
+      operator: operator,
+      conflict:
+        allocated > gate.max_active_rooms or gate.max_active_rooms > operator or
+          allocated > operator
+    }
+  end
+
+  defp coherent_allocation(%{valid?: false} = changeset, _key, _gate), do: changeset
+
+  defp coherent_allocation(changeset, key, gate) do
+    # Price/fee edits remain possible when an older explicit deployment policy
+    # conflicts; a changed allocation must explain and resolve the conflict.
+    if key in GameSettings.public_keys() and Map.has_key?(changeset.changes, :max_active_rooms) and
+         allocation_total(gate, key, Ecto.Changeset.get_field(changeset, :max_active_rooms)) >
+           min(gate.max_active_rooms, capacity_limit()) do
+      Ecto.Changeset.add_error(
+        changeset,
+        :max_active_rooms,
+        "la suma de asignaciones públicas supera el total; aumenta primero el límite agregado dentro del techo del operador"
+      )
+    else
+      changeset
+    end
+  end
+
+  defp coherent_aggregate(%{valid?: false} = changeset, _gate), do: changeset
+
+  defp coherent_aggregate(changeset, gate) do
+    if Map.has_key?(changeset.changes, :max_active_rooms) and
+         allocation_total(gate) > Ecto.Changeset.get_field(changeset, :max_active_rooms) do
+      Ecto.Changeset.add_error(
+        changeset,
+        :max_active_rooms,
+        "no puede ser menor que la suma de asignaciones de los juegos públicos; reduce primero sus asignaciones"
+      )
+    else
+      changeset
+    end
   end
 
   defp save_policy(changeset) do

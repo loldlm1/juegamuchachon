@@ -13,7 +13,7 @@ defmodule Juegamuchachon.Catalog do
 
   def list_public_games do
     games = Repo.all(from g in Game, where: g.public, order_by: g.id)
-    Enum.reject([snake_preview(), staging_example() | games], &is_nil/1)
+    Enum.reject([rebulu(), que_bolas(), snake_preview(), staging_example() | games], &is_nil/1)
   end
 
   # Virtual discovery only: no row, publication switch or executable game code.
@@ -23,14 +23,39 @@ defmodule Juegamuchachon.Catalog do
     end
   end
 
+  # Independent release; executable competition is separately capability/mode gated.
+  def rebulu,
+    do: %Game{
+      slug: "rebulu",
+      title: "Rebulú",
+      category: "Piezas y cascadas · 0.1.0",
+      game_release: "0.1.0"
+    }
+
+  # Independent practice and registered competitive release.
+  def que_bolas,
+    do: %Game{
+      slug: "que-bolas",
+      title: "¡Qué Bolas!",
+      category: "Puntería y grupos · 0.1.0",
+      game_release: "0.1.0"
+    }
+
+  def que_bolas?(%Game{id: nil, slug: "que-bolas"}), do: true
+  def que_bolas?(_), do: false
+
+  def rebulu?(%Game{id: nil, slug: "rebulu"}), do: true
+  def rebulu?(_), do: false
+
+  # Discovery remains visible even when the retained backend capability is disabled.
+  # A future renderer requires its own approved integration; saved contracts do not.
   def snake_preview do
-    if Integration.enabled?("snake-primitive"),
-      do: %Game{
-        slug: "serpientes-preview",
-        title: "Culebreo",
-        category: "Candidata 0.5.2",
-        game_release: "0.5.2"
-      }
+    %Game{
+      slug: "serpientes-preview",
+      title: "Culebreo",
+      category: "En proyecto",
+      game_release: "0.5.2"
+    }
   end
 
   def snake_preview?(%Game{id: nil, slug: "serpientes-preview"}), do: true
@@ -48,6 +73,14 @@ defmodule Juegamuchachon.Catalog do
   end
 
   # Persisted catalog flags never publish the future custom game or enable this fixture.
+
+  def available?(%Game{slug: "serpientes-preview"}, mode) when mode in [:competition, :practice],
+    do: false
+
+  def available?(%Game{id: nil, slug: key}, :practice) when key in ["rebulu", "que-bolas"] do
+    gate = Repo.get(Settings, 1) || %Settings{}
+    gate.practice_enabled and GameSettings.get(key, gate).practice_enabled
+  end
 
   def available?(game, mode) when mode in [:competition, :practice] do
     with {:ok, key} <- Integration.catalog_key(game), true <- Integration.enabled?(key) do

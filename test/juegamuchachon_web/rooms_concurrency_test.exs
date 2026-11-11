@@ -14,7 +14,14 @@ defmodule JuegamuchachonWeb.RoomsConcurrencyTest do
   setup do
     :ok = Sandbox.checkout(Repo, sandbox: false)
     Application.put_env(:juegamuchachon, :rooms_fixture_enabled, true)
-    {:ok, _} = Rooms.configure_fixture(%{"max_players" => 2, "entry_minor" => 1000})
+
+    {:ok, _} =
+      Rooms.configure_fixture(%{
+        "max_active_rooms" => 2,
+        "max_players" => 2,
+        "entry_minor" => 1000
+      })
+
     users = for _ <- 1..4, do: user_fixture()
     ids = Enum.map(users, & &1.id)
     connections = Enum.map(users, &log_in_user(build_conn(), &1))

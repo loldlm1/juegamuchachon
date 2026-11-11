@@ -1,6 +1,6 @@
 defmodule Juegamuchachon.Games.SnakeAdaptiveProfile do
   @moduledoc "Versioned adaptive offers. Integer arithmetic; the platform alone moves money."
-  alias Juegamuchachon.Games.{SnakePreview, SnakeProfile}
+  alias Juegamuchachon.Games.{AdaptivePayout, SnakePreview, SnakeProfile}
   @rules "snake-adaptive-boost-rules-v1"
   @payout "snake-adaptive-v1"
   @fee "snake-adaptive-fee-v1"
@@ -99,61 +99,9 @@ defmodule Juegamuchachon.Games.SnakeAdaptiveProfile do
   def valid_contract?(_), do: false
   def receipt_version(_), do: 2
 
-  defp precision(entry, fee),
-    do:
-      Enum.find([100, 1], fn q ->
-        Enum.all?(2..12, &match?({:ok, _}, allocate(entry, fee, &1, q)))
-      end)
+  defp precision(entry, fee), do: AdaptivePayout.precision(entry, fee, 2..12)
 
-  def schedule(c, n) when n in 2..12 do
-    {:ok, awards} = allocate(c["entry_minor"], c["fee_basis_points"], n, c["precision_minor"])
-    awards
-  end
-
-  defp allocate(entry, fee, n, q) do
-    pool = n * entry - div(n * entry * fee, 10_000)
-    p = div(pool, q)
-    w = div(p * (n + 118), 85 * n)
-    b = ceil_div(p * (110 - 5 * n), 170 * n)
-    residual = p - w - (n - 1) * b
-
-    if rem(pool, q) == 0 and residual >= 0 do
-      awards =
-        if n == 2 do
-          [p - b, b]
-        else
-          weights = for k <- 1..(n - 1), do: weight(k, n - 1)
-          total = Enum.sum(weights)
-          floors = Enum.map(weights, &div(residual * &1, total))
-          left = residual - Enum.sum(floors)
-
-          extra =
-            weights
-            |> Enum.with_index()
-            |> Enum.sort_by(fn {v, i} -> {-rem(residual * v, total), i} end)
-            |> Enum.take(left)
-            |> MapSet.new(fn {_, i} -> i end)
-
-          [
-            w
-            | Enum.with_index(floors, fn value, i ->
-                b + value + if(MapSet.member?(extra, i), do: 1, else: 0)
-              end)
-          ]
-        end
-
-      if Enum.all?(awards, &(&1 > 0)) and awards == Enum.sort(awards, :desc) and
-           Enum.sum(awards) == p, do: {:ok, Enum.map(awards, &(&1 * q))}, else: :error
-    else
-      :error
-    end
-  end
-
-  # Common denominator 200*(N-1) cancels in all proportional allocations.
-  defp weight(k, d) when 11 * k <= 2 * d, do: 200 * d - 110 * k
-  defp weight(k, d) when 11 * k <= 6 * d, do: 210 * d - 165 * k
-  defp weight(k, d), do: 264 * (d - k)
-  defp ceil_div(a, b), do: div(a + b - 1, b)
+  def schedule(c, n) when n in 2..12, do: AdaptivePayout.schedule(c, n)
 
   def validate_outcome(outcome, c, roster) when is_map(outcome) and not is_struct(outcome) do
     rows = outcome["players"]
@@ -181,32 +129,5 @@ defmodule Juegamuchachon.Games.SnakeAdaptiveProfile do
 
   def validate_outcome(_, _, _), do: {:error, :invalid_outcome}
 
-  def distribution(c, outcome, ps, pool, fee, entry) do
-    ordinary = schedule(c, length(ps))
-    true = Enum.sum(ordinary) == pool and entry == c["entry_minor"]
-    order = ps |> Enum.map(& &1.user_id) |> Enum.sort() |> Enum.with_index() |> Map.new()
-
-    prizes =
-      outcome["players"]
-      |> Enum.chunk_by(& &1["score"])
-      |> Enum.flat_map(fn block ->
-        first = hd(block)["rank"] - 1
-        total = ordinary |> Enum.slice(first, length(block)) |> Enum.sum()
-
-        block
-        |> Enum.sort_by(&Map.fetch!(order, &1["user_id"]))
-        |> Enum.with_index(fn row, i ->
-          {row["user_id"],
-           div(total, length(block)) + if(i < rem(total, length(block)), do: 1, else: 0)}
-        end)
-      end)
-      |> Map.new()
-
-    fees =
-      Map.new(order, fn {id, i} ->
-        {id, div(fee, length(ps)) + if(i < rem(fee, length(ps)), do: 1, else: 0)}
-      end)
-
-    {Enum.map(ps, &{&1, Map.fetch!(prizes, &1.user_id)}), fees}
-  end
+  defdelegate distribution(c, outcome, ps, pool, fee, entry), to: AdaptivePayout
 end

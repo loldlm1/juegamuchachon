@@ -45,8 +45,14 @@ defmodule Juegamuchachon.RoomsTest do
     assert {:error, :fixture_disabled} = Rooms.lobby(admin)
   end
 
-  test "room settings freeze quotes and enforce initial two-room limit", %{scope: scope} do
-    assert {:ok, _} = Rooms.configure_fixture(%{"max_players" => 2, "entry_minor" => 1000})
+  test "room settings freeze quotes and enforce explicit two-room fixture limit", %{scope: scope} do
+    assert {:ok, _} =
+             Rooms.configure_fixture(%{
+               "max_active_rooms" => 2,
+               "max_players" => 2,
+               "entry_minor" => 1000
+             })
+
     assert {:ok, first} = Rooms.open_fixture_room()
 
     assert {:ok, _} =

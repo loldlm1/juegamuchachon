@@ -78,6 +78,7 @@ defmodule Juegamuchachon.Rooms.Runtime do
       end
 
     if enabled?() and state.ready, do: safely(fn -> Rooms.tick_all() end)
+    if enabled?() and state.ready, do: safely(fn -> Rooms.replenish_offers() end)
     state = if enabled?() and state.ready, do: prune_monitors(state), else: state
     {:noreply, if(enabled?(), do: schedule(state), else: state)}
   end

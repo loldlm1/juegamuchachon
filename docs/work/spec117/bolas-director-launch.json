@@ -1,0 +1,20 @@
+{
+  "evidence_source": "Actual Codex collaboration.spawn_agent invocation and returned tool result in this root conversation; not parsed agent configuration",
+  "request": {
+    "task_name": "spec117_bolas_direction",
+    "agent_type": "juegamuchachon-art-director",
+    "fork_turns": "none",
+    "reasoning_effort": "xhigh",
+    "model": "omitted; current model preserved"
+  },
+  "tool_result": {
+    "task_name": "/root/spec117_bolas_direction"
+  },
+  "completion_observed": true,
+  "output": "docs/work/spec117/bolas-direction.md",
+  "scope": "Upfront native functional direction only; no T08 implementation or acceptance; blocked on T07",
+  "image_generation_budget": 0,
+  "generation_or_browser_or_tests_run": false,
+  "exact_launch_timestamp": "Not exposed in tool result; no timestamp inferred",
+  "prior_attempt": "Tool rejected initial attempt while concurrency slots were occupied; no director execution claimed for rejected attempt"
+}

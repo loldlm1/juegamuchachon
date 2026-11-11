@@ -44,7 +44,14 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
     {:ok, fixture} = Rooms.open_fixture_room()
     response = post(owner, @path, %{"game" => "snake-primitive", "settings" => snake()})
     assert redirected_to(response) == @path <> "?game=snake-primitive"
-    assert Repo.get!(Room, old.id) == old
+    # Twelve-seat waiting legacy policy is incompatible with new ordinary
+    # admission, so cancel it without rewriting its saved financial conditions.
+    assert Repo.get!(Room, old.id).status == "cancelled"
+
+    assert Map.drop(Repo.get!(Room, old.id), [:status, :updated_at]) ==
+             Map.drop(old, [:status, :updated_at])
+
+    assert old.max_players == 12
     assert Repo.get!(Room, fixture.id) == fixture
     assert Repo.get!(Settings, 1).entry_minor == 1000
     {:ok, _} = Rooms.cancel_fixture_room(old.id)
@@ -100,15 +107,21 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
 
     saved = Repo.insert!(struct(Room, quote))
     first = funded(conn)
-    assert reserve(first.conn, saved).status == 302
-    assert {:ok, view, _} = live(first.conn, "/salas/#{saved.id}")
+    assert {:ok, _} = reserve(first.conn, saved)
+
+    assert {:ok, view, _} =
+             live(
+               Juegamuchachon.GameFixtures.connect_saved_snake(first.conn, saved.id),
+               "/salas/#{saved.id}"
+             )
+
     reserved = Repo.get!(Juegamuchachon.Wallets.Wallet, first.user.id)
     assert reserved.reserved_minor == 10_000
     reserved_offer = Repo.get!(Room, saved.id)
     assert post(owner, @path, %{"game" => "snake-primitive", "settings" => snake()}).status == 302
     assert Repo.get!(Room, saved.id) == reserved_offer
     second = funded(conn)
-    assert reserve(second.conn, saved).status == 302
+    assert {:ok, _} = reserve(second.conn, saved)
     assert {:ok, _} = Rooms.connect(get_session(second.conn, :user_token), saved.id)
     render(view)
     running = Repo.get_by!(Rooms.Match, room_id: saved.id)
@@ -207,7 +220,7 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
     assert Repo.aggregate(Room, :count) == 0
   end
 
-  test "public configured match drains independently, settles original amounts once and attributes real receipts",
+  test "retained configured match drains independently, settles original amounts once and attributes real receipts",
        %{conn: conn, owner: owner} do
     alias Juegamuchachon.{GameFixtures, GameRuntime, Settlements, Recovery}
     alias Juegamuchachon.Admin.Inspection
@@ -225,7 +238,7 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
            }).status == 302
 
     {:ok, room} = Rooms.open_game_room("snake-primitive")
-    {players, match} = start_public(conn, room)
+    {players, match} = start_saved(conn, room)
     assert match.contract["duration_ms"] == 30_000
     assert match.contract["adapter"] == "snake-configured-feedback-v1"
     assert match.contract["contact_version"] == "swept-head-body-v1"
@@ -253,7 +266,7 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
 
     {:ok, waiting} = Rooms.open_game_room("snake-primitive")
     waiter = funded(conn)
-    assert reserve(waiter.conn, waiting).status == 302
+    assert {:ok, _} = reserve(waiter.conn, waiting)
 
     assert post(owner, "/admin/salas/disponibilidad", %{
              "game" => "snake-primitive",
@@ -327,7 +340,7 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
 
     assert {:error, :competition_disabled} = Rooms.open_game_room("snake-primitive")
     {:ok, fixture} = Rooms.open_fixture_room()
-    {_fixture_players, fixture_match} = start_public(conn, fixture)
+    {_fixture_players, fixture_match} = start_saved(conn, fixture)
     Application.put_env(:juegamuchachon, :game_recovery_enabled, true)
     on_exit(fn -> Application.put_env(:juegamuchachon, :game_recovery_enabled, false) end)
     GameFixtures.restart()
@@ -451,17 +464,33 @@ defmodule JuegamuchachonWeb.PerGameSettingsTest do
     %{conn: conn, user: user}
   end
 
-  defp reserve(conn, room),
+  defp reserve(conn, %Room{game_key: "snake-primitive"} = room),
     do:
+      Juegamuchachon.GameFixtures.reserve_saved_snake(conn, room.id, %{
+        "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
+      })
+
+  defp reserve(conn, room) do
+    response =
       post(conn, "/salas/#{room.id}/entrar", %{
         "join" => %{"operation_id" => Ecto.UUID.generate(), "quote_id" => room.id}
       })
 
-  defp start_public(conn, room) do
+    assert response.status == 302
+    {:ok, response}
+  end
+
+  defp start_saved(conn, room) do
     players = for _ <- 1..2, do: funded(conn)
-    for p <- players, do: assert(reserve(p.conn, room).status == 302)
+    for p <- players, do: assert({:ok, _} = reserve(p.conn, room))
     [first, second] = players
-    {:ok, view, _} = live(first.conn, "/salas/#{room.id}")
+
+    {:ok, view, _} =
+      live(
+        Juegamuchachon.GameFixtures.connect_saved_snake(first.conn, room.id),
+        "/salas/#{room.id}"
+      )
+
     {:ok, _} = Rooms.connect(get_session(second.conn, :user_token), room.id)
     render(view)
     match = Repo.get_by!(Rooms.Match, room_id: room.id)

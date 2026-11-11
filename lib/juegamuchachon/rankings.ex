@@ -1,13 +1,22 @@
 defmodule Juegamuchachon.Rankings do
-  @moduledoc "Read-only Culebreo signed settled gains from a single environment-local snapshot."
+  @moduledoc "Read-only game-scoped signed settled gains from one environment-local snapshot."
   import Ecto.Query
   alias Juegamuchachon.{Clock, Games, Repo, Rooms}
   alias Juegamuchachon.Accounts.{Scope, User}
   alias Juegamuchachon.Wallets.Operation
 
-  @game "snake-primitive"
+  @default_game "snake-primitive"
+  @games ["snake-primitive", "rebulu", "que-bolas"]
   @cohort "simulated-chapitas-v1"
-  @eligibility "saved-culebreo-settlement-v1"
+  @eligibility %{
+    "snake-primitive" => "saved-culebreo-settlement-v1",
+    "rebulu" => "saved-rebulu-settlement-v1",
+    "que-bolas" => "saved-bolas-settlement-v1"
+  }
+
+  def game(nil), do: @default_game
+  def game(key) when key in @games, do: key
+  def game(_), do: nil
 
   def period("daily"), do: :daily
   def period("historical"), do: :historical
@@ -22,13 +31,20 @@ defmodule Juegamuchachon.Rankings do
 
   def anchor(_), do: nil
 
-  def read(period, scope, day \\ nil) do
-    Repo.transact(fn -> {:ok, standings(period, scope, day)} end)
+  def read(period, scope, day \\ nil, game_key \\ @default_game)
+
+  def read(period, scope, day, game_key) when game_key in @games do
+    Repo.transact(fn -> {:ok, standings(period, scope, day, game_key)} end)
   rescue
     _ in [DBConnection.ConnectionError, Postgrex.Error] -> {:error, :unavailable}
   end
 
-  def standings(period, scope, day \\ nil) when period in [:daily, :weekly, :historical] do
+  def read(_, _, _, _), do: {:error, :unsupported_game}
+
+  def standings(period, scope, day \\ nil, game_key \\ @default_game)
+
+  def standings(period, scope, day, game_key)
+      when period in [:daily, :weekly, :historical] and game_key in @games do
     cutoff = Clock.utc_now()
     unit = if period == :weekly, do: "week", else: "day"
 
@@ -48,7 +64,7 @@ defmodule Juegamuchachon.Rankings do
           left_join: m in Rooms.Match,
           on:
             m.status == "settled" and m.finished_at <= ^cutoff and m.settled_at <= ^cutoff and
-              fragment("?->>'game_key' = ?", m.contract, ^@game),
+              fragment("?->>'game_key' = ?", m.contract, ^game_key),
           left_lateral_join:
             f in fragment(
               "(SELECT date_trunc(?::text, ? AT TIME ZONE 'UTC' AT TIME ZONE 'America/Caracas') AS local_start, (? AT TIME ZONE 'UTC' AT TIME ZONE 'America/Caracas')::date AS local_day)",
@@ -170,7 +186,7 @@ defmodule Juegamuchachon.Rankings do
       rows
       |> Enum.reject(&is_nil(&1.match))
       |> Enum.group_by(& &1.match.id)
-      |> Enum.flat_map(fn {_id, group} -> eligible_match(group) end)
+      |> Enum.flat_map(fn {_id, group} -> eligible_match(group, game_key) end)
 
     history_start = eligible |> Enum.map(&elem(&1, 0)) |> Enum.min(DateTime, fn -> nil end)
     history_end = eligible |> Enum.map(&elem(&1, 0)) |> Enum.max(DateTime, fn -> nil end)
@@ -257,9 +273,9 @@ defmodule Juegamuchachon.Rankings do
       end
 
     %{
-      game_key: @game,
+      game_key: game_key,
       cohort: @cohort,
-      eligibility: @eligibility,
+      eligibility: @eligibility[game_key],
       period: period,
       first_day: bounds.first_day,
       last_day: bounds.last_day,
@@ -296,11 +312,11 @@ defmodule Juegamuchachon.Rankings do
     Enum.reverse(ranked)
   end
 
-  defp eligible_match([%{match: match, room: room} | _] = rows) do
+  defp eligible_match([%{match: match, room: room} | _] = rows, game_key) do
     participants = rows |> Enum.map(& &1.participation) |> Enum.reject(&is_nil/1)
     ids = Enum.map(participants, & &1.user_id)
 
-    with true <- not is_nil(room) and room.game_key == @game,
+    with true <- not is_nil(room) and room.game_key == game_key,
          true <-
            not is_nil(match.runtime_started_at) and not is_nil(match.finished_at) and
              not is_nil(match.runtime_instance_id) and not is_nil(match.runtime_boot_id) and
@@ -318,7 +334,7 @@ defmodule Juegamuchachon.Rankings do
          true <-
            DateTime.compare(match.outcome_saved_at, match.finished_at) != :lt and
              DateTime.compare(match.settled_at, match.outcome_saved_at) != :lt,
-         true <- valid_finances?(match, room, participants, rows) do
+         true <- valid_finances?(match, room, participants, rows, game_key) do
       Enum.map(rows, fn %{participation: p, username: username} ->
         {match.finished_at, p.user_id, username, p.prize_minor - room.entry_minor}
       end)
@@ -327,7 +343,7 @@ defmodule Juegamuchachon.Rankings do
     end
   end
 
-  defp valid_finances?(match, room, ps, rows) do
+  defp valid_finances?(match, room, ps, rows, game_key) do
     gross = length(ps) * room.entry_minor
     fee = div(gross * room.fee_basis_points, 10_000)
     pool = gross - fee
@@ -339,7 +355,7 @@ defmodule Juegamuchachon.Rankings do
     receipt = match.financial_receipt
 
     is_map(receipt) and receipt["version"] == 2 and receipt["decision"] == "settled" and
-      receipt["game_key"] == @game and receipt["game_release"] == room.game_release and
+      receipt["game_key"] == game_key and receipt["game_release"] == room.game_release and
       receipt["rules_version"] == match.contract["rules_version"] and
       receipt["payout_version"] == match.contract["payout_version"] and
       receipt["fee_version"] == room.fee_version and
