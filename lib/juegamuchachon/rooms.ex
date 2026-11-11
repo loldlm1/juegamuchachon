@@ -979,7 +979,7 @@ defmodule Juegamuchachon.Rooms do
                 )
 
           if if(room.game_key in ["rebulu", "que-bolas"],
-               do: count == room.max_players,
+               do: count == 6,
                else: length(remaining) == room.max_players
              ) or
                (length(connected) == length(remaining) and Enum.all?(connected, & &1.ready)) or
