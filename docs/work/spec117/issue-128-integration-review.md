@@ -1,0 +1,30 @@
+# T11 / #128 independent integration review
+
+All ten criteria pass within the selected local functional scope; zero actionable correctness, financial, privacy, lifecycle or evidence-integrity findings. Fresh read-only reviewer `spec117_t11_final_acceptance_review` actually ran as native `juegamuchachon-pixi-engineer`, current `gpt-6.1-sol`, effective `xhigh` (thread `01a1c7f8-4dbb-7723-ac5f-b1df90c01e8a`; independently checked session metadata). It ran no tests, browser/MCP workload, mutations or agents.
+
+Reviewed clean candidate `1830c1d4138e0c8da0492cb25447a745b24e9b2b`; executable/dependency bytes equal the executed `63b5935707b800161c6ba1119b90ffe297b37811`. Coordinator no-ff merge `f145f32c7bf2aaa692adfceef37a4fb50c638846` has exactly the candidate tree `a3bc60665a0bd6daa51ac1e405a99c6be8cd0204`. Original whole-spec baseline stays `fd99041df35790d87107f0240b1e9cd1f1a6a899`.
+
+| AC | Independent decision and evidence |
+| --- | --- |
+| 1 | PASS. Original persisted six-player/lobby/deadline/seventh/late/pending-release/once-entry evidence plus current actual two-player reservation/Ready/start. No sustained-capacity claim. |
+| 2 | PASS. Authoritative shots, bounded participant-only standings, ties, signed exact provisional payouts, loss/stale/reconnecting/access checks and unchanged wallet/ranking facts. Server calculation remains authoritative. |
+| 3 | PASS. Native fresh-connection return at65648ms restores the exact rendered revision/elapsed/board/score/queue and zero-freeze text. Final frozen hash, two entries and runtime start remain identical. Earlier persisted earned freeze5000→4900, durable recovery/full refund/duplicate/revoked/foreign/once-only cases remain separate. |
+| 4 | PASS. Canonical que-bolas, signed aggregation before filtering, private own summaries, Caracas/Monday/finish attribution/delayed revision/exclusions are covered by persisted/LiveView cases. Native result→Bolas historical/daily own-loss ranking→independent empty Rebulú passes. |
+| 5 | PASS. Independent releases/settings/offers, two-per-game/four aggregate/six-seat limits, cross-game exclusion, multi-connection counting, admin ceilings and bounded replenishment retain current/accepted source-qualified checks. Both actual practices leave account facts unchanged. |
+| 6 | PASS. Unavailable Culebreo discovery/direct play, absent active Canvas/fixture fallthrough, immutable reference, backend/protocol/pure foundations and twelve-player historical readers remain. No legacy campaign. |
+| 7 | PASS. One reduced combined case/worker/retries0, exit0, case2.5min/overall3.3min. Both practices/restart/Exit/isolation, admission/shot/return/result/ranking, Spanish state, containment and accepted lifecycle seam complete; zero page errors. |
+| 8 | PASS, qualified. Original29 persisted/25 Node/3 clock/compilation/direct checks, focused seed/capture/child RED→GREEN and current native PASS remain source-bound. Coverage and source limitations below are retained accurately. |
+| 9 | PASS. Both frontier guides distinguish local functional proof from root acceptance, all-twelve review/owner QA and sustained/full-duration/physical-device targets. Standalone mockups/assets/artwork precede reviewed application binding. |
+| 10 | PASS. No deployment, hosted preview, final main merge or release. Later reviewed-design binding/local checks and separate deployment authorization remain mandatory. |
+
+The reviewer independently rehashed all226 frozen files,22 accepted coverage rows,both changed backend sources,14 runtime sources,two actual response bodies and18 mapped sources: zero mismatches. Actual response evidence is exactly two document-1 HTTP200 byte bindings plus24 explicit HTTP304 non-byte observations and zero unknown documents. This is served-resource/map/current-source binding, with no cached-byte inference, per-document execution identity or native coverage.
+
+Native settlement was a zero-score tie: own prize8500/net−1500, one settlement operation; no positive-win claim. Native freeze was zero; nonempty powers are persisted evidence. Navigation absence is the combined lifecycle seam; direct pre-navigation teardown and pointer/menu support remain separately attributed to the actual tiny fixture and accepted earlier slices. Keyboard activation proves neither pointer equivalence nor full Tab order; refresh enabled proves control readiness rather than an independent fresh read.
+
+Exact-source whole-module coverage remains Rankings136/137(99.27%,miss28), RankingLive100/101(99.01%,miss227), competitive139/151(92.05%,miss15–23/149–151), standings77/77. PageHTML0/1 wrapper metadata is not template coverage. Strict TypeScript, full-application/native coverage, sustained performance/capacity, full-duration native and physical devices remain unclaimed. All historical failed runs stay failed and excluded from acceptance coverage; [the reduced receipt](issue-128-reduced-combined-acceptance.md) links their preserved history.
+
+Coordinator affected post-merge checks are recorded in the [execution record](../spec-117.md). This scoped review does not establish whole-story readiness, owner acceptance, issue closure, final main merge or deployment. After affected checks, the separate all-twelve Standards/Spec review remains required.
+
+## Coordinator affected post-merge checks
+
+At merge f145f32 on the canonical integration checkout, serialized through the existing verification lock: test compilation and development compilation with warnings-as-errors PASS; actual ranking/backend+LiveView selection7/7 PASS; actual child/resource helper selection10/10 PASS; existing assets.build, selected8-file Mix format, Bash syntax and diff checks PASS. No broad legacy/application/native campaign was run. Private exact commands/status/logs are in issue128/postmerge; elapsed values are diagnostic wall observations, not a performance qualification. Source-qualified earlier coverage remains reused rather than remeasured. The coordinator accepted this T11 local scope after those checks; the separate all-twelve review/owner QA still remains.

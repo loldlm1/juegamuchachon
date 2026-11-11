@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 117,
-  "phase": "T07 integrated and scoped locally accepted; T08 Bolas practice implementation active",
+  "phase": "All12 selected tickets integrated and scoped locally accepted; final whole-story Standards/Spec review and owner QA remain",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/pixi-puzzle-game-adaptations.md",
@@ -809,33 +809,34 @@
       "independent_acceptance": "All8ACPASS/zerofindings; exactcandidate/mergetree;fresh25+postmerge25;39successmaps/63entries currenthelper106/Worker19/guard87/proxy39all100line; directchecksPASS; old-helpernativeproof+new-helpernegative/SDKcompositionexplicit"
     },
     "128": {
-      "state": "partial-candidate-reduced-acceptance-authorized",
+      "state": "integrated-local-scope-accepted",
       "accepted_prerequisites": [
         127,
         119,
         130
       ],
-      "scope": "Bolas rankings/backend integration implemented in partial candidate; required native return/result/ranking and independent acceptance remain",
+      "scope": "Completed selectedBolasranking/live/return/recovery/coexistence/combinedlocaljourney/handoff with qualified source/native evidence",
       "branch": "worker/spec117-issue128",
       "started_from": "ca5778d9034e5e7561120d6390dd23b5be50690d",
       "worker_runtime": "Actualnativejuegamuchachon-pixi-engineer/currentgpt-6.1-sol/effectivexhigh; rawsession_meta+turn_contextverified",
       "native_parent_thread": "01a1c741-20a1-7a52-915c-7cb55073521b",
       "native_worker_thread": "01a1c742-3fd0-76c3-8936-853c0be77618",
       "receipt": "../../work/spec117/issue-128.md",
-      "remaining": "AC3/8 partial;AC7absent. Fourstartupconsolidation+captureP2reviewresolved; ONEfrozen63reducedcombinedauthorized,noexecution/resultclaimyet",
-      "worker_commit": "c9413271897062c1ab4759abbd0e633d62ae859c",
+      "remaining": "AllT11criteria accepted locally; finalALL12Standards/Spec/affectedfixes/ownerQA remain, no finalmerge/deploy",
+      "worker_commit": "1830c1d4138e0c8da0492cb25447a745b24e9b2b",
       "correction_branch": "worker/spec117-issue128-start",
-      "correction_worker": "ActualnativePixi/currentgpt-6.1-sol/XHIGH spec117_t11_consolidation_impl ownsONEseparatepureacceptance,nocode/oracle/cap/inputchanges/retries",
+      "correction_worker": "Completed actualnativePixi/currentgpt-6.1-sol/XHIGH spec117_t11_consolidation_impl; ownershipreleased/cleanupverified",
       "reported_validation": {
         "backend": "29/29 PASS; changed rankings136/137 and rankinglive100/101",
         "client_clock": "25/25 Node plus3/3 paired-clock PASS",
-        "native": "One frozen9c selectedcaseFAIL1.2min atBolasRestartpointerclick5s beforecompetition; nativekeyboardStart/initialplaypassed. OnevalidRebuluV8map+emptyexcluded/18sources/226frozenidentity, no fetchedJS/CSSbinding/newnativeacceptancecoverage. Historicalcauseunknown.",
+        "native": "Actualreduced63combined1/1PASS; 2bytebodybindingsdoc1+24explicit304nonbyte/0unknownDocs/18mapped+226frozen source equality; NO V8execution/nativecoverage/cacheinference. Allhistoricalfailedattempts preserved.",
         "return_probe": "ActualDTOallvalid; persistedChannelJSON1/1PASS10.1s; Node20/20PASS0.909s; narrowactualnative1/1PASS, source/rendererlimitations explicit",
         "start_inspection": "Actualsource noDB pointerdriver4272ms/handler56ms andnativefocus1841+Enter940/handler36 PASS; native modelMCP3callsPASS, stage/ticker/WebGL395nodes;5Node+1collection/directchecksPASS; fixtureV8/sourceidentitynotacceptancecoverage",
         "bounds": "ActualharnessRED1/4->GREEN4/4; exacthelper14/14lines1/1func6/6branch; independentreviewbothP2resolved/zero newactionable",
         "coherent_keyboard": "Actualsource/tiny fullpractice nativeStart-fire-summary-Restart-Exit trustedclick/reset/focus/directpre-navigationresourcecleanup+hrefnavGREEN; actualimportedlogincompat4/4; onecollection/source226+5/private/diffPASS; independentzero-actionable. No nativecoverage/historicalcause/pointerequivalence/Taborder/freshreadclaim.",
         "keyboard_combined": "One1aFAIL2.9min; bothpractice/isolation+2playeradmitReady/shot/Exitpassed; no Return/result/rank.71states/1connection/latestplaying35057ms/164balls/queue3/0pageerrors.4nonemptyentries+2emptyexcluded/18currentbindings/2260mismatch, zero acceptancecov/fetchedJS/CSS; exactchildcostunknown.",
-        "consolidation": "SeedcontractREDmissingbaseline->GREEN1/1,guard4/4; exactfinancialconsolidationapproved. ResourceRED4assertions->GREEN6/6,nonemptyhelpercoverage100%line/branch/function. IndependentbothP2resolved/zeroactionable; no browser/DBinresourcecorrection/no nativecoverageclaim."
+        "consolidation": "SeedcontractREDmissingbaseline->GREEN1/1,guard4/4; exactfinancialconsolidationapproved. ResourceRED4assertions->GREEN6/6,nonemptyhelpercoverage100%line/branch/function. IndependentbothP2resolved/zeroactionable; no browser/DBinresourcecorrection/no nativecoverageclaim.",
+        "accepted": "Independentall10PASS/zeroactionable; native1/1PASS2.5min/total3.3; tieprize8500/net-1500/entries2/start/hash/settlement1; postmerge7ranking+10helper/compiletestdev/assets/format/syntax/diffPASS; sourcequalifications retained"
       },
       "return_correction_branch": "worker/spec117-issue128-return",
       "return_correction_commit": "9f67675cd4a79be3c7385debea12e74862b9fdf8",
@@ -848,7 +849,10 @@
       "keyboard_combined_failure_commit": "21f31124d14bcbaa4e47226975bbc329a74ce24c",
       "implementation_native_thread": "01a1c7df-56db-7bf1-9ae6-68c3a63da387",
       "consolidation_commit": "9c0e83d59d99a759a2796f19364177f9fc23d874",
-      "resource_identity_commit": "63b5935707b800161c6ba1119b90ffe297b37811"
+      "resource_identity_commit": "63b5935707b800161c6ba1119b90ffe297b37811",
+      "merge_commit": "f145f32c7bf2aaa692adfceef37a4fb50c638846",
+      "merge_tree": "a3bc60665a0bd6daa51ac1e405a99c6be8cd0204",
+      "integration_review": "../../work/spec117/issue-128-integration-review.md"
     }
   },
   "integration_pr": {
