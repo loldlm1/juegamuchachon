@@ -282,9 +282,10 @@
         255,
         255
       ],
-      "review_status": "Director inspected original/288/320/600 whole-frame proofs; released conceptual key art for proposed standalone use; independent/page/T06 pending.",
+      "review_status": "Director and independent conceptual/native/page visual review complete for proposed local use; owner selection pending T06. Required sound listening remains separately pending.",
       "helper_reported_generation_seconds": 67.5,
-      "directed_variance": "Conceptual open-ring stamp and peripheral mortar/chalk bowl accepted; runtime disc must retain ring+dot, with no crafting UI/objective. Exact prompt unchanged."
+      "directed_variance": "Conceptual open-ring stamp and peripheral mortar/chalk bowl accepted; runtime disc must retain ring+dot, with no crafting UI/objective. Exact prompt unchanged.",
+      "independent_review_evidence": "docs/work/spec132/t03-integration-review.md"
     },
     {
       "id": "t03-umbral-rebulu-v1",
@@ -329,8 +330,9 @@
       "helper_reported_generation_seconds": 67.5,
       "observed_terminal_exit": 143,
       "png_full_decode_verified": true,
-      "review_status": "Director inspected original/288/320/600 whole-frame pair; released conceptual key art for proposed standalone use; independent/native/page/T06 pending.",
-      "directed_variance": "Conceptual chamfered carriers and cross recess accepted only in key art; exact native contour/stamp identity table remains mandatory. Prompt unchanged."
+      "review_status": "Director and independent conceptual/native/page visual review complete for proposed local use; owner selection pending T06. Required sound listening remains separately pending.",
+      "directed_variance": "Conceptual chamfered carriers and cross recess accepted only in key art; exact native contour/stamp identity table remains mandatory. Prompt unchanged.",
+      "independent_review_evidence": "docs/work/spec132/t03-integration-review.md"
     },
     {
       "id": "t04-patio-bolas-v1",
