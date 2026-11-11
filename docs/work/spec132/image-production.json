@@ -1,0 +1,31 @@
+{
+  "schema": "jm-spec132-image-production-v1",
+  "specification": 132,
+  "authorization": "Owner-confirmed Q14 and explicit implement-spec selection; complete standalone design/artwork scope.",
+  "available_credit": {
+    "owner_reported_usd": 30,
+    "independently_verified": false,
+    "live_balance_usd": null,
+    "automatic_top_up_authorized": false
+  },
+  "image_count_ceiling": null,
+  "creative_revision_count_ceiling": null,
+  "allocation": "Purposeful comparison/rebuilds and selected-direction completion; preserve resources for completion and leave unused credit unused.",
+  "route": "Installed imagegen skill API/CLI first with current official detailed-work model verified at execution; standing bounded native fallback only after technical/access failure.",
+  "credential_preflight": {
+    "private_regular_file": true,
+    "current_user_file_mode": "0600",
+    "current_user_parent_mode": "0700",
+    "single_assignment_validated": true,
+    "resolved_outside_git": true,
+    "values_exposed": false,
+    "live_request_performed": false
+  },
+  "billing": {
+    "exact_task_charges_usd": null,
+    "estimated_task_charges_usd": 0,
+    "estimate_basis": "No generation/edit job has been requested in this execution. No account balance or billing endpoint was checked.",
+    "helper_usage_telemetry": "Inspected helper saves image output and duration; no response usage/billing is exposed. Retain estimates and unknown completion/billing separately."
+  },
+  "jobs": []
+}
