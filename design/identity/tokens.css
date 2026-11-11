@@ -36,3 +36,90 @@
   --target-size: 2.75rem;
   --focus-ring: 3px solid var(--color-focus);
 }
+
+/* Specification132 T02: scoped proposals, pending the single T06 owner checkpoint.
+   These attributes are set only by standalone/app.ts; design0.2.0 remains historical. */
+@font-face {
+  font-family: Fraunces;
+  src: url('./fonts/spec132/fraunces.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Patio UI'; /* Source Sans 3 subset, renamed for its reserved font name. */
+  src: url('./fonts/spec132/patio-ui.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Archivo;
+  src: url('./fonts/spec132/archivo.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+:root[data-candidate="patio"] {
+  color-scheme: light;
+  --color-canvas: #F5EDDA;
+  --color-surface: #FFFAEF;
+  --color-raised: #E9DCC2;
+  --color-text: #273B35;
+  --color-muted: #5D665B;
+  --color-action: #A63D2B;
+  --color-action-hover: #8E3023;
+  --color-action-ink: #FFFAEF;
+  --color-blue: #1D6E83;
+  --color-cyan: #197C75;
+  --color-danger: #A12E3C;
+  --color-focus: #1D6E83;
+  --color-border: #797B6B;
+  --font-ui: 'Patio UI', Arial, sans-serif;
+  --font-display: Fraunces, Georgia, serif;
+  --radius-control: 10px;
+  --radius-card: 18px;
+}
+:root[data-candidate="umbral"] {
+  color-scheme: dark;
+  --color-canvas: #081D22;
+  --color-surface: #102E34;
+  --color-raised: #183B41;
+  --color-text: #EAF4ED;
+  --color-muted: #A7C0BB;
+  --color-action: #FF8062;
+  --color-action-hover: #FF9A81;
+  --color-action-ink: #081D22;
+  --color-blue: #7696FF;
+  --color-cyan: #59D8C4;
+  --color-danger: #FF8B97;
+  --color-focus: #D9F86C;
+  --color-border: #64857F;
+  --font-ui: Archivo, Arial, sans-serif;
+  --font-display: Archivo, Arial, sans-serif;
+  --radius-control: 4px;
+  --radius-card: 6px;
+}
+/* Temporary T02 adapter: existing game art retains its proven functional palette.
+   T03 must provide an explicit candidate game palette/presentation adapter. */
+:root[data-candidate][data-game-presentation="functional"] {
+  color-scheme: dark;
+  --color-canvas: #080d25;
+  --color-surface: #101a3b;
+  --color-raised: #17264c;
+  --color-text: #f7f9ff;
+  --color-muted: #b9c5e5;
+  --color-action: #ffd629;
+  --color-action-hover: #ffe56d;
+  --color-action-ink: #10132d;
+  --color-blue: #145aff;
+  --color-cyan: #50e8e0;
+  --color-danger: #ff4966;
+  --color-focus: #91f5ff;
+  --color-border: #6077a6;
+  --font-ui: Montserrat, Arial, sans-serif;
+  --font-display: Montserrat, Arial, sans-serif;
+  --radius-control: .625rem;
+  --radius-card: 1.25rem;
+}
