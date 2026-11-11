@@ -922,7 +922,9 @@
       "proposalScope": "spec132-t02",
       "runtime": false,
       "productionUse": false,
-      "standaloneCandidateUse": true
+      "standaloneCandidateUse": true,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "fonts/spec132/archivo/METADATA.pb",
@@ -937,7 +939,9 @@
       "proposalScope": "spec132-t02",
       "runtime": false,
       "productionUse": false,
-      "standaloneCandidateUse": true
+      "standaloneCandidateUse": true,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "fonts/spec132/archivo/OFL.txt",
@@ -952,7 +956,9 @@
       "proposalScope": "spec132-t02",
       "runtime": true,
       "productionUse": false,
-      "standaloneCandidateUse": true
+      "standaloneCandidateUse": true,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "fonts/spec132/archivo/SOURCE.json",
@@ -967,7 +973,9 @@
       "proposalScope": "spec132-t02",
       "runtime": false,
       "productionUse": false,
-      "standaloneCandidateUse": true
+      "standaloneCandidateUse": true,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "fonts/spec132/archivo.woff2",
@@ -982,7 +990,9 @@
       "proposalScope": "spec132-t02",
       "runtime": true,
       "productionUse": false,
-      "standaloneCandidateUse": true
+      "standaloneCandidateUse": true,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "fonts/spec132/fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf",
@@ -997,7 +1007,9 @@
       "proposalScope": "spec132-t02",
       "runtime": false,
       "productionUse": false,
-      "standaloneCandidateUse": true
+      "standaloneCandidateUse": true,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "fonts/spec132/fraunces/METADATA.pb",
@@ -1012,7 +1024,9 @@
       "proposalScope": "spec132-t02",
       "runtime": false,
       "productionUse": false,
-      "standaloneCandidateUse": true
+      "standaloneCandidateUse": true,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "fonts/spec132/fraunces/OFL.txt",
@@ -1027,7 +1041,9 @@
       "proposalScope": "spec132-t02",
       "runtime": true,
       "productionUse": false,
-      "standaloneCandidateUse": true
+      "standaloneCandidateUse": true,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "fonts/spec132/fraunces/SOURCE.json",
@@ -1042,7 +1058,9 @@
       "proposalScope": "spec132-t02",
       "runtime": false,
       "productionUse": false,
-      "standaloneCandidateUse": true
+      "standaloneCandidateUse": true,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "fonts/spec132/fraunces.woff2",
@@ -1057,7 +1075,9 @@
       "proposalScope": "spec132-t02",
       "runtime": true,
       "productionUse": false,
-      "standaloneCandidateUse": true
+      "standaloneCandidateUse": true,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "fonts/spec132/patio-ui.woff2",
@@ -1072,7 +1092,9 @@
       "proposalScope": "spec132-t02",
       "runtime": true,
       "productionUse": false,
-      "standaloneCandidateUse": true
+      "standaloneCandidateUse": true,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "fonts/spec132/sourcesans3/METADATA.pb",
@@ -1087,7 +1109,9 @@
       "proposalScope": "spec132-t02",
       "runtime": false,
       "productionUse": false,
-      "standaloneCandidateUse": true
+      "standaloneCandidateUse": true,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "fonts/spec132/sourcesans3/OFL.txt",
@@ -1102,7 +1126,9 @@
       "proposalScope": "spec132-t02",
       "runtime": true,
       "productionUse": false,
-      "standaloneCandidateUse": true
+      "standaloneCandidateUse": true,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "fonts/spec132/sourcesans3/SOURCE.json",
@@ -1117,7 +1143,9 @@
       "proposalScope": "spec132-t02",
       "runtime": false,
       "productionUse": false,
-      "standaloneCandidateUse": true
+      "standaloneCandidateUse": true,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "fonts/spec132/sourcesans3/SourceSans3[wght].ttf",
@@ -1132,7 +1160,9 @@
       "proposalScope": "spec132-t02",
       "runtime": false,
       "productionUse": false,
-      "standaloneCandidateUse": true
+      "standaloneCandidateUse": true,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "masters/spec132/patio-bolas-vignette.svg",
@@ -1149,7 +1179,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 600 400",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "masters/spec132/patio-compact-mark.svg",
@@ -1166,7 +1198,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 64 64",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "masters/spec132/patio-culebreo-master-v1.png",
@@ -1187,8 +1221,10 @@
       "mode": "RGB",
       "alpha": false,
       "registration": "Full intrinsic 3:2; no crop",
-      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent/T06-pending",
-      "reviewEvidence": "../../docs/work/spec132/t02-direction.md"
+      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent-reviewed; T06-owner-selection-pending",
+      "reviewEvidence": "../../docs/work/spec132/t02-direction.md",
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "masters/spec132/patio-host-master-v1.png",
@@ -1209,8 +1245,10 @@
       "mode": "RGBA",
       "alpha": true,
       "registration": "Untrimmed original square",
-      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent/T06-pending",
-      "reviewEvidence": "../../docs/work/spec132/t02-direction.md"
+      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent-reviewed; T06-owner-selection-pending",
+      "reviewEvidence": "../../docs/work/spec132/t02-direction.md",
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "masters/spec132/patio-rebulu-vignette.svg",
@@ -1227,7 +1265,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 600 400",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "masters/spec132/patio-wordmark-outlined.svg",
@@ -1244,7 +1284,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 730 130",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "masters/spec132/patio-wordmark-text.svg",
@@ -1261,7 +1303,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 730 130",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "masters/spec132/umbral-bolas-vignette.svg",
@@ -1278,7 +1322,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 600 400",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "masters/spec132/umbral-compact-mark.svg",
@@ -1295,7 +1341,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 64 64",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "masters/spec132/umbral-host-master-v1.png",
@@ -1316,8 +1364,10 @@
       "mode": "RGBA",
       "alpha": true,
       "registration": "Untrimmed original square",
-      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent/T06-pending",
-      "reviewEvidence": "../../docs/work/spec132/t02-direction.md"
+      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent-reviewed; T06-owner-selection-pending",
+      "reviewEvidence": "../../docs/work/spec132/t02-direction.md",
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "masters/spec132/umbral-rebulu-vignette.svg",
@@ -1334,7 +1384,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 600 400",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "masters/spec132/umbral-wordmark-outlined.svg",
@@ -1351,7 +1403,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 745 130",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "masters/spec132/umbral-wordmark-text.svg",
@@ -1368,7 +1422,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 745 130",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/patio-bolas-vignette.svg",
@@ -1385,7 +1441,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 600 400",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/patio-compact-mark.svg",
@@ -1402,7 +1460,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 64 64",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/patio-culebreo-cover-small.webp",
@@ -1423,8 +1483,10 @@
       "mode": "RGB",
       "alpha": false,
       "registration": "Full intrinsic 3:2; no crop",
-      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent/T06-pending",
-      "reviewEvidence": "../../docs/work/spec132/t02-direction.md"
+      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent-reviewed; T06-owner-selection-pending",
+      "reviewEvidence": "../../docs/work/spec132/t02-direction.md",
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/patio-culebreo-cover.webp",
@@ -1445,8 +1507,10 @@
       "mode": "RGB",
       "alpha": false,
       "registration": "Full intrinsic 3:2; no crop",
-      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent/T06-pending",
-      "reviewEvidence": "../../docs/work/spec132/t02-direction.md"
+      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent-reviewed; T06-owner-selection-pending",
+      "reviewEvidence": "../../docs/work/spec132/t02-direction.md",
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/patio-favicon.svg",
@@ -1463,7 +1527,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 64 64",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/patio-host-small.webp",
@@ -1484,8 +1550,10 @@
       "mode": "RGBA",
       "alpha": true,
       "registration": "Untrimmed original square",
-      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent/T06-pending",
-      "reviewEvidence": "../../docs/work/spec132/t02-direction.md"
+      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent-reviewed; T06-owner-selection-pending",
+      "reviewEvidence": "../../docs/work/spec132/t02-direction.md",
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/patio-host.webp",
@@ -1506,8 +1574,10 @@
       "mode": "RGBA",
       "alpha": true,
       "registration": "Untrimmed original square",
-      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent/T06-pending",
-      "reviewEvidence": "../../docs/work/spec132/t02-direction.md"
+      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent-reviewed; T06-owner-selection-pending",
+      "reviewEvidence": "../../docs/work/spec132/t02-direction.md",
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/patio-rebulu-vignette.svg",
@@ -1524,7 +1594,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 600 400",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/patio-wordmark-inverse.svg",
@@ -1541,7 +1613,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 730 130",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/patio-wordmark.svg",
@@ -1558,7 +1632,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 730 130",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/umbral-bolas-vignette.svg",
@@ -1575,7 +1651,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 600 400",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/umbral-compact-mark.svg",
@@ -1592,7 +1670,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 64 64",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/umbral-favicon.svg",
@@ -1609,7 +1689,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 64 64",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/umbral-host-small.webp",
@@ -1630,8 +1712,10 @@
       "mode": "RGBA",
       "alpha": true,
       "registration": "Untrimmed original square",
-      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent/T06-pending",
-      "reviewEvidence": "../../docs/work/spec132/t02-direction.md"
+      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent-reviewed; T06-owner-selection-pending",
+      "reviewEvidence": "../../docs/work/spec132/t02-direction.md",
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/umbral-host.webp",
@@ -1652,8 +1736,10 @@
       "mode": "RGBA",
       "alpha": true,
       "registration": "Untrimmed original square",
-      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent/T06-pending",
-      "reviewEvidence": "../../docs/work/spec132/t02-direction.md"
+      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent-reviewed; T06-owner-selection-pending",
+      "reviewEvidence": "../../docs/work/spec132/t02-direction.md",
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/umbral-rebulu-vignette.svg",
@@ -1670,7 +1756,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 600 400",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/umbral-wordmark-inverse.svg",
@@ -1687,7 +1775,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 745 130",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/umbral-wordmark.svg",
@@ -1704,7 +1794,9 @@
       "productionUse": false,
       "standaloneCandidateUse": true,
       "viewBox": "0 0 745 130",
-      "hasEmbeddedRaster": false
+      "hasEmbeddedRaster": false,
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "masters/spec132/umbral-culebreo-master-v1.png",
@@ -1725,8 +1817,10 @@
       "mode": "RGB",
       "alpha": false,
       "registration": "Full intrinsic 3:2; no crop",
-      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent/T06-pending",
-      "reviewEvidence": "../../docs/work/spec132/t02-direction.md"
+      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent-reviewed; T06-owner-selection-pending",
+      "reviewEvidence": "../../docs/work/spec132/t02-direction.md",
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/umbral-culebreo-cover.webp",
@@ -1747,8 +1841,10 @@
       "mode": "RGB",
       "alpha": false,
       "registration": "Full intrinsic 3:2; no crop",
-      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent/T06-pending",
-      "reviewEvidence": "../../docs/work/spec132/t02-direction.md"
+      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent-reviewed; T06-owner-selection-pending",
+      "reviewEvidence": "../../docs/work/spec132/t02-direction.md",
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     },
     {
       "path": "exports/spec132/umbral-culebreo-cover-small.webp",
@@ -1769,8 +1865,10 @@
       "mode": "RGB",
       "alpha": false,
       "registration": "Full intrinsic 3:2; no crop",
-      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent/T06-pending",
-      "reviewEvidence": "../../docs/work/spec132/t02-direction.md"
+      "reviewStatus": "director-reviewed-for-proposed-standalone-use; independent-reviewed; T06-owner-selection-pending",
+      "reviewEvidence": "../../docs/work/spec132/t02-direction.md",
+      "independentReviewStatus": "complete-for-proposed-standalone-scope; owner-selection-pending-T06",
+      "independentReviewEvidence": "../../docs/work/spec132/t02-integration-review.md"
     }
   ],
   "deferredAssets": [],
@@ -1988,7 +2086,12 @@
         }
       ],
       "resourceSelection": "assets entries with proposalScope spec132-t02; runtime true is the standalone build allowlist",
-      "limits": "Only candidate discovery/static future Culebreo and native action sketches; no final runtime families, backend integration or owner acceptance"
+      "limits": "Only candidate discovery/static future Culebreo and native action sketches; no final runtime families, backend integration or owner acceptance",
+      "independentReview": {
+        "status": "complete-for-proposed-standalone-scope",
+        "evidence": "../../docs/work/spec132/t02-integration-review.md",
+        "ownerSelection": "pending-single-combined-T06-checkpoint"
+      }
     }
   ],
   "retiredSources": [

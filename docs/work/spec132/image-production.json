@@ -64,7 +64,7 @@
         "bit_depth": 8,
         "png_colour_type": 6
       },
-      "review_status": "Director inspected actual original and cream/dark/checker composites at1024/128/64; released v1 for proposed standalone use, independent and T06 still pending.",
+      "review_status": "director- and independently-reviewed for proposed standalone use; owner selection pending T06",
       "alpha_observation": {
         "extrema": [
           0,
@@ -84,7 +84,9 @@
       "placement_note": "Preserve original full square registration;6\u20138CSSpx breathing room in display box. Apparent raw-view aura is invisible RGB outside alpha; no threshold/trim/edit.",
       "prompt_file_sha256": "4667354b046bbfc91ba54a045b45f62be37f16142048a27dad02fd060bb2b7a5",
       "submitted_prompt_sha256": "35f1373215d886da15bcf6fa3a1226868b74e5a229d89989655215ed0f18602c",
-      "helper_reported_generation_seconds": 53.8
+      "helper_reported_generation_seconds": 53.8,
+      "director_review_status": "Director inspected actual original and cream/dark/checker composites at1024/128/64; released v1 for proposed standalone use, independent and T06 still pending.",
+      "independent_review_evidence": "docs/work/spec132/t02-integration-review.md"
     },
     {
       "id": "t02-umbral-host-v1",
@@ -141,11 +143,13 @@
           1024
         ]
       },
-      "review_status": "Director inspected original/composites at1024/128/64; released v1 for proposed standalone use, independent and T06 still pending.",
+      "review_status": "director- and independently-reviewed for proposed standalone use; owner selection pending T06",
       "directed_variance": "Director accepts front tips as two-pronged nonhuman appendages despite palm-like appearance; welcoming pose preserves cocuyo identity. Exact original no-human-hands prompt retained unchanged.",
       "prompt_file_sha256": "dfdab020ffc14d731dfdb95516b3e1ca7b0f21b6af3555f84a32b0706138dade",
       "submitted_prompt_sha256": "847007d3d6be0b412f3b5af4dbfc4c9f7da7535edcc8dccb613547767b842077",
-      "helper_reported_generation_seconds": 63.0
+      "helper_reported_generation_seconds": 63.0,
+      "director_review_status": "Director inspected original/composites at1024/128/64; released v1 for proposed standalone use, independent and T06 still pending.",
+      "independent_review_evidence": "docs/work/spec132/t02-integration-review.md"
     },
     {
       "id": "t02-patio-culebreo-v1",
@@ -185,10 +189,12 @@
         255,
         255
       ],
-      "review_status": "Director inspected original and actual288/320/600px proofs; released v1 for proposed standalone use, independent/T06 pending.",
+      "review_status": "director- and independently-reviewed for proposed standalone use; owner selection pending T06",
       "prompt_file_sha256": "fdacea51c8c36c1fcb564a8f373e7636b65628bc1753f89922cf76c07e9c1a06",
       "submitted_prompt_sha256": "6c6b1247e114e93bfc0ba8f359468711047b69b7f607eac3daf625a00904ca84",
-      "helper_reported_generation_seconds": 48.3
+      "helper_reported_generation_seconds": 48.3,
+      "director_review_status": "Director inspected original and actual288/320/600px proofs; released v1 for proposed standalone use, independent/T06 pending.",
+      "independent_review_evidence": "docs/work/spec132/t02-integration-review.md"
     },
     {
       "id": "t02-umbral-culebreo-v1",
@@ -231,8 +237,10 @@
         255,
         255
       ],
-      "review_status": "Director inspected original and actual288/320/600px proofs with Patio pair; released v1 for proposed standalone use, independent/T06 pending.",
-      "directed_variance": "Director accepts rounder/larger head-eye and glossier scale highlights than satin wording: friendly small-size recognition preserved, with no neon/plastic/aggressive-armour treatment. Exact original prompt unchanged."
+      "review_status": "director- and independently-reviewed for proposed standalone use; owner selection pending T06",
+      "directed_variance": "Director accepts rounder/larger head-eye and glossier scale highlights than satin wording: friendly small-size recognition preserved, with no neon/plastic/aggressive-armour treatment. Exact original prompt unchanged.",
+      "director_review_status": "Director inspected original and actual288/320/600px proofs with Patio pair; released v1 for proposed standalone use, independent/T06 pending.",
+      "independent_review_evidence": "docs/work/spec132/t02-integration-review.md"
     }
   ],
   "official_support_verified": {
@@ -269,5 +277,12 @@
     "modified": false,
     "sdk_runtime": "isolated uv; openai3.49.0/brotli1.2.1 observed in startup preflight; no application dependency added",
     "single_call_retry_control": "unexposed; SDK internal attempts not counted as measured manual invocations"
+  },
+  "initial_t02_independent_review": {
+    "status": "complete",
+    "inspected_source_tip": "0cd139f8bc2f0b735d37bc2c00dc000cc21ff6e3",
+    "integration_merge": "c96f262adf25b15a79cad2cad3d746e1ea73bf37",
+    "evidence": "docs/work/spec132/t02-integration-review.md",
+    "owner_selection": "pending-T06"
   }
 }
