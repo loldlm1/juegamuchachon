@@ -93,3 +93,22 @@ test('restart remains available during a pending animation and discards its late
     root.rebuluCleanup!()
   }finally{(globalThis as any).window=oldWindow;crypto.getRandomValues=oldRandom}
 })
+
+test('a standalone fixture keeps its loader and deterministic seed when startup is retried',async()=>{
+  const oldWindow=(globalThis as any).window,oldRandom=crypto.getRandomValues.bind(crypto)
+  ;(globalThis as any).window=new EventTarget();crypto.getRandomValues=((a:Uint32Array)=>{a[0]=99;return a}) as any
+  let attempts=0,drawn:any,destroyed=0
+  const root=new Element(),view={draw:(state:any)=>{drawn=structuredClone(state)},select:()=>{},animate:async()=>{},destroy:()=>{destroyed++}}
+  const loader=async()=>{attempts++;if(attempts===1)throw Error('fixture startup failure');return {createBoardView:async()=>view}}
+  try {
+    await mountRebulu(root as any,loader,{seed:()=>7})
+    root.querySelector('#rebulu-start').dispatchEvent(new Event('click'))
+    for(let i=0;i<8;i++)await Promise.resolve()
+    assert.equal(attempts,2,'retry must use the selected local renderer, rather than the default application loader')
+    const {newRound}=await import('./engine.ts')
+    assert.deepEqual(drawn.grid,newRound(7).grid)
+    root.querySelector('#rebulu-start').dispatchEvent(new Event('click'))
+    assert.deepEqual(drawn.grid,newRound(7).grid)
+    root.rebuluCleanup!();assert.equal(destroyed,1)
+  }finally{root.rebuluCleanup?.();(globalThis as any).window=oldWindow;crypto.getRandomValues=oldRandom}
+})

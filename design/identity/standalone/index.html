@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-VE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Juegamuchachón · Práctica local</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="preview-header"><img src="./exports/wordmark.svg" alt="Juegamuchachón" width="280" height="64"><p>Vista local · Presentación funcional</p></header>
+  <main id="main" tabindex="-1"></main>
+  <aside class="review-tools" aria-label="Herramientas de revisión">
+    <details><summary>Revisar estados</summary>
+      <p>Escenarios locales para revisar la presentación. Elige antes de entrar a Práctica.</p>
+      <label for="practice-fixture">Escenario local de Rebulú</label><select id="practice-fixture" class="select"></select>
+      <p>El tablero repetible comienza siempre igual. Intercambia la segunda pieza de la primera fila con la de abajo: 24 puntos y cascada ×3.</p>
+    </details>
+  </aside>
+  <footer class="preview-footer">Muestra independiente: sin sesión, servicios ni guardado. <a href="./licenses/rebulu.txt">Licencias de Rebulú</a> · <a href="./fonts/OFL.txt">Licencia Montserrat</a></footer>
+  <template id="catalog-template">
+    <section class="catalog" aria-labelledby="catalog-title">
+      <h1 id="catalog-title">Explorar juegos</h1>
+      <article class="card"><h2>Rebulú</h2><p>Forma combinaciones de tres o más. Activa poderes y encadena cascadas en una ronda de tres minutos.</p>
+        <p>Práctica a solas en tu navegador. Sin entrada, premios ni cambios en tus chapitas o ranking.</p>
+        <a class="btn" href="#practica/rebulu">Practicar Rebulú</a>
+      </article>
+      <p>Esta muestra usa el juego local actual. La nueva identidad visual se revisará en la siguiente etapa.</p>
+    </section>
+  </template>
+  <template id="practice-template">
+    <section id="rebulu-practice" class="rebulu-practice" data-game-key="rebulu" data-game-release="0.1.0" data-status="loading">
+      <header class="rebulu-header"><h1 tabindex="-1">Rebulú <span>Práctica · 0.1.0</span></h1>
+        <details id="rebulu-menu"><summary>Menú</summary><div class="rebulu-help">
+          <p>Práctica a solas en tu navegador. Sin entrada, premios ni cambios en tus chapitas o ranking.</p>
+          <p>Ronda de tres minutos. Cada minuto empieza una etapa: las nuevas piezas pasan de cuatro a cinco y seis tipos. Conservas el tablero, los puntos y los poderes.</p>
+          <p>Forma líneas de tres piezas iguales. Cuatro en vertical crean un limpiafila; cuatro en horizontal, un limpiacolumna. Los cruces crean una explosión local y cinco en línea un limpiacolor. Toca un poder para activarlo.</p>
+          <p>El reloj local continúa al abrir este menú.</p>
+          <a href="#catalogo">Volver al catálogo</a>
+        </div></details>
+      </header>
+      <div class="rebulu-hud"><p>Puntos <strong id="rebulu-score">0</strong></p><p>Tiempo <strong id="rebulu-time">3:00</strong></p><p aria-live="polite" aria-atomic="true">Etapa de dificultad <strong id="rebulu-phase">1 de 3</strong></p></div>
+      <p id="rebulu-status" role="status" aria-live="polite">Preparando práctica…</p>
+      <div id="rebulu-board" class="rebulu-board" role="application" tabindex="0" aria-label="Tablero de Rebulú: siete columnas y nueve filas" aria-describedby="rebulu-controls rebulu-cell"></div>
+      <p id="rebulu-cell" aria-live="polite">Fila 1, columna 1.</p>
+      <p id="rebulu-controls">Toca dos piezas vecinas o desliza para intercambiarlas. Con teclado: flechas para moverte, Enter o Espacio para elegir, Escape para cancelar.</p>
+      <div class="rebulu-actions" role="group" aria-label="Acciones de práctica"><button id="rebulu-start" type="button" disabled>Empezar práctica</button><button id="rebulu-restart" type="button" disabled>Volver a practicar</button><a id="rebulu-exit" href="#catalogo">Salir de práctica</a></div>
+      <p id="rebulu-end" hidden>Práctica terminada. Tu puntuación permanece solo en este navegador.</p>
+    </section>
+  </template>
+</body>
+</html>

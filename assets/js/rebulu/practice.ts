@@ -3,9 +3,10 @@ import type {LocalState} from './session.ts'
 import type {Position} from './engine.ts'
 
 const names=['','diamante','hexágono','cuadrado con equis','círculo','triángulo','cruz','explosión','limpiafila','limpiacolumna','limpiacolor']
-type PracticeRoot=HTMLElement & {rebuluCleanup?:()=>void}
+export type PracticeRoot=HTMLElement & {rebuluCleanup?:()=>void}
+export type PracticeOptions={seed?:()=>number}
 
-export async function mountRebulu(root:PracticeRoot, loadScene:()=>Promise<Pick<typeof import('./scene.ts'),'createBoardView'>>=()=>import('./scene.ts')) {
+export async function mountRebulu(root:PracticeRoot, loadScene:()=>Promise<Pick<typeof import('./scene.ts'),'createBoardView'>>=()=>import('./scene.ts'), options:PracticeOptions={}) {
   if(root.rebuluCleanup) return
   const host=root.querySelector<HTMLElement>('#rebulu-board')!
   const start=root.querySelector<HTMLButtonElement>('#rebulu-start')!,restart=root.querySelector<HTMLButtonElement>('#rebulu-restart')!
@@ -49,7 +50,7 @@ export async function mountRebulu(root:PracticeRoot, loadScene:()=>Promise<Pick<
     const view=await createBoardView(host,{choose,tick:()=>session?.tick()})
     // Application.init is async: navigation may have disposed this mount meanwhile.
     if(disposed||!root.isConnected){view.destroy();cleanup();return}
-    session=createSession(view,{now:()=>performance.now(),seed:()=>crypto.getRandomValues(new Uint32Array(1))[0],change:update})
+    session=createSession(view,{now:()=>performance.now(),seed:options.seed??(()=>crypto.getRandomValues(new Uint32Array(1))[0]),change:update})
     view.draw(session.snapshot())
     on(start,'click',()=>{session?.start();host.focus();describe({row:0,column:0})})
     on(restart,'click',()=>{session?.start();host.focus();describe({row:0,column:0})})
@@ -60,12 +61,12 @@ export async function mountRebulu(root:PracticeRoot, loadScene:()=>Promise<Pick<
       else if(['Enter',' '].includes(event.key)){event.preventDefault();choose(session!.current())}
       else if(event.key==='Escape'){event.preventDefault();session?.cancel()}
     }) as EventListener)
-    start.disabled=false
+    start.disabled=false;start.textContent='Empezar práctica'
   }catch {
     if(disposed)return
     session?.dispose();root.dataset.status='error';status.textContent='No pudimos iniciar la práctica.'
     start.disabled=false;start.hidden=false;start.textContent='Volver a intentar'
-    on(start,'click',()=>{cleanup();void mountRebulu(root)})
+    on(start,'click',()=>{cleanup();void mountRebulu(root,loadScene,options)})
   }
 }
 export function initRebuluPractice(){

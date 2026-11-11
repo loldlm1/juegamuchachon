@@ -1,0 +1,24 @@
+@import "tailwindcss" source(none);
+@import "../../../assets/css/rebulu.css";
+@source "./index.html";
+@plugin "daisyui" { themes: false; logs: false; }
+
+body {margin:0;background:var(--color-canvas);color:var(--color-text);font-family:var(--font-ui);line-height:1.5}
+.preview-header,.catalog,.review-tools,.preview-footer {width:min(100% - 2rem,48rem);margin:1.5rem auto}
+.preview-header img {width:min(100%,17.5rem);height:auto}
+.preview-header p,.preview-footer,.catalog>p {color:var(--color-muted);font-size:.875rem}
+.catalog {display:grid;gap:1.5rem}
+.catalog h1 {font-size:1.75rem;font-weight:850}
+.catalog h2 {font-size:1.5rem;font-weight:800}
+.catalog .card {display:grid;gap:1rem;padding:1.5rem;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-card)}
+.catalog .btn {justify-self:start;min-height:44px;height:auto;padding:.75rem 1rem;background:var(--color-action);border-color:var(--color-action);color:var(--color-action-ink);border-radius:var(--radius-control);font:750 1rem var(--font-ui);text-decoration:none}
+.review-tools {border-top:1px solid var(--color-border);padding-top:1rem;font-size:.875rem}
+.review-tools summary {cursor:pointer;min-height:44px;padding:.5rem 0;color:var(--color-focus)}
+.review-tools p {margin:.75rem 0}
+.review-tools label {display:block;margin-bottom:.5rem}
+.review-tools select {width:100%;height:auto;min-height:44px;padding:.75rem;background:var(--color-surface);color:var(--color-text);border:1px solid var(--color-border);border-radius:var(--radius-control)}
+.preview-footer a {color:var(--color-focus);display:inline-block;padding:.75rem 0}
+:focus-visible {outline:var(--focus-ring);outline-offset:3px}
+.skip-link {position:absolute;left:1rem;top:-10rem;background:var(--color-action);color:var(--color-action-ink);padding:.75rem;z-index:10}
+.skip-link:focus {top:1rem}
+.rebulu-practice {min-height:auto}

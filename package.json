@@ -5,14 +5,19 @@
     "test:e2e": "playwright test",
     "test:wallet-restart": "node test/probes/wallet-restart.mjs",
     "test:e2e:install": "playwright install --only-shell chromium",
-    "test:match-restart": "node test/probes/match-restart.mjs"
+    "test:match-restart": "node test/probes/match-restart.mjs",
+    "design:build": "node design/identity/standalone/build.mjs",
+    "design:check": "tsc -p design/identity/standalone/tsconfig.json",
+    "design:serve": "node design/identity/standalone/serve.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",
     "@tailwindcss/cli": "4.3.3",
     "daisyui": "5.5.20",
+    "esbuild": "0.25.4",
     "jsqr": "1.4.0",
-    "tailwindcss": "4.3.3"
+    "tailwindcss": "4.3.3",
+    "typescript": "7.0.2"
   },
   "engines": {
     "node": ">=22 <27"
