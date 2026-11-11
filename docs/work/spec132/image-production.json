@@ -26,9 +26,9 @@
     "estimated_task_charges_usd": null,
     "estimate_basis": "Official selected-dimension/high-quality calculator output estimates; exclude all input, retry and billing adjustments. Total actual task charge remains unknown.",
     "helper_usage_telemetry": "Inspected helper saves image output and duration; no response usage/billing is exposed. Retain estimates and unknown completion/billing separately.",
-    "estimated_image_output_total_usd": 0.43464,
+    "estimated_image_output_total_usd": 0.59928,
     "planned_additional_six_board_output_estimate_usd": 0.24696,
-    "planned_estimate_limits": "Six selected concept boards at1536x1024/high; output-only estimate excludes all reference/prompt input, retries and adjustments. All six exact prompts are now released; actual charge/balance unknown."
+    "planned_estimate_limits": "Six additional concept-board jobs all succeeded with terminal0 and full PNGs. Output-only estimate excludes all reference/prompt input, retries and adjustments; actual charge/balance unknown."
   },
   "jobs": [
     {
@@ -509,7 +509,7 @@
       "actual_usage": null,
       "actual_charge_usd": null,
       "fallback_invocations": 0,
-      "review_status": "Root inspected original; director and independent output review pending; owner selection pending",
+      "review_status": "Director personally inspected1536px and1024px; scoped conceptPASS with disclosed crop/geometry/type/freeze limits; fresh independent review and owner selection pending",
       "dry_run_sha256": "165b874a946a923188bac9967da9d5629136cc2ad6eb219f0a8239962221932a",
       "submitted_at_utc": "2026-11-11T19:10:30.810403+00:00",
       "completion": "Local CLI terminal0 and full PNG decode verified; original retained; response usage/billing unexposed",
@@ -523,7 +523,9 @@
       },
       "png_full_decode_verified": true,
       "helper_reported_generation_seconds": 57.2,
-      "observed_terminal_exit": 0
+      "observed_terminal_exit": 0,
+      "director_review_evidence": "docs/work/spec132/t06-identity-board-output-review.md",
+      "director_review_sha256": "c90d3b69e0e0904cee0c3768718471a8c59776aedc0997be88768daa5bf4d5ec"
     },
     {
       "id": "t06-umbral-web-identity-board-v1",
@@ -598,7 +600,7 @@
       "actual_usage": null,
       "actual_charge_usd": null,
       "fallback_invocations": 0,
-      "review_status": "Root inspected original; director and independent output review pending; owner selection pending",
+      "review_status": "Director personally inspected1536px and1024px; scoped conceptPASS with disclosed crop/geometry/type/freeze limits; fresh independent review and owner selection pending",
       "dry_run_sha256": "8aafb3f26f53e92ee7443af36576bf4b60b57a841e1faefd1284045b23670c6d",
       "submitted_at_utc": "2026-11-11T19:10:30.810403+00:00",
       "completion": "Local CLI terminal0 and full PNG decode verified; original retained; response usage/billing unexposed",
@@ -612,12 +614,14 @@
       },
       "png_full_decode_verified": true,
       "helper_reported_generation_seconds": 59.8,
-      "observed_terminal_exit": 0
+      "observed_terminal_exit": 0,
+      "director_review_evidence": "docs/work/spec132/t06-identity-board-output-review.md",
+      "director_review_sha256": "c90d3b69e0e0904cee0c3768718471a8c59776aedc0997be88768daa5bf4d5ec"
     },
     {
       "id": "t06-patio-rebulu-identity-board-v1",
       "ticket": 138,
-      "status": "client-invocation-starting",
+      "status": "succeeded",
       "reason": "Owner requests whole game identity direction images with type/palette/pieces/effects/desktop/mobile before further mockup finalization",
       "director_handoff": "docs/work/spec132/t06-identity-board-direction-rebulu-release.md",
       "director_handoff_sha256": "f888013bd8f47c77e2f668478a31189cfb8b5b4ae3f99c8c7bb8082c5d030e58",
@@ -673,15 +677,28 @@
       "actual_usage": null,
       "actual_charge_usd": null,
       "fallback_invocations": 0,
-      "review_status": "not generated; director and independent output review plus owner selection pending",
+      "review_status": "Director personally inspected1536px and1024px; scoped conceptPASS with disclosed crop/geometry/type/freeze limits; fresh independent review and owner selection pending",
       "dry_run_sha256": "bd87cdba207f9c19d8400541ab90fe7206cbea430de7ba7d333794b54fae1d2a",
       "submitted_at_utc": "2026-11-11T19:14:13.725014+00:00",
-      "completion": "Pending live invocation; no server completion or billing inferred"
+      "completion": "Local CLI terminal0 and full PNG decode verified; original retained; response usage/billing unexposed",
+      "completed_at_utc": "2026-11-11T19:21:19.930391+00:00",
+      "output_sha256": "040b65d295a93d6e000a02094f9550038cbacd3a8f15d32e4fdf1f4e9feb8a91",
+      "output_bytes": 2141824,
+      "decoded_header": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB"
+      },
+      "png_full_decode_verified": true,
+      "helper_reported_generation_seconds": 53.7,
+      "observed_terminal_exit": 0,
+      "director_review_evidence": "docs/work/spec132/t06-identity-board-output-review.md",
+      "director_review_sha256": "c90d3b69e0e0904cee0c3768718471a8c59776aedc0997be88768daa5bf4d5ec"
     },
     {
       "id": "t06-umbral-rebulu-identity-board-v1",
       "ticket": 138,
-      "status": "client-invocation-starting",
+      "status": "succeeded",
       "reason": "Owner requests whole game identity direction images with type/palette/pieces/effects/desktop/mobile before further mockup finalization",
       "director_handoff": "docs/work/spec132/t06-identity-board-direction-rebulu-release.md",
       "director_handoff_sha256": "f888013bd8f47c77e2f668478a31189cfb8b5b4ae3f99c8c7bb8082c5d030e58",
@@ -737,15 +754,28 @@
       "actual_usage": null,
       "actual_charge_usd": null,
       "fallback_invocations": 0,
-      "review_status": "not generated; director and independent output review plus owner selection pending",
+      "review_status": "Director personally inspected1536px and1024px; scoped conceptPASS with disclosed crop/geometry/type/freeze limits; fresh independent review and owner selection pending",
       "dry_run_sha256": "680dd3f1bee83020c64061c866cc86cceb948c2ef5fd61d192bbc689566cd2c6",
       "submitted_at_utc": "2026-11-11T19:14:13.725014+00:00",
-      "completion": "Pending live invocation; no server completion or billing inferred"
+      "completion": "Local CLI terminal0 and full PNG decode verified; original retained; response usage/billing unexposed",
+      "completed_at_utc": "2026-11-11T19:21:19.993263+00:00",
+      "output_sha256": "8e7e1f809adf2f1887df5d19270ee16ea747da6a513db03f0fa0ec1b3ea61488",
+      "output_bytes": 2030538,
+      "decoded_header": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB"
+      },
+      "png_full_decode_verified": true,
+      "helper_reported_generation_seconds": 60.4,
+      "observed_terminal_exit": 0,
+      "director_review_evidence": "docs/work/spec132/t06-identity-board-output-review.md",
+      "director_review_sha256": "c90d3b69e0e0904cee0c3768718471a8c59776aedc0997be88768daa5bf4d5ec"
     },
     {
       "id": "t06-patio-bolas-identity-board-v1",
       "ticket": 138,
-      "status": "prepared-not-submitted",
+      "status": "succeeded",
       "reason": "Whole game identity direction image with type/palette/ordinary+special ball family/launcher/effects/desktop/mobile for image-first review",
       "director_handoff": "docs/work/spec132/t06-identity-board-direction-bolas-release.md",
       "director_handoff_sha256": "7e67672d05905133096d71bd662b857be6275aa41e0a22974cdfac62f3b3cb40",
@@ -755,7 +785,7 @@
       "route": "installed-imagegen-cli-api",
       "operation": "edit",
       "intent": "New identity board composed from ordered references; no original overwrite/edit target",
-      "manual_invocations": 0,
+      "manual_invocations": 1,
       "input_images": [
         {
           "index": 1,
@@ -815,13 +845,28 @@
       "actual_usage": null,
       "actual_charge_usd": null,
       "fallback_invocations": 0,
-      "review_status": "not generated; director and independent output review plus owner selection pending",
-      "dry_run_sha256": "30d267d24878b3e03673bad0cb8fa9bf20db15e50ef7938b7475740864761e00"
+      "review_status": "Director personally inspected1536px and1024px; scoped conceptPASS with disclosed crop/geometry/type/freeze limits; fresh independent review and owner selection pending",
+      "dry_run_sha256": "30d267d24878b3e03673bad0cb8fa9bf20db15e50ef7938b7475740864761e00",
+      "submitted_at_utc": "2026-11-11T19:15:43.669862+00:00",
+      "completion": "Local CLI terminal0 and full PNG decode verified; original retained; response usage/billing unexposed",
+      "completed_at_utc": "2026-11-11T19:21:20.034505+00:00",
+      "output_sha256": "d2467aa74f564cfbfd700ef77f50172ff966bf32f26b8876c821a2d2a54425a8",
+      "output_bytes": 1948915,
+      "decoded_header": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB"
+      },
+      "png_full_decode_verified": true,
+      "helper_reported_generation_seconds": 54.2,
+      "observed_terminal_exit": 0,
+      "director_review_evidence": "docs/work/spec132/t06-identity-board-output-review.md",
+      "director_review_sha256": "c90d3b69e0e0904cee0c3768718471a8c59776aedc0997be88768daa5bf4d5ec"
     },
     {
       "id": "t06-umbral-bolas-identity-board-v1",
       "ticket": 138,
-      "status": "prepared-not-submitted",
+      "status": "succeeded",
       "reason": "Whole game identity direction image with type/palette/ordinary+special ball family/launcher/effects/desktop/mobile for image-first review",
       "director_handoff": "docs/work/spec132/t06-identity-board-direction-bolas-release.md",
       "director_handoff_sha256": "7e67672d05905133096d71bd662b857be6275aa41e0a22974cdfac62f3b3cb40",
@@ -831,7 +876,7 @@
       "route": "installed-imagegen-cli-api",
       "operation": "edit",
       "intent": "New identity board composed from ordered references; no original overwrite/edit target",
-      "manual_invocations": 0,
+      "manual_invocations": 1,
       "input_images": [
         {
           "index": 1,
@@ -891,8 +936,23 @@
       "actual_usage": null,
       "actual_charge_usd": null,
       "fallback_invocations": 0,
-      "review_status": "not generated; director and independent output review plus owner selection pending",
-      "dry_run_sha256": "f15ed7cfc24d6f6569ce3c7aeeeac2dd32173e645f2242684a01d07613314f6e"
+      "review_status": "Director personally inspected1536px and1024px; scoped conceptPASS with disclosed crop/geometry/type/freeze limits; fresh independent review and owner selection pending",
+      "dry_run_sha256": "f15ed7cfc24d6f6569ce3c7aeeeac2dd32173e645f2242684a01d07613314f6e",
+      "submitted_at_utc": "2026-11-11T19:15:43.669862+00:00",
+      "completion": "Local CLI terminal0 and full PNG decode verified; original retained; response usage/billing unexposed",
+      "completed_at_utc": "2026-11-11T19:21:20.078869+00:00",
+      "output_sha256": "3a683db4f882d76a573706f9ab780de6cded7bdabb249709b5635021ee72eff8",
+      "output_bytes": 1937382,
+      "decoded_header": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB"
+      },
+      "png_full_decode_verified": true,
+      "helper_reported_generation_seconds": 57.5,
+      "observed_terminal_exit": 0,
+      "director_review_evidence": "docs/work/spec132/t06-identity-board-output-review.md",
+      "director_review_sha256": "c90d3b69e0e0904cee0c3768718471a8c59776aedc0997be88768daa5bf4d5ec"
     }
   ],
   "official_support_verified": {
@@ -937,5 +997,22 @@
     "integration_merge": "c96f262adf25b15a79cad2cad3d746e1ea73bf37",
     "evidence": "docs/work/spec132/t02-integration-review.md",
     "owner_selection": "pending-T06"
+  },
+  "board_review_boundary": {
+    "all_six_generated": true,
+    "client_terminal_exits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "active_jobs": 0,
+    "additional_generation_selected": false,
+    "scope": "Complete proposed visual directions, not completed production asset families/native geometry/runtime approval",
+    "independent_output_review": "pending",
+    "owner_selections": "pending",
+    "required_listening": "pending-unwaived"
   }
 }
