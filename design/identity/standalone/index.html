@@ -1,33 +1,42 @@
 <!doctype html>
-<html lang="es-VE">
+<html lang="es-VE" data-candidate="patio">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Juegamuchachón · Práctica local</title>
+  <title>Juegamuchachón · Arcade local</title>
+  <link id="platform-icon" rel="icon" type="image/svg+xml" href="./exports/spec132/patio-favicon.svg">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
-  <header class="preview-header"><img src="./exports/wordmark.svg" alt="Juegamuchachón" width="280" height="64"><p>Vista local · Presentación funcional</p></header>
+  <header class="preview-header"><a href="#catalogo" class="brand"><img id="platform-wordmark" alt="Juegamuchachón" width="440" height="100"></a><p>Arcade para gente grande</p></header>
   <main id="main" tabindex="-1"></main>
   <aside class="review-tools" aria-label="Herramientas de revisión">
     <details><summary>Revisar estados</summary>
-      <p>Escenarios locales para revisar la presentación. Elige antes de entrar a Práctica.</p>
+      <p>Dos propuestas en desarrollo para una única revisión conjunta. Rebulú conserva aquí su presentación funcional actual hasta la siguiente etapa de diseño del juego. No son una identidad aprobada. Elige antes de entrar a Práctica.</p>
+      <label for="identity-candidate">Propuesta de identidad</label><select id="identity-candidate" class="select"></select>
+      <label for="art-fixture">Estado de las ilustraciones</label><select id="art-fixture" class="select"><option value="natural">Carga real</option><option value="loading">Carga fija para revisión</option><option value="failure">Ilustración no disponible</option></select>
+      <div class="mark-proof" aria-label="Símbolo a tamaño pequeño"><img data-compact-symbol alt="Símbolo de la propuesta, 32 píxeles" width="32" height="32"><img data-compact-symbol alt="Símbolo de la propuesta, 24 píxeles" width="24" height="24"><img data-compact-symbol alt="Símbolo de la propuesta, 16 píxeles" width="16" height="16"><span>32 px · 24 px · 16 px</span></div>
       <label for="practice-fixture">Escenario local de Rebulú</label><select id="practice-fixture" class="select"></select>
       <p>El tablero repetible comienza siempre igual. Intercambia la segunda pieza de la primera fila con la de abajo: 24 puntos y cascada ×3.</p>
     </details>
   </aside>
-  <footer class="preview-footer">Muestra independiente: sin sesión, servicios ni guardado. <a href="./licenses/rebulu.txt">Licencias de Rebulú</a> · <a href="./fonts/OFL.txt">Licencia Montserrat</a></footer>
+  <footer class="preview-footer">Muestra local: sin sesión, servicios ni guardado. Licencias: <a href="./licenses/rebulu.txt">Rebulú</a> · <a href="./fonts/OFL.txt">Montserrat</a> · <a href="./fonts/spec132/fraunces/OFL.txt">Fraunces</a> · <a href="./fonts/spec132/sourcesans3/OFL.txt">Source Sans 3</a> · <a href="./fonts/spec132/archivo/OFL.txt">Archivo</a></footer>
   <template id="catalog-template">
     <section class="catalog" aria-labelledby="catalog-title">
-      <h1 id="catalog-title">Explorar juegos</h1>
-      <article class="card"><h2>Rebulú</h2><p>Forma combinaciones de tres o más. Activa poderes y encadena cascadas en una ronda de tres minutos.</p>
-        <p>Práctica a solas en tu navegador. Sin entrada, premios ni cambios en tus chapitas o ranking.</p>
-        <a class="btn" href="#practica/rebulu">Practicar Rebulú</a>
-      </article>
-      <p>Esta muestra usa el juego local actual. La nueva identidad visual se revisará en la siguiente etapa.</p>
+      <div class="welcome"><div class="welcome-copy"><p class="eyebrow" data-candidate-eyebrow></p><h1 id="catalog-title">Explorar juegos</h1><p class="welcome-invitation" data-candidate-invitation></p><p>Practica a tu ritmo y descubre tu próximo pique.</p></div>
+        <figure class="art-frame host-art" data-art="host"><img alt="" width="1024" height="1024"><figcaption data-art-status role="status">Preparando ilustración…</figcaption></figure>
+      </div>
+      <div class="game-list"><h2 class="game-list-heading">Escoge tu juego</h2><div class="game-grid">
+        <article class="game-card rebulu-card"><div class="game-intro"><span class="game-number" aria-hidden="true">01</span><p class="eyebrow">Combina · encadena</p><h2>Rebulú</h2><p class="world-name" data-world="rebulu"></p></div><p>Intercambia piezas. Forma combinaciones y encadena cascadas.</p><p class="mode-note">Práctica local · tres minutos. Sin entrada, premios ni cambios en tus chapitas o ranking.</p><a class="btn primary-action" href="#practica/rebulu">Practicar Rebulú</a><figure class="art-frame game-vignette" data-art="rebulu-vignette"><img alt="Un intercambio forma tres piezas iguales y abre una cascada" width="600" height="400"><figcaption data-art-status role="status">Preparando ilustración…</figcaption></figure></article>
+        <article class="game-card bolas-card"><div class="game-intro"><span class="game-number" aria-hidden="true">02</span><p class="eyebrow">Apunta · dispara</p><h2>¡Qué Bolas!</h2><p class="world-name" data-world="bolas"></p></div><p>Apunta, dispara y reúne bolas del mismo color.</p><p class="mode-note">La muestra interactiva de esta propuesta está en preparación.</p><button class="btn" type="button" disabled>Práctica en preparación</button><figure class="art-frame game-vignette" data-art="bolas-vignette"><img alt="Un disparo conecta con un grupo de bolas iguales y desprende otras" width="600" height="400"><figcaption data-art-status role="status">Preparando ilustración…</figcaption></figure></article>
+        <article class="future-card"><figure class="art-frame culebreo-art" data-art="culebreo"><img alt="Ilustración conceptual de Culebreo, juego futuro" width="1536" height="1024"><figcaption data-art-status role="status">Preparando ilustración…</figcaption></figure><div class="future-copy"><p class="eyebrow">Próximamente · En proyecto</p><h2>Culebreo</h2><p>El juego de serpientes de Juegamuchachón. Sigue en proyecto y aún no se puede jugar.</p><a class="text-action" href="#juego/culebreo">Conocer Culebreo <span aria-hidden="true">↗</span></a></div></article>
+      </div></div>
     </section>
+  </template>
+  <template id="culebreo-template">
+    <section class="game-detail" aria-labelledby="culebreo-title"><a class="text-action back-action" href="#catalogo">Volver a juegos</a><div class="detail-title"><p class="eyebrow">Juego futuro · En proyecto</p><h1 id="culebreo-title" tabindex="-1">Culebreo</h1><p>La curiosidad ya tiene nombre.</p></div><figure class="art-frame detail-art" data-art="culebreo"><img alt="Ilustración conceptual de Culebreo, juego futuro" width="1536" height="1024"><figcaption data-art-status role="status">Preparando ilustración…</figcaption></figure><div class="detail-information"><h2>Esto apenas está tomando forma</h2><p>Culebreo es un juego futuro. Esta ilustración presenta una dirección visual: no anuncia reglas, poderes ni una fecha de lanzamiento.</p><p>Aún no está disponible para practicar ni entrar en salas.</p><button class="btn" type="button" disabled>Aún no disponible</button></div></section>
   </template>
   <template id="practice-template">
     <section id="rebulu-practice" class="rebulu-practice" data-game-key="rebulu" data-game-release="0.1.0" data-status="loading">

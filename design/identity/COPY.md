@@ -242,3 +242,17 @@ Financial pending/review states are real domain meanings illustrated with synthe
 ## Compatibility and selection history
 
 The [former treatment route](treatments/) now opens the maintained catalog. `treatment=clean` explains in Spanish that B · Formas claras was retired after the owner selected A. Missing/unknown treatment opens A without that notice. [Selection evidence](../../docs/work/spec83/selection-84.md) and [historical seed notes](treatments/README.md) retain exact comparison sources. The source selection supplies no unseen-art or target approval.
+
+## Spec132 T02 — scoped discovery proposals
+
+The [working standalone successor](standalone/README.md) uses the [director’s two proposed systems](../../docs/work/spec132/t02-direction.md), pending the single combined T06 owner checkpoint. This scoped copy supersedes older availability/retired-game examples only in that entry; original approvals above remain historical.
+
+| Context | Spanish copy / meaning |
+| --- | --- |
+| Patio invitation | “Pasa y escoge.” / “Aquí se viene a jugar.”; Ñapa is decorative beside native heading “Explorar juegos”. |
+| Umbral invitation | “Sigue la luz.” / “Tu próxima jugada empieza aquí.”; Faro is decorative, with the same useful discovery subjects. |
+| Rebulú | “Intercambia piezas. Forma combinaciones y encadena cascadas.” / “Practicar Rebulú”. Practice remains local, without entrada, prizes, chapita or ranking changes. |
+| ¡Qué Bolas! | “Apunta, dispara y reúne bolas del mismo color.”; the disabled “Práctica en preparación” describes the pending local T04 comparison truthfully. |
+| Future Culebreo | “El juego de serpientes de Juegamuchachón.” / “En proyecto” / “Conocer Culebreo”. Detail states “Aún no está disponible para practicar ni entrar en salas.”, disabled “Aún no disponible”, and real “Volver a juegos”. Art is a direction illustration, not live gameplay or promised rules/date. |
+| Artwork fallback | “Preparando ilustración…” or “La ilustración no está disponible. Puedes seguir explorando.” Compact hosts use “Preparando…” / “Ilustración no disponible”; larger frames retain the full messages. Stable titles/actions remain available. |
+| Reviewer controls | “Revisar estados”, “Propuesta de identidad”, “Estado de las ilustraciones”; fixed states are explicitly reviewer scenarios outside normal player decisions, never service success. Both identities are labelled proposals. |

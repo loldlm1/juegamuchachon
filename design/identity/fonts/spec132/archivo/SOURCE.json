@@ -1,0 +1,27 @@
+{
+  "repository": "https://github.com/google/fonts",
+  "revision": "95f4904fc8bcf26d3420fe315560c96417c6dec7",
+  "license": "SIL Open Font License 1.1",
+  "retrievedOn": "2026-11-11",
+  "role": "spec132 T02 candidate font; pending combined owner review",
+  "sources": [
+    {
+      "file": "Archivo[wdth,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/95f4904fc8bcf26d3420fe315560c96417c6dec7/ofl/archivo/Archivo%5Bwdth%2Cwght%5D.ttf",
+      "sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "bytes": 658596
+    },
+    {
+      "file": "OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/95f4904fc8bcf26d3420fe315560c96417c6dec7/ofl/archivo/OFL.txt",
+      "sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b",
+      "bytes": 4388
+    },
+    {
+      "file": "METADATA.pb",
+      "url": "https://raw.githubusercontent.com/google/fonts/95f4904fc8bcf26d3420fe315560c96417c6dec7/ofl/archivo/METADATA.pb",
+      "sha256": "a2e8f63ffa4f9dfe43a65c349b4742e9cd85298802aed890a6315152f2ae231d",
+      "bytes": 1339
+    }
+  ]
+}
