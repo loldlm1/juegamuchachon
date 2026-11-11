@@ -1,0 +1,521 @@
+{
+  "repository": "loldlm1/juegamuchachon",
+  "parent_issue": 132,
+  "phase": "Owner-approved tickets published; primary and independent live verification passed",
+  "breakdown_approved": true,
+  "publication_authorized": true,
+  "execution_selected": true,
+  "source_specification": "../../specs/standalone-design-artwork-upgrade.md",
+  "source_sha256": "d50e9eb369bfeb625d4d69642cd0bc8ad9645a209e21b884f7911e360d994091",
+  "source_user_story_count": 180,
+  "parent_snapshot": {
+    "title": "Reinvent the standalone platform and game design package",
+    "state": "OPEN",
+    "labels": [
+      "ready-for-agent"
+    ],
+    "body_sha256": "d50e9eb369bfeb625d4d69642cd0bc8ad9645a209e21b884f7911e360d994091",
+    "comments": []
+  },
+  "ticket_count": 14,
+  "direct_edge_count": 21,
+  "initial_frontier": [
+    "T01"
+  ],
+  "tickets": [
+    {
+      "id": "T01",
+      "title": "Run standalone discovery and Rebulú Práctica",
+      "file": "01-standalone-practice-journey.md",
+      "blocked_by": [],
+      "primary_stories": [
+        45,
+        63,
+        71,
+        73,
+        74,
+        175,
+        178
+      ],
+      "acceptance_criteria": 8,
+      "source_body_sha256": "68e36dc67f9626fd2d4ad5d36689dad11af6e62f04b8fdadcf9388c3019170fd",
+      "issue_number": 133,
+      "outcome": "Catalog → existing Rebulú play → restart/exit works locally, proving the smallest reusable standalone build/fixture/lifecycle seam.",
+      "published_body_file": "published-bodies/01-standalone-practice-journey.md",
+      "published_body_sha256": "68e36dc67f9626fd2d4ad5d36689dad11af6e62f04b8fdadcf9388c3019170fd",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/133",
+      "blocked_by_issue_numbers": []
+    },
+    {
+      "id": "T02",
+      "title": "Compare two platform identities through discovery",
+      "file": "02-identity-discovery-proposals.md",
+      "blocked_by": [
+        "T01"
+      ],
+      "primary_stories": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        34,
+        35,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171
+      ],
+      "acceptance_criteria": 9,
+      "source_body_sha256": "64192d3df08447abd6fe04b9490a503748305f2ad30df33d784719690dde8f3c",
+      "issue_number": 134,
+      "outcome": "Two director-led platform treatments work through discovery and static future-Culebreo detail, with coherent intended worlds and shared contracts for both puzzle games.",
+      "published_body_file": "published-bodies/02-identity-discovery-proposals.md",
+      "published_body_sha256": "e14a61a42b2444ae3934fa7c19022a15bd2bbc8fdaad665d30d8b8f9583b761e",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/134",
+      "blocked_by_issue_numbers": [
+        133
+      ]
+    },
+    {
+      "id": "T03",
+      "title": "Compare two playable Rebulú treatments",
+      "file": "03-rebulu-comparison.md",
+      "blocked_by": [
+        "T02"
+      ],
+      "primary_stories": [
+        61,
+        75
+      ],
+      "acceptance_criteria": 8,
+      "source_body_sha256": "d2e23699962cbe74b3e15e835a893922953166466466db76c7c7c7a99791c093",
+      "issue_number": 135,
+      "outcome": "Switch candidate treatments during existing local swaps/matches/cascades and inspect representative pieces, specials, motion and SFX.",
+      "published_body_file": "published-bodies/03-rebulu-comparison.md",
+      "published_body_sha256": "0efde8dd2e5f03907a908c942fa2e442a8cb08e4f2fbe3f44d595dc3d3b977ac",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/135",
+      "blocked_by_issue_numbers": [
+        134
+      ]
+    },
+    {
+      "id": "T04",
+      "title": "Compare two playable ¡Qué Bolas! treatments",
+      "file": "04-bolas-comparison.md",
+      "blocked_by": [
+        "T02"
+      ],
+      "primary_stories": [
+        62
+      ],
+      "acceptance_criteria": 8,
+      "source_body_sha256": "48ffc103824ab8149510bf269c8f91987b927f02281c8b6e6a567727964d9226",
+      "issue_number": 136,
+      "outcome": "Switch candidate treatments during existing local aiming/firing/matching and inspect launcher, representative balls/powers, motion and sound.",
+      "published_body_file": "published-bodies/04-bolas-comparison.md",
+      "published_body_sha256": "51c07427a3d48f9015e6e58bec96df90b4051d8e524aa12b63bacf37e0a1fa66",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/136",
+      "blocked_by_issue_numbers": [
+        134
+      ]
+    },
+    {
+      "id": "T05",
+      "title": "Compare utility and administrator treatments",
+      "file": "05-utility-admin-comparison.md",
+      "blocked_by": [
+        "T02"
+      ],
+      "primary_stories": [
+        24,
+        25,
+        26
+      ],
+      "acceptance_criteria": 7,
+      "source_body_sha256": "13de0e6acd1ed9ac334c82997d4c212830d4d066119ddd9dc2f9867406a4447d",
+      "issue_number": 137,
+      "outcome": "Both identities demonstrate composed synthetic account/utility navigation, readable exact figures, recovery and a representative administrator theme page.",
+      "published_body_file": "published-bodies/05-utility-admin-comparison.md",
+      "published_body_sha256": "43b9ac43c1c4b8eedf04de3f30b5f51e241494ec5b2d4e036d7fe42943a2bc20",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/137",
+      "blocked_by_issue_numbers": [
+        134
+      ]
+    },
+    {
+      "id": "T06",
+      "title": "Resolve the combined identity checkpoint",
+      "file": "06-combined-identity-checkpoint.md",
+      "blocked_by": [
+        "T03",
+        "T04",
+        "T05"
+      ],
+      "primary_stories": [
+        22,
+        23,
+        27,
+        28,
+        29,
+        30
+      ],
+      "acceptance_criteria": 9,
+      "source_body_sha256": "1b76ec689d1c6a824c4120a4bf2d41b5814d172dbabbdd8f02a5cdf269fd46ac",
+      "issue_number": 138,
+      "outcome": "Present all proposals together; capture owner selection/amendments or rebuild at this same checkpoint; hand accepted contracts to autonomous completion work.",
+      "published_body_file": "published-bodies/06-combined-identity-checkpoint.md",
+      "published_body_sha256": "d70aab5bc87c0105ffe8602e692948e1cc0cc9a69a883f49c235bf34ef4d9af9",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/138",
+      "blocked_by_issue_numbers": [
+        135,
+        136,
+        137
+      ]
+    },
+    {
+      "id": "T07",
+      "title": "Complete discovery and retire removed proposals",
+      "file": "07-selected-discovery-retirement.md",
+      "blocked_by": [
+        "T06"
+      ],
+      "primary_stories": [
+        31,
+        32,
+        33,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        46,
+        47,
+        161,
+        162,
+        163,
+        164,
+        165
+      ],
+      "acceptance_criteria": 8,
+      "source_body_sha256": "18f34c080bb38c6afbf7c4cafa900ca9715f0106a73f43957f686f8031ea9c91",
+      "issue_number": 139,
+      "outcome": "Complete selected catalog/details/access guidance and future Culebreo; remove Corredera/Pinta la Zona from maintained discovery resources.",
+      "published_body_file": "published-bodies/07-selected-discovery-retirement.md",
+      "published_body_sha256": "08f2f6e39ba592e218996ba7ee9d96801c7402c73f64c0da88d6ad5ef770bff9",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/139",
+      "blocked_by_issue_numbers": [
+        138
+      ]
+    },
+    {
+      "id": "T08",
+      "title": "Complete Rebulú's selected visual and sound family",
+      "file": "08-selected-rebulu-family.md",
+      "blocked_by": [
+        "T06"
+      ],
+      "primary_stories": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        72,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90
+      ],
+      "acceptance_criteria": 8,
+      "source_body_sha256": "07f2f47dd3bab47e1328458abbb842059c894f45cf81e705cd5017b22ef97fb1",
+      "issue_number": 140,
+      "outcome": "Play/restart/exit with all ten identities, complete board/feedback/SFX and difficult-state fixtures, practical exports and verified lifecycle.",
+      "published_body_file": "published-bodies/08-selected-rebulu-family.md",
+      "published_body_sha256": "194981673727ae358582fb96d01e01c13cfe33f760389b0b8d698127e3dc117f",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/140",
+      "blocked_by_issue_numbers": [
+        138
+      ]
+    },
+    {
+      "id": "T09",
+      "title": "Complete ¡Qué Bolas!' selected visual and sound family",
+      "file": "09-selected-bolas-family.md",
+      "blocked_by": [
+        "T06"
+      ],
+      "primary_stories": [
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        156,
+        157,
+        158,
+        159,
+        160
+      ],
+      "acceptance_criteria": 8,
+      "source_body_sha256": "a9485755ecc0bc04b367e59da910f2d5cb63e81cb0f7d5bf4d2c936abced4434",
+      "issue_number": 141,
+      "outcome": "Play/restart/exit with all seven identities, launcher/queue/danger/power/end treatment and complete shared sound acceptance.",
+      "published_body_file": "published-bodies/09-selected-bolas-family.md",
+      "published_body_sha256": "91ff6a5b1bbea8d3be231b7f6a7b8fb9d5be6df2ff31ada7c8227adf2b09c4e1",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/141",
+      "blocked_by_issue_numbers": [
+        138
+      ]
+    },
+    {
+      "id": "T10",
+      "title": "Complete account access, recovery and settings",
+      "file": "10-account-access-settings.md",
+      "blocked_by": [
+        "T06"
+      ],
+      "primary_stories": [
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139
+      ],
+      "acceptance_criteria": 8,
+      "source_body_sha256": "2e32f85b4d104662bb36358d0b3f2d94ec848191f93407e83cdf0204e8c5c82c",
+      "issue_number": 142,
+      "outcome": "Connected selected registration/sign-in/verification/recovery/settings and administrator specimens preserve privacy/access meanings with synthetic outcomes.",
+      "published_body_file": "published-bodies/10-account-access-settings.md",
+      "published_body_sha256": "8a646cec25ae6dc513c65ef665687df10f6a431c0028846f44f8f25f5b6d9f9c",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/142",
+      "blocked_by_issue_numbers": [
+        138
+      ]
+    },
+    {
+      "id": "T11",
+      "title": "Complete room selection and lobby",
+      "file": "11-rooms-lobby.md",
+      "blocked_by": [
+        "T06"
+      ],
+      "primary_stories": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "acceptance_criteria": 8,
+      "source_body_sha256": "20d9145d68511477d9123209e0ca8bb0f39000cc3b7c7e6f0459e258d412a2b0",
+      "issue_number": 143,
+      "outcome": "Inspect conditions → synthetic reservation/lobby → readiness, leave/rejoin and recovery through both game identities.",
+      "published_body_file": "published-bodies/11-rooms-lobby.md",
+      "published_body_sha256": "f143cfed03d44a0484dc062fd55e3e15addced86d32f37b92ff4ad190ef23cf7",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/143",
+      "blocked_by_issue_numbers": [
+        138
+      ]
+    },
+    {
+      "id": "T12",
+      "title": "Complete competition, standings and results",
+      "file": "12-competition-standings-results.md",
+      "blocked_by": [
+        "T06"
+      ],
+      "primary_stories": [
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130
+      ],
+      "acceptance_criteria": 8,
+      "source_body_sha256": "d6db041f9a92a70802b22d1d5561f16dfdfe66ad2c9985bb0478e52ba2a3eb81",
+      "issue_number": 144,
+      "outcome": "Both selected game adapters support coherent animated standings/recovery and exact pending/settled/refund result journeys through local fixtures.",
+      "published_body_file": "published-bodies/12-competition-standings-results.md",
+      "published_body_sha256": "af7b29fe13717d3a78bb36e8ba9ea06d52bdc427cbd1c38bf8504e80d8525116",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/144",
+      "blocked_by_issue_numbers": [
+        138
+      ]
+    },
+    {
+      "id": "T13",
+      "title": "Complete chapitas, activity and game rankings",
+      "file": "13-chapitas-ranking.md",
+      "blocked_by": [
+        "T06"
+      ],
+      "primary_stories": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155
+      ],
+      "acceptance_criteria": 8,
+      "source_body_sha256": "a31149ac73142a7e9d094ba9ab0b9782fd2ca826b074a4ab3dc196a53cc9ece1",
+      "issue_number": 145,
+      "outcome": "Exact synthetic balances/requests/activity and scoped ranking/own-result/denominator/freshness/recovery behaviours work through connected navigation.",
+      "published_body_file": "published-bodies/13-chapitas-ranking.md",
+      "published_body_sha256": "bc454c90aa28a85df588fed43a0e30f89d2df827e54033c8340bc06bee0aa62c",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/145",
+      "blocked_by_issue_numbers": [
+        138
+      ]
+    },
+    {
+      "id": "T14",
+      "title": "Deliver the connected design package and handoff",
+      "file": "14-connected-package-handoff.md",
+      "blocked_by": [
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13"
+      ],
+      "primary_stories": [
+        44,
+        172,
+        173,
+        174,
+        176,
+        177,
+        179,
+        180
+      ],
+      "acceptance_criteria": 8,
+      "source_body_sha256": "0fbcab801c11cb808d985f5446eba0966c52b797148e5d80ea6ca42fe57f977c",
+      "issue_number": 146,
+      "outcome": "Demonstrate all selected journeys and both complete games together; finish residual retirement, resources/provenance, verification and later-integration handoff.",
+      "published_body_file": "published-bodies/14-connected-package-handoff.md",
+      "published_body_sha256": "22e4d57812b58f28799656807f743c95a8cd9ab0bad064c374b590a38d47abf5",
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/146",
+      "blocked_by_issue_numbers": [
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ]
+    }
+  ],
+  "independent_review": "Actual project art-director and independent engineering read-only review: no remaining material findings after correcting illustrated-world versus game-setting and local phone-layout wording.",
+  "approval": {
+    "owner_response": "Looks great, lets do it",
+    "scope": "Publish the approved 14 child issues and 21 native blocking edges under #132; preserve parent content/state/labels/comments; implementation remains separately selected."
+  },
+  "publication_verification": "publication-verification.json",
+  "initial_frontier_issue_numbers": [
+    133
+  ],
+  "independent_live_audit": {
+    "status": "passed",
+    "verified_at_utc": "2026-11-11T13:09:39Z",
+    "agent": "upgrade_handoff",
+    "read_only_github_requests": 59,
+    "checks_passed": 179,
+    "checks_total": 179,
+    "findings": [],
+    "scope": "Exact titles/bodies/state/sole ready-for-agent/unassigned; native parent and child set; all 21 forward and reverse dependencies; unchanged parent content/state/labels/comments; original source/published hashes and all 180 unique primary owners."
+  },
+  "execution_record": "../../work/spec-132.md",
+  "integration_branch": "spec/132-standalone-design-artwork",
+  "execution_authorization": "Owner explicitly invoked mattpocock-skills:implement-spec on2026-11-11; installed hybrid execute contract applies."
+}

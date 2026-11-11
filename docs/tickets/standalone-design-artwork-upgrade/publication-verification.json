@@ -1,0 +1,324 @@
+{
+  "repository": "loldlm1/juegamuchachon",
+  "parent_issue": 132,
+  "verified_at_utc": "2026-11-11T13:09:20.373494+00:00",
+  "status": "primary and independent live verification passed",
+  "owner_approval": "Looks great, lets do it",
+  "ticket_count": 14,
+  "direct_edge_count": 21,
+  "source_story_count": 180,
+  "exact_primary_story_ownership": true,
+  "parent_content_state_labels_comments_unchanged": true,
+  "exact_native_child_set": true,
+  "all_native_forward_and_reverse_edges_match": true,
+  "all_titles_bodies_labels_states_assignees_match": true,
+  "source_specification_sha256": "d50e9eb369bfeb625d4d69642cd0bc8ad9645a209e21b884f7911e360d994091",
+  "initial_frontier": [
+    133
+  ],
+  "tickets": [
+    {
+      "ticket": "T01",
+      "number": 133,
+      "title": "Run standalone discovery and Rebulú Práctica",
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/133",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "assignees": [],
+      "parent": 132,
+      "blocked_by": [],
+      "blocking": [
+        134
+      ],
+      "source_body_sha256": "68e36dc67f9626fd2d4ad5d36689dad11af6e62f04b8fdadcf9388c3019170fd",
+      "published_body_sha256": "68e36dc67f9626fd2d4ad5d36689dad11af6e62f04b8fdadcf9388c3019170fd"
+    },
+    {
+      "ticket": "T02",
+      "number": 134,
+      "title": "Compare two platform identities through discovery",
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/134",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "assignees": [],
+      "parent": 132,
+      "blocked_by": [
+        133
+      ],
+      "blocking": [
+        135,
+        136,
+        137
+      ],
+      "source_body_sha256": "64192d3df08447abd6fe04b9490a503748305f2ad30df33d784719690dde8f3c",
+      "published_body_sha256": "e14a61a42b2444ae3934fa7c19022a15bd2bbc8fdaad665d30d8b8f9583b761e"
+    },
+    {
+      "ticket": "T03",
+      "number": 135,
+      "title": "Compare two playable Rebulú treatments",
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/135",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "assignees": [],
+      "parent": 132,
+      "blocked_by": [
+        134
+      ],
+      "blocking": [
+        138
+      ],
+      "source_body_sha256": "d2e23699962cbe74b3e15e835a893922953166466466db76c7c7c7a99791c093",
+      "published_body_sha256": "0efde8dd2e5f03907a908c942fa2e442a8cb08e4f2fbe3f44d595dc3d3b977ac"
+    },
+    {
+      "ticket": "T04",
+      "number": 136,
+      "title": "Compare two playable ¡Qué Bolas! treatments",
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/136",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "assignees": [],
+      "parent": 132,
+      "blocked_by": [
+        134
+      ],
+      "blocking": [
+        138
+      ],
+      "source_body_sha256": "48ffc103824ab8149510bf269c8f91987b927f02281c8b6e6a567727964d9226",
+      "published_body_sha256": "51c07427a3d48f9015e6e58bec96df90b4051d8e524aa12b63bacf37e0a1fa66"
+    },
+    {
+      "ticket": "T05",
+      "number": 137,
+      "title": "Compare utility and administrator treatments",
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/137",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "assignees": [],
+      "parent": 132,
+      "blocked_by": [
+        134
+      ],
+      "blocking": [
+        138
+      ],
+      "source_body_sha256": "13de0e6acd1ed9ac334c82997d4c212830d4d066119ddd9dc2f9867406a4447d",
+      "published_body_sha256": "43b9ac43c1c4b8eedf04de3f30b5f51e241494ec5b2d4e036d7fe42943a2bc20"
+    },
+    {
+      "ticket": "T06",
+      "number": 138,
+      "title": "Resolve the combined identity checkpoint",
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/138",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "assignees": [],
+      "parent": 132,
+      "blocked_by": [
+        135,
+        136,
+        137
+      ],
+      "blocking": [
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "source_body_sha256": "1b76ec689d1c6a824c4120a4bf2d41b5814d172dbabbdd8f02a5cdf269fd46ac",
+      "published_body_sha256": "d70aab5bc87c0105ffe8602e692948e1cc0cc9a69a883f49c235bf34ef4d9af9"
+    },
+    {
+      "ticket": "T07",
+      "number": 139,
+      "title": "Complete discovery and retire removed proposals",
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/139",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "assignees": [],
+      "parent": 132,
+      "blocked_by": [
+        138
+      ],
+      "blocking": [
+        146
+      ],
+      "source_body_sha256": "18f34c080bb38c6afbf7c4cafa900ca9715f0106a73f43957f686f8031ea9c91",
+      "published_body_sha256": "08f2f6e39ba592e218996ba7ee9d96801c7402c73f64c0da88d6ad5ef770bff9"
+    },
+    {
+      "ticket": "T08",
+      "number": 140,
+      "title": "Complete Rebulú's selected visual and sound family",
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/140",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "assignees": [],
+      "parent": 132,
+      "blocked_by": [
+        138
+      ],
+      "blocking": [
+        146
+      ],
+      "source_body_sha256": "07f2f47dd3bab47e1328458abbb842059c894f45cf81e705cd5017b22ef97fb1",
+      "published_body_sha256": "194981673727ae358582fb96d01e01c13cfe33f760389b0b8d698127e3dc117f"
+    },
+    {
+      "ticket": "T09",
+      "number": 141,
+      "title": "Complete ¡Qué Bolas!' selected visual and sound family",
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/141",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "assignees": [],
+      "parent": 132,
+      "blocked_by": [
+        138
+      ],
+      "blocking": [
+        146
+      ],
+      "source_body_sha256": "a9485755ecc0bc04b367e59da910f2d5cb63e81cb0f7d5bf4d2c936abced4434",
+      "published_body_sha256": "91ff6a5b1bbea8d3be231b7f6a7b8fb9d5be6df2ff31ada7c8227adf2b09c4e1"
+    },
+    {
+      "ticket": "T10",
+      "number": 142,
+      "title": "Complete account access, recovery and settings",
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/142",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "assignees": [],
+      "parent": 132,
+      "blocked_by": [
+        138
+      ],
+      "blocking": [
+        146
+      ],
+      "source_body_sha256": "2e32f85b4d104662bb36358d0b3f2d94ec848191f93407e83cdf0204e8c5c82c",
+      "published_body_sha256": "8a646cec25ae6dc513c65ef665687df10f6a431c0028846f44f8f25f5b6d9f9c"
+    },
+    {
+      "ticket": "T11",
+      "number": 143,
+      "title": "Complete room selection and lobby",
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/143",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "assignees": [],
+      "parent": 132,
+      "blocked_by": [
+        138
+      ],
+      "blocking": [
+        146
+      ],
+      "source_body_sha256": "20d9145d68511477d9123209e0ca8bb0f39000cc3b7c7e6f0459e258d412a2b0",
+      "published_body_sha256": "f143cfed03d44a0484dc062fd55e3e15addced86d32f37b92ff4ad190ef23cf7"
+    },
+    {
+      "ticket": "T12",
+      "number": 144,
+      "title": "Complete competition, standings and results",
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/144",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "assignees": [],
+      "parent": 132,
+      "blocked_by": [
+        138
+      ],
+      "blocking": [
+        146
+      ],
+      "source_body_sha256": "d6db041f9a92a70802b22d1d5561f16dfdfe66ad2c9985bb0478e52ba2a3eb81",
+      "published_body_sha256": "af7b29fe13717d3a78bb36e8ba9ea06d52bdc427cbd1c38bf8504e80d8525116"
+    },
+    {
+      "ticket": "T13",
+      "number": 145,
+      "title": "Complete chapitas, activity and game rankings",
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/145",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "assignees": [],
+      "parent": 132,
+      "blocked_by": [
+        138
+      ],
+      "blocking": [
+        146
+      ],
+      "source_body_sha256": "a31149ac73142a7e9d094ba9ab0b9782fd2ca826b074a4ab3dc196a53cc9ece1",
+      "published_body_sha256": "bc454c90aa28a85df588fed43a0e30f89d2df827e54033c8340bc06bee0aa62c"
+    },
+    {
+      "ticket": "T14",
+      "number": 146,
+      "title": "Deliver the connected design package and handoff",
+      "url": "https://github.com/loldlm1/juegamuchachon/issues/146",
+      "state": "OPEN",
+      "labels": [
+        "ready-for-agent"
+      ],
+      "assignees": [],
+      "parent": 132,
+      "blocked_by": [
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "blocking": [],
+      "source_body_sha256": "0fbcab801c11cb808d985f5446eba0966c52b797148e5d80ea6ca42fe57f977c",
+      "published_body_sha256": "22e4d57812b58f28799656807f743c95a8cd9ab0bad064c374b590a38d47abf5"
+    }
+  ],
+  "limits": "Publication/document/relationship checks only; no application implementation, feature tests, image generation, commits or deployment.",
+  "independent_audit": {
+    "status": "passed",
+    "verified_at_utc": "2026-11-11T13:09:39Z",
+    "agent": "upgrade_handoff",
+    "read_only_github_requests": 59,
+    "checks_passed": 179,
+    "checks_total": 179,
+    "findings": [],
+    "scope": "Exact titles/bodies/state/sole ready-for-agent/unassigned; native parent and child set; all 21 forward and reverse dependencies; unchanged parent content/state/labels/comments; original source/published hashes and all 180 unique primary owners."
+  }
+}

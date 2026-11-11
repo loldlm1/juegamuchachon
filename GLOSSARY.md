@@ -24,14 +24,6 @@ _Avoid_: Bubbo Bubbo (como nombre público del juego), Rebulú (como sinónimo)
 El juego proyectado de Juegamuchachón en el que se intercambian piezas para formar combinaciones de tres o más y provocar cascadas. Su identidad se distingue de ¡Qué Bolas!.
 _Avoid_: Puzzling Potions (como nombre público del juego), ¡Qué Bolas! (como sinónimo)
 
-**Corredera**:
-La propuesta de juego de carreras de obstáculos de Juegamuchachón.
-_Avoid_: Culebreo, Pinta la Zona (como sinónimos)
-
-**Pinta la Zona**:
-La propuesta de juego de captura de territorio de Juegamuchachón.
-_Avoid_: Culebreo, Corredera (como sinónimos)
-
 **Versión de juego**:
 Una revisión identificada de un juego, con numeración propia e independiente de la de otros juegos. Identifica la experiencia ofrecida sin sustituir las condiciones particulares de cada partida.
 _Avoid_: Versión de la plataforma, configuración de juego (como sinónimos)
