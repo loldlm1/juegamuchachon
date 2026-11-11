@@ -28,7 +28,7 @@
     "helper_usage_telemetry": "Inspected helper saves image output and duration; no response usage/billing is exposed. Retain estimates and unknown completion/billing separately.",
     "estimated_image_output_total_usd": 0.43464,
     "planned_additional_six_board_output_estimate_usd": 0.24696,
-    "planned_estimate_limits": "Six selected concept boards at1536x1024/high; output-only planning, excludes all reference/prompt input, retries and adjustments. Four game prompts not released/submitted yet; actual charge/balance unknown."
+    "planned_estimate_limits": "Six selected concept boards at1536x1024/high; output-only estimate excludes all reference/prompt input, retries and adjustments. All six exact prompts are now released; actual charge/balance unknown."
   },
   "jobs": [
     {
@@ -617,7 +617,7 @@
     {
       "id": "t06-patio-rebulu-identity-board-v1",
       "ticket": 138,
-      "status": "prepared-not-submitted",
+      "status": "client-invocation-starting",
       "reason": "Owner requests whole game identity direction images with type/palette/pieces/effects/desktop/mobile before further mockup finalization",
       "director_handoff": "docs/work/spec132/t06-identity-board-direction-rebulu-release.md",
       "director_handoff_sha256": "f888013bd8f47c77e2f668478a31189cfb8b5b4ae3f99c8c7bb8082c5d030e58",
@@ -627,7 +627,7 @@
       "route": "installed-imagegen-cli-api",
       "operation": "edit",
       "intent": "New identity board composed from ordered references; no original overwrite/edit target",
-      "manual_invocations": 0,
+      "manual_invocations": 1,
       "input_images": [
         {
           "index": 1,
@@ -674,12 +674,14 @@
       "actual_charge_usd": null,
       "fallback_invocations": 0,
       "review_status": "not generated; director and independent output review plus owner selection pending",
-      "dry_run_sha256": "bd87cdba207f9c19d8400541ab90fe7206cbea430de7ba7d333794b54fae1d2a"
+      "dry_run_sha256": "bd87cdba207f9c19d8400541ab90fe7206cbea430de7ba7d333794b54fae1d2a",
+      "submitted_at_utc": "2026-11-11T19:14:13.725014+00:00",
+      "completion": "Pending live invocation; no server completion or billing inferred"
     },
     {
       "id": "t06-umbral-rebulu-identity-board-v1",
       "ticket": 138,
-      "status": "prepared-not-submitted",
+      "status": "client-invocation-starting",
       "reason": "Owner requests whole game identity direction images with type/palette/pieces/effects/desktop/mobile before further mockup finalization",
       "director_handoff": "docs/work/spec132/t06-identity-board-direction-rebulu-release.md",
       "director_handoff_sha256": "f888013bd8f47c77e2f668478a31189cfb8b5b4ae3f99c8c7bb8082c5d030e58",
@@ -689,7 +691,7 @@
       "route": "installed-imagegen-cli-api",
       "operation": "edit",
       "intent": "New identity board composed from ordered references; no original overwrite/edit target",
-      "manual_invocations": 0,
+      "manual_invocations": 1,
       "input_images": [
         {
           "index": 1,
@@ -736,7 +738,161 @@
       "actual_charge_usd": null,
       "fallback_invocations": 0,
       "review_status": "not generated; director and independent output review plus owner selection pending",
-      "dry_run_sha256": "680dd3f1bee83020c64061c866cc86cceb948c2ef5fd61d192bbc689566cd2c6"
+      "dry_run_sha256": "680dd3f1bee83020c64061c866cc86cceb948c2ef5fd61d192bbc689566cd2c6",
+      "submitted_at_utc": "2026-11-11T19:14:13.725014+00:00",
+      "completion": "Pending live invocation; no server completion or billing inferred"
+    },
+    {
+      "id": "t06-patio-bolas-identity-board-v1",
+      "ticket": 138,
+      "status": "prepared-not-submitted",
+      "reason": "Whole game identity direction image with type/palette/ordinary+special ball family/launcher/effects/desktop/mobile for image-first review",
+      "director_handoff": "docs/work/spec132/t06-identity-board-direction-bolas-release.md",
+      "director_handoff_sha256": "7e67672d05905133096d71bd662b857be6275aa41e0a22974cdfac62f3b3cb40",
+      "prompt_file": "docs/work/spec132/t06-board-prompts/bolas-patio.txt",
+      "prompt_file_sha256": "33a0828366fd9432829eb21b667edab7f6c61618ddf31867d40634b7671d2ee2",
+      "submitted_prompt_sha256": "d9ff13d3df037b162f47743d3897214d108c413526ac1b6028b2e3d8b5b2df28",
+      "route": "installed-imagegen-cli-api",
+      "operation": "edit",
+      "intent": "New identity board composed from ordered references; no original overwrite/edit target",
+      "manual_invocations": 0,
+      "input_images": [
+        {
+          "index": 1,
+          "path": "masters/spec132/patio-bolas-master-v1.png",
+          "sha256": "b3cd719e3c5bad2f5fca0a8dbfc31299f82cd27dfc142d272d358fbafcca1a52",
+          "role": "Whole world/shot/match/drop/material key art",
+          "dimensions": "1536\u00d71024"
+        },
+        {
+          "index": 2,
+          "path": "references/spec132/board-input-patio-bolas-1280.png",
+          "sha256": "4e75c926938ecfd8891e1295fbccf2a0bf28f05687943bba03353fe69e077406",
+          "role": "Actual desktop field/HUD/ready/queue reference",
+          "dimensions": "1280\u00d7974"
+        },
+        {
+          "index": 3,
+          "path": "references/spec132/board-input-patio-bolas-normal.png",
+          "sha256": "bc7d16c04e03dbf5cea1f1568fe074938e77e0ffbe5ed5239f69c7a2cb255a2a",
+          "role": "Actual portrait full-field/busy/disabled/queue reference",
+          "dimensions": "390\u00d71293"
+        },
+        {
+          "index": 4,
+          "path": "references/spec132/board-input-patio-bolas-native.png",
+          "sha256": "d5af95bd7972367459c81a48741c758f7f5526b3654aa75089c85ac44a1890b9",
+          "role": "Six native custom circular identities plus functional super",
+          "dimensions": "1200\u00d71506"
+        },
+        {
+          "index": 5,
+          "path": "references/spec132/board-input-patio-bolas-titles.png",
+          "sha256": "1f7d2e8caa9ca541c5eec36b4af0587e746504cff3eb7bdd81aa5f27320acfe5",
+          "role": "Exact native original/inverse/live/outline title reference",
+          "dimensions": "1000\u00d7656"
+        },
+        {
+          "index": 6,
+          "path": "references/spec132/board-input-patio-bolas-launcher.png",
+          "sha256": "fc723cc11386885314315fb70f30c3d1575a4faf6edd582a55ed8f34b3af32d0",
+          "role": "Stationary/rotating launcher registration/current/two-next reference",
+          "dimensions": "2180\u00d7450"
+        }
+      ],
+      "edit_targets": [],
+      "model": "gpt-image-2.6-sunburst",
+      "quality": "high",
+      "complexity": "omitted; documented API default high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "output_format": "png",
+      "n": 1,
+      "prompt_augmentation": false,
+      "input_fidelity": "omitted per current model guidance",
+      "output": "design/identity/masters/spec132/patio-bolas-identity-board-v1.png",
+      "estimated_image_output_usd": 0.04116,
+      "actual_usage": null,
+      "actual_charge_usd": null,
+      "fallback_invocations": 0,
+      "review_status": "not generated; director and independent output review plus owner selection pending",
+      "dry_run_sha256": "30d267d24878b3e03673bad0cb8fa9bf20db15e50ef7938b7475740864761e00"
+    },
+    {
+      "id": "t06-umbral-bolas-identity-board-v1",
+      "ticket": 138,
+      "status": "prepared-not-submitted",
+      "reason": "Whole game identity direction image with type/palette/ordinary+special ball family/launcher/effects/desktop/mobile for image-first review",
+      "director_handoff": "docs/work/spec132/t06-identity-board-direction-bolas-release.md",
+      "director_handoff_sha256": "7e67672d05905133096d71bd662b857be6275aa41e0a22974cdfac62f3b3cb40",
+      "prompt_file": "docs/work/spec132/t06-board-prompts/bolas-umbral.txt",
+      "prompt_file_sha256": "c6bff762a5327f2464cb47e556d43e0e8e8ab10a8010e09a415c5284c71bd996",
+      "submitted_prompt_sha256": "a32a582ea42beecf2884dde283d8b8356a2466c25a74f2f575fc497220f0fe7f",
+      "route": "installed-imagegen-cli-api",
+      "operation": "edit",
+      "intent": "New identity board composed from ordered references; no original overwrite/edit target",
+      "manual_invocations": 0,
+      "input_images": [
+        {
+          "index": 1,
+          "path": "masters/spec132/umbral-bolas-master-v1.png",
+          "sha256": "ab5b880246893966418f34be7ed58de54059ee1e8d2a5285ab9ac8ef3e3792c8",
+          "role": "Whole world/shot/match/drop/material key art",
+          "dimensions": "1536\u00d71024"
+        },
+        {
+          "index": 2,
+          "path": "references/spec132/board-input-umbral-bolas-1280.png",
+          "sha256": "bca22e7216fe68fe212b1d7ad24481350934044c92b87419a2461f83529144e0",
+          "role": "Actual desktop field/HUD/ready/queue reference",
+          "dimensions": "1280\u00d7974"
+        },
+        {
+          "index": 3,
+          "path": "references/spec132/board-input-umbral-bolas-normal.png",
+          "sha256": "15372e50384b7fd06c13eb1ef5198ff5540de45d310d8282ab26fc8127fbab69",
+          "role": "Actual portrait full-field/busy/disabled/queue reference",
+          "dimensions": "390\u00d71293"
+        },
+        {
+          "index": 4,
+          "path": "references/spec132/board-input-umbral-bolas-native.png",
+          "sha256": "32c8689f6186e56584742e471eb6545d4fee07e11e3fb376825e1a85f4860c11",
+          "role": "Six native custom circular identities plus functional super",
+          "dimensions": "1200\u00d71506"
+        },
+        {
+          "index": 5,
+          "path": "references/spec132/board-input-umbral-bolas-titles.png",
+          "sha256": "5bb1c10c7ead40b8b992800dfdefeb30beaa99fb426a9170baebc04816485cfd",
+          "role": "Exact native original/inverse/live/outline title reference",
+          "dimensions": "1000\u00d7660"
+        },
+        {
+          "index": 6,
+          "path": "references/spec132/board-input-umbral-bolas-launcher.png",
+          "sha256": "ae529e6acb0e5c6ffe3a3f106a66117d13eb45a460602dbd6b3c15b7a5fd9d20",
+          "role": "Stationary/rotating launcher registration/current/two-next reference",
+          "dimensions": "2180\u00d7450"
+        }
+      ],
+      "edit_targets": [],
+      "model": "gpt-image-2.6-sunburst",
+      "quality": "high",
+      "complexity": "omitted; documented API default high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "output_format": "png",
+      "n": 1,
+      "prompt_augmentation": false,
+      "input_fidelity": "omitted per current model guidance",
+      "output": "design/identity/masters/spec132/umbral-bolas-identity-board-v1.png",
+      "estimated_image_output_usd": 0.04116,
+      "actual_usage": null,
+      "actual_charge_usd": null,
+      "fallback_invocations": 0,
+      "review_status": "not generated; director and independent output review plus owner selection pending",
+      "dry_run_sha256": "f15ed7cfc24d6f6569ce3c7aeeeac2dd32173e645f2242684a01d07613314f6e"
     }
   ],
   "official_support_verified": {
