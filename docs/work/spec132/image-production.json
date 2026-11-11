@@ -26,7 +26,9 @@
     "estimated_task_charges_usd": null,
     "estimate_basis": "Official selected-dimension/high-quality calculator output estimates; exclude all input, retry and billing adjustments. Total actual task charge remains unknown.",
     "helper_usage_telemetry": "Inspected helper saves image output and duration; no response usage/billing is exposed. Retain estimates and unknown completion/billing separately.",
-    "estimated_image_output_total_usd": 0.35232
+    "estimated_image_output_total_usd": 0.35232,
+    "planned_additional_six_board_output_estimate_usd": 0.24696,
+    "planned_estimate_limits": "Six selected concept boards at1536x1024/high; output-only planning, excludes all reference/prompt input, retries and adjustments. Four game prompts not released/submitted yet; actual charge/balance unknown."
   },
   "jobs": [
     {
@@ -81,7 +83,7 @@
           1024
         ]
       },
-      "placement_note": "Preserve original full square registration;6\u20138CSSpx breathing room in display box. Apparent raw-view aura is invisible RGB outside alpha; no threshold/trim/edit.",
+      "placement_note": "Preserve original full square registration;6–8CSSpx breathing room in display box. Apparent raw-view aura is invisible RGB outside alpha; no threshold/trim/edit.",
       "prompt_file_sha256": "4667354b046bbfc91ba54a045b45f62be37f16142048a27dad02fd060bb2b7a5",
       "submitted_prompt_sha256": "35f1373215d886da15bcf6fa3a1226868b74e5a229d89989655215ed0f18602c",
       "helper_reported_generation_seconds": 53.8,
@@ -433,6 +435,158 @@
       "director_review_evidence_sha256": "47d5f8d95e39f9b0284a4db99329f32f6d047044d1e8bc347604fd10ca457738",
       "directed_variance": "Illustrated contact instant accepted; guide-to-junction action without singled-out airborne projectile.",
       "independent_review_evidence": "docs/work/spec132/t04-integration-review.md"
+    },
+    {
+      "id": "t06-patio-web-identity-board-v1",
+      "ticket": 138,
+      "status": "prepared-not-submitted",
+      "reason": "Owner clarified whole identity boards with typography/palette/desktop/mobile are required for image-first direction review; earlier platform originals were hosts only.",
+      "director_handoff": "docs/work/spec132/t06-identity-board-direction-web-release.md",
+      "director_handoff_sha256": "56d9a2d7a163f660a28cfb94acc1f62b906a3594cbb4b0c4a4b5ed4f5401150d",
+      "prompt_file": "docs/work/spec132/t06-board-prompts/web-patio.txt",
+      "prompt_file_sha256": "8497b6986fee6d4013cf3e9d44b4e11321f132b21e37f8852d23e845ffdf75c1",
+      "submitted_prompt_sha256": "ab0fabbda57881c851b6591d220ac61f60c3c39012d9dba53677f02584a778c5",
+      "route": "installed-imagegen-cli-api",
+      "operation": "edit",
+      "intent": "New identity board composed from ordered references; no original overwrite/edit target",
+      "manual_invocations": 0,
+      "input_images": [
+        {
+          "index": 1,
+          "path": "references/spec132/board-input-patio-catalog-1280.png",
+          "sha256": "32f0271d35af96af4e1dc88cf876b7cc0bae29c964f027b0271a8c99e3c90514",
+          "role": "Desktop discovery, continuity/composition reference",
+          "dimensions": "1280×1822"
+        },
+        {
+          "index": 2,
+          "path": "references/spec132/board-input-patio-catalog-390.png",
+          "sha256": "99dc4432a4144d81165c2424a792e7164195eb8b2aeeaf9606973526c0e67d10",
+          "role": "Mobile discovery, continuity/responsive reference",
+          "dimensions": "390×2286"
+        },
+        {
+          "index": 3,
+          "path": "masters/spec132/patio-host-master-v1.png",
+          "sha256": "86e07b584889618df71ecc00fb715fed4df3ef22188781c43decc74b1810995a",
+          "role": "Original host continuity",
+          "dimensions": "1024×1024"
+        },
+        {
+          "index": 4,
+          "path": "references/spec132/board-input-native-platform-marks.png",
+          "sha256": "e1325bfa95fc4c2d33b35c9ad3734b9e8bdcf890711cf9c4e9c09b4cc4a546e8",
+          "role": "Native marks/type; selected candidate panel ONLY",
+          "dimensions": "1000×1040"
+        },
+        {
+          "index": 5,
+          "path": "references/spec132/board-input-patio-account-390.png",
+          "sha256": "d9e84dbf068ad0e0a30cd4768830010deb0cf5e2a33d70a3741b5bb6b050b498",
+          "role": "Composed field/error/focus grammar",
+          "dimensions": "390×1338"
+        },
+        {
+          "index": 6,
+          "path": "references/spec132/board-input-patio-financial-320.png",
+          "sha256": "2b11c6e3deb074f39090c22bc166f149a4187689c5a1ad6a616e2b73186a51c6",
+          "role": "Calm exact-number/data grammar",
+          "dimensions": "320×1858"
+        }
+      ],
+      "edit_targets": [],
+      "model": "gpt-image-2.6-sunburst",
+      "quality": "high",
+      "complexity": "omitted; documented API default high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "output_format": "png",
+      "n": 1,
+      "prompt_augmentation": false,
+      "input_fidelity": "omitted per current model guidance",
+      "output": "design/identity/masters/spec132/patio-web-identity-board-v1.png",
+      "estimated_image_output_usd": 0.04116,
+      "actual_usage": null,
+      "actual_charge_usd": null,
+      "fallback_invocations": 0,
+      "review_status": "not generated; director and independent output review plus owner selection pending",
+      "dry_run_sha256": "165b874a946a923188bac9967da9d5629136cc2ad6eb219f0a8239962221932a"
+    },
+    {
+      "id": "t06-umbral-web-identity-board-v1",
+      "ticket": 138,
+      "status": "prepared-not-submitted",
+      "reason": "Owner clarified whole identity boards with typography/palette/desktop/mobile are required for image-first direction review; earlier platform originals were hosts only.",
+      "director_handoff": "docs/work/spec132/t06-identity-board-direction-web-release.md",
+      "director_handoff_sha256": "56d9a2d7a163f660a28cfb94acc1f62b906a3594cbb4b0c4a4b5ed4f5401150d",
+      "prompt_file": "docs/work/spec132/t06-board-prompts/web-umbral.txt",
+      "prompt_file_sha256": "976da9f69408be86984027f95f01f80ea11306dfb1adb18351f3b84c87f45bee",
+      "submitted_prompt_sha256": "8f0520d77e7ea734a196b21648747d136ef9f4b9cc3a7d38b7286d845ca7a148",
+      "route": "installed-imagegen-cli-api",
+      "operation": "edit",
+      "intent": "New identity board composed from ordered references; no original overwrite/edit target",
+      "manual_invocations": 0,
+      "input_images": [
+        {
+          "index": 1,
+          "path": "references/spec132/board-input-umbral-catalog-1280.png",
+          "sha256": "4fc21823d8f7ce3475856910fc632deeea96adc9c74c7abc2af31c2f82fddfc3",
+          "role": "Desktop discovery, continuity/composition reference",
+          "dimensions": "1280×2834"
+        },
+        {
+          "index": 2,
+          "path": "references/spec132/board-input-umbral-catalog-390.png",
+          "sha256": "67353c6c9c504da80619aecbe6c462535a1dc6c10cda1464e30b129051096add",
+          "role": "Mobile discovery, continuity/responsive reference",
+          "dimensions": "390×2363"
+        },
+        {
+          "index": 3,
+          "path": "masters/spec132/umbral-host-master-v1.png",
+          "sha256": "a54d0b247763fc149fdc233fcb682799f92c731dc48ac875f683e115c39d6152",
+          "role": "Original host continuity",
+          "dimensions": "1024×1024"
+        },
+        {
+          "index": 4,
+          "path": "references/spec132/board-input-native-platform-marks.png",
+          "sha256": "e1325bfa95fc4c2d33b35c9ad3734b9e8bdcf890711cf9c4e9c09b4cc4a546e8",
+          "role": "Native marks/type; selected candidate panel ONLY",
+          "dimensions": "1000×1040"
+        },
+        {
+          "index": 5,
+          "path": "references/spec132/board-input-umbral-account-390.png",
+          "sha256": "db006e25af9cadbe709ea1126f89169e3ad6aab945af8841dd146ac3a1337098",
+          "role": "Composed field/error/focus grammar",
+          "dimensions": "390×1376"
+        },
+        {
+          "index": 6,
+          "path": "references/spec132/board-input-umbral-financial-320.png",
+          "sha256": "128d8ab83f169722fbd4d2a989760786c6974fed94a9eb7e8a63f9313e95204f",
+          "role": "Calm exact-number/data grammar",
+          "dimensions": "320×1936"
+        }
+      ],
+      "edit_targets": [],
+      "model": "gpt-image-2.6-sunburst",
+      "quality": "high",
+      "complexity": "omitted; documented API default high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "output_format": "png",
+      "n": 1,
+      "prompt_augmentation": false,
+      "input_fidelity": "omitted per current model guidance",
+      "output": "design/identity/masters/spec132/umbral-web-identity-board-v1.png",
+      "estimated_image_output_usd": 0.04116,
+      "actual_usage": null,
+      "actual_charge_usd": null,
+      "fallback_invocations": 0,
+      "review_status": "not generated; director and independent output review plus owner selection pending",
+      "dry_run_sha256": "8aafb3f26f53e92ee7443af36576bf4b60b57a841e1faefd1284045b23670c6d"
     }
   ],
   "official_support_verified": {
@@ -461,7 +615,8 @@
       }
     ],
     "estimate_limits": "Derived from the official page calculator implementation with explicit high quality and dimensions. Planning image-output estimates only, excluding prompt/reference input, internal retries, streaming partials and any billing adjustments; neither response usage nor actual charges are available through the installed helper.",
-    "helper_controls": "Explicit model/high/n1/PNG; dimensions from director. complexity omitted (documented API default high); helper exposes neither complexity nor xhigh/max quality."
+    "helper_controls": "Explicit model/high/n1/PNG; dimensions from director. complexity omitted (documented API default high); helper exposes neither complexity nor xhigh/max quality.",
+    "rechecked_on": "2026-11-11"
   },
   "helper_integrity": {
     "script": "Active Codex-home skills/.system/imagegen/scripts/image_gen.py",
