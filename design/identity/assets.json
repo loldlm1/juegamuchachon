@@ -4328,13 +4328,15 @@
       "runtime": false,
       "productionUse": false,
       "standaloneCandidateUse": false,
-      "reviewStatus": "director-concept-review-complete; fresh-independent-output-review-and-owner-selection-pending",
+      "reviewStatus": "director-and-fresh-independent-concept-review-complete; owner-selection-pending",
       "reviewEvidence": "../../docs/work/spec132/t06-identity-board-output-review.md",
       "width": 1536,
       "height": 1024,
       "mode": "RGB",
       "alpha": false,
-      "registration": "Full intrinsic3:2 concept board; raster type/layout are references, not editable UI or runtime asset approvals"
+      "registration": "Full intrinsic3:2 concept board; raster type/layout are references, not editable UI or runtime asset approvals",
+      "independentReviewStatus": "complete-for-proposed-direction-only; native-runtime-family-approval-pending",
+      "independentReviewEvidence": "../../docs/work/spec132/t06-identity-boards-independent-review.md"
     },
     {
       "path": "masters/spec132/umbral-web-identity-board-v1.png",
@@ -4350,13 +4352,15 @@
       "runtime": false,
       "productionUse": false,
       "standaloneCandidateUse": false,
-      "reviewStatus": "director-concept-review-complete; fresh-independent-output-review-and-owner-selection-pending",
+      "reviewStatus": "director-and-fresh-independent-concept-review-complete; owner-selection-pending",
       "reviewEvidence": "../../docs/work/spec132/t06-identity-board-output-review.md",
       "width": 1536,
       "height": 1024,
       "mode": "RGB",
       "alpha": false,
-      "registration": "Full intrinsic3:2 concept board; raster type/layout are references, not editable UI or runtime asset approvals"
+      "registration": "Full intrinsic3:2 concept board; raster type/layout are references, not editable UI or runtime asset approvals",
+      "independentReviewStatus": "complete-for-proposed-direction-only; native-runtime-family-approval-pending",
+      "independentReviewEvidence": "../../docs/work/spec132/t06-identity-boards-independent-review.md"
     },
     {
       "path": "references/spec132/board-input-patio-bolas-1280.png",
@@ -4572,13 +4576,15 @@
       "runtime": false,
       "productionUse": false,
       "standaloneCandidateUse": false,
-      "reviewStatus": "director-concept-review-complete; fresh-independent-output-review-and-owner-selection-pending",
+      "reviewStatus": "director-and-fresh-independent-concept-review-complete; owner-selection-pending",
       "reviewEvidence": "../../docs/work/spec132/t06-identity-board-output-review.md",
       "width": 1536,
       "height": 1024,
       "mode": "RGB",
       "alpha": false,
-      "registration": "Full intrinsic3:2 concept board; generated geometry/crop/type/layout are interpretive, not authoritative renderer geometry or completed runtime family"
+      "registration": "Full intrinsic3:2 concept board; generated geometry/crop/type/layout are interpretive, not authoritative renderer geometry or completed runtime family",
+      "independentReviewStatus": "complete-for-proposed-direction-only; native-runtime-family-approval-pending",
+      "independentReviewEvidence": "../../docs/work/spec132/t06-identity-boards-independent-review.md"
     },
     {
       "path": "masters/spec132/umbral-rebulu-identity-board-v1.png",
@@ -4594,13 +4600,15 @@
       "runtime": false,
       "productionUse": false,
       "standaloneCandidateUse": false,
-      "reviewStatus": "director-concept-review-complete; fresh-independent-output-review-and-owner-selection-pending",
+      "reviewStatus": "director-and-fresh-independent-concept-review-complete; owner-selection-pending",
       "reviewEvidence": "../../docs/work/spec132/t06-identity-board-output-review.md",
       "width": 1536,
       "height": 1024,
       "mode": "RGB",
       "alpha": false,
-      "registration": "Full intrinsic3:2 concept board; generated geometry/crop/type/layout are interpretive, not authoritative renderer geometry or completed runtime family"
+      "registration": "Full intrinsic3:2 concept board; generated geometry/crop/type/layout are interpretive, not authoritative renderer geometry or completed runtime family",
+      "independentReviewStatus": "complete-for-proposed-direction-only; native-runtime-family-approval-pending",
+      "independentReviewEvidence": "../../docs/work/spec132/t06-identity-boards-independent-review.md"
     },
     {
       "path": "masters/spec132/patio-bolas-identity-board-v1.png",
@@ -4616,13 +4624,15 @@
       "runtime": false,
       "productionUse": false,
       "standaloneCandidateUse": false,
-      "reviewStatus": "director-concept-review-complete; fresh-independent-output-review-and-owner-selection-pending",
+      "reviewStatus": "director-and-fresh-independent-concept-review-complete; owner-selection-pending",
       "reviewEvidence": "../../docs/work/spec132/t06-identity-board-output-review.md",
       "width": 1536,
       "height": 1024,
       "mode": "RGB",
       "alpha": false,
-      "registration": "Full intrinsic3:2 concept board; generated geometry/crop/type/layout are interpretive, not authoritative renderer geometry or completed runtime family"
+      "registration": "Full intrinsic3:2 concept board; generated geometry/crop/type/layout are interpretive, not authoritative renderer geometry or completed runtime family",
+      "independentReviewStatus": "complete-for-proposed-direction-only; native-runtime-family-approval-pending",
+      "independentReviewEvidence": "../../docs/work/spec132/t06-identity-boards-independent-review.md"
     },
     {
       "path": "masters/spec132/umbral-bolas-identity-board-v1.png",
@@ -4638,13 +4648,15 @@
       "runtime": false,
       "productionUse": false,
       "standaloneCandidateUse": false,
-      "reviewStatus": "director-concept-review-complete; fresh-independent-output-review-and-owner-selection-pending",
+      "reviewStatus": "director-and-fresh-independent-concept-review-complete; owner-selection-pending",
       "reviewEvidence": "../../docs/work/spec132/t06-identity-board-output-review.md",
       "width": 1536,
       "height": 1024,
       "mode": "RGB",
       "alpha": false,
-      "registration": "Full intrinsic3:2 concept board; generated geometry/crop/type/layout are interpretive, not authoritative renderer geometry or completed runtime family"
+      "registration": "Full intrinsic3:2 concept board; generated geometry/crop/type/layout are interpretive, not authoritative renderer geometry or completed runtime family",
+      "independentReviewStatus": "complete-for-proposed-direction-only; native-runtime-family-approval-pending",
+      "independentReviewEvidence": "../../docs/work/spec132/t06-identity-boards-independent-review.md"
     },
     {
       "path": "directions-spec132.html",
@@ -4676,11 +4688,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "patio",
       "width": 390,
       "height": 2286,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/patio-catalog-1280.webp",
@@ -4695,11 +4708,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "patio",
       "width": 1280,
       "height": 1822,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/patio-account-390.webp",
@@ -4714,11 +4728,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "patio",
       "width": 390,
       "height": 1338,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/patio-recovery-390.webp",
@@ -4733,11 +4748,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "patio",
       "width": 390,
       "height": 1110,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/patio-financial-320.webp",
@@ -4752,11 +4768,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "patio",
       "width": 320,
       "height": 1858,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/patio-admin-1280.webp",
@@ -4771,11 +4788,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "patio",
       "width": 1280,
       "height": 1090,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/patio-admin-390.webp",
@@ -4790,11 +4808,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "patio",
       "width": 390,
       "height": 1894,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/patio-admin-320.webp",
@@ -4809,11 +4828,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "patio",
       "width": 320,
       "height": 1964,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/patio-rebulu-normal.webp",
@@ -4828,11 +4848,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "patio",
       "width": 390,
       "height": 1524,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/patio-rebulu-reduced.webp",
@@ -4847,11 +4868,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "patio",
       "width": 390,
       "height": 1524,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/patio-rebulu-1280.webp",
@@ -4866,11 +4888,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "patio",
       "width": 1280,
       "height": 1386,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/patio-bolas-normal.webp",
@@ -4885,11 +4908,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "patio",
       "width": 390,
       "height": 1293,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/patio-bolas-reduced.webp",
@@ -4904,11 +4928,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "patio",
       "width": 390,
       "height": 1293,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/patio-bolas-1280.webp",
@@ -4923,11 +4948,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "patio",
       "width": 1280,
       "height": 974,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/patio-bolas-landscape.webp",
@@ -4942,11 +4968,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "patio",
       "width": 844,
       "height": 940,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/umbral-catalog-390.webp",
@@ -4961,11 +4988,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "umbral",
       "width": 390,
       "height": 2363,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/umbral-catalog-1280.webp",
@@ -4980,11 +5008,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "umbral",
       "width": 1280,
       "height": 2834,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/umbral-account-390.webp",
@@ -4999,11 +5028,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "umbral",
       "width": 390,
       "height": 1376,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/umbral-recovery-390.webp",
@@ -5018,11 +5048,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "umbral",
       "width": 390,
       "height": 1127,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/umbral-financial-320.webp",
@@ -5037,11 +5068,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "umbral",
       "width": 320,
       "height": 1936,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/umbral-admin-1280.webp",
@@ -5056,11 +5088,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "umbral",
       "width": 1280,
       "height": 1086,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/umbral-admin-390.webp",
@@ -5075,11 +5108,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "umbral",
       "width": 390,
       "height": 1896,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/umbral-admin-320.webp",
@@ -5094,11 +5128,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "umbral",
       "width": 320,
       "height": 1989,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/umbral-rebulu-normal.webp",
@@ -5113,11 +5148,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "umbral",
       "width": 390,
       "height": 1523,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/umbral-rebulu-reduced.webp",
@@ -5132,11 +5168,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "umbral",
       "width": 390,
       "height": 1523,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/umbral-rebulu-1280.webp",
@@ -5151,11 +5188,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "umbral",
       "width": 1280,
       "height": 1404,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/umbral-bolas-normal.webp",
@@ -5170,11 +5208,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "umbral",
       "width": 390,
       "height": 1293,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/umbral-bolas-reduced.webp",
@@ -5189,11 +5228,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "umbral",
       "width": 390,
       "height": 1293,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/umbral-bolas-1280.webp",
@@ -5208,11 +5248,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "umbral",
       "width": 1280,
       "height": 974,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/umbral-bolas-landscape.webp",
@@ -5227,11 +5268,12 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending",
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
       "candidate": "umbral",
       "width": 844,
       "height": 940,
-      "proof": "exports/spec132/review/capture-proof.json"
+      "proof": "exports/spec132/review/capture-proof.json",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     },
     {
       "path": "exports/spec132/review/capture-proof.json",
@@ -5246,7 +5288,8 @@
       "proposalScope": "spec132-t06",
       "runtime": true,
       "productionUse": false,
-      "reviewStatus": "packet-director-independent-and-owner-review-pending"
+      "reviewStatus": "director-and-independent-review-packet-review-complete; static-capture-scope-qualified; owner-selection-pending",
+      "reviewEvidence": "../../docs/work/spec132/t06-integration-review.md"
     }
   ],
   "deferredAssets": [],

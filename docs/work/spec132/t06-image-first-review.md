@@ -4,7 +4,7 @@ The owner clarified that the intended first view is a whole identity board conta
 
 The earlier generated platform images are host illustrations. The four game images are concept key art. They are completed original images, but none is a complete identity board by itself. Native marks, type, palette, pieces and working examples were developed separately. No candidate or prototype has been owner-selected.
 
-Six director-led concept boards have now been generated: two web/platform, two Rebulú and two ¡Qué Bolas!. Each combines the corresponding proposed system in one image. A board guides later implementation; exact editable typography, vector marks, tokens, sprites and behavior remain separate production resources. It does not establish that the complete runtime asset family has been delivered. Output review remains separate from generation.
+Six director-led concept boards have now been generated: two web/platform, two Rebulú and two ¡Qué Bolas!. Each combines the corresponding proposed system in one image. A board guides later implementation; exact editable typography, vector marks, tokens, sprites and behavior remain separate production resources. It does not establish that the complete runtime asset family has been delivered. [Directing](t06-identity-board-output-review.md) and [fresh independent](t06-identity-boards-independent-review.md) concept reviews are complete; both pass with the stated interpretation limits.
 
 ## Whole identity concept boards
 
@@ -34,6 +34,6 @@ Culebreo remains static/unavailable and follows the eventual platform choice; it
 
 Choose one direction per family at the same checkpoint; mixed choices are allowed and require subsequent harmonization. Rejection returns to this checkpoint. No selection, amendment or audio acceptance is inferred from presenting an image.
 
-The existing working packet is retained on the T06 task branch. Independent visual review passed at33f9813; independent technical review found a composed Back-navigation focus defect. Its focused correction is committed at54ca3de with actual RED/GREEN, type/build, seven Node and three affected browser cases passing; independent confirmation and final integration remain pending. Required human listening remains pending with the four actual synthesized WAV samples; source/signal checks do not substitute for hearing them.
+The existing working packet is retained on the T06 task branch. Independent visual review passed at33f9813; independent technical review found a composed Back-navigation focus defect. Its focused correction is committed at54ca3de with actual RED/GREEN, type/build, seven Node and three affected browser cases passing; independent confirmation is complete and the packet is integrated at6f1abf2. [Fresh integration evidence](t06-integration-review.md) records148Node/5review/2history passes. Required human listening remains pending with the four actual synthesized WAV samples; source/signal checks do not substitute for hearing them.
 
 See the [execution record](../spec-132.md) for the unchanged scope, authorization, original review baseline, same draft PR147, production budget and next action. No Phoenix/backend design binding, deployment or final target-branch merge is established.

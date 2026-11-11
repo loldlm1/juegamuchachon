@@ -509,7 +509,7 @@
       "actual_usage": null,
       "actual_charge_usd": null,
       "fallback_invocations": 0,
-      "review_status": "Director personally inspected1536px and1024px; scoped conceptPASS with disclosed crop/geometry/type/freeze limits; fresh independent review and owner selection pending",
+      "review_status": "Director and fresh independent1536px/1024px concept reviews PASS with disclosed geometry/crop/type/freeze limits; owner selection pending",
       "dry_run_sha256": "165b874a946a923188bac9967da9d5629136cc2ad6eb219f0a8239962221932a",
       "submitted_at_utc": "2026-11-11T19:10:30.810403+00:00",
       "completion": "Local CLI terminal0 and full PNG decode verified; original retained; response usage/billing unexposed",
@@ -525,7 +525,9 @@
       "helper_reported_generation_seconds": 57.2,
       "observed_terminal_exit": 0,
       "director_review_evidence": "docs/work/spec132/t06-identity-board-output-review.md",
-      "director_review_sha256": "c90d3b69e0e0904cee0c3768718471a8c59776aedc0997be88768daa5bf4d5ec"
+      "director_review_sha256": "c90d3b69e0e0904cee0c3768718471a8c59776aedc0997be88768daa5bf4d5ec",
+      "independent_review_evidence": "docs/work/spec132/t06-identity-boards-independent-review.md",
+      "independent_review_sha256": "f8b356d57933a500eb116d783562e3c9cd14904585a7e7ae4b3e2d3a99e6140d"
     },
     {
       "id": "t06-umbral-web-identity-board-v1",
@@ -600,7 +602,7 @@
       "actual_usage": null,
       "actual_charge_usd": null,
       "fallback_invocations": 0,
-      "review_status": "Director personally inspected1536px and1024px; scoped conceptPASS with disclosed crop/geometry/type/freeze limits; fresh independent review and owner selection pending",
+      "review_status": "Director and fresh independent1536px/1024px concept reviews PASS with disclosed geometry/crop/type/freeze limits; owner selection pending",
       "dry_run_sha256": "8aafb3f26f53e92ee7443af36576bf4b60b57a841e1faefd1284045b23670c6d",
       "submitted_at_utc": "2026-11-11T19:10:30.810403+00:00",
       "completion": "Local CLI terminal0 and full PNG decode verified; original retained; response usage/billing unexposed",
@@ -616,7 +618,9 @@
       "helper_reported_generation_seconds": 59.8,
       "observed_terminal_exit": 0,
       "director_review_evidence": "docs/work/spec132/t06-identity-board-output-review.md",
-      "director_review_sha256": "c90d3b69e0e0904cee0c3768718471a8c59776aedc0997be88768daa5bf4d5ec"
+      "director_review_sha256": "c90d3b69e0e0904cee0c3768718471a8c59776aedc0997be88768daa5bf4d5ec",
+      "independent_review_evidence": "docs/work/spec132/t06-identity-boards-independent-review.md",
+      "independent_review_sha256": "f8b356d57933a500eb116d783562e3c9cd14904585a7e7ae4b3e2d3a99e6140d"
     },
     {
       "id": "t06-patio-rebulu-identity-board-v1",
@@ -677,7 +681,7 @@
       "actual_usage": null,
       "actual_charge_usd": null,
       "fallback_invocations": 0,
-      "review_status": "Director personally inspected1536px and1024px; scoped conceptPASS with disclosed crop/geometry/type/freeze limits; fresh independent review and owner selection pending",
+      "review_status": "Director and fresh independent1536px/1024px concept reviews PASS with disclosed geometry/crop/type/freeze limits; owner selection pending",
       "dry_run_sha256": "bd87cdba207f9c19d8400541ab90fe7206cbea430de7ba7d333794b54fae1d2a",
       "submitted_at_utc": "2026-11-11T19:14:13.725014+00:00",
       "completion": "Local CLI terminal0 and full PNG decode verified; original retained; response usage/billing unexposed",
@@ -693,7 +697,9 @@
       "helper_reported_generation_seconds": 53.7,
       "observed_terminal_exit": 0,
       "director_review_evidence": "docs/work/spec132/t06-identity-board-output-review.md",
-      "director_review_sha256": "c90d3b69e0e0904cee0c3768718471a8c59776aedc0997be88768daa5bf4d5ec"
+      "director_review_sha256": "c90d3b69e0e0904cee0c3768718471a8c59776aedc0997be88768daa5bf4d5ec",
+      "independent_review_evidence": "docs/work/spec132/t06-identity-boards-independent-review.md",
+      "independent_review_sha256": "f8b356d57933a500eb116d783562e3c9cd14904585a7e7ae4b3e2d3a99e6140d"
     },
     {
       "id": "t06-umbral-rebulu-identity-board-v1",
@@ -754,7 +760,7 @@
       "actual_usage": null,
       "actual_charge_usd": null,
       "fallback_invocations": 0,
-      "review_status": "Director personally inspected1536px and1024px; scoped conceptPASS with disclosed crop/geometry/type/freeze limits; fresh independent review and owner selection pending",
+      "review_status": "Director and fresh independent1536px/1024px concept reviews PASS with disclosed geometry/crop/type/freeze limits; owner selection pending",
       "dry_run_sha256": "680dd3f1bee83020c64061c866cc86cceb948c2ef5fd61d192bbc689566cd2c6",
       "submitted_at_utc": "2026-11-11T19:14:13.725014+00:00",
       "completion": "Local CLI terminal0 and full PNG decode verified; original retained; response usage/billing unexposed",
@@ -770,7 +776,9 @@
       "helper_reported_generation_seconds": 60.4,
       "observed_terminal_exit": 0,
       "director_review_evidence": "docs/work/spec132/t06-identity-board-output-review.md",
-      "director_review_sha256": "c90d3b69e0e0904cee0c3768718471a8c59776aedc0997be88768daa5bf4d5ec"
+      "director_review_sha256": "c90d3b69e0e0904cee0c3768718471a8c59776aedc0997be88768daa5bf4d5ec",
+      "independent_review_evidence": "docs/work/spec132/t06-identity-boards-independent-review.md",
+      "independent_review_sha256": "f8b356d57933a500eb116d783562e3c9cd14904585a7e7ae4b3e2d3a99e6140d"
     },
     {
       "id": "t06-patio-bolas-identity-board-v1",
@@ -845,7 +853,7 @@
       "actual_usage": null,
       "actual_charge_usd": null,
       "fallback_invocations": 0,
-      "review_status": "Director personally inspected1536px and1024px; scoped conceptPASS with disclosed crop/geometry/type/freeze limits; fresh independent review and owner selection pending",
+      "review_status": "Director and fresh independent1536px/1024px concept reviews PASS with disclosed geometry/crop/type/freeze limits; owner selection pending",
       "dry_run_sha256": "30d267d24878b3e03673bad0cb8fa9bf20db15e50ef7938b7475740864761e00",
       "submitted_at_utc": "2026-11-11T19:15:43.669862+00:00",
       "completion": "Local CLI terminal0 and full PNG decode verified; original retained; response usage/billing unexposed",
@@ -861,7 +869,9 @@
       "helper_reported_generation_seconds": 54.2,
       "observed_terminal_exit": 0,
       "director_review_evidence": "docs/work/spec132/t06-identity-board-output-review.md",
-      "director_review_sha256": "c90d3b69e0e0904cee0c3768718471a8c59776aedc0997be88768daa5bf4d5ec"
+      "director_review_sha256": "c90d3b69e0e0904cee0c3768718471a8c59776aedc0997be88768daa5bf4d5ec",
+      "independent_review_evidence": "docs/work/spec132/t06-identity-boards-independent-review.md",
+      "independent_review_sha256": "f8b356d57933a500eb116d783562e3c9cd14904585a7e7ae4b3e2d3a99e6140d"
     },
     {
       "id": "t06-umbral-bolas-identity-board-v1",
@@ -936,7 +946,7 @@
       "actual_usage": null,
       "actual_charge_usd": null,
       "fallback_invocations": 0,
-      "review_status": "Director personally inspected1536px and1024px; scoped conceptPASS with disclosed crop/geometry/type/freeze limits; fresh independent review and owner selection pending",
+      "review_status": "Director and fresh independent1536px/1024px concept reviews PASS with disclosed geometry/crop/type/freeze limits; owner selection pending",
       "dry_run_sha256": "f15ed7cfc24d6f6569ce3c7aeeeac2dd32173e645f2242684a01d07613314f6e",
       "submitted_at_utc": "2026-11-11T19:15:43.669862+00:00",
       "completion": "Local CLI terminal0 and full PNG decode verified; original retained; response usage/billing unexposed",
@@ -952,7 +962,9 @@
       "helper_reported_generation_seconds": 57.5,
       "observed_terminal_exit": 0,
       "director_review_evidence": "docs/work/spec132/t06-identity-board-output-review.md",
-      "director_review_sha256": "c90d3b69e0e0904cee0c3768718471a8c59776aedc0997be88768daa5bf4d5ec"
+      "director_review_sha256": "c90d3b69e0e0904cee0c3768718471a8c59776aedc0997be88768daa5bf4d5ec",
+      "independent_review_evidence": "docs/work/spec132/t06-identity-boards-independent-review.md",
+      "independent_review_sha256": "f8b356d57933a500eb116d783562e3c9cd14904585a7e7ae4b3e2d3a99e6140d"
     }
   ],
   "official_support_verified": {
@@ -1011,7 +1023,7 @@
     "active_jobs": 0,
     "additional_generation_selected": false,
     "scope": "Complete proposed visual directions, not completed production asset families/native geometry/runtime approval",
-    "independent_output_review": "pending",
+    "independent_output_review": "complete-for-proposed-direction-scope; owner-selection-pending",
     "owner_selections": "pending",
     "required_listening": "pending-unwaived"
   }
