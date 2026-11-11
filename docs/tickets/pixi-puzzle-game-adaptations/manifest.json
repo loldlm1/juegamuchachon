@@ -1,7 +1,7 @@
 {
   "repository": "loldlm1/juegamuchachon",
   "parent_issue": 117,
-  "phase": "All12 selected tickets integrated and scoped locally accepted; final whole-story Standards/Spec review and owner QA remain",
+  "phase": "All12integrated/scoped checkpoints; final whole-story review3required gaps under focused correction, ownerQAblocked",
   "publication_authorized": true,
   "execution_selected": true,
   "source_specification": "../../specs/pixi-puzzle-game-adaptations.md",
@@ -899,5 +899,14 @@
         130
       ]
     }
-  ]
+  ],
+  "final_review": {
+    "baseline": "fd99041df35790d87107f0240b1e9cd1f1a6a899",
+    "initial_tip": "4ff3e304bcb1d7d77f838edfc5629c7c5e56fa04",
+    "standards_required": 2,
+    "standards_optional": 1,
+    "spec_required": 3,
+    "state": "focused-required-fixes",
+    "optional_transport_refactor": "deferred nonblocking; no current correctness finding"
+  }
 }
