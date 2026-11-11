@@ -1,0 +1,55 @@
+# T04 / #136 — actual raster output review
+
+**Director decision,2026-11-11: release both untouched key-art originals for the prescribed proposed local full-frame exports. No corrective generation or image edit is selected.** This is the directing agent's actual output critique, separate from its retained upfront direction, generation receipts, later native implementation review, substantial independent review and the single T06 owner selection. Required actual subjective audio listening remains unperformed/pending and unwaived.
+
+## Exact inspected output and authority
+
+Inspected the two original1536×1024PNG files personally at original resolution, then all six actual whole-frame288×192,320×213and600×400PNG proofs as a pair. The current owned checkout is `/home/admin/.codex/worktrees/28bf/juegamuchachon`, branch `task/132-t04-bolas-comparison`, HEAD `5cd99f2c6e702976769a6fc8195ba4d1d578984d` with the native engineer's uncommitted work preserved. Those native source/resources were not assessed by this raster review. Same open draft PR147 and immutable original main baseline `73935f299c68518887ecb8fcfe2179e5761c1948`.
+
+The [upfront director handoff](t04-direction.md) remains exactly SHA256 `65b83e630c4db900f9d25f7419228819199ac901d54fec9ab1864cde5fee892c`. Both exact released prompt files remain unchanged: [Patio](t04-prompts/initial-patio-que-bolas.txt) `1673f203067076574873c6fe2fe299693d4f9617ea27555dd099954e82e9536d`; [Umbral](t04-prompts/initial-umbral-que-bolas.txt) `7699aabc2986568216641b04e85f8574424514c565c8327bb682be671226fece`. This review does not rewrite the prompts or retroactively alter who directed production.
+
+Root reports both exact released API jobs completed with terminal exit0, without manual retry or native fallback. Root owns the actual production ledger, route/usage/billing evidence and credentials. Requested settings remain the retained handoff's installed imagegen API/CLI, explicit `gpt-image-2.6-sunburst`, quality`high`,n1,1536×1024,opaque PNG,`--prompt-file --no-augment`,no attached image/reference/edit target; complexity omitted/documented default high. This director made no image call and does not infer returned backend/settings, charges or remaining balance from file success.
+
+| Untouched original, relative to checkout | Pixels / PNG | Bytes | SHA256 |
+| --- | --- | --- | --- |
+| `design/identity/masters/spec132/patio-bolas-master-v1.png` |1536×1024,8-bit RGB,opaque|3144611|`b3cd719e3c5bad2f5fca0a8dbfc31299f82cd27dfc142d272d358fbafcca1a52`|
+| `design/identity/masters/spec132/umbral-bolas-master-v1.png` |1536×1024,8-bit RGB,opaque|2563705|`ab5b880246893966418f34be7ed58de54059ee1e8d2a5285ab9ac8ef3e3792c8`|
+
+Both original hashes match root's supplied fingerprints. PNG dimensions/type were independently read; actual image inspection decoded the complete files. These are opaque illustrations, so there is no cutout-alpha claim. All proof files are under this machine's private `/home/admin/.local/state/juegamuchachon/spec-132/image-production/bolas-proofs/`:
+
+| Personally inspected proof | Pixels | SHA256 |
+| --- | --- | --- |
+| `patio-bolas-288.png` |288×192|`265fb4addde7d0720be7bf73962d74b497b1eac6991b87b4330c58e99c1d74d5`|
+| `patio-bolas-320.png` |320×213|`9ae7e8d5a066f9787dad4b09343ff09af231a09bc5e95c2dba49599092198950`|
+| `patio-bolas-600.png` |600×400|`dffb87c0d78a4c1a3b2c2db64880439cc600fc49aa0b4ef577b0fc40c0c310b2`|
+| `umbral-bolas-288.png` |288×192|`d57f35ac05a69ca6945f62e4ee713bc89d1bdc01b9c1d2ced7733f3b1480b79e`|
+| `umbral-bolas-320.png` |320×213|`bbf4fbcb44b5c3152d83968883bdbd7f438f8e7c52bb16353f3d3928b0a135fe`|
+| `umbral-bolas-600.png` |600×400|`2a1c048822b951a046bcb585d14233acabb2153a6e360b6336b55bb9ad044dab`|
+
+## Visible observations and accepted variations
+
+**Patio — floats at La Vela:** the complete timber support and touching staggered glass field dominate the upper half. The low wooden/brass cradle, bright arriving green ball, dotted direction, active green junction and red/yellow/blue falling group make aiming, firing, matching and unsupported release recognisable together. The irregular lower field silhouette is purposeful; this reads as a populated game field rather than a decorative sphere pyramid. Top-row rope loops support the coastal glass-float idea without putting a net across the trajectory.
+
+The rounded glass bodies have coloured thickness, broad reflections, small captured bubbles and chalk-like front stamps within a confident painted surface. They are richer and glossier than the native material will be, but the gouache masonry, timber, restrained sea horizon and paper-like sky integrate that glass into the inspected Patio family. The short warm cradle feels crafted and approachable. The open water/sky interval makes the shot legible and invites the viewer to take it; it does useful compositional work rather than acting as a generic blank title panel.
+
+At288/320px the cannon, dotted diagonal, green match and three downward-moving bodies stay clear. Most peripheral stamp detail naturally reduces, while the large ring/dot, lozenge, X and upright bars remain a useful repeated grammar. At600px the surface finish and small falling traces read cleanly. The entire top support and cradle survive the whole frame. No pseudo-lettering, sign, painted UI or reward imagery is visible.
+
+**Observed Patio prompt variation, explicitly accepted for concept use:** the output shows a distinct incoming green ball beside three already bright green balls, rather than the requested incoming ball being included in an exact three-ball junction. The composition therefore suggests a larger connected matching group. It still communicates the established three-or-more matching idea; this picture supplies no exact group-size, score or minimum-count contract. Do not silently rename this an exact three-ball engine screenshot, repaint the original, or alter the mandatory runtime rules to match it. The prompt remains the actual unchanged submitted direction. This conceptual count variation does not justify another paid job.
+
+**Umbral — the open pavilion:** a shallow physical metal support, complete populated circular enamel field, low brushed-metal swivel cradle and bright mint contact patch establish the game immediately. Dark garden depth, warm ceiling apertures, staggered concrete fins and the grounded plinth create a deliberate open pavilion. Those spatial planes are distinct from Patio's sea horizon, timber and mineral wall; they also relate to the inspected Umbral host/Culebreo/Rebulú material and architecture without making the games interchangeable.
+
+The circles have broad readable enamel faces, precise metallic rims, dark front marks and contained reflection. The active mint patch is brighter than its neighbours without dissolving the whole field in glow. The dotted diagonal leads from the muzzle to the junction, and the separated red/yellow/blue bodies with fine descending traces clearly communicate unsupported release. The asymmetrical lower edge feels attached and populated. At288/320px the overall action remains legible;600px reveals clean metal/enamel finish, controlled light and garden depth. There is no visible pseudo-signage, baked title/number or UI.
+
+**Observed Umbral prompt variation, explicitly accepted for concept use:** the output depicts the contact/match moment through the guide terminating at the mint junction; it does not separately single out a free-flying projectile within the open corridor. This is weaker than the exact requested arriving-ball emphasis, but the cradle-to-junction direction and released group still make the causal game idea clear at all inspected sizes. Accept this as the illustrated contact instant. Do not claim the image proves a distinct airborne shot state or use it as a guide to animation timing. Another image job is unnecessary for its selected catalog/game-information purpose.
+
+**Pair and purpose:** both images clearly belong to ¡Qué Bolas!: circular attached fields, a launcher, an aiming interval, a matching junction and a released group. Neither is a tile board, a detached pile of counters or a painted game interface. Patio is memorable through buoyant painted glass over a sheltered coastal view; Umbral through a precise enamel canopy and warm apertures opening into a night garden. Their shared causal composition makes the comparison fair, while different material, edge logic, light and setting make each proposal assessable. They are inviting for different reasons and sufficiently coherent with their own siblings.
+
+## Exact release and remaining gates
+
+Release both masters **unchanged** to the native engineer's already prescribed derivative export step: full-frame `exports/spec132/{candidate}-bolas-cover.webp`1200×800quality88 and `-cover-small.webp`768×512quality86, existing LANCZOS/method6 recipe. Preserve3:2and the entire support/launcher/action. Use ratio-matched or contain presentation. No16:9crop, auto-tight-crop, background removal, inpainting, additional variant or focused corrective generation is released by this decision. Exact text/title/HUD remains editable outside the image. Preserve the handoff's descriptive alt and loading/error behavior; use the full art only for discovery and optional game information/pre-start invitation, never over a live field.
+
+Record each original/export and accepted conceptual variation in the single canonical inventory/provenance system with actual lineage and **proposed,T04,pending T06**status. Root retains the ledger; no new resource registry or approval inheritance. The native four ordinary/two special bodies, mandatory non-colour stamps, exact anchors/circular collision geometry, launcher, current+two revealed queue, danger boundary and428×955transform still follow the immutable native handoff. Concept painting is not a production sprite family or a reason to change source mechanics.
+
+This review makes **no native implementation/page/input/motion/audio PASS**: no native proof was requested or inspected, no browser/test/build was run here, and no worker code/resource was edited. The new output-review document is this director's only write. Native actual-size/alpha/registration/page/state/normal/reduced proof, functional verification and fresh independent substantial visual/technical review follow separately. T06owner selection remains pending.
+
+**Required audio boundary:** neither an offline WAV nor actual game mix has been subjectively heard by this director. Native forwarding previously omitted audio because the current session/model lacks audio input. Signal/source/lifecycle checks cannot establish listening, relative loudness, timbre or repetitive-defect acceptance. That required gap remains unwaived; root resolves the real-clips/listening disposition at the existing single combined T06checkpoint. This raster release supplies no additional owner checkpoint, final brand/runtime approval, physical-device/sustained-performance acceptance, Phoenix/backend/financial binding, release or deployment.

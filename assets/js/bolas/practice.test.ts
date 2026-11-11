@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {mountBolas} from './practice.ts'
+import {createState} from './engine.ts'
 class Element extends EventTarget {
  textContent='';disabled=false;hidden=false;isConnected=true;open=false;dataset:Record<string,string>={};attrs:Record<string,string>={};bolasCleanup?:()=>void;nodes=new Map<string,Element>()
  setAttribute(k:string,v:string){this.attrs[k]=v} focus(){} querySelector(k:string){if(!this.nodes.has(k))this.nodes.set(k,new Element());return this.nodes.get(k)!}
@@ -40,4 +41,23 @@ test('DOM aim/fire, menu Escape, restart, finite clock and navigation cleanup',a
   root.querySelector('#bolas-restart').dispatchEvent(new Event('click'));assert.equal(root.querySelector('#bolas-score').textContent,'0')
   ;(globalThis as any).window.dispatchEvent(new Event('phx:page-loading-start'));assert.equal(destroyed,1)
  }finally{(globalThis as any).window=old;performance.now=oldNow}
+})
+test('retry preserves the selected local fixture, names, observer and sound gesture/reset hooks',async()=>{
+ const previous=globalThis.window,oldNow=performance.now.bind(performance);globalThis.window=new EventTarget() as any
+ let attempts=0,now=0,callbacks:any,created=0,gestures=0,resets=0;const events:string[]=[],aims:number[]=[],root=new Element();performance.now=()=>now
+ const options={seed:()=>17,createState(seed:number){created++;return createState(seed)},names:{yellow:'anillo',green:'diamante',red:'cruz',blue:'barras'},gesture(){gestures++},reset(){resets++},observe(e:{type:string}){events.push(e.type)},aim(angle:number){aims.push(angle);throw Error('optional indicator failed')}}
+ const loader=async()=>({createBoardView:async(_:unknown,c:unknown)=>{attempts++;if(attempts===1)throw Error('once');callbacks=c;return {draw(){},aim(){},async animate(){},destroy(){}}}})
+ try{
+  await mountBolas(root as any,loader,options);assert.equal(root.dataset.status,'error')
+  root.querySelector('#bolas-start').dispatchEvent(new Event('click'));for(let i=0;i<8;i++)await Promise.resolve()
+  assert.equal(root.dataset.status,'idle');assert.equal(root.querySelector('#bolas-start').textContent,'Empezar práctica')
+  assert.equal(aims.at(-1),-Math.PI/2)
+  root.querySelector('#bolas-start').dispatchEvent(new Event('click'));root.querySelector('#bolas-left').dispatchEvent(new Event('click'));assert.ok(aims.at(-1)!<-Math.PI/2)
+  const accepted=aims.at(-1)!;root.querySelector('#bolas-menu').open=true;callbacks.aim(-.2);assert.equal(aims.at(-1),accepted);root.querySelector('#bolas-menu').open=false
+  root.querySelector('#bolas-fire').dispatchEvent(new Event('click'));callbacks.aim(-.2);assert.equal(aims.at(-1),accepted)
+  now=260;callbacks.tick();for(let i=0;i<4;i++)await Promise.resolve()
+  assert.equal(created,2);assert.equal(resets,1);assert.equal(gestures,2);assert.deepEqual(events,['round-start','shot'])
+  assert.match(root.querySelector('#bolas-preview').textContent,/anillo|diamante|cruz|barras/)
+  root.bolasCleanup!();const count=aims.length;callbacks.aim(-.2);assert.equal(aims.length,count)
+ }finally{globalThis.window=previous;performance.now=oldNow}
 })

@@ -13,7 +13,7 @@ test('silent feedback preserves actual outcomes and shared controls detach on na
     sound.context.emitAudio!({type:'round-start'});sound.context.emitAudio!({type:'select'})
     mute.dispatchEvent(new Event('click'));assert.equal(mute.attributes['aria-pressed'],'true')
     sound.context.emitAudio!({type:'swap-accepted'});sound.context.emitAudio!({type:'match',count:7});sound.context.emitAudio!({type:'cascade',depth:2})
-    assert.match(feedback.textContent,/Retiradas 7 piezas · Cascada ×2/)
+    assert.match(feedback.textContent,/Retiradas 7 bolas · Cascada ×2/)
     sound.context.emitAudio!({type:'special',kind:'row'});sound.context.emitAudio!({type:'fall',count:8})
     assert.match(feedback.textContent,/Limpiafila/)
     volume.value='0';volume.dispatchEvent(new Event('input'));document.hidden=true;document.dispatchEvent(new Event('visibilitychange'))

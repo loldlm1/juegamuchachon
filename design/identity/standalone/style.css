@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @import "../../../assets/css/rebulu.css";
 @import "./utility.css";
+@import "./bolas.css";
 @source "./index.html";
 @plugin "daisyui" { themes: false; logs: false; }
 

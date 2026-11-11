@@ -1,5 +1,5 @@
 import {test,expect,type Page} from '@playwright/test'
-import {mkdirSync,writeFileSync,readdirSync} from 'node:fs'
+import {mkdirSync,writeFileSync,readdirSync,readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {newRound,act} from '../../assets/js/rebulu/engine.ts'
 test.skip(process.env.STANDALONE_REVIEW!=='1','Owned standalone Rebulú comparison only')
@@ -63,6 +63,15 @@ test('practice and utility comparison dispose separate owners while retaining on
   await expect(page.getByRole('heading',{name:'Administración',exact:true})).toBeFocused();await expect(page.locator('canvas')).toHaveCount(0)
   expect(await page.evaluate(()=>(window as any).__apps.every((app:any)=>!app.stage&&!app.renderer&&!app.ticker))).toBe(true)
   await page.getByRole('link',{name:'Volver a juegos',exact:true}).click()
+  // The second game reuses that same preview memory and disposes through the same entry owner.
+  await page.getByLabel('Escenario local de ¡Qué Bolas!',{exact:true}).selectOption('match-drop')
+  await page.getByRole('link',{name:'Practicar ¡Qué Bolas!',exact:true}).click();await expect(page.locator('#bolas-start')).toBeEnabled()
+  await expect(page.locator('#bolas-practice')).toHaveAttribute('data-presentation','patio');await expect(page.locator('[data-sound-mute]')).toHaveAttribute('aria-pressed','true')
+  await page.getByRole('button',{name:'Empezar práctica',exact:true}).click();for(let i=0;i<2;i++)await page.getByRole('button',{name:'Apuntar a la izquierda',exact:true}).click();await page.getByRole('button',{name:'Disparar',exact:true}).click()
+  await expect(page.locator('#bolas-score')).toHaveText('150');await page.locator('#bolas-menu>summary').click();await page.getByRole('link',{name:'Salir de práctica',exact:true}).click()
+  await expect(page.getByRole('link',{name:'Practicar ¡Qué Bolas!',exact:true})).toBeFocused();await expect(page.locator('canvas')).toHaveCount(0)
+  await page.getByRole('link',{name:'Conocer Culebreo',exact:false}).click();await page.getByRole('link',{name:'Volver a juegos',exact:true}).click()
+  await page.getByLabel('Estado de las ilustraciones',{exact:true}).selectOption('failure');await page.getByLabel('Estado de las ilustraciones',{exact:true}).selectOption('natural')
   expect(await page.evaluate(()=>({local:localStorage.length,session:sessionStorage.length,cookies:document.cookie}))).toEqual({local:0,session:0,cookies:''})
   expect(requests.every(r=>r.startsWith(`GET ${new URL(process.env.BASE_URL!).origin}/`))).toBe(true);expect(sockets).toEqual([]);expect(errors).toEqual([])
   expect(await page.evaluate(()=>(window as any).__audio.every((audio:AudioContext)=>audio.state==='closed'))).toBe(true)
@@ -79,7 +88,8 @@ test('optional presentation preserves the default compiled renderer input, all f
   await page.addInitScript(()=>{(window as any).__apps=[];(window as any).__PIXI_APP_INIT__=(app:any)=>(window as any).__apps.push(app)})
   await page.goto('/')
   const before=newRound(7),working=structuredClone(before),frames=act(working,{kind:'swap',from:{row:0,column:1},to:{row:1,column:1}}).frames
-  const scene='/'+readdirSync(resolve('design/identity/standalone/dist')).find(name=>/^scene-.*\.js$/.test(name))
+  // Two lazy games now export scene chunks; select the actual Rebulú interface.
+  const scene='/'+readdirSync(resolve('design/identity/standalone/dist')).find(name=>/^scene-.*\.js$/.test(name)&&/\bfunctionalCounter\b/.test(readFileSync(resolve('design/identity/standalone/dist',name),'utf8')))
   const renderer='/'+readdirSync(resolve('design/identity/standalone/dist')).find(name=>/^renderer-.*\.js$/.test(name))
   await page.evaluate(async({scene,renderer,before,frames})=>{
     // Owned test-only default-scene fixture. Nothing is added to the shipped entry.

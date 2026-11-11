@@ -1,7 +1,9 @@
-import type {AudioEvent,CandidateId} from './contracts.ts'
+import type {AudioEvent,CandidateId,GameId} from './contracts.ts'
+import {bolasCueRecipe} from './bolas-audio.ts'
 export type Note={frequency:number;duration:number;gain:number;delay:number;wave:OscillatorType|'noise';end:number;filter?:BiquadFilterType}
 // Original deterministic ceramic/enamel recipes. Separate noise seed never touches game RNG.
-export function cueRecipe(candidate:CandidateId,event:AudioEvent):Note[]{
+export function cueRecipe(candidate:CandidateId,event:AudioEvent,game:GameId='rebulu'):Note[]{
+  if(game==='que-bolas')return bolasCueRecipe(candidate,event)
   const patio=candidate==='patio',wave:OscillatorType=patio?'triangle':'sine'
   const tone=(frequency:number,duration:number,gain=.1,end=frequency):Note=>({frequency,end,duration,gain,delay:0,wave})
   const grain=(duration:number,gain=.012):Note=>({frequency:patio?2000:3000,end:0,duration,gain,delay:0,wave:'noise',filter:patio?'lowpass':'bandpass'})
@@ -19,7 +21,7 @@ export function cueRecipe(candidate:CandidateId,event:AudioEvent):Note[]{
     case 'shot':return [tone(patio?250:620,.07,.075,patio?210:540),grain(.018)]
     case 'round-start':return body(patio?390:660,patio?810:1370,patio?.08:.07)
     case 'round-end':return body(patio?330:440,patio?710:970,patio?.16:.18)
-    case 'fall':case 'phase':return [] // Confirmed visual labels remain; no tick/drop sound spam.
+    case 'fall':case 'phase':case 'placement':case 'drop':return [] // Confirmed visual labels remain; no tick/drop sound spam.
   }
 }
 export function noiseSamples(length:number):Float32Array<ArrayBuffer>{
@@ -38,7 +40,7 @@ export function startNote(context:BaseAudioContext,note:Note,volume:number,ended
   gain.connect(context.destination);source.onended=ended;source.start(start);source.stop(start+note.duration+.005)
   return {source,finish(){source.disconnect();filter?.disconnect();gain.disconnect()}}
 }
-export function createEffects(candidate:CandidateId,createContext:()=>AudioContext=()=>new AudioContext()){
+export function createEffects(candidate:CandidateId,createContext:()=>AudioContext=()=>new AudioContext(),game:GameId='rebulu'){
   let context:AudioContext|undefined,disposed=false,hidden=false,muted=false,volume=.45
   const voices=new Set<{source:AudioScheduledSourceNode;finish:()=>void}>()
   const stopVoice=(voice:{source:AudioScheduledSourceNode;finish:()=>void})=>{try{voice.source.stop()}catch{}voice.finish()}
@@ -46,7 +48,7 @@ export function createEffects(candidate:CandidateId,createContext:()=>AudioConte
   function unlock(){if(disposed||hidden)return;try{context??=createContext();if(context.state==='suspended')void context.resume().catch(()=>{})}catch{}}
   function emit(event:AudioEvent){
     if(disposed||hidden||muted||volume===0||!context||context.state!=='running')return
-    try{for(const note of cueRecipe(candidate,event)){
+    try{for(const note of cueRecipe(candidate,event,game)){
       if(voices.size>=6)continue // Drop excess accents; never cut a sounding voice to steal it.
       let finished=false
       const owned=startNote(context,note,volume,()=>voice.finish()),voice={source:owned.source,finish:()=>{if(finished)return;finished=true;voices.delete(voice);owned.finish()}}

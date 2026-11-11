@@ -7,6 +7,24 @@ import type {BoardView} from './session.ts'
 const WIDTH=428,HEIGHT=955,TOP=-945
 const token=(name:string)=>getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`).trim()
 const face:Record<string,string>={yellow:'text',green:'cyan',red:'danger',blue:'blue'}
+export type ShotStage='contact'|'clear'|'drop'
+export interface ScenePresentation {
+ background:string;danger:string;guide:string;contact:string
+ counter(key:BubbleKey):Container
+ launcher():{base:Container;barrel:Container}
+ stage?(stage:ShotStage,action:ShotAction):void
+ effect?(action:ShotAction):Container|undefined
+ dispose():void
+}
+// Registered effect roots contain unique drawing contexts; projectile contexts may be cached.
+export function clearPresentationEffects(layer:Container,unique:Set<Container>){
+ const destroyOwned=(node:Container)=>{
+  for(const child of node.removeChildren())destroyOwned(child)
+  if(node instanceof Graphics)node.destroy({context:true});else node.destroy()
+ }
+ for(const child of layer.removeChildren())if(unique.has(child))destroyOwned(child);else child.destroy({children:true})
+ unique.clear()
+}
 function counter(key:BubbleKey){
  const group=new Container(),g=new Graphics(),stamp=new Graphics(),r=C.radius-1,special=isSpecialType(key)
  const white=token('text'),dark=token('action-ink'),fg=key==='blue'||special?white:dark
@@ -28,40 +46,43 @@ function counter(key:BubbleKey){
  }
  return group
 }
-export async function createBoardView(host:HTMLElement,callbacks:{aim:(angle:number)=>void;fire:()=>void;tick:()=>void}):Promise<BoardView>{
+export async function createBoardView(host:HTMLElement,callbacks:{aim:(angle:number)=>void;fire:()=>void;tick:()=>void},presentation?:ScenePresentation):Promise<BoardView>{
  const app=new Application();let canvas:HTMLCanvasElement|undefined
  try{
-  await app.init({width:WIDTH,height:HEIGHT,background:token('canvas'),antialias:true,autoDensity:true,resolution:Math.min(devicePixelRatio||1,2),sharedTicker:false,preference:'webgl'})
+  await app.init({width:WIDTH,height:HEIGHT,background:presentation?.background??token('canvas'),antialias:true,autoDensity:true,resolution:Math.min(devicePixelRatio||1,2),sharedTicker:false,preference:'webgl'})
   canvas=app.canvas;canvas.className='bolas-canvas';canvas.setAttribute('aria-hidden','true');canvas.style.width='100%';canvas.style.height='auto';host.append(canvas)
   app.stage.label='bolas-practice-stage'
   const world=new Container({label:'bolas-world'});world.position.set(WIDTH/2,-TOP);app.stage.addChild(world)
   const field=new Container({label:'bolas-field'}),effects=new Container({label:'bolas-effects'}),axis=new Graphics({label:'bolas-aim'}),danger=new Graphics({label:'bolas-danger'}),cannon=new Container({label:'bolas-cannon'}),previews=new Container({label:'bolas-previews'})
   world.addChild(field,danger,axis,effects,cannon,previews)
-  for(let x=-210;x<214;x+=16)danger.moveTo(x,C.dangerY).lineTo(Math.min(x+8,210),C.dangerY).stroke({color:token('danger'),width:2})
-  danger.moveTo(-210,C.dangerY-5).lineTo(-210,C.dangerY+5).moveTo(210,C.dangerY-5).lineTo(210,C.dangerY+5).stroke({color:token('danger'),width:2})
-  const base=new Graphics().roundRect(-26,-12,52,36,9).fill(token('action-ink')).stroke({color:token('text'),width:2})
-  const barrel=new Graphics().roundRect(0,-8,47,16,4).fill(token('blue')).stroke({color:token('text'),width:1.5})
+  const piece=(key:BubbleKey)=>presentation?.counter(key)??counter(key),dangerColor=presentation?.danger??token('danger')
+  const stage=(stage:ShotStage,action:ShotAction)=>{try{presentation?.stage?.(stage,action)}catch{/* Effects never own mechanics. */}}
+  for(let x=-210;x<214;x+=16)danger.moveTo(x,C.dangerY).lineTo(Math.min(x+8,210),C.dangerY).stroke({color:dangerColor,width:2})
+  danger.moveTo(-210,C.dangerY-5).lineTo(-210,C.dangerY+5).moveTo(210,C.dangerY-5).lineTo(210,C.dangerY+5).stroke({color:dangerColor,width:2})
+  const launcher=presentation?.launcher()
+  const base=launcher?.base??new Graphics().roundRect(-26,-12,52,36,9).fill(token('action-ink')).stroke({color:token('text'),width:2})
+  const barrel=launcher?.barrel??new Graphics().roundRect(0,-8,47,16,4).fill(token('blue')).stroke({color:token('text'),width:1.5})
   cannon.position.set(0,C.cannonY);cannon.addChild(base,barrel)
   const loaded=new Container();cannon.addChild(loaded)
   let dead=false,epoch=0,lastQueue='',angle=-Math.PI/2,press:{id:number;x:number;y:number}|null=null
-  const sprites=new Map<number,{sprite:Container;key:BubbleKey}>(),pending=new Set<()=>void>(),reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  const sprites=new Map<number,{sprite:Container;key:BubbleKey}>(),pending=new Set<()=>void>(),uniqueEffects=new Set<Container>(),reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const clear=(container:Container)=>container.removeChildren().forEach(child=>child.destroy({children:true}))
   function aim(next:number){
    if(dead)return
    angle=next;barrel.rotation=angle;axis.clear()
-   for(let d=62;d<190;d+=18)axis.moveTo(Math.cos(angle)*d,C.cannonY+Math.sin(angle)*d).lineTo(Math.cos(angle)*(d+8),C.cannonY+Math.sin(angle)*(d+8)).stroke({color:token('cyan'),width:1.5})
+   for(let d=62;d<190;d+=18)axis.moveTo(Math.cos(angle)*d,C.cannonY+Math.sin(angle)*d).lineTo(Math.cos(angle)*(d+8),C.cannonY+Math.sin(angle)*(d+8)).stroke({color:presentation?.guide??token('cyan'),width:1.5})
   }
   function draw(state:State){
    if(dead)return
    const ids=new Set(state.balls.map(b=>b.id))
    for(const [id,item]of sprites)if(!ids.has(id)){item.sprite.destroy({children:true});sprites.delete(id)}
    for(const b of state.balls){let item=sprites.get(b.id)
-    if(!item||item.key!==b.key){item?.sprite.destroy({children:true});item={sprite:counter(b.key),key:b.key};item.sprite.label=`ball-${b.id}-${b.key}`;sprites.set(b.id,item);field.addChild(item.sprite)}
+    if(!item||item.key!==b.key){item?.sprite.destroy({children:true});item={sprite:piece(b.key),key:b.key};item.sprite.label=`ball-${b.id}-${b.key}`;sprites.set(b.id,item);field.addChild(item.sprite)}
     item.sprite.position.set(b.x,b.y);item.sprite.alpha=1
    }
    const q=state.queue.join(',')
-   if(q!==lastQueue){lastQueue=q;clear(loaded);loaded.addChild(counter(state.queue[0]));clear(previews)
-    state.queue.slice(1).forEach((key,index)=>{const sprite=counter(key);sprite.position.set(-135+index*46,C.cannonY+10);sprite.label=`preview-${index+1}-${key}`;previews.addChild(sprite)})
+   if(q!==lastQueue){lastQueue=q;clear(loaded);loaded.addChild(piece(state.queue[0]));clear(previews)
+    state.queue.slice(1).forEach((key,index)=>{const sprite=piece(key);sprite.position.set(-135+index*46,C.cannonY+10);sprite.label=`preview-${index+1}-${key}`;previews.addChild(sprite)})
    }
    danger.alpha=1;aim(angle)
   }
@@ -75,24 +96,28 @@ export async function createBoardView(host:HTMLElement,callbacks:{aim:(angle:num
    })
   }
   function cancelPress(){press=null}
-  function cancel(){epoch++;for(const finish of [...pending])finish();clear(effects);cancelPress()}
+  function cancel(){epoch++;for(const finish of [...pending])finish();clearPresentationEffects(effects,uniqueEffects);cancelPress()}
   async function animate(action:ShotAction,before:State){
    const version=++epoch;draw(before)
-   const projectile=counter(action.key);effects.addChild(projectile)
+   const projectile=piece(action.key);effects.addChild(projectile);if(!presentation)uniqueEffects.add(projectile)
    const path=action.path.length?action.path:[{x:0,y:C.cannonY},action.attached]
    await tween(260,p=>{const v=p*(path.length-1),i=Math.min(path.length-2,Math.floor(v)),a=path[Math.max(0,i)],b=path[Math.min(path.length-1,i+1)],f=v-Math.max(0,i);projectile.position.set(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f)})
    if(dead||version!==epoch)return
    projectile.position.set(action.attached.x,action.attached.y)
-   const hit=new Graphics().circle(action.attached.x,action.attached.y,C.radius+3).stroke({color:token('focus'),width:2});effects.addChild(hit)
+   stage('contact',action)
+   const hit=new Graphics().circle(action.attached.x,action.attached.y,C.radius+3).stroke({color:presentation?.contact??token('focus'),width:2});effects.addChild(hit);uniqueEffects.add(hit)
    await tween(90,p=>{hit.alpha=1-p})
    if(dead||version!==epoch)return
    const clears=[...action.matched,...action.destroyed]
+   stage('clear',action)
+   const feedback=presentation?.effect?.(action);if(feedback){effects.addChild(feedback);uniqueEffects.add(feedback)}
    await tween(100,p=>{for(const ball of clears){const sprite=ball.id===action.attached.id?projectile:sprites.get(ball.id)?.sprite;if(sprite)sprite.alpha=1-p}})
    if(dead||version!==epoch)return
    for(const ball of clears){const sprite=ball.id===action.attached.id?projectile:sprites.get(ball.id)?.sprite;if(sprite)sprite.alpha=0}
+   stage('drop',action)
    await tween(220,p=>{for(const ball of action.detached){const sprite=ball.id===action.attached.id?projectile:sprites.get(ball.id)?.sprite;if(sprite){sprite.y=ball.y+p*80;sprite.alpha=1-p}}})
    if(dead||version!==epoch)return
-   clear(effects)
+   clearPresentationEffects(effects,uniqueEffects)
   }
   function point(e:PointerEvent):Point{const b=canvas!.getBoundingClientRect();return {x:(e.clientX-b.left)*WIDTH/b.width-WIDTH/2,y:(e.clientY-b.top)*HEIGHT/b.height+TOP}}
   const target=(e:PointerEvent)=>{const p=point(e);callbacks.aim(Math.atan2(p.y-C.cannonY,p.x))}
@@ -102,11 +127,11 @@ export async function createBoardView(host:HTMLElement,callbacks:{aim:(angle:num
   const on=(node:EventTarget,type:string,handler:EventListener)=>node.addEventListener(type,handler)
   const listeners:[EventTarget,string,EventListener][]=[[canvas,'pointerdown',down as EventListener],[canvas,'pointermove',move as EventListener],[canvas,'pointerup',up as EventListener],[canvas,'pointercancel',cancelPress],[canvas,'pointerleave',cancelPress],[window,'blur',cancelPress],[window,'scroll',cancelPress],[host,'blur',cancelPress]]
   listeners.forEach(([n,t,h])=>on(n,t,h));app.ticker.maxFPS=60;app.ticker.add(callbacks.tick)
-  return {draw,aim,animate,cancel,destroy(){if(dead)return;cancel();dead=true;listeners.forEach(([n,t,h])=>n.removeEventListener(t,h));app.ticker.remove(callbacks.tick);app.stop();app.destroy(true,{children:true});sprites.clear()}}
+  return {draw,aim,animate,cancel,destroy(){if(dead)return;cancel();dead=true;listeners.forEach(([n,t,h])=>n.removeEventListener(t,h));app.ticker.remove(callbacks.tick);app.stop();app.destroy(true,{children:true});sprites.clear();presentation?.dispose()}}
  }catch(error){
   try{app.ticker?.stop();app.ticker?.destroy()}catch{}
   try{app.stage?.destroy({children:true})}catch{}
   try{app.renderer?.destroy(true)}catch{}
-  canvas?.remove();throw error
+  canvas?.remove();presentation?.dispose();throw error
  }
 }

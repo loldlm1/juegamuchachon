@@ -8,8 +8,8 @@ export const candidates=[
 export function readCandidate(id:string):typeof candidates[number] {
   return candidates.find(candidate=>candidate.id===id)??candidates[0]
 }
-export type CandidateAsset='host'|'culebreo'|'wordmark'|'wordmark-inverse'|'symbol'|'favicon'|'rebulu-vignette'|'bolas-vignette'|'rebulu-cover'
+export type CandidateAsset='host'|'culebreo'|'wordmark'|'wordmark-inverse'|'symbol'|'favicon'|'rebulu-vignette'|'bolas-vignette'|'rebulu-cover'|'bolas-cover'
 export function candidateAsset(id:CandidateId,kind:CandidateAsset):string {
   const name=kind==='culebreo'?'culebreo-cover':kind==='symbol'?'compact-mark':kind
-  return `./exports/spec132/${id}-${name}.${kind==='host'||kind==='culebreo'||kind==='rebulu-cover'?'webp':'svg'}`
+  return `./exports/spec132/${id}-${name}.${kind==='host'||kind==='culebreo'||kind==='rebulu-cover'||kind==='bolas-cover'?'webp':'svg'}`
 }

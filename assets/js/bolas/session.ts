@@ -2,11 +2,14 @@ import {createState,beginShot,continueShot,advance,clampAngle} from './engine.ts
 import type {State,ShotAction} from './engine.ts'
 export type LocalState=Omit<State,'status'> & {status:'idle'|'playing'|'lost'|'ending'|'ended'|'error'|'disposed';busy:boolean;message:string}
 export interface BoardView {draw(state:State):void;aim(angle:number):void;animate(action:ShotAction,before:State):Promise<void>;cancel?():void;destroy():void}
+export type PresentationEvent={type:'round-start'|'shot'|'round-end'}
 // One local owner of clock/input; presentation never supplies score or a result transport.
-export function createSession(view:BoardView,options:{now:()=>number;seed:()=>number;change:(s:LocalState)=>void}){
- let state=createState(options.seed()),status:LocalState['status']='idle',busy=false,dead=false,generation=0,last=0,angle=-Math.PI/2
+export function createSession(view:BoardView,options:{now:()=>number;seed:()=>number;change:(s:LocalState)=>void;createState?:(seed:number)=>State;observe?:(event:PresentationEvent)=>void}){
+ const fresh=()=> (options.createState??createState)(options.seed())
+ let state=fresh(),status:LocalState['status']='idle',busy=false,dead=false,generation=0,last=0,angle=-Math.PI/2,ended=false
  let message='Pulsa Empezar práctica.'
  let complete=()=>{}
+ const observe=(event:PresentationEvent)=>{try{options.observe?.(event)}catch{/* Optional effects cannot alter practice. */}}
  const emit=()=>options.change({...state,status,busy,message})
  function tick(){
   if(dead||!['playing','lost','ending'].includes(status))return
@@ -22,13 +25,14 @@ export function createSession(view:BoardView,options:{now:()=>number;seed:()=>nu
   }else state=advance(state,delta)
   if(state.remainingMs===0){status=busy?'ending':'ended';message=busy?'Terminando la jugada…':`Práctica terminada · ${state.score} puntos.`}
   else if(state.status==='lost'){status='lost';message=`Tu juego terminó · ${state.score} puntos. Tu puntuación está fijada. El reloj sigue hasta 0:00.`}
+  if(!ended&&(status==='lost'||status==='ended')){ended=true;observe({type:'round-end'})}
   if(!busy||state.pendingShot)view.draw(state)
   emit()
  }
  function start(){
   if(dead)return
-  generation++;view.cancel?.();complete();state=createState(options.seed());status='playing';busy=false;last=options.now();angle=-Math.PI/2
-  message='Apunta y dispara para unir tres o más bolas iguales.';view.draw(state);view.aim(angle);emit()
+  generation++;view.cancel?.();complete();state=fresh();status='playing';busy=false;ended=false;last=options.now();angle=-Math.PI/2
+  message='Apunta y dispara para unir tres o más bolas iguales.';view.draw(state);view.aim(angle);observe({type:'round-start'});emit()
  }
  function aim(value:number){
   if(dead||status!=='playing'||busy||!Number.isFinite(value))return
@@ -39,7 +43,7 @@ export function createSession(view:BoardView,options:{now:()=>number;seed:()=>nu
   tick();if(status!=='playing')return
   const accepted=beginShot(state,angle)
   if(accepted===state)return
-  state=accepted;busy=true;message='Disparo en curso';generation++;view.draw(state);emit()
+  state=accepted;busy=true;message='Disparo en curso';generation++;view.draw(state);observe({type:'shot'});emit()
   await new Promise<void>(resolve=>{complete=resolve})
  }
  async function present(action:ShotAction,before:State,version:number){

@@ -1,0 +1,70 @@
+/* The full 428×955 input canvas is uniformly scaled. The 10-unit frame stays outside it. */
+:root[data-active-game="que-bolas"] .preview-header {display:none}
+.bolas-practice {width:min(100% - 2rem,65rem);margin:0 auto 1.25rem;font-size:1rem}
+.bolas-practice .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.bolas-header {display:flex;align-items:center;gap:.5rem;min-height:48px;position:relative;margin-bottom:.5rem}
+.bolas-home {display:grid;place-items:center;width:44px;height:44px;flex:none}
+.bolas-header h1 {flex:1;min-width:0;line-height:1;font-size:1.125rem}
+.bolas-header h1 img {display:block;width:min(100%,180px);height:auto;max-height:44px}
+.bolas-header summary {min-height:44px;display:flex;align-items:center;padding:.5rem;cursor:pointer;font-weight:700}
+.bolas-help {position:absolute;right:0;top:100%;z-index:4;width:min(100%,27rem);max-height:75dvh;overflow:auto;padding:1rem;background:var(--color-surface);border:2px solid var(--color-border);box-shadow:0 8px 30px #0003;display:grid;gap:1rem}
+.bolas-help h2 {font:700 1.5rem var(--font-display)}
+.bolas-help p {font-size:1rem}
+.bolas-help button,.bolas-help a {min-height:44px;padding:.5rem .75rem}
+.bolas-help details {display:grid;gap:.75rem}
+.bolas-volume {display:grid;gap:.5rem}
+.bolas-volume input {width:100%;min-height:44px;accent-color:var(--color-action)}
+.bolas-play {display:grid;grid-template-columns:300px minmax(0,22rem);justify-content:center;gap:1.5rem;padding:8px 0}
+.bolas-arena {position:relative;width:100%;aspect-ratio:428/955;align-self:start}
+.bolas-frame {position:absolute;left:calc(-100% * 10 / 428);top:calc(-100% * 10 / 955);width:calc(100% * 448 / 428);height:calc(100% * 975 / 955);max-width:none;pointer-events:none}
+.bolas-board {position:relative;width:100%;aspect-ratio:428/955;touch-action:pan-y;outline-offset:7px}
+.bolas-board canvas {display:block;width:100%;height:auto}
+.bolas-rail {min-width:0;display:grid;align-content:start;gap:.75rem}
+.bolas-hud {display:flex;justify-content:space-between;gap:.5rem;align-items:center;min-height:30px;font-size:.875rem}
+.bolas-hud p {display:flex;gap:.35rem;align-items:baseline}
+.bolas-hud strong {font-size:1rem;font-variant-numeric:tabular-nums}
+#bolas-status {font-size:.875rem;line-height:1.3;min-height:1.2rem}
+.bolas-queue {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.bolas-direction {display:flex;align-items:center;gap:.6rem;min-height:44px;font-size:.875rem}
+.bolas-direction strong {display:block;font-size:1rem}
+.bolas-queue>div {display:flex;align-items:center;gap:.3rem;min-width:0}
+.bolas-queue img {width:22px;height:22px;flex:none}
+.bolas-queue span,.bolas-queue small {display:block;font-size:.875rem;line-height:1.15;overflow-wrap:anywhere}
+.bolas-queue small {color:var(--color-muted)}
+.bolas-aim {display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.bolas-aim button,.bolas-help button {min-height:44px;min-width:44px;border:1px solid var(--color-border);border-radius:var(--radius-control);background:var(--color-surface);color:var(--color-text);font-weight:700;font-size:1rem;cursor:pointer;padding:.5rem .7rem}
+.bolas-aim button:disabled {color:var(--color-muted);background:var(--color-raised);cursor:default}
+#bolas-start {width:100%;background:var(--color-action);border-color:var(--color-action);color:var(--color-action-ink)}
+#bolas-start[hidden] {display:none}
+#bolas-fire {background:var(--color-action);color:var(--color-action-ink);border-color:var(--color-action)}
+#bolas-fire:disabled,#bolas-start:disabled {background:var(--color-raised);color:var(--color-muted);border-color:var(--color-border)}
+.bolas-aim .bolas-mute {font-size:0;margin-left:auto}
+.bolas-mute::before {content:'♪';font-size:1.5rem;line-height:1}
+.bolas-mute[aria-pressed="true"]::before {content:'♪̸'}
+.bolas-feedback,.bolas-freeze,#bolas-pressure,#bolas-end,#bolas-danger,#bolas-controls {font-size:.875rem;line-height:1.35}
+.bolas-feedback:empty,.bolas-freeze:empty,#bolas-pressure:empty {display:none}
+#bolas-danger,#bolas-controls {color:var(--color-muted)}
+@media(max-width:700px) and (orientation:portrait){
+ .bolas-practice {width:calc(100% - 2rem)}
+ .bolas-play {grid-template-columns:minmax(0,1fr);grid-template-areas:'hud' 'status' 'arena' 'queue' 'aim' 'feedback' 'freeze' 'pressure' 'end' 'danger' 'controls';gap:4px;padding-top:0}
+ .bolas-rail {display:contents}
+ .bolas-direction {display:none}
+ .bolas-hud {grid-area:hud}
+ #bolas-status {grid-area:status}
+ .bolas-arena {grid-area:arena;width:min(100%,288px);justify-self:center;margin:6px 0}
+ .bolas-queue {grid-area:queue;min-height:36px}
+ .bolas-aim {grid-area:aim}
+ .bolas-feedback {grid-area:feedback}
+ .bolas-freeze {grid-area:freeze}
+ #bolas-pressure {grid-area:pressure}
+ #bolas-end {grid-area:end}
+ #bolas-danger {grid-area:danger}
+ #bolas-controls {grid-area:controls}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .bolas-practice {width:calc(100% - 2rem)}
+ .bolas-header {margin-bottom:0}
+ .bolas-play {grid-template-columns:288px minmax(0,1fr);gap:1.5rem}
+ .bolas-rail {position:sticky;top:.25rem;gap:.4rem;max-height:calc(100dvh - .5rem);overflow:auto;padding:2px 4px 8px}
+ #bolas-danger,#bolas-controls {display:none}
+}

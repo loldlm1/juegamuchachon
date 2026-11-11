@@ -1,8 +1,10 @@
 import {createSession} from './session.ts'
-import type {LocalState} from './session.ts'
+import type {LocalState,PresentationEvent} from './session.ts'
+import type {State} from './engine.ts'
 const names:Record<string,string>={yellow:'anillo claro',green:'diamante cian',red:'cruz coral',blue:'barras azules'}
-type Root=HTMLElement&{bolasCleanup?:()=>void}
-export async function mountBolas(root:Root,loadScene:()=>Promise<Pick<typeof import('./scene.ts'),'createBoardView'>>=()=>import('./scene.ts')){
+export type BolasRoot=HTMLElement&{bolasCleanup?:()=>void}
+export type PracticeOptions={seed?:()=>number;createState?:(seed:number)=>State;observe?:(event:PresentationEvent)=>void;gesture?:()=>void;reset?:()=>void;change?:(state:LocalState)=>void;aim?:(angle:number)=>void;names?:Record<string,string>}
+export async function mountBolas(root:BolasRoot,loadScene:()=>Promise<Pick<typeof import('./scene.ts'),'createBoardView'>>=()=>import('./scene.ts'),options:PracticeOptions={}){
  if(root.bolasCleanup)return
  const get=<T extends HTMLElement>(id:string)=>root.querySelector<T>(`#bolas-${id}`)!
  const host=get('board'),start=get<HTMLButtonElement>('start'),restart=get<HTMLButtonElement>('restart'),exit=get('exit'),status=get('status')
@@ -17,12 +19,14 @@ export async function mountBolas(root:Root,loadScene:()=>Promise<Pick<typeof imp
   get('phase').textContent=`Etapa ${s.phase} de 3 · descenso ${s.phase===1?'3':s.phase===2?'2,5':'2'} s`
   get('pressure').textContent=s.rowUrgent?'Relleno urgente del tablero · 0,15 s por fila.':''
   if(status.textContent!==s.message)status.textContent=s.message
-  get('preview').textContent=`Actual: ${names[s.queue[0]]}. Siguientes: 1, ${names[s.queue[1]]}; 2, ${names[s.queue[2]]}.`
+  const labels=options.names??names
+  get('preview').textContent=`Actual: ${labels[s.queue[0]]}. Siguientes: 1, ${labels[s.queue[1]]}; 2, ${labels[s.queue[2]]}.`
   get('freeze').textContent=s.freezeMs>0?`❄ Descenso congelado · ${Math.ceil(s.freezeMs/1000)} s. El reloj continúa.`:''
   start.hidden=!['idle','error'].includes(s.status);restart.disabled=s.status==='idle'
   const disabled=s.status!=='playing'||s.busy||menu.open
   for(const control of [left,right,fire])control.disabled=disabled
   host.setAttribute('aria-disabled',String(disabled));get('end').hidden=!['ended','lost','error'].includes(s.status)
+  try{options.change?.(s)}catch{/* Optional presentation cannot interrupt local play. */}
  }
  function cleanup(){
   if(dead)return
@@ -30,18 +34,20 @@ export async function mountBolas(root:Root,loadScene:()=>Promise<Pick<typeof imp
  }
  root.bolasCleanup=cleanup
  on(exit,'click',cleanup);on(window,'pagehide',cleanup);on(window,'phx:page-loading-start',cleanup)
- const shoot=()=>{if(!menu.open)void session?.fire()}
- const adjust=(delta:number)=>{if(session&&!menu.open)session.aim(session.currentAngle()+delta)}
+ const shoot=()=>{if(!menu.open){options.gesture?.();void session?.fire()}}
+ const showAim=()=>{if(dead||!session)return;try{options.aim?.(session.currentAngle())}catch{/* Effects cannot reject an accepted local angle. */}}
+ const aim=(value:number)=>{if(!dead&&session&&!menu.open){session.aim(value);showAim()}}
+ const adjust=(delta:number)=>{if(session)aim(session.currentAngle()+delta)}
  try{
   const {createBoardView}=await loadScene();if(dead)return
-  const view=await createBoardView(host,{aim:(angle:number)=>{if(!menu.open)session?.aim(angle)},fire:shoot,tick:()=>session?.tick()})
+  const view=await createBoardView(host,{aim,fire:shoot,tick:()=>session?.tick()})
   if(dead||!root.isConnected){view.destroy();cleanup();return}
-  session=createSession(view,{now:()=>performance.now(),seed:()=>crypto.getRandomValues(new Uint32Array(1))[0],change:update})
-  view.draw(session.snapshot())
+  session=createSession(view,{now:()=>performance.now(),seed:options.seed??(()=>crypto.getRandomValues(new Uint32Array(1))[0]),change:update,createState:options.createState,observe:options.observe})
+  view.draw(session.snapshot());showAim()
   const resume=()=>{menu.open=false;host.focus()}
   on(get('resume'),'click',resume)
   on(menu,'keydown',((e:KeyboardEvent)=>{if(e.key==='Escape'){e.preventDefault();resume()}}) as EventListener)
-  const begin=()=>{menu.open=false;session?.start();host.focus()}
+  const begin=()=>{if(dead)return;menu.open=false;options.reset?.();options.gesture?.();session?.start();showAim();host.focus()}
   on(start,'click',begin);on(restart,'click',begin);on(left,'click',()=>adjust(-.07));on(right,'click',()=>adjust(.07));on(fire,'click',shoot)
   on(menu,'toggle',()=>{if(session)update({...session.snapshot(),status:root.dataset.status as LocalState['status'],busy:root.dataset.busy==='true',message:status.textContent||''})})
   on(host,'keydown',((e:KeyboardEvent)=>{
@@ -51,12 +57,12 @@ export async function mountBolas(root:Root,loadScene:()=>Promise<Pick<typeof imp
     e.preventDefault();if(e.key==='ArrowLeft')adjust(-.07);else if(e.key==='ArrowRight')adjust(.07);else shoot()
    }
   }) as EventListener)
-  start.disabled=false
+  start.disabled=false;start.textContent='Empezar práctica'
  }catch{
   if(dead)return
   session?.dispose();root.dataset.status='error';status.textContent='No pudimos iniciar la práctica.'
   start.disabled=false;start.hidden=false;start.textContent='Volver a intentar'
-  on(start,'click',()=>{cleanup();void mountBolas(root,loadScene)})
+  on(start,'click',()=>{cleanup();void mountBolas(root,loadScene,options)})
  }
 }
 export function initBolasPractice(){
