@@ -138,13 +138,13 @@ export async function createBoardView(host:HTMLElement, callbacks:{choose:(p:Pos
       pending.add(finish);app.ticker.add(step)
     })
   }
-  function clearEffects(){effects.removeChildren().forEach(child=>child.destroy({children:true}))}
+  function clearEffects(){effects.removeChildren().forEach(child=>child.destroy({children:true,context:true}))}
   function retain(effect:Container){
     retained.addChild(effect);const start=performance.now()
-    const finish=()=>{app.ticker.remove(step);pending.delete(finish);effect.destroy({children:true})}
+    const finish=()=>{app.ticker.remove(step);pending.delete(finish);effect.destroy({children:true,context:true})}
     const step=()=>{if(performance.now()-start>=120)finish()};pending.add(finish);app.ticker.add(step)
   }
-  function cancel(){epoch++;for(const finish of [...pending])finish();press=null;clearEffects();retained.removeChildren().forEach(child=>child.destroy({children:true}))}
+  function cancel(){epoch++;for(const finish of [...pending])finish();press=null;clearEffects();retained.removeChildren().forEach(child=>child.destroy({children:true,context:true}))}
   const hidden=()=>{if(document.hidden)cancel()};document.addEventListener('visibilitychange',hidden)
   removeOwnedListeners=()=>{document.removeEventListener('visibilitychange',hidden);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',cancelPress)}
   async function animate(frames:Frame[],before:Round){
