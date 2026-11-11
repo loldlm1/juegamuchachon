@@ -26,7 +26,7 @@
     "estimated_task_charges_usd": null,
     "estimate_basis": "Official selected-dimension/high-quality calculator output estimates; exclude all input, retry and billing adjustments. Total actual task charge remains unknown.",
     "helper_usage_telemetry": "Inspected helper saves image output and duration; no response usage/billing is exposed. Retain estimates and unknown completion/billing separately.",
-    "estimated_image_output_total_usd": 0.18768
+    "estimated_image_output_total_usd": 0.27
   },
   "jobs": [
     {
@@ -241,6 +241,96 @@
       "directed_variance": "Director accepts rounder/larger head-eye and glossier scale highlights than satin wording: friendly small-size recognition preserved, with no neon/plastic/aggressive-armour treatment. Exact original prompt unchanged.",
       "director_review_status": "Director inspected original and actual288/320/600px proofs with Patio pair; released v1 for proposed standalone use, independent/T06 pending.",
       "independent_review_evidence": "docs/work/spec132/t02-integration-review.md"
+    },
+    {
+      "id": "t03-patio-rebulu-v1",
+      "ticket": 135,
+      "status": "succeeded",
+      "submitted_at_utc": "2026-11-11T15:01:11.176110+00:00",
+      "director_handoff": "docs/work/spec132/t03-direction.md",
+      "prompt_file": "docs/work/spec132/t03-prompts/initial-patio-rebulu.txt",
+      "prompt_file_sha256": "d90ecb823ac8874d15ceb7a7d396b7c19dbf222c7364f22cde5386fcf76371a2",
+      "submitted_prompt_sha256": "d77523e954fa67c9fb1e5451962cbbddd489a9535868539e81a40d06e63898e7",
+      "route": "installed-imagegen-cli-api",
+      "operation": "generate",
+      "manual_invocations": 1,
+      "input_images": [],
+      "edit_targets": [],
+      "model": "gpt-image-2.6-sunburst",
+      "quality": "high",
+      "complexity": "omitted; documented API default high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "output_format": "png",
+      "n": 1,
+      "prompt_augmentation": false,
+      "output": "design/identity/masters/spec132/patio-rebulu-master-v1.png",
+      "estimated_image_output_usd": 0.04116,
+      "actual_usage": null,
+      "actual_charge_usd": null,
+      "completion": "local CLI exited0 and original recovered; response usage/billing unexposed",
+      "fallback_invocations": 0,
+      "completed_at_utc": "2026-11-11T15:02:35.280966+00:00",
+      "output_sha256": "1801b5089f14114a30af7b11b5db019adffcbbe8c5dd79d60757ea89452e1294",
+      "output_bytes": 3410152,
+      "decoded_header": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB"
+      },
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "review_status": "Director inspected original/288/320/600 whole-frame proofs; released conceptual key art for proposed standalone use; independent/page/T06 pending.",
+      "helper_reported_generation_seconds": 67.5,
+      "directed_variance": "Conceptual open-ring stamp and peripheral mortar/chalk bowl accepted; runtime disc must retain ring+dot, with no crafting UI/objective. Exact prompt unchanged."
+    },
+    {
+      "id": "t03-umbral-rebulu-v1",
+      "ticket": 135,
+      "status": "succeeded-output-recovered",
+      "submitted_at_utc": "2026-11-11T15:03:23.682648+00:00",
+      "director_handoff": "docs/work/spec132/t03-direction.md",
+      "prompt_file": "docs/work/spec132/t03-prompts/initial-umbral-rebulu.txt",
+      "prompt_file_sha256": "17d690ce163a0aea44e588ec50d1834cb99c7a241f2172a9c651144b20ed8855",
+      "submitted_prompt_sha256": "6e58d3a9f975e68d8a0955349b20aabdfdb58f665ad848782f292ca1d66c5cc0",
+      "route": "installed-imagegen-cli-api",
+      "operation": "generate",
+      "manual_invocations": 1,
+      "input_images": [],
+      "edit_targets": [],
+      "model": "gpt-image-2.6-sunburst",
+      "quality": "high",
+      "complexity": "omitted; documented API default high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "output_format": "png",
+      "n": 1,
+      "prompt_augmentation": false,
+      "output": "design/identity/masters/spec132/umbral-rebulu-master-v1.png",
+      "estimated_image_output_usd": 0.04116,
+      "actual_usage": null,
+      "actual_charge_usd": null,
+      "completion": "Helper reported completed generation and wrote original; full PNG decode verified. Parent exec terminal exit143, cause unestablished. Successful output recovered without duplicate call/fallback; response usage/billing unexposed.",
+      "fallback_invocations": 0,
+      "completed_at_utc": "2026-11-11T15:06:45.258329+00:00",
+      "output_sha256": "3118eb824afb242fa05499d9df5d74a35680f15f71f275bd69f4355ca19a7cce",
+      "output_bytes": 2708588,
+      "decoded_header": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB"
+      },
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "helper_reported_generation_seconds": 67.5,
+      "observed_terminal_exit": 143,
+      "png_full_decode_verified": true,
+      "review_status": "Director inspected original/288/320/600 whole-frame pair; released conceptual key art for proposed standalone use; independent/native/page/T06 pending.",
+      "directed_variance": "Conceptual chamfered carriers and cross recess accepted only in key art; exact native contour/stamp identity table remains mandatory. Prompt unchanged."
     }
   ],
   "official_support_verified": {
