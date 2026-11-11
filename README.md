@@ -1,6 +1,8 @@
 # Juegamuchachon
 
-Plataforma de juegos en español. Esta versión utiliza exclusivamente **Saldo de prueba** gratuito, sin valor monetario: no se compra, canjea, retira como dinero real ni se convierte posteriormente. Serpientes 0.1.0 está ensamblado como candidato: competición de 2–12 jugadores, controles de escritorio/táctiles y Práctica local. Su aceptación de staging de doce jugadores permanece pendiente; la disponibilidad requiere las puertas de entorno y del administrador.
+Plataforma de juegos en español. Esta versión utiliza exclusivamente **Saldo de prueba** gratuito, sin valor monetario: no se compra, canjea, retira como dinero real ni se convierte posteriormente. Rebulú 0.1.0 y ¡Qué Bolas! 0.1.0 incluyen Práctica local y competición autoritativa de dos a seis jugadores, sujeta a las puertas de entorno y del administrador. La presentación Canvas de Culebreo está retirada y el juego permanece «En proyecto», sin modos disponibles; se conservan su historial y sus contratos guardados.
+
+Para trabajo con agentes, empiece por [AGENTS.md](AGENTS.md) y la [guía de preparación](docs/agents/setup.md). Las reglas de integración y los límites de evidencia actuales están en la [guía Pixi](docs/agents/pixi-games.md) y la [política de verificación](docs/agents/verification.md).
 
 ## Desarrollo local
 
@@ -33,11 +35,11 @@ Las pruebas utilizan PostgreSQL real con aislamiento SQL Sandbox. Los mensajes d
 
 Playwright inicia su servidor local en el puerto 4003 con la base separada `juegamuchachon_e2e`, compila los recursos y lo detiene al terminar. `BASE_URL` permite dirigir el mismo smoke a un servidor explícito sin iniciarlo. Tailwind 4.3.3 y daisyUI 5.5.20 se instalan desde npm con versiones exactas: el ejecutable standalone de Tailwind requiere SSE4.2 y no funciona en la CPU de desarrollo observada. Esta configuración conserva las mismas versiones y construye CSS/JS locales, sin CDN.
 
-La ejecución actual de Serpientes y la evidencia incremental viven en [spec46](docs/work/spec-46.md) y su [paquete de revisión](docs/work/spec46/issue-59-owner.md). La evidencia de la base de plataforma vive en [el registro de ejecución](docs/plans/platform-architecture-discussion.md#execution-record) y [la evidencia de aceptación](docs/evidence/platform-foundation.md). La especificación aprobada es [#1](https://github.com/loldlm1/juegamuchachon/issues/1); su [grafo de dependencias](docs/tickets/platform-foundation/README.md) gobierna la implementación.
+La implementación de los juegos Pixi y la retirada de Culebreo se documentan en [spec117](docs/work/spec-117.md); [PR129](https://github.com/loldlm1/juegamuchachon/pull/129) conserva la evidencia final de entrega. La evidencia histórica de Serpientes permanece en [spec46](docs/work/spec-46.md) y su [paquete de revisión](docs/work/spec46/issue-59-owner.md). La base de plataforma conserva su [registro de ejecución](docs/plans/platform-architecture-discussion.md#execution-record), [evidencia de aceptación](docs/evidence/platform-foundation.md), [especificación #1](https://github.com/loldlm1/juegamuchachon/issues/1) y [grafo de dependencias](docs/tickets/platform-foundation/README.md).
 
 ## Límites del despliegue
 
-La aceptación operativa inicial es exclusiva de staging. Producción requiere aprobación separada de la versión exacta probada y autorización para promoverla. Serpientes permanece deshabilitado en producción y requiere habilitación explícita en staging. Los adaptadores de ejemplo siguen siendo privados. No se incluyen pagos reales, ROMs comerciales, colas automáticas ni espectadores.
+No se autoriza despliegue ni vista previa alojada hasta completar la integración frontend/backend y la vinculación del diseño revisado con sus comprobaciones locales. Después se requiere autorización separada para desplegar; la aceptación operativa inicial corresponde a staging y producción exige aprobación de la versión exacta probada. Culebreo permanece sin modos disponibles. Los adaptadores de ejemplo siguen siendo privados. No se incluyen pagos reales, ROMs comerciales, colas automáticas ni espectadores.
 
 ## Fuentes de versiones
 
