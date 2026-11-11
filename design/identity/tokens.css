@@ -61,7 +61,7 @@
   font-stretch: 62% 125%;
   font-display: swap;
 }
-:root[data-candidate="patio"] {
+:root[data-candidate="patio"], [data-review-family="patio"] {
   color-scheme: light;
   --color-canvas: #F5EDDA;
   --color-surface: #FFFAEF;
@@ -81,7 +81,7 @@
   --radius-control: 10px;
   --radius-card: 18px;
 }
-:root[data-candidate="umbral"] {
+:root[data-candidate="umbral"], [data-review-family="umbral"] {
   color-scheme: dark;
   --color-canvas: #081D22;
   --color-surface: #102E34;
