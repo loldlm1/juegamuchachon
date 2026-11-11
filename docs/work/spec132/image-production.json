@@ -381,7 +381,7 @@
     {
       "id": "t04-umbral-bolas-v1",
       "ticket": 136,
-      "status": "submitted",
+      "status": "succeeded",
       "submitted_at_utc": "2026-11-11T16:09:42.677232+00:00",
       "director_handoff": "docs/work/spec132/t04-direction.md",
       "director_handoff_sha256": "65b83e630c4db900f9d25f7419228819199ac901d54fec9ab1864cde5fee892c",
@@ -406,7 +406,23 @@
       "actual_usage": null,
       "actual_charge_usd": null,
       "fallback_invocations": 0,
-      "review_status": "pending actual output/director/independent/T06"
+      "review_status": "pending actual output/director/independent/T06",
+      "completed_at_utc": "2026-11-11T16:12:06.975939+00:00",
+      "output_sha256": "ab5b880246893966418f34be7ed58de54059ee1e8d2a5285ab9ac8ef3e3792c8",
+      "output_bytes": 2563705,
+      "decoded_header": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB"
+      },
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "helper_reported_generation_seconds": 64.3,
+      "observed_terminal_exit": 0,
+      "png_full_decode_verified": true,
+      "completion": "Local CLI exited0 and full PNG decode verified; response usage/billing unexposed."
     }
   ],
   "official_support_verified": {
