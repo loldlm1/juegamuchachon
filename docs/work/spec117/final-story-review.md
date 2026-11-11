@@ -1,6 +1,6 @@
 # Spec 117 final story review
 
-All twelve selected tickets, including the approved T12/#130 amendment, were reviewed at `4ff3e304bcb1d7d77f838edfc5629c7c5e56fa04` against the immutable original baseline `fd99041df35790d87107f0240b1e9cd1f1a6a899`. Two fresh independent native project Pixi engineers at `xhigh` reviewed the whole diff, read-only. The axes remain separate. These are the initial findings; focused fixes and their subsequent review will be appended below.
+All twelve selected tickets, including the approved T12/#130 amendment, were reviewed at `4ff3e304bcb1d7d77f838edfc5629c7c5e56fa04` against the immutable original baseline `fd99041df35790d87107f0240b1e9cd1f1a6a899`. Two fresh independent native project Pixi engineers at `xhigh` reviewed the whole diff, read-only. Actual session metadata confirms current `gpt-6.1-sol` and effective `xhigh`: Standards thread `01a1c807-235a-7440-b704-35dfc7a112f3`, Spec thread `01a1c807-5cd3-7510-a234-79a6b6ea0c1a`. The axes remain separate. These are the initial findings; focused fixes and their subsequent review will be appended below.
 
 ## Standards
 
