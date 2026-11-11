@@ -13,7 +13,7 @@ assert.equal(requireTool('istanbul-lib-coverage/package.json').version,'3.2.2')
 const root=resolve('.'),directory=resolve(process.argv[2]),built=join(root,'design/identity/standalone/dist')
 const hash=source=>createHash('sha256').update(source).digest('hex')
 const modules=[],unmeasured=[]
-const selectedSource=/standalone\/(app|fixtures|renderer|candidates|contracts|artwork|audio|sound-controls|rebulu-art|rebulu-model|rebulu-events)\.ts$|rebulu\/(practice|scene|session)\.ts$/
+const selectedSource=/standalone\/(app|fixtures|renderer|candidates|contracts|artwork|audio|sound-controls|rebulu-art|rebulu-model|rebulu-events|utility|utility-fixtures)\.ts$|rebulu\/(practice|scene|session)\.ts$/
 for(const filename of (await readdir(directory)).filter(name=>name.endsWith('.json')&&name!=='summary.json')){
   const capture=JSON.parse(await readFile(join(directory,filename),'utf8'))
   if(!capture.entries)continue

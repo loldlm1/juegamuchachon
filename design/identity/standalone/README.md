@@ -31,7 +31,7 @@ Catalog → **Practicar Rebulú** → **Empezar práctica** uses the real existi
 - `rebulu-model.ts` supplies shared native/export geometry; `rebulu-art.ts` binds explicit game roles and synchronised confirmed clear/fall stages to the existing private renderer. `audio.ts` supplies original bounded six-source Web Audio effects; `sound-controls.ts` can bind the same controls to canonical `rebulu` or `que-bolas` context. Audio starts/resumes from a gesture, stops on restart/hidden/navigation/disposal, and retains mute/volume only in preview memory. Clear and cascade variants play once per actual clear stage; a chained special batch has one quiet accent. Confirmed fall/phase remain visual with no repeated ticking sound. No music is included.
 - The canonical build allowlist now includes `proposalScope` spec132-t02 and spec132-t03 with `runtime:true`; unnecessary PNG/font/editable masters stay in the source package. Key art keeps full3:2; title/HUD/action/error labels remain native and useful when illustration or audio is unavailable.
 
-Local controls and service examples are presentation contracts, not later Phoenix/LiveView binding, server admission or settlement. This preview does not implement the later account/chapita/room fixtures.
+Local controls and service examples are presentation contracts, not later Phoenix/LiveView binding, server admission or settlement. T05 now supplies the representative synthetic account/financial/admin slice below. Complete account/result/chapita families and rooms remain later work.
 
 ## Focused verification
 
@@ -73,3 +73,23 @@ T03/T04/T05 share `PresentationContext` (`candidate`, `game`, reduced-motion pre
 
 
 T03 native/title/key-art exports use `node design/identity/tools/export-spec132-rebulu.mjs` and the isolated FontTools/Pillow recipe in [provenance](../PROVENANCE.md#specification132-t03-representative-rebulu-comparisons). `node design/identity/tools/render-spec132-sfx.mjs` produces the two actual7-second48kHz mono PCM16 WAV samples from the exact runtime graph in an owned offline browser, with no provider. The review panel links the selected sample; its ordered cues are documented in provenance. Signal generation and finite peaks are verified; subjective listening is pending the existing combinedT06 review because this agent runtime cannot receive audio input. This is a stated acceptance gap, never an invented audition.
+
+## T05 utility and administrator comparison
+
+The [upfront director handoff](../../../docs/work/spec132/t05-direction.md) composes the same native content in Patio’s quiet paper planes and Umbral’s ruled workspace. Catalog **Mi cuenta** opens `#cuenta`; `#recuperar` is the separate recovery form; **Ver cuenta de muestra** opens the independent `#chapitas-muestra`. Reviewer-only **Administración de muestra** opens `#administracion`, a labelled read-only list of three `.invalid` accounts, two verified addresses and distinct absent-wallet values. These are proposals pending the same single T06 checkpoint; complete families remain T10/T12/T13.
+
+[utility.ts](utility.ts) owns editable Spanish forms, associated validation/focus, generic credential failure, generic recovery response and exact financial/admin projection. [utility.css](utility.css) reuses canonical roles/fonts/marks without new art. [utility-fixtures.ts](utility-fixtures.ts) keeps replaceable coherent BigInt-hundredths examples, the160UTF-8-byte login/lookup boundary and one disposable local response scope. The password is required for login without imposing new-password policy. Only the fictitious identifier is retained in memory across forms; passwords are cleared on completion/disposal and never passed to the response seam. No form has a successful remote action, credential logging, storage, real session, mail or privilege effect.
+
+Reviewer controls remain outside player choices: local response/fixed pending, confirmed/unknown/zero/long financial reads, and explicitly invalid-as-account-policy stress text. Fixed pending has no request/timer; route/candidate replacement cancels ownership. Unknown reads show no receipt or fabricated zero; retry restores the same last selected known example. Available/reserved and committed entry/prize/net stay separate. The383,33/100,00 example pairs100,00/83,33/−16,67; the89.999.999.899,99/100,00 example pairs100,00/99,99/−0,01. Neither read performs settlement. The timestamp remains explicitly static/synthetic.
+
+Focused checks, using the same compiled preview and opt-in harness:
+
+```sh
+STANDALONE_REVIEW=1 BASE_URL=http://127.0.0.1:4178 npm run test:e2e -- test/e2e/identity_standalone_utility.spec.ts
+node --experimental-test-coverage --test-coverage-include='design/identity/standalone/utility-fixtures.ts' --test design/identity/standalone/utility-fixtures.test.ts
+```
+
+The [T05 receipt](../../../docs/work/spec132/issue-137.md) records actual RED/GREEN, per-capture mapped coverage, resource integrity, privacy/contrast checks and review limits. No image/font/export bytes or original application/game modules change in this slice.
+
+
+The combined T03/T05 entry disposes the mounted utility response scope and game/audio/artwork lifetime before replacing the main view. Utility identifier memory and sound preferences stay in separate preview-memory objects; game score/time never transfer to a utility example. The connected practice → utility → return browser case guards both ordinary Exit and direct reviewer navigation from an active native animation, safe fictitious field rendering/password disposal, exact unknown/known financial examples and a fresh returned round. See [merged T03 evidence](../../../docs/work/spec132/issue-135.md#t05-integration-reconciliation--current-merged-source) for current source-bound checks; earlier independent visual evidence remains attributed to its exact source/art scope.

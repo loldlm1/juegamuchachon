@@ -347,3 +347,9 @@ node design/identity/tools/render-spec132-sfx.mjs
 ```
 
 These recipes resize or deterministically synthesize retained/local sources; none calls an image/audio service or modifies original PNG/font bytes. Refresh only T03 inventory hashes after intentional model/source/export changes. Use the specification's shared local verification lock for browser/export work. Actual native/page independent visual review and listening, T06 selection, later backend binding and physical-device/sustained-performance evidence remain distinct gates.
+
+## Specification132 T05 — native utility/admin composition
+
+The [actual upfront native director handoff](../../docs/work/spec132/t05-direction.md) directs Patio/Umbral’s editable utility forms, exact financial fragment and read-only administrator sample in `standalone/utility.ts` / `utility.css`. Reused T02 compact marks, local fonts and canonical roles preserve their existing inventory/source/export hashes and proposed status. No raster/audio generation, native art export, new font, resource registry or image spend occurs here. [The T05 receipt](../../docs/work/spec132/issue-137.md) retains actual compiled checks and the pending director/independent output review boundary; the single T06 owner selection and later application binding remain separate.
+
+T05 director and independent technical/visual review are complete at the [accepted integration receipt](../../docs/work/spec132/t05-integration-review.md), merge `5a1f108`. This advances local specimen review only; both web identities remain proposed for the single T06 checkpoint. Existing resource bytes, rights/approvals and original direction remain unchanged.

@@ -2,7 +2,7 @@
 export type CandidateId='patio'|'umbral'
 export type GameId='rebulu'|'que-bolas'|'culebreo'
 export type ArtworkFixture='natural'|'loading'|'failure'
-export type PresentationRoute='catalog'|'culebreo'|'practice'
+export type PresentationRoute='catalog'|'culebreo'|'practice'|'account'|'recovery'|'financial'|'admin'
 export type AudioEvent=
   |{type:'select'|'swap-accepted'|'swap-rejected'|'shot'|'round-start'|'round-end'}
   |{type:'match';count:number}
@@ -22,6 +22,10 @@ export interface PresentationLifetime {
   dispose():void
 }
 export function readRoute(hash:string,current:PresentationRoute='catalog'):PresentationRoute {
+  if(hash==='#cuenta')return 'account'
+  if(hash==='#recuperar')return 'recovery'
+  if(hash==='#chapitas-muestra')return 'financial'
+  if(hash==='#administracion')return 'admin'
   if(hash==='#practica/rebulu')return 'practice'
   if(hash==='#juego/culebreo')return 'culebreo'
   if(hash==='#catalogo'||hash==='')return 'catalog'
