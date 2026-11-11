@@ -26,7 +26,7 @@
     "estimated_task_charges_usd": null,
     "estimate_basis": "Official selected-dimension/high-quality calculator output estimates; exclude all input, retry and billing adjustments. Total actual task charge remains unknown.",
     "helper_usage_telemetry": "Inspected helper saves image output and duration; no response usage/billing is exposed. Retain estimates and unknown completion/billing separately.",
-    "estimated_image_output_total_usd": 0.27
+    "estimated_image_output_total_usd": 0.35232
   },
   "jobs": [
     {
@@ -331,6 +331,98 @@
       "png_full_decode_verified": true,
       "review_status": "Director inspected original/288/320/600 whole-frame pair; released conceptual key art for proposed standalone use; independent/native/page/T06 pending.",
       "directed_variance": "Conceptual chamfered carriers and cross recess accepted only in key art; exact native contour/stamp identity table remains mandatory. Prompt unchanged."
+    },
+    {
+      "id": "t04-patio-bolas-v1",
+      "ticket": 136,
+      "status": "succeeded",
+      "submitted_at_utc": "2026-11-11T16:07:06.369067+00:00",
+      "director_handoff": "docs/work/spec132/t04-direction.md",
+      "director_handoff_sha256": "65b83e630c4db900f9d25f7419228819199ac901d54fec9ab1864cde5fee892c",
+      "prompt_file": "docs/work/spec132/t04-prompts/initial-patio-que-bolas.txt",
+      "prompt_file_sha256": "1673f203067076574873c6fe2fe299693d4f9617ea27555dd099954e82e9536d",
+      "submitted_prompt_sha256": "dbd8c0533cdd088c97292227e59c2efb4c69068f773eba7bc6a1daabd29e275f",
+      "route": "installed-imagegen-cli-api",
+      "operation": "generate",
+      "manual_invocations": 1,
+      "input_images": [],
+      "edit_targets": [],
+      "model": "gpt-image-2.6-sunburst",
+      "quality": "high",
+      "complexity": "omitted; documented API default high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "output_format": "png",
+      "n": 1,
+      "prompt_augmentation": false,
+      "output": "design/identity/masters/spec132/patio-bolas-master-v1.png",
+      "estimated_image_output_usd": 0.04116,
+      "actual_usage": null,
+      "actual_charge_usd": null,
+      "fallback_invocations": 0,
+      "review_status": "pending actual output/director/independent/T06",
+      "completed_at_utc": "2026-11-11T16:09:42.387785+00:00",
+      "output_sha256": "b3cd719e3c5bad2f5fca0a8dbfc31299f82cd27dfc142d272d358fbafcca1a52",
+      "output_bytes": 3144611,
+      "decoded_header": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB"
+      },
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "helper_reported_generation_seconds": 60.5,
+      "observed_terminal_exit": 0,
+      "png_full_decode_verified": true,
+      "completion": "Local CLI exited0 and full PNG decode verified; response usage/billing unexposed."
+    },
+    {
+      "id": "t04-umbral-bolas-v1",
+      "ticket": 136,
+      "status": "succeeded",
+      "submitted_at_utc": "2026-11-11T16:09:42.677232+00:00",
+      "director_handoff": "docs/work/spec132/t04-direction.md",
+      "director_handoff_sha256": "65b83e630c4db900f9d25f7419228819199ac901d54fec9ab1864cde5fee892c",
+      "prompt_file": "docs/work/spec132/t04-prompts/initial-umbral-que-bolas.txt",
+      "prompt_file_sha256": "7699aabc2986568216641b04e85f8574424514c565c8327bb682be671226fece",
+      "submitted_prompt_sha256": "9b9449a5b03dc5cf1f7dbfe68a990cdeb0b466b9c38a423e4e5e35303dca13ee",
+      "route": "installed-imagegen-cli-api",
+      "operation": "generate",
+      "manual_invocations": 1,
+      "input_images": [],
+      "edit_targets": [],
+      "model": "gpt-image-2.6-sunburst",
+      "quality": "high",
+      "complexity": "omitted; documented API default high",
+      "size": "1536x1024",
+      "background": "opaque",
+      "output_format": "png",
+      "n": 1,
+      "prompt_augmentation": false,
+      "output": "design/identity/masters/spec132/umbral-bolas-master-v1.png",
+      "estimated_image_output_usd": 0.04116,
+      "actual_usage": null,
+      "actual_charge_usd": null,
+      "fallback_invocations": 0,
+      "review_status": "pending actual output/director/independent/T06",
+      "completed_at_utc": "2026-11-11T16:12:06.975939+00:00",
+      "output_sha256": "ab5b880246893966418f34be7ed58de54059ee1e8d2a5285ab9ac8ef3e3792c8",
+      "output_bytes": 2563705,
+      "decoded_header": {
+        "width": 1536,
+        "height": 1024,
+        "mode": "RGB"
+      },
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "helper_reported_generation_seconds": 64.3,
+      "observed_terminal_exit": 0,
+      "png_full_decode_verified": true,
+      "completion": "Local CLI exited0 and full PNG decode verified; response usage/billing unexposed."
     }
   ],
   "official_support_verified": {
