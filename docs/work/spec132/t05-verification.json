@@ -1,0 +1,1954 @@
+{
+  "ticket": 137,
+  "status": "implemented-locally-verified; director-output-and-independent-review-pending; proposed-pending-T06",
+  "environment": {
+    "dateUTC": "2026-11-11T15:30:06.133284+00:00",
+    "node": "24.16.0",
+    "npm": "11.13.0",
+    "browser": "Playwright1.64.1 Chromium headless",
+    "worktree": "/home/admin/.codex/worktrees/81a3/juegamuchachon",
+    "integratedBase": "5fd2e268db4cb6fcc3d09184504a49e138b622e2",
+    "baseline": "73935f299c68518887ecb8fcfe2179e5761c1948",
+    "privateEvidenceRoot": "/home/admin/.local/state/juegamuchachon/spec-132/t05",
+    "sharedVerificationLock": "/home/admin/.local/state/juegamuchachon/spec-132/verification.lock"
+  },
+  "sourceSha256": {
+    "design/identity/COPY.md": "2254817da5c4b501605461dc21c24b2e2a7505fa6dcf40fe6e758c566667ee39",
+    "design/identity/INTEGRATION.md": "fc1377fd3c77e73a64fb1267a4d0a58acb6ed8ff00f1fd250a917556bf547b25",
+    "design/identity/PROVENANCE.md": "d5356a088ece4bc4da49d358488a1e76aa2edf5849e4f02698f47bb6857843ce",
+    "design/identity/STATES.md": "a7d9cbecdc7afdd70936c0332bd0ed8f0f9b1ddf91348276a5b26590b2c388ad",
+    "design/identity/standalone/README.md": "2f2a087535f13f342facb9553eab49722010384e38d1c1e00c31b7e8efe05fc7",
+    "design/identity/standalone/app.ts": "2e233ac27ae37eddf9541aa535088857099d13874741dd1a390704d83ee51ced",
+    "design/identity/standalone/contracts.ts": "7b2f786808d2d2161fb392f2e0920201e68f5cb22e12411285fcb84da25b7e98",
+    "design/identity/standalone/index.html": "ae2708314377b83e979548110464fe5c75a9c49a57ca123f4eae2a82d3e08cff",
+    "design/identity/standalone/style.css": "382c7b017d02ee2711881301553895840dc7789e95782ba179f7ac66066d6828",
+    "test/e2e/support/standalone-source-coverage.mjs": "be989b17f096527216a7a646f2272b296df7ac9508218062641fa6fa6813233e",
+    "design/identity/standalone/utility-fixtures.test.ts": "6205f2eb95c4b63eef54a506432ea255546341e06921aa75fd005d013274453b",
+    "design/identity/standalone/utility-fixtures.ts": "6fb8fa959280c4b7885cf6d3084b8fc63c700eee2a7bb6ffd5518d09c5621b64",
+    "design/identity/standalone/utility.css": "ebe8d5797ba79205aaf06ae5724db4c56898e665b80155d3ede3267c6c9ec353",
+    "design/identity/standalone/utility.ts": "a8fc1686dad4c43702603e1edffc433c3aaa6ddcd6b293cd9de6b303785fdb0e",
+    "docs/work/spec132/issue-137.md": "5539556b4929d9b6771d2ddedc9bedb66bff560363ed70785621bc8d7597b69b",
+    "docs/work/spec132/t05-direction.md": "521d836a87d63e6b48f91d5e591f9f2fbe73796feb7ff7b19b5b95a21665c124",
+    "test/e2e/identity_standalone_utility.spec.ts": "0702f5c7bac5f758a3d0b2fde782c744fdd54898f2b4785eb67c40ed0183302b"
+  },
+  "buildSha256": {
+    "app.js": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+    "app.js.map": "a8299753f653b88f2e362279b9c896c8539a8725eb5488ac2d05b196232bcdee",
+    "style.css": "a4882e8932428ce5e907f071cce400e465f545420835787f2c21e7de2604f8ee",
+    "index.html": "ae2708314377b83e979548110464fe5c75a9c49a57ca123f4eae2a82d3e08cff"
+  },
+  "resourceIntegrity": {
+    "canonicalInventorySha256": "dcd1c91d7b564dc63884d11ca625b2a5ac1215fce1f8d049560b1cd9496cdd47",
+    "unchangedCandidateFilesVerified": 49,
+    "byteIdenticalRuntimeCopies": 26,
+    "newRasterFontMarkAudioExports": 0
+  },
+  "checks": {
+    "designTypeCheck": "PASS",
+    "designBuild": "PASS",
+    "utilityBrowser": "6/6 PASS; focused1280 additional coverage1/1 PASS",
+    "discoveryBrowser": "10/10 PASS",
+    "utilityNode": "3/3 PASS;100% lines/branches/functions",
+    "existingContractFixtureNode": "6/6 PASS",
+    "diffWhitespace": "PASS",
+    "UTF8LFAndChangedMarkdownLocalLinks": "PASS",
+    "serverSecurity": "compiled discovery checks PASS",
+    "review": "director actual output and independent review pending"
+  },
+  "browserCoverage": {
+    "metric": "v8-to-istanbul9.3.0 original-source V8 line/function/branch metrics; not AST instrumentation",
+    "aggregation": "Independent captures; no union of differing generated function/branch maps",
+    "unmeasured": [],
+    "modules": [
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-1280x800.json",
+        "source": "assets/js/rebulu/practice.ts",
+        "sourceSha256": "1fb5a7c52a4534dd8f19d29c04439424dacdec48735b020d41383815184a3ee1",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 75,
+          "covered": 63,
+          "skipped": 0,
+          "pct": 84
+        },
+        "functions": {
+          "total": 9,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 55.55
+        },
+        "statements": {
+          "total": 75,
+          "covered": 63,
+          "skipped": 0,
+          "pct": 84
+        },
+        "branches": {
+          "total": 15,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 60
+        },
+        "uncoveredLines": [
+          "21",
+          "22",
+          "58",
+          "59",
+          "60",
+          "61",
+          "62",
+          "66",
+          "67",
+          "68",
+          "69",
+          "70"
+        ]
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-1280x800.json",
+        "source": "design/identity/standalone/fixtures.ts",
+        "sourceSha256": "01d76eff04f4b652d4cf3abc609f09adde20491260fa644c01462de4bd410ece",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 10,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 10,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 3,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 66.66
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-1280x800.json",
+        "source": "design/identity/standalone/candidates.ts",
+        "sourceSha256": "c227883ba3dd323e4a43270734972d64f1f14be76fbd13182f46f9d843bde6aa",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 11,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 90.9
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-1280x800.json",
+        "source": "design/identity/standalone/contracts.ts",
+        "sourceSha256": "7b2f786808d2d2161fb392f2e0920201e68f5cb22e12411285fcb84da25b7e98",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 34,
+          "covered": 32,
+          "skipped": 0,
+          "pct": 94.11
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 34,
+          "covered": 32,
+          "skipped": 0,
+          "pct": 94.11
+        },
+        "branches": {
+          "total": 18,
+          "covered": 16,
+          "skipped": 0,
+          "pct": 88.88
+        },
+        "uncoveredLines": [
+          "30",
+          "31"
+        ]
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-1280x800.json",
+        "source": "design/identity/standalone/utility-fixtures.ts",
+        "sourceSha256": "6fb8fa959280c4b7885cf6d3084b8fc63c700eee2a7bb6ffd5518d09c5621b64",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 26,
+          "covered": 26,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 7,
+          "covered": 7,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 26,
+          "covered": 26,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 24,
+          "covered": 24,
+          "skipped": 0,
+          "pct": 100
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-1280x800.json",
+        "source": "design/identity/standalone/utility.ts",
+        "sourceSha256": "a8fc1686dad4c43702603e1edffc433c3aaa6ddcd6b293cd9de6b303785fdb0e",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 78,
+          "covered": 78,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 6,
+          "covered": 6,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 78,
+          "covered": 78,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 83,
+          "covered": 83,
+          "skipped": 0,
+          "pct": 100
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-1280x800.json",
+        "source": "design/identity/standalone/artwork.ts",
+        "sourceSha256": "a38d5b228f699b4df63c9fe015389f8c215fa651ad5574c59fd6717ecc0c548e",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 19,
+          "covered": 19,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 3,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 66.66
+        },
+        "statements": {
+          "total": 19,
+          "covered": 19,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 6,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 83.33
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-1280x800.json",
+        "source": "design/identity/standalone/app.ts",
+        "sourceSha256": "2e233ac27ae37eddf9541aa535088857099d13874741dd1a390704d83ee51ced",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 92,
+          "covered": 92,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 5,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 80
+        },
+        "statements": {
+          "total": 92,
+          "covered": 92,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 62,
+          "covered": 56,
+          "skipped": 0,
+          "pct": 90.32
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-320x844.json",
+        "source": "assets/js/rebulu/practice.ts",
+        "sourceSha256": "1fb5a7c52a4534dd8f19d29c04439424dacdec48735b020d41383815184a3ee1",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 75,
+          "covered": 63,
+          "skipped": 0,
+          "pct": 84
+        },
+        "functions": {
+          "total": 9,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 55.55
+        },
+        "statements": {
+          "total": 75,
+          "covered": 63,
+          "skipped": 0,
+          "pct": 84
+        },
+        "branches": {
+          "total": 15,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 60
+        },
+        "uncoveredLines": [
+          "21",
+          "22",
+          "58",
+          "59",
+          "60",
+          "61",
+          "62",
+          "66",
+          "67",
+          "68",
+          "69",
+          "70"
+        ]
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-320x844.json",
+        "source": "design/identity/standalone/fixtures.ts",
+        "sourceSha256": "01d76eff04f4b652d4cf3abc609f09adde20491260fa644c01462de4bd410ece",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 10,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 10,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 3,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 66.66
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-320x844.json",
+        "source": "design/identity/standalone/candidates.ts",
+        "sourceSha256": "c227883ba3dd323e4a43270734972d64f1f14be76fbd13182f46f9d843bde6aa",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 11,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 90.9
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-320x844.json",
+        "source": "design/identity/standalone/contracts.ts",
+        "sourceSha256": "7b2f786808d2d2161fb392f2e0920201e68f5cb22e12411285fcb84da25b7e98",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 34,
+          "covered": 32,
+          "skipped": 0,
+          "pct": 94.11
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 34,
+          "covered": 32,
+          "skipped": 0,
+          "pct": 94.11
+        },
+        "branches": {
+          "total": 18,
+          "covered": 16,
+          "skipped": 0,
+          "pct": 88.88
+        },
+        "uncoveredLines": [
+          "30",
+          "31"
+        ]
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-320x844.json",
+        "source": "design/identity/standalone/utility-fixtures.ts",
+        "sourceSha256": "6fb8fa959280c4b7885cf6d3084b8fc63c700eee2a7bb6ffd5518d09c5621b64",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 26,
+          "covered": 26,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 7,
+          "covered": 7,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 26,
+          "covered": 26,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 24,
+          "covered": 24,
+          "skipped": 0,
+          "pct": 100
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-320x844.json",
+        "source": "design/identity/standalone/utility.ts",
+        "sourceSha256": "a8fc1686dad4c43702603e1edffc433c3aaa6ddcd6b293cd9de6b303785fdb0e",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 78,
+          "covered": 78,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 6,
+          "covered": 6,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 78,
+          "covered": 78,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 79,
+          "covered": 76,
+          "skipped": 0,
+          "pct": 96.2
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-320x844.json",
+        "source": "design/identity/standalone/artwork.ts",
+        "sourceSha256": "a38d5b228f699b4df63c9fe015389f8c215fa651ad5574c59fd6717ecc0c548e",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 19,
+          "covered": 19,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 3,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 66.66
+        },
+        "statements": {
+          "total": 19,
+          "covered": 19,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 6,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 83.33
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-320x844.json",
+        "source": "design/identity/standalone/app.ts",
+        "sourceSha256": "2e233ac27ae37eddf9541aa535088857099d13874741dd1a390704d83ee51ced",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 92,
+          "covered": 92,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 5,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 80
+        },
+        "statements": {
+          "total": 92,
+          "covered": 92,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 62,
+          "covered": 56,
+          "skipped": 0,
+          "pct": 90.32
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-390x844.json",
+        "source": "assets/js/rebulu/practice.ts",
+        "sourceSha256": "1fb5a7c52a4534dd8f19d29c04439424dacdec48735b020d41383815184a3ee1",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 75,
+          "covered": 63,
+          "skipped": 0,
+          "pct": 84
+        },
+        "functions": {
+          "total": 9,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 55.55
+        },
+        "statements": {
+          "total": 75,
+          "covered": 63,
+          "skipped": 0,
+          "pct": 84
+        },
+        "branches": {
+          "total": 15,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 60
+        },
+        "uncoveredLines": [
+          "21",
+          "22",
+          "58",
+          "59",
+          "60",
+          "61",
+          "62",
+          "66",
+          "67",
+          "68",
+          "69",
+          "70"
+        ]
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-390x844.json",
+        "source": "design/identity/standalone/fixtures.ts",
+        "sourceSha256": "01d76eff04f4b652d4cf3abc609f09adde20491260fa644c01462de4bd410ece",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 10,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 10,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 3,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 66.66
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-390x844.json",
+        "source": "design/identity/standalone/candidates.ts",
+        "sourceSha256": "c227883ba3dd323e4a43270734972d64f1f14be76fbd13182f46f9d843bde6aa",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 11,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 90.9
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-390x844.json",
+        "source": "design/identity/standalone/contracts.ts",
+        "sourceSha256": "7b2f786808d2d2161fb392f2e0920201e68f5cb22e12411285fcb84da25b7e98",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 34,
+          "covered": 32,
+          "skipped": 0,
+          "pct": 94.11
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 34,
+          "covered": 32,
+          "skipped": 0,
+          "pct": 94.11
+        },
+        "branches": {
+          "total": 18,
+          "covered": 16,
+          "skipped": 0,
+          "pct": 88.88
+        },
+        "uncoveredLines": [
+          "30",
+          "31"
+        ]
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-390x844.json",
+        "source": "design/identity/standalone/utility-fixtures.ts",
+        "sourceSha256": "6fb8fa959280c4b7885cf6d3084b8fc63c700eee2a7bb6ffd5518d09c5621b64",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 26,
+          "covered": 26,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 7,
+          "covered": 7,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 26,
+          "covered": 26,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 24,
+          "covered": 24,
+          "skipped": 0,
+          "pct": 100
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-390x844.json",
+        "source": "design/identity/standalone/utility.ts",
+        "sourceSha256": "a8fc1686dad4c43702603e1edffc433c3aaa6ddcd6b293cd9de6b303785fdb0e",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 78,
+          "covered": 78,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 6,
+          "covered": 6,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 78,
+          "covered": 78,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 79,
+          "covered": 76,
+          "skipped": 0,
+          "pct": 96.2
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-390x844.json",
+        "source": "design/identity/standalone/artwork.ts",
+        "sourceSha256": "a38d5b228f699b4df63c9fe015389f8c215fa651ad5574c59fd6717ecc0c548e",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 19,
+          "covered": 19,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 3,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 66.66
+        },
+        "statements": {
+          "total": 19,
+          "covered": 19,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 6,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 83.33
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-390x844.json",
+        "source": "design/identity/standalone/app.ts",
+        "sourceSha256": "2e233ac27ae37eddf9541aa535088857099d13874741dd1a390704d83ee51ced",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 92,
+          "covered": 92,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 5,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 80
+        },
+        "statements": {
+          "total": 92,
+          "covered": 92,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 62,
+          "covered": 56,
+          "skipped": 0,
+          "pct": 90.32
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-844x390.json",
+        "source": "assets/js/rebulu/practice.ts",
+        "sourceSha256": "1fb5a7c52a4534dd8f19d29c04439424dacdec48735b020d41383815184a3ee1",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 75,
+          "covered": 63,
+          "skipped": 0,
+          "pct": 84
+        },
+        "functions": {
+          "total": 9,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 55.55
+        },
+        "statements": {
+          "total": 75,
+          "covered": 63,
+          "skipped": 0,
+          "pct": 84
+        },
+        "branches": {
+          "total": 15,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 60
+        },
+        "uncoveredLines": [
+          "21",
+          "22",
+          "58",
+          "59",
+          "60",
+          "61",
+          "62",
+          "66",
+          "67",
+          "68",
+          "69",
+          "70"
+        ]
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-844x390.json",
+        "source": "design/identity/standalone/fixtures.ts",
+        "sourceSha256": "01d76eff04f4b652d4cf3abc609f09adde20491260fa644c01462de4bd410ece",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 10,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 10,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 3,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 66.66
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-844x390.json",
+        "source": "design/identity/standalone/candidates.ts",
+        "sourceSha256": "c227883ba3dd323e4a43270734972d64f1f14be76fbd13182f46f9d843bde6aa",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 11,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 90.9
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-844x390.json",
+        "source": "design/identity/standalone/contracts.ts",
+        "sourceSha256": "7b2f786808d2d2161fb392f2e0920201e68f5cb22e12411285fcb84da25b7e98",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 34,
+          "covered": 32,
+          "skipped": 0,
+          "pct": 94.11
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 34,
+          "covered": 32,
+          "skipped": 0,
+          "pct": 94.11
+        },
+        "branches": {
+          "total": 18,
+          "covered": 16,
+          "skipped": 0,
+          "pct": 88.88
+        },
+        "uncoveredLines": [
+          "30",
+          "31"
+        ]
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-844x390.json",
+        "source": "design/identity/standalone/utility-fixtures.ts",
+        "sourceSha256": "6fb8fa959280c4b7885cf6d3084b8fc63c700eee2a7bb6ffd5518d09c5621b64",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 26,
+          "covered": 26,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 7,
+          "covered": 7,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 26,
+          "covered": 26,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 24,
+          "covered": 24,
+          "skipped": 0,
+          "pct": 100
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-844x390.json",
+        "source": "design/identity/standalone/utility.ts",
+        "sourceSha256": "a8fc1686dad4c43702603e1edffc433c3aaa6ddcd6b293cd9de6b303785fdb0e",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 78,
+          "covered": 78,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 6,
+          "covered": 6,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 78,
+          "covered": 78,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 79,
+          "covered": 76,
+          "skipped": 0,
+          "pct": 96.2
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-844x390.json",
+        "source": "design/identity/standalone/artwork.ts",
+        "sourceSha256": "a38d5b228f699b4df63c9fe015389f8c215fa651ad5574c59fd6717ecc0c548e",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 19,
+          "covered": 19,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 3,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 66.66
+        },
+        "statements": {
+          "total": 19,
+          "covered": 19,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 6,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 83.33
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "both-utility-proposals-validate-recover-read-and-return-at-844x390.json",
+        "source": "design/identity/standalone/app.ts",
+        "sourceSha256": "2e233ac27ae37eddf9541aa535088857099d13874741dd1a390704d83ee51ced",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 92,
+          "covered": 92,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 5,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 80
+        },
+        "statements": {
+          "total": 92,
+          "covered": 92,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 62,
+          "covered": 56,
+          "skipped": 0,
+          "pct": 90.32
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "direct-utility-history-and-candidate-replacement-discard-sensitive-fields-and-pending-views.json",
+        "source": "assets/js/rebulu/practice.ts",
+        "sourceSha256": "1fb5a7c52a4534dd8f19d29c04439424dacdec48735b020d41383815184a3ee1",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 75,
+          "covered": 12,
+          "skipped": 0,
+          "pct": 16
+        },
+        "functions": {
+          "total": 1,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 75,
+          "covered": 12,
+          "skipped": 0,
+          "pct": 16
+        },
+        "branches": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": null
+        },
+        "uncoveredLines": [
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45",
+          "46",
+          "47",
+          "48",
+          "49",
+          "50",
+          "51",
+          "52",
+          "53",
+          "54",
+          "55",
+          "56",
+          "57",
+          "58",
+          "59",
+          "60",
+          "61",
+          "62",
+          "63",
+          "64",
+          "65",
+          "66",
+          "67",
+          "68",
+          "69",
+          "70",
+          "71"
+        ]
+      },
+      {
+        "capture": "direct-utility-history-and-candidate-replacement-discard-sensitive-fields-and-pending-views.json",
+        "source": "design/identity/standalone/fixtures.ts",
+        "sourceSha256": "01d76eff04f4b652d4cf3abc609f09adde20491260fa644c01462de4bd410ece",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 10,
+          "covered": 8,
+          "skipped": 0,
+          "pct": 80
+        },
+        "functions": {
+          "total": 1,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 10,
+          "covered": 8,
+          "skipped": 0,
+          "pct": 80
+        },
+        "branches": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": null
+        },
+        "uncoveredLines": [
+          "9",
+          "10"
+        ]
+      },
+      {
+        "capture": "direct-utility-history-and-candidate-replacement-discard-sensitive-fields-and-pending-views.json",
+        "source": "design/identity/standalone/candidates.ts",
+        "sourceSha256": "c227883ba3dd323e4a43270734972d64f1f14be76fbd13182f46f9d843bde6aa",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 11,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 90.9
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "direct-utility-history-and-candidate-replacement-discard-sensitive-fields-and-pending-views.json",
+        "source": "design/identity/standalone/contracts.ts",
+        "sourceSha256": "7b2f786808d2d2161fb392f2e0920201e68f5cb22e12411285fcb84da25b7e98",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 34,
+          "covered": 34,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 34,
+          "covered": 34,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 17,
+          "covered": 11,
+          "skipped": 0,
+          "pct": 64.7
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "direct-utility-history-and-candidate-replacement-discard-sensitive-fields-and-pending-views.json",
+        "source": "design/identity/standalone/utility-fixtures.ts",
+        "sourceSha256": "6fb8fa959280c4b7885cf6d3084b8fc63c700eee2a7bb6ffd5518d09c5621b64",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 26,
+          "covered": 17,
+          "skipped": 0,
+          "pct": 65.38
+        },
+        "functions": {
+          "total": 7,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 71.42
+        },
+        "statements": {
+          "total": 26,
+          "covered": 17,
+          "skipped": 0,
+          "pct": 65.38
+        },
+        "branches": {
+          "total": 7,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 71.42
+        },
+        "uncoveredLines": [
+          "9",
+          "10",
+          "11",
+          "12",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18"
+        ]
+      },
+      {
+        "capture": "direct-utility-history-and-candidate-replacement-discard-sensitive-fields-and-pending-views.json",
+        "source": "design/identity/standalone/utility.ts",
+        "sourceSha256": "a8fc1686dad4c43702603e1edffc433c3aaa6ddcd6b293cd9de6b303785fdb0e",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 78,
+          "covered": 48,
+          "skipped": 0,
+          "pct": 61.53
+        },
+        "functions": {
+          "total": 6,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 66.66
+        },
+        "statements": {
+          "total": 78,
+          "covered": 48,
+          "skipped": 0,
+          "pct": 61.53
+        },
+        "branches": {
+          "total": 29,
+          "covered": 13,
+          "skipped": 0,
+          "pct": 44.82
+        },
+        "uncoveredLines": [
+          "9",
+          "10",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "65",
+          "66",
+          "67",
+          "68",
+          "69",
+          "70",
+          "71",
+          "72",
+          "77",
+          "78"
+        ]
+      },
+      {
+        "capture": "direct-utility-history-and-candidate-replacement-discard-sensitive-fields-and-pending-views.json",
+        "source": "design/identity/standalone/artwork.ts",
+        "sourceSha256": "a38d5b228f699b4df63c9fe015389f8c215fa651ad5574c59fd6717ecc0c548e",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 19,
+          "covered": 19,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 3,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 66.66
+        },
+        "statements": {
+          "total": 19,
+          "covered": 19,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 6,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 83.33
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "direct-utility-history-and-candidate-replacement-discard-sensitive-fields-and-pending-views.json",
+        "source": "design/identity/standalone/app.ts",
+        "sourceSha256": "2e233ac27ae37eddf9541aa535088857099d13874741dd1a390704d83ee51ced",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 92,
+          "covered": 84,
+          "skipped": 0,
+          "pct": 91.3
+        },
+        "functions": {
+          "total": 5,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 40
+        },
+        "statements": {
+          "total": 92,
+          "covered": 84,
+          "skipped": 0,
+          "pct": 91.3
+        },
+        "branches": {
+          "total": 49,
+          "covered": 37,
+          "skipped": 0,
+          "pct": 75.51
+        },
+        "uncoveredLines": [
+          "72",
+          "73",
+          "74",
+          "75",
+          "76",
+          "77",
+          "78",
+          "79"
+        ]
+      },
+      {
+        "capture": "utility-controls-preserve-readable-rendered-contrast-fonts-focus-and-44px-targets.json",
+        "source": "assets/js/rebulu/practice.ts",
+        "sourceSha256": "1fb5a7c52a4534dd8f19d29c04439424dacdec48735b020d41383815184a3ee1",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 75,
+          "covered": 12,
+          "skipped": 0,
+          "pct": 16
+        },
+        "functions": {
+          "total": 1,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 75,
+          "covered": 12,
+          "skipped": 0,
+          "pct": 16
+        },
+        "branches": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": null
+        },
+        "uncoveredLines": [
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45",
+          "46",
+          "47",
+          "48",
+          "49",
+          "50",
+          "51",
+          "52",
+          "53",
+          "54",
+          "55",
+          "56",
+          "57",
+          "58",
+          "59",
+          "60",
+          "61",
+          "62",
+          "63",
+          "64",
+          "65",
+          "66",
+          "67",
+          "68",
+          "69",
+          "70",
+          "71"
+        ]
+      },
+      {
+        "capture": "utility-controls-preserve-readable-rendered-contrast-fonts-focus-and-44px-targets.json",
+        "source": "design/identity/standalone/fixtures.ts",
+        "sourceSha256": "01d76eff04f4b652d4cf3abc609f09adde20491260fa644c01462de4bd410ece",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 10,
+          "covered": 8,
+          "skipped": 0,
+          "pct": 80
+        },
+        "functions": {
+          "total": 1,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 10,
+          "covered": 8,
+          "skipped": 0,
+          "pct": 80
+        },
+        "branches": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": null
+        },
+        "uncoveredLines": [
+          "9",
+          "10"
+        ]
+      },
+      {
+        "capture": "utility-controls-preserve-readable-rendered-contrast-fonts-focus-and-44px-targets.json",
+        "source": "design/identity/standalone/candidates.ts",
+        "sourceSha256": "c227883ba3dd323e4a43270734972d64f1f14be76fbd13182f46f9d843bde6aa",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 8,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 62.5
+        },
+        "uncoveredLines": []
+      },
+      {
+        "capture": "utility-controls-preserve-readable-rendered-contrast-fonts-focus-and-44px-targets.json",
+        "source": "design/identity/standalone/contracts.ts",
+        "sourceSha256": "7b2f786808d2d2161fb392f2e0920201e68f5cb22e12411285fcb84da25b7e98",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 34,
+          "covered": 25,
+          "skipped": 0,
+          "pct": 73.52
+        },
+        "functions": {
+          "total": 2,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 50
+        },
+        "statements": {
+          "total": 34,
+          "covered": 25,
+          "skipped": 0,
+          "pct": 73.52
+        },
+        "branches": {
+          "total": 3,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 33.33
+        },
+        "uncoveredLines": [
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "30",
+          "31",
+          "33",
+          "34"
+        ]
+      },
+      {
+        "capture": "utility-controls-preserve-readable-rendered-contrast-fonts-focus-and-44px-targets.json",
+        "source": "design/identity/standalone/utility-fixtures.ts",
+        "sourceSha256": "6fb8fa959280c4b7885cf6d3084b8fc63c700eee2a7bb6ffd5518d09c5621b64",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 26,
+          "covered": 17,
+          "skipped": 0,
+          "pct": 65.38
+        },
+        "functions": {
+          "total": 7,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 57.14
+        },
+        "statements": {
+          "total": 26,
+          "covered": 17,
+          "skipped": 0,
+          "pct": 65.38
+        },
+        "branches": {
+          "total": 6,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 66.66
+        },
+        "uncoveredLines": [
+          "9",
+          "10",
+          "11",
+          "12",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18"
+        ]
+      },
+      {
+        "capture": "utility-controls-preserve-readable-rendered-contrast-fonts-focus-and-44px-targets.json",
+        "source": "design/identity/standalone/utility.ts",
+        "sourceSha256": "a8fc1686dad4c43702603e1edffc433c3aaa6ddcd6b293cd9de6b303785fdb0e",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 78,
+          "covered": 47,
+          "skipped": 0,
+          "pct": 60.25
+        },
+        "functions": {
+          "total": 6,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 66.66
+        },
+        "statements": {
+          "total": 78,
+          "covered": 47,
+          "skipped": 0,
+          "pct": 60.25
+        },
+        "branches": {
+          "total": 29,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 31.03
+        },
+        "uncoveredLines": [
+          "9",
+          "10",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "59",
+          "65",
+          "66",
+          "67",
+          "68",
+          "69",
+          "70",
+          "71",
+          "72",
+          "77",
+          "78"
+        ]
+      },
+      {
+        "capture": "utility-controls-preserve-readable-rendered-contrast-fonts-focus-and-44px-targets.json",
+        "source": "design/identity/standalone/artwork.ts",
+        "sourceSha256": "a38d5b228f699b4df63c9fe015389f8c215fa651ad5574c59fd6717ecc0c548e",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 19,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 21.05
+        },
+        "functions": {
+          "total": 1,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 0
+        },
+        "statements": {
+          "total": 19,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 21.05
+        },
+        "branches": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": null
+        },
+        "uncoveredLines": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19"
+        ]
+      },
+      {
+        "capture": "utility-controls-preserve-readable-rendered-contrast-fonts-focus-and-44px-targets.json",
+        "source": "design/identity/standalone/app.ts",
+        "sourceSha256": "2e233ac27ae37eddf9541aa535088857099d13874741dd1a390704d83ee51ced",
+        "bundleSha256": "3a8cb15e5778013a9f57293ad5a55031058ff1c3eef83c83ba7090329b555b8c",
+        "lines": {
+          "total": 92,
+          "covered": 69,
+          "skipped": 0,
+          "pct": 75
+        },
+        "functions": {
+          "total": 5,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 40
+        },
+        "statements": {
+          "total": 92,
+          "covered": 69,
+          "skipped": 0,
+          "pct": 75
+        },
+        "branches": {
+          "total": 25,
+          "covered": 11,
+          "skipped": 0,
+          "pct": 44
+        },
+        "uncoveredLines": [
+          "57",
+          "58",
+          "59",
+          "60",
+          "61",
+          "62",
+          "63",
+          "64",
+          "65",
+          "66",
+          "67",
+          "68",
+          "69",
+          "70",
+          "71",
+          "72",
+          "73",
+          "74",
+          "75",
+          "76",
+          "77",
+          "78",
+          "79"
+        ]
+      }
+    ]
+  },
+  "proofSha256": {
+    "patio-admin-1280.png": "e5b2a496519a9bb1e0729c646933413f7c7accb9190abdbca7043d831fa9f2dd",
+    "patio-admin-320.png": "8e1b528ee8a1fbe2b0ffd1ad4815f63a73bddc486972bdc1597b72912b435cb1",
+    "patio-admin-390.png": "9f928da15fcddeb71acbde4d795ee156ebfd9171edb4be0325c39982a8c525ec",
+    "patio-admin-844.png": "a65394fec1e01661cd02eb3f6041a89f7481d559d5af369328b26961621fafff",
+    "patio-financial-1280.png": "684f8e162398f50cfae9a8e3f9afb7a179351919fdd6106edae05f4fb3a84994",
+    "patio-financial-320.png": "fcbda714ce9a92cbc66fdcd4faf1ef5607c95be1c48c01b191ef884f6b421f18",
+    "patio-financial-390.png": "d885cd4587f838fb4b025fae3c01f0de861b3d40ef54115cc1060adb15e6c6c1",
+    "patio-financial-844.png": "5be63ddb60c89206f134d95b5c4259f01976f7d4fae05e74a6eb1bb4773a1288",
+    "patio-invalid-1280.png": "86f23c1ba6e34c729c1111498011854b3d50cd85aa5cfc791fa7561b7d364235",
+    "patio-invalid-320.png": "11968b5b9f05125053d25b58f17267f1b100869a70d48e50ebf88a9f1b5213af",
+    "patio-invalid-390.png": "1f2001c284de2b10f378afafa68e3485dad0d6790b07975573840f8d731ffb91",
+    "patio-invalid-844.png": "9e2e7efc74924343dd1efbcfc772079575fde687b9d055b1fa396c97fa2013fa",
+    "patio-long-1280.png": "42dffd33a5faa137bc208606c8057d979b47071d239c09f8456796f8b2938638",
+    "patio-long-320.png": "10e1344398c8a1e408e510b55675eaafca7af77844b5ed8a287cc117743e7ea0",
+    "patio-long-390.png": "0f9e3866a8fb9bddf1eed49302ffce695c5f91e165500f5d6be1dbb806dafe0b",
+    "patio-long-844.png": "fb53d25421efcf9b81cd7a91cefe49d950ab655160e18e2b93daea547eb89edd",
+    "patio-ready-1280.png": "fe4c123bc5781be0be244b4180e91ed8d068072831605f12157802e1beb5af6d",
+    "patio-ready-320.png": "47e5c54dfaef905d62f876519f1f6e14d2f0d3a8184a2e8bcadd359f9f3861fb",
+    "patio-ready-390.png": "d17644016a1f5b1203c5ea94f6808303bcdc3d71e4e1ee36643245f1efd927a6",
+    "patio-ready-844.png": "698d3f98ef35d2bbfb4fa717ca7d6f1c186e2d214bf699e52fb45f975d6cfcc6",
+    "patio-recovery-1280.png": "d3758f14f18b94288d58303fc35c7e95f70ba8dfa3bf94bead23110ede179ab9",
+    "patio-recovery-320.png": "6119354d8eb7498def5d95196a85d73f74bbea6fdefc8364889ab6f87f9cfe58",
+    "patio-recovery-390.png": "60baad6f4846ba3a554444b5656856ac2bd762e686ed0198fb415bf05a7567c2",
+    "patio-recovery-844.png": "614cb521148690007276b418e0a07ac2625af99448f04006eb2139f7cb2f263c",
+    "patio-submitting-1280.png": "cfd26dc7342dbd242160d60e6b7e8c5f0c144df4098d0a8474126d01129701d6",
+    "patio-submitting-320.png": "76547851e34d05ea6a9de0b1d4815b3214c48aa39266d2e4116a726d05d6857e",
+    "patio-submitting-390.png": "1acdcc1a13af6f8d4614b7a87c424aab3b61aa113a457afd068be7b157c2361d",
+    "patio-submitting-844.png": "9519395fa32ade45bc05cf63bfb7d8627523698e45ab2bc2ca6216ecf0a4cc36",
+    "patio-unknown-390.png": "68fc53ca42f7ded587d61f0b999b3c1662eaccb8f9da6ac0a467527cb988c71d",
+    "umbral-admin-1280.png": "be0fec42a66b17d0d72c15f4e096c5c778fdc972e5ddd5bf8cb44ae897957004",
+    "umbral-admin-320.png": "324ad5ecd34ab5c540237e9955a7857792b34acda8a511005f85e555ba8fc227",
+    "umbral-admin-390.png": "812e0f51d09c206b9b3181c58731d5e4b42eb149059a45c93243efa29374d0c9",
+    "umbral-admin-844.png": "3fd5493cbfd8f615236e8041d92d792c989e174d15d6b55a258207a19025b1fe",
+    "umbral-financial-1280.png": "2af487ad15c5dca27d505ec4a4f65a6024fecdfef31b539311d57fe9193f82d4",
+    "umbral-financial-320.png": "d1aed1415afac638cabcbe05f59359bc3ea0d3423bcc838d91116cb3c5c70c41",
+    "umbral-financial-390.png": "86dbd728f74a885f16f29ee1148440ad61d69689a584a20c8e3a0725b371a234",
+    "umbral-financial-844.png": "1b8f4cc4cb1dbe0727865ac5a802505bde355b1ec8793d1669c642f7199f2da7",
+    "umbral-invalid-1280.png": "66b4699fa2ed585aac3a78c1691b381ed457993625c5cbcfe72987c6c682b806",
+    "umbral-invalid-320.png": "ac8fdfe1c4330ff34b2409a17c2dc3fb1f217e67e975728852a0f0e811fe69d4",
+    "umbral-invalid-390.png": "9a23ee7ab99aaa56bfaf06859d49d0eb18ebc0b5ffba46a1531f4a4e8a2adaa5",
+    "umbral-invalid-844.png": "abb4d93f75dc0bb1fd0c12900c0c9a08e059a8e7802a45fb3fc2911954582f0a",
+    "umbral-long-1280.png": "c21ec4a31dcbecd6740b77f55558506e613ab9b10e4e445bc7e03e3948a26155",
+    "umbral-long-320.png": "b1eaddf4379acf02e725599e87f6f96b522fcb0782988311b380bc21f072c5de",
+    "umbral-long-390.png": "bd2820004e922473583d0a450e94c7aa757338c3af37f7d6ed674265d69d6168",
+    "umbral-long-844.png": "cdf380d6dac6039f7113bf628c3210d4a2c8e80b2e63b40026ed859baf3d169d",
+    "umbral-ready-1280.png": "6a08188e798ef190aadc9d16b40e3a08b3847e1e148ea4c39d469ad45364732c",
+    "umbral-ready-320.png": "f19144c72f2fd2166599070d0f6d3f036623f871549fafa7cc1deb095bbbe2eb",
+    "umbral-ready-390.png": "665ee6e836ca0b20a6771a85bd4606e1cde7af815faad0ff7961e19b793e3039",
+    "umbral-ready-844.png": "d4d5d6eef8a3c15458114f8654848f3cdcbec0b105b2b35560eefb0a66d8a69b",
+    "umbral-recovery-1280.png": "a636d09dd2216c122b02a7ab45b49a39d2392488de50b07e8f62dbf12c91d49b",
+    "umbral-recovery-320.png": "58cb81e7a653412d1c731c1bce2d67389863f6c1c291b000f051db2c2c6da683",
+    "umbral-recovery-390.png": "b37a424c850ea77c2a7f72ab98edc9b1974ebe36add7ea6c2ce8f4b99b9006be",
+    "umbral-recovery-844.png": "14d2671d48caf6326d22670a05b82e4a739513ab69c8ec733453e1960b99b333",
+    "umbral-submitting-1280.png": "9b62044514eb68351bda590dd69fb79e62922db40ca057bddf24102e83192323",
+    "umbral-submitting-320.png": "854cd26ac731dcfa043012d79e0f9950e3b6f05176d79ffdd168740311d1de73",
+    "umbral-submitting-390.png": "f87a33692270cd366e0d108435595cda18dfb4b0af788265682eabaad3f7501d",
+    "umbral-submitting-844.png": "3bdcff57b6696085ee6e32a901d9c8286efc1aaad6a82f29a78f83361953a055",
+    "umbral-unknown-390.png": "586d37d298319c728665d4430628e7147924323fb189301866cb03a95665c5ab"
+  },
+  "evidenceBoundary": "Independent exact-source V8 captures; no generated-map union, global coverage, real service/auth/settlement, physical-device, sustained performance or deployment acceptance."
+}
