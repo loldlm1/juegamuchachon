@@ -58,7 +58,7 @@ export async function createBoardView(
         audio.dispose();
         for (const piece of pieces) piece.cancelAnimation();
         options.signal?.removeEventListener('abort', destroy);
-        if (initialized) app.destroy(true, { children: true });
+        if (initialized) app.destroy({ removeView: true, releaseGlobalResources: false }, { children: true });
     };
     const check = () => {
         if (disposed || options.signal?.aborted) throw new DOMException('Práctica cancelada.', 'AbortError');
@@ -78,7 +78,7 @@ export async function createBoardView(
         initialized = true;
         // A pending Application.init may resolve after disposal. It still owns a renderer to release.
         if (disposed || options.signal?.aborted) {
-            app.destroy(true, { children: true });
+            app.destroy({ removeView: true, releaseGlobalResources: false }, { children: true });
             check();
         }
         app.canvas.style.cssText = 'display:block;width:100%;height:auto;touch-action:none';
@@ -152,6 +152,7 @@ export async function createBoardView(
         };
         const cancel = () => {
             generation++;
+            audio.cancelEffects();
             displayedGrid = undefined;
             for (const piece of pieces) piece.cancelAnimation();
         };
