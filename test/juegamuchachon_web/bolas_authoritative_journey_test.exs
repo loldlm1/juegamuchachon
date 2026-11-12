@@ -148,6 +148,21 @@ defmodule JuegamuchachonWeb.BolasAuthoritativeJourneyTest do
     assert Repo.aggregate(Rooms.Participation, :count) == 0
   end
 
+  test "authorized Bolas page binds the native player shell around its private source field", %{
+    actors: [a | _] = actors
+  } do
+    {_room, match, _} = pair(actors)
+    body = get(a.conn, "/partidas/#{match.id}") |> html_response(200)
+    assert body =~ ~s(class="site-header")
+    assert body =~ "/assets/css/player.css"
+    refute body =~ "/assets/css/app.css"
+    assert body =~ ~s(id="bolas-board")
+    assert body =~ "/games/que-bolas/0.2.0/runtime/bolas.css"
+    assert body =~ ~s(data-game-release="0.1.0")
+    refute body =~ "data-seed"
+    refute body =~ "data-rng"
+  end
+
   test "excess queued Bolas work is rejected before acceptance or private generation", %{
     actors: [a | _] = actors
   } do

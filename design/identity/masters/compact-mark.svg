@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
-<title id="title">Juegamuchachón</title><desc id="desc">Compact J monogram with yellow and red flag ribbons on blue, an abstract companion to the illustrated mascot.</desc>
-<rect id="navy-outline" x="1" y="1" width="62" height="62" rx="18" fill="#10163F"/>
-<rect id="blue-face" x="4" y="4" width="56" height="56" rx="15" fill="#145AFF"/>
-<path id="yellow-ribbon" d="M9 17 Q26 3 50 8 L55 14 Q29 9 9 24Z" fill="#FFD629"/>
-<path id="red-ribbon" d="M9 24 Q30 11 55 14 L57 20 Q30 16 9 30Z" fill="#FF4966"/>
-<g id="letter-j"><path id="compact-glyph-0-74" aria-label="J" transform="translate(17.000 52) scale(0.048000 -0.048000)" fill="#FFD629" d="M234 -16Q152 -16 86.0 10.5Q20 37 -24 88L103 238Q131 204 158.0 186.5Q185 169 214 169Q290 169 290 256V522H52V700H523V270Q523 126 449.0 55.0Q375 -16 234 -16Z"/></g>
-<path id="spark" d="M48 31V43M42 37H54" fill="none" stroke="#F7F9FF" stroke-width="4" stroke-linecap="round"/>
-</svg>

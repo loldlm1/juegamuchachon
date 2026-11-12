@@ -12,7 +12,7 @@ The launcher now handles SIGTERM through `SystemExit(143)`, enters server initia
 
 ECC `tdd-workflow` is the sole cycle; extra checkpoint commits were not selected. The journey is: an operator can stop this finite validation launcher without leaving its server or command running, while ordinary validation status remains usable.
 
-The standard-library test is [identity_render_runner_test.py](../../../test/benchmark/identity_render_runner_test.py). Each scenario first requires a free4199 port under the shared lock, identifies the server and command by parent association, exact argv, own process group and process start identity, verifies the actual served worktree page and child environment/cwd, and signals only its own wrapper. Every fixture is bounded to20 seconds; final test cleanup signals only previously verified owned groups. No shared listener is killed by port/name.
+The standard-library test is [identity_render_runner_test.py](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/test/benchmark/identity_render_runner_test.py). Each scenario first requires a free4199 port under the shared lock, identifies the server and command by parent association, exact argv, own process group and process start identity, verifies the actual served worktree page and child environment/cwd, and signals only its own wrapper. Every fixture is bounded to20 seconds; final test cleanup signals only previously verified owned groups. No shared listener is killed by port/name.
 
 Intended RED command:
 

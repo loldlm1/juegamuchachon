@@ -4,6 +4,10 @@ Plataforma de juegos en español. Esta versión utiliza exclusivamente **Saldo d
 
 Para trabajo con agentes, empiece por [AGENTS.md](AGENTS.md) y la [guía de preparación](docs/agents/setup.md). Las reglas de integración y los límites de evidencia actuales están en la [guía Pixi](docs/agents/pixi-games.md) y la [política de verificación](docs/agents/verification.md).
 
+## Tres fuentes privadas
+
+La aplicación Phoenix0.3.0 consume revisiones exactas de [diseño web](https://github.com/loldlm1/juegamuchachon-design) y [juegos](https://github.com/loldlm1/juegamuchachon-games). El [registro de integración](docs/work/spec148/issue-160.md) enlaza sus handoffs, manifiestos, versiones independientes y evidencia local. Diseño mantiene Shell/componentes/identidad; juegos mantiene presentación/recursos/práctica; Phoenix mantiene rutas/formularios/LiveView/Channels, autoridad financiera y administración. La compilación usa exportaciones locales fijadas, sin importar otros checkouts ni adoptar automáticamente la última versión.
+
 ## Desarrollo local
 
 Versiones fijadas en `.tool-versions`: Elixir 1.20.5, Erlang/OTP 28.5.0.8 y Node 24.16.0. Phoenix 1.8.16 y sus dependencias se fijan en `mix.lock`. PostgreSQL local: 18.6 (imagen identificada en `compose.local.yml`). Node se utiliza durante la compilación de CSS y las pruebas de navegador; la aplicación desplegada utiliza la release de Elixir.

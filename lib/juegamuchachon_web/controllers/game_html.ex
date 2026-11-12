@@ -7,11 +7,7 @@ defmodule JuegamuchachonWeb.GameHTML do
     assigns = Map.put(assigns, :playable?, playable?(assigns.contract))
 
     ~H"""
-    <Layouts.app
-      flash={@flash}
-      current_scope={@current_scope}
-      rebulu_competition={@playable? && @contract["adapter"] == "rebulu-authoritative-v1"}
-    >
+    <Layouts.player flash={@flash} current_scope={@current_scope}>
       <%= if @playable? do %>
         <%= if @contract["adapter"] == "bolas-authoritative-v1" do %>
           {bolas(assigns)}
@@ -32,7 +28,7 @@ defmodule JuegamuchachonWeb.GameHTML do
           <.link href={~p"/"}>Volver al catálogo</.link>
         </section>
       <% end %>
-    </Layouts.app>
+    </Layouts.player>
     """
   end
 

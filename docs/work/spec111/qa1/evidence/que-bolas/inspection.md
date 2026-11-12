@@ -1,6 +1,6 @@
 # Reused ¡Qué Bolas! API preview — full-size inspection
 
-The preparation worker viewed the actual existing source PNG at original detail on 2026-11-09 before copying it. [The selected master](../../../../../../design/identity/masters/que-bolas-api-reference-v2.png) is byte-identical to that inspected file. This is an observation of a historical preview, not a new director-led production or a complete creative acceptance.
+The preparation worker viewed the actual existing source PNG at original detail on 2026-11-09 before copying it. [The selected master](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/masters/que-bolas-api-reference-v2.png) is byte-identical to that inspected file. This is an observation of a historical preview, not a new director-led production or a complete creative acceptance.
 
 The dense colored-sphere playfield, foreground mechanical launcher, diagonal cyan aiming dots/projectile and bright matching-cluster impact make the bubble-shooter action recognizable. The barrel, circular pivot and broad grounded base read coherently. Glossy sphere volume, metal framing, contact shading, a reflective rooftop floor and receding city/mountain layers create stronger game specificity and depth than the earlier isolated-ball reference. Cobalt/navy and cyan dominate; violet/coral groups and small warm accents add variety without changing canonical palette roles. The launcher and impact remain inside the full frame.
 

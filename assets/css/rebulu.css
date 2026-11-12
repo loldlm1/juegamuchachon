@@ -1,12 +1,4 @@
-/* Reuse canonical identity roles; no parallel palette or external font. */
-@import "../../design/identity/tokens.css";
-@font-face {
-  font-family: Montserrat;
-  src: url('/fonts/montserrat.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
+/* The player build supplies canonical adopted identity tokens and Montserrat. */
 .rebulu-practice {
   box-sizing: border-box;
   min-height: 100svh;
@@ -40,10 +32,7 @@
 .rebulu-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;max-width:35rem}
 @media (min-width:700px) {.rebulu-practice {padding-top:1.5rem}}
 @media (prefers-reduced-motion:reduce) {.rebulu-practice * {scroll-behavior:auto}}
-/* Solo practice keeps the complete board and actions in normal scroll flow. */
-.game-layout:has(.rebulu-practice) {position:relative;inset:auto;height:auto;min-height:100svh;overflow:visible;background:var(--color-canvas)}
 /* Competitive-only companion sheet, directed in spec117/standings-direction.md. */
-.rebulu-competition-layout {max-width:48rem}
 .rebulu-competition {min-height:0;padding:0;align-items:stretch;gap:1.5rem}
 .rebulu-competition .rebulu-header {width:100%}
 .rebulu-play-column {min-width:0;display:flex;flex-direction:column;align-items:center;gap:.75rem}
@@ -82,7 +71,6 @@
   .rebulu-standing-value {display:inline-block}
 }
 @media (min-width:1024px) {
-  .rebulu-competition-layout {max-width:64rem}
   .rebulu-competition {display:grid;grid-template-columns:350px minmax(0,1fr);gap:1.5rem}
   .rebulu-competition .rebulu-header {grid-column:1 / -1}
   .rebulu-play-column {grid-column:1}
@@ -97,4 +85,3 @@
 .rebulu-runtime-host .rebulu-practice h1 {font-size:2rem}
 .rebulu-runtime-host #rebulu-board {aspect-ratio:414 / 590;height:auto;border:0}
 .rebulu-runtime-host #rebulu-cell {color:#2c136c}
-.game-layout:has(.rebulu-runtime-host) {position:relative;inset:auto;height:auto;min-height:100svh;overflow:visible}

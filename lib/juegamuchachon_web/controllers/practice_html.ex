@@ -3,7 +3,7 @@ defmodule JuegamuchachonWeb.PracticeHTML do
 
   def bolas(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope} immersive>
+    <Layouts.player flash={@flash} current_scope={@current_scope}>
       <link rel="stylesheet" href="/games/que-bolas/0.2.0/runtime/bolas.css" />
       <div
         id="bolas-practice"
@@ -16,13 +16,13 @@ defmodule JuegamuchachonWeb.PracticeHTML do
         <p role="status">Cargando ¡Qué Bolas! Sin entrada, premios ni clasificación.</p>
       </div>
       <a href="/">Volver al catálogo</a>
-    </Layouts.app>
+    </Layouts.player>
     """
   end
 
   def rebulu(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope} immersive>
+    <Layouts.player flash={@flash} current_scope={@current_scope}>
       <link rel="stylesheet" href="/games/rebulu/0.2.0/runtime/rebulu.css" />
       <div
         id="rebulu-practice"
@@ -35,13 +35,13 @@ defmodule JuegamuchachonWeb.PracticeHTML do
         <p role="status">Cargando Rebulú. Sin entrada, premios ni clasificación.</p>
       </div>
       <a href="/">Volver al catálogo</a>
-    </Layouts.app>
+    </Layouts.player>
     """
   end
 
   def show(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope}>
+    <Layouts.player flash={@flash} current_scope={@current_scope}>
       <section
         id="local-practice"
         class="space-y-5"
@@ -69,7 +69,7 @@ defmodule JuegamuchachonWeb.PracticeHTML do
         </div>
         <.link href={~p"/"}>Volver al catálogo</.link>
       </section>
-    </Layouts.app>
+    </Layouts.player>
     """
   end
 end

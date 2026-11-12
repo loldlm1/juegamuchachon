@@ -1,9 +1,0 @@
-.join-proofs { display:grid; grid-template-columns:repeat(auto-fit,242px); justify-content:center; gap:12px; margin:24px 0 48px; }
-.join-proofs figure { grid-column:auto; background:#101a3b; }
-.join-proofs svg { display:block; width:240px; height:180px; }
-.join-proofs figcaption { font-size:11px; padding:8px; }
-#future-sheet { padding:20px; margin-bottom:36px; border:1px dashed #91a8d3; border-radius:12px; }
-#future-sheet img { width:100%; height:auto; display:block; }
-.concept-captions { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; color:var(--color-muted); font-size:12px; text-align:center; }
-.practice-header { flex-wrap:wrap; }
-@media(max-width:420px) { .concept-captions { font-size:10px; gap:4px; } }

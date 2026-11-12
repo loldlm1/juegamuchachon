@@ -1,6 +1,6 @@
 # Agent setup
 
-Read [AGENTS.md](../../AGENTS.md), the [domain guide](domain.md) and the selected specification's execution record before changing this checkout. The project already defines GitHub tracking and triage, domain vocabulary/ADRs, two project skills and native art-director/Pixi-engineer roles. Preserve these choices. Installed Matt skills support discussion and coordination; ECC supplies implementation TDD, testing, security and verification, subject to the root routing rules. A clone does not install those operator-level skills or transfer credentials.
+Read [AGENTS.md](../../AGENTS.md), the [domain guide](domain.md) and the selected specification's execution record before changing this checkout. The project already defines GitHub tracking and triage, domain vocabulary/ADRs, concise project skill routers and independent source ownership. Preserve these choices. Installed Matt skills support discussion and coordination; ECC supplies implementation TDD, testing, security and verification, subject to the root routing rules. A clone does not install those operator-level skills or transfer credentials.
 
 ## Select the local toolchain
 
@@ -21,9 +21,9 @@ Restore the existing npm dependency tree with `npm ci --ignore-scripts`; preserv
 
 Use [verification.md](verification.md) to choose the smallest relevant checks: Node's native runner for the selected client modules, real PostgreSQL ExUnit journeys through `bin/mix-local`, and the existing Playwright harness for short browser journeys. Meaningful behavior follows ECC's intended RED → GREEN → refactor cycle; documentation/configuration receives direct validation. Preserve the selected execution record, isolated database/port, workload serialization, coverage evidence and unresolved acceptance limits. Resolve new local state on the current machine; historical receipts retain their original host paths.
 
-Project [roles](../../.codex/agents/) and [skills](../../.agents/skills/) are checked in. Start a fresh native Codex session rooted in this checkout after configuration changes and complete any ordinary trust/reload review it presents. Confirm the actual role selectors and tools exposed in that session. Configured files, successful discovery, an actual named-role/current-model/effective-effort launch and actual MCP use are separate evidence; none implies owner acceptance.
+Read the [current integration record](../work/spec148/issue-160.md) for owner handoffs and exact adopted source inputs. Transferable presentation changes belong in design or games; Phoenix binds their tested explicit exports. Orchestrators select expertise without compulsory branded role definitions.
 
-The configured Pixi MCP needs one-time operator setup of its external inspection cache at the exact reviewed pin; follow [Pixi tooling](pixi-tooling.md#reviewed-external-tool-setup). The project MCP requires that cache even to start, and useful scene inspection additionally needs its explicit owned local browser/lease. Follow the same document's activation and cleanup checks; configuration alone does not show that this session has the MCP tools. No global MCP registration, new hook, plugin, hosted preview or deployment is needed for ordinary local agent work.
+Pixi inspection configuration, reviewed external-cache setup, owned-loopback/private-lease guards and cleanup belong to the [games-owned tooling guide](pixi-tooling.md). Start a fresh native session in that source checkout and complete ordinary trust/reload review when its configuration changes. Current-thread cached tools, configuration parsing, actual tool use and owner acceptance remain distinct. Preserve native controls and global registration; root cleanup does not reload a session.
 
 ## Coordinate work across machines
 

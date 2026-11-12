@@ -1,6 +1,6 @@
 # Ticket #100 — weekly Culebreo ranking
 
-Source: [approved ticket](../../tickets/backend-alignment/published-bodies/03-weekly-culebreo-ranking.md), [specification](../../specs/backend-alignment-and-culebreo-tuning.md), [design contract](../../../design/identity/INTEGRATION.md). Review baseline remains `e3fbde0dcb579cf3cadfff2155c006240542526c`. Worker started clean at integration `63f4603a9a7b0a76e2103866c934fadd853cd4f2` on `worker/spec97-issue100` in its isolated worktree. Authorization and overall phase remain in [the parent execution record](../spec-97.md); this receipt grants no deployment, release, final merge, real-money activity or target acceptance.
+Source: [approved ticket](../../tickets/backend-alignment/published-bodies/03-weekly-culebreo-ranking.md), [specification](../../specs/backend-alignment-and-culebreo-tuning.md), [design contract](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/INTEGRATION.md). Review baseline remains `e3fbde0dcb579cf3cadfff2155c006240542526c`. Worker started clean at integration `63f4603a9a7b0a76e2103866c934fadd853cd4f2` on `worker/spec97-issue100` in its isolated worktree. Authorization and overall phase remain in [the parent execution record](../spec-97.md); this receipt grants no deployment, release, final merge, real-money activity or target acceptance.
 
 ## Frontend contract
 

@@ -673,5 +673,10 @@
     },
     "handoff_revision": "a1954beb0fabc4181b59a254877d74880129c9ae",
     "source_code_revision": "506e0bc155a071f67f3a346f23361b561d39d21e"
+  },
+  "source_collection": {
+    "version": "0.3.0",
+    "handoff_revision": "1a3e72e46abcab1401ca73b995b8de69d899b2e1",
+    "description": "Current source collection/handoff only; existing Rebulú and bolas records pin actual selected runtime inputs."
   }
 }

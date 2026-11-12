@@ -22,7 +22,7 @@ All executing validation commands selected the installed asdf shims with `export
 | `bin/mix-local assets.build` | PASS |
 | `node --test assets/js/rebulu/*.test.ts assets/js/bolas/*.test.ts` | 116 passed; zero failed/skipped |
 | `MIX_TEST_PARTITION=_agent_setup bin/mix-local test test/juegamuchachon_web/culebreo_retirement_test.exs test/juegamuchachon_web/rebulu_practice_journey_test.exs test/juegamuchachon_web/bolas_practice_journey_test.exs --seed 107107` | 13 passed |
-| [Pixi tooling's focused coverage command](../agents/pixi-tooling.md#focused-checks) | 25 passed; zero failed/skipped |
+| [Pixi tooling's focused coverage command](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/docs/agents/pixi-tooling.md#focused-checks) | 25 passed; zero failed/skipped |
 | `PIXI_CHROMIUM_EXECUTABLE=<installed Chromium> node --test scripts/pixi-tooling/runtime.test.mjs` | 1 passed; real120×80 Pixi scene, labelled30×24 node, seven tools, refusal/cleanup checks |
 | `E2E_DATABASE=juegamuchachon_e2e_agent_setup E2E_PORT=4198 npm run test:e2e -- test/e2e/catalog.spec.ts` | Initial stale-test failure reproduced; corrected rerun1 passed |
 | Changed-document links/anchors, TOML parsing, whitespace and `git diff --check` | PASS; 34 local links checked |
@@ -45,7 +45,7 @@ Measured tooling coverage from the focused native reporter: browser-worker100% l
 
 No required local integration remains uninstalled. There is no repository CI workflow; strict TypeScript checking remains the explicitly recorded project limitation. Adding either is separate engineering work rather than a prerequisite for the existing local agent workflow.
 
-The retained external tool lock reports ten already-documented advisories: one critical, six high, two moderate, one low. The [reviewed pin and stdio scope](../agents/pixi-tooling.md#reviewed-external-tool-setup) remain unchanged; no automatic audit repair or safety certification is claimed. This differs from the application's zero-advisory install result.
+The retained external tool lock reports ten already-documented advisories: one critical, six high, two moderate, one low. The [reviewed pin and stdio scope](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/docs/agents/pixi-tooling.md#reviewed-external-tool-setup) remain unchanged; no automatic audit repair or safety certification is claimed. This differs from the application's zero-advisory install result.
 
 Dedicated staging credentials are absent on this operator host and were not provisioned. Image API entitlement was not exercised and no image was generated. These capabilities require their existing task-specific authorization; neither is needed for local development. Staging/production acceptance is not applicable to this local audit.
 

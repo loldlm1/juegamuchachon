@@ -1,6 +1,6 @@
 # Ticket 113 independent review and integration
 
-On 2026-11-08 an independent review accepted the exact [¡Qué Bolas! initial concept](../../../design/identity/masters/que-bolas-concept-master-v1.png) as an initial candidate for paired owner review. No material blocker was found. This is not owner artwork approval, runtime-asset approval or whole-spec acceptance. [Ticket criteria](../../tickets/project-visual-art-director/02-initial-que-bolas-concept.md), the [approved specification](../../specs/project-visual-art-director.md), the [producer receipt](issue-113.md), actual diff and canonical identity sources were reviewed.
+On 2026-11-08 an independent review accepted the exact [¡Qué Bolas! initial concept](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/masters/que-bolas-concept-master-v1.png) as an initial candidate for paired owner review. No material blocker was found. This is not owner artwork approval, runtime-asset approval or whole-spec acceptance. [Ticket criteria](../../tickets/project-visual-art-director/02-initial-que-bolas-concept.md), the [approved specification](../../specs/project-visual-art-director.md), the [producer receipt](issue-113.md), actual diff and canonical identity sources were reviewed.
 
 ## Scope and integration
 

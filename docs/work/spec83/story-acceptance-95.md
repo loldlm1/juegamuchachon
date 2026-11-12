@@ -1,23 +1,23 @@
 # Specification83 — 140-story reconciliation for assembled design0.2
 
-This reconciles every numbered approved story to current implementation, source contracts and actual evidence, following all eleven integrated prerequisites and #95 assembly. The original baseline remains `7397594a8fcfbec40fad067218653678ead8c799`. [Issue95](issue-95.md) records current source/proof hashes, executed results and final delegated review disposition. [INTEGRATION.md](../../../design/identity/INTEGRATION.md) is the current agent entry. This is a semantic evidence review, not a prose-test suite or a claim that all backend/device targets passed.
+This reconciles every numbered approved story to current implementation, source contracts and actual evidence, following all eleven integrated prerequisites and #95 assembly. The original baseline remains `7397594a8fcfbec40fad067218653678ead8c799`. [Issue95](issue-95.md) records current source/proof hashes, executed results and final delegated review disposition. [INTEGRATION.md](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/INTEGRATION.md) is the current agent entry. This is a semantic evidence review, not a prose-test suite or a claim that all backend/device targets passed.
 
 The family keys below refer to actual integrated independent reviews; earlier results belong to their exact revisions. E95 supplies new assembly, current resource/identity/layout/navigation and post-cleanup checks. All browser sources are synthetic and application code remains unchanged. A pending physical or real integration requirement is reported explicitly, not converted into missing local documentation or waived by owner delegation.
 
 | Key | Current implementation / exact review and source contract |
 | --- | --- |
 | E84 | [Selection](selection-84.md), [merge84](merge-84-selected.md); actual A selected at presented7f1cc5b/source803aebe; owner-direction delegates later reviews. |
-| E85 | [merge85](merge-85.md), [kit/practice contract](../../../design/identity/culebreo-kit.md):46+2 browser,4 native100%; source651372c. |
-| E86 | [merge86](merge-86.md), [preview contract](../../../design/identity/catalog-preview.md):58+1 browser,3 preview+4 art native100%; sourcecb4f2df. |
+| E85 | [merge85](merge-85.md), [kit/practice contract](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/culebreo-kit.md):46+2 browser,4 native100%; source651372c. |
+| E86 | [merge86](merge-86.md), [preview contract](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/catalog-preview.md):58+1 browser,3 preview+4 art native100%; sourcecb4f2df. |
 | E87 | [merge87](merge-87.md), [waiting/conditions source contract](issue-87.md):16 browser+4 native100%; source651372c. |
-| E88 | [merge88](merge-88.md), [competition contract](../../../design/identity/competition-integration.md):33 browser+4 native100%; source8769272. |
-| E89 | [merge89](merge-89.md), [receipt contract](../../../design/identity/results-integration.md):14+3 browser,139/140 V8 ranges; source966c0c3. |
-| E90 | [merge90](merge-90.md), [account contract](../../../design/identity/account-integration.md):24+5 browser and35 responsive; V8 not native coverage; source966c0c3. |
-| E91 | [merge91](merge-91.md), [chapitas contract](../../../design/identity/chapitas-integration.md):independent20+1 browser,14760/14820 V8 byte observations; integrated89159bd0, source9a30191. |
+| E88 | [merge88](merge-88.md), [competition contract](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/competition-integration.md):33 browser+4 native100%; source8769272. |
+| E89 | [merge89](merge-89.md), [receipt contract](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/results-integration.md):14+3 browser,139/140 V8 ranges; source966c0c3. |
+| E90 | [merge90](merge-90.md), [account contract](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/account-integration.md):24+5 browser and35 responsive; V8 not native coverage; source966c0c3. |
+| E91 | [merge91](merge-91.md), [chapitas contract](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/chapitas-integration.md):independent20+1 browser,14760/14820 V8 byte observations; integrated89159bd0, source9a30191. |
 | E92 | [merge92](merge-92.md), [snapshot/source contract](issue-92.md):12 native100%lines/97.73%branches/100%functions; independent22 then applied-identity RED→GREEN affected10; source502f77f. E95 reruns current shared-controller behavior. |
-| E93 | [merge93](merge-93.md), [future concept contract](../../../design/identity/future-concepts-integration.md):27 browser+792 direct checks,53-hash export snapshot before final cleanup; source9a30191. |
-| E94 | [merge94](merge-94.md), [measurement interpretation](../../../design/identity/render-measurements.md):frozen measuredc553903,13 native+11 functional browser; raw Opera failure/physical limits remain. |
-| E95 | [assembly/checks/proof manifest/review](issue-95.md), [cleanup](cleanup-95.md), [current handoff](../../../design/identity/INTEGRATION.md); exact current results are reported there rather than inferred from old runs. |
+| E93 | [merge93](merge-93.md), [future concept contract](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/future-concepts-integration.md):27 browser+792 direct checks,53-hash export snapshot before final cleanup; source9a30191. |
+| E94 | [merge94](merge-94.md), [measurement interpretation](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/render-measurements.md):frozen measuredc553903,13 native+11 functional browser; raw Opera failure/physical limits remain. |
+| E95 | [assembly/checks/proof manifest/review](issue-95.md), [cleanup](cleanup-95.md), [current handoff](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/INTEGRATION.md); exact current results are reported there rather than inferred from old runs. |
 
 | Story | Owning slice | Current reconciliation and evidence |
 | --- | --- | --- |

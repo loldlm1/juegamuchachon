@@ -192,7 +192,11 @@ defmodule JuegamuchachonWeb.RebuluAuthoritativeJourneyTest do
       Repo.all(from p in Rooms.Participation, where: p.match_id == ^match.id, order_by: p.user_id)
 
     facts = financial_facts()
-    assert get(a.conn, "/partidas/#{match.id}") |> html_response(200) =~ "Salir a mi sala"
+    game_page = get(a.conn, "/partidas/#{match.id}") |> html_response(200)
+    assert game_page =~ "Salir a mi sala"
+    assert game_page =~ ~s(class="site-header")
+    assert game_page =~ "/assets/css/player.css"
+    refute game_page =~ "/assets/css/app.css"
     for view <- rooms, do: GenServer.stop(view.pid)
     Process.unlink(socket.channel_pid)
     :ok = GenServer.stop(socket.channel_pid)
