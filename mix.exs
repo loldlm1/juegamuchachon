@@ -89,6 +89,7 @@ defmodule Juegamuchachon.MixProject do
       "assets.setup": ["cmd npm ci --ignore-scripts --no-fund", "esbuild.install --if-missing"],
       "assets.build": [
         "cmd node scripts/verify-rebulu.mjs",
+        "cmd node scripts/verify-bolas.mjs",
         "compile",
         "tailwind juegamuchachon",
         "tailwind player_design",
@@ -97,6 +98,7 @@ defmodule Juegamuchachon.MixProject do
       ],
       "assets.deploy": [
         "cmd node scripts/verify-rebulu.mjs",
+        "cmd node scripts/verify-bolas.mjs",
         "tailwind juegamuchachon --minify",
         "tailwind player_design --minify",
         "esbuild juegamuchachon --minify",

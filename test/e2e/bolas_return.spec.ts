@@ -6,13 +6,14 @@ import {validOwnState} from '../../assets/js/bolas/competitive'
 import {test,expect} from './support/private'
 import {passwordLogin} from './support/player'
 
-test.skip(process.env.E2E_BOLAS!=='1'||process.env.E2E_BOLAS_DOMAIN_CLOCK!=='1'||process.env.E2E_DATABASE!=='juegamuchachon_e2e_spec117_i128','Requires the owned paired-clock T11 harness.')
+test.skip(process.env.E2E_BOLAS!=='1'||process.env.E2E_BOLAS_DOMAIN_CLOCK!=='1'||!['juegamuchachon_e2e_spec117_i128','juegamuchachon_e2e_spec148_t08'].includes(process.env.E2E_DATABASE||''),'Requires the owned paired-clock T11 harness.')
 
 test('ordinary Bolas Exit and same-room return accept the actual server board',async({page,browser,baseURL})=>{
  test.setTimeout(90000)
  const directory=process.env.BOLAS_RETURN_DIR
  if(!directory)throw Error('BOLAS_RETURN_DIR must retain private pre-teardown diagnostics')
  mkdirSync(directory,{recursive:true,mode:0o700})
+ writeFileSync(`/tmp/${process.env.E2E_DATABASE}_bolas_clock`,'0',{mode:0o600})
  const fixture=(code:string,marker:string)=>{
   const output=execFileSync('bin/e2e-mix',['run','-r','test/support/fixtures/accounts_fixtures.ex','-r','test/e2e/support/bolas_fixture.exs','-e',code],{encoding:'utf8',stdio:['ignore','pipe','pipe']})
   const match=output.match(new RegExp(`${marker}:(\\{[^\\n]+\\})`));if(!match)throw Error('Missing owned fixture receipt')
@@ -69,6 +70,10 @@ test('ordinary Bolas Exit and same-room return accept the actual server board',a
   expect(states.at(-1).elapsed_ms).toBeGreaterThanOrEqual(30000)
   expect(states.at(-1).score).toBe(played.score);expect(states.at(-1).queue).toEqual(played.queue)
   expect(proof()).toEqual(frozen);expect(errors).toEqual([])
+  writeFileSync(`/tmp/${process.env.E2E_DATABASE}_bolas_clock`,'180000',{mode:0o600})
+  await page.locator('#view-match-result').click();await expect(page.locator('#result-status')).toContainText('liquidada una vez')
+  const settled=proof();expect(settled.status).toBe('settled');expect(settled.settlement_operations).toBe(1)
+  await page.reload();const repeated=proof();for(const key of Object.keys(settled).filter(k=>!['cutoff','database_read_at'].includes(k)))expect(repeated[key]).toEqual(settled[key])
   const response=await page.request.get('/assets/js/app.js');expect(response.ok()).toBe(true)
   writeFileSync(join(directory,'app-served.js'),await response.body(),{mode:0o600})
   save('result.json',{result:'PASS',frozen,returnedElapsedMs:states.at(-1).elapsed_ms,browser:browser.version(),sourceSha256:createHash('sha256').update(readFileSync('assets/js/bolas/competitive.ts')).digest('hex')})

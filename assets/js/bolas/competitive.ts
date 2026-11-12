@@ -1,7 +1,7 @@
 import type {State,ShotAction} from './engine.ts'
-import type {BoardView} from './session.ts'
+import {loadGamesRuntime,BOLAS_ASSETS,type BoardView,type SceneOptions} from './runtime.ts'
 import {boardConfig as C,REGULAR,SPECIAL} from './boardConfig.ts'
-import {createStandingsView,validStandings,type Standings} from '../rebulu/standings.ts'
+import {createStandingsView,validStandings,type Standings} from '../game/standings.ts'
 
 type Reply={receive:(event:string,callback:(value:any)=>void)=>Reply}
 type Channel={on:(event:string,callback:(value:any)=>void)=>void;onError:(callback:()=>void)=>void;onClose:(callback:()=>void)=>void;join:()=>Reply;push:(event:string,payload:unknown)=>Reply;leave:()=>unknown}
@@ -10,9 +10,9 @@ type Root=HTMLElement&{gameCleanup?:()=>void}
 type Own={status:'running';duration_ms:number;elapsed_ms:number;revision:number;sequences:Record<string,number>;standings:Standings;
  balls:State['balls'];queue:State['queue'];score:number;phase:1|2|3;elapsedMs:number;remainingMs:number;runStatus:'playing'|'lost'|'finished';freezeMs:number;
  rowPhase:number;rowDurationMs:number;rowElapsedMs:number;rowUrgent:boolean;lostAt:number|null;angle:number;pendingShot:any;lastAction:ShotAction|null}
-type Loader=()=>Promise<{createBoardView:(host:HTMLElement,callbacks:{aim:(angle:number)=>void;fire:()=>void;tick:()=>void})=>Promise<BoardView>;createTransport:(match:string,csrf:string,user:string)=>Transport}>
+type Loader=()=>Promise<{createBoardView:(host:HTMLElement,callbacks:{aim:(angle:number)=>void;fire:()=>void;tick:()=>void},options:SceneOptions)=>Promise<BoardView>;createTransport:(match:string,csrf:string,user:string)=>Transport}>
 const load:Loader=async()=>{
- const [{createBoardView},{Socket}]=await Promise.all([import('./scene.ts'),import('phoenix')])
+ const [{createBoardView},{Socket}]=await Promise.all([loadGamesRuntime(),import('phoenix')])
  return {createBoardView,createTransport:(match,csrf,user)=>{
   const socket=new Socket('/game',{params:{_csrf_token:csrf},reconnectAfterMs:(n:number)=>Math.min(n*1000,5000)})
   return {channel:socket.channel(`game:${match}`,{}),connect:()=>socket.connect(),disconnect:()=>socket.disconnect(),onDisconnect:callback=>{socket.onError(callback);socket.onClose(callback)},authorize:async signal=>{
@@ -50,8 +50,8 @@ function terminalState(s:any){
 }
 const deniedReply=(v:any)=>['unauthorized','forbidden','expired','revoked','not_found'].includes(v?.reason)
 // The native scene reads only revealed balls and queue. No local reducer runs.
-const drawing=(s:Own)=>({...s,status:s.runStatus} as unknown as State)
-const names:Record<string,string>={yellow:'anillo claro',green:'diamante cian',red:'cruz coral',blue:'barras azules'}
+const drawing=(s:Own)=>({balls:s.balls,queue:s.queue,pendingShot:s.pendingShot})
+const names:Record<string,string>={yellow:'amarilla',green:'verde',red:'roja',blue:'azul'}
 
 export async function mountBolasCompetition(root:Root,loader:Loader=load){
  if(root.gameCleanup||root.dataset.gameKey!=='que-bolas'||root.dataset.gameAdapter!=='bolas-authoritative-v1')return
@@ -60,6 +60,7 @@ export async function mountBolasCompetition(root:Root,loader:Loader=load){
  const get=<T extends HTMLElement>(id:string)=>root.querySelector<T>(`#bolas-${id}`)!
  const host=get('board'),status=get('status'),menu=get<HTMLDetailsElement>('menu'),controls=['left','right','fire'].map(id=>get<HTMLButtonElement>(id)),standings=createStandingsView(root)
  let disposed=false,terminal=false,denied=false,joined=false,requesting=false,animating=false,epoch=0,connection=0,visual=0,sequence=0,aim=-Math.PI/2,own:Own|undefined,view:BoardView|undefined,transport:Transport|undefined,lastAction=''
+ const startup=new AbortController()
  let probe:AbortController|undefined,probeGeneration=0,nextProbeAt=0
  const listeners:[EventTarget,string,EventListener][]=[]
  const on=(n:EventTarget,t:string,f:EventListener)=>{n.addEventListener(t,f);listeners.push([n,t,f])}
@@ -69,13 +70,13 @@ export async function mountBolasCompetition(root:Root,loader:Loader=load){
  const cancelProbe=()=>{probeGeneration++;probe?.abort();probe=undefined}
  function cleanup(){
   if(disposed)return
-  disposed=true;cancelProbe();epoch++;visual++;own=undefined;listeners.forEach(([n,t,f])=>n.removeEventListener(t,f));standings.clear('disposed');view?.destroy();transport?.channel.leave();transport?.disconnect();root.dataset.status='disposed';disabled();delete root.gameCleanup
+  disposed=true;cancelProbe();epoch++;visual++;own=undefined;listeners.forEach(([n,t,f])=>n.removeEventListener(t,f));standings.clear('disposed');startup.abort();view?.destroy();view=undefined;transport?.channel.leave();transport?.disconnect();root.dataset.status='disposed';disabled();delete root.gameCleanup
  }
  root.gameCleanup=cleanup
  on(window,'pagehide',cleanup);on(window,'phx:page-loading-start',cleanup)
  function deny(){
   if(disposed||denied)return
-  denied=true;cancelProbe();epoch++;visual++;joined=false;requesting=false;own=undefined;view?.destroy();view=undefined;for(const id of ['score','time','phase','preview'])get(id).textContent='Sin confirmar';get('freeze').textContent='';get('pressure').textContent='';standings.clear('denied');root.dataset.status='denied';message('Acceso no disponible. Confirma tu sesión y participación.');transport?.channel.leave();transport?.disconnect();disabled()
+  denied=true;cancelProbe();epoch++;visual++;joined=false;requesting=false;own=undefined;startup.abort();view?.destroy();view=undefined;delete root.dataset.sequence;delete root.dataset.revision;delete root.dataset.elapsed;get<HTMLButtonElement>('audio').disabled=true;for(const id of ['score','time','phase','preview'])get(id).textContent='Sin confirmar';get('freeze').textContent='';get('pressure').textContent='';standings.clear('denied');root.dataset.status='denied';message('Acceso no disponible. Confirma tu sesión y participación.');transport?.channel.leave();transport?.disconnect();disabled()
  }
  function render(s:any){
   if(disposed||denied)return
@@ -91,7 +92,7 @@ export async function mountBolasCompetition(root:Root,loader:Loader=load){
    standings.show(s.standings,s.elapsed_ms,'running')
    if(before&&action&&key!==lastAction){
     visual++;view?.cancel?.();const version=visual;animating=true;lastAction=key
-    void view?.animate(action,drawing(before)).catch(()=>view?.cancel?.()).finally(()=>{if(!disposed&&!denied&&!terminal&&version===visual&&own){animating=false;view?.draw(drawing(own))}})
+    void view?.animate(action,drawing(before)).catch(()=>{if(!disposed&&!denied&&!terminal&&version===visual)view?.cancel?.()}).finally(()=>{if(!disposed&&!denied&&!terminal&&version===visual&&own){animating=false;view?.draw(drawing(own))}})
    }else{lastAction=key;if(s.runStatus==='lost'){visual++;animating=false;view?.cancel?.()}if(!animating)view?.draw(drawing(s))}
    message(s.runStatus==='lost'?`Tu juego terminó · ${s.score} puntos. Tu puntuación está fijada. La partida sigue. Puedes seguir la clasificación.`:
     s.pendingShot?'Disparo aceptado. El servidor resuelve la jugada…':s.freezeMs>0?'Descenso congelado. El reloj continúa.':action&&action.scoreDelta>0?`Jugada confirmada · +${action.scoreDelta} puntos.`:'Partida en curso. Apunta y dispara; tu tablero es privado.')
@@ -127,7 +128,7 @@ export async function mountBolasCompetition(root:Root,loader:Loader=load){
    requesting=false
    if(reply?.seq!==requested||!validOwnState(reply.snapshot,user!)){resync();return}
    sequence=Math.max(sequence,reply.seq);render(own&&own.revision>=reply.snapshot.revision?own:reply.snapshot)
-  }).receive('error',r=>{if(disposed||terminal||generation!==epoch)return;if(deniedReply(r)){deny();return}requesting=false;message('El disparo no fue aceptado. Actualizando tablero…');disabled();resync()}).receive('timeout',disconnected)
+  }).receive('error',r=>{if(disposed||terminal||generation!==epoch)return;if(deniedReply(r)){deny();return}requesting=false;message('El disparo no fue aceptado. Actualizando tablero…');disabled();resync()}).receive('timeout',()=>{if(!disposed&&!terminal&&!denied&&generation===epoch)disconnected()})
  }
  function aimAt(value:number){if(!canInput()||!Number.isFinite(value))return;aim=Math.max(C.minAngle,Math.min(C.maxAngle,value));view?.aim(aim)}
  for(const [link,target] of [['#rebulu-see-standings','#rebulu-standings-heading'],['#rebulu-return-board','#bolas-board']]){const control=root.querySelector<HTMLElement>(link),destination=root.querySelector<HTMLElement>(target);if(control&&destination)on(control,'click',e=>{e.preventDefault();destination.focus()})}
@@ -138,9 +139,9 @@ export async function mountBolasCompetition(root:Root,loader:Loader=load){
  disabled()
  try{
   const modules=await loader();if(disposed)return
-  const next=await modules.createBoardView(host,{aim:aimAt,fire,tick:()=>{}})
+  const next=await modules.createBoardView(host,{aim:aimAt,fire,tick:()=>{}},{assetBase:BOLAS_ASSETS,signal:startup.signal})
   if(disposed||!root.isConnected){next.destroy();cleanup();return}
-  view=next;transport=modules.createTransport(match,csrf,user)
+  view=next;const audio=get<HTMLButtonElement>('audio');audio.disabled=false;on(audio,'click',()=>{const enabled=audio.getAttribute('aria-pressed')!=='true';view?.setAudioEnabled?.(enabled);audio.setAttribute('aria-pressed',String(enabled));audio.textContent=enabled?'Silenciar sonido':'Activar sonido'});transport=modules.createTransport(match,csrf,user)
   transport.onDisconnect(()=>{disconnected();checkAccess()});transport.channel.on('access',v=>{if(v?.status==='denied')deny()});transport.channel.on('state',s=>{if(joined)render(s)});transport.channel.onError(disconnected);transport.channel.onClose(disconnected)
   transport.channel.join().receive('ok',s=>{if(!disposed&&!terminal&&!denied){cancelProbe();joined=true;render(s)}}).receive('error',deny).receive('timeout',disconnected);transport.connect()
  }catch{if(disposed)return;view?.destroy();view=undefined;transport?.disconnect();root.dataset.status='error';message('No pudimos mostrar tu tablero. Vuelve a tu sala para reintentar; el reloj sigue.');disabled()}

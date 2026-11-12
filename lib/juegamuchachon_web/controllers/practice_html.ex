@@ -4,77 +4,18 @@ defmodule JuegamuchachonWeb.PracticeHTML do
   def bolas(assigns) do
     ~H"""
     <Layouts.app flash={@flash} current_scope={@current_scope} immersive>
-      <section
+      <link rel="stylesheet" href="/games/que-bolas/0.2.0/runtime/bolas.css" />
+      <div
         id="bolas-practice"
-        class="bolas-practice"
+        class="bolas-runtime-host"
         data-game-key="que-bolas"
         data-game-release="0.1.0"
+        data-client-version="0.2.0"
         data-status="loading"
       >
-        <header class="bolas-header">
-          <h1>¡Qué Bolas! <span>Práctica · 0.1.0</span></h1>
-          <details id="bolas-menu">
-            <summary>Menú</summary>
-            <div class="bolas-help">
-              <p>
-                Práctica a solas en tu navegador. Sin entrada, premios ni cambios en tus chapitas o ranking.
-              </p>
-              <p>
-                Apunta y dispara para unir tres o más bolas iguales. Al retirar un apoyo, los grupos que cuelgan se desprenden.
-              </p>
-              <p>
-                Los poderes aparecen en el tablero: bomba, limpiafila y congelación del descenso de tu tablero. La congelación no añade tiempo.
-              </p>
-              <p>
-                El reloj continúa al abrir este menú. La práctica dura tres minutos: el descenso ordinario pasa de 3 a 2,5 y 2 segundos por fila. Un tablero con pocas filas activa un relleno urgente separado.
-              </p>
-              <button id="bolas-resume" type="button">Volver al juego</button>
-              <a href="/">Volver al catálogo</a>
-            </div>
-          </details>
-        </header>
-        <div class="bolas-hud">
-          <p>Puntos <strong id="bolas-score">0</strong></p>
-          <p>Tiempo <strong id="bolas-time">3:00</strong></p>
-        </div>
-        <p id="bolas-phase">Etapa 1 de 3 · descenso 3 s</p>
-        <p id="bolas-pressure"></p>
-        <p id="bolas-status" role="status" aria-live="polite">Preparando práctica…</p>
-        <p id="bolas-freeze" aria-live="polite"></p>
-        <div
-          id="bolas-board"
-          class="bolas-board"
-          tabindex="0"
-          role="application"
-          aria-label="Campo de ¡Qué Bolas!: apunta y dispara"
-          aria-describedby="bolas-controls bolas-danger bolas-preview"
-        >
-        </div>
-        <p id="bolas-danger">
-          Línea de peligro: la línea coral sobre el cañón marca el límite del tablero.
-        </p>
-        <p id="bolas-preview">Actual y dos bolas siguientes.</p>
-        <div class="bolas-aim-controls" role="group" aria-label="Puntería y disparo">
-          <button id="bolas-left" type="button" disabled aria-label="Apuntar a la izquierda">← Izquierda</button>
-          <button id="bolas-fire" type="button" disabled>Disparar</button>
-          <button id="bolas-right" type="button" disabled aria-label="Apuntar a la derecha">Derecha →</button>
-        </div>
-        <p id="bolas-controls">
-          Mueve el puntero para apuntar y toca el campo para disparar. Con teclado: enfoca el campo, usa Izquierda o Derecha y Enter o Espacio. Un gesto de desplazamiento cancela el disparo.
-        </p>
-        <p class="bolas-legend">
-          Poderes: explosión con mecha, Bomba · flecha doble horizontal, Limpiafila · copo de nieve, Congelación.
-        </p>
-        <div class="bolas-actions" role="group" aria-label="Acciones de práctica">
-          <button id="bolas-start" type="button" disabled>Empezar práctica</button>
-          <button id="bolas-restart" type="button" disabled>Volver a practicar</button>
-          <a id="bolas-exit" href="/">Salir de práctica</a>
-        </div>
-        <p id="bolas-end" hidden>
-          Tu puntuación permanece solo en esta práctica. Puedes volver a practicar gratis o salir.
-        </p>
-        <a class="bolas-notice" href="/licenses/que-bolas.txt">Código y licencias</a>
-      </section>
+        <p role="status">Cargando ¡Qué Bolas! Sin entrada, premios ni clasificación.</p>
+      </div>
+      <a href="/">Volver al catálogo</a>
     </Layouts.app>
     """
   end

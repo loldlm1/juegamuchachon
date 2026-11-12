@@ -3,3 +3,4 @@
 vendor/juegamuchachon_games/** -text -whitespace
 priv/static/games/** -text -whitespace
 priv/static/licenses/rebulu.txt -text -whitespace
+priv/static/licenses/que-bolas.txt -text -whitespace
