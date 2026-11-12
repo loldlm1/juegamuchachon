@@ -7,11 +7,11 @@
 | Authorization | Owner explicitly selected `mattpocock-skills:implement-spec` after ticket publication. Installed hybrid execution authorizes scoped commits, local merges, task branch pushes, issue progress and one principal draft PR. The selected feature includes creation/bootstrap of `loldlm1/juegamuchachon-design` and `loldlm1/juegamuchachon-games`; routine source-repository branches/pushes are part of those tickets. Final target-branch merges, releases/tags and any deployment are not authorized. No paid generation or external maintainer outreach. |
 | Review baseline | Original platform `main` and `origin/main` at immutable `73935f299c68518887ecb8fcfe2179e5761c1948`, captured before implementation. Retain this baseline. New source repositories record their initial import commits separately. |
 | Working pointers | Principal platform integration branch `spec/148-three-repository-separation`, same [draft PR161](https://github.com/loldlm1/juegamuchachon/pull/161), base main. T01 platform/source worktrees `spec148-t01-platform` / `spec148-t01-design`; T04 equivalents retained clean after integration; T05 active worktrees `spec148-t05-platform` / `spec148-t05-games`, task branch `task/148-t05-rebulu-practice`. Source repositories use the same integration branch name and task branches. Design provenance-only main baseline `3ac50611438232913bfae7c1844dcff2f892397e`; games unmodified upstream/import main baseline `83b46762a5572430a94c01091353d0fa3d9909a4`. Shared progress [comment](https://github.com/loldlm1/juegamuchachon/issues/148#issuecomment-6811577740). Coordinator owns shared records and tracker/PR updates. |
-| Phase | T04/#152 integrated/scoped verified; principal PR161 is draft. T01/#149 delivered corrected interface and source evidence, awaiting fresh merger. T05/#153 executing games-only practice adaptation. |
-| Integration and validation evidence | [Initial functional baseline](spec148/baseline.md): existing actual two-account persisted journeys2/2 PASS. T04 [receipt](spec148/issue-152.md): games source merge `43b83f4ef8211aba91a38309b296ecbc312903a8` and platform receipt merge `ffbbef539ba5b8d9b910fff94e93671cfdc8bd45`;265 original blobs/120 resources and locks retained; both original builds PASS; focused tooling25/25 and owned SDK fixture1/1 PASS. Fresh merger source-tree equivalence and locked25/25 rerun PASS. Native client trust/activation is separately pending, not bypassed or claimed by SDK evidence. Both repos private/nonfork, Actions disabled/zero runs; source main baselines unchanged. Other ticket acceptance pending. |
+| Phase | T01/#149 and T04/#152 integrated/scoped verified; principal PR161 remains draft. T05/#153 executing games-only practice adaptation; T09/#157 starting the first actual design/Phoenix adoption. |
+| Integration and validation evidence | [Initial functional baseline](spec148/baseline.md): existing actual two-account persisted journeys2/2 PASS. T04 [receipt](spec148/issue-152.md): games source merge43b83f4/platformffbbef5;265 original blobs/120 resources and locks retained; both builds PASS; tooling25/25, SDK fixture1/1 and fresh merged-tree25/25 rerun PASS. Native client activation remains operator-trust pending. T01 [receipt](spec148/issue-149.md): design source merge `c6e9792db58d45155778911843d0bd6f6caf9ec8`, platform merge `aa28228739d3f52979f1653c2baf5732fe78dd3f`;9/9tests97.73% line coverage,4/4browser and build/type/format/audit/provenance PASS; fresh merger actual action-interface review, exact-tree proof and9/9coverage rerun PASS. Both source main baselines unchanged; other ticket acceptance pending. |
 | Blockers | None for the available implementation frontier. Inherited upstream audit: production selection1high/0critical per game, full dev trees2critical plus highs; exact package/path/fix inventory in source audit receipt. Preserve immutable baseline; assess applicable selected-runtime risks during adaptation/final security review. Normal native Codex trust/reload remains operator-owned and distinct from actual guarded SDK observations. No deployment/native-capacity/device claim. |
 | Amendment | Owner-approved full-resource initial private baseline is explicitly recorded in T04–T08/T12 and the ticket manifest. It supersedes the earlier local permission/replacement gate; original parent body remains preserved. Current implementation selection supersedes planning-only statements about unstarted execution. |
-| Next action | Integrate T01 through a fresh merger while T05 runs; then launch an actual unlocked design slice from the verified source tip. |
+| Next action | Run T09 discovery/account adoption from verified designc6e9792 while T05 develops Rebulú practice; review/integrate their committed handoffs and then choose the actual next frontier. |
 
 ## Execution conventions
 
@@ -28,7 +28,7 @@
 
 | Ticket | Dependencies | Current state |
 | --- | --- | --- |
-| T01/#149 — Design foundation | None | Source delivered1ed6771/platform task11f4440;9/9source tests97.73% line coverage,4/4browser and build/type/audit/direct checks pass. Root source-interface finding fixed via focused RED/GREEN; fresh merger pending. |
+| T01/#149 — Design foundation | None | Integrated/scoped verified: sourcec6e9792/platformaa28228; [receipt](spec148/issue-149.md). Actual action-interface correction reviewed, fresh9/9coverage rerun pass. |
 | T02/#150 — Room/lobby design | T01 | Pending. |
 | T03/#151 — Utility design | T01 | Pending. |
 | T04/#152 — Games source/tooling | None | Integrated/scoped verified: source43b83f4/platformffbbef5; [receipt](spec148/issue-152.md). Issue stays open for expected final completion event. |
@@ -36,7 +36,7 @@
 | T06/#154 — Rebulú competition integration | T05 | Pending. |
 | T07/#155 — Bolas practice | T04 | Pending. |
 | T08/#156 — Bolas competition integration | T07 | Pending. |
-| T09/#157 — Discovery/account integration | T01 | Pending. |
+| T09/#157 — Discovery/account integration | T01 | Launching selected cross-project integration worker from designc6e9792 and current platform integration. |
 | T10/#158 — Room/lobby integration | T02,T09 | Pending. |
 | T11/#159 — Utility integration | T03,T09 | Pending. |
 | T12/#160 — Final contraction/combined handoff | T06,T08,T10,T11 | Pending. |

@@ -1,6 +1,6 @@
 # Three-repository separation tickets
 
-Status: **owner-approved amended tickets published; primary and independent live verification passed**. [Issues #149–#160](https://github.com/loldlm1/juegamuchachon/issues/148) are native children of specification #148, OPEN/unassigned and solely `ready-for-agent`. The [local specification](../../specs/three-repository-platform-design-games.md) remains unchanged. No implementation has started. The parent issue's content, state, labels and comments remain unchanged; its native child relationships are the approved structural additions.
+Status: **owner-approved amended tickets published; primary and independent publication verification passed**. [Issues #149–#160](https://github.com/loldlm1/juegamuchachon/issues/148) are native children of specification #148. The [local specification](../../specs/three-repository-platform-design-games.md) remains unchanged. The owner subsequently selected implementation: follow the single [spec148 execution record](../../work/spec-148.md) for current work, branches, PR and evidence. Publication facts below describe that earlier stage; they do not claim current ticket completion or execution status. Parent content/state/labels/comments were unchanged by publication; native children were its approved structural additions.
 
 ## Owner-approved ticket-stage amendment
 
@@ -54,4 +54,4 @@ The owner selected To Tickets and approved the twelve-ticket granularity and fif
 
 Primary live read-back and a separate independent read-only audit passed: all titles/bodies, OPEN/unassigned status, exact sole label, native parent/child set, forward/reverse blockers and approved source/published hashes match. The [publication receipt](publication-verification.json) records actual issue numbers, hashes, source amendment, unchanged parent and the #149/#152 frontier. No application tests or implementation work ran during publication.
 
-Publication is the end of this selected stage. Repository creation, source moves, cleanup, package/client changes, commits, pushes, PRs and deployment remain unstarted until separately authorized by the applicable next stage.
+Publication completed its selected stage without implementation. The owner subsequently selected `mattpocock-skills:implement-spec`; its scope, routine-action authorization, current frontier and same draft PR are recorded only in the [execution record](../../work/spec-148.md). Final target merges, releases and deployments remain separate.
