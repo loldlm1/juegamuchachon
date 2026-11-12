@@ -1,6 +1,6 @@
 import type {Frame,Position,Round} from './engine.ts'
 import {loadGamesRuntime,REBULU_ASSETS,type BoardView,type SceneOptions} from './runtime.ts'
-import {createStandingsView,validStandings,type Standings} from './standings.ts'
+import {createStandingsView,validStandings,type Standings} from '../game/standings.ts'
 
 type Reply={receive:(event:string,callback:(value:any)=>void)=>Reply}
 type Channel={on:(event:string,callback:(value:any)=>void)=>void;onError:(callback:()=>void)=>void;onClose:(callback:()=>void)=>void;

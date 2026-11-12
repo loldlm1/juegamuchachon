@@ -33,3 +33,9 @@ test('foreign databases, unselected domain time and invalid offsets fail closed'
   ['juegamuchachon_e2e_spec117_i128','1',180001,'monotonic_ms'],
  ])assert.notEqual(clock(db,paired,offset,`Juegamuchachon.BolasBrowserHarness.Clock.${method}()`).status,0)
 })
+
+test('T08 adoption uses its own exact paired-clock database and rejects an unselected pair',()=>{
+ assert.equal(clock('juegamuchachon_e2e_spec148_t08','1',30000,'Juegamuchachon.BolasBrowserHarness.Clock.utc_now()').status,0)
+ assert.equal(clock('juegamuchachon_e2e_spec148_t08','1',30000,'Juegamuchachon.BolasBrowserHarness.Clock.monotonic_ms()').status,0)
+ assert.notEqual(clock('juegamuchachon_e2e_spec148_t08','0',0,'Juegamuchachon.BolasBrowserHarness.Clock.monotonic_ms()').status,0)
+})

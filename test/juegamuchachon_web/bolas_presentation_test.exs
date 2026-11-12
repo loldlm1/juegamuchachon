@@ -22,6 +22,9 @@ defmodule JuegamuchachonWeb.BolasPresentationTest do
         flash: %{}
       })
 
+    assert html =~ "/games/que-bolas/0.2.0/runtime/bolas.css"
+    assert html =~ "data-client-version=\"0.2.0\""
+    assert html =~ "id=\"bolas-audio\""
     assert html =~ "data-bolas-authoritative" and html =~ "¡Qué Bolas!"
     assert html =~ "id=\"bolas-board\"" and html =~ "id=\"bolas-fire\""
     assert html =~ "id=\"rebulu-standings-body\"" and html =~ "id=\"view-match-result\""
