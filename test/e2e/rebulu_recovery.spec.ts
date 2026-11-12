@@ -60,7 +60,7 @@ test('normal room return restores the actual match then shows its exact settled 
     }
     if(!pair)throw Error('Missing legal source move')
     const box=await host.boundingBox();if(!box)throw Error('Missing native geometry')
-    for(const p of pair)await host.click({position:{x:(p.column+.5)*box.width/7,y:(p.row+.5)*box.height/9}})
+    for(const p of pair)await host.click({position:{x:(207+(p.column-3)*44)*box.width/414,y:(242+(p.row-4)*44)*box.height/590}})
     await expect(root).toHaveAttribute('data-sequence','1')
     await expect(page.locator('#rebulu-own-net')).toContainText('+20,00')
     const played=await page.evaluate(()=>(window as any).__recovery.states.at(-1))

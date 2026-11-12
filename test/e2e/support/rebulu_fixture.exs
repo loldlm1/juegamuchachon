@@ -4,7 +4,8 @@ defmodule Juegamuchachon.RebuluBrowserHarness do
       System.fetch_env!("PGDATABASE") in [
         "juegamuchachon_e2e_spec117_i123",
         "juegamuchachon_e2e_spec117_i123rev",
-        "juegamuchachon_e2e_spec117_i124"
+        "juegamuchachon_e2e_spec117_i124",
+        "juegamuchachon_e2e_spec148_t06"
       ]
 
     true = System.get_env("E2E_REBULU") == "1"
@@ -14,7 +15,10 @@ defmodule Juegamuchachon.RebuluBrowserHarness do
     suffix = Ecto.UUID.generate() |> String.replace("-", "") |> binary_part(0, 8)
 
     count =
-      if System.fetch_env!("PGDATABASE") == "juegamuchachon_e2e_spec117_i124", do: 2, else: 6
+      if System.fetch_env!("PGDATABASE") in [
+           "juegamuchachon_e2e_spec117_i124",
+           "juegamuchachon_e2e_spec148_t06"
+         ], do: 2, else: 6
 
     users =
       for side <- 1..count do

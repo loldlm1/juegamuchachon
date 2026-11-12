@@ -5,7 +5,7 @@ test('timed Pixi practice shows five/six types, closes the deadline and cleanly 
   test.setTimeout(60000)
   const errors:string[]=[],competitive:string[]=[]
   page.on('pageerror',error=>errors.push(error.message))
-  page.on('request',request=>{if(/\/game(?:\?|\/)|\/salas\/.*\/(entrar|salir)|\/practica\/rebulu\/(completar|result)/.test(request.url()))competitive.push(request.url())})
+  page.on('request',request=>{if(/^\/game(?:\/|$)|^\/partidas(?:\/|$)|^\/salas(?:\/|$)|^\/juegos\/rebulu\/competicion|^\/practica\/rebulu\/(completar|result)/.test(new URL(request.url()).pathname))competitive.push(request.url())})
   await registerAndConfirm(page,'rebulu-timed')
   await page.emulateMedia({reducedMotion:'reduce'})
   await page.addInitScript(()=>{
@@ -20,7 +20,7 @@ test('timed Pixi practice shows five/six types, closes the deadline and cleanly 
   })
   await page.clock.install()
   await page.goto('/practica/rebulu')
-  const root=page.locator('#rebulu-practice'),board=page.locator('#rebulu-board')
+  const root=page.locator('#rebulu-practice > .rebulu-practice'),board=page.locator('#rebulu-board')
   await expect(page.locator('#rebulu-start')).toBeEnabled()
   await page.locator('#rebulu-start').click()
   await expect(page.locator('#rebulu-time')).toHaveText('3:00')
@@ -31,7 +31,7 @@ test('timed Pixi practice shows five/six types, closes the deadline and cleanly 
   const swap=async(force=false)=>{
     // Frozen opening/continuation: same exchange is legal in each selected minute.
     const box=await board.boundingBox();if(!box)throw Error('Missing native board')
-    for(const row of [0,1])await board.click({position:{x:1.5*box.width/7,y:(row+.5)*box.height/9},force})
+    for(const row of [0,1])await board.click({position:{x:(207-2*44)*box.width/414,y:(242+(row-4)*44)*box.height/590},force})
     await expect(root).toHaveAttribute('data-busy','false')
   }
   await swap()
@@ -47,7 +47,7 @@ test('timed Pixi practice shows five/six types, closes the deadline and cleanly 
   const native=await page.evaluate(()=>{
     const app=(window as any).__rebuluApps[0]
     const gl=app.renderer.gl,debug=gl.getExtension('WEBGL_debug_renderer_info')
-    return {pieces:app.stage.getChildByLabel('rebulu-pieces',true).children.length,
+    return {pieces:app.stage.getChildByLabel('rebulu-board',true).children.filter((p:any)=>p.label?.startsWith('rebulu-piece-')).length,
       tickerStarted:app.ticker.started,renderer:gl.getParameter(debug?debug.UNMASKED_RENDERER_WEBGL:gl.RENDERER),
       viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},browser:navigator.userAgent}
   })
@@ -72,8 +72,8 @@ test('timed Pixi practice shows five/six types, closes the deadline and cleanly 
   await expect(page.locator('#rebulu-start')).toBeEnabled()
   await expect(board.locator('canvas')).toHaveCount(1)
   await page.locator('#rebulu-start').click()
-  await page.getByRole('link',{name:'Salir de práctica',exact:true}).click()
-  await expect(page).toHaveURL(/\/$/);await expect(page.locator('.rebulu-canvas')).toHaveCount(0)
+  await page.getByRole('button',{name:'Salir de práctica',exact:true}).click()
+  await expect(page).toHaveURL(/\/$/);await expect(page.locator('#rebulu-board canvas')).toHaveCount(0)
   expect(competitive).toEqual([]);expect(errors).toEqual([])
   console.log('REBULU_TIMED_NATIVE',JSON.stringify(native))
 })

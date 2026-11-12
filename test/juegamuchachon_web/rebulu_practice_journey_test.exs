@@ -17,9 +17,10 @@ defmodule JuegamuchachonWeb.RebuluPracticeJourneyTest do
     body = html_response(response, 200)
     assert body =~ "rebulu-practice"
     assert body =~ "Sin entrada, premios"
-    assert body =~ "Empezar práctica"
-    assert body =~ "Volver a practicar"
-    assert body =~ "Salir de práctica"
+    assert body =~ ~s(data-game-release="0.1.0")
+    assert body =~ ~s(data-client-version="0.2.0")
+    assert body =~ "/games/rebulu/0.2.0/runtime/rebulu.css"
+    assert body =~ "Volver al catálogo"
     assert get_resp_header(response, "cache-control") == ["private, no-store"]
     refute body =~ "data-match-id"
     refute body =~ "data-worker-src"
