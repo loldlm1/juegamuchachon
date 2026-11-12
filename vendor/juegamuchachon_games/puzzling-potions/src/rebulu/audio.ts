@@ -5,22 +5,25 @@ export function createPracticeAudio() {
     let enabled = false;
     let disposed = false;
     let generation = 0;
-    const instances = new Set<IMediaInstance>();
+    let effectGeneration = 0;
+    const instances = new Map<IMediaInstance, boolean>();
     const stop = () => {
         generation++;
-        for (const instance of instances) instance.stop();
+        effectGeneration++;
+        for (const instance of instances.keys()) instance.stop();
         instances.clear();
     };
     const play = async (alias: string, loop = false) => {
         if (!enabled || disposed || !sound.exists(alias)) return;
-        const current = generation;
+        const current = generation,
+            effect = effectGeneration;
         try {
             const instance = await sound.find(alias).play({ loop, volume: loop ? 0.25 : 0.4 });
-            if (disposed || !enabled || current !== generation) {
+            if (disposed || !enabled || current !== generation || (!loop && effect !== effectGeneration)) {
                 instance.stop();
                 return;
             }
-            instances.add(instance);
+            instances.set(instance, loop);
             instance.once('end', () => instances.delete(instance));
         } catch {
             // Missing/blocked browser audio never changes a practice result or input path.
@@ -35,6 +38,14 @@ export function createPracticeAudio() {
         },
         effect(special: boolean) {
             void play(special ? 'common/sfx-special.wav' : 'common/sfx-match.wav');
+        },
+        cancelEffects() {
+            effectGeneration++;
+            for (const [instance, loop] of instances)
+                if (!loop) {
+                    instance.stop();
+                    instances.delete(instance);
+                }
         },
         dispose() {
             if (disposed) return;
