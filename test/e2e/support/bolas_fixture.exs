@@ -3,7 +3,8 @@ defmodule Juegamuchachon.BolasBrowserFixture do
     true =
       System.fetch_env!("PGDATABASE") in [
         "juegamuchachon_e2e_spec117_i127",
-        "juegamuchachon_e2e_spec117_i128"
+        "juegamuchachon_e2e_spec117_i128",
+        "juegamuchachon_e2e_spec148_t08"
       ]
 
     true = System.get_env("E2E_BOLAS") == "1"
@@ -50,7 +51,10 @@ defmodule Juegamuchachon.BolasBrowserFixture do
     receipt = %{room: room.id, users: users}
 
     receipt =
-      if System.fetch_env!("PGDATABASE") == "juegamuchachon_e2e_spec117_i128" and
+      if System.fetch_env!("PGDATABASE") in [
+           "juegamuchachon_e2e_spec117_i128",
+           "juegamuchachon_e2e_spec148_t08"
+         ] and
            System.get_env("E2E_BOLAS_DOMAIN_CLOCK") == "1" do
         Map.put(receipt, :financial_baseline, account_proof(hd(users)))
       else
@@ -147,7 +151,12 @@ defmodule Juegamuchachon.BolasBrowserFixture do
   end
 
   defp owned! do
-    true = System.fetch_env!("PGDATABASE") == "juegamuchachon_e2e_spec117_i128"
+    true =
+      System.fetch_env!("PGDATABASE") in [
+        "juegamuchachon_e2e_spec117_i128",
+        "juegamuchachon_e2e_spec148_t08"
+      ]
+
     true = System.get_env("E2E_BOLAS_DOMAIN_CLOCK") == "1"
   end
 end

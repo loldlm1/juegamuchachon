@@ -5,7 +5,12 @@ defmodule Juegamuchachon.BolasBrowserHarness.Clock do
   # Its controlled finish stays no later than ordinary database UTC.
   def utc_now do
     true = System.get_env("E2E_BOLAS_DOMAIN_CLOCK") == "1"
-    true = System.fetch_env!("PGDATABASE") == "juegamuchachon_e2e_spec117_i128"
+
+    true =
+      System.fetch_env!("PGDATABASE") in [
+        "juegamuchachon_e2e_spec117_i128",
+        "juegamuchachon_e2e_spec148_t08"
+      ]
 
     DateTime.add(DateTime.utc_now(:second), offset() - 180_000, :millisecond)
     |> DateTime.truncate(:second)
@@ -16,7 +21,7 @@ defmodule Juegamuchachon.BolasBrowserHarness.Clock do
 
     true =
       database == "juegamuchachon_e2e_spec117_i127" or
-        (database == "juegamuchachon_e2e_spec117_i128" and
+        (database in ["juegamuchachon_e2e_spec117_i128", "juegamuchachon_e2e_spec148_t08"] and
            System.get_env("E2E_BOLAS_DOMAIN_CLOCK") == "1")
 
     System.monotonic_time(:millisecond) + offset()
