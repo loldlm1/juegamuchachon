@@ -4,25 +4,15 @@ defmodule JuegamuchachonWeb.UserLive.Login do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <div class="mx-auto max-w-md space-y-5">
-        <div class="text-center">
-          <.header>
-            <p>Iniciar sesión</p>
-            <:subtitle>
-              <%= if @current_scope do %>
-                Confirma tu acceso para realizar acciones sensibles.
-              <% else %>
-                ¿No tienes cuenta? <.link
-                  navigate={~p"/users/register"}
-                  class="font-semibold text-brand hover:underline"
-                  phx-no-format
-                >Crear cuenta</.link> para comenzar.
-              <% end %>
-            </:subtitle>
-          </.header>
-        </div>
-
+    <Layouts.player flash={@flash} current_scope={@current_scope}>
+      <PlayerPresentation.account
+        title="Iniciar sesión"
+        intro={
+          if @current_scope,
+            do: "Confirma tu acceso para realizar acciones sensibles.",
+            else: "Entra con tu usuario o correo y contraseña."
+        }
+      >
         <.form
           :let={f}
           for={@form}
@@ -30,9 +20,9 @@ defmodule JuegamuchachonWeb.UserLive.Login do
           action={~p"/users/log-in"}
           phx-submit="submit_password"
           phx-trigger-action={@trigger_submit}
-          class="space-y-5"
+          class="account-form"
         >
-          <.input
+          <PlayerPresentation.input
             readonly={!!@current_scope}
             field={f[:identifier]}
             type="text"
@@ -41,7 +31,7 @@ defmodule JuegamuchachonWeb.UserLive.Login do
             spellcheck="false"
             required
           />
-          <.input
+          <PlayerPresentation.input
             field={@form[:password]}
             type="password"
             label="Contraseña"
@@ -53,9 +43,10 @@ defmodule JuegamuchachonWeb.UserLive.Login do
             Iniciar sesión
           </.button>
         </.form>
+        <.link :if={!@current_scope} navigate={~p"/users/register"} class="text-link">Crear cuenta</.link>
         <.link href={~p"/users/forgot-password"} class="inline-flex min-h-11 items-center">Olvidé mi contraseña</.link>
-      </div>
-    </Layouts.app>
+      </PlayerPresentation.account>
+    </Layouts.player>
     """
   end
 

@@ -33,8 +33,8 @@ defmodule Juegamuchachon.MixProject do
   end
 
   # Specifies which paths to compile per environment.
-  defp elixirc_paths(:test), do: ["lib", "test/support"]
-  defp elixirc_paths(_), do: ["lib"]
+  defp elixirc_paths(:test), do: ["lib", "vendor/juegamuchachon_design/lib", "test/support"]
+  defp elixirc_paths(_), do: ["lib", "vendor/juegamuchachon_design/lib"]
 
   # Specifies your project dependencies.
   #
@@ -90,11 +90,13 @@ defmodule Juegamuchachon.MixProject do
       "assets.build": [
         "compile",
         "tailwind juegamuchachon",
+        "tailwind player_design",
         "esbuild juegamuchachon",
         "esbuild snake_practice"
       ],
       "assets.deploy": [
         "tailwind juegamuchachon --minify",
+        "tailwind player_design --minify",
         "esbuild juegamuchachon --minify",
         "esbuild snake_practice --minify",
         "phx.digest"

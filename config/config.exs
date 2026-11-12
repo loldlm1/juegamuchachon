@@ -78,6 +78,11 @@ config :esbuild,
 config :tailwind,
   version: "4.3.3",
   path: Path.expand("../node_modules/.bin/tailwindcss", __DIR__),
+  player_design: [
+    args: ~w(--input=assets/css/player.css --output=priv/static/assets/css/player.css),
+    cd: Path.expand("..", __DIR__),
+    env: %{"NODE_PATH" => [Path.expand("../deps", __DIR__), Mix.Project.build_path()]}
+  ],
   juegamuchachon: [
     args: ~w(
       --input=assets/css/app.css

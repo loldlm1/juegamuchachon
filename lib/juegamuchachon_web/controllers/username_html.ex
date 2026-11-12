@@ -3,15 +3,21 @@ defmodule JuegamuchachonWeb.UsernameHTML do
 
   def edit(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <section class="mx-auto max-w-sm space-y-5">
-        <h1 class="text-3xl font-bold">Elige tu nombre de usuario</h1>
+    <Layouts.player flash={@flash} current_scope={@current_scope}>
+      <PlayerPresentation.account title="Elige tu nombre de usuario">
         <p>
           Será tu nombre público en partidas y rankings. Elígelo antes de competir; no se podrá cambiar.
         </p>
         <p>Usa entre 3 y 20 letras de la A a la Z, números o guiones bajos.</p>
-        <.form :let={f} for={@form} id="username_form" action={~p"/users/username"} method="post">
-          <.input
+        <.form
+          :let={f}
+          for={@form}
+          id="username_form"
+          action={~p"/users/username"}
+          method="post"
+          class="account-form"
+        >
+          <PlayerPresentation.input
             field={f[:username]}
             type="text"
             label="Nombre de usuario"
@@ -23,8 +29,8 @@ defmodule JuegamuchachonWeb.UsernameHTML do
           />
           <.button>Guardar nombre de usuario</.button>
         </.form>
-      </section>
-    </Layouts.app>
+      </PlayerPresentation.account>
+    </Layouts.player>
     """
   end
 end
