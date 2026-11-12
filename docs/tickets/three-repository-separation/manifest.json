@@ -1,0 +1,689 @@
+{
+  "repository": "loldlm1/juegamuchachon",
+  "parent_issue": 148,
+  "phase": "Implementation selected; follow docs/work/spec-148.md for current frontier",
+  "publication_authorized": true,
+  "execution_selected": true,
+  "source_specification": "../../specs/three-repository-platform-design-games.md",
+  "source_sha256": "b6e2e125fbbd72c017b6f096a76423e813e3b6a27220763136fcfdadd1ced80f",
+  "source_user_story_count": 100,
+  "parent_snapshot": {
+    "title": "Separate Phoenix, web design and Pixi games into three private versioned repositories",
+    "state": "OPEN",
+    "labels": [
+      "ready-for-agent"
+    ],
+    "body_sha256": "b6e2e125fbbd72c017b6f096a76423e813e3b6a27220763136fcfdadd1ced80f",
+    "comments": [],
+    "assignees": [],
+    "native_subissue_numbers": []
+  },
+  "initial_frontier": [
+    "T01",
+    "T04"
+  ],
+  "direct_blocking_edge_count": 15,
+  "approval": {
+    "source": "Owner reply approving the breakdown with amendments to tickets5 and7",
+    "quoted_approval": "The rest is great",
+    "quoted_resource_choice": "We will clone ALL resources",
+    "same_amendment_for_bolas": "Exact the same as (5)",
+    "ticket_count": 12,
+    "direct_edge_count": 15
+  },
+  "published_issue_numbers": [
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160
+  ],
+  "tickets": [
+    {
+      "key": "T01",
+      "title": "Establish private design source, discovery and account previews",
+      "source_file": "01-design-source-discovery-accounts.md",
+      "blocked_by": [],
+      "implementation_ownership": [
+        "juegamuchachon-design"
+      ],
+      "source_user_stories": [
+        4,
+        6,
+        7,
+        8,
+        16,
+        17,
+        18,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        77
+      ],
+      "planned_label": "ready-for-agent",
+      "acceptance_criterion_count": 8,
+      "source_sha256": "58338722d32c0b942a3b8bee8bbc1eef706f67698d3dfbb5b6f5dfad661d5093",
+      "approved_source_sha256": "58338722d32c0b942a3b8bee8bbc1eef706f67698d3dfbb5b6f5dfad661d5093",
+      "published_body_file": "published-bodies/01-design-source-discovery-accounts.md",
+      "approved_published_body_sha256": "58338722d32c0b942a3b8bee8bbc1eef706f67698d3dfbb5b6f5dfad661d5093",
+      "creation_attempted": true,
+      "published_blocker_numbers": [],
+      "creation_exit_code": 0,
+      "issue_number": 149,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/149",
+      "issue_database_id": 6340378378,
+      "published_body_sha256": "58338722d32c0b942a3b8bee8bbc1eef706f67698d3dfbb5b6f5dfad661d5093",
+      "native_parent_verified": true,
+      "verified_blocker_numbers": [],
+      "verified_blocking_numbers": [
+        150,
+        151,
+        157
+      ],
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_assignees": []
+    },
+    {
+      "key": "T02",
+      "title": "Add transferable room and lobby design previews",
+      "source_file": "02-design-rooms-lobby.md",
+      "blocked_by": [
+        "T01"
+      ],
+      "implementation_ownership": [
+        "juegamuchachon-design"
+      ],
+      "source_user_stories": [
+        19
+      ],
+      "planned_label": "ready-for-agent",
+      "acceptance_criterion_count": 7,
+      "source_sha256": "2807cf39679bbde8a953626b8490cbf95c870d8562881e4d058752c9324d58a7",
+      "approved_source_sha256": "2807cf39679bbde8a953626b8490cbf95c870d8562881e4d058752c9324d58a7",
+      "published_body_file": "published-bodies/02-design-rooms-lobby.md",
+      "approved_published_body_sha256": "92389d37f7ff455667aacfbfae4122989f12bf17864383718c81e51ca1679441",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        149
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 150,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/150",
+      "issue_database_id": 6340378954,
+      "published_body_sha256": "92389d37f7ff455667aacfbfae4122989f12bf17864383718c81e51ca1679441",
+      "native_parent_verified": true,
+      "verified_blocker_numbers": [
+        149
+      ],
+      "verified_blocking_numbers": [
+        158
+      ],
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_assignees": []
+    },
+    {
+      "key": "T03",
+      "title": "Add transferable chapitas, results and ranking design previews",
+      "source_file": "03-design-utilities.md",
+      "blocked_by": [
+        "T01"
+      ],
+      "implementation_ownership": [
+        "juegamuchachon-design"
+      ],
+      "source_user_stories": [
+        20
+      ],
+      "planned_label": "ready-for-agent",
+      "acceptance_criterion_count": 8,
+      "source_sha256": "4d2a0062b60d7d2c17667845423a8f817097a82490207e20ac0e65a242d9fcff",
+      "approved_source_sha256": "4d2a0062b60d7d2c17667845423a8f817097a82490207e20ac0e65a242d9fcff",
+      "published_body_file": "published-bodies/03-design-utilities.md",
+      "approved_published_body_sha256": "bae4f4770eda18fbe2fd182c5062bf3b6184779304f383aabb055ce30456c23f",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        149
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 151,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/151",
+      "issue_database_id": 6340379639,
+      "published_body_sha256": "bae4f4770eda18fbe2fd182c5062bf3b6184779304f383aabb055ce30456c23f",
+      "native_parent_verified": true,
+      "verified_blocker_numbers": [
+        149
+      ],
+      "verified_blocking_numbers": [
+        159
+      ],
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_assignees": []
+    },
+    {
+      "key": "T04",
+      "title": "Establish the private games source and guarded Pixi tooling",
+      "source_file": "04-private-games-source-tooling.md",
+      "blocked_by": [],
+      "implementation_ownership": [
+        "juegamuchachon-games"
+      ],
+      "source_user_stories": [
+        5,
+        37,
+        38,
+        39,
+        42,
+        43,
+        47,
+        49,
+        78,
+        90,
+        91,
+        92
+      ],
+      "planned_label": "ready-for-agent",
+      "acceptance_criterion_count": 8,
+      "source_sha256": "545ec2b53e3e9f777885f7c72ca7f7e0c9c3a2bd12338d282dd8dcc24d6467d7",
+      "approved_source_sha256": "545ec2b53e3e9f777885f7c72ca7f7e0c9c3a2bd12338d282dd8dcc24d6467d7",
+      "published_body_file": "published-bodies/04-private-games-source-tooling.md",
+      "approved_published_body_sha256": "545ec2b53e3e9f777885f7c72ca7f7e0c9c3a2bd12338d282dd8dcc24d6467d7",
+      "creation_attempted": true,
+      "published_blocker_numbers": [],
+      "creation_exit_code": 0,
+      "issue_number": 152,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/152",
+      "issue_database_id": 6340380322,
+      "published_body_sha256": "545ec2b53e3e9f777885f7c72ca7f7e0c9c3a2bd12338d282dd8dcc24d6467d7",
+      "native_parent_verified": true,
+      "verified_blocker_numbers": [],
+      "verified_blocking_numbers": [
+        153,
+        155
+      ],
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_assignees": []
+    },
+    {
+      "key": "T05",
+      "title": "Play Rebulú practice from the private upstream-based source",
+      "source_file": "05-rebulu-practice.md",
+      "blocked_by": [
+        "T04"
+      ],
+      "implementation_ownership": [
+        "juegamuchachon-games"
+      ],
+      "source_user_stories": [
+        40,
+        44,
+        45,
+        46,
+        61
+      ],
+      "planned_label": "ready-for-agent",
+      "acceptance_criterion_count": 8,
+      "source_sha256": "eef6d78644215cdcac5148557ee7c155b6334c73100ba0e5ebe4e97ae39915b3",
+      "approved_source_sha256": "eef6d78644215cdcac5148557ee7c155b6334c73100ba0e5ebe4e97ae39915b3",
+      "published_body_file": "published-bodies/05-rebulu-practice.md",
+      "approved_published_body_sha256": "53390cddebf4036734e372586986c20f86fbd06a96b04169253c50ba070db8bb",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        152
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 153,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/153",
+      "issue_database_id": 6340380902,
+      "published_body_sha256": "53390cddebf4036734e372586986c20f86fbd06a96b04169253c50ba070db8bb",
+      "native_parent_verified": true,
+      "verified_blocker_numbers": [
+        152
+      ],
+      "verified_blocking_numbers": [
+        154
+      ],
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_assignees": []
+    },
+    {
+      "key": "T06",
+      "title": "Integrate the upstream-based authoritative Rebulú client",
+      "source_file": "06-rebulu-authoritative-integration.md",
+      "blocked_by": [
+        "T05"
+      ],
+      "implementation_ownership": [
+        "juegamuchachon-games",
+        "juegamuchachon"
+      ],
+      "source_user_stories": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        64,
+        67,
+        68,
+        95
+      ],
+      "planned_label": "ready-for-agent",
+      "acceptance_criterion_count": 8,
+      "source_sha256": "a0bf2475d9cf57e8cf5a7a2aaa124cbcac96547a80949cc30f030f07b087ce95",
+      "approved_source_sha256": "a0bf2475d9cf57e8cf5a7a2aaa124cbcac96547a80949cc30f030f07b087ce95",
+      "published_body_file": "published-bodies/06-rebulu-authoritative-integration.md",
+      "approved_published_body_sha256": "b417f032e34d6b8105bf842cd78c430ef1e5df845a414755b2bd25d76df10470",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        153
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 154,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/154",
+      "issue_database_id": 6340381447,
+      "published_body_sha256": "b417f032e34d6b8105bf842cd78c430ef1e5df845a414755b2bd25d76df10470",
+      "native_parent_verified": true,
+      "verified_blocker_numbers": [
+        153
+      ],
+      "verified_blocking_numbers": [
+        160
+      ],
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_assignees": []
+    },
+    {
+      "key": "T07",
+      "title": "Play ¡Qué Bolas! practice from the private upstream-based source",
+      "source_file": "07-bolas-practice.md",
+      "blocked_by": [
+        "T04"
+      ],
+      "implementation_ownership": [
+        "juegamuchachon-games"
+      ],
+      "source_user_stories": [
+        41,
+        48,
+        62,
+        63,
+        94
+      ],
+      "planned_label": "ready-for-agent",
+      "acceptance_criterion_count": 8,
+      "source_sha256": "f95f5cb9fc31a276a6c9551d060e0072f62ed80c39c85502ca5a1ff5f6def800",
+      "approved_source_sha256": "f95f5cb9fc31a276a6c9551d060e0072f62ed80c39c85502ca5a1ff5f6def800",
+      "published_body_file": "published-bodies/07-bolas-practice.md",
+      "approved_published_body_sha256": "bb9b2cbebc85764eff4f6dbeb2d88ab201764a8d3d1ca0f7c52c2df1764266bd",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        152
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 155,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/155",
+      "issue_database_id": 6340382082,
+      "published_body_sha256": "bb9b2cbebc85764eff4f6dbeb2d88ab201764a8d3d1ca0f7c52c2df1764266bd",
+      "native_parent_verified": true,
+      "verified_blocker_numbers": [
+        152
+      ],
+      "verified_blocking_numbers": [
+        156
+      ],
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_assignees": []
+    },
+    {
+      "key": "T08",
+      "title": "Integrate the upstream-based authoritative ¡Qué Bolas! client",
+      "source_file": "08-bolas-authoritative-integration.md",
+      "blocked_by": [
+        "T07"
+      ],
+      "implementation_ownership": [
+        "juegamuchachon-games",
+        "juegamuchachon"
+      ],
+      "source_user_stories": [
+        10,
+        65,
+        72
+      ],
+      "planned_label": "ready-for-agent",
+      "acceptance_criterion_count": 8,
+      "source_sha256": "88ca746ba7135ad65926c408eea3b1f107ec43df6906f20595d0990ed0c9d20b",
+      "approved_source_sha256": "88ca746ba7135ad65926c408eea3b1f107ec43df6906f20595d0990ed0c9d20b",
+      "published_body_file": "published-bodies/08-bolas-authoritative-integration.md",
+      "approved_published_body_sha256": "9d904a4118250bf2cd9984191561dbc0c5dc73f275a685c03faa282685594c51",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        155
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 156,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/156",
+      "issue_database_id": 6340382751,
+      "published_body_sha256": "9d904a4118250bf2cd9984191561dbc0c5dc73f275a685c03faa282685594c51",
+      "native_parent_verified": true,
+      "verified_blocker_numbers": [
+        155
+      ],
+      "verified_blocking_numbers": [
+        160
+      ],
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_assignees": []
+    },
+    {
+      "key": "T09",
+      "title": "Integrate the web shell, discovery and accounts in Phoenix",
+      "source_file": "09-integrate-discovery-accounts.md",
+      "blocked_by": [
+        "T01"
+      ],
+      "implementation_ownership": [
+        "juegamuchachon-design",
+        "juegamuchachon"
+      ],
+      "source_user_stories": [
+        9,
+        11,
+        76,
+        79,
+        80,
+        81,
+        82,
+        83
+      ],
+      "planned_label": "ready-for-agent",
+      "acceptance_criterion_count": 8,
+      "source_sha256": "8821faaf1a93405ebc28b0577cee7e1b6caef99a02aeccf038bf699f8ecb8488",
+      "approved_source_sha256": "8821faaf1a93405ebc28b0577cee7e1b6caef99a02aeccf038bf699f8ecb8488",
+      "published_body_file": "published-bodies/09-integrate-discovery-accounts.md",
+      "approved_published_body_sha256": "65487283ecd0030425fe4946b94ee9cf148d16a877f36bfe40efacbf053ea9dc",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        149
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 157,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/157",
+      "issue_database_id": 6340383434,
+      "published_body_sha256": "65487283ecd0030425fe4946b94ee9cf148d16a877f36bfe40efacbf053ea9dc",
+      "native_parent_verified": true,
+      "verified_blocker_numbers": [
+        149
+      ],
+      "verified_blocking_numbers": [
+        158,
+        159
+      ],
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_assignees": []
+    },
+    {
+      "key": "T10",
+      "title": "Integrate room selection and lobby in Phoenix",
+      "source_file": "10-integrate-rooms-lobby.md",
+      "blocked_by": [
+        "T02",
+        "T09"
+      ],
+      "implementation_ownership": [
+        "juegamuchachon-design",
+        "juegamuchachon"
+      ],
+      "source_user_stories": [
+        12
+      ],
+      "planned_label": "ready-for-agent",
+      "acceptance_criterion_count": 8,
+      "source_sha256": "b1bb893dc8054ae7a148dd423f00b9f55a5d75e602987e47b3966243bdb1f667",
+      "approved_source_sha256": "b1bb893dc8054ae7a148dd423f00b9f55a5d75e602987e47b3966243bdb1f667",
+      "published_body_file": "published-bodies/10-integrate-rooms-lobby.md",
+      "approved_published_body_sha256": "20fe7db8fc20b8872b913da990028c653d919ccb1f0f9fe5a012be828bd14cf3",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        150,
+        157
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 158,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/158",
+      "issue_database_id": 6340384102,
+      "published_body_sha256": "20fe7db8fc20b8872b913da990028c653d919ccb1f0f9fe5a012be828bd14cf3",
+      "native_parent_verified": true,
+      "verified_blocker_numbers": [
+        150,
+        157
+      ],
+      "verified_blocking_numbers": [
+        160
+      ],
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_assignees": []
+    },
+    {
+      "key": "T11",
+      "title": "Integrate chapitas, results and rankings in Phoenix",
+      "source_file": "11-integrate-utilities.md",
+      "blocked_by": [
+        "T03",
+        "T09"
+      ],
+      "implementation_ownership": [
+        "juegamuchachon-design",
+        "juegamuchachon"
+      ],
+      "source_user_stories": [
+        13,
+        66,
+        69
+      ],
+      "planned_label": "ready-for-agent",
+      "acceptance_criterion_count": 8,
+      "source_sha256": "b7cb4c8e4d3dce7bc906870dc067087a01227c07ca3f1d88aa3c88aa1834ef13",
+      "approved_source_sha256": "b7cb4c8e4d3dce7bc906870dc067087a01227c07ca3f1d88aa3c88aa1834ef13",
+      "published_body_file": "published-bodies/11-integrate-utilities.md",
+      "approved_published_body_sha256": "82a9ad81a2a24ebe68e2e497519a6a8f40ff3663f567d00caaf5dea389cb7877",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        151,
+        157
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 159,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/159",
+      "issue_database_id": 6340384825,
+      "published_body_sha256": "82a9ad81a2a24ebe68e2e497519a6a8f40ff3663f567d00caaf5dea389cb7877",
+      "native_parent_verified": true,
+      "verified_blocker_numbers": [
+        151,
+        157
+      ],
+      "verified_blocking_numbers": [
+        160
+      ],
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_assignees": []
+    },
+    {
+      "key": "T12",
+      "title": "Complete source cleanup and the combined versioned handoff",
+      "source_file": "12-contract-cleanup-combined-handoff.md",
+      "blocked_by": [
+        "T06",
+        "T08",
+        "T10",
+        "T11"
+      ],
+      "implementation_ownership": [
+        "juegamuchachon",
+        "juegamuchachon-design",
+        "juegamuchachon-games"
+      ],
+      "source_user_stories": [
+        1,
+        2,
+        3,
+        14,
+        15,
+        50,
+        51,
+        70,
+        71,
+        73,
+        74,
+        75,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        93,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "planned_label": "ready-for-agent",
+      "acceptance_criterion_count": 10,
+      "source_sha256": "4ebecbeae1de7b18d9cd7df78a568559707552eba04d0cdf9388c32ce8ebd08e",
+      "approved_source_sha256": "4ebecbeae1de7b18d9cd7df78a568559707552eba04d0cdf9388c32ce8ebd08e",
+      "published_body_file": "published-bodies/12-contract-cleanup-combined-handoff.md",
+      "approved_published_body_sha256": "69614758db2b71f229d855095080fdd5230f13ecebd75eb4ea9ac88b016891cc",
+      "creation_attempted": true,
+      "published_blocker_numbers": [
+        154,
+        156,
+        158,
+        159
+      ],
+      "creation_exit_code": 0,
+      "issue_number": 160,
+      "issue_url": "https://github.com/loldlm1/juegamuchachon/issues/160",
+      "issue_database_id": 6340385550,
+      "published_body_sha256": "69614758db2b71f229d855095080fdd5230f13ecebd75eb4ea9ac88b016891cc",
+      "native_parent_verified": true,
+      "verified_blocker_numbers": [
+        154,
+        156,
+        158,
+        159
+      ],
+      "verified_blocking_numbers": [],
+      "published_state": "OPEN",
+      "published_labels": [
+        "ready-for-agent"
+      ],
+      "published_assignees": []
+    }
+  ],
+  "draft_validation": {
+    "status": "passed after owner resource amendment",
+    "ticket_body_count": 12,
+    "acceptance_criterion_count": 97,
+    "exact_once_story_count": 100,
+    "acyclic_nonredundant_edge_count": 15,
+    "valid_local_link_count": 14,
+    "parent_unchanged": true,
+    "published_children": 0,
+    "application_tests_run": false,
+    "independent_scope_story_graph_review": "pass after owner resource amendment",
+    "independent_game_authority_review": "pass after owner resource amendment",
+    "owner_amendment_applied_consistently": true
+  },
+  "owner_amendment": {
+    "stage": "To Tickets after specification publication",
+    "affected_tickets": [
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T12"
+    ],
+    "original_specification_body_preserved": true,
+    "decision": "Clone and retain all bundled upstream source/resources and use original artwork, textures, animations, fonts, audio and pipeline inputs as the initial private local development/integration baseline. Redesign later.",
+    "supersedes": "Earlier per-asset clearance/replacement prerequisite for that initial private local milestone.",
+    "preserves": [
+      "source notices and resource provenance",
+      "actual terms and honest open questions",
+      "server authority and current mechanics",
+      "saved history and financial semantics",
+      "separate deployment authorization and existing gate",
+      "no implementation in this publication stage"
+    ]
+  },
+  "publication_verification": "publication-verification.json",
+  "initial_frontier_issue_numbers": [
+    149,
+    152
+  ],
+  "independent_live_audit": {
+    "status": "pass",
+    "checked_at_utc": "2026-11-12T01:14:02Z",
+    "findings": [],
+    "scope": "all12 bodies/titles/status/labels/assignees; native parents and child set;15 forward/reverse edges; unchanged parent and source hashes"
+  }
+}

@@ -34,6 +34,8 @@ The handwritten Culebreo Canvas presentation is retired; Culebreo remains unplay
 
 ### Execution records
 
+Three-repository separation execution: `docs/work/spec-148.md`, including the approved full-resource amendment and replacement of compulsory project-role routing. Follow that selected scope when it supersedes older ownership/role instructions.
+
 Keep one committed execution record per specification in `docs/work/spec-<number>.md`, with ticket evidence linked from that record. Reconcile its scope, original review baseline, Git/PR state and validation before resuming work. Pixi puzzle-game execution: `docs/work/spec-117.md`. Project art-director execution: `docs/work/spec-111.md`. Backend alignment execution: `docs/work/spec-97.md`. Design 0.2.0 execution: `docs/work/spec-83.md`. Prior visual identity execution: `docs/work/spec-64.md`. Prior snake primitive execution: `docs/work/spec-46.md`. Prior QA improvement execution: `docs/work/spec-27.md`.
 
 ### Local verification
