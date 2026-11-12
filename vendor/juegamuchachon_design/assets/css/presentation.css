@@ -51,6 +51,9 @@ a, button, input, select { -webkit-tap-highlight-color: transparent; }
 .account-form + .account-form { border-top: 1px solid var(--color-border); padding-top: 1.5rem; }
 .field { display: grid; gap: .5rem; min-width: 0; }
 .field label { font-size: .875rem; font-weight: 700; }
+.field-checkbox > label, .field-checkbox > .checkbox { grid-area: 1 / 1; }
+.field-checkbox > label { display: flex; align-items: center; min-height: 44px; padding-left: 36px; }
+.field-checkbox > .checkbox { align-self: start; margin-top: 10px; }
 .input, .select { min-height: 48px; min-width: 0; width: 100%; font-size: 1rem; background: var(--color-canvas); border-color: var(--color-border); }
 .input[aria-invalid=true] { border-color: var(--color-danger); }
 .help { color: var(--color-muted); font-size: .875rem; }
