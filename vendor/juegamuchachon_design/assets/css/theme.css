@@ -1,0 +1,22 @@
+@plugin "daisyui/theme" {
+  name: "juegamuchachon";
+  default: true;
+  color-scheme: dark;
+  --color-base-100: var(--color-canvas);
+  --color-base-200: var(--color-surface);
+  --color-base-300: var(--color-raised);
+  --color-base-content: var(--color-text);
+  --color-primary: var(--color-action);
+  --color-primary-content: var(--color-action-ink);
+  --color-secondary: var(--color-cyan);
+  --color-secondary-content: var(--color-action-ink);
+  --color-neutral: var(--color-raised);
+  --color-neutral-content: var(--color-text);
+  --color-info: var(--color-cyan);
+  --color-info-content: var(--color-action-ink);
+  --color-error: var(--color-danger);
+  --color-error-content: var(--color-action-ink);
+  --radius-field: .625rem;
+  --radius-box: 1.25rem;
+  --border: 1px;
+}

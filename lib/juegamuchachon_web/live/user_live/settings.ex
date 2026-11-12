@@ -8,21 +8,17 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <div class="mx-auto max-w-md space-y-6">
-        <div class="text-center">
-          <.header>
-            Configuración de cuenta
-            <:subtitle>Gestiona tu correo y contraseña</:subtitle>
-          </.header>
-        </div>
-
+    <Layouts.player flash={@flash} current_scope={@current_scope}>
+      <PlayerPresentation.account
+        title="Configuración de cuenta"
+        intro="Gestiona tu correo y contraseña"
+      >
         <.form
           :if={@email_change_token}
           for={%{}}
           id="email_change_confirmation"
           phx-submit="confirm_email"
-          class="space-y-4 rounded-lg border border-base-300 p-4 sm:p-6"
+          class="account-form"
         >
           <p>Confirma el cambio a la nueva dirección. Abrir este enlace no cambia tu correo.</p>
           <input type="hidden" name="user[token]" value={@email_change_token} />
@@ -35,10 +31,10 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
           phx-submit="update_email"
           phx-change="validate_email"
           aria-labelledby="email-heading"
-          class="space-y-4 rounded-lg border border-base-300 p-4 sm:p-6"
+          class="account-form"
         >
           <h2 id="email-heading" class="text-lg font-semibold">Correo electrónico</h2>
-          <.input
+          <PlayerPresentation.input
             field={@email_form[:email]}
             type="email"
             label="Correo electrónico"
@@ -58,7 +54,7 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
           phx-submit="update_password"
           phx-trigger-action={@trigger_submit}
           aria-labelledby="password-heading"
-          class="space-y-4 rounded-lg border border-base-300 p-4 sm:p-6"
+          class="account-form"
         >
           <h2 id="password-heading" class="text-lg font-semibold">Contraseña</h2>
           <input
@@ -68,7 +64,7 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
             spellcheck="false"
             value={@current_email}
           />
-          <.input
+          <PlayerPresentation.input
             field={@password_form[:password]}
             type="password"
             label="Nueva contraseña"
@@ -76,7 +72,7 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
             spellcheck="false"
             required
           />
-          <.input
+          <PlayerPresentation.input
             field={@password_form[:password_confirmation]}
             type="password"
             label="Confirmar nueva contraseña"
@@ -87,8 +83,8 @@ defmodule JuegamuchachonWeb.UserLive.Settings do
             Guardar contraseña
           </.button>
         </.form>
-      </div>
-    </Layouts.app>
+      </PlayerPresentation.account>
+    </Layouts.player>
     """
   end
 

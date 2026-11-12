@@ -1,11 +1,24 @@
 <!DOCTYPE html>
-<html lang="es-VE" data-theme="light">
+<html
+  lang="es-VE"
+  data-theme={
+    if Layouts.player_design_path?(@conn.request_path), do: "juegamuchachon", else: "light"
+  }
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content={get_csrf_token()} />
     <.live_title default="Juegamuchachon" suffix=" · Juegos" phx-no-format>{assigns[:page_title]}</.live_title>
-    <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
+    <link
+      phx-track-static
+      rel="stylesheet"
+      href={
+        if Layouts.player_design_path?(@conn.request_path),
+          do: ~p"/assets/css/player.css",
+          else: ~p"/assets/css/app.css"
+      }
+    />
     <script defer phx-track-static type="text/javascript" src={~p"/assets/js/app.js"}>
     </script>
   </head>
