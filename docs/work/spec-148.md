@@ -6,12 +6,12 @@
 | Approved decisions | [Specification](../specs/three-repository-platform-design-games.md), [approved ticket graph and resource amendment](../tickets/three-repository-separation/README.md), [publication evidence](../tickets/three-repository-separation/publication-verification.json). Owner confirmed lightweight test boundaries and approved all twelve slices/fifteen edges. Full bundled resources form the initial private local baseline; redesign later. Preserve notices/terms/questions without an added local per-asset clearance/replacement prerequisite. |
 | Authorization | Owner explicitly selected `mattpocock-skills:implement-spec` after ticket publication. Installed hybrid execution authorizes scoped commits, local merges, task branch pushes, issue progress and one principal draft PR. The selected feature includes creation/bootstrap of `loldlm1/juegamuchachon-design` and `loldlm1/juegamuchachon-games`; routine source-repository branches/pushes are part of those tickets. Final target-branch merges, releases/tags and any deployment are not authorized. No paid generation or external maintainer outreach. |
 | Review baseline | Original platform `main` and `origin/main` at immutable `73935f299c68518887ecb8fcfe2179e5761c1948`, captured before implementation. Retain this baseline. New source repositories record their initial import commits separately. |
-| Working pointers | Principal platform integration branch `spec/148-three-repository-separation`. Separate source repositories use the same integration branch name and ticket-specific isolated worktrees/branches; source main gets only initial bootstrap/import baseline, no adapted final merge. Principal draft PR pending first verified ticket integration. Coordinator owns this record and shared tracker/PR updates. |
-| Phase | Implementation startup under the installed hybrid execute contract. Initial frontier T01/#149 and T04/#152. |
-| Integration and validation evidence | Planning/source publication independently verified: twelve bodies, 97 criteria, 100 mapped original stories and fifteen native edges. No implementation acceptance yet. Runtime inspection: OTP28.5.0.8, Elixir1.20.5, installed Node24.16.0 selected through asdf shims, npm11.13.0. Existing platform dependencies/private development configuration available; no values exposed. |
+| Working pointers | Principal platform integration branch `spec/148-three-repository-separation`. T01 platform worktree `/home/admin/.codex/worktrees/spec148-t01-platform`, source worktree `/home/admin/.codex/worktrees/spec148-t01-design`; T04 equivalents `spec148-t04-platform` and `spec148-t04-games`. Source repositories use the same integration branch name and task branches. Design provenance-only main baseline `3ac50611438232913bfae7c1844dcff2f892397e`; games unmodified upstream/import main baseline `83b46762a5572430a94c01091353d0fa3d9909a4`. Principal draft PR pending first verified ticket integration. Shared startup progress [comment](https://github.com/loldlm1/juegamuchachon/issues/148#issuecomment-6811577740). Coordinator owns shared records and tracker/PR updates. |
+| Phase | T01/#149 and T04/#152 executing in fresh isolated workers under the hybrid execute contract. |
+| Integration and validation evidence | Planning/source publication independently verified: twelve bodies, 97 criteria, 100 mapped original stories and fifteen native edges. [Initial functional baseline](spec148/baseline.md): existing actual two-account authoritative Rebulú/Bolas persisted journeys2/2 PASS, explicit line selection30excluded; no application changes or new coverage claim. No ticket implementation acceptance yet. Runtime: OTP28.5.0.8, Elixir1.20.5, selected Node24.16.0/npm11.13.0. Both new repos verified private/isFork=false with default main; Actions disabled before initial pushes. |
 | Blockers | None at startup. Required native/build/functional evidence remains to be produced per ticket. Local review never establishes deployment, native capacity or device acceptance. |
 | Amendment | Owner-approved full-resource initial private baseline is explicitly recorded in T04–T08/T12 and the ticket manifest. It supersedes the earlier local permission/replacement gate; original parent body remains preserved. Current implementation selection supersedes planning-only statements about unstarted execution. |
-| Next action | Commit approved planning and this startup record, then launch fresh isolated T01 and T04 implementation workers from that integration tip. |
+| Next action | Review T01/T04 source and receipt evidence when returned; integrate each verified ticket through a fresh merger and unlock only its actual dependants. |
 
 ## Execution conventions
 
@@ -28,10 +28,10 @@
 
 | Ticket | Dependencies | Current state |
 | --- | --- | --- |
-| T01/#149 — Design foundation | None | Ready; source-only design. |
+| T01/#149 — Design foundation | None | Running; private repo created with Actions disabled before first push, native preview implementation in isolated source task branch. |
 | T02/#150 — Room/lobby design | T01 | Pending. |
 | T03/#151 — Utility design | T01 | Pending. |
-| T04/#152 — Games source/tooling | None | Ready; source-only games. |
+| T04/#152 — Games source/tooling | None | Running; independent private clone created with Actions disabled before initial push; all265 upstream files/120 raw resources retained at the pinned33-ancestor source baseline. Local source/tooling checks pending. |
 | T05/#153 — Rebulú practice | T04 | Pending. |
 | T06/#154 — Rebulú competition integration | T05 | Pending. |
 | T07/#155 — Bolas practice | T04 | Pending. |
