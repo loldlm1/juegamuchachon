@@ -87,7 +87,7 @@ test('six actual participants: score movement, quiet standings, controlled displ
       })
       expect(measurements.document.width).toBeLessThanOrEqual(measurements.viewport.width)
       expect(measurements.canvas.x).toBeGreaterThanOrEqual(0);expect(measurements.canvas.right).toBeLessThanOrEqual(measurements.viewport.width)
-      expect(Math.abs(measurements.canvas.width/measurements.canvas.height-7/9)).toBeLessThan(.01)
+      expect(Math.abs(measurements.canvas.width/measurements.canvas.height-414/590)).toBeLessThan(.01)
       expect(measurements.contrasts.every(pair=>pair.ratio>=4.5)).toBe(true)
       expect(measurements.textSize).toBeGreaterThanOrEqual(14);expect(measurements.actionHeights.every(h=>h>=44)).toBe(true)
       expect(measurements.captionWidth).toBeGreaterThanOrEqual(measurements.tableWidth*.95)
@@ -107,7 +107,7 @@ test('six actual participants: score movement, quiet standings, controlled displ
     }
     if(!pair)throw Error('Missing legal source move on server opening')
     const box=await host.boundingBox();if(!box)throw Error('Missing native geometry')
-    for(const p of pair)await host.click({position:{x:(p.column+.5)*box.width/7,y:(p.row+.5)*box.height/9}})
+    for(const p of pair)await host.click({position:{x:(207+(p.column-3)*44)*box.width/414,y:(242+(p.row-4)*44)*box.height/590}})
     await expect(root).toHaveAttribute('data-sequence','1');await expect(page.locator('#rebulu-score')).not.toHaveText('0')
     await expect(page.locator('#rebulu-own-position')).toHaveText('Tú · Puesto 1 de 6')
     await expect(page.locator('#rebulu-own-net')).toContainText('+24,00')
@@ -115,7 +115,7 @@ test('six actual participants: score movement, quiet standings, controlled displ
     const actualProjection=structuredClone(states.at(-1).standings)
     const native=await page.evaluate(()=>{
       const app=(window as any).__rebuluApps.at(-1),gl=app.renderer.gl,debug=gl.getExtension('WEBGL_debug_renderer_info')
-      return {pieces:app.stage.getChildByLabel('rebulu-pieces',true).children.length,renderer:gl.getParameter(debug?debug.UNMASKED_RENDERER_WEBGL:gl.RENDERER),browser:navigator.userAgent}
+      return {pieces:app.stage.getChildByLabel('rebulu-board',true).children.filter((p:any)=>p.label?.startsWith('rebulu-piece-')).length,renderer:gl.getParameter(debug?debug.UNMASKED_RENDERER_WEBGL:gl.RENDERER),browser:navigator.userAgent}
     })
     expect(native.pieces).toBe(63)
     // The following bounded wire fixtures exercise only presentation. Actual

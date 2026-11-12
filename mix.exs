@@ -88,6 +88,7 @@ defmodule Juegamuchachon.MixProject do
       test: ["esbuild snake_practice", "ecto.create --quiet", "ecto.migrate --quiet", "test"],
       "assets.setup": ["cmd npm ci --ignore-scripts --no-fund", "esbuild.install --if-missing"],
       "assets.build": [
+        "cmd node scripts/verify-rebulu.mjs",
         "compile",
         "tailwind juegamuchachon",
         "tailwind player_design",
@@ -95,6 +96,7 @@ defmodule Juegamuchachon.MixProject do
         "esbuild snake_practice"
       ],
       "assets.deploy": [
+        "cmd node scripts/verify-rebulu.mjs",
         "tailwind juegamuchachon --minify",
         "tailwind player_design --minify",
         "esbuild juegamuchachon --minify",

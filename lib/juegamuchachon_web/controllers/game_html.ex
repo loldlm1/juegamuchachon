@@ -53,6 +53,7 @@ defmodule JuegamuchachonWeb.GameHTML do
     <section
       id="authoritative-game"
       class="rebulu-practice rebulu-competition"
+      data-client-version="0.2.0"
       data-rebulu-authoritative
       data-game-key="rebulu"
       data-game-adapter={@contract["adapter"]}
@@ -101,6 +102,7 @@ defmodule JuegamuchachonWeb.GameHTML do
         </p>
         <p>El servidor valida cada jugada y conserva el reloj común. Los puntos no son chapitas.</p>
         <div class="rebulu-actions">
+          <button id="rebulu-audio" type="button" disabled aria-pressed="false">Activar sonido</button>
           <.link id="view-match-result" href={~p"/partidas/#{@match_id}/resultado"}>Ver puntos, Premio y Neto</.link>
           <.link href={~p"/salas/#{@room_id}"}>Salir a mi sala</.link>
         </div>

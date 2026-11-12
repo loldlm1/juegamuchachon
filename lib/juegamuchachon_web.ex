@@ -17,7 +17,7 @@ defmodule JuegamuchachonWeb do
   those modules here.
   """
 
-  def static_paths, do: ~w(assets brand fonts images licenses favicon.ico robots.txt)
+  def static_paths, do: ~w(assets games brand fonts images licenses favicon.ico robots.txt)
 
   def router do
     quote do

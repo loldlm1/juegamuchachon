@@ -33,8 +33,7 @@
 .rebulu-hud {display:flex;gap:1rem;justify-content:center;background:var(--color-surface);padding:.5rem 1rem;border-radius:var(--radius-control);width:min(100%,22rem)}
 .rebulu-hud p {display:flex;flex-direction:column;font-size:.8rem;color:var(--color-muted)}
 .rebulu-hud strong {font-size:1.375rem;color:var(--color-text);font-variant-numeric:tabular-nums}
-.rebulu-board {width:min(100%,350px);aspect-ratio:7 / 9;flex:none;border:1px solid var(--color-border);border-radius:.5rem;overflow:hidden;touch-action:pan-y}
-.rebulu-canvas {display:block;width:100%;height:100%;touch-action:none}
+.rebulu-board {width:min(100%,350px);aspect-ratio:414 / 590;flex:none;border:1px solid var(--color-border);border-radius:.5rem;overflow:hidden;touch-action:pan-y}
 #rebulu-status {min-height:1.5em;max-width:35rem;font-size:.875rem;text-align:center}
 #rebulu-controls,#rebulu-cell,#rebulu-end {max-width:35rem;font-size:.8rem;line-height:1.5;text-align:center}
 #rebulu-cell {color:var(--color-muted)}
@@ -90,3 +89,12 @@
   .rebulu-standings {grid-column:2;grid-row:2}
   .rebulu-section-link {display:none}
 }
+
+/* The adopted upstream board includes its original shelf and cauldron. */
+.rebulu-competition .rebulu-board {aspect-ratio:414 / 590}
+.rebulu-runtime-host {width:100%;min-width:0}
+.rebulu-runtime-host .rebulu-practice {font-family:var(--font-ui);display:block;min-height:0;max-width:34rem}
+.rebulu-runtime-host .rebulu-practice h1 {font-size:2rem}
+.rebulu-runtime-host #rebulu-board {aspect-ratio:414 / 590;height:auto;border:0}
+.rebulu-runtime-host #rebulu-cell {color:#2c136c}
+.game-layout:has(.rebulu-runtime-host) {position:relative;inset:auto;height:auto;min-height:100svh;overflow:visible}

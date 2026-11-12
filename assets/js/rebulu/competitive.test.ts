@@ -301,3 +301,18 @@ test('an initial allowed logout-race probe is rechecked on the next refused sock
     root.gameCleanup!()
   }finally{(globalThis as any).window=prior}
 })
+
+test('source renderer receives an owned startup abort and denial destroys private presentation once',async()=>{
+  const prior=(globalThis as any).window;(globalThis as any).window=new EventTarget()
+  const root=new Element(),h=harness();let options:any
+  const original=h.loader
+  try{
+    await mountCompetitive(root as any,(async()=>{const modules=await original();return {...modules,createBoardView:async(host:any,callbacks:any,opts:any)=>{options=opts;return modules.createBoardView(host,callbacks)}}}) as any)
+    assert.equal(options.signal.aborted,false)
+    assert.match(options.assetBase,/\/games\/rebulu\/0\.2\.0\/assets\/$/)
+    h.channel.joined.reply('ok',state());h.channel.events.access({status:'denied'})
+    assert.equal(h.destroyed,1);assert.equal(options.signal.aborted,true)
+    for(const key of ['sequence','revision','elapsed'])assert.equal(root.dataset[key],undefined)
+    root.gameCleanup!();assert.equal(h.destroyed,1)
+  }finally{(globalThis as any).window=prior}
+})
