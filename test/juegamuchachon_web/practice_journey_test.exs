@@ -26,6 +26,9 @@ defmodule JuegamuchachonWeb.PracticeJourneyTest do
     conn = log_in_user(conn, user_fixture())
     body = get(conn, "/practica/integracion") |> html_response(200)
     assert body =~ "Práctica local del ejemplo"
+    assert body =~ ~s(class="site-header")
+    assert body =~ "/assets/css/player.css"
+    refute body =~ "/assets/css/app.css"
     assert body =~ "Iniciar práctica"
     assert body =~ "Reiniciar"
     assert body =~ "Salir de práctica"

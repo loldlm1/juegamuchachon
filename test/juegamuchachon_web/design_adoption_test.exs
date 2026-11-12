@@ -4,6 +4,20 @@ defmodule JuegamuchachonWeb.DesignAdoptionTest do
   import Juegamuchachon.AccountsFixtures
   alias Juegamuchachon.{Accounts, Repo, Catalog}
 
+  test "practice and match pages select the source player stylesheet without changing admin" do
+    for path <- [
+          "/practica/rebulu",
+          "/practica/que-bolas",
+          "/partidas/saved-id",
+          "/partidas/saved-id/resultado"
+        ] do
+      assert JuegamuchachonWeb.Layouts.player_design_path?(path)
+    end
+
+    refute JuegamuchachonWeb.Layouts.player_design_path?("/admin")
+    refute JuegamuchachonWeb.Layouts.player_design_path?("/admin/partidas/saved-id")
+  end
+
   test "public discovery uses source shell, real catalog rows and real gated actions", %{
     conn: conn
   } do

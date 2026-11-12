@@ -1,5 +1,17 @@
 import {createHash} from 'node:crypto'
 
+// Exact local release paths only; caller additionally checks origin and frame.
+export const runtimeResourceKind=(path,type)=>{
+ if(path.includes('..'))return null
+ const source=/^\/games\/(?:rebulu|que-bolas)\/0\.2\.0\//.test(path)
+ const platform=path.startsWith('/assets/')
+ if((source||platform)&&type==='script')return 'js'
+ if((source||platform)&&type==='stylesheet')return 'css'
+ if((source||/^\/(?:brand|fonts)\//.test(path))&&['image','font','media','fetch'].includes(type))return 'asset'
+ return null
+}
+const allowedMime=(kind,mime)=>kind==='js'?/^(application|text)\/(x-)?(java|ecma)script$/.test(mime):kind==='css'?mime==='text/css':kind==='asset'&&/^(image\/|audio\/|font\/|application\/(?:json|octet-stream|font-|x-font-))/.test(mime)
+
 // Test-only retention: never infer byte equivalence from URL/cache metadata.
 export const createResourceCapture=snapshotDocument=>{
  const entries=[],requestDocuments=new WeakMap()
@@ -14,7 +26,7 @@ export const createResourceCapture=snapshotDocument=>{
    entries.push(entry)
    if(identity.status===304){entry.nonByteBinding='not-modified';return}
    if(identity.status<200||identity.status>=300){entry.nonByteBinding='unsuccessful-response';return}
-   if(!(identity.kind==='js'?/^(application|text)\/(x-)?(java|ecma)script$/.test(identity.mime):identity.mime==='text/css')){
+   if(!allowedMime(identity.kind,identity.mime)){
     entry.nonByteBinding='unexpected-mime';return
    }
    try{

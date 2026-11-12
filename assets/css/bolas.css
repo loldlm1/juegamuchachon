@@ -14,7 +14,6 @@
 .bolas-practice>p,.bolas-legend{max-width:35rem;font-size:.875rem;line-height:1.5;text-align:center;padding:0 .3rem}
 #bolas-status{min-height:1.5em;font-size:.875rem}#bolas-preview,#bolas-danger{color:var(--color-muted)}#bolas-freeze:empty{display:none}
 .bolas-actions,.bolas-aim-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;max-width:35rem}
-.game-layout:has(.bolas-practice){position:relative;inset:auto;height:auto;min-height:100svh;overflow:visible;background:var(--color-canvas)}
 @media(prefers-reduced-motion:reduce){.bolas-practice *{scroll-behavior:auto}}
 .bolas-competition{min-height:0;padding:0}
 .bolas-competition .rebulu-standings{width:min(100%,35rem)}

@@ -19,6 +19,9 @@ defmodule JuegamuchachonWeb.BolasPracticeJourneyTest do
     body = html_response(response, 200)
     assert body =~ "bolas-practice"
     assert body =~ "Sin entrada, premios"
+    assert body =~ ~s(class="site-header")
+    assert body =~ "/assets/css/player.css"
+    refute body =~ "/assets/css/app.css"
     assert body =~ "/games/que-bolas/0.2.0/runtime/bolas.css"
     assert body =~ "data-client-version=\"0.2.0\""
     assert body =~ "data-game-release=\"0.1.0\""

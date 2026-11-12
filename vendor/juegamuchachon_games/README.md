@@ -1,6 +1,10 @@
-# Pinned Rebulú input
+# Independent game runtime inputs
 
-Private source owner `loldlm1/juegamuchachon-games`, exact7b9f44c462b13b84617c1a93382b3b7ef175c2e1; collection/client0.2.0, independent of saved backend game0.1.0, rebulu-authoritative-v1, rebulu-source-batches-fifo-v1 and rebulu-adaptive-v1. ADOPTION.json records every selected source/resource and installed output SHA256. These are byte-identical source exports, never a moving Git dependency or sibling-checkout import. Only the selected Potions subtree/root build inputs/notices are adopted; Bolas remains T07/T08.
+The maintained [games handoff](https://github.com/loldlm1/juegamuchachon-games/blob/1a3e72e46abcab1401ca73b995b8de69d899b2e1/HANDOFF.md) and [platform integration record](../../docs/work/spec148/issue-160.md) distinguish source collection0.3.0/documentation heads from these exact selected component inputs. `source_collection` is descriptive handoff metadata; it never advances the existing root Rebulú or nested Bolas runtime records.
+
+## Pinned Rebulú input snapshot
+
+Private source owner `loldlm1/juegamuchachon-games`, exact7b9f44c462b13b84617c1a93382b3b7ef175c2e1; collection/client0.2.0, independent of saved backend game0.1.0, rebulu-authoritative-v1, rebulu-source-batches-fifo-v1 and rebulu-adaptive-v1. ADOPTION.json records every selected source/resource and installed output SHA256. These are byte-identical source exports, never a moving Git dependency or sibling-checkout import. The root record selects the Potions subtree/root build inputs/notices; the separately adopted nested Bolas record is described below.
 
 Phoenix serves the complete installed output at `priv/static/games/rebulu/0.2.0/` (runtime entry, every sibling chunk/CSS and complete assets tree). `node scripts/verify-rebulu.mjs` verifies all installed hashes; ordinary assets.build also runs it. To reproduce independently with Node24.16.0/npm11.13.0:
 
