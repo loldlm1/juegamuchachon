@@ -41,7 +41,7 @@ for (const [width, key] of [[1280, 'rebulu'], [320, 'que-bolas']] as const) {
     }
     await page.locator('main').screenshot({ path: `docs/work/spec148/evidence/t10-conditions-${width}.png` });
     await page.getByRole('link', { name: 'Consultar saldo', exact: true }).click();
-    await expect(page.locator('link[rel=stylesheet]')).toHaveAttribute('href', /app\.css/);
+    await expect(page.locator('link[rel=stylesheet]')).toHaveAttribute('href', /player\.css/);
     await expect(page.locator('#available-balance')).toHaveText('1.000 chapitas');
     await page.goto(`/salas/${receipt.room}`);
     await page.getByRole('button', { name: 'Reservar entrada y plaza', exact: true }).click();

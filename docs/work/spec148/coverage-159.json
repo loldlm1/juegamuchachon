@@ -1,0 +1,165 @@
+{
+  "scope": "T11 affected executable Elixir lines, focused HTTP/LiveView suite",
+  "total": 635,
+  "modules": [
+    {
+      "module": "JuegamuchachonWeb.WalletLive",
+      "total": 160,
+      "covered": 151,
+      "percentage": 94.38,
+      "missed_lines": [
+        0,
+        77,
+        151,
+        426,
+        429,
+        430,
+        431,
+        434,
+        436
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.MatchResultLive",
+      "total": 81,
+      "covered": 75,
+      "percentage": 92.59,
+      "missed_lines": [
+        0,
+        30,
+        40,
+        206,
+        209,
+        224
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.RankingLive",
+      "total": 106,
+      "covered": 104,
+      "percentage": 98.11,
+      "missed_lines": [
+        0,
+        243
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.WalletController",
+      "total": 23,
+      "covered": 16,
+      "percentage": 69.57,
+      "missed_lines": [
+        0,
+        20,
+        28,
+        36,
+        54,
+        59,
+        75
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.WalletForm",
+      "total": 10,
+      "covered": 8,
+      "percentage": 80.0,
+      "missed_lines": [
+        0,
+        24
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.Layouts",
+      "total": 37,
+      "covered": 35,
+      "percentage": 94.59,
+      "missed_lines": [
+        0,
+        55
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.PlayerPresentation",
+      "total": 77,
+      "covered": 76,
+      "percentage": 98.7,
+      "missed_lines": [
+        0
+      ]
+    },
+    {
+      "module": "JuegamuchachonDesign.Components.Utilities",
+      "total": 74,
+      "covered": 33,
+      "percentage": 44.59,
+      "missed_lines": [
+        0,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        49,
+        50,
+        52,
+        53,
+        54,
+        55,
+        83,
+        84,
+        85,
+        93,
+        95,
+        96,
+        97,
+        98,
+        99,
+        109,
+        110,
+        147,
+        153,
+        154,
+        155,
+        156,
+        163,
+        165,
+        166,
+        167,
+        175,
+        177,
+        178,
+        192,
+        194,
+        195,
+        204,
+        205
+      ]
+    },
+    {
+      "module": "JuegamuchachonDesign.Components.Shell",
+      "total": 12,
+      "covered": 11,
+      "percentage": 91.67,
+      "missed_lines": [
+        0
+      ]
+    },
+    {
+      "module": "JuegamuchachonDesign.Components.UI",
+      "total": 55,
+      "covered": 49,
+      "percentage": 89.09,
+      "missed_lines": [
+        0,
+        7,
+        8,
+        9,
+        10,
+        12
+      ]
+    }
+  ],
+  "covered": 558,
+  "percentage": 87.87
+}

@@ -65,8 +65,15 @@ case "${E2E_REBULU:-0}" in
         [[ $# == 0 ]] || { echo "Unexpected E2E server arguments." >&2; exit 1; }
         printf '0' > "$E2E_REBULU_CLOCK_FILE"
         chmod 600 "$E2E_REBULU_CLOCK_FILE"
+        # Persisted-reader fixtures own their separate runtime boot, as in the
+        # existing saved-history harness. Preserve ordinary recovery by default.
+        case "${E2E_RECOVERY:-1}" in
+          1) rebulu_recovery=true ;;
+          0) rebulu_recovery=false ;;
+          *) echo "E2E_RECOVERY must be0 or1." >&2; exit 1 ;;
+        esac
         export PHX_SERVER=true
-        exec mix run --no-start --no-halt -r test/e2e/support/rebulu_harness.ex -e "$rebulu_setup; Application.put_env(:juegamuchachon, :rooms_runtime_enabled, true); Application.put_env(:juegamuchachon, :game_runtime_enabled, true); Application.put_env(:juegamuchachon, :settlement_worker_enabled, true); Application.put_env(:juegamuchachon, :game_recovery_enabled, true); {:ok, _} = Application.ensure_all_started(:juegamuchachon)"
+        exec mix run --no-start --no-halt -r test/e2e/support/rebulu_harness.ex -e "$rebulu_setup; Application.put_env(:juegamuchachon, :rooms_runtime_enabled, true); Application.put_env(:juegamuchachon, :game_runtime_enabled, true); Application.put_env(:juegamuchachon, :settlement_worker_enabled, true); Application.put_env(:juegamuchachon, :game_recovery_enabled, $rebulu_recovery); {:ok, _} = Application.ensure_all_started(:juegamuchachon)"
         ;;
       run)
         shift
