@@ -2,6 +2,30 @@ defmodule JuegamuchachonWeb.Layouts do
   use JuegamuchachonWeb, :html
   embed_templates "layouts/*"
 
+  # Only adopted player routes load the complete design theme. Admin, game and
+  # still-unadopted utility/room consumers retain their current presentation.
+  def player_design_path?(path),
+    do:
+      path in ["/", "/terminos"] or String.starts_with?(path, "/users/") or
+        String.match?(path, ~r{^/juegos/[^/]+$})
+
+  attr :flash, :map, required: true
+  attr :current_scope, :map, default: nil
+  slot :inner_block, required: true
+
+  def player(assigns) do
+    ~H"""
+    <JuegamuchachonDesign.Components.Shell.app
+      brand_href="/"
+      navigation={PlayerPresentation.navigation(@current_scope)}
+      user={PlayerPresentation.public_user(@current_scope)}
+    >
+      <.flash_group flash={@flash} />
+      {render_slot(@inner_block)}
+    </JuegamuchachonDesign.Components.Shell.app>
+    """
+  end
+
   attr :flash, :map, required: true
   attr :current_scope, :map, default: nil
   attr :immersive, :boolean, default: false

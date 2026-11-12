@@ -3,44 +3,53 @@ defmodule JuegamuchachonWeb.OwnerOnboardingHTML do
 
   def edit(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <section class="mx-auto max-w-sm space-y-5">
-        <h1 class="text-3xl font-bold">Completa tu cuenta</h1>
+    <Layouts.player flash={@flash} current_scope={@current_scope}>
+      <PlayerPresentation.account title="Completa tu cuenta">
         <p>Lee y acepta los términos para continuar.</p>
-        <a href={~p"/terminos"}>Leer los términos</a>
+        <a href={~p"/terminos"} class="text-link">Leer los términos</a>
         <.form
           :let={f}
           for={@form}
           id="owner_onboarding_form"
           action={~p"/users/onboarding"}
           method="post"
+          class="account-form"
         >
           <input
             type="hidden"
             name="user[terms_version]"
             value={Juegamuchachon.Accounts.User.terms_version()}
           />
-          <.input field={f[:accept_terms]} type="checkbox" label="Acepto los términos" />
+          <PlayerPresentation.input
+            field={f[:accept_terms]}
+            type="checkbox"
+            label="Acepto los términos"
+          />
           <.button>Aceptar términos</.button>
         </.form>
-      </section>
-    </Layouts.app>
+      </PlayerPresentation.account>
+    </Layouts.player>
     """
   end
 
   def confirmation(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <section class="mx-auto max-w-sm space-y-5">
-        <h1 class="text-3xl font-bold">Confirma tu correo</h1>
+    <Layouts.player flash={@flash} current_scope={@current_scope}>
+      <PlayerPresentation.account title="Confirma tu correo">
         <p>
           Completa la confirmación del correo para continuar. Abre el enlace en este navegador con tu sesión iniciada.
         </p>
-        <.form for={%{}} action={~p"/users/verification"} method="post" id="owner_confirmation_resend">
+        <.form
+          for={%{}}
+          action={~p"/users/verification"}
+          method="post"
+          id="owner_confirmation_resend"
+          class="account-form"
+        >
           <.button>Reenviar verificación</.button>
         </.form>
-      </section>
-    </Layouts.app>
+      </PlayerPresentation.account>
+    </Layouts.player>
     """
   end
 end

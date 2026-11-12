@@ -3,9 +3,8 @@ defmodule JuegamuchachonWeb.EmailVerificationHTML do
 
   def status(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <section class="mx-auto max-w-sm space-y-5">
-        <h1 class="text-3xl font-bold">Verificación del correo</h1>
+    <Layouts.player flash={@flash} current_scope={@current_scope}>
+      <PlayerPresentation.account title="Verificación del correo">
         <%= cond do %>
           <% @verified? -> %>
             <p>
@@ -15,7 +14,13 @@ defmodule JuegamuchachonWeb.EmailVerificationHTML do
             <p>
               Puedes explorar y practicar mientras verificas tu correo. La competición y las operaciones de saldo requieren verificación.
             </p>
-            <.form for={%{}} action={~p"/users/verification"} method="post" id="verification_resend">
+            <.form
+              for={%{}}
+              action={~p"/users/verification"}
+              method="post"
+              id="verification_resend"
+              class="account-form"
+            >
               <.button>Reenviar verificación</.button>
             </.form>
           <% true -> %>
@@ -27,8 +32,9 @@ defmodule JuegamuchachonWeb.EmailVerificationHTML do
               action={~p"/users/verification"}
               method="post"
               id="verification_public_request"
+              class="account-form"
             >
-              <.input
+              <PlayerPresentation.input
                 name="user[identifier]"
                 value=""
                 type="text"
@@ -39,35 +45,40 @@ defmodule JuegamuchachonWeb.EmailVerificationHTML do
               />
               <.button>Reenviar verificación</.button>
             </.form>
-            <.link href={~p"/users/forgot-password"}>Crear o recuperar contraseña</.link>
-            <.link href={~p"/users/log-in"}>Iniciar sesión</.link>
+            <.link href={~p"/users/forgot-password"} class="text-link">Crear o recuperar contraseña</.link>
+            <.link href={~p"/users/log-in"} class="text-link">Iniciar sesión</.link>
         <% end %>
-        <.link href={~p"/"}>Volver al catálogo</.link>
-      </section>
-    </Layouts.app>
+        <.link href={~p"/"} class="text-link">Volver al catálogo</.link>
+      </PlayerPresentation.account>
+    </Layouts.player>
     """
   end
 
   def confirm(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <section class="mx-auto max-w-sm space-y-5">
-        <h1 class="text-3xl font-bold">Verifica tu correo</h1>
+    <Layouts.player flash={@flash} current_scope={@current_scope}>
+      <PlayerPresentation.account title="Verifica tu correo">
         <%= if @token do %>
           <p>
             Confirma el correo de la cuenta que solicitó este enlace. Este paso no inicia sesión ni cambia contraseñas.
           </p>
           <p :if={@password?}>Usa el navegador donde acabas de iniciar sesión con tu contraseña.</p>
-          <.form for={%{}} action={~p"/users/verify-email"} method="post" id="email_verification_form">
+          <.form
+            for={%{}}
+            action={~p"/users/verify-email"}
+            method="post"
+            id="email_verification_form"
+            class="account-form"
+          >
             <input type="hidden" name="token" value={@token} />
             <.button>Confirmar correo</.button>
           </.form>
         <% else %>
           <p>El enlace es inválido, caducó o ya fue usado. Los enlaces duran 7 días.</p>
-          <.link href={~p"/users/verification"}>Reenviar verificación</.link>
+          <.link href={~p"/users/verification"} class="text-link">Reenviar verificación</.link>
         <% end %>
-      </section>
-    </Layouts.app>
+      </PlayerPresentation.account>
+    </Layouts.player>
     """
   end
 end
