@@ -1,6 +1,6 @@
 # #107 short current-browser diagnostic
 
-The [approved amendment](../../plans/fast-verification-discussion.md) selects short native browser checks for mounted controls/rendering boundaries. This verification-only case adds [snake_short_current.spec.ts](../../../test/e2e/snake_short_current.spec.ts), leaving the older `SnakeImpulsoProfile` case unchanged. It quotes `SnakeDisplayProfile` with three maximum players and 30 seconds, asserts mounted release 0.5.2, admits two ordinary registered/funded players and completes the real deadline. Source parent 3c9a2cd includes platform 0.2.0/game 0.5.2; original review baseline remains e3fbde0dcb579cf3cadfff2155c006240542526c, specification 97/PR110 retain all 12 tickets.
+The [approved amendment](../../plans/fast-verification-discussion.md) selects short native browser checks for mounted controls/rendering boundaries. This verification-only case adds [snake_short_current.spec.ts](https://github.com/loldlm1/juegamuchachon/blob/b246b6033d2378686a5f9a677ab91f12b7bba7a0/test/e2e/snake_short_current.spec.ts), leaving the older `SnakeImpulsoProfile` case unchanged. It quotes `SnakeDisplayProfile` with three maximum players and 30 seconds, asserts mounted release 0.5.2, admits two ordinary registered/funded players and completes the real deadline. Source parent 3c9a2cd includes platform 0.2.0/game 0.5.2; original review baseline remains e3fbde0dcb579cf3cadfff2155c006240542526c, specification 97/PR110 retain all 12 tickets.
 
 ## Claims, clocks and environment
 
