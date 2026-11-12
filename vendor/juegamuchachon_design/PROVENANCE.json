@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/loldlm1/juegamuchachon-design",
-  "commit": "e4e494422c4e62777273f1280b492cd96670fc5a",
+  "commit": "a2b5fc3312dea23be7b81e3703678036210563fd",
   "version": "0.3.0",
   "identity_version": "0.2.0",
   "files": [
@@ -32,7 +32,7 @@
     {
       "source": "assets/css/presentation.css",
       "path": "vendor/juegamuchachon_design/assets/css/presentation.css",
-      "sha256": "c3dabb3908680200dfe31a5fc767905ac7a2d238b76b3674703cf176f1aa9643"
+      "sha256": "3f05046927126c61ca0640b868e0290de94741179bb889284dc126bca7136cb6"
     },
     {
       "source": "identity/tokens.css",
@@ -68,6 +68,11 @@
       "source": "priv/static/fonts/OFL.txt",
       "path": "priv/static/fonts/OFL.txt",
       "sha256": "fa036c290600f85c9c7747dbd2bd3ac26d28de0ac0582ff9320c53161765e19b"
+    },
+    {
+      "source": "lib/juegamuchachon_design/components/rooms.ex",
+      "path": "vendor/juegamuchachon_design/lib/juegamuchachon_design/components/rooms.ex",
+      "sha256": "87c8c17f2e77a2ba14c0f84140dbaa75ee09e2a4efd028559d7f48d463709dbd"
     }
   ]
 }

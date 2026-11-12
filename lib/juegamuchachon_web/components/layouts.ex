@@ -3,11 +3,12 @@ defmodule JuegamuchachonWeb.Layouts do
   embed_templates "layouts/*"
 
   # Only adopted player routes load the complete design theme. Admin, game and
-  # still-unadopted utility/room consumers retain their current presentation.
+  # still-unadopted utility consumers retain their current presentation.
   def player_design_path?(path),
     do:
       path in ["/", "/terminos"] or String.starts_with?(path, "/users/") or
-        String.match?(path, ~r{^/juegos/[^/]+$})
+        String.match?(path, ~r{^/juegos/[^/]+$}) or
+        path == "/salas" or String.match?(path, ~r{^/salas/[^/]+$})
 
   attr :flash, :map, required: true
   attr :current_scope, :map, default: nil
