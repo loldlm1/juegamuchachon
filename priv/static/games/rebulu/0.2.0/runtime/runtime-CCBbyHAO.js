@@ -639,7 +639,7 @@ const Ea = (n) => {
   },
   test: () => !0,
   load: async () => {
-    await import("./browserAll-CFwpa9k3.js");
+    await import("./browserAll-QMl4WrpZ.js");
   }
 }, $f = {
   extension: {
@@ -649,7 +649,7 @@ const Ea = (n) => {
   },
   test: () => typeof self < "u" && self.WorkerGlobalScope !== void 0,
   load: async () => {
-    await import("./webworkerAll-COgJo6Ez.js");
+    await import("./webworkerAll-CJLjSyc_.js");
   }
 };
 class vt {
@@ -9674,13 +9674,13 @@ async function Om(n) {
   for (let r = 0; r < t.length; r++) {
     const a = t[r];
     if (a === "webgpu" && await Bm()) {
-      const { WebGPURenderer: o } = await import("./WebGPURenderer-O93u10vP.js");
+      const { WebGPURenderer: o } = await import("./WebGPURenderer-CvWVQ3Ow.js");
       e = o, s = { ...n, ...n.webgpu };
       break;
     } else if (a === "webgl" && Fm(
       n.failIfMajorPerformanceCaveat ?? qc.defaultOptions.failIfMajorPerformanceCaveat
     )) {
-      const { WebGLRenderer: o } = await import("./WebGLRenderer-BC93x6QN.js");
+      const { WebGLRenderer: o } = await import("./WebGLRenderer-BX7M4xLg.js");
       e = o, s = { ...n, ...n.webgl };
       break;
     } else if (a === "canvas")
@@ -31930,33 +31930,38 @@ async function qh(n, t = !1) {
   await cs.loadBundle(t ? ["preload"] : s.bundles.map((i) => i.name));
 }
 function Lb() {
-  let n = !1, t = !1, e = 0;
-  const s = /* @__PURE__ */ new Set(), i = () => {
-    e++;
-    for (const a of s) a.stop();
-    s.clear();
-  }, r = async (a, o = !1) => {
-    if (!n || t || !Hh.exists(a)) return;
-    const l = e;
+  let n = !1, t = !1, e = 0, s = 0;
+  const i = /* @__PURE__ */ new Map(), r = () => {
+    e++, s++;
+    for (const o of i.keys()) o.stop();
+    i.clear();
+  }, a = async (o, l = !1) => {
+    if (!n || t || !Hh.exists(o)) return;
+    const h = e, c = s;
     try {
-      const h = await Hh.find(a).play({ loop: o, volume: o ? 0.25 : 0.4 });
-      if (t || !n || l !== e) {
-        h.stop();
+      const u = await Hh.find(o).play({ loop: l, volume: l ? 0.25 : 0.4 });
+      if (t || !n || h !== e || !l && c !== s) {
+        u.stop();
         return;
       }
-      s.add(h), h.once("end", () => s.delete(h));
+      i.set(u, l), u.once("end", () => i.delete(u));
     } catch {
     }
   };
   return {
-    enable(a) {
-      t || (n = a, i(), n && r("common/bgm-game.mp3", !0));
+    enable(o) {
+      t || (n = o, r(), n && a("common/bgm-game.mp3", !0));
     },
-    effect(a) {
-      r(a ? "common/sfx-special.wav" : "common/sfx-match.wav");
+    effect(o) {
+      a(o ? "common/sfx-special.wav" : "common/sfx-match.wav");
+    },
+    cancelEffects() {
+      s++;
+      for (const [o, l] of i)
+        l || (o.stop(), i.delete(o));
     },
     dispose() {
-      t || (t = !0, i());
+      t || (t = !0, r());
     }
   };
 }
@@ -31980,7 +31985,7 @@ async function Yb(n, t, e = {}) {
     if (!a) {
       a = !0, l++, i.dispose();
       for (const f of h) f.cancelAnimation();
-      e.signal?.removeEventListener("abort", c), o && s.destroy(!0, { children: !0 });
+      e.signal?.removeEventListener("abort", c), o && s.destroy({ removeView: !0, releaseGlobalResources: !1 }, { children: !0 });
     }
   }, u = () => {
     if (a || e.signal?.aborted) throw new DOMException("Práctica cancelada.", "AbortError");
@@ -31995,7 +32000,7 @@ async function Yb(n, t, e = {}) {
       resolution: Math.min(window.devicePixelRatio || 1, 2),
       autoDensity: !0,
       sharedTicker: !1
-    }), o = !0, (a || e.signal?.aborted) && (s.destroy(!0, { children: !0 }), u()), s.canvas.style.cssText = "display:block;width:100%;height:auto;touch-action:none", s.canvas.setAttribute("aria-hidden", "true"), n.appendChild(s.canvas), await qh(e.assetBase ?? new URL("assets/", document.baseURI).href, !0), u();
+    }), o = !0, (a || e.signal?.aborted) && (s.destroy({ removeView: !0, releaseGlobalResources: !1 }, { children: !0 }), u()), s.canvas.style.cssText = "display:block;width:100%;height:auto;touch-action:none", s.canvas.setAttribute("aria-hidden", "true"), n.appendChild(s.canvas), await qh(e.assetBase ?? new URL("assets/", document.baseURI).href, !0), u();
     const f = new yb(!0, s.ticker, r);
     f.position.set(Js / 2, qr / 2), s.stage.addChild(f);
     const d = new wb(() => s.ticker, r);
@@ -32033,7 +32038,7 @@ async function Yb(n, t, e = {}) {
         }
       }
     }, v = () => {
-      l++, _ = void 0;
+      l++, i.cancelEffects(), _ = void 0;
       for (const w of h) w.cancelAnimation();
     };
     return s.ticker.add(t.tick), {
