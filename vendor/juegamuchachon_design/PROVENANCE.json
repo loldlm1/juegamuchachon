@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/loldlm1/juegamuchachon-design",
-  "commit": "354b83c5ad9347ac62de1e6f630d39f2a84adc5e",
+  "commit": "0f8b4121463a52e57a38aff1714c7cb336043e18",
   "version": "0.3.0",
   "identity_version": "0.2.0",
   "files": [
@@ -22,7 +22,7 @@
     {
       "source": "lib/juegamuchachon_design/components/ui.ex",
       "path": "vendor/juegamuchachon_design/lib/juegamuchachon_design/components/ui.ex",
-      "sha256": "e79ed1e346b0afdeaea12f489acbd5707e1a6d66766a6855128fe07a05394932"
+      "sha256": "804ca6a7efba349eb6bd3efb71d5c40bf62a1c9dc142fdb8e5a78f052ab74979"
     },
     {
       "source": "assets/css/theme.css",
@@ -32,7 +32,7 @@
     {
       "source": "assets/css/presentation.css",
       "path": "vendor/juegamuchachon_design/assets/css/presentation.css",
-      "sha256": "d737cc86caa1bf31536d131c9b2addc756e4b56563ff81ab33865efd2161582c"
+      "sha256": "dbba0b5a30243245867611d837cf305b846d8f694314862da1ec14b1de2e08c1"
     },
     {
       "source": "identity/tokens.css",

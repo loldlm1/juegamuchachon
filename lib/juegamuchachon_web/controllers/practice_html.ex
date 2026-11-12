@@ -15,7 +15,7 @@ defmodule JuegamuchachonWeb.PracticeHTML do
       >
         <p role="status">Cargando ¡Qué Bolas! Sin entrada, premios ni clasificación.</p>
       </div>
-      <a href="/">Volver al catálogo</a>
+      <a href="/" class="text-link">Volver al catálogo</a>
     </Layouts.player>
     """
   end
@@ -34,7 +34,7 @@ defmodule JuegamuchachonWeb.PracticeHTML do
       >
         <p role="status">Cargando Rebulú. Sin entrada, premios ni clasificación.</p>
       </div>
-      <a href="/">Volver al catálogo</a>
+      <a href="/" class="text-link">Volver al catálogo</a>
     </Layouts.player>
     """
   end

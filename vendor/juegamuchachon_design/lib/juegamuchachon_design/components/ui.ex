@@ -39,7 +39,7 @@ defmodule JuegamuchachonDesign.Components.UI do
       )
 
     ~H"""
-    <div class="field">
+    <div class={["field", @field.type == "checkbox" && "field-checkbox"]}>
       <label for={@field.id}>{@field.label}</label>
       <input
         :if={@field.type == "checkbox" && @field[:unchecked_value]}
