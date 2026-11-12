@@ -1,6 +1,6 @@
 import type {Frame,Position,Round} from './engine.ts'
-import type {BoardView} from './session.ts'
-import {createStandingsView,validStandings,type Standings} from './standings.ts'
+import {loadGamesRuntime,REBULU_ASSETS,type BoardView,type SceneOptions} from './runtime.ts'
+import {createStandingsView,validStandings,type Standings} from '../game/standings.ts'
 
 type Reply={receive:(event:string,callback:(value:any)=>void)=>Reply}
 type Channel={on:(event:string,callback:(value:any)=>void)=>void;onError:(callback:()=>void)=>void;onClose:(callback:()=>void)=>void;
@@ -8,11 +8,11 @@ type Channel={on:(event:string,callback:(value:any)=>void)=>void;onError:(callba
 type Transport={channel:Channel;connect:()=>void;disconnect:()=>void;onDisconnect:(callback:()=>void)=>void;authorize:(signal:AbortSignal)=>Promise<boolean|undefined>}
 type Root=HTMLElement&{gameCleanup?:()=>void}
 type Own={status:'running';board:number[][];score:number;phase:1|2|3;elapsed_ms:number;duration_ms:number;sequences:Record<string,number>;revision:number;standings:Standings}
-type Loader=()=>Promise<{createBoardView:(host:HTMLElement,callbacks:{choose:(p:Position)=>void;tick:()=>void})=>Promise<BoardView>;
+type Loader=()=>Promise<{createBoardView:(host:HTMLElement,callbacks:{choose:(p:Position)=>void;tick:()=>void},options:SceneOptions)=>Promise<BoardView>;
   createTransport:(match:string,csrf:string,user:string)=>Transport}>
 
 const load:Loader=async()=>{
-  const [{createBoardView},{Socket}]=await Promise.all([import('./scene.ts'),import('phoenix')])
+  const [{createBoardView},{Socket}]=await Promise.all([loadGamesRuntime(),import('phoenix')])
   return {createBoardView,createTransport:(match,csrf,user)=>{
     const socket=new Socket('/game',{params:{_csrf_token:csrf},reconnectAfterMs:(n:number)=>Math.min(n*1000,5000)})
     return {channel:socket.channel(`game:${match}`,{}),connect:()=>socket.connect(),disconnect:()=>socket.disconnect(),
@@ -24,7 +24,7 @@ const load:Loader=async()=>{
       }}
   }}
 }
-const pieceNames=['','diamante','hexágono','cuadrado con equis','círculo','triángulo','cruz','explosión','limpiafila','limpiacolumna','limpiacolor']
+const pieceNames=['','dragón','rana','tritón','serpiente','araña','yeti','explosión','limpiafila','limpiacolumna','limpiacolor']
 const validPosition=(p:Position)=>!!p&&typeof p==='object'&&Object.keys(p).length===2&&Number.isInteger(p?.row)&&p.row>=0&&p.row<9&&Number.isInteger(p?.column)&&p.column>=0&&p.column<7
 const grid=(value:any,zero=false)=>Array.isArray(value)&&value.length===9&&value.every((row:any)=>Array.isArray(row)&&row.length===7&&row.every((t:any)=>Number.isInteger(t)&&t>=(zero?0:1)&&t<=10))
 export function validPresentationFrames(frames:any):frames is Frame[]{
@@ -72,6 +72,7 @@ export async function mountCompetitive(root:Root,loader:Loader=load){
   const phase=root.querySelector<HTMLElement>('#rebulu-phase')!,cell=root.querySelector<HTMLElement>('#rebulu-cell')!
   const statusText=(value:string)=>{if(status.textContent!==value)status.textContent=value}
   const standingsView=createStandingsView(root)
+  const startup=new AbortController()
   let denied=false,probeGeneration=0,nextProbeAt=0,probe:AbortController|undefined
   const cancelProbe=()=>{probeGeneration++;probe?.abort();probe=undefined}
   let disposed=false,terminal=false,busy=false,joined=false,epoch=0,connection=0,sequence=0,own:Own|undefined,view:BoardView|undefined,transport:Transport|undefined
@@ -83,7 +84,7 @@ export async function mountCompetitive(root:Root,loader:Loader=load){
   function cleanup(){
     if(disposed)return
     disposed=true;cancelProbe();epoch++;busy=false;listeners.forEach(([node,event,callback])=>node.removeEventListener(event,callback))
-    own=undefined;standingsView.clear('disposed');view?.destroy();transport?.channel.leave();transport?.disconnect();root.dataset.status='disposed';disabled();delete root.gameCleanup
+    own=undefined;startup.abort();standingsView.clear('disposed');view?.destroy();view=undefined;transport?.channel.leave();transport?.disconnect();root.dataset.status='disposed';disabled();delete root.gameCleanup
   }
   root.gameCleanup=cleanup
   on(window,'pagehide',cleanup);on(window,'phx:page-loading-start',cleanup)
@@ -95,6 +96,9 @@ export async function mountCompetitive(root:Root,loader:Loader=load){
   function deny(){
     if(disposed||denied)return
     denied=true;cancelProbe();epoch++;connection++;joined=false;busy=false;selected=null;own=undefined;view?.cancel?.()
+    startup.abort();view?.destroy();view=undefined
+    delete root.dataset.sequence;delete root.dataset.revision;delete root.dataset.elapsed
+    score.textContent='—';time.textContent='—';phase.textContent='—';cell.textContent=''
     standingsView.clear('denied');root.dataset.status='denied';statusText('Acceso no disponible. Confirma tu sesión y participación.')
     transport?.channel.leave();transport?.disconnect();disabled()
   }
@@ -181,9 +185,11 @@ export async function mountCompetitive(root:Root,loader:Loader=load){
   }
   try{
     const modules=await loader();if(disposed)return
-    const next=await modules.createBoardView(host,{choose,tick:()=>{}})
+    const next=await modules.createBoardView(host,{choose,tick:()=>{}},{assetBase:REBULU_ASSETS,signal:startup.signal})
     if(disposed||!root.isConnected){next.destroy();cleanup();return}
     view=next
+    const audio=root.querySelector<HTMLButtonElement>('#rebulu-audio')
+    if(audio){audio.disabled=false;on(audio,'click',()=>{const enabled=audio.getAttribute('aria-pressed')!=='true';view?.setAudioEnabled?.(enabled);audio.setAttribute('aria-pressed',String(enabled));audio.textContent=enabled?'Silenciar sonido':'Activar sonido'})}
     on(host,'keydown',((event:KeyboardEvent)=>{
       if(event.repeat)return
       const directions:Record<string,[number,number]>={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}

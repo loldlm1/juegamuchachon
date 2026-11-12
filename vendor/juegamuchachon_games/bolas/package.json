@@ -1,0 +1,25 @@
+{
+  "name": "juegamuchachon-games",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.13.0",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build:rebulu": "npm --prefix puzzling-potions run build",
+    "build:bolas": "npm --prefix bubbo-bubbo run build",
+    "test:tooling": "node --test scripts/pixi-tooling/browser.test.mjs scripts/pixi-tooling/guard.test.mjs scripts/pixi-tooling/mcp.test.mjs",
+    "test:tooling:coverage": "node --test --experimental-test-coverage --test-coverage-include=scripts/pixi-tooling/browser.mjs --test-coverage-include=scripts/pixi-tooling/browser-worker.mjs --test-coverage-include=scripts/pixi-tooling/guard.mjs --test-coverage-include=scripts/pixi-tooling/mcp.mjs scripts/pixi-tooling/browser.test.mjs scripts/pixi-tooling/guard.test.mjs scripts/pixi-tooling/mcp.test.mjs",
+    "test:tooling:runtime": "node --test scripts/pixi-tooling/runtime.test.mjs",
+    "test:rebulu": "node --test puzzling-potions/tests/*.test.ts",
+    "test:rebulu:coverage": "node --test --experimental-test-coverage --test-coverage-include=puzzling-potions/src/rebulu/engine.ts --test-coverage-include=puzzling-potions/src/rebulu/session.ts --test-coverage-include=puzzling-potions/src/rebulu/practice.ts --test-coverage-include=puzzling-potions/src/rebulu/Match3Utility.ts puzzling-potions/tests/*.test.ts",
+    "build:rebulu:runtime": "npm run build:rebulu && npm --prefix puzzling-potions run build:runtime && node scripts/rebulu/notices.mjs",
+    "test:rebulu:browser": "node --test scripts/rebulu/browser-smoke.mjs",
+    "test:bolas": "node --test bubbo-bubbo/tests/*.test.ts",
+    "test:bolas:coverage": "node --test --experimental-test-coverage --test-coverage-include=bubbo-bubbo/src/bolas/engine.ts --test-coverage-include=bubbo-bubbo/src/bolas/session.ts --test-coverage-include=bubbo-bubbo/src/bolas/practice.ts bubbo-bubbo/tests/*.test.ts",
+    "build:bolas:runtime": "npm run build:bolas && npm --prefix bubbo-bubbo run build:runtime && node scripts/bolas/notices.mjs",
+    "test:bolas:browser": "node --test scripts/bolas/browser-smoke.mjs"
+  }
+}

@@ -3,9 +3,8 @@ defmodule JuegamuchachonWeb.PasswordResetHTML do
 
   def new(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <section class="mx-auto max-w-sm space-y-5">
-        <h1 class="text-3xl font-bold">Olvidé mi contraseña</h1>
+    <Layouts.player flash={@flash} current_scope={@current_scope}>
+      <PlayerPresentation.account title="Olvidé mi contraseña">
         <p>
           Usa tu usuario o correo. Las instrucciones solo pueden enviarse al correo verificado de la cuenta.
         </p>
@@ -15,8 +14,9 @@ defmodule JuegamuchachonWeb.PasswordResetHTML do
           action={~p"/users/forgot-password"}
           method="post"
           id="password_reset_request"
+          class="account-form"
         >
-          <.input
+          <PlayerPresentation.input
             name="user[identifier]"
             value=""
             type="text"
@@ -30,25 +30,30 @@ defmodule JuegamuchachonWeb.PasswordResetHTML do
         <p>
           Si tu cuenta antigua todavía no tiene contraseña, primero verifica tu correo y luego solicita aquí las instrucciones para crearla.
         </p>
-        <.link href={~p"/users/verification"}>Verificar o reenviar verificación</.link>
-        <.link href={~p"/users/log-in"}>Volver a iniciar sesión</.link>
-      </section>
-    </Layouts.app>
+        <.link href={~p"/users/verification"} class="text-link">Verificar o reenviar verificación</.link>
+        <.link href={~p"/users/log-in"} class="text-link">Volver a iniciar sesión</.link>
+      </PlayerPresentation.account>
+    </Layouts.player>
     """
   end
 
   def edit(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <section class="mx-auto max-w-sm space-y-5">
-        <h1 class="text-3xl font-bold">Restablecer contraseña</h1>
+    <Layouts.player flash={@flash} current_scope={@current_scope}>
+      <PlayerPresentation.account title="Restablecer contraseña">
         <%= if @token do %>
           <p>
             Guarda una nueva contraseña de al menos 12 caracteres. Tus sesiones anteriores se cerrarán; después deberás iniciar sesión.
           </p>
-          <.form for={@form} action={~p"/users/reset-password"} method="post" id="password_reset_form">
+          <.form
+            for={@form}
+            action={~p"/users/reset-password"}
+            method="post"
+            id="password_reset_form"
+            class="account-form"
+          >
             <input type="hidden" name="token" value={@token} />
-            <.input
+            <PlayerPresentation.input
               field={@form[:password]}
               value={nil}
               type="password"
@@ -58,7 +63,7 @@ defmodule JuegamuchachonWeb.PasswordResetHTML do
               maxlength="72"
               required
             />
-            <.input
+            <PlayerPresentation.input
               field={@form[:password_confirmation]}
               value={nil}
               type="password"
@@ -74,10 +79,10 @@ defmodule JuegamuchachonWeb.PasswordResetHTML do
           <p>
             El enlace es inválido, caducó, ya fue usado o no corresponde a tu sesión. Los enlaces duran 15 minutos.
           </p>
-          <.link href={~p"/users/forgot-password"}>Solicitar otro enlace</.link>
+          <.link href={~p"/users/forgot-password"} class="text-link">Solicitar otro enlace</.link>
         <% end %>
-      </section>
-    </Layouts.app>
+      </PlayerPresentation.account>
+    </Layouts.player>
     """
   end
 end

@@ -205,215 +205,214 @@ defmodule JuegamuchachonWeb.WalletLive do
 
   def render(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <section class="space-y-6">
-        <h1 class="text-3xl font-bold">Chapitas de prueba</h1>
-        <p>
-          Son gratuitas, simuladas y sin valor monetario. No se compran, canjean, retiran como dinero real ni se convierten posteriormente en chapitas con valor monetario o bolívares reales.
-        </p>
-        <p>Referencia simulada: 1 chapita = Bs 1. No se transfiere dinero real.</p>
-        <section
-          id="wallet-current"
-          class="space-y-3 rounded-lg bg-base-200 p-4 sm:p-6"
-          aria-label="Saldo y solicitudes actuales"
-          data-read-at={@current && DateTime.to_iso8601(@current.read_at)}
-        >
-          <h2 class="text-xl font-semibold">Saldo y solicitudes actuales</h2>
-          <p :if={@current_state != :confirmed} id="wallet-current-error" role="status">
-            {if @current,
-              do: "Últimos datos confirmados; no pudimos actualizar el saldo ni las solicitudes.",
-              else: "Sin confirmar. No pudimos consultar el saldo ni las solicitudes."}
-          </p>
-          <%= if @current do %>
-            <dl class="grid min-w-0 gap-4 sm:grid-cols-2">
-              <div>
-                <dt>Disponible</dt><dd id="available-balance" class="text-xl font-bold break-words">
-                  {Money.format(@current.wallet.available_minor)}
-                </dd>
-              </div>
-              <div>
-                <dt>Reservado</dt><dd id="reserved-balance" class="text-xl font-bold break-words">
-                  {Money.format(@current.wallet.reserved_minor)}
-                </dd>
-              </div>
-              <div class="sm:col-span-2">
-                <dt>Capacidad de recepción comprometida</dt><dd id="incoming-capacity">
-                  {Money.format(@current.wallet.incoming_capacity_minor)} · No es saldo disponible.
-                </dd>
-              </div>
-            </dl>
-            <p class="text-sm">
-              Lectura de saldo y estados: {timestamp(@current.read_at)} UTC. Fuente: tu saldo guardado, independiente de la página de movimientos.
-            </p>
-            <p>{@current.pending_count} solicitudes simuladas pendientes.</p>
-            <p class="text-sm">
-              Estados de hasta {@current.status_limit} pendientes recientes. Seguimos hasta {@current.status_limit} solicitudes de esta página y {@current.status_limit} solicitudes recientes observadas, con un máximo de {@current.watch_limit} en seguimiento.
-            </p>
-            <p class="text-sm">
-              El seguimiento reciente conserva las solicitudes más nuevas; las anteriores siguen en tus movimientos.
-            </p>
-            <p :if={@current.pending_has_more}>
-              Además de los estados mostrados, hay más pendientes.
-            </p>
-            <div
-              :for={operation <- @current.statuses}
-              data-status-id={operation.id}
-              class="break-words border-t border-base-300 py-2"
-            >
-              {kind_label(operation.kind)} · {Money.format(operation.amount_minor)} · {status_label(
-                operation
-              )}
-              <small class="block break-all">{operation.id}</small>
-            </div>
-          <% end %>
-          <button
-            type="button"
-            id="wallet-current-refresh"
-            phx-click="wallet_current_refresh"
-            class="btn h-auto min-h-11 whitespace-normal"
-          >Consultar saldo y solicitudes</button>
-        </section>
-        <a href="#wallet-history-region" class="link inline-flex min-h-11 items-center">Ir a mis movimientos</a>
-        <.form
-          for={%{}}
-          as={:recharge}
-          action={~p"/saldo/recargas"}
-          id="recharge-form"
-          phx-change="validate_recharge"
-          aria-labelledby="recharge-heading"
-          class="space-y-4 rounded-lg border border-base-300 p-4 sm:p-6"
-        >
-          <h2 id="recharge-heading" class="text-xl font-semibold">Recarga simulada</h2>
-          <p>Usa un importe positivo de chapitas enteras, sin fracciones.</p>
-          <input type="hidden" name="recharge[operation_id]" value={@recharge.operation_id} />
-          <.input
-            id="recharge-amount"
-            name="recharge[amount]"
-            value={@recharge.amount}
-            errors={@recharge.errors}
-            label="Importe en chapitas"
-            inputmode="decimal"
-            maxlength="16"
-            placeholder="10"
-            required
-          />
-          <button class="btn btn-primary mt-3">Recarga simulada gratuita</button>
-        </.form>
-        <.form
-          for={%{}}
-          as={:withdrawal}
-          action={~p"/saldo/retiros"}
-          id="withdrawal-form"
-          phx-change="validate_withdrawal"
-          aria-labelledby="withdrawal-heading"
-          class="space-y-4 rounded-lg border border-base-300 p-4 sm:p-6"
-        >
-          <h2 id="withdrawal-heading" class="text-xl font-semibold">Retiro simulado</h2>
-          <p>No se transfiere dinero real. El importe queda reservado mientras se procesa.</p>
-          <p>Usa un importe positivo, entero o con hasta dos decimales.</p>
-          <input type="hidden" name="withdrawal[operation_id]" value={@withdrawal.operation_id} />
-          <.input
-            id="withdrawal-amount"
-            name="withdrawal[amount]"
-            value={@withdrawal.amount}
-            errors={@withdrawal.errors}
-            label="Importe en chapitas"
-            inputmode="decimal"
-            maxlength="16"
-            placeholder="0,00"
-            required
-          />
-          <button class="btn mt-3">Solicitar retiro simulado</button>
-        </.form>
-        <section id="wallet-history-region" aria-label="Movimientos de saldo" class="space-y-3">
-          <div class="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              id="wallet-refresh"
-              phx-click="wallet_refresh"
-              class="btn h-auto min-h-11 whitespace-normal"
-            >Volver a los últimos movimientos</button>
-            <button
-              :if={@history && @history.next_cursor}
-              type="button"
-              id="wallet-older"
-              phx-click="wallet_older"
-              class="btn h-auto min-h-11 whitespace-normal"
-            >Ver movimientos anteriores</button>
-          </div>
-          <p :if={@current && @current.new_count > 0} id="wallet-new-activity" role="status">
-            {@current.new_count} {if @current.new_count == 1,
-              do: "movimiento nuevo disponible",
-              else: "movimientos nuevos disponibles"}. Tu página se conserva; vuelve a los últimos cuando quieras.
-          </p>
-          <p :if={@history_state != :confirmed} id="wallet-history-error" role="status">
-            {if @history,
-              do: "Última página confirmada; no pudimos cargar la página solicitada.",
-              else: "Movimientos sin confirmar. No pudimos cargar esta consulta."}
-            <button
-              type="button"
-              id="wallet-history-retry"
-              phx-click="wallet_history_retry"
-              class="btn h-auto min-h-11 whitespace-normal"
-            >Reintentar esta página</button>
-          </p>
-          <div
-            id="wallet-history"
-            data-total={@history && @history.total}
-            data-first={@history && @history.first}
-            data-last={@history && @history.last}
-            data-complete={@history && to_string(@history.complete)}
-            data-read-at={@history && DateTime.to_iso8601(@history.read_at)}
+    <Layouts.player flash={@flash} current_scope={@current_scope}>
+      <JuegamuchachonDesign.Components.Utilities.activity wallet={%{}}>
+        <:current_details>
+          <section
+            id="wallet-current"
             class="space-y-3"
+            aria-label="Saldo y solicitudes actuales"
+            data-read-at={@current && DateTime.to_iso8601(@current.read_at)}
           >
-            <h2 class="text-xl font-semibold">Movimientos</h2>
-            <%= if @history do %>
-              <p>
-                Página {@history.page_number}: movimientos {@history.first}–{@history.last} de {@history.total} en esta consulta. Esta página no determina tu saldo ni tus totales de toda la cuenta.
+            <p :if={@current_state != :confirmed} id="wallet-current-error" role="status">
+              {if @current,
+                do: "Últimos datos confirmados; no pudimos actualizar el saldo ni las solicitudes.",
+                else: "Sin confirmar. No pudimos consultar el saldo ni las solicitudes."}
+            </p>
+            <%= if @current do %>
+              <dl class="grid min-w-0 gap-4 sm:grid-cols-2">
+                <div>
+                  <dt>Disponible</dt><dd id="available-balance" class="text-xl font-bold break-words">
+                    {Money.format(@current.wallet.available_minor)}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Reservado</dt><dd id="reserved-balance" class="text-xl font-bold break-words">
+                    {Money.format(@current.wallet.reserved_minor)}
+                  </dd>
+                </div>
+                <div class="sm:col-span-2">
+                  <dt>Capacidad de recepción comprometida</dt><dd id="incoming-capacity">
+                    {Money.format(@current.wallet.incoming_capacity_minor)} · No es saldo disponible.
+                  </dd>
+                </div>
+              </dl>
+              <p class="text-sm">
+                Lectura de saldo y estados: {timestamp(@current.read_at)} UTC. Fuente: tu saldo guardado, independiente de la página de movimientos.
+              </p>
+              <p>{@current.pending_count} solicitudes simuladas pendientes.</p>
+              <p class="text-sm">
+                Estados de hasta {@current.status_limit} pendientes recientes. Seguimos hasta {@current.status_limit} solicitudes de esta página y {@current.status_limit} solicitudes recientes observadas, con un máximo de {@current.watch_limit} en seguimiento.
               </p>
               <p class="text-sm">
-                Consulta iniciada: {timestamp(@history.cohort_at)} UTC. Página leída: {timestamp(
-                  @history.read_at
-                )} UTC. Los estados de esta página corresponden a esa lectura.
+                El seguimiento reciente conserva las solicitudes más nuevas; las anteriores siguen en tus movimientos.
               </p>
-              <p :if={@history.complete}>
-                Fin de esta consulta. Puede haber movimientos nuevos fuera de ella.
+              <p :if={@current.pending_has_more}>
+                Además de los estados mostrados, hay más pendientes.
               </p>
-              <p :if={@operations == []}>Todavía no hay movimientos.</p>
-            <% end %>
-            <ul id="wallet-movements" class="space-y-3">
-              <li
-                :for={operation <- @operations}
-                data-operation-id={operation.id}
-                class="min-w-0 break-words"
+              <div
+                :for={operation <- @current.statuses}
+                data-status-id={operation.id}
+                class="break-words border-t border-base-300 py-2"
               >
-                <span>{kind_label(operation.kind)}</span>
-                <span :if={operation.kind not in ["match_settlement", "match_refund"]}> · {Money.format(
-                  operation.amount_minor
-                )} · {status_label(operation)}</span>
-                <span :if={operation.kind == "match_settlement" && @settlements[operation.id]}>
-                  · Entrada ya comprometida {Money.format(operation.amount_minor)} · Premio {Money.format(
-                    @settlements[operation.id]["prize_minor"]
-                  )} · Beneficio neto de una partida {Money.format(
-                    @settlements[operation.id]["net_minor"]
-                  )}
-                  <.link href={~p"/partidas/#{@settlements[operation.id]["match_id"]}/resultado"}>Ver resultado y comisión</.link>
-                </span>
-                <small class="block break-all text-base-content/80">{operation.id}</small>
-                <span :if={operation.kind == "match_refund" && @settlements[operation.id]}>
-                  · Entrada ya comprometida {Money.format(operation.amount_minor)} · Reembolso {Money.format(
-                    @settlements[operation.id]["refund_minor"]
-                  )} · Beneficio neto de una partida {Money.format(
-                    @settlements[operation.id]["net_minor"]
-                  )} ·
-                  <.link href={~p"/partidas/#{@settlements[operation.id]["match_id"]}/resultado"}>Ver resultado</.link>
-                </span>
-              </li>
-            </ul>
-          </div>
-        </section>
-      </section>
-    </Layouts.app>
+                {kind_label(operation.kind)} · {Money.format(operation.amount_minor)} · {status_label(
+                  operation
+                )}
+                <small class="block break-all">{operation.id}</small>
+              </div>
+            <% end %>
+            <button
+              type="button"
+              id="wallet-current-refresh"
+              phx-click="wallet_current_refresh"
+              class="btn h-auto min-h-11 whitespace-normal"
+            >Consultar saldo y solicitudes</button>
+          </section>
+          <a href="#wallet-history-region" class="text-link">Ir a mis movimientos</a>
+        </:current_details>
+        <:forms>
+          <.form
+            for={%{}}
+            as={:recharge}
+            action={~p"/saldo/recargas"}
+            id="recharge-form"
+            phx-change="validate_recharge"
+            aria-labelledby="recharge-heading"
+            class="account-form"
+          >
+            <h2 id="recharge-heading" class="text-xl font-semibold">Recarga simulada</h2>
+            <p>Usa un importe positivo de chapitas enteras, sin fracciones.</p>
+            <input type="hidden" name="recharge[operation_id]" value={@recharge.operation_id} />
+            <PlayerPresentation.input
+              id="recharge-amount"
+              name="recharge[amount]"
+              value={@recharge.amount}
+              errors={@recharge.errors}
+              label="Importe en chapitas"
+              inputmode="decimal"
+              maxlength="16"
+              placeholder="10"
+              required
+            />
+            <button class="btn btn-primary mt-3">Recarga simulada gratuita</button>
+          </.form>
+          <.form
+            for={%{}}
+            as={:withdrawal}
+            action={~p"/saldo/retiros"}
+            id="withdrawal-form"
+            phx-change="validate_withdrawal"
+            aria-labelledby="withdrawal-heading"
+            class="account-form"
+          >
+            <h2 id="withdrawal-heading" class="text-xl font-semibold">Retiro simulado</h2>
+            <p>No se transfiere dinero real. El importe queda reservado mientras se procesa.</p>
+            <p>Usa un importe positivo, entero o con hasta dos decimales.</p>
+            <input type="hidden" name="withdrawal[operation_id]" value={@withdrawal.operation_id} />
+            <PlayerPresentation.input
+              id="withdrawal-amount"
+              name="withdrawal[amount]"
+              value={@withdrawal.amount}
+              errors={@withdrawal.errors}
+              label="Importe en chapitas"
+              inputmode="decimal"
+              maxlength="16"
+              placeholder="0,00"
+              required
+            />
+            <button class="btn mt-3">Solicitar retiro simulado</button>
+          </.form>
+        </:forms>
+        <:history_details>
+          <section id="wallet-history-region" aria-label="Movimientos de saldo" class="space-y-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                id="wallet-refresh"
+                phx-click="wallet_refresh"
+                class="btn h-auto min-h-11 whitespace-normal"
+              >Volver a los últimos movimientos</button>
+              <button
+                :if={@history && @history.next_cursor}
+                type="button"
+                id="wallet-older"
+                phx-click="wallet_older"
+                class="btn h-auto min-h-11 whitespace-normal"
+              >Ver movimientos anteriores</button>
+            </div>
+            <p :if={@current && @current.new_count > 0} id="wallet-new-activity" role="status">
+              {@current.new_count} {if @current.new_count == 1,
+                do: "movimiento nuevo disponible",
+                else: "movimientos nuevos disponibles"}. Tu página se conserva; vuelve a los últimos cuando quieras.
+            </p>
+            <p :if={@history_state != :confirmed} id="wallet-history-error" role="status">
+              {if @history,
+                do: "Última página confirmada; no pudimos cargar la página solicitada.",
+                else: "Movimientos sin confirmar. No pudimos cargar esta consulta."}
+              <button
+                type="button"
+                id="wallet-history-retry"
+                phx-click="wallet_history_retry"
+                class="btn h-auto min-h-11 whitespace-normal"
+              >Reintentar esta página</button>
+            </p>
+            <div
+              id="wallet-history"
+              data-total={@history && @history.total}
+              data-first={@history && @history.first}
+              data-last={@history && @history.last}
+              data-complete={@history && to_string(@history.complete)}
+              data-read-at={@history && DateTime.to_iso8601(@history.read_at)}
+              class="space-y-3"
+            >
+              <%= if @history do %>
+                <p>
+                  Página {@history.page_number}: movimientos {@history.first}–{@history.last} de {@history.total} en esta consulta. Esta página no determina tu saldo ni tus totales de toda la cuenta.
+                </p>
+                <p class="text-sm">
+                  Consulta iniciada: {timestamp(@history.cohort_at)} UTC. Página leída: {timestamp(
+                    @history.read_at
+                  )} UTC. Los estados de esta página corresponden a esa lectura.
+                </p>
+                <p :if={@history.complete}>
+                  Fin de esta consulta. Puede haber movimientos nuevos fuera de ella.
+                </p>
+                <p :if={@operations == []}>Todavía no hay movimientos.</p>
+              <% end %>
+              <ul id="wallet-movements" class="utility-list">
+                <li
+                  :for={operation <- @operations}
+                  data-operation-id={operation.id}
+                  class="min-w-0 break-words"
+                >
+                  <span>{kind_label(operation.kind)}</span>
+                  <span :if={operation.kind not in ["match_settlement", "match_refund"]}> · {Money.format(
+                    operation.amount_minor
+                  )} · {status_label(operation)}</span>
+                  <span :if={operation.kind == "match_settlement" && @settlements[operation.id]}>
+                    · Entrada ya comprometida {Money.format(operation.amount_minor)} · Premio {Money.format(
+                      @settlements[operation.id]["prize_minor"]
+                    )} · Beneficio neto de una partida {Money.format(
+                      @settlements[operation.id]["net_minor"]
+                    )}
+                    <.link href={~p"/partidas/#{@settlements[operation.id]["match_id"]}/resultado"}>Ver resultado y comisión</.link>
+                  </span>
+                  <small class="block break-all text-base-content/80">{operation.id}</small>
+                  <span :if={operation.kind == "match_refund" && @settlements[operation.id]}>
+                    · Entrada ya comprometida {Money.format(operation.amount_minor)} · Reembolso {Money.format(
+                      @settlements[operation.id]["refund_minor"]
+                    )} · Beneficio neto de una partida {Money.format(
+                      @settlements[operation.id]["net_minor"]
+                    )} ·
+                    <.link href={~p"/partidas/#{@settlements[operation.id]["match_id"]}/resultado"}>Ver resultado</.link>
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </:history_details>
+      </JuegamuchachonDesign.Components.Utilities.activity>
+    </Layouts.player>
     """
   end
 

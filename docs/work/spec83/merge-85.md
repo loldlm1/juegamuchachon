@@ -1,6 +1,6 @@
 # Independent integration review — ticket 85
 
-**PASS for the local #85 candidate integration.** No blocking artwork or runtime finding remains. This does not complete specification83 or establish application, physical-device or revised-art performance acceptance. Reviewed [approved ticket](../../tickets/visual-identity-upgrade/02-culebreo-practice-and-items.md), specification stories16–35/66–73 and shared obligations, [owner direction and marked feedback](owner-direction.md), [worker evidence](issue-85.md), current identity sources and [reusable source contract](../../../design/identity/culebreo-kit.md).
+**PASS for the local #85 candidate integration.** No blocking artwork or runtime finding remains. This does not complete specification83 or establish application, physical-device or revised-art performance acceptance. Reviewed [approved ticket](../../tickets/visual-identity-upgrade/02-culebreo-practice-and-items.md), specification stories16–35/66–73 and shared obligations, [owner direction and marked feedback](owner-direction.md), [worker evidence](issue-85.md), current identity sources and [reusable source contract](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/culebreo-kit.md).
 
 | Revision | Evidence |
 | --- | --- |

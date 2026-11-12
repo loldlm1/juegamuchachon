@@ -1,0 +1,8 @@
+<Layouts.player flash={@flash} current_scope={@current_scope}>
+  <JuegamuchachonDesign.Components.Discovery.information
+    game={PlayerPresentation.game(@game)}
+    back_href="/"
+    actions={PlayerPresentation.actions(@game)}
+  />
+  <.link :if={Juegamuchachon.Catalog.snake_preview?(@game)} href={~p"/ranking"} class="text-link">Consultar ranking histórico</.link>
+</Layouts.player>

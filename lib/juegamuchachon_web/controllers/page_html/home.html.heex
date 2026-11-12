@@ -1,145 +1,30 @@
-<Layouts.app flash={@flash} current_scope={@current_scope}>
-  <section aria-labelledby="catalog-title" class="space-y-6">
-    <div>
-      <p class="text-sm font-semibold text-primary">Juegamuchachon</p>
-      <h1 id="catalog-title" class="text-3xl font-bold">Catálogo de juegos</h1>
-      <p>Descubre nuestros juegos y sus modalidades.</p>
-    </div>
-    <aside
-      :if={@current_scope && !Juegamuchachon.Accounts.User.email_verified?(@current_scope.user)}
-      class="alert block"
-    >
-      <p>Puedes explorar y practicar. Verifica tu correo para competir y usar saldo.</p>
-      <.link href={~p"/users/verification"}>Reenviar verificación</.link>
-    </aside>
-    <aside class="alert alert-info block" aria-label="Chapitas de prueba">
-      <h2 class="font-semibold">
-        Chapitas de prueba: saldo inicial de {Juegamuchachon.Money.format(0)}
-      </h2>
-      <p>
-        Son gratuitas, simuladas y sin valor monetario. No pueden comprarse, canjearse, retirarse como dinero real ni convertirse posteriormente en chapitas con valor monetario o bolívares reales.
-      </p>
-      <p>Referencia simulada: 1 chapita = Bs 1. No se transfiere dinero real.</p>
-    </aside>
-    <p :if={@games == []}>Estamos preparando el catálogo. Vuelve pronto.</p>
-    <.link
-      :if={@participation}
-      href={~p"/salas/#{@participation.room_id}"}
-      class="btn btn-primary"
-    >
-      Volver a mi sala
-    </.link>
-    <article
-      :for={game <- @games}
-      id={"game-#{game.slug}"}
-      class="card bg-base-200 border border-base-300 p-6 space-y-3"
-    >
-      <span class="text-sm">{game.category}</span>
-      <h2 class="text-xl font-bold">{game.title}</h2>
-      <div :if={Juegamuchachon.Catalog.que_bolas?(game)} class="space-y-3">
-        <p>Apunta, une bolas iguales y libera los grupos que quedan sin apoyo.</p>
-        <p>
-          Práctica a solas en tu navegador. Sin entrada, premios ni cambios en tus chapitas o ranking.
-        </p>
-        <p>Tres minutos, tres etapas de descenso y tableros privados en competición.</p>
-        <.form for={%{}} action={~p"/juegos/que-bolas/competicion"}>
-          <button
-            class="btn btn-primary"
-            disabled={!Juegamuchachon.Catalog.available?(game, :competition)}
-          >Ver salas de ¡Qué Bolas!</button>
-        </.form>
-        <p :if={!Juegamuchachon.Catalog.available?(game, :competition)}>
-          Competición: No disponible para nuevas entradas.
-        </p>
-        <.form for={%{}} action={~p"/juegos/que-bolas/practica"}>
-          <button
-            class="btn btn-primary"
-            disabled={!Juegamuchachon.Catalog.available?(game, :practice)}
-          >Practicar ¡Qué Bolas!</button>
-        </.form>
-        <p :if={!Juegamuchachon.Catalog.available?(game, :practice)}>
-          Práctica cerrada para nuevos accesos.
-        </p>
-      </div>
-      <div :if={Juegamuchachon.Catalog.rebulu?(game)} class="space-y-3">
-        <p>Intercambia piezas vecinas, forma combinaciones y encadena cascadas.</p>
-        <p>
-          Práctica a solas en tu navegador. Sin entrada, premios ni cambios en tus chapitas o ranking.
-        </p>
-        <p>Tres minutos, tres etapas de dificultad y tableros privados en competición.</p>
-        <.form for={%{}} action={~p"/juegos/rebulu/competicion"}>
-          <button
-            class="btn btn-primary"
-            disabled={!Juegamuchachon.Catalog.available?(game, :competition)}
-          >Ver salas de Rebulú</button>
-        </.form>
-        <p :if={!Juegamuchachon.Catalog.available?(game, :competition)}>
-          Competición: No disponible para nuevas entradas.
-        </p>
-        <.form for={%{}} action={~p"/juegos/rebulu/practica"}>
-          <button
-            class="btn btn-primary"
-            disabled={!Juegamuchachon.Catalog.available?(game, :practice)}
-          >Practicar Rebulú</button>
-        </.form>
-        <p :if={!Juegamuchachon.Catalog.available?(game, :practice)}>
-          Práctica cerrada para nuevos accesos.
-        </p>
-      </div>
-      <div :if={Juegamuchachon.Catalog.staging_example?(game)} class="space-y-3">
-        <p>
-          Juego temporal para probar salas y partidas en staging. Muévete para sumar puntos; consulta las condiciones de cada sala antes de reservar tu entrada.
-        </p>
-        <p>
-          Competición con chapitas de prueba. Práctica a solas con un bot, sin entrada ni premios.
-        </p>
-        <p :if={!@current_scope}>Inicia sesión para jugar.</p>
-        <div class="flex flex-wrap gap-3">
-          <.form for={%{}} action={~p"/juegos/ejemplo-staging/competicion"}>
-            <button
-              class="btn btn-primary"
-              disabled={!Juegamuchachon.Catalog.available?(game, :competition)}
-            >Entrar a competición</button>
-          </.form>
-          <.form for={%{}} action={~p"/juegos/ejemplo-staging/practica"}>
-            <button class="btn" disabled={!Juegamuchachon.Catalog.available?(game, :practice)}>Iniciar práctica</button>
-          </.form>
-        </div>
-        <p :if={!Juegamuchachon.Catalog.available?(game, :competition)}>
-          Competición cerrada para nuevas entradas. Puedes volver a tu sala si ya participas.
-        </p>
-        <p :if={!Juegamuchachon.Catalog.available?(game, :practice)}>
-          Práctica cerrada para nuevos accesos.
-        </p>
-      </div>
-      <div :if={Juegamuchachon.Catalog.snake_preview?(game)} class="space-y-3">
-        <p>Antes llamado Serpientes. Estamos preparando una futura versión de Culebreo.</p>
-        <p>Aún no está disponible. Puedes consultar tus resultados anteriores y el ranking.</p>
-        <p>Competición: No disponible</p>
-        <p>Práctica: No disponible</p>
-        <div class="flex flex-wrap gap-3">
-          <button class="btn" disabled>Entrar a competición</button>
-          <button class="btn" disabled>Iniciar práctica</button>
-        </div>
-        <.link href={~p"/ranking"}>Consultar ranking histórico</.link>
-      </div>
-      <div
-        :if={
-          !Juegamuchachon.Catalog.rebulu?(game) &&
-            !Juegamuchachon.Catalog.que_bolas?(game) &&
-            !Juegamuchachon.Catalog.staging_example?(game) &&
-            !Juegamuchachon.Catalog.snake_preview?(game)
-        }
-        class="space-y-3"
-      >
-        <p>Estamos preparando este juego. Aún no está disponible.</p>
-        <p>Competición: No disponible</p>
-        <p>Práctica: No disponible</p>
-        <div class="flex flex-wrap gap-3">
-          <button class="btn" disabled>Entrar a competición</button>
-          <button class="btn" disabled>Iniciar práctica</button>
-        </div>
-      </div>
-    </article>
-  </section>
-</Layouts.app>
+<Layouts.player flash={@flash} current_scope={@current_scope}>
+  <aside
+    :if={@current_scope && !Juegamuchachon.Accounts.User.email_verified?(@current_scope.user)}
+    class="notice"
+  >
+    <p>Puedes explorar y practicar. Verifica tu correo para competir y usar saldo.</p>
+    <.link href={~p"/users/verification"}>Reenviar verificación</.link>
+  </aside>
+  <aside class="notice" aria-label="Chapitas de prueba">
+    <h2 class="font-semibold">
+      Chapitas de prueba: saldo inicial de {Juegamuchachon.Money.format(0)}
+    </h2>
+    <p>
+      Son gratuitas, simuladas y sin valor monetario. No pueden comprarse, canjearse, retirarse como dinero real ni convertirse posteriormente en chapitas con valor monetario o bolívares reales.
+    </p>
+    <p>Referencia simulada: 1 chapita = Bs 1. No se transfiere dinero real.</p>
+  </aside>
+  <p :if={@games == []}>Estamos preparando el catálogo. Vuelve pronto.</p>
+  <.link
+    :if={@participation}
+    href={~p"/salas/#{@participation.room_id}"}
+    class="btn btn-primary"
+  >
+    Volver a mi sala
+  </.link>
+  <JuegamuchachonDesign.Components.Discovery.catalog
+    title="Catálogo de juegos"
+    games={Enum.map(@games, &PlayerPresentation.game/1)}
+  />
+</Layouts.player>

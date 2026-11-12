@@ -6,7 +6,7 @@ import {mountBolasCompetition,validOwnState,validShotAction} from './competitive
 class Element extends EventTarget{
  textContent='';hidden=false;disabled=false;open=false;className='';children:Element[]=[];isConnected=true;dataset:Record<string,string>={gameKey:'que-bolas',gameAdapter:'bolas-authoritative-v1',matchId:'match',userId:'7'}
  attrs:Record<string,string>={};gameCleanup?:()=>void;nodes=new Map<string,Element>();ownerDocument={querySelector:()=>({content:'csrf'}),createElement:()=>new Element()}
- replaceChildren(...n:Element[]){this.children=n}append(...n:Element[]){this.children.push(...n)}setAttribute(k:string,v:string){this.attrs[k]=v}focus(){}
+ replaceChildren(...n:Element[]){this.children=n}append(...n:Element[]){this.children.push(...n)}setAttribute(k:string,v:string){this.attrs[k]=v}getAttribute(k:string){return this.attrs[k]??null}focus(){}
  querySelector(k:string){if(!this.nodes.has(k))this.nodes.set(k,new Element());return this.nodes.get(k)!}
 }
 class Reply{callbacks:Record<string,(x:any)=>any>={};receive(t:string,f:any){this.callbacks[t]=f;return this}reply(t:string,v:any){return this.callbacks[t]?.(v)}}
@@ -93,14 +93,14 @@ test('ordinary authoritative ticks preserve the causal animation while its compl
  const root=new Element(),h=harness();let release=()=>{};h.view.animate=()=>new Promise<void>(r=>release=r)
  await mountBolasCompetition(root as any,h.loader as any);h.channel.joined.reply('ok',state())
  h.channel.events.state({...state(1,10,1),lastAction:action()});const cancelled=h.cancelled
- h.channel.events.state({...state(1,10,2),lastAction:action(),elapsed_ms:500,elapsedMs:500,remainingMs:179500})
- assert.equal(h.cancelled,cancelled);release();await Promise.resolve();await Promise.resolve();assert.equal(h.drawn.elapsedMs,500);root.gameCleanup!()
+ h.channel.events.state({...state(1,10,2),lastAction:action(),balls:[{...ball,y:-800}],elapsed_ms:500,elapsedMs:500,remainingMs:179500})
+ assert.equal(h.cancelled,cancelled);release();await Promise.resolve();await Promise.resolve();assert.equal(h.drawn.balls[0].y,-800);root.gameCleanup!()
 }))
 test('reconnection cancels presentation and immediately redraws its fresh confirmed own board',()=>windowFor(async()=>{
  const root=new Element(),h=harness();h.view.animate=()=>new Promise<void>(()=>{})
  await mountBolasCompetition(root as any,h.loader as any);h.channel.joined.reply('ok',state());h.channel.events.state({...state(1,10,1),lastAction:action()})
- h.channel.events.error();h.channel.joined.reply('ok',{...state(1,10,2),lastAction:action(),elapsed_ms:60000,elapsedMs:60000,remainingMs:120000,phase:2})
- assert.equal(h.drawn.elapsedMs,60000);root.gameCleanup!()
+ h.channel.events.error();h.channel.joined.reply('ok',{...state(1,10,2),lastAction:action(),balls:[{...ball,y:-700}],elapsed_ms:60000,elapsedMs:60000,remainingMs:120000,phase:2})
+ assert.equal(h.drawn.balls[0].y,-700);root.gameCleanup!()
 }))
 
 test('temporary transport loss retains last complete rows; obsolete access probes cannot deny a new join, changed room or disposed view',async()=>{
@@ -143,4 +143,35 @@ test('intentional terminal disconnect never probes, rejoins or changes the saved
  h.channel.events.state({status:'settled',completed:true,duration_ms:180000,elapsed_ms:180000,revision:1,standings:standings()})
  const connections=h.connected;h.lose();h.channel.events.error();h.channel.events.close();h.channel.joined.reply('ok',state(10))
  await new Promise(r=>setImmediate(r));assert.equal(probes,0);assert.equal(h.connected,connections);assert.equal(root.dataset.status,'settled');assert.equal(root.querySelector('#bolas-time').textContent,'0:00');root.gameCleanup!()
+}))
+
+
+test('owned source startup receives the pinned assets and aborts on exit before a late view resolves',()=>windowFor(async()=>{
+ const root=new Element(),h=harness();let resolve:any,options:any
+ const pending=mountBolasCompetition(root as any,async()=>({...await h.loader(),createBoardView:(_:any,_callbacks:any,opts:any)=>{options=opts;return new Promise(r=>resolve=r)}}) as any)
+ await new Promise(r=>setImmediate(r))
+ assert.equal(options?.assetBase,'/games/que-bolas/0.2.0/assets/')
+ assert.equal(options.signal.aborted,false);root.gameCleanup!();assert.equal(options.signal.aborted,true)
+ resolve(h.view);await pending;assert.equal(h.destroyed,1);assert.equal(h.connected,0)
+}))
+test('source renderer receives only revealed board fields and optional sound belongs to its live view',()=>windowFor(async()=>{
+ const root=new Element(),h=harness();let enabled:any[]=[];(h.view as any).setAudioEnabled=(value:boolean)=>enabled.push(value)
+ await mountBolasCompetition(root as any,h.loader as any);h.channel.joined.reply('ok',state())
+ assert.deepEqual(Object.keys(h.drawn).sort(),['balls','pendingShot','queue'])
+ root.querySelector('#bolas-audio').dispatchEvent(new Event('click'));assert.deepEqual(enabled,[true])
+ h.channel.events.access({status:'denied'});assert.equal(root.querySelector('#bolas-audio').disabled,true)
+ assert.equal(root.dataset.sequence,undefined);assert.equal(root.dataset.revision,undefined);root.gameCleanup!()
+}))
+
+test('obsolete timeout and rejected animation cannot cancel a newer authorized presentation',()=>windowFor(async()=>{
+ const root=new Element(),h=harness();let reject:(error:Error)=>void=()=>{}
+ h.view.animate=()=>new Promise<void>((_resolve,r)=>reject=r)
+ await mountBolasCompetition(root as any,h.loader as any);h.channel.joined.reply('ok',state())
+ h.callbacks.fire();const old=h.channel.pushes[0]
+ old.reply.reply('ok',{seq:1,snapshot:state(1)})
+ h.channel.events.state({...state(1,10,2),lastAction:action()})
+ h.channel.events.error();h.channel.joined.reply('ok',state(1,10,3));const cancelled=h.cancelled
+ reject(Error('obsolete effect'));await new Promise(r=>setImmediate(r))
+ assert.equal(h.cancelled,cancelled)
+ old.reply.reply('timeout',{});assert.equal(root.dataset.status,'running');root.gameCleanup!()
 }))

@@ -1,0 +1,180 @@
+{
+  "repository": "loldlm1/juegamuchachon",
+  "parent_issue": 148,
+  "checked_at_utc": "2026-11-12T01:13:58.871196+00:00",
+  "status": "primary and independent live verification passed",
+  "ticket_count": 12,
+  "acceptance_criterion_count": 97,
+  "source_user_story_count": 100,
+  "direct_native_edge_count": 15,
+  "source_sha256": "b6e2e125fbbd72c017b6f096a76423e813e3b6a27220763136fcfdadd1ced80f",
+  "owner_resource_amendment_recorded": true,
+  "parent_title_body_state_labels_comments_assignees_unchanged": true,
+  "native_child_numbers": [
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160
+  ],
+  "initial_frontier_issue_numbers": [
+    149,
+    152
+  ],
+  "all_bodies_titles_labels_states_assignees_match": true,
+  "all_native_parent_links_match": true,
+  "all_forward_reverse_dependencies_match": true,
+  "approved_source_hashes_unchanged": true,
+  "application_tests_run": false,
+  "implementation_started": false,
+  "independent_live_audit": {
+    "status": "pass",
+    "checked_at_utc": "2026-11-12T01:14:02Z",
+    "findings": [],
+    "scope": "all12 bodies/titles/status/labels/assignees; native parents and child set;15 forward/reverse edges; unchanged parent and source hashes"
+  },
+  "tickets": [
+    {
+      "key": "T01",
+      "number": 149,
+      "body_sha256": "58338722d32c0b942a3b8bee8bbc1eef706f67698d3dfbb5b6f5dfad661d5093",
+      "blocked_by": [],
+      "blocking": [
+        150,
+        151,
+        157
+      ]
+    },
+    {
+      "key": "T02",
+      "number": 150,
+      "body_sha256": "92389d37f7ff455667aacfbfae4122989f12bf17864383718c81e51ca1679441",
+      "blocked_by": [
+        149
+      ],
+      "blocking": [
+        158
+      ]
+    },
+    {
+      "key": "T03",
+      "number": 151,
+      "body_sha256": "bae4f4770eda18fbe2fd182c5062bf3b6184779304f383aabb055ce30456c23f",
+      "blocked_by": [
+        149
+      ],
+      "blocking": [
+        159
+      ]
+    },
+    {
+      "key": "T04",
+      "number": 152,
+      "body_sha256": "545ec2b53e3e9f777885f7c72ca7f7e0c9c3a2bd12338d282dd8dcc24d6467d7",
+      "blocked_by": [],
+      "blocking": [
+        153,
+        155
+      ]
+    },
+    {
+      "key": "T05",
+      "number": 153,
+      "body_sha256": "53390cddebf4036734e372586986c20f86fbd06a96b04169253c50ba070db8bb",
+      "blocked_by": [
+        152
+      ],
+      "blocking": [
+        154
+      ]
+    },
+    {
+      "key": "T06",
+      "number": 154,
+      "body_sha256": "b417f032e34d6b8105bf842cd78c430ef1e5df845a414755b2bd25d76df10470",
+      "blocked_by": [
+        153
+      ],
+      "blocking": [
+        160
+      ]
+    },
+    {
+      "key": "T07",
+      "number": 155,
+      "body_sha256": "bb9b2cbebc85764eff4f6dbeb2d88ab201764a8d3d1ca0f7c52c2df1764266bd",
+      "blocked_by": [
+        152
+      ],
+      "blocking": [
+        156
+      ]
+    },
+    {
+      "key": "T08",
+      "number": 156,
+      "body_sha256": "9d904a4118250bf2cd9984191561dbc0c5dc73f275a685c03faa282685594c51",
+      "blocked_by": [
+        155
+      ],
+      "blocking": [
+        160
+      ]
+    },
+    {
+      "key": "T09",
+      "number": 157,
+      "body_sha256": "65487283ecd0030425fe4946b94ee9cf148d16a877f36bfe40efacbf053ea9dc",
+      "blocked_by": [
+        149
+      ],
+      "blocking": [
+        158,
+        159
+      ]
+    },
+    {
+      "key": "T10",
+      "number": 158,
+      "body_sha256": "20fe7db8fc20b8872b913da990028c653d919ccb1f0f9fe5a012be828bd14cf3",
+      "blocked_by": [
+        150,
+        157
+      ],
+      "blocking": [
+        160
+      ]
+    },
+    {
+      "key": "T11",
+      "number": 159,
+      "body_sha256": "82a9ad81a2a24ebe68e2e497519a6a8f40ff3663f567d00caaf5dea389cb7877",
+      "blocked_by": [
+        151,
+        157
+      ],
+      "blocking": [
+        160
+      ]
+    },
+    {
+      "key": "T12",
+      "number": 160,
+      "body_sha256": "69614758db2b71f229d855095080fdd5230f13ecebd75eb4ea9ac88b016891cc",
+      "blocked_by": [
+        154,
+        156,
+        158,
+        159
+      ],
+      "blocking": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+/* The adopted design revision and input hashes are recorded in vendor/juegamuchachon_design/PROVENANCE.json. */
+@import "tailwindcss" source(none);
+@import "../../vendor/juegamuchachon_design/identity/tokens.css";
+@import "../../vendor/juegamuchachon_design/assets/css/theme.css";
+@import "../../vendor/juegamuchachon_design/assets/css/presentation.css";
+@import "./rebulu.css";
+@import "./bolas.css";
+@source "../../vendor/juegamuchachon_design/lib";
+@source "../../lib/juegamuchachon_web";
+@plugin "../vendor/heroicons";
+@plugin "daisyui" { themes: false; }
+[data-phx-session], [data-phx-teleported-src] { display: contents; }
+
+/* Source game mounts remain in normal player-shell scroll flow. */
+.page:has(.rebulu-runtime-host, .bolas-runtime-host, .rebulu-competition, .bolas-competition) { min-width: 0; }
+.rebulu-runtime-host, .bolas-runtime-host { display: grid; justify-items: center; }
+.page > .rebulu-competition { max-width: 64rem; margin-inline: auto; }

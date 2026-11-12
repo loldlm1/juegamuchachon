@@ -17,7 +17,7 @@ defmodule JuegamuchachonWeb do
   those modules here.
   """
 
-  def static_paths, do: ~w(assets fonts images licenses favicon.ico robots.txt)
+  def static_paths, do: ~w(assets games brand fonts images licenses favicon.ico robots.txt)
 
   def router do
     quote do
@@ -95,6 +95,7 @@ defmodule JuegamuchachonWeb do
       # Common modules used in templates
       alias Phoenix.LiveView.JS
       alias JuegamuchachonWeb.Layouts
+      alias JuegamuchachonWeb.PlayerPresentation
 
       # Routes generation with the ~p sigil
       unquote(verified_routes())

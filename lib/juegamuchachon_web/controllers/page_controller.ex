@@ -9,6 +9,13 @@ defmodule JuegamuchachonWeb.PageController do
     )
   end
 
+  def information(conn, %{"slug" => slug}) do
+    case Enum.find(Catalog.list_public_games(), &(&1.slug == slug)) do
+      nil -> send_resp(conn, :not_found, "No disponible.")
+      game -> render(conn, :information, game: game)
+    end
+  end
+
   def terms(conn, _params), do: render(conn, :terms)
 
   def launch(conn, %{"slug" => "que-bolas", "mode" => "practica"}) do

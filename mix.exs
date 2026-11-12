@@ -4,7 +4,7 @@ defmodule Juegamuchachon.MixProject do
   def project do
     [
       app: :juegamuchachon,
-      version: "0.2.0",
+      version: "0.3.0",
       elixir: "~> 1.20.5",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
@@ -33,8 +33,8 @@ defmodule Juegamuchachon.MixProject do
   end
 
   # Specifies which paths to compile per environment.
-  defp elixirc_paths(:test), do: ["lib", "test/support"]
-  defp elixirc_paths(_), do: ["lib"]
+  defp elixirc_paths(:test), do: ["lib", "vendor/juegamuchachon_design/lib", "test/support"]
+  defp elixirc_paths(_), do: ["lib", "vendor/juegamuchachon_design/lib"]
 
   # Specifies your project dependencies.
   #
@@ -88,13 +88,19 @@ defmodule Juegamuchachon.MixProject do
       test: ["esbuild snake_practice", "ecto.create --quiet", "ecto.migrate --quiet", "test"],
       "assets.setup": ["cmd npm ci --ignore-scripts --no-fund", "esbuild.install --if-missing"],
       "assets.build": [
+        "cmd node scripts/verify-rebulu.mjs",
+        "cmd node scripts/verify-bolas.mjs",
         "compile",
         "tailwind juegamuchachon",
+        "tailwind player_design",
         "esbuild juegamuchachon",
         "esbuild snake_practice"
       ],
       "assets.deploy": [
+        "cmd node scripts/verify-rebulu.mjs",
+        "cmd node scripts/verify-bolas.mjs",
         "tailwind juegamuchachon --minify",
+        "tailwind player_design --minify",
         "esbuild juegamuchachon --minify",
         "esbuild snake_practice --minify",
         "phx.digest"

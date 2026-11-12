@@ -1,0 +1,6 @@
+# Immutable imported inputs and generated release bytes are hash-verified.
+# Preserve their original line endings, including bundled third-party notices.
+vendor/juegamuchachon_games/** -text -whitespace
+priv/static/games/** -text -whitespace
+priv/static/licenses/rebulu.txt -text -whitespace
+priv/static/licenses/que-bolas.txt -text -whitespace

@@ -7,30 +7,17 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <div class="mx-auto max-w-md space-y-5">
-        <div class="text-center">
-          <.header>
-            Crear cuenta
-            <:subtitle>
-              ¿Ya tienes cuenta?
-              <.link navigate={~p"/users/log-in"} class="font-semibold text-brand hover:underline">
-                Iniciar sesión
-              </.link>
-              para entrar a tu cuenta.
-            </:subtitle>
-          </.header>
-        </div>
-
-        <p class="rounded-lg bg-base-200 p-4 text-sm leading-6">
-          Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje.
-        </p>
+    <Layouts.player flash={@flash} current_scope={@current_scope}>
+      <PlayerPresentation.account
+        title="Crear cuenta"
+        intro="Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje."
+      >
         <.form
           for={@form}
           id="registration_form"
           phx-submit="save"
           phx-change="validate"
-          class="space-y-5"
+          class="account-form"
         >
           <input type="hidden" name="user[terms_version]" value={User.terms_version()} />
           <p
@@ -49,7 +36,7 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
             {translate_error(error)}
           </p>
           <div>
-            <.input
+            <PlayerPresentation.input
               field={@form[:username]}
               type="text"
               label="Nombre de usuario"
@@ -65,7 +52,7 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
               Entre 3 y 20 letras de la A a la Z, números o guiones bajos. Será público y no se podrá cambiar.
             </p>
           </div>
-          <.input
+          <PlayerPresentation.input
             field={@form[:email]}
             type="email"
             label="Correo electrónico"
@@ -75,7 +62,7 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
           />
 
           <div>
-            <.input
+            <PlayerPresentation.input
               field={@form[:password]}
               type="password"
               label="Contraseña"
@@ -91,7 +78,11 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
           </div>
 
           <div class="rounded-lg border border-base-300 p-4">
-            <.input field={@form[:accept_terms]} type="checkbox" label="Acepto los términos" />
+            <PlayerPresentation.input
+              field={@form[:accept_terms]}
+              type="checkbox"
+              label="Acepto los términos"
+            />
             <.link href="/terminos" target="_blank" class="inline-flex min-h-11 items-center text-sm">Leer términos de uso</.link>
           </div>
 
@@ -99,8 +90,9 @@ defmodule JuegamuchachonWeb.UserLive.Registration do
             Crear cuenta
           </.button>
         </.form>
-      </div>
-    </Layouts.app>
+        <.link navigate={~p"/users/log-in"} class="text-link">Iniciar sesión</.link>
+      </PlayerPresentation.account>
+    </Layouts.player>
     """
   end
 

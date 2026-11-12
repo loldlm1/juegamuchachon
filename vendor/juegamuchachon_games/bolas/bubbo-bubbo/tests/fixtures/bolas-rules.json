@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "source": "pixijs/open-games@83b46762a5572430a94c01091353d0fa3d9909a4/bubbo-bubbo",
+  "semantics": "bolas-source-logical-drop-groups-finite-pressure-v1",
+  "provenance": {
+    "method": "Independent source inspection, hex-graph reasoning, score arithmetic and approved adaptation timing; no candidate reducer output was used as an expected value.",
+    "sourceRules": ["src/game/boardConfig.ts", "src/game/systems/LevelSystem.ts:245-274,311-324,487-563,575-581,619-668,852-914,1042-1057", "src/game/systems/PowerSystem.ts:38-115", "src/game/systems/ScoreSystem.ts:38-58", "src/game/systems/PhysicsSystem.ts:87-104"],
+    "adaptationRules": ["docs/tickets/pixi-puzzle-game-adaptations/09-que-bolas-timed-practice.md", "docs/specs/pixi-puzzle-game-adaptations.md"],
+    "distinction": "Minute phases, fixed deadline, logical detachment awards and finite flight/snap bounds are selected adaptations. Four colours, stagger, urgency, power generation/use, drop groups and static danger are source rules."
+  },
+  "geometry": {
+    "ordinaryKeys": ["yellow", "green", "red", "blue"],
+    "specialKeys": ["bomb", "super", "timer"],
+    "width": 428,
+    "diameterFraction": [428, 13],
+    "startingLines": 10,
+    "openingLineCounts": [12, 13, 12, 13, 12, 13, 12, 13, 12, 13],
+    "openingCount": 125,
+    "neighbours": [[-2, 0], [2, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]]
+  },
+  "boundaries": [
+    {"elapsedMs": 59999, "phase": 1, "remainingMs": 120001, "ordinaryRowMs": 3000, "accept": true},
+    {"elapsedMs": 60000, "phase": 2, "remainingMs": 120000, "ordinaryRowMs": 2500, "accept": true},
+    {"elapsedMs": 60001, "phase": 2, "remainingMs": 119999, "ordinaryRowMs": 2500, "accept": true},
+    {"elapsedMs": 119999, "phase": 2, "remainingMs": 60001, "ordinaryRowMs": 2500, "accept": true},
+    {"elapsedMs": 120000, "phase": 3, "remainingMs": 60000, "ordinaryRowMs": 2000, "accept": true},
+    {"elapsedMs": 120001, "phase": 3, "remainingMs": 59999, "ordinaryRowMs": 2000, "accept": true},
+    {"elapsedMs": 179999, "phase": 3, "remainingMs": 1, "ordinaryRowMs": 2000, "accept": true},
+    {"elapsedMs": 180000, "phase": 3, "remainingMs": 0, "ordinaryRowMs": 2000, "accept": false},
+    {"elapsedMs": 180001, "phase": 3, "remainingMs": 0, "ordinaryRowMs": 2000, "accept": false}
+  ],
+  "urgency": [
+    {"name": "seven-logical-lines-phase-one", "lineCount": 7, "phase": 1, "rowMs": 150},
+    {"name": "seven-logical-lines-phase-two", "lineCount": 7, "phase": 2, "rowMs": 150},
+    {"name": "seven-logical-lines-phase-three", "lineCount": 7, "phase": 3, "rowMs": 150},
+    {"name": "eight-logical-lines-phase-one", "lineCount": 8, "phase": 1, "rowMs": 3000},
+    {"name": "eight-logical-lines-phase-two", "lineCount": 8, "phase": 2, "rowMs": 2500},
+    {"name": "eight-logical-lines-phase-three", "lineCount": 8, "phase": 3, "rowMs": 2000},
+    {"name": "interior-empty-line-counts", "logicalLineOccupancy": [1, 1, 0, 1, 1, 1, 1, 1], "lineCount": 8, "populatedLineCount": 7, "phase": 2, "rowMs": 2500, "reason": "Source garbageCollectLines removes only empty bottom lines; an interior hole remains in lines.length."},
+    {"name": "empty-bottom-lines-trim", "logicalLineOccupancy": [1, 1, 0, 1, 1, 1, 1, 0, 0], "lineCountAfterTrim": 7, "phase": 2, "rowMs": 150}
+  ],
+  "capturedRows": [
+    {"name": "ordinary-row-crosses-first-minute", "scheduledAtMs": 59900, "lineCountBefore": 8, "capturedPhase": 1, "capturedRowMs": 3000, "observeAtMs": 63000, "expectedCompletionAtMs": 62900, "expectedNextPhase": 2, "expectedNextRowMs": 2500, "expectedNextRowElapsedMs": 100},
+    {"name": "ordinary-row-crosses-second-minute", "scheduledAtMs": 119900, "lineCountBefore": 8, "capturedPhase": 2, "capturedRowMs": 2500, "observeAtMs": 122500, "expectedCompletionAtMs": 122400, "expectedNextPhase": 3, "expectedNextRowMs": 2000, "expectedNextRowElapsedMs": 100},
+    {"name": "urgency-captured-before-top-insert", "scheduledAtMs": 60000, "lineCountBefore": 7, "capturedPhase": 2, "capturedRowMs": 150, "lineCountAfterInsert": 8, "expectedCompletionAtMs": 60150, "expectedNextPhase": 2, "expectedNextRowMs": 2500},
+    {"name": "ordinary-row-does-not-shorten-when-sparse", "scheduledAtMs": 1000, "lineCountBefore": 8, "capturedPhase": 1, "capturedRowMs": 3000, "sparseAtMs": 2000, "lineCountAfterRemoval": 7, "expectedCompletionAtMs": 4000, "expectedNextRowMs": 150},
+    {"name": "freeze-crosses-minute-without-pausing-common-clock", "scheduledAtMs": 58000, "lineCountBefore": 8, "capturedPhase": 1, "capturedRowMs": 3000, "freezeAtMs": 59000, "freezeMs": 5000, "observeAtMs": 64000, "expectedPhase": 2, "expectedRowElapsedMs": 1000, "expectedRemainingMs": 116000, "expectedFreezeMs": 0, "expectedCompletionAtMs": 66000, "expectedNextRowMs": 2500},
+    {"name": "freeze-ends-at-fixed-deadline", "scheduledAtMs": 174000, "lineCountBefore": 8, "capturedPhase": 3, "capturedRowMs": 2000, "freezeAtMs": 175000, "freezeMs": 5000, "observeAtMs": 180000, "expectedRemainingMs": 0, "expectedRowElapsedMs": 1000, "expectedFurtherRows": 0}
+  ],
+  "attachments": [
+    {"name": "fresh-three-ordinary-group", "cells": [[2, 0, "red"], [4, 0, "red"], [10, 0, "green"]], "shot": [3, 1, "red"], "precondition": {"score": 0, "dropGroup": 0, "groupCounts": {}}, "expected": {"matchedCount": 3, "detachedCells": [], "destroyedKeys": [], "powers": [], "scoreDelta": 60, "score": 60, "dropGroup": 1, "groupCount": 3, "freezeMs": 0, "survivorCellsBeforePressure": [[10, 0, "green"]]}},
+    {"name": "three-ordinary-with-two-unsupported", "cells": [[2, 0, "red"], [4, 0, "red"], [10, 0, "green"], [1, 1, "blue"], [0, 2, "blue"]], "shot": [3, 1, "red"], "precondition": {"score": 0, "dropGroup": 0, "groupCounts": {}}, "expected": {"matchedCount": 3, "detachedCells": [[1, 1, "blue"], [0, 2, "blue"]], "destroyedKeys": [], "powers": [], "scoreDelta": 150, "score": 150, "dropGroup": 1, "groupCount": 5, "freezeMs": 0, "survivorCellsBeforePressure": [[10, 0, "green"]]}},
+    {"name": "power-only-uses-existing-zero-group", "cells": [[2, 0, "timer"], [10, 0, "green"]], "shot": [3, 1, "red"], "precondition": {"score": 0, "dropGroup": 0, "groupCounts": {}}, "expected": {"matchedCount": 0, "detachedCells": [[3, 1, "red"]], "destroyedKeys": ["timer"], "powers": ["timer"], "scoreDelta": 10, "score": 10, "dropGroup": 0, "groupCount": 1, "freezeMs": 5000}},
+    {"name": "later-power-only-detachment-continues-earned-group", "cells": [[2, 0, "timer"], [10, 0, "green"]], "shot": [3, 1, "red"], "precondition": {"score": 60, "dropGroup": 1, "groupCounts": {"1": 3}}, "expected": {"matchedCount": 0, "detachedCells": [[3, 1, "red"]], "destroyedKeys": ["timer"], "powers": ["timer"], "scoreDelta": 40, "score": 100, "dropGroup": 1, "groupCount": 4, "freezeMs": 5000}},
+    {"name": "row-destroyed-special-is-not-a-scoring-drop-or-chain", "cells": [[2, 0, "super"], [4, 0, "bomb"], [8, 0, "blue"], [16, 0, "green"], [17, 1, "red"]], "shot": [1, 1, "yellow"], "precondition": {"score": 0, "dropGroup": 0, "groupCounts": {}}, "expected": {"matchedCount": 2, "detachedCount": 2, "destroyedKeys": ["super", "bomb"], "powers": ["super"], "scoreDelta": 100, "score": 100, "dropGroup": 0, "groupCount": 4, "freezeMs": 0}},
+    {"name": "bomb-dropped-special-scores-without-chain", "cells": [[2, 0, "bomb"], [4, 0, "timer"], [10, 0, "green"], [3, 1, "blue"]], "shot": [1, 1, "red"], "precondition": {"score": 0, "dropGroup": 0, "groupCounts": {}}, "expected": {"matchedCount": 3, "matchedIncludes": ["timer"], "detachedCells": [], "destroyedKeys": ["bomb"], "powers": ["bomb"], "scoreDelta": 60, "score": 60, "dropGroup": 0, "groupCount": 3, "freezeMs": 0}},
+    {"name": "unsupported-special-scores-without-activation", "cells": [[2, 0, "red"], [4, 0, "red"], [10, 0, "green"], [1, 1, "blue"], [0, 2, "timer"]], "shot": [3, 1, "red"], "precondition": {"score": 0, "dropGroup": 0, "groupCounts": {}}, "expected": {"matchedCount": 3, "detachedCells": [[1, 1, "blue"], [0, 2, "timer"]], "destroyedKeys": [], "powers": [], "scoreDelta": 150, "score": 150, "dropGroup": 1, "groupCount": 5, "freezeMs": 0}},
+    {"name": "special-does-not-expand-from-deeper-ordinary", "cells": [[2, 0, "red"], [4, 0, "timer"], [10, 0, "green"]], "shot": [1, 1, "red"], "precondition": {"score": 0, "dropGroup": 0, "groupCounts": {}}, "expected": {"matchedCount": 0, "detachedCells": [], "destroyedKeys": [], "powers": [], "scoreDelta": 0, "score": 0, "dropGroup": 0, "groupCount": 0, "freezeMs": 0}}
+  ],
+  "generation": {
+    "scope": "First new grid bubble on an empty grid with ordinary weights 0.5 each. Seed/draw integers are independently computed xorshift32 arithmetic for the selected deterministic adaptation, not upstream Math.random or candidate-engine output.",
+    "every": 3,
+    "chance": 0.01,
+    "specialChoiceOrder": ["bomb", "super", "timer"],
+    "cases": [
+      {"name": "second-spawn-skips-special-trial", "spawnCountBefore": 1, "seed": 1, "firstDrawUint": 270369, "expectedFirstKey": "yellow", "specialTrialDraws": 0},
+      {"name": "third-spawn-bomb", "spawnCountBefore": 2, "seed": 1, "trialUint": 270369, "choiceUint": 67634689, "expectedFirstKey": "bomb", "specialTrialDraws": 1},
+      {"name": "third-spawn-super", "spawnCountBefore": 2, "seed": 22, "trialUint": 5948151, "choiceUint": 1485164629, "expectedFirstKey": "super", "specialTrialDraws": 1},
+      {"name": "third-spawn-timer", "spawnCountBefore": 2, "seed": 43, "trialUint": 11101449, "choiceUint": 2902602413, "expectedFirstKey": "timer", "specialTrialDraws": 1},
+      {"name": "third-spawn-failed-one-percent-trial", "spawnCountBefore": 2, "seed": 1000, "trialUint": 266172694, "ordinaryUint": 3204629577, "expectedFirstKey": "red", "specialTrialDraws": 1}
+    ]
+  },
+  "danger": [
+    {"name": "attached-lower-edge-equality", "bodyState": "attached", "lowerEdgeY": -145, "lost": false},
+    {"name": "attached-lower-edge-positive-crossing", "bodyState": "attached", "lowerEdgeY": -144.999, "lost": true},
+    {"name": "detached-falling-past-line", "bodyState": "detached", "lowerEdgeY": -100, "lost": false, "additionalScore": 0},
+    {"name": "projectile-is-not-attached-danger", "bodyState": "projectile", "lowerEdgeY": -100, "lost": false}
+  ],
+  "loss": {
+    "name": "one-local-run-lost-before-common-deadline",
+    "lostAtMs": 12345,
+    "earnedScore": 150,
+    "observeAtMs": [60000, 120000, 179999, 180000, 180001],
+    "expectedRemainingMs": [120000, 60000, 1, 0, 0],
+    "expectedScore": 150,
+    "expectedAdditionalRows": 0,
+    "automaticRespawns": 0,
+    "restart": {"distinctRun": true, "remainingMs": 180000, "score": 0, "oldContinuationIgnored": true},
+    "exit": {"disposedOnce": true, "oldContinuationIgnored": true}
+  },
+  "capturedShots": [
+    {"name": "accepted-before-first-minute", "acceptedAtMs": 59999, "capturedPhase": 1, "continuedAtMs": 60000, "nextAcceptedPhase": 2},
+    {"name": "accepted-before-second-minute", "acceptedAtMs": 119999, "capturedPhase": 2, "continuedAtMs": 120000, "nextAcceptedPhase": 3}
+  ],
+  "deadlineContinuation": {
+    "name": "final-predeadline-shot-completes-with-clock-held-exactly-at-deadline",
+    "acceptedAtMs": 179999,
+    "capturedPhase": 3,
+    "continueAtMs": 180000,
+    "newInputAtMs": [180000, 180001],
+    "newInputAccepted": false,
+    "additionalRows": 0,
+    "additionalElapsedMs": 0,
+    "targetBoard": "final-board-after-permitted-predeadline-pressure",
+    "repeatContinuationAdditionalScore": 0,
+    "visualCompletionAdditionalScore": 0,
+    "visualCompletionAdditionalMoves": 0,
+    "failure": {"noValidSnap": "finite-no-score-no-extra-queue-consumption", "flightExhaustion": "finite-no-score-no-extra-queue-consumption", "flightStepsMaximum": 512, "snapStepsMaximum": 96}
+  }
+}

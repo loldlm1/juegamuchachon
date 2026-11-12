@@ -1,5 +1,3 @@
-@import "./rebulu.css";
-@import "./bolas.css";
 /* See the Tailwind configuration guide for advanced usage
    https://tailwindcss.com/docs/configuration */
 
@@ -164,7 +162,3 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-
-/* A game owns the available browser viewport; the rest of the app keeps its layout. */
-.game-layout { position: fixed; inset: 0; width: 100%; height: 100dvh; overflow: hidden; background: #101e2b; }
-.game-layout > #flash-group { position: absolute; top: 0; right: 0; z-index: 50; }

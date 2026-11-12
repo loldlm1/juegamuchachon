@@ -62,6 +62,7 @@ defmodule JuegamuchachonWeb.Router do
     get "/health", HealthController, :show
     get "/partidas/:id/acceso", GameController, :access
     get "/terminos", PageController, :terms
+    get "/juegos/:slug", PageController, :information
     post "/juegos/incidencias", GameDiagnosticController, :create
     post "/juegos/:slug/:mode", PageController, :launch
   end

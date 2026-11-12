@@ -27,7 +27,8 @@ config :juegamuchachon, JuegamuchachonWeb.Endpoint,
   secret_key_base: "u2417IjK299lNH5t9GysYGAWyI24BGaxQtzl7vcV6dXSi+AzjqUgOo5NrnE8ULQE",
   watchers: [
     esbuild: {Esbuild, :install_and_run, [:juegamuchachon, ~w(--sourcemap=inline --watch)]},
-    tailwind: {Tailwind, :install_and_run, [:juegamuchachon, ~w(--watch)]}
+    tailwind: {Tailwind, :install_and_run, [:juegamuchachon, ~w(--watch)]},
+    tailwind_player: {Tailwind, :install_and_run, [:player_design, ~w(--watch)]}
   ]
 
 # ## SSL Support

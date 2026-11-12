@@ -1,6 +1,6 @@
 # Ticket 114 independent review and integration
 
-On 2026-11-08 an independent review accepted the exact [Rebulú initial concept](../../../design/identity/masters/rebulu-concept-initial-v1.png) as an initial candidate for paired owner review. No blocking artifact defect was found. This is neither owner artwork approval nor runtime-art or whole-spec acceptance. The [approved ticket](../../tickets/project-visual-art-director/03-initial-rebulu-concept.md), [specification](../../specs/project-visual-art-director.md), [producer receipt](issue-114.md), actual worker diff and canonical identity skill/sources informed the review.
+On 2026-11-08 an independent review accepted the exact [Rebulú initial concept](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/masters/rebulu-concept-initial-v1.png) as an initial candidate for paired owner review. No blocking artifact defect was found. This is neither owner artwork approval nor runtime-art or whole-spec acceptance. The [approved ticket](../../tickets/project-visual-art-director/03-initial-rebulu-concept.md), [specification](../../specs/project-visual-art-director.md), [producer receipt](issue-114.md), actual worker diff and canonical identity skill/sources informed the review.
 
 ## Visible findings
 

@@ -1,0 +1,105 @@
+{
+  "scope": "T10 affected executable Elixir lines, focused HTTP/LiveView suite",
+  "total": 404,
+  "modules": [
+    {
+      "module": "JuegamuchachonWeb.RoomPresentation",
+      "total": 63,
+      "covered": 53,
+      "percentage": 84.13,
+      "missed_lines": [
+        0,
+        8,
+        9,
+        10,
+        16,
+        109,
+        139,
+        142,
+        143,
+        144
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.RoomsLive",
+      "total": 201,
+      "covered": 175,
+      "percentage": 87.06,
+      "missed_lines": [
+        0,
+        47,
+        50,
+        96,
+        160,
+        162,
+        203,
+        208,
+        229,
+        232,
+        235,
+        252,
+        255,
+        258,
+        268,
+        326,
+        468,
+        492,
+        493,
+        494,
+        497,
+        499,
+        500,
+        503,
+        511,
+        515
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.RoomController",
+      "total": 39,
+      "covered": 34,
+      "percentage": 87.18,
+      "missed_lines": [
+        0,
+        50,
+        68,
+        110,
+        113
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.Layouts",
+      "total": 36,
+      "covered": 34,
+      "percentage": 94.44,
+      "missed_lines": [
+        0,
+        54
+      ]
+    },
+    {
+      "module": "JuegamuchachonDesign.Components.Rooms",
+      "total": 53,
+      "covered": 48,
+      "percentage": 90.57,
+      "missed_lines": [
+        0,
+        64,
+        74,
+        110,
+        123
+      ]
+    },
+    {
+      "module": "JuegamuchachonDesign.Components.Shell",
+      "total": 12,
+      "covered": 11,
+      "percentage": 91.67,
+      "missed_lines": [
+        0
+      ]
+    }
+  ],
+  "covered": 355,
+  "percentage": 87.87
+}

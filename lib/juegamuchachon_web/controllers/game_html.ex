@@ -7,11 +7,7 @@ defmodule JuegamuchachonWeb.GameHTML do
     assigns = Map.put(assigns, :playable?, playable?(assigns.contract))
 
     ~H"""
-    <Layouts.app
-      flash={@flash}
-      current_scope={@current_scope}
-      rebulu_competition={@playable? && @contract["adapter"] == "rebulu-authoritative-v1"}
-    >
+    <Layouts.player flash={@flash} current_scope={@current_scope}>
       <%= if @playable? do %>
         <%= if @contract["adapter"] == "bolas-authoritative-v1" do %>
           {bolas(assigns)}
@@ -32,7 +28,7 @@ defmodule JuegamuchachonWeb.GameHTML do
           <.link href={~p"/"}>Volver al catálogo</.link>
         </section>
       <% end %>
-    </Layouts.app>
+    </Layouts.player>
     """
   end
 
@@ -53,6 +49,7 @@ defmodule JuegamuchachonWeb.GameHTML do
     <section
       id="authoritative-game"
       class="rebulu-practice rebulu-competition"
+      data-client-version="0.2.0"
       data-rebulu-authoritative
       data-game-key="rebulu"
       data-game-adapter={@contract["adapter"]}
@@ -101,6 +98,7 @@ defmodule JuegamuchachonWeb.GameHTML do
         </p>
         <p>El servidor valida cada jugada y conserva el reloj común. Los puntos no son chapitas.</p>
         <div class="rebulu-actions">
+          <button id="rebulu-audio" type="button" disabled aria-pressed="false">Activar sonido</button>
           <.link id="view-match-result" href={~p"/partidas/#{@match_id}/resultado"}>Ver puntos, Premio y Neto</.link>
           <.link href={~p"/salas/#{@room_id}"}>Salir a mi sala</.link>
         </div>
@@ -148,11 +146,13 @@ defmodule JuegamuchachonWeb.GameHTML do
     assigns = Map.put(assigns, :board_target, "#bolas-board")
 
     ~H"""
+    <link rel="stylesheet" href="/games/que-bolas/0.2.0/runtime/bolas.css" />
     <section
       id="authoritative-game"
       class="bolas-practice bolas-competition"
       data-bolas-authoritative
       data-game-key="que-bolas"
+      data-client-version="0.2.0"
       data-game-adapter={@contract["adapter"]}
       data-game-release={@contract["game_release"]}
       data-match-id={@match_id}
@@ -191,7 +191,7 @@ defmodule JuegamuchachonWeb.GameHTML do
       >
       </div>
       <p id="bolas-danger">
-        Línea de peligro: la línea coral sobre el cañón marca el límite del tablero.
+        Línea de peligro: la línea láser sobre el cañón marca el límite del tablero.
       </p>
       <p id="bolas-preview">Actual y dos bolas siguientes, sin confirmar.</p>
       <div class="bolas-aim-controls" role="group" aria-label="Puntería y disparo">
@@ -203,10 +203,11 @@ defmodule JuegamuchachonWeb.GameHTML do
         Mueve el puntero para apuntar y toca el campo para disparar. Con teclado: enfoca el campo, usa Izquierda o Derecha y Enter o Espacio. Un gesto de desplazamiento cancela el disparo.
       </p>
       <p class="bolas-legend">
-        Poderes: explosión con mecha, Bomba · flecha doble horizontal, Limpiafila · copo de nieve, Congelación.
+        Poderes: Bomba · Limpiafila · Congelación del descenso.
       </p>
       <p>El servidor conserva el reloj, los puntos y los disparos. Los puntos no son chapitas.</p>
       <div class="bolas-actions" role="group" aria-label="Acciones de partida">
+        <button id="bolas-audio" type="button" disabled aria-pressed="false">Activar sonido</button>
         <.link id="view-match-result" href={~p"/partidas/#{@match_id}/resultado"}>Ver puntos, Premio y Neto</.link>
         <.link id="bolas-exit" href={~p"/salas/#{@room_id}"}>Salir a mi sala</.link>
       </div>

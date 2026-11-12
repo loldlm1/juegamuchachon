@@ -1,0 +1,198 @@
+{
+  "scope": "T09 affected executable Elixir lines, focused HTTP/LiveView suite",
+  "total": 493,
+  "modules": [
+    {
+      "module": "JuegamuchachonWeb.PlayerPresentation",
+      "total": 77,
+      "covered": 76,
+      "percentage": 98.7,
+      "missed_lines": [
+        0
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.Layouts",
+      "total": 35,
+      "covered": 34,
+      "percentage": 97.14,
+      "missed_lines": [
+        0
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.PageHTML",
+      "total": 2,
+      "covered": 0,
+      "percentage": 0.0,
+      "missed_lines": [
+        0,
+        1
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.PageController",
+      "total": 59,
+      "covered": 45,
+      "percentage": 76.27,
+      "missed_lines": [
+        0,
+        19,
+        27,
+        40,
+        56,
+        59,
+        64,
+        65,
+        67,
+        68,
+        70,
+        71,
+        79,
+        100
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.PasswordResetHTML",
+      "total": 23,
+      "covered": 21,
+      "percentage": 91.3,
+      "missed_lines": [
+        0,
+        1
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.EmailVerificationHTML",
+      "total": 26,
+      "covered": 24,
+      "percentage": 92.31,
+      "missed_lines": [
+        0,
+        1
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.UsernameHTML",
+      "total": 8,
+      "covered": 6,
+      "percentage": 75.0,
+      "missed_lines": [
+        0,
+        1
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.OwnerOnboardingHTML",
+      "total": 15,
+      "covered": 8,
+      "percentage": 53.33,
+      "missed_lines": [
+        0,
+        1,
+        36,
+        37,
+        38,
+        42,
+        49
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.UserLive.Login",
+      "total": 22,
+      "covered": 21,
+      "percentage": 95.45,
+      "missed_lines": [
+        0
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.UserLive.Registration",
+      "total": 40,
+      "covered": 37,
+      "percentage": 92.5,
+      "missed_lines": [
+        0,
+        36,
+        132
+      ]
+    },
+    {
+      "module": "JuegamuchachonWeb.UserLive.Settings",
+      "total": 73,
+      "covered": 64,
+      "percentage": 87.67,
+      "missed_lines": [
+        0,
+        129,
+        133,
+        156,
+        173,
+        187,
+        209,
+        221,
+        225
+      ]
+    },
+    {
+      "module": "JuegamuchachonDesign.Components.Shell",
+      "total": 12,
+      "covered": 11,
+      "percentage": 91.67,
+      "missed_lines": [
+        0
+      ]
+    },
+    {
+      "module": "JuegamuchachonDesign.Components.Discovery",
+      "total": 22,
+      "covered": 21,
+      "percentage": 95.45,
+      "missed_lines": [
+        0
+      ]
+    },
+    {
+      "module": "JuegamuchachonDesign.Components.Account",
+      "total": 24,
+      "covered": 10,
+      "percentage": 41.67,
+      "missed_lines": [
+        0,
+        19,
+        21,
+        22,
+        25,
+        26,
+        30,
+        32,
+        34,
+        35,
+        39,
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      "module": "JuegamuchachonDesign.Components.UI",
+      "total": 55,
+      "covered": 45,
+      "percentage": 81.82,
+      "missed_lines": [
+        0,
+        7,
+        8,
+        9,
+        10,
+        12,
+        96,
+        98,
+        99,
+        100
+      ]
+    }
+  ],
+  "covered": 423,
+  "percentage": 85.8
+}

@@ -1,0 +1,83 @@
+{
+  "repository": "https://github.com/loldlm1/juegamuchachon-design",
+  "commit": "0f8b4121463a52e57a38aff1714c7cb336043e18",
+  "version": "0.3.0",
+  "identity_version": "0.2.0",
+  "files": [
+    {
+      "source": "lib/juegamuchachon_design/components/shell.ex",
+      "path": "vendor/juegamuchachon_design/lib/juegamuchachon_design/components/shell.ex",
+      "sha256": "0928052f1f6f3d7797eba254e1ac27b4d126998dda1fcdf6d8d0fbd8c6050501"
+    },
+    {
+      "source": "lib/juegamuchachon_design/components/discovery.ex",
+      "path": "vendor/juegamuchachon_design/lib/juegamuchachon_design/components/discovery.ex",
+      "sha256": "e6b6dd37acc96a04cfa75a44b5e00fac9f3b7b3f800c28a454f107d049a36829"
+    },
+    {
+      "source": "lib/juegamuchachon_design/components/account.ex",
+      "path": "vendor/juegamuchachon_design/lib/juegamuchachon_design/components/account.ex",
+      "sha256": "3915291ce1220976a8c03471f3e04c5126d8e50b013280d6e262c134945bb2a3"
+    },
+    {
+      "source": "lib/juegamuchachon_design/components/ui.ex",
+      "path": "vendor/juegamuchachon_design/lib/juegamuchachon_design/components/ui.ex",
+      "sha256": "804ca6a7efba349eb6bd3efb71d5c40bf62a1c9dc142fdb8e5a78f052ab74979"
+    },
+    {
+      "source": "assets/css/theme.css",
+      "path": "vendor/juegamuchachon_design/assets/css/theme.css",
+      "sha256": "2b607bf0e2010c070ccbfa7a30b72023f674f974ada48aeadbec2450ae36b0ec"
+    },
+    {
+      "source": "assets/css/presentation.css",
+      "path": "vendor/juegamuchachon_design/assets/css/presentation.css",
+      "sha256": "dbba0b5a30243245867611d837cf305b846d8f694314862da1ec14b1de2e08c1"
+    },
+    {
+      "source": "identity/tokens.css",
+      "path": "vendor/juegamuchachon_design/identity/tokens.css",
+      "sha256": "39b280b20c791140efe1f6cb3db5316ee8d49d9c46daf5427ca40e1af98c41ca"
+    },
+    {
+      "source": "priv/static/brand/wordmark.svg",
+      "path": "priv/static/brand/wordmark.svg",
+      "sha256": "adf86417bd6df3d75cadd776a889402b7450d97b6a090255afd17e4e39cdd1af"
+    },
+    {
+      "source": "priv/static/brand/compact-mark.svg",
+      "path": "priv/static/brand/compact-mark.svg",
+      "sha256": "080952fce6865b34b7658826527e6213f25866ad3a0f8e141bd08973d773debf"
+    },
+    {
+      "source": "priv/static/brand/mascot.webp",
+      "path": "priv/static/brand/mascot.webp",
+      "sha256": "97e612386e0fcd7c40d8bd08c7036dd3cf7cff8fb585dc1e6b17cf5e0bfc79c0"
+    },
+    {
+      "source": "priv/static/brand/mascot-small.webp",
+      "path": "priv/static/brand/mascot-small.webp",
+      "sha256": "13f1200a9af54863ee1aa4a5cc2f297c243d1e93a992d3fed0c75f2af1241178"
+    },
+    {
+      "source": "priv/static/fonts/montserrat.woff2",
+      "path": "priv/static/fonts/montserrat.woff2",
+      "sha256": "5992fdacdd745edc93d48a89bdeb5de0e68100fc85f5b0da73563e0dbcf5c87d"
+    },
+    {
+      "source": "priv/static/fonts/OFL.txt",
+      "path": "priv/static/fonts/OFL.txt",
+      "sha256": "fa036c290600f85c9c7747dbd2bd3ac26d28de0ac0582ff9320c53161765e19b"
+    },
+    {
+      "source": "lib/juegamuchachon_design/components/rooms.ex",
+      "path": "vendor/juegamuchachon_design/lib/juegamuchachon_design/components/rooms.ex",
+      "sha256": "87c8c17f2e77a2ba14c0f84140dbaa75ee09e2a4efd028559d7f48d463709dbd"
+    },
+    {
+      "source": "lib/juegamuchachon_design/components/utilities.ex",
+      "path": "vendor/juegamuchachon_design/lib/juegamuchachon_design/components/utilities.ex",
+      "sha256": "7da6ec4d261e06eea701408a97b2398f9e67d1148961d8eabf7bd037fe96d719"
+    }
+  ]
+}

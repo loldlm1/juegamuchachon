@@ -17,7 +17,7 @@ case "${E2E_BOLAS:-0}" in
   1)
     case "${E2E_BOLAS_DOMAIN_CLOCK:-0}" in
       0) [[ $PGDATABASE == juegamuchachon_e2e_spec117_i127 && $PORT == 4127 ]] || { echo "Bolas requires the owned T10 database and port." >&2; exit 1; } ;;
-      1) [[ $PGDATABASE == juegamuchachon_e2e_spec117_i128 && $PORT == 4128 ]] || { echo "Paired Bolas clocks require the owned T11 database and port." >&2; exit 1; } ;;
+      1) [[ ( $PGDATABASE == juegamuchachon_e2e_spec117_i128 && $PORT == 4128 ) || ( $PGDATABASE == juegamuchachon_e2e_spec148_t08 && $PORT == 4043 ) ]] || { echo "Paired Bolas clocks require the owned T11 database and port." >&2; exit 1; } ;;
       *) echo "E2E_BOLAS_DOMAIN_CLOCK must be0 or1." >&2; exit 1 ;;
     esac
     [[ ${E2E_REBULU:-0} == 0 && ${E2E_SNAKE_PREVIEW:-0} == 0 && ${E2E_INTERNAL_FIXTURE:-0} == 0 ]] || { echo "Select one isolated game harness." >&2; exit 1; }
@@ -65,8 +65,15 @@ case "${E2E_REBULU:-0}" in
         [[ $# == 0 ]] || { echo "Unexpected E2E server arguments." >&2; exit 1; }
         printf '0' > "$E2E_REBULU_CLOCK_FILE"
         chmod 600 "$E2E_REBULU_CLOCK_FILE"
+        # Persisted-reader fixtures own their separate runtime boot, as in the
+        # existing saved-history harness. Preserve ordinary recovery by default.
+        case "${E2E_RECOVERY:-1}" in
+          1) rebulu_recovery=true ;;
+          0) rebulu_recovery=false ;;
+          *) echo "E2E_RECOVERY must be0 or1." >&2; exit 1 ;;
+        esac
         export PHX_SERVER=true
-        exec mix run --no-start --no-halt -r test/e2e/support/rebulu_harness.ex -e "$rebulu_setup; Application.put_env(:juegamuchachon, :rooms_runtime_enabled, true); Application.put_env(:juegamuchachon, :game_runtime_enabled, true); Application.put_env(:juegamuchachon, :settlement_worker_enabled, true); Application.put_env(:juegamuchachon, :game_recovery_enabled, true); {:ok, _} = Application.ensure_all_started(:juegamuchachon)"
+        exec mix run --no-start --no-halt -r test/e2e/support/rebulu_harness.ex -e "$rebulu_setup; Application.put_env(:juegamuchachon, :rooms_runtime_enabled, true); Application.put_env(:juegamuchachon, :game_runtime_enabled, true); Application.put_env(:juegamuchachon, :settlement_worker_enabled, true); Application.put_env(:juegamuchachon, :game_recovery_enabled, $rebulu_recovery); {:ok, _} = Application.ensure_all_started(:juegamuchachon)"
         ;;
       run)
         shift
