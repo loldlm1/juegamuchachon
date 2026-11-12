@@ -85,7 +85,7 @@ Reuse the existing [payment adapter boundary](../../lib/juegamuchachon/payments/
 
 ## Required meanings for later data states
 
-These are content/behavior guidelines for subsequent design; the existing [identity data specimens](../../design/identity/ranking.html) already demonstrate several states with synthetic data.
+These are content/behavior guidelines for subsequent design; the existing [identity data specimens](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/ranking.html) already demonstrate several states with synthetic data.
 
 | State | Meaning to preserve |
 | --- | --- |
@@ -102,7 +102,7 @@ These are content/behavior guidelines for subsequent design; the existing [ident
 
 Aim at adults 18+ with a mature Venezuelan skill-game voice, retaining the accepted navy/cyan/violet/yellow palette, Montserrat and recognizable marks. Give gameplay decisions, controls and conditions priority over decorative mascot density. Use clear Spanish, signed amounts, explanatory text and shape/label cues; color or celebratory prize styling alone cannot convey profit, loss, protection or uncertainty. This audience direction is not an implemented eligibility system or a legal classification.
 
-Follow the canonical [identity guidelines](../../design/identity/GUIDELINES.md), [copy](../../design/identity/COPY.md), [states](../../design/identity/STATES.md) and [per-asset approvals](../../design/identity/assets.json). The [review entry](../../design/identity/review.html) links the accepted synthetic gameplay and data surfaces; their approval is separate from real-runtime and device acceptance.
+Follow the canonical [identity guidelines](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/GUIDELINES.md), [copy](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/COPY.md), [states](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/STATES.md) and [per-asset approvals](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/assets.json). The [review entry](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/review.html) links the accepted synthetic gameplay and data surfaces; their approval is separate from real-runtime and device acceptance.
 
 The owner wants an original gameplay background for each game. Per-game design, original local simulation versus original recorded footage, and implementation remain deferred. Later comparison should cover readable foreground, static/reduced-motion fallback, pause/disposal, loading/failure behavior and actual CPU/data cost. A competitive spectator feed would add a separate server/access boundary and is not implied. Keep future demonstrations distinguishable from a live partida and its result. No artwork is generated or approved by these guidelines.
 

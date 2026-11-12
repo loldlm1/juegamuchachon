@@ -29,7 +29,7 @@ There are no unanswered product questions in the present discussion frontier. Sp
 
 ## Verified starting facts
 
-The [design integration index](../../design/identity/INTEGRATION.md) is the main source-backed gap map. It distinguishes existing support, required additions, conditional additions and presentation work. Its source inspection and synthetic browser proofs are not backend execution evidence.
+The [design integration index](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/INTEGRATION.md) is the main source-backed gap map. It distinguishes existing support, required additions, conditional additions and presentation work. Its source inspection and synthetic browser proofs are not backend execution evidence.
 
 The [scope-disposition inventory](backend-alignment-inventory.md) accounts for 30 current, delivered, conditional, deferred and explicitly excluded capabilities. Q10 accepts the named grouped future-feature deferrals; earlier accepted boundaries and historical completed work are identified separately. Other unasked optional items remain unselected.
 
@@ -46,7 +46,7 @@ The [scope-disposition inventory](backend-alignment-inventory.md) accounts for 3
 | Game operations | Per-game settings/statistics and bounded private diagnostics already exist | Assess actual required changes and evidence. Sentry, dashboards and replay remain deferred candidates, not demonstrated requirements. |
 | Handoff | Existing domain/game standards, research, design contracts and operational records | Produce an exhaustive disposition of current gaps/deferred items and an implementation-to-frontend handoff; agree what must ship now. |
 
-Sources: [integration support/gap table](../../design/identity/INTEGRATION.md#source-backed-support-required-additions-and-decisions), [tuning guidance](../architecture/culebreo-tuning-guidelines.md), [game standard](../agents/games.md), [diagnostic ADR](../adr/0013-bounded-game-incidents-independent-of-gameplay.md).
+Sources: [integration support/gap table](https://github.com/loldlm1/juegamuchachon/blob/73935f299c68518887ecb8fcfe2179e5761c1948/design/identity/INTEGRATION.md#source-backed-support-required-additions-and-decisions), [tuning guidance](../architecture/culebreo-tuning-guidelines.md), [game standard](../agents/games.md), [diagnostic ADR](../adr/0013-bounded-game-incidents-independent-of-gameplay.md).
 
 ## Mechanics: facts versus desired behavior
 
