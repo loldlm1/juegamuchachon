@@ -2,7 +2,8 @@ defmodule JuegamuchachonWeb.RoomsLive do
   use JuegamuchachonWeb, :live_view
   alias Juegamuchachon.{Rooms, Money, Accounts}
   alias Juegamuchachon.Games.Contracts
-  alias JuegamuchachonWeb.GameComponents
+  alias JuegamuchachonWeb.{GameComponents, RoomPresentation}
+  alias JuegamuchachonDesign.Components.Rooms, as: DesignRooms
 
   def mount(params, session, socket) do
     socket = %{
@@ -285,91 +286,50 @@ defmodule JuegamuchachonWeb.RoomsLive do
   end
 
   def render(assigns) do
-    release =
-      case assigns[:room] do
-        %{game_key: key, game_release: value}
-        when key in ["snake-primitive", "rebulu", "que-bolas"] ->
-          value
-
-        _ ->
-          nil
-      end
-
-    assigns =
-      assigns
-      |> assign(:bolas_view, match?(%{game_key: "que-bolas"}, assigns[:room]))
-      |> assign(:display_release, release)
-      |> assign(
-        :rebulu_view,
-        match?(%{game_key: "rebulu"}, assigns[:room]) or
-          (is_nil(assigns[:room]) and Juegamuchachon.Games.Rebulu.enabled?() and
-             not Juegamuchachon.Games.Bolas.enabled?())
-      )
-
     ~H"""
-    <Layouts.app flash={@flash} current_scope={@current_scope}>
-      <section :if={@room_read_state == :unavailable} class="space-y-4">
-        <h1 class="text-3xl font-bold">Sala sin confirmar</h1>
-        <p role="status">
+    <Layouts.player flash={@flash} current_scope={@current_scope}>
+      <section :if={@room_read_state == :unavailable} class="content-panel">
+        <h1>Sala sin confirmar</h1>
+        <p class="notice" role="status">
           No pudimos consultar la sala. No podemos confirmar nombres, plazas ni importes. El error no libera ni compromete una entrada.
         </p>
-        <button class="btn min-h-11" phx-click="refresh_roster">Reintentar consulta</button>
-        <.link navigate={~p"/salas"}>Volver a las salas</.link>
+        <button class="btn btn-outline" phx-click="refresh_roster">Reintentar consulta</button>
+        <.link class="text-link" navigate={~p"/salas"}>Volver a las salas</.link>
       </section>
-      <section :if={@room_read_state != :unavailable} class="space-y-5">
-        <h1 class="text-3xl font-bold">
-          {if @snake_preview_view,
-            do: "Culebreo · En proyecto",
-            else:
-              if(@bolas_view,
-                do: "Salas de ¡Qué Bolas!",
-                else: if(@rebulu_view, do: "Salas de Rebulú", else: "Salas de juegos")
-              )}
-        </h1>
-        <p>
-          {if @snake_preview_view,
-            do:
-              "Culebreo no está disponible. Las condiciones y los resultados anteriores se conservan.",
-            else:
-              if(@rebulu_view,
-                do:
-                  "Rebulú: partidas de tres minutos con tableros privados. Revisa las condiciones antes de reservar tu Entrada.",
-                else:
-                  "Partidas de tres minutos con tableros privados. Elige una sala y revisa sus condiciones antes de entrar."
-              )}
-        </p>
-        <p>
+      <div :if={@room_read_state != :unavailable} class="space-y-6">
+        <section :if={@snake_preview_view}>
+          <h1>Culebreo · En proyecto</h1>
+          <p>
+            Culebreo no está disponible. Las condiciones y los resultados anteriores se conservan.
+          </p>
+        </section>
+        <p class="help">
           Solo chapitas de prueba gratuitas y simuladas, sin valor monetario ni canje. Compites con otros jugadores, sin bots.
         </p>
-        <p id="competition-status" role="status">
+        <p id="competition-status" role="status" class="availability">
           {cond do
-            @snake_preview_view ->
-              "Competición no disponible. Culebreo está en proyecto."
-
-            !@availability.competition_enabled ->
-              "Competición deshabilitada para nuevas entradas."
-
-            true ->
-              "Competición habilitada para nuevas entradas."
+            @snake_preview_view -> "Competición no disponible. Culebreo está en proyecto."
+            !@availability.competition_enabled -> "Competición deshabilitada para nuevas entradas."
+            true -> "Competición habilitada para nuevas entradas."
           end}
         </p>
-        <p :if={@availability.draining} id="room-draining">
+        <p :if={@availability.draining} id="room-draining" class="notice">
           Mantenimiento: las partidas en curso continúan hasta su liquidación bajo sus condiciones conservadas.
         </p>
-        <p :if={@availability.running_count > @availability.max_active_rooms}>
+        <p :if={@availability.running_count > @availability.max_active_rooms} class="notice">
           Reducción de capacidad en curso; no se crearán nuevas salas hasta respetar el límite.
         </p>
-        <p id="practice-status" role="status">
+        <p id="practice-status" role="status" class="help">
           {cond do
             @snake_preview_view -> "Práctica no disponible. Culebreo está en proyecto."
             @availability.practice_enabled -> "Práctica habilitada para nuevas solicitudes."
             true -> "Práctica deshabilitada para nuevas solicitudes."
           end}
         </p>
-        <p :if={@room_id && @room.status == "cancelled"} id="room-cancelled">
+        <p :if={@room_id && @room.status == "cancelled"} id="room-cancelled" class="notice">
           Sala cancelada. Las reservas de entrada de esta sala se liberaron sin comisión; otras operaciones reservadas conservan su estado.
         </p>
-        <dl class="grid grid-cols-2 gap-4">
+        <dl class="room-facts">
           <div>
             <dt>Disponible</dt><dd id="room-available">{Money.format(@wallet.available_minor)}</dd>
           </div>
@@ -377,247 +337,214 @@ defmodule JuegamuchachonWeb.RoomsLive do
             <dt>Reservado</dt><dd id="room-reserved">{Money.format(@wallet.reserved_minor)}</dd>
           </div>
         </dl>
-        <.link navigate={~p"/saldo"}>Consultar saldo</.link>
-        <p :if={@current_participation}>
+        <.link class="text-link" href={~p"/saldo"}>Consultar saldo</.link>
+        <p :if={@current_participation} class="notice">
           Ya tienes una participación competitiva activa.
-          <.link navigate={~p"/salas/#{@current_participation.room_id}"}>Consultar tu participación</.link>
+          <.link class="text-link" navigate={~p"/salas/#{@current_participation.room_id}"}>Consultar tu participación</.link>
         </p>
-        <div :if={!@room_id}>
-          <p :if={@rooms == []}>
+        <%= if !@room_id do %>
+          <DesignRooms.selection
+            title={
+              if @snake_preview_view,
+                do: "Culebreo · En proyecto",
+                else: RoomPresentation.selection_title(@rooms)
+            }
+            intro="Elige una sala y revisa sus condiciones guardadas antes de reservar tu Entrada."
+            back_href="/"
+            offers={RoomPresentation.offers(@rooms)}
+          />
+          <p :if={@rooms == []} class="notice">
             No hay salas disponibles ahora. Vuelve al catálogo o consulta más tarde.
           </p>
-          <article :for={item <- @rooms} id={"room-#{item.room.id}"} class="card bg-base-200 p-5 mb-4">
-            <h2 class="font-bold">{game_title(item.room.game_key)} · {item.room.game_release}</h2>
-            <p>Sala · {item.room.id}</p>
-            <p>Ocupación: {item.occupancy}/{item.room.max_players} · {phase(item.room.status)}</p>
-            <p :if={item.occupancy >= item.room.max_players}>Sala llena</p>
-            <p>Entrada: {Money.format(item.room.entry_minor)}</p>
-            <.link navigate={~p"/salas/#{item.room.id}"}>Ver condiciones antes de entrar</.link>
-          </article>
-        </div>
-        <div :if={@room_id} class="space-y-4">
-          <p id="room-roster-read" role="status">
-            {cond do
-              @room_read_state == :stale ->
-                "No pudimos actualizar tu sala. Última vista confirmada; nombres y conteos pueden haber cambiado. El error no libera ni compromete una entrada."
-
-              @roster_access == :obsolete ->
-                "Tu participación cambió. Esta vista no confirma una plaza; vuelve a abrir tu participación actual."
-
-              @roster_access == :expired ->
-                "La reserva ya no tiene una conexión vigente. Consulta tu participación antes de continuar."
-
-              @room_read_state == :recovered ->
-                "Sala actualizada. Consulta recuperada."
-
-              true ->
-                "Sala actualizada."
-            end}
-          </p>
-          <p
-            id="room-roster-offline"
-            role="status"
-            hidden
-            phx-disconnected={
-              JS.show(to: "#room-roster-offline")
-              |> JS.remove_attribute("hidden", to: "#room-roster-offline")
-              |> JS.hide(to: "#room-roster-read")
-            }
-            phx-connected={
-              JS.hide(to: "#room-roster-offline")
-              |> JS.set_attribute({"hidden", ""}, to: "#room-roster-offline")
-              |> JS.show(to: "#room-roster-read")
-            }
-          >
-            Conexión interrumpida. Última vista confirmada; nombres y conteos pueden haber cambiado. Intentando reconectar.
-          </p>
-          <button id="room-refresh" class="btn min-h-11" phx-click="refresh_roster">Actualizar sala</button>
-          <div id="room-conditions" class="space-y-3">
-            <h2 class="text-xl font-bold">Condiciones de la sala</h2>
-            <p>{game_title(@room.game_key)} · {@display_release}</p>
-            <p>Ocupación: {@occupancy}/{@room.max_players} · {phase(@room.status)}</p>
-            <p>
-              Entrada: <strong>{Money.format(@room.entry_minor)}</strong>. Se reserva junto con tu plaza.
-            </p>
-            <p>Participantes: mínimo {@room.min_players}, máximo {@room.max_players}.</p>
-            <p>
-              Comisión de prueba: {fee(@room.fee_basis_points)}% del bote al repartir los premios. La reserva se libera sin comisión antes del inicio. Una partida anulada devuelve la entrada completa, sin comisión.
-            </p>
-            <GameComponents.instructions
-              :if={@game_contract}
-              contract={@game_contract}
-              roster_count={if @room.status == "running", do: @roster_size, else: nil}
-            />
-            <p :if={!@game_contract}>
-              Estas condiciones no permiten iniciar el ejemplo. No se admiten nuevas entradas.
-            </p>
-            <p :if={
-              @game_contract &&
-                @game_contract["payout_version"] not in [
-                  "snake-adaptive-v1",
-                  "rebulu-adaptive-v1",
-                  "bolas-adaptive-v1"
-                ]
-            }>
-              La comisión se calcula una vez sobre el bote, redondeada hacia abajo a la centésima de chapita. Las centésimas restantes del premio se asignan entre quienes reciben el reparto por número de cuenta, de menor a mayor.
-            </p>
-            <p>
-              La primera conexión debe llegar en 30 segundos; si no llega, se liberan plaza y saldo. Antes del inicio, perder la última conexión de tu cuenta libera la reserva. Cerrar una pestaña no la libera si otra sigue conectada.
-            </p>
-            <p>
-              Después del inicio, desconectarte no libera una entrada ya comprometida ni abre una plaza de reemplazo.
-            </p>
-            <p>
-              La partida comienza en {@room.start_after_seconds} segundos desde que hay al menos {@room.min_players} participantes conectados; antes si todos están listos o se llena la sala. Nuevas entradas no extienden el plazo; bajar del mínimo lo reinicia. Estar listo no es necesario al vencer el plazo.
-            </p>
-            <p>
-              Reservar autoriza el cobro de la entrada al comenzar bajo estas condiciones. Se cobran chapitas de prueba una sola vez; recibir un premio no significa obtener beneficio neto.
-            </p>
-          </div>
-          <section
+        <% else %>
+          <.read_status room_read_state={@room_read_state} roster_access={@roster_access} />
+          <button id="room-refresh" class="btn btn-outline" phx-click="refresh_roster">Actualizar sala</button>
+          <DesignRooms.lobby
             :if={@roster}
             id="room-roster"
             data-phase={@roster.phase}
             data-scope={@roster.scope}
             data-revision={@roster.revision}
-            class="space-y-3"
+            lobby={RoomPresentation.lobby(assigns)}
+            back_href="/salas"
           >
-            <h2 class="text-xl font-bold">
-              {if @roster.phase == "waiting",
-                do: "Quiénes están en la sala",
-                else: "Plantel cerrado de la partida"}
-            </h2>
-            <p :if={@room_read_state == :stale}>Nombres de la última vista confirmada.</p>
-            <ul class="space-y-2">
-              <li :for={row <- @roster.rows} id={"room-member-#{row.row_key}"} class="break-words">
-                {row.name}{if row.is_self, do: " · Tú"} · {if row.connected,
-                  do: "Conectado",
-                  else: if(@roster.phase == "waiting", do: "Esperando conexión", else: "Desconectado")}{if @roster.phase ==
-                                                                                                             "waiting",
-                                                                                                           do:
-                                                                                                             if(
-                                                                                                               row.ready,
-                                                                                                               do:
-                                                                                                                 " · Listo",
-                                                                                                               else:
-                                                                                                                 " · Sin marcar Listo"
-                                                                                                             )}
-              </li>
-            </ul>
-          </section>
-          <p>
-            Participantes conectados: {@connected_count}.
-            <span :if={@room.status == "waiting"}>Listos: {@ready_count}.</span>
-          </p>
-          <p
-            :if={@room.status == "waiting" and @room.countdown_deadline}
-            id="room-countdown"
-            role="status"
+            <:commands><.commands {assigns} /></:commands>
+          </DesignRooms.lobby>
+          <DesignRooms.conditions
+            id="room-conditions"
+            room={RoomPresentation.conditions(assigns)}
+            back_href="/salas"
           >
-            Comienzo en {@seconds_remaining} segundos. Listo adelanta el inicio; no es un nuevo consentimiento de pago.
-          </p>
-          <p :if={@room.status == "waiting" and !@room.countdown_deadline}>
-            Esperando al menos dos participantes conectados.
-          </p>
-          <div :if={
-            @participation && @participation.status == "waiting" && @roster_access == :admitted
-          }>
-            <p id="room-ready-status">
-              {if @participation.ready, do: "Listo", else: "Sin marcar Listo"}
-            </p>
-            <button
-              id="room-ready"
-              class="btn min-h-11"
-              phx-click="ready"
-              phx-value-ready={if @participation.ready, do: "false", else: "true"}
-              disabled={@snake_preview_view or !@room_connected or @room_read_state == :stale}
-            >{if @participation.ready, do: "Quitar Listo", else: "Marcar Listo"}</button>
-            <.link
-              :if={!@room_connected}
-              class="inline-flex min-h-11 items-center underline"
-              href={~p"/salas/#{@room.id}"}
-            >Conectar mi participación</.link>
-          </div>
-          <div :if={@room.status == "running"} id="match-started" role="status">
-            <h3 class="font-bold">Partida iniciada</h3>
-            <p>
-              Entradas comprometidas una vez. El plantel está cerrado, sin nuevas entradas ni reemplazos.
-            </p>
-            <p id="match-roster-size">Participantes fijados: {@roster_size}</p>
-            <.link
-              :if={!@snake_preview_view && @participation && @participation.match_id}
-              id="open-game"
-              href={~p"/partidas/#{@participation.match_id}"}
-            >Abrir partida</.link>
-            <.link
-              :if={@snake_preview_view && @participation && @participation.match_id}
-              id="retired-match-result"
-              href={~p"/partidas/#{@participation.match_id}/resultado"}
-            >Consultar resultado de la partida</.link>
-          </div>
-          <div
-            :if={@room.status == "finished" && @participation && @participation.match_id}
-            id="match-finished"
-          >
-            <h3>
-              {if @participation.status == "refunded",
-                do: "Partida anulada. Reembolso completado.",
-                else: "Partida liquidada"}
-            </h3>
-            <.link href={~p"/partidas/#{@participation.match_id}/resultado"}>Ver Premio y beneficio neto</.link>
-          </div>
-          <.form
-            :if={!@participation}
-            for={%{}}
-            as={:join}
-            action={~p"/salas/#{@room.id}/entrar"}
-            id="room-join-form"
-          >
-            <input type="hidden" name="join[operation_id]" value={@operation_id} />
-            <input type="hidden" name="join[quote_id]" value={@quote_id} />
-            <button
-              class="btn btn-primary"
-              disabled={
-                @snake_preview_view or is_nil(@game_contract) or
-                  @room_read_state == :stale or
-                  @room.status != "waiting" or @occupancy >= @room.max_players or
-                  @current_participation != nil
-              }
-            >Reservar entrada y plaza</button>
-          </.form>
-          <.form
-            :if={@participation && @participation.status == "waiting"}
-            for={%{}}
-            as={:leave}
-            action={~p"/salas/#{@room.id}/salir"}
-            id="room-leave-form"
-          >
-            <input type="hidden" name="leave[operation_id]" value={@operation_id} />
-            <button
-              class="btn min-h-11"
-              disabled={@room_read_state == :stale or @roster_access != :admitted}
-            >Salir y liberar reserva</button>
-          </.form>
-          <.link navigate={~p"/salas"}>Volver a las salas</.link>
-        </div>
-        <.link href={~p"/"}>Volver al catálogo</.link>
-      </section>
-    </Layouts.app>
+            <:instructions>
+              <div class="content-panel">
+                <GameComponents.instructions
+                  :if={@game_contract}
+                  contract={@game_contract}
+                  roster_count={if @room.status == "running", do: @roster_size, else: nil}
+                />
+                <p :if={!@game_contract}>
+                  Estas condiciones no permiten iniciar el ejemplo. No se admiten nuevas entradas.
+                </p>
+                <p :if={
+                  @game_contract &&
+                    @game_contract["payout_version"] not in [
+                      "snake-adaptive-v1",
+                      "rebulu-adaptive-v1",
+                      "bolas-adaptive-v1"
+                    ]
+                }>
+                  La comisión se calcula una vez sobre el bote, redondeada hacia abajo a la centésima de chapita. Las centésimas restantes del premio se asignan entre quienes reciben el reparto por número de cuenta, de menor a mayor.
+                </p>
+              </div>
+            </:instructions>
+            <:commands>
+              <%= if @roster do %>
+                <a href="#room-roster" class="text-link">Volver a tu participación</a>
+              <% else %>
+                <.commands {assigns} />
+              <% end %>
+            </:commands>
+          </DesignRooms.conditions>
+        <% end %>
+        <.link class="text-link" href={~p"/"}>Volver al catálogo</.link>
+      </div>
+    </Layouts.player>
     """
   end
 
-  defp game_title(key) do
-    if Juegamuchachon.Rooms.GameSettings.supported?(key),
-      do: Juegamuchachon.Rooms.GameSettings.title(key),
-      else: "Juego"
+  defp read_status(assigns) do
+    ~H"""
+    <p id="room-roster-read" role="status" class="notice">
+      {cond do
+        @room_read_state == :stale ->
+          "No pudimos actualizar tu sala. Última vista confirmada; nombres y conteos pueden haber cambiado. El error no libera ni compromete una entrada."
+
+        @roster_access == :obsolete ->
+          "Tu participación cambió. Esta vista no confirma una plaza; vuelve a abrir tu participación actual."
+
+        @roster_access == :expired ->
+          "La reserva ya no tiene una conexión vigente. Consulta tu participación antes de continuar."
+
+        @room_read_state == :recovered ->
+          "Sala actualizada. Consulta recuperada."
+
+        true ->
+          "Sala actualizada."
+      end}
+    </p>
+    <p
+      id="room-roster-offline"
+      role="status"
+      hidden
+      class="notice"
+      phx-disconnected={
+        JS.show(to: "#room-roster-offline")
+        |> JS.remove_attribute("hidden", to: "#room-roster-offline")
+        |> JS.hide(to: "#room-roster-read")
+      }
+      phx-connected={
+        JS.hide(to: "#room-roster-offline")
+        |> JS.set_attribute({"hidden", ""}, to: "#room-roster-offline")
+        |> JS.show(to: "#room-roster-read")
+      }
+    >
+      Conexión interrumpida. Última vista confirmada; nombres y conteos pueden haber cambiado. Intentando reconectar.
+    </p>
+    """
   end
 
-  defp phase("waiting"), do: "En espera"
-  defp phase("cancelled"), do: "Cancelada"
-  defp phase("finished"), do: "Finalizada"
-  defp phase("running"), do: "En curso; no admite nuevas entradas"
-  defp phase(_), do: "No disponible"
-
-  defp fee(basis),
-    do: "#{div(basis, 100)},#{String.pad_leading(Integer.to_string(rem(basis, 100)), 2, "0")}"
+  defp commands(assigns) do
+    ~H"""
+    <p :if={!@roster} class="help">
+      Participantes conectados: {@connected_count}.
+      <span :if={@room.status == "waiting"}>Listos: {@ready_count}.</span>
+    </p>
+    <p
+      :if={!@roster && @room.status == "waiting" && @room.countdown_deadline}
+      id="room-countdown"
+      class="room-countdown"
+      role="status"
+    >
+      Comienzo en {@seconds_remaining} segundos. Listo adelanta el inicio; no es un nuevo consentimiento de pago.
+    </p>
+    <p :if={@room.status == "waiting" and !@room.countdown_deadline} class="help">
+      Esperando al menos {@room.min_players} participantes conectados.
+    </p>
+    <div
+      :if={@participation && @participation.status == "waiting" && @roster_access == :admitted}
+      class="space-y-3"
+    >
+      <p id="room-ready-status">{if @participation.ready, do: "Listo", else: "Sin marcar Listo"}</p>
+      <button
+        id="room-ready"
+        class="btn btn-primary"
+        phx-click="ready"
+        phx-value-ready={if @participation.ready, do: "false", else: "true"}
+        disabled={@snake_preview_view or !@room_connected or @room_read_state == :stale}
+      >{if @participation.ready, do: "Quitar Listo", else: "Marcar Listo"}</button>
+      <.link :if={!@room_connected} class="text-link" href={~p"/salas/#{@room.id}"}>Conectar mi participación</.link>
+    </div>
+    <div :if={@room.status == "running"} id="match-started" role="status" class="space-y-3">
+      <h3>Partida iniciada</h3>
+      <p>
+        Entradas comprometidas una vez. El plantel está cerrado, sin nuevas entradas ni reemplazos.
+      </p>
+      <p id="match-roster-size">Participantes fijados: {@roster_size}</p>
+      <.link
+        :if={!@snake_preview_view && @participation && @participation.match_id}
+        id="open-game"
+        class="btn btn-primary"
+        href={~p"/partidas/#{@participation.match_id}"}
+      >Abrir partida</.link>
+      <.link
+        :if={@snake_preview_view && @participation && @participation.match_id}
+        id="retired-match-result"
+        class="text-link"
+        href={~p"/partidas/#{@participation.match_id}/resultado"}
+      >Consultar resultado de la partida</.link>
+    </div>
+    <div
+      :if={@room.status == "finished" && @participation && @participation.match_id}
+      id="match-finished"
+    >
+      <h3>
+        {if @participation.status == "refunded",
+          do: "Partida anulada. Reembolso completado.",
+          else: "Partida liquidada"}
+      </h3>
+      <.link class="text-link" href={~p"/partidas/#{@participation.match_id}/resultado"}>Ver Premio y beneficio neto</.link>
+    </div>
+    <.form
+      :if={!@participation}
+      for={%{}}
+      as={:join}
+      action={~p"/salas/#{@room.id}/entrar"}
+      id="room-join-form"
+    >
+      <input type="hidden" name="join[operation_id]" value={@operation_id} />
+      <input type="hidden" name="join[quote_id]" value={@quote_id} />
+      <button
+        class="btn btn-primary"
+        disabled={
+          @snake_preview_view or is_nil(@game_contract) or @room_read_state == :stale or
+            @room.status != "waiting" or @occupancy >= @room.max_players or
+            @current_participation != nil or !@availability.competition_enabled
+        }
+      >Reservar entrada y plaza</button>
+    </.form>
+    <.form
+      :if={@participation && @participation.status == "waiting"}
+      for={%{}}
+      as={:leave}
+      action={~p"/salas/#{@room.id}/salir"}
+      id="room-leave-form"
+    >
+      <input type="hidden" name="leave[operation_id]" value={@operation_id} />
+      <button
+        class="btn btn-outline"
+        disabled={@room_read_state == :stale or @roster_access != :admitted}
+      >Salir y liberar reserva</button>
+    </.form>
+    """
+  end
 end
