@@ -34,7 +34,7 @@ defmodule JuegamuchachonWeb.PlayerPresentation do
   attr :field, Phoenix.HTML.FormField
 
   attr :rest, :global,
-    include: ~w(autocomplete disabled form maxlength minlength readonly required)
+    include: ~w(autocomplete disabled form maxlength minlength placeholder readonly required)
 
   def input(%{field: %Phoenix.HTML.FormField{} = field} = assigns) do
     errors =
