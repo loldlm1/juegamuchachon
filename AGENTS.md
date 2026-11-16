@@ -1,3 +1,9 @@
+## Shared Codex engineering contract
+
+Follow the global `AGENTS.md` and read `workflow/SOUL.md` and `workflow/IDENTITY.md` from the active Codex home (`$CODEX_HOME`, otherwise `$HOME/.codex`). Resolve shared `workflow/` references there, independently of this checkout.
+
+Inherit the shared engineering character, Matt/ECC responsibilities, ECC-only implementation TDD, research and reuse, measured performance, maintainable system design, verification, recovery, QA and authorization rules. Project-specific scope, source ownership, skill exclusions, validation commands and explicit restrictions remain applicable. Inherit the global subagent capacity and delegate proportionately within the actual native runtime limit.
+
 ## Agent skills
 
 Start with [agent setup](docs/agents/setup.md) for toolchain selection, local prerequisites and native activation checks. Preserve the existing tracker, domain and workflow choices below.
