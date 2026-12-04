@@ -1,4 +1,33 @@
-# Juegamuchachon
+# Juegamuchachon — Real-time Phoenix platform
+
+A Spanish-language multiplayer game platform built with Elixir, Phoenix, LiveView, Channels, and PostgreSQL. It explores server-authoritative gameplay, concurrency-safe admission and settlement, and clear boundaries between domain logic, the browser interface, and game presentation.
+
+## Engineering overview (English)
+
+- **Real-time systems:** Phoenix Channels for competitive gameplay and LiveView for surrounding account, room, and administrative interfaces. The backend owns authoritative competition state; browser-local practice is separate.
+- **Data integrity:** PostgreSQL/Ecto domain boundaries for participants, rooms, reservations, results, and transactional virtual balances.
+- **Security:** Authenticated and email-confirmed account flows, protected administrator routes, MFA, and scoped session handling.
+- **Architecture:** Phoenix application, independently maintained design components, and game-presentation sources integrated through pinned local exports.
+- **Verification:** ExUnit with PostgreSQL SQL Sandbox, Playwright browser checks, Docker-based local development, and documented operational validation.
+
+```mermaid
+flowchart LR
+    Player[Browser] --> UI[Phoenix LiveView]
+    Player --> Channels[Phoenix Channels]
+    UI --> Domain[Accounts / admission / rooms]
+    Channels --> Runtime[Authoritative game runtime]
+    Domain --> DB[(PostgreSQL)]
+    Runtime --> Settlement[Results / virtual balances]
+    Settlement --> DB
+```
+
+**Evidence boundary:** The current release uses free, non-purchasable, non-redeemable test balances only. No real-money payments or cash prizes are included. Local implementation, historical staging evidence, and production authorization are distinct. This overview does not assert a current live deployment or measured production capacity.
+
+Start with [Mix dependencies](mix.exs), the [Phoenix router](lib/juegamuchachon_web/router.ex), [platform architecture](docs/architecture/platform.md), and [verification policy](docs/agents/verification.md). The original Spanish setup and operational documentation follows.
+
+---
+
+## Detailed project documentation
 
 Plataforma de juegos en español. Esta versión utiliza exclusivamente **Saldo de prueba** gratuito, sin valor monetario: no se compra, canjea, retira como dinero real ni se convierte posteriormente. Rebulú 0.1.0 y ¡Qué Bolas! 0.1.0 incluyen Práctica local y competición autoritativa de dos a seis jugadores, sujeta a las puertas de entorno y del administrador. La presentación Canvas de Culebreo está retirada y el juego permanece «En proyecto», sin modos disponibles; se conservan su historial y sus contratos guardados.
 
