@@ -1,10 +1,52 @@
-# Juegamuchachon
+# Juegamuchachon — Real-time Phoenix platform
+
+A Spanish-language multiplayer game platform built with Elixir, Phoenix, LiveView, Channels, and PostgreSQL. The project implements server-authoritative gameplay, concurrent room admission, transactional virtual-balance settlement, and clear boundaries between domain logic, browser presentation, and durable state.
+
+## Engineering overview (English)
+
+- **Real-time systems:** Phoenix Channels for competitive gameplay and LiveView for surrounding account, room, and administrative interfaces. The backend owns authoritative competition state; browser-local practice is separate.
+- **Data integrity:** PostgreSQL/Ecto domain boundaries for participants, rooms, reservations, results, and transactional virtual balances. Room admission uses database transactions and row-level locking to protect concurrent updates.
+- **Security:** Authenticated and email-confirmed account flows, protected administrator routes, MFA, and scoped session handling.
+- **Architecture:** Supervised OTP processes and Phoenix PubSub separate real-time coordination from durable data; independently maintained design and game-presentation sources are integrated through pinned local exports.
+- **Verification:** ExUnit with PostgreSQL SQL Sandbox, Playwright browser checks, Docker-based local development, and documented operational validation.
+
+```mermaid
+flowchart LR
+    Player[Browser] --> UI[Phoenix LiveView]
+    Player --> Channels[Phoenix Channels]
+    UI --> Domain[Accounts / admission / rooms]
+    Channels --> Runtime[Authoritative game runtime]
+    Domain --> DB[(PostgreSQL)]
+    Runtime --> Settlement[Results / virtual balances]
+    Settlement --> DB
+```
+
+**Evidence boundary:** The current release uses free, non-purchasable, non-redeemable test balances only. No real-money payments or cash prizes are included. Local implementation, historical staging evidence, and production authorization are distinct. This overview does not assert a current live deployment or measured production capacity.
+
+## Explore the implementation
+
+- [Engineering case study](docs/portfolio-case-study.md) — architecture and design decisions.
+- [Room admission and transactions](lib/juegamuchachon/rooms.ex), [room runtime](lib/juegamuchachon/rooms/runtime.ex), and [virtual balances](lib/juegamuchachon/wallets.ex).
+- [Application supervision](lib/juegamuchachon/application.ex) and [Phoenix router](lib/juegamuchachon_web/router.ex).
+- [Mix dependencies](mix.exs), [platform architecture](docs/architecture/platform.md), and [verification policy](docs/agents/verification.md).
+
+## Source availability and rights
+
+First-party materials remain subject to the rights of their respective copyright holders. Portfolio visibility is not a general license to use, modify or redistribute first-party materials. Applicable law and GitHub's terms still apply.
+
+Third-party components and resources remain subject to their own terms. See the [game provenance and distribution notes](vendor/juegamuchachon_games/PROVENANCE.md) and the [retained notices](priv/static/licenses/). This overview does not grant third-party redistribution rights, certify that all imported resources are cleared for publication, or authorize deployment. Public distribution is a separate decision from documentation preparation.
+
+The original Spanish setup and operational documentation follows.
+
+---
+
+## Detailed project documentation
 
 Plataforma de juegos en español. Esta versión utiliza exclusivamente **Saldo de prueba** gratuito, sin valor monetario: no se compra, canjea, retira como dinero real ni se convierte posteriormente. Rebulú 0.1.0 y ¡Qué Bolas! 0.1.0 incluyen Práctica local y competición autoritativa de dos a seis jugadores, sujeta a las puertas de entorno y del administrador. La presentación Canvas de Culebreo está retirada y el juego permanece «En proyecto», sin modos disponibles; se conservan su historial y sus contratos guardados.
 
 Para trabajo con agentes, empiece por [AGENTS.md](AGENTS.md) y la [guía de preparación](docs/agents/setup.md). Las reglas de integración y los límites de evidencia actuales están en la [guía Pixi](docs/agents/pixi-games.md) y la [política de verificación](docs/agents/verification.md).
 
-## Tres fuentes privadas
+## Arquitectura de tres repositorios
 
 La aplicación Phoenix0.3.0 consume revisiones exactas de [diseño web](https://github.com/loldlm1/juegamuchachon-design) y [juegos](https://github.com/loldlm1/juegamuchachon-games). El [registro de integración](docs/work/spec148/issue-160.md) enlaza sus handoffs, manifiestos, versiones independientes y evidencia local. Diseño mantiene Shell/componentes/identidad; juegos mantiene presentación/recursos/práctica; Phoenix mantiene rutas/formularios/LiveView/Channels, autoridad financiera y administración. La compilación usa exportaciones locales fijadas, sin importar otros checkouts ni adoptar automáticamente la última versión.
 
